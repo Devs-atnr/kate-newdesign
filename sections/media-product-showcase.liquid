@@ -1,0 +1,1038 @@
+<div id="Breez{{ section.id }}">
+{% if section.settings.top_heading != blank or section.settings.top_description != blank %}
+  <div class="top-section-heading-{{ section.id }}">
+    {% if section.settings.top_heading != blank %}
+      <h2>{{ section.settings.top_heading }}</h2>
+    {% endif %}
+
+    {% if section.settings.top_description != blank %}
+      <div class="top-section-description-{{ section.id }}">
+        {{ section.settings.top_description }}
+      </div>
+    {% endif %}
+  </div>
+{% endif %}
+
+<div
+  class="two-column-section-{{ section.id }} image-pos-{{ section.settings.image_position }} content-mode-{{ section.settings.content_mode }}"
+  id="section-{{ section.id }}"
+>
+  <div class="left-box-image-{{ section.id }}">
+{%- assign has_desktop_video = false -%}
+{%- assign has_mobile_video  = false -%}
+
+{%- if section.settings.left_video != blank or section.settings.left_video_url != blank -%}
+  {%- assign has_desktop_video = true -%}
+{%- endif -%}
+
+{%- if section.settings.left_video_mobile != blank or section.settings.left_video_url_mobile != blank -%}
+  {%- assign has_mobile_video = true -%}
+{%- endif -%}
+
+{%- assign has_any_video = false -%}
+{%- if has_desktop_video or has_mobile_video -%}
+  {%- assign has_any_video = true -%}
+{%- endif -%}
+
+{%- assign v_autoplay = section.settings.left_video_autoplay -%}
+{%- assign v_loop     = section.settings.left_video_loop -%}
+{%- assign v_controls = section.settings.left_video_controls -%}
+{%- assign v_muted    = section.settings.left_video_muted -%}
+
+{%- if v_autoplay -%}
+  {%- assign v_muted = true -%}
+{%- endif -%}
+
+
+{% if has_any_video %}
+  {% if section.settings.left_image_link != blank %}
+    <a href="{{ section.settings.left_image_link }}">
+  {% endif %}
+{%- assign desktop_video_class = 'responsive-video-desktop-' | append: section.id -%}
+{%- assign mobile_video_class  = 'responsive-video-mobile-'  | append: section.id -%}
+  {%- comment -%} Desktop video {%- endcomment -%}
+{% if section.settings.left_video != blank %}
+  {{
+    section.settings.left_video
+    | video_tag:
+      class: desktop_video_class,
+      autoplay: v_autoplay,
+      loop: v_loop,
+      muted: v_muted,
+      controls: v_controls,
+      playsinline: true
+  }}
+{% elsif section.settings.left_video_url != blank %}
+  <video
+  class="{{ desktop_video_class }}"
+  {% if section.settings.left_video_poster != blank %}
+    poster="{{ section.settings.left_video_poster | image_url: width: 1600 }}"
+  {% endif %}
+  {% if v_autoplay %}autoplay{% endif %}
+  {% if v_loop %}loop{% endif %}
+  {% if v_muted %}muted{% endif %}
+  {% if v_controls %}controls{% endif %}
+  playsinline
+  preload="metadata"
+>
+  <source src="{{ section.settings.left_video_url }}" type="video/mp4">
+</video>
+{% endif %}
+
+
+  {%- comment -%} Mobile video (optional) {%- endcomment -%}
+{% if section.settings.left_video_mobile != blank %}
+  {{
+    section.settings.left_video_mobile
+    | video_tag:
+      class: mobile_video_class,
+      autoplay: v_autoplay,
+      loop: v_loop,
+      muted: v_muted,
+      controls: v_controls,
+      playsinline: true
+  }}
+{% elsif section.settings.left_video_url_mobile != blank %}
+  <video
+  class="{{ mobile_video_class }}"
+  {% if section.settings.left_video_poster_mobile != blank %}
+    poster="{{ section.settings.left_video_poster_mobile | image_url: width: 1000 }}"
+  {% elsif section.settings.left_video_poster != blank %}
+    poster="{{ section.settings.left_video_poster | image_url: width: 1000 }}"
+  {% endif %}
+  {% if v_autoplay %}autoplay{% endif %}
+  {% if v_loop %}loop{% endif %}
+  {% if v_muted %}muted{% endif %}
+  {% if v_controls %}controls{% endif %}
+  playsinline
+  preload="metadata"
+>
+  <source src="{{ section.settings.left_video_url_mobile }}" type="video/mp4">
+</video>
+{% endif %}
+
+
+  {% if section.settings.left_image_link != blank %}
+    </a>
+  {% endif %}
+
+{% else %}
+  {%- comment -%} Fallback: Images only if NO video exists {%- endcomment -%}
+  {% if section.settings.left_image != blank %}
+    {% if section.settings.left_image_link != blank %}
+      <a href="{{ section.settings.left_image_link }}">
+        <!-- Desktop Image -->
+        <img
+          src="{{ section.settings.left_image | image_url: width: 1200 }}"
+          alt="{{ section.settings.left_image.alt | escape }}"
+          class="responsive-img-desktop-{{ section.id }}"
+          loading="lazy"
+          width="1200"
+          height="{{ 1200 | divided_by: section.settings.left_image.aspect_ratio | round }}"
+        >
+
+        <!-- Mobile Image -->
+        {% if section.settings.left_image_mobile != blank %}
+          <img
+            src="{{ section.settings.left_image_mobile | image_url: width: 800 }}"
+            alt="{{ section.settings.left_image_mobile.alt | escape }}"
+            class="responsive-img-mobile-{{ section.id }}"
+            loading="lazy"
+            width="800"
+            height="{{ 800 | divided_by: section.settings.left_image_mobile.aspect_ratio | round }}"
+          >
+        {% endif %}
+      </a>
+    {% else %}
+      <!-- Desktop Image -->
+      <img
+        src="{{ section.settings.left_image | image_url: width: 1200 }}"
+        alt="{{ section.settings.left_image.alt | escape }}"
+        class="responsive-img-desktop-{{ section.id }}"
+        loading="lazy"
+        width="1200"
+        height="{{ 1200 | divided_by: section.settings.left_image.aspect_ratio | round }}"
+      >
+
+      <!-- Mobile Image -->
+      {% if section.settings.left_image_mobile != blank %}
+        <img
+          src="{{ section.settings.left_image_mobile | image_url: width: 800 }}"
+          alt="{{ section.settings.left_image_mobile.alt | escape }}"
+          class="responsive-img-mobile-{{ section.id }}"
+          loading="lazy"
+          width="800"
+          height="{{ 800 | divided_by: section.settings.left_image_mobile.aspect_ratio | round }}"
+        >
+      {% endif %}
+    {% endif %}
+  {% endif %}
+{% endif %}
+
+{%- capture section_content -%}
+  {% if section.settings.heading != blank 
+     or section.settings.text != blank 
+     or section.settings.button_text != blank %}
+
+    <div class="over_content_Data overpos-{{ section.settings.overlay_position }}">
+
+      {% if section.settings.heading != blank %}
+        <h2 class="section-heading-{{ section.id }}">
+          {{ section.settings.heading }}
+        </h2>
+      {% endif %}
+
+      {% if section.settings.text != blank %}
+        <div class="section-text-{{ section.id }}">
+          {{ section.settings.text }}
+        </div>
+      {% endif %}
+
+      {% if section.settings.button_text != blank and section.settings.button_link != blank %}
+        {% if request.locale.iso_code == 'en' and section.settings.button_link_eng != blank %}
+          <a href="{{ section.settings.button_link_eng }}" class="section-button-{{ section.id }}">
+            {{ section.settings.button_text }}
+          </a>
+        {% else %}
+          <a href="{{ section.settings.button_link }}" class="section-button-{{ section.id }}">
+            {{ section.settings.button_text }}
+          </a>
+        {% endif %}
+      {% endif %}
+
+    </div>
+
+  {% endif %}
+{%- endcapture -%}
+
+    {% if section.settings.content_mode == 'overlay' or section.settings.content_mode == 'below' %}
+      {{ section_content }}
+    {% endif %}
+  </div>
+
+  <div class="right-box-content-{{ section.id }}">
+    {% if section.settings.show_content_mode %}
+    {% if section.settings.content_mode == 'before_products' %}
+      <div class="content-before-products-{{ section.id }}">
+        {{ section_content }}
+      </div>
+    {% endif %}
+    {% endif %}
+
+    {% if section.settings.layout_type == 'slider' %}
+      <div class="swiper swiper-{{ section.id }}">
+        <div class="swiper-wrapper">
+          {% for block in section.blocks %}
+            {% if block.type == 'product_card' and block.settings.product %}
+              {% liquid
+                assign showcase_variant = block.settings.product.selected_or_first_available_variant
+                assign showcase_requested_id = block.settings.variant_id | strip
+              
+                if showcase_requested_id != blank
+                  for showcase_candidate in block.settings.product.variants
+                    assign showcase_candidate_id = showcase_candidate.id | append: ''
+                    if showcase_candidate_id == showcase_requested_id
+                      assign showcase_variant = showcase_candidate
+                      break
+                    endif
+                  endfor
+                endif
+              
+                assign showcase_on_sale = false
+                if showcase_variant.compare_at_price > showcase_variant.price
+                  assign showcase_on_sale = true
+                endif
+              %}
+              <div class="swiper-slide{% if showcase_on_sale %} showcase-on-sale{% endif %}">
+                {% render 'media-card-product',
+                card_product: block.settings.product,
+                custom_title: block.settings.custom_title,
+                custom_image: block.settings.custom_image,
+                variant_id: block.settings.variant_id,
+                hide_price: section.settings.hide_price,
+                hide_atc: section.settings.hide_atc,
+                block: block
+                %}
+              </div>
+            {% elsif block.type == 'collection_card' and block.settings.collection %}
+              <div class="swiper-slide">
+                {%- assign collection_obj = block.settings.collection -%}
+                {%- assign collection_title = block.settings.custom_title | default: collection_obj.title -%}
+                {%- assign collection_image = block.settings.custom_image | default: collection_obj.image -%}
+
+                <div class="product-card">
+                  {% if collection_image != blank %}
+                    <a href="{{ collection_obj.url }}" class="product-card__image-link">
+                      <img
+                        src="{{ collection_image | image_url: width: 600 }}"
+                        alt="{{ collection_title | escape }}"
+                        class="product-card__image"
+                        loading="lazy"
+                        width="600"
+                        height="600"
+                      >
+                    </a>
+                  {% elsif collection_obj.image %}
+                    <a href="{{ collection_obj.url }}" class="product-card__image-link">
+                      <img
+                        src="{{ collection_obj.image | image_url: width: 600 }}"
+                        alt="{{ collection_title | escape }}"
+                        class="product-card__image"
+                        loading="lazy"
+                        width="600"
+                        height="{{ 600 | divided_by: collection_obj.image.aspect_ratio | round }}"
+                      >
+                    </a>
+                  {% endif %}
+
+                  <h3 class="product-card__title">
+                    <a href="{{ collection_obj.url }}">
+                      {{ collection_title  | strip_html | truncatewords: 3, "..." }}
+                    </a>
+                  </h3>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <div class="swiper-button-next swiper-next-{{ section.id }}"></div>
+        <div class="swiper-button-prev swiper-prev-{{ section.id }}"></div>
+        <div class="swiper-pagination swiper-progressbar-{{ section.id }}"></div>
+      </div>
+    {% else %}
+      <div class="grid-products-{{ section.id }}">
+        {% for block in section.blocks %}
+          {% if block.type == 'product_card' and block.settings.product %}
+            {% liquid
+              assign showcase_variant = block.settings.product.selected_or_first_available_variant
+              assign showcase_requested_id = block.settings.variant_id | strip
+            
+              if showcase_requested_id != blank
+                for showcase_candidate in block.settings.product.variants
+                  assign showcase_candidate_id = showcase_candidate.id | append: ''
+                  if showcase_candidate_id == showcase_requested_id
+                    assign showcase_variant = showcase_candidate
+                    break
+                  endif
+                endfor
+              endif
+            
+              assign showcase_on_sale = false
+              if showcase_variant.compare_at_price > showcase_variant.price
+                assign showcase_on_sale = true
+              endif
+            %}
+            <div class="grid-item{% if showcase_on_sale %} showcase-on-sale{% endif %}">
+              {% render 'media-card-product',
+                card_product: block.settings.product,
+                custom_title: block.settings.custom_title,
+                custom_image: block.settings.custom_image,
+                variant_id: block.settings.variant_id,
+                hide_price: section.settings.hide_price,
+                hide_atc: section.settings.hide_atc,
+                block: block
+                %}
+            </div>
+          {% elsif block.type == 'collection_card' and block.settings.collection %}
+            <div class="grid-item">
+              {%- assign collection_obj = block.settings.collection -%}
+              {%- assign collection_title = block.settings.custom_title | default: collection_obj.title -%}
+              {%- assign collection_image = block.settings.custom_image | default: collection_obj.image -%}
+
+              <div class="product-card">
+                {% if collection_image != blank %}
+                  <a href="{{ collection_obj.url }}" class="product-card__image-link">
+                    <img
+                      src="{{ collection_image | image_url: width: 600 }}"
+                      alt="{{ collection_title | escape }}"
+                      class="product-card__image"
+                      loading="lazy"
+                      width="600"
+                      height="600"
+                    >
+                  </a>
+                {% elsif collection_obj.image %}
+                  <a href="{{ collection_obj.url }}" class="product-card__image-link">
+                    <img
+                      src="{{ collection_obj.image | image_url: width: 600 }}"
+                      alt="{{ collection_title | escape }}"
+                      class="product-card__image"
+                      loading="lazy"
+                      width="600"
+                      height="{{ 600 | divided_by: collection_obj.image.aspect_ratio | round }}"
+                    >
+                  </a>
+                {% endif %}
+
+                <h3 class="product-card__title">
+                  <a href="{{ collection_obj.url }}">
+                    {{ collection_title  | strip_html | truncatewords: 3, "..." }}
+                  </a>
+                </h3>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+</div>
+
+{% if section.settings.layout_type == 'slider' %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  if (typeof Swiper === 'undefined') return;
+
+  new Swiper('.swiper-{{ section.id }}', {
+    spaceBetween: 0,
+    loop: false,
+    navigation: {
+      nextEl: '.swiper-next-{{ section.id }}',
+      prevEl: '.swiper-prev-{{ section.id }}',
+    },
+    pagination: {
+      el: '.swiper-progressbar-{{ section.id }}',
+      type: 'progressbar'
+    },
+    breakpoints: {
+      0: { slidesPerView: {{ section.settings.grid_columns_mobile | plus: 0 }} },
+      768: { slidesPerView: {{ section.settings.grid_columns_tablet | plus: 0 }} },
+      1025: { slidesPerView: {{ section.settings.grid_columns_desktop | plus: 0 }} }
+    }
+  });
+});
+</script>
+{% endif %}
+
+<style>
+#Breez{{ section.id }} {
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+  background: {{ section.settings.section_bg_color | default: '#F0F0F0' }};
+}
+
+/* mobile padding */
+@media (max-width: 767px) {
+    #Breez{{ section.id }} span.custom-currency svg {
+    width: 14px !important;
+    height: 14px !important;
+}
+  #Breez{{ section.id }} {
+    padding-top: {{ section.settings.mobile_padding_top }}px;
+    padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+  }
+}
+
+.top-section-heading-{{ section.id }} {
+  width: 100%;
+  text-align: center;
+}
+
+.top-section-heading-{{ section.id }} h2 {
+  margin: 0 0 10px;
+font-size: 4.3rem;
+    line-height: 1.1;
+    font-weight: 400;
+    font-family: HelveticaNeue73ExtendedBold, Helvetica, Arial, sans-serif;
+}
+
+.top-section-description-{{ section.id }} p {
+margin-top: 14px;
+    color: #000;
+    font-size: 2.4rem;
+    line-height: 1.5;
+    letter-spacing: 0.5px;
+    {% if request.locale.iso_code == 'en' %}
+    font-family: HelveticaNeue53ExtendedNormal, Helvetica, Arial, sans-serif;
+    {% endif %}
+}
+
+@media (max-width: 768px) {
+  .top-section-heading-{{ section.id }} h2 {
+    font-size: 2.7rem;
+  }
+
+  .top-section-description-{{ section.id }} p {
+    font-size: 1.6rem;
+  }
+}
+/* Force video to fill its column */
+#section-{{ section.id }} .left-box-image-{{ section.id }} video,
+#section-{{ section.id }} .left-box-image-{{ section.id }} .shopify-video-wrapper,
+#section-{{ section.id }} .left-box-image-{{ section.id }} .shopify-video-wrapper video {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  display: block;
+}
+
+/* If you want it to behave like a cover image */
+#section-{{ section.id }} .left-box-image-{{ section.id }} video {
+  object-fit: cover;
+}
+
+
+/* On small screens: show mobile video, hide desktop video */
+@media (max-width: 768px) {
+  #section-{{ section.id }} .responsive-video-desktop-{{ section.id }} { display: none; }
+  #section-{{ section.id }} .responsive-video-mobile-{{ section.id }} {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* Optional: make video behave like image cover */
+#section-{{ section.id }} video.responsive-video-desktop-{{ section.id }},
+#section-{{ section.id }} video.responsive-video-mobile-{{ section.id }} {
+  object-fit: cover;
+}
+
+/* Default: show desktop image, hide mobile image */
+#section-{{ section.id }} .responsive-img-desktop-{{ section.id }} {
+  display: block;
+  width: 100%;
+}
+
+/* On small screens: show mobile image, hide desktop image */
+@media (max-width: 768px) {
+  #section-{{ section.id }} .responsive-img-mobile-{{ section.id }} {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+}
+
+/* === Two-column layout === */
+#section-{{ section.id }}.two-column-section-{{ section.id }} {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  padding: 0;
+  flex-wrap: wrap;
+  background: #F0F0F0;
+}
+
+#section-{{ section.id }} .left-box-image-{{ section.id }} {
+  flex: 0 0 50%;
+  max-width: 50%;
+}
+
+#section-{{ section.id }} .right-box-content-{{ section.id }} {
+  flex: 0 0 50%;
+  max-width: 50%;
+  text-align: center;
+  padding: 0 40px;
+}
+
+/* === Swap image left/right by setting === */
+#section-{{ section.id }} .left-box-image-{{ section.id }} { order: 1; }
+#section-{{ section.id }} .right-box-content-{{ section.id }} { order: 2; }
+
+#section-{{ section.id }}.image-pos-right .left-box-image-{{ section.id }} { order: 2; }
+#section-{{ section.id }}.image-pos-right .right-box-content-{{ section.id }} { order: 1; }
+
+/* Optional: keep image on top on mobile (no flipping) */
+@media (max-width: 768px) {
+  #section-{{ section.id }} .left-box-image-{{ section.id }} { order: 1 !important; }
+  #section-{{ section.id }} .right-box-content-{{ section.id }} { order: 2 !important; }
+}
+
+/* === Content placement modes === */
+#section-{{ section.id }} .over_content_Data{
+  width: 100%;
+  text-align: center;
+}
+
+/* Overlay mode */
+#section-{{ section.id }}.content-mode-overlay .left-box-image-{{ section.id }}{
+  position: relative;
+}
+#section-{{ section.id }}.content-mode-overlay .over_content_Data{
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Overlay positions */
+#section-{{ section.id }}.content-mode-overlay .over_content_Data.overpos-top{ top: 5%; bottom: auto; }
+#section-{{ section.id }}.content-mode-overlay .over_content_Data.overpos-center{ top: 50%; bottom: auto; transform: translate(-50%, -50%); }
+#section-{{ section.id }}.content-mode-overlay .over_content_Data.overpos-bottom{ bottom: 2%; top: auto; }
+
+/* Below image (not overlay) */
+#section-{{ section.id }}.content-mode-below .over_content_Data{
+  position: static;
+  transform: none;
+  padding: 16px 10px;
+}
+
+/* Before products (right column) */
+#section-{{ section.id }} .content-before-products-{{ section.id }} .over_content_Data{
+  position: static;
+  transform: none;
+  padding: 0 0 16px 0;
+}
+
+/* === Typography (all devices via settings) === */
+#section-{{ section.id }} .section-heading-{{ section.id }} {
+  color: {{ section.settings.heading_color }};
+  font-size: {{ section.settings.heading_font_size_desktop }}rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  line-height: 1.2;
+  font-weight: 300;
+
+  {% if request.locale.iso_code == 'ar' %}
+    font-family: 'Tajawal medium', sans-serif !important;
+  {% else %}
+    font-family: 'Kate Serif', serif !important;
+  {% endif %}
+}
+@media (max-width: 1024px) {
+  #section-{{ section.id }} .section-heading-{{ section.id }} {
+    font-size: {{ section.settings.heading_font_size_tablet }}rem;
+  }
+}
+@media (max-width: 768px) {
+  #section-{{ section.id }} .section-heading-{{ section.id }} {
+    font-size: {{ section.settings.heading_font_size_mobile }}rem;
+  }
+}
+
+#section-{{ section.id }} .section-text-{{ section.id }} p {
+  color: {{ section.settings.text_color }};
+  font-size: {{ section.settings.text_font_size_desktop }}rem;
+  margin-bottom: 1rem;
+  letter-spacing: 2px;
+  line-height: 1.2;
+  font-weight: 300;
+
+  {% if request.locale.iso_code == 'ar' %}
+    font-family: 'Tajawal medium', sans-serif !important;
+  {% else %}
+    font-family: 'MaisonNeueLight' !important;
+  {% endif %}
+}
+@media (max-width: 1024px) {
+  #section-{{ section.id }} .section-text-{{ section.id }} p {
+    font-size: {{ section.settings.text_font_size_tablet }}rem;
+  }
+}
+@media (max-width: 768px) {
+  #section-{{ section.id }} .section-text-{{ section.id }} p {
+    font-size: {{ section.settings.text_font_size_mobile }}rem;
+  }
+}
+#section-{{ section.id }} .quick-add button{
+width: auto;
+    margin: 0 auto;
+    border-radius: 30px;
+    letter-spacing: 0;
+    font-size: 1rem;
+    font-family: 'HelveticaNeue53ExtendedNormal';
+    text-transform: capitalize;
+    display: flex;
+    padding: 10px 14px 6px;
+    gap: 5px;
+}
+#section-{{ section.id }} .card__media .media img {
+    aspect-ratio: unset;}
+#section-{{ section.id }} .price .price-item{
+      font-size: 18px;
+}
+#section-{{ section.id }} .card__information {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding-top: 10px;
+}
+#section-{{ section.id }} .section-button-{{ section.id }} {
+  display: inline-block;
+  padding: 0px 18px;
+  text-decoration: underline;
+  border-radius: 4px;
+  background-color: transparent;
+  color: {{ section.settings.button_color }};
+  text-underline-offset: 4px;
+  text-transform: uppercase;
+  font-size: {{ section.settings.button_font_size_desktop }}rem;
+  {% if request.locale.iso_code == 'ar' %}
+    font-family: 'Tajawal medium', sans-serif !important;
+    text-underline-offset: 8px;
+  {% else %}
+    font-family: 'MaisonNeueLight' !important;
+  {% endif %}
+}
+@media (max-width: 1024px) {
+  #section-{{ section.id }} .section-button-{{ section.id }} {
+    font-size: {{ section.settings.button_font_size_tablet }}rem;
+  }
+}
+@media (max-width: 768px) {
+  #section-{{ section.id }} .section-button-{{ section.id }} {
+    font-size: {{ section.settings.button_font_size_mobile }}rem;
+    letter-spacing: 1px;
+  }
+  #section-{{ section.id }} .price .price-item{
+      font-size: 1.2rem;
+}
+}
+
+#section-{{ section.id }} a.section-button-{{ section.id }}:hover {
+  text-decoration: underline;
+  color: #000;
+}
+
+/* Product title typography */
+#section-{{ section.id }} h3.product-card__title a {
+  color: {{ section.settings.product_title_color }};
+  font-size: {{ section.settings.product_title_font_size_desktop }}rem;
+  text-decoration: none;
+  text-underline-offset: 4px;
+  text-transform: uppercase;
+  line-height: 1.1;
+      overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: inline-block;
+    max-width: 60%;
+
+  {% if request.locale.iso_code == 'ar' %}
+    font-family: 'Tajawal medium', sans-serif !important;
+    text-underline-offset: 8px;
+  {% else %}
+    font-family: 'MaisonNeueLight' !important;
+  {% endif %}
+}
+@media (max-width: 1024px) {
+  #section-{{ section.id }} h3.product-card__title a {
+    font-size: {{ section.settings.product_title_font_size_tablet }}rem;
+  }
+}
+@media (max-width: 768px) {
+  #section-{{ section.id }} h3.product-card__title a {
+    font-size: {{ section.settings.product_title_font_size_mobile }}rem;
+    letter-spacing: 1px;
+  }
+}
+
+/* === Slider styles === */
+{% if section.settings.layout_type == 'slider' %}
+#section-{{ section.id }} .swiper-progressbar-{{ section.id }} { display: none; }
+
+@media (max-width: 767px) {
+  #section-{{ section.id }} .section-text-{{ section.id }} p { margin-bottom: 0; }
+  .swiper-{{ section.id }} { padding-bottom: 30px; }
+
+  #section-{{ section.id }} .swiper-progressbar-{{ section.id }} {
+    display: block;
+    height: 4px;
+    background: #e1e1e1;
+    bottom: 0;
+    top: unset;
+  }
+
+  #section-{{ section.id }} .swiper-progressbar-{{ section.id }} .swiper-pagination-progressbar-fill {
+    background: #000;
+  }
+
+  #section-{{ section.id }} .swiper-next-{{ section.id }},
+  #section-{{ section.id }} .swiper-prev-{{ section.id }} {
+    display: none;
+  }
+}
+
+#section-{{ section.id }} .swiper-{{ section.id }} .product-card__price { margin-bottom: 10px; }
+#section-{{ section.id }} .swiper-{{ section.id }} h3.product-card__title a { font-weight: 600; }
+#section-{{ section.id }} .swiper-{{ section.id }} { width: 100%; margin-top: 30px; }
+#section-{{ section.id }} .swiper-{{ section.id }} .swiper-slide { flex-shrink: 0; box-sizing: border-box; }
+#section-{{ section.id }} .swiper-next-{{ section.id }},
+#section-{{ section.id }} .swiper-prev-{{ section.id }} { color: #000; }
+#section-{{ section.id }} .swiper-next-{{ section.id }}:after,
+#section-{{ section.id }} .swiper-prev-{{ section.id }}:after { font-size: 30px; }
+
+.swiper-{{ section.id }} form.product-card__form button.product-card__add-button {
+  background: #fff;
+  border-radius: 100px;
+  color: #000;
+  border-color: #E1E1E1;
+  padding: 10px 14px;
+  display: inline-flex;
+  justify-content: center;
+  gap: 5px;
+  font-size: .8rem;
+  align-items: center;
+}
+{% endif %}
+
+/* === Grid styles === */
+{% if section.settings.layout_type == 'grid' %}
+#section-{{ section.id }} .grid-products-{{ section.id }} {
+  display: grid;
+  grid-template-columns: repeat({{ section.settings.grid_columns_desktop }}, 1fr);
+  gap: 20px;
+}
+@media (min-width: 768px) {
+#section-{{ section.id }} .grid-products-{{ section.id }} {
+  margin-top: 30px;
+}
+}
+#section-{{ section.id }} .grid-products-{{ section.id }} .grid-item { box-sizing: border-box; }
+
+@media (max-width: 1024px) {
+  #section-{{ section.id }} .grid-products-{{ section.id }} {
+    grid-template-columns: repeat({{ section.settings.grid_columns_tablet }}, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  #section-{{ section.id }} .grid-products-{{ section.id }} {
+    grid-template-columns: repeat({{ section.settings.grid_columns_mobile | plus: 0 }}, 1fr);
+  }
+}
+{% endif %}
+
+/* === Responsive for two-column layout (layout only, no font overrides) === */
+@media (min-width: 768px) {
+  #section-{{ section.id }}.two-column-section-{{ section.id }} {
+    max-width: 94%;
+  }
+  img.product-card__image { width: 70%; margin: 0 auto; }
+  #section-{{ section.id }} .section-heading-{{ section.id }} { margin-bottom: 0; }
+}
+@media (max-width: 768px) {
+  #section-{{ section.id }}.two-column-section-{{ section.id }} {
+    flex-direction: column;
+    padding: 0;
+  }
+  #section-{{ section.id }} .left-box-image-{{ section.id }},
+  #section-{{ section.id }} .right-box-content-{{ section.id }} {
+    flex: 100%;
+    max-width: 100%;
+  }
+  #section-{{ section.id }} .right-box-content-{{ section.id }} {
+    text-align: center;
+    padding: 0 20px;
+  }
+  #section-{{ section.id }} .product-card {
+    padding: 0 2px;
+}
+#Breez{{ section.id }} h3.card__heading.h5 a{
+    font-size: 1.2rem
+}
+}
+
+.rtl_true #section-{{ section.id }} .section-heading-{{ section.id }} { margin-bottom: 15px; }
+#Breez{{ section.id }} h3.card__heading.h5 a{
+      text-align: center
+}
+
+/* Sale price fix only: keep original product-card markup, fonts and layout. */
+#Breez{{ section.id }} .showcase-on-sale .price__sale .price-item--regular,
+#Breez{{ section.id }} .showcase-on-sale .price--on-sale .price-item--regular,
+#Breez{{ section.id }} .showcase-on-sale .product-card__compare-price,
+#Breez{{ section.id }} .showcase-on-sale .price-item--compare-at,
+#Breez{{ section.id }} .showcase-on-sale .compare-at-price,
+#Breez{{ section.id }} .showcase-on-sale .original-price,
+#Breez{{ section.id }} .showcase-on-sale .old-price,
+#Breez{{ section.id }} .showcase-on-sale del,
+#Breez{{ section.id }} .showcase-on-sale s {
+  text-decoration-line: line-through !important;
+  text-decoration-style: solid !important;
+  text-decoration-thickness: 1px !important;
+}
+
+#Breez{{ section.id }} .showcase-on-sale .price-item--sale,
+#Breez{{ section.id }} .showcase-on-sale .product-card__current-price,
+#Breez{{ section.id }} .showcase-on-sale .sale-price {
+  text-decoration: none !important;
+}
+span.price-item.price-item--compare {
+    text-decoration: line-through;
+}
+</style>
+
+{% schema %}
+{
+  "name": "Media + Product Showcase",
+  "settings": [
+  { "type": "textarea", "id": "top_heading", "label": "Top Heading", "default": "Your Top Heading" },
+{ "type": "richtext", "id": "top_description", "label": "Top Description", "default": "<p>Your top description goes here.</p>" },
+    { "type": "image_picker", "id": "left_image", "label": "Image" },
+    { "type": "image_picker", "id": "left_image_mobile", "label": "Image (mobile)" },
+    { "type": "url", "id": "left_image_link", "label": "Left image link" },
+{ "type": "header", "content": "Left Media (Video)" },
+
+{ "type": "video", "id": "left_video", "label": "Video (desktop)" },
+{ "type": "video", "id": "left_video_mobile", "label": "Video (mobile)" },
+{ "type": "image_picker", "id": "left_video_poster", "label": "Video thumbnail (desktop)" },
+{ "type": "image_picker", "id": "left_video_poster_mobile", "label": "Video thumbnail (mobile)" },
+
+{ "type": "text", "id": "left_video_url", "label": "Video URL (desktop mp4) - optional" },
+{ "type": "text", "id": "left_video_url_mobile", "label": "Video URL (mobile mp4) - optional" },
+
+{ "type": "checkbox", "id": "left_video_autoplay", "label": "Autoplay video", "default": true },
+{ "type": "checkbox", "id": "left_video_loop", "label": "Loop video", "default": true },
+{ "type": "checkbox", "id": "left_video_muted", "label": "Muted", "default": true },
+{ "type": "checkbox", "id": "left_video_controls", "label": "Show controls", "default": false },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+{ "type": "checkbox", "id": "show_content_mode", "label": "Show Content", "default": true },
+    {
+      "type": "select",
+      "id": "content_mode",
+      "label": "Content placement",
+      "default": "overlay",
+      "options": [
+        { "value": "overlay", "label": "Overlay on image" },
+        { "value": "below", "label": "Below image (not overlay)" },
+        { "value": "before_products", "label": "Before products (right column)" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "overlay_position",
+      "label": "Overlay position",
+      "default": "bottom",
+      "options": [
+        { "value": "top", "label": "Top" },
+        { "value": "center", "label": "Center" },
+        { "value": "bottom", "label": "Bottom" }
+      ]
+    },
+
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Not just for walking." },
+    { "type": "richtext", "id": "text", "label": "Description", "default": "<p>The Soho Sneaker—made for living life on your own terms.</p>" },
+    { "type": "text", "id": "button_text", "label": "Button text", "default": "Women’s Shoes" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "url", "id": "button_link_eng", "label": "Button link Eng" },
+
+    {
+      "type": "select",
+      "id": "layout_type",
+      "label": "Product layout",
+      "default": "slider",
+      "options": [
+        { "value": "slider", "label": "Slider" },
+        { "value": "grid", "label": "Grid" }
+      ]
+    },
+
+    { "type": "checkbox", "id": "hide_price", "label": "Hide product price", "default": false },
+    { "type": "checkbox", "id": "hide_atc", "label": "Hide Add to Bag button", "default": false },
+
+    { "type": "range", "id": "grid_columns_desktop", "label": "Grid columns (desktop)", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "range", "id": "grid_columns_tablet", "label": "Grid columns (tablet)", "min": 1, "max": 4, "step": 1, "default": 2 },
+
+    {
+      "type": "select",
+      "id": "grid_columns_mobile",
+      "label": "Grid columns (mobile)",
+      "default": "2",
+      "options": [
+        { "value": "1", "label": "1 column" },
+        { "value": "2", "label": "2 columns" }
+      ]
+    },
+
+    { "type": "header", "content": "Typography & Colors" },
+
+    { "type": "color", "id": "heading_color", "label": "Heading color", "default": "#ffffff" },
+    { "type": "range", "id": "heading_font_size_desktop", "label": "Heading font size (Desktop - rem)", "min": 0.8, "max": 6, "step": 0.1, "default": 4.4 },
+    { "type": "range", "id": "heading_font_size_tablet", "label": "Heading font size (Tablet - rem)", "min": 0.8, "max": 6, "step": 0.1, "default": 3.0 },
+    { "type": "range", "id": "heading_font_size_mobile", "label": "Heading font size (Mobile - rem)", "min": 0.8, "max": 6, "step": 0.1, "default": 1.2 },
+
+    { "type": "color", "id": "text_color", "label": "Description text color", "default": "#ffffff" },
+    { "type": "range", "id": "text_font_size_desktop", "label": "Description font size (Desktop - rem)", "min": 0.6, "max": 3, "step": 0.1, "default": 1.7 },
+    { "type": "range", "id": "text_font_size_tablet", "label": "Description font size (Tablet - rem)", "min": 0.6, "max": 3, "step": 0.1, "default": 1.2 },
+    { "type": "range", "id": "text_font_size_mobile", "label": "Description font size (Mobile - rem)", "min": 0.6, "max": 3, "step": 0.1, "default": 0.8 },
+
+    { "type": "color", "id": "button_color", "label": "Button text color", "default": "#ffffff" },
+    { "type": "range", "id": "button_font_size_desktop", "label": "Button font size (Desktop - rem)", "min": 0.6, "max": 2, "step": 0.1, "default": 1.0 },
+    { "type": "range", "id": "button_font_size_tablet", "label": "Button font size (Tablet - rem)", "min": 0.6, "max": 2, "step": 0.1, "default": 0.9 },
+    { "type": "range", "id": "button_font_size_mobile", "label": "Button font size (Mobile - rem)", "min": 0.6, "max": 2, "step": 0.1, "default": 0.7 },
+
+    { "type": "color", "id": "product_title_color", "label": "Product/Collection title color", "default": "#000000" },
+    { "type": "range", "id": "product_title_font_size_desktop", "label": "Product/Collection title font size (Desktop - rem)", "min": 0.6, "max": 3, "step": 0.1, "default": 1.4 },
+    { "type": "range", "id": "product_title_font_size_tablet", "label": "Product/Collection title font size (Tablet - rem)", "min": 0.6, "max": 3, "step": 0.1, "default": 1.1 },
+    { "type": "range", "id": "product_title_font_size_mobile", "label": "Product/Collection title font size (Mobile - rem)", "min": 0.6, "max": 3, "step": 0.1, "default": 0.8 },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top (Desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom (Desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Padding Top (Mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Padding Bottom (Mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+  "type": "product_card",
+  "name": "Product Card",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Select product" },
+    { "type": "text", "id": "custom_title", "label": "Custom product title (optional)" },
+    { "type": "image_picker", "id": "custom_image", "label": "Custom product image (optional)" },
+    { "type": "text", "id": "variant_id", "label": "Variant ID (optional)", "info": "Enter a specific variant ID like 47372523700444 to display that variant on the front end." }
+  ]
+},
+    {
+      "type": "collection_card",
+      "name": "Collection Card",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Select collection" },
+        { "type": "text", "id": "custom_title", "label": "Custom collection title (optional)" },
+        { "type": "image_picker", "id": "custom_image", "label": "Custom collection image (optional)" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Media + Product Showcase", "category": "Custom" }
+  ]
+}
+{% endschema %}

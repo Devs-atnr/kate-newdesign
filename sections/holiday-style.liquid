@@ -1,0 +1,188 @@
+{% schema %}
+
+{
+  "name": "Holiday Style Banner",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "More ways to style\nyour holidays."
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop New Arrivals"
+    },
+
+    {
+      "type": "select",
+      "id": "mobile_alignment",
+      "label": "Mobile Alignment",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ]
+    },
+
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "Holiday Style Banner"
+    }
+  ]
+}
+{% endschema %}
+
+<section
+  class="holiday-section"
+  style="
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  "
+>
+  <div class="holiday-container mobile-{{ section.settings.mobile_alignment }}">
+    <h2
+      class="holiday-title"
+      style="color: {{ section.settings.text_color }};"
+    >
+      {{ section.settings.heading | newline_to_br }}
+    </h2>
+
+    {% if section.settings.button_text != blank %}
+      <a
+        href="{{ section.settings.button_link }}"
+        class="holiday-btn"
+        style="
+          background-color: {{ section.settings.button_bg }};
+          color: {{ section.settings.button_text_color }};
+        "
+      >
+        {{ section.settings.button_text }}
+      </a>
+    {% endif %}
+
+
+  </div>
+</section>
+
+<style>
+  .holiday-container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex ;
+    align-items: flex-end ;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .holiday-title {
+    font-size: 48px;
+    font-weight: 700;
+    margin: 0;
+    font-family: HelveticaNeueLTPro-BdEx;
+    {% if request.locale.iso_code == 'en' %}
+      line-height: 1.1;
+      {% else %}
+        line-height: 1.3;
+        {% endif %}
+  }
+
+  .holiday-btn {
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.3s ease;
+    {% if request.locale.iso_code == 'en' %}
+    padding: 12px 22px 8px;
+    font-family: HelveticaNeueLTPro-BdEx;
+    {% else %}
+      padding: 12px 22px;
+      {% endif %}
+  }
+
+  .holiday-btn:hover {
+    opacity: 0.85;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .holiday-container {
+      flex-direction: column;
+    }
+
+    .mobile-left {
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .mobile-center {
+      align-items: center;
+      text-align: center;
+    }
+
+    .holiday-title {
+      font-size: 36px;
+    }
+
+    .holiday-btn {
+      margin-top: 20px;
+          font-size: 1.2rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .holiday-title {
+      font-size: 28px;
+    }
+  }
+
+
+</style>
+

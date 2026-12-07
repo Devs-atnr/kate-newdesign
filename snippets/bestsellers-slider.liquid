@@ -1,0 +1,128 @@
+{% assign section_id = section.id %}
+<div class="bestseller-slider-wrapper-{{ section_id }}">
+  <h2 class="bestseller-heading-{{ section_id }}">Others also bought</h2>
+  
+  <!-- Swiper Container -->
+  <div class="swiper bestseller-slider-{{ section_id }}">
+    <div class="swiper-wrapper">
+      {% assign bestsellers = collections['bestsellers-1'].products %}
+      {% for product in bestsellers limit: 10 %}
+        {% assign variant = product.selected_or_first_available_variant %}
+        <div class="swiper-slide bestseller-slide">
+          <a href="{{ product.url }}">
+            <img loading="lazy" src="{{ product.featured_image | image_url: width: 400 }}" alt="{{ product.title }}">
+            <p class="bestseller-title">{{ product.title }}</p>
+            <p class="bestseller-price">
+              {% if variant.compare_at_price > variant.price %}
+                <span style="text-decoration: line-through; color: #888;">
+                  {{ variant.compare_at_price | money }}
+                </span>
+                <span style="color: red; font-weight: bold;">
+                  {{ variant.price | money }}
+                </span>
+              {% else %}
+                {{ variant.price | money }}
+              {% endif %}
+            </p>
+          </a>
+          <form method="post" action="/cart/add">
+            <input type="hidden" name="id" value="{{ variant.id }}">
+            <button type="submit" class="button button--secondary" {% unless variant.available %}disabled{% endunless %}>
+              {% if variant.available %}
+                Add to Bag
+              {% else %}
+                Sold Out
+              {% endif %}
+            </button>
+          </form>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Arrows -->
+    <div class="swiper-button-prev bestseller-prev-{{ section_id }}"></div>
+    <div class="swiper-button-next bestseller-next-{{ section_id }}"></div>
+  </div>
+</div>
+
+<!-- Styles -->
+<style>
+.bestseller-heading-{{ section_id }} {
+  font-size: 24px;
+  margin: 10px;
+}
+.bestseller-slide {
+  padding: 10px;
+      flex: 0 0 25%;
+}
+.bestseller-slide img {
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 10px;
+}
+.bestseller-title {
+  font-size: 16px;
+  margin: 5px 0;
+  font-family: 'GaramondMTPro';
+  line-height: 20px;
+  letter-spacing: 0.2px;
+}
+.bestseller-price {
+  font-size: 14px;
+}
+.bestseller-slider-wrapper-{{ section_id }} button.button.button--secondary {
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-family: 'HelveticaLTW05-Roman';
+}
+.bestseller-slider-wrapper-{{ section_id }} button.button.button--secondary:hover {
+  background: transparent !important;
+  color: #000 !important;
+}
+
+/* Swiper arrows */
+.bestseller-slider-wrapper-{{ section_id }} .swiper-button-prev,
+.bestseller-slider-wrapper-{{ section_id }} .swiper-button-next {
+  background: transparent;
+  border: none;
+  top: 40%;
+  transform: translateY(-50%);
+  z-index: 1;
+  cursor: pointer;
+  color: #000;
+}
+.bestseller-slider-wrapper-{{ section_id }} .swiper-button-prev::after,
+.bestseller-slider-wrapper-{{ section_id }} .swiper-button-next::after {
+  font-size: 20px;
+}
+
+@media screen and (max-width: 767px) {
+  .bestseller-heading-{{ section_id }} { font-size: 18px; }
+  .bestseller-title { font-size: 14px; }
+  .bestseller-price { font-size: 13px; }
+}
+.bestseller_mein_Container {
+    width: 100%;
+}
+</style>
+
+<!-- Swiper Init -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  new Swiper(".bestseller-slider-{{ section_id }}", {
+    slidesPerView: 4,
+    spaceBetween: 0,
+    navigation: {
+      nextEl: ".bestseller-next-{{ section_id }}",
+      prevEl: ".bestseller-prev-{{ section_id }}",
+    },
+    breakpoints: {
+      768: { slidesPerView: 2 },
+      480: { slidesPerView: 2.5 }
+    },
+    loop: false,
+    autoplay: false
+  });
+});
+</script>

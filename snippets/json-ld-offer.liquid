@@ -1,0 +1,59 @@
+{% comment %}
+  Offer fragment for one variant.
+  Expects: product, variant, org_id, optional site_url
+  shippingRate: 0 when price >= 500 SAR, else 50
+  hasMerchantReturnPolicy mirrored from Organization (same shared snippet).
+{% endcomment %}
+{%- liquid
+  assign offer_base = site_url | default: shop.url | default: request.origin | replace: 'http://', 'https://'
+  assign offer_price = variant.price | times: 1.0 | divided_by: 100
+  assign ship_rate = 50
+  if offer_price >= 500
+    assign ship_rate = 0
+  endif
+  if variant.available
+    assign offer_availability = 'https://schema.org/InStock'
+  else
+    assign offer_availability = 'https://schema.org/OutOfStock'
+  endif
+  assign offer_url = offer_base | append: product.url | append: '?variant=' | append: variant.id
+  assign price_valid = 'now' | date: '%s' | plus: 31536000 | date: '%Y-%m-%d'
+-%}
+{
+  "@type": "Offer",
+  "url": {{ offer_url | json }},
+  "priceCurrency": {{ shop.currency | json }},
+  "price": {{ offer_price | json }},
+  "priceValidUntil": {{ price_valid | json }},
+  "availability": {{ offer_availability | json }},
+  "itemCondition": "https://schema.org/NewCondition",
+  "seller": { "@id": {{ org_id | json }} },
+  "shippingDetails": {
+    "@type": "OfferShippingDetails",
+    "shippingRate": {
+      "@type": "MonetaryAmount",
+      "value": {{ ship_rate }},
+      "currency": "SAR"
+    },
+    "shippingDestination": {
+      "@type": "DefinedRegion",
+      "addressCountry": "SA"
+    },
+    "deliveryTime": {
+      "@type": "ShippingDeliveryTime",
+      "handlingTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 0,
+        "maxValue": 0,
+        "unitCode": "DAY"
+      },
+      "transitTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 5,
+        "maxValue": 7,
+        "unitCode": "DAY"
+      }
+    }
+  },
+  "hasMerchantReturnPolicy": {% render 'json-ld-return-policy', site_url: offer_base %}
+}

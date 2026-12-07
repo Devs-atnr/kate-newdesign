@@ -1,0 +1,820 @@
+<section id="story-video-rail-{{ section.id }}" class="story-video-rail">
+  <div class="story-video-rail__viewport">
+    <div class="story-video-rail__track" data-active-index="0">
+      {% for block in section.blocks %}
+        <article
+          class="story-video-card {% if forloop.first %}is-active{% endif %}"
+          data-index="{{ forloop.index0 }}"
+          {{ block.shopify_attributes }}
+        >
+          <div class="story-video-card__media">
+            {% if block.settings.poster_image != blank %}
+              {{
+                block.settings.poster_image
+                | image_url: width: 2400
+                | image_tag:
+                  class: 'story-video-card__poster',
+                  loading: 'lazy'
+              }}
+            {% endif %}
+
+            {% if block.settings.trail_image != blank %}
+              {{
+                block.settings.trail_image
+                | image_url: width: 1200
+                | image_tag:
+                  class: 'story-video-card__trail-image',
+                  loading: 'lazy'
+              }}
+            {% elsif block.settings.poster_image != blank %}
+              {{
+                block.settings.poster_image
+                | image_url: width: 1200
+                | image_tag:
+                  class: 'story-video-card__trail-image',
+                  loading: 'lazy'
+              }}
+            {% endif %}
+
+            {% if block.settings.desktop_video != blank %}
+              {{
+                block.settings.desktop_video
+                | video_tag:
+                  autoplay: false,
+                  loop: true,
+                  muted: true,
+                  controls: false,
+                  playsinline: true,
+                  preload: 'metadata',
+                  class: 'story-video-card__video story-video-card__video--desktop'
+              }}
+            {% endif %}
+
+            {% if block.settings.mobile_video != blank %}
+              {{
+                block.settings.mobile_video
+                | video_tag:
+                  autoplay: false,
+                  loop: true,
+                  muted: true,
+                  controls: false,
+                  playsinline: true,
+                  preload: 'metadata',
+                  class: 'story-video-card__video story-video-card__video--mobile'
+              }}
+            {% endif %}
+          </div>
+
+          <button
+            type="button"
+            class="story-video-card__hitbox"
+            aria-label="Open story {{ forloop.index }}"
+          ></button>
+
+          <div class="story-video-card__overlay">
+            <div class="story-video-card__content">
+              {% if block.settings.eyebrow != blank %}
+                <p class="story-video-card__eyebrow">{{ block.settings.eyebrow }}</p>
+              {% endif %}
+
+              {% if block.settings.heading != blank %}
+                <h2 class="story-video-card__heading">{{ block.settings.heading }}</h2>
+              {% endif %}
+
+              {% if block.settings.subheading != blank %}
+                <div class="story-video-card__subheading">{{ block.settings.subheading }}</div>
+              {% endif %}
+
+              <div class="story-video-card__buttons">
+                {% if block.settings.button_label_1 != blank %}
+                  <a href="{{ block.settings.button_link_1 }}" class="story-btn story-btn--primary">
+                    {{ block.settings.button_label_1 }}
+                  </a>
+                {% endif %}
+
+                {% if block.settings.button_label_2 != blank %}
+                  <a href="{{ block.settings.button_link_2 }}" class="story-btn story-btn--secondary">
+                    {{ block.settings.button_label_2 }}
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+
+            <button class="story-video-card__toggle" type="button" aria-label="Play or pause video">
+              <span class="story-video-card__toggle-icon">❚❚</span>
+            </button>
+          </div>
+
+          <div class="story-video-card__label-wrap">
+            <span class="story-video-card__label">{{ block.settings.tab_name }}</span>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+
+{% if request.locale.iso_code == 'ar' %}
+<style>
+.story-video-card__subheading {
+    font-family: unset !important;
+}
+</style>
+{% else %}
+    
+{% endif %}
+
+  <style>
+    #story-video-rail-{{ section.id }} {
+      --desktop-height: {{ section.settings.desktop_height }}px;
+      --mobile-height: {{ section.settings.mobile_height }}px;
+      --desktop-gap: {{ section.settings.desktop_gap }}px;
+      --mobile-gap: {{ section.settings.mobile_gap }}px;
+      --desktop-side-width: {{ section.settings.desktop_side_width }}px;
+      --mobile-side-width: {{ section.settings.mobile_side_width }}px;
+      --desktop-heading-size: {{ section.settings.heading_size }}px;
+      --mobile-heading-size: {{ section.settings.heading_size_mobile }}px;
+      background: {{ section.settings.background }};
+      overflow: hidden;
+      width: 100%;
+      position: relative;
+    }
+
+    #story-video-rail-{{ section.id }} .story-video-rail__viewport {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #story-video-rail-{{ section.id }} .story-video-rail__track {
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      gap: var(--desktop-gap);
+      height: var(--desktop-height);
+      transition: transform .85s cubic-bezier(.22,.61,.36,1);
+      will-change: transform;
+    }
+
+    #story-video-rail-{{ section.id }} .story-video-card {
+      position: relative;
+      flex: 0 0 var(--desktop-side-width);
+      width: var(--desktop-side-width);
+      height: var(--desktop-height);
+      overflow: hidden;
+      background: #111;
+      transition:
+        width .85s cubic-bezier(.22,.61,.36,1),
+        height .85s cubic-bezier(.22,.61,.36,1),
+        flex-basis .85s cubic-bezier(.22,.61,.36,1),
+        transform .85s cubic-bezier(.22,.61,.36,1),
+        opacity .45s ease,
+        filter .45s ease;
+      will-change: width, height, transform, opacity;
+    }
+
+    #story-video-rail-{{ section.id }} .story-video-card.is-active {
+      flex-basis: calc(100vw - (var(--desktop-side-width) * 2) - (var(--desktop-gap) * 2));
+      width: calc(100vw - (var(--desktop-side-width) * 2) - (var(--desktop-gap) * 2));
+      max-width: calc(100vw - (var(--desktop-side-width) * 2) - (var(--desktop-gap) * 2));
+    }
+
+    #story-video-rail-{{ section.id }} .story-video-card__media,
+    #story-video-rail-{{ section.id }} .story-video-card__poster,
+    #story-video-rail-{{ section.id }} .story-video-card__trail-image,
+    #story-video-rail-{{ section.id }} .story-video-card__video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    #story-video-rail-{{ section.id }} .story-video-card__poster,
+    #story-video-rail-{{ section.id }} .story-video-card__trail-image,
+    #story-video-rail-{{ section.id }} .story-video-card__video {
+      object-fit: cover;
+      display: block;
+    }
+
+    #story-video-rail-{{ section.id }} .story-video-card__video,
+    #story-video-rail-{{ section.id }} .story-video-card__poster {
+      opacity: 0;
+      transition: opacity .35s ease;
+      z-index: 1;
+      background: #000;
+    }
+
+    #story-video-rail-{{ section.id }} .story-video-card__trail-image {
+      opacity: 1;
+      transition: opacity .35s ease;
+      z-index: 0;
+    }
+
+    #story-video-rail-{{ section.id }} .story-video-card.is-active .story-video-card__poster,
+    #story-video-rail-{{ section.id }} .story-video-card.is-active .story-video-card__video {
+      opacity: 1;
+      z-index: 1;
+    }
+
+    #story-video-rail-{{ section.id }} .story-video-card.is-active .story-video-card__trail-image {
+      opacity: 0;
+    }
+
+    #story-video-rail-{{ section.id }} .story-video-card__video--mobile {
+      display: none;
+    }
+
+    #story-video-rail-{{ section.id }} .story-video-card__hitbox {
+      position: absolute;
+      inset: 0;
+      z-index: 9;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    #story-video-rail-{{ section.id }} .story-video-card.is-active .story-video-card__hitbox {
+      pointer-events: none;
+    }
+
+    #story-video-rail-{{ section.id }} .story-video-card__overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0 24px 28px;
+      background: linear-gradient(to top, rgba(0,0,0,.44) 0%, rgba(0,0,0,.12) 32%, rgba(0,0,0,0) 58%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .35s ease;
+    }
+
+    #story-video-rail-{{ section.id }} .story-video-card.is-active .story-video-card__overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #story-video-rail-{{ section.id }} .story-video-card__content {
+      max-width: 560px;
+      color: #fff;
+      pointer-events: auto;
+    }
+
+    #story-video-rail-{{ section.id }} .story-video-card__eyebrow {
+      margin: 0 0 8px;
+      color: rgba(255,255,255,.88);
+      font-size: 14px;
+      line-height: 1.2;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    #story-video-rail-{{ section.id }} .story-video-card__heading {
+    margin: 0 0 10px;
+    color: #fff;
+    font-size: var(--desktop-heading-size);
+    line-height: 37px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    font-family: 'HelveticaNeueLTPro-BdEx';
+    }
+
+    #story-video-rail-{{ section.id }} .story-video-card__subheading {
+      margin: 0 0 18px;
+      color: rgba(255,255,255,.95);
+      font-size: 16px;
+      line-height: 22px;
+      letter-spacing: 1px;
+    font-family: HelveticaNeue53ExtendedNormal;
+    }
+
+    #story-video-rail-{{ section.id }} .story-video-card__buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    #story-video-rail-{{ section.id }} .story-btn {
+display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 24px 3px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 400;
+    transition: all .25s ease;
+    font-family: HelveticaNeue53ExtendedNormal;
+    }
+
+    #story-video-rail-{{ section.id }} .story-btn--primary {
+      background: #fff;
+      color: #111;
+      border: 1px solid #fff;
+    }
+
+    #story-video-rail-{{ section.id }} .story-btn--secondary {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,.82);
+    }
+
+    #story-video-rail-{{ section.id }} .story-video-card__toggle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.35);
+      background: rgba(0,0,0,.22);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex: 0 0 auto;
+      pointer-events: auto;
+    }
+
+    #story-video-rail-{{ section.id }} .story-video-card__toggle-icon {
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    #story-video-rail-{{ section.id }} .story-video-card__label-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      transition: opacity .25s ease;
+    }
+
+    #story-video-rail-{{ section.id }} .story-video-card.is-active .story-video-card__label-wrap {
+      opacity: 0;
+    }
+
+    #story-video-rail-{{ section.id }} .story-video-card__label-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.58), rgba(0,0,0,.10) 42%, rgba(0,0,0,.18));
+    }
+
+    #story-video-rail-{{ section.id }} .story-video-card__label {
+          position: absolute;
+    left: 14px;
+    bottom: 26px;
+    z-index: 2;
+    color: #fff;
+    font-size: 12px;
+    line-height: 1.05;
+    font-weight: 700;
+    white-space: pre-line;
+    max-width: 100%;
+    font-family: 'HelveticaNeue53ExtendedNormal';
+    }
+
+    @media screen and (max-width: 989px) {
+      section.story-video-rail {
+    padding: 0px 5px;
+}
+      #story-video-rail-{{ section.id }} .story-video-rail__viewport {
+        overflow: hidden;
+      }
+
+      #story-video-rail-{{ section.id }} .story-video-rail__track {
+        flex-direction: column;
+        gap: var(--mobile-gap);
+        height: auto;
+        transition: transform .85s cubic-bezier(.22,.61,.36,1);
+      }
+
+      #story-video-rail-{{ section.id }} .story-video-card {
+        flex: 0 0 var(--mobile-side-width);
+        width: 100%;
+        height: var(--mobile-side-width);
+      }
+
+      #story-video-rail-{{ section.id }} .story-video-card.is-active {
+        flex-basis: var(--mobile-height);
+        width: 100%;
+        max-width: 100%;
+        height: var(--mobile-height);
+      }
+
+      #story-video-rail-{{ section.id }} .story-video-card__video--desktop {
+        display: none;
+      }
+
+      #story-video-rail-{{ section.id }} .story-video-card__video--mobile {
+        display: block;
+      }
+
+      #story-video-rail-{{ section.id }} .story-video-card__overlay {
+        padding: 0 16px 18px;
+      }
+
+      #story-video-rail-{{ section.id }} .story-video-card__heading {
+        font-size: var(--mobile-heading-size);
+      }
+
+      #story-video-rail-{{ section.id }} .story-video-card__subheading {
+        font-size: 14px;
+        margin-bottom: 14px;
+      }
+
+      #story-video-rail-{{ section.id }} .story-video-card__buttons {
+        gap: 10px;
+      }
+
+      #story-video-rail-{{ section.id }} .story-btn {
+        min-height: 38px;
+        padding: 0 14px;
+        font-size: 13px;
+      }
+
+      #story-video-rail-{{ section.id }} .story-video-card__toggle {
+        width: 38px;
+        height: 38px;
+      }
+
+      #story-video-rail-{{ section.id }} .story-video-card__label {
+        left: 12px;
+        bottom: 30px;
+        font-size: 12px;
+      }
+    }
+  </style>
+
+  <script>
+    (() => {
+      const section = document.getElementById('story-video-rail-{{ section.id }}');
+      if (!section) return;
+
+      const track = section.querySelector('.story-video-rail__track');
+      let cards = Array.from(section.querySelectorAll('.story-video-card'));
+      let activeIndex = 0;
+
+      function isMobile() {
+        return window.matchMedia('(max-width: 989px)').matches;
+      }
+
+      function getSideSize() {
+        const styles = getComputedStyle(section);
+        return parseFloat(
+          styles.getPropertyValue(
+            isMobile() ? '--mobile-side-width' : '--desktop-side-width'
+          )
+        );
+      }
+
+      function getGap() {
+        const styles = getComputedStyle(section);
+        return parseFloat(
+          styles.getPropertyValue(
+            isMobile() ? '--mobile-gap' : '--desktop-gap'
+          )
+        );
+      }
+
+      function getActiveSize() {
+        const styles = getComputedStyle(section);
+
+        if (isMobile()) {
+          return parseFloat(styles.getPropertyValue('--mobile-height'));
+        }
+
+        const sideWidth = parseFloat(styles.getPropertyValue('--desktop-side-width'));
+        const gap = parseFloat(styles.getPropertyValue('--desktop-gap'));
+        return window.innerWidth - (sideWidth * 2) - (gap * 2);
+      }
+
+      function getVideoForCard(card) {
+        if (!card) return null;
+
+        if (isMobile()) {
+          return card.querySelector('.story-video-card__video--mobile') || card.querySelector('.story-video-card__video--desktop');
+        }
+
+        return card.querySelector('.story-video-card__video--desktop') || card.querySelector('.story-video-card__video--mobile');
+      }
+
+      function pauseAllVideos(reset = false) {
+        cards.forEach((card) => {
+          card.querySelectorAll('video').forEach((video) => {
+            try {
+              video.pause();
+              if (reset) video.currentTime = 0;
+            } catch (e) {}
+          });
+
+          const icon = card.querySelector('.story-video-card__toggle-icon');
+          if (icon) icon.textContent = '▶';
+        });
+      }
+
+      function playCard(card) {
+        pauseAllVideos(false);
+        const video = getVideoForCard(card);
+        if (!video) return;
+
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise.catch(() => {});
+        }
+
+        const icon = card.querySelector('.story-video-card__toggle-icon');
+        if (icon) icon.textContent = '❚❚';
+      }
+
+      function refreshCardState() {
+        cards.forEach((card, index) => {
+          card.classList.toggle('is-active', index === activeIndex);
+        });
+      }
+
+      function positionTrack() {
+        const gap = getGap();
+        const sideSize = getSideSize();
+        const activeSize = getActiveSize();
+
+        cards.forEach((card, index) => {
+          if (isMobile()) {
+            card.style.width = '100%';
+            card.style.flexBasis = index === activeIndex ? `${activeSize}px` : `${sideSize}px`;
+            card.style.height = index === activeIndex ? `${activeSize}px` : `${sideSize}px`;
+          } else {
+            if (index === activeIndex) {
+              card.style.flexBasis = `${activeSize}px`;
+              card.style.width = `${activeSize}px`;
+              card.style.height = '';
+            } else {
+              card.style.flexBasis = `${sideSize}px`;
+              card.style.width = `${sideSize}px`;
+              card.style.height = '';
+            }
+          }
+        });
+
+        let offset = 0;
+
+        for (let i = 0; i < activeIndex; i++) {
+          offset += (i === activeIndex ? activeSize : sideSize) + gap;
+        }
+
+        if (isMobile()) {
+          track.style.transform = `translate3d(0, 0, 0)`;
+        } else {
+          track.style.transform = `translate3d(0, 0, 0)`;
+        }
+      }
+
+      function activate(index, shouldPlay = true) {
+        if (index < 0 || index >= cards.length) return;
+        activeIndex = index;
+        refreshCardState();
+        positionTrack();
+
+        if (shouldPlay) {
+          const activeCard = cards[activeIndex];
+          setTimeout(() => {
+            playCard(activeCard);
+          }, 160);
+        }
+      }
+
+      function bindEvents() {
+        cards.forEach((card, index) => {
+          const hitbox = card.querySelector('.story-video-card__hitbox');
+          const toggle = card.querySelector('.story-video-card__toggle');
+
+          if (hitbox) {
+            hitbox.addEventListener('click', () => {
+              activate(index, true);
+            });
+          }
+
+          if (toggle) {
+            toggle.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const cardVideo = getVideoForCard(card);
+
+              if (!card.classList.contains('is-active')) {
+                activate(index, false);
+                setTimeout(() => {
+                  playCard(card);
+                }, 120);
+                return;
+              }
+
+              if (!cardVideo) return;
+
+              if (cardVideo.paused) {
+                playCard(card);
+              } else {
+                try {
+                  cardVideo.pause();
+                } catch (err) {}
+
+                const icon = card.querySelector('.story-video-card__toggle-icon');
+                if (icon) icon.textContent = '▶';
+              }
+            });
+          }
+        });
+      }
+
+      bindEvents();
+
+      window.addEventListener('resize', () => {
+        positionTrack();
+      });
+
+      refreshCardState();
+      positionTrack();
+
+      if (cards[0]) {
+        setTimeout(() => {
+          playCard(cards[0]);
+        }, 250);
+      }
+    })();
+  </script>
+
+  {% schema %}
+  {
+    "name": "Story video rail",
+    "settings": [
+      {
+        "type": "color",
+        "id": "background",
+        "label": "Background",
+        "default": "#ffffff"
+      },
+      {
+        "type": "range",
+        "id": "desktop_height",
+        "min": 500,
+        "max": 950,
+        "step": 10,
+        "unit": "px",
+        "label": "Desktop height",
+        "default": 720
+      },
+      {
+        "type": "range",
+        "id": "mobile_height",
+        "min": 360,
+        "max": 850,
+        "step": 10,
+        "unit": "px",
+        "label": "Mobile active height",
+        "default": 560
+      },
+      {
+        "type": "range",
+        "id": "desktop_side_width",
+        "min": 100,
+        "max": 260,
+        "step": 10,
+        "unit": "px",
+        "label": "Desktop side strip width",
+        "default": 150
+      },
+      {
+        "type": "range",
+        "id": "mobile_side_width",
+        "min": 60,
+        "max": 140,
+        "step": 5,
+        "unit": "px",
+        "label": "Mobile inactive strip height",
+        "default": 80
+      },
+      {
+        "type": "range",
+        "id": "desktop_gap",
+        "min": 0,
+        "max": 30,
+        "step": 2,
+        "unit": "px",
+        "label": "Desktop gap",
+        "default": 6
+      },
+      {
+        "type": "range",
+        "id": "mobile_gap",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "label": "Mobile gap",
+        "default": 4
+      },
+      {
+        "type": "range",
+        "id": "heading_size",
+        "min": 22,
+        "max": 72,
+        "step": 2,
+        "unit": "px",
+        "label": "Desktop heading size",
+        "default": 34
+      },
+      {
+        "type": "range",
+        "id": "heading_size_mobile",
+        "min": 18,
+        "max": 42,
+        "step": 2,
+        "unit": "px",
+        "label": "Mobile heading size",
+        "default": 24
+      }
+    ],
+    "blocks": [
+      {
+        "type": "slide",
+        "name": "Slide",
+        "settings": [
+          {
+            "type": "video",
+            "id": "desktop_video",
+            "label": "Desktop video"
+          },
+          {
+            "type": "video",
+            "id": "mobile_video",
+            "label": "Mobile video"
+          },
+          {
+            "type": "image_picker",
+            "id": "poster_image",
+            "label": "Poster / active fallback image"
+          },
+          {
+            "type": "image_picker",
+            "id": "trail_image",
+            "label": "Trail image for inactive slide"
+          },
+          {
+            "type": "text",
+            "id": "eyebrow",
+            "label": "Eyebrow",
+            "default": "Explore Your Story"
+          },
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "Heading",
+            "default": "Explore Your Story"
+          },
+          {
+            "type": "text",
+            "id": "subheading",
+            "label": "Subheading",
+            "default": "Featuring your campaign story."
+          },
+          {
+            "type": "text",
+            "id": "tab_name",
+            "label": "Side strip label",
+            "default": "Story\nOne"
+          },
+          {
+            "type": "text",
+            "id": "button_label_1",
+            "label": "Primary button label",
+            "default": "Shop now"
+          },
+          {
+            "type": "url",
+            "id": "button_link_1",
+            "label": "Primary button link"
+          },
+          {
+            "type": "text",
+            "id": "button_label_2",
+            "label": "Secondary button label",
+            "default": "Discover more"
+          },
+          {
+            "type": "url",
+            "id": "button_link_2",
+            "label": "Secondary button link"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Story video rail",
+        "blocks": [
+          { "type": "slide" },
+          { "type": "slide" },
+          { "type": "slide" }
+        ]
+      }
+    ]
+  }
+  {% endschema %}
+</section>

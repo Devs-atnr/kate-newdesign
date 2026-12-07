@@ -1,0 +1,680 @@
+<div role="main" id="maincontent-customizer">
+<section class="customization-landing customization-landing--hero">
+<div class="customization-landing__inner">
+<h1 class="customization-title" aria-level="2">Women’s Bags</h1>
+<p class="customization-subtitle">Choose a style, add embellishments—and don’t forget to top it all off with a monogram. <br class="hidden-xs">It only takes an extra 2 to 3 days to ship.</p>
+</div>
+</section>
+<section class="customization-landing">
+<div class="customization-landing__inner">
+<ul class="customization-grid">
+
+  {% for product in collections['coach-create-customization'].products %}
+  
+  {% if product.metafields.custom.coach_creative_stock == true or product.metafields.custom.coach_creative_stock == "True" %}
+    
+    {% assign custom_image = '' %}
+    {% assign p_handle = product.handle | downcase %}
+    
+    {% case p_handle %}
+      
+      {% when 'test-brooklyn-shoulder-bag-39-not-for-sale' %}
+        {% assign custom_image = 'https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CZ2-BROOKLYNSHOULDERBAG39-SALPA-WHITE_c9e80afb-b90b-4478-8eee-23ff639e7b75.jpg?v=1763898231' %}
+      
+      {% when 'chain-tabby-shoulder-bag-30-cy920' %}
+        {% assign custom_image = 'customizer-CC_Salpa_ChainTabby30_WHT.jpg' | asset_url %}
+      
+      {% when 'chain-tabby-shoulder-bag-cy919' %}
+        {% assign custom_image = 'customizer-CC_Salpa_ChainTabby30_WHT.jpg' | asset_url %}
+      
+      {% when 'essential-card-holder-wallet-cz111' %}
+        {% assign custom_image = 'customizer-CC_Salpa_EssentialCardHolderWallet_WHT.jpg' | asset_url %}
+      
+      {% when 'essential-card-holder-wallet-in-signature-canvas-can48' %}
+        {% assign custom_image = 'customizer-CC_Salpa_EssentialCardHolderWallet_WHT.jpg' | asset_url %}
+      
+      {% when 'juliet-shoulder-bag-cr981' or 'juliet-shoulder-bag-38-cy817' or 'juliet-shoulder-bag-38-in-signature-canvas-cam28' or 'cu201' or 'juliet-shoulder-bag' %}
+        {% assign custom_image = 'https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Salpa_JulietShoulder38_WHT_fcb45e3a-9ec7-43c2-81ac-f8185a9de161.jpg' %}
+
+      {% when 'gramercy-tote-cam00' %}
+        {% assign custom_image = 'https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Salpa_GramercyTote_WHT.jpg?v=1777476368' %}
+
+      {% comment %} --- THE NEW MILA CROSSBODY BAG IS ADDED HERE --- {% endcomment %}
+      {% when 'mila-crossbody-bag-with-signature-canvas-cao01' %}
+        {% assign custom_image = 'https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Salpa_EssentialCrossbody_WHT_429e3b9b-84dc-4315-9fd8-e35b61f99848.jpg?v=1777476307' %}
+
+      {% when 'soft-empire-carryall-bag-40-cw616' %}
+        {% assign custom_image = 'https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Salpa_Soft_Empire_Carryall_40.jpg' %}
+
+      {% when 'soft-empire-carryall-bag-48-cw617' %}
+        {% assign custom_image = 'customizer-CC_Salpa_SoftEmpireCarryall48_WHT.jpg' | asset_url %}
+
+      {% when 'evie-long-wallet-with-chain-cw586' %}
+        {% assign custom_image = 'customizer-CC_Salpa_Mila_Long_Flap_Wallet.jpg' | asset_url %}
+        
+      {% when 'evie-long-wallet-with-chain-in-signature-canvas-cz482' %}
+        {% assign custom_image = 'customizer-CC_Salpa_EvieLongWalletChain_WHT.jpg' | asset_url %}
+
+      {% when 'brooklyn-shoulder-bag-28-cu068' %}
+        {% assign custom_image = 'https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Salpa_BrooklynShoulderBag28_2.jpg' %}
+
+      {% when 'brooklyn-shoulder-bag-28-in-loved-leather-cbh44' %}
+        {% assign custom_image = 'https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Salpa_BrooklynShoulderBag28_2.jpg' %}
+
+      {% when 'brooklyn-shoulder-bag-39-cu044' %}
+        {% assign custom_image = 'customizer-CC_Salpa_Brooklyn_Shoulder_Bag_39.jpg' | asset_url %}
+
+      {% when 'brooklyn-shoulder-bag-39-in-loved-leather-cbh42' %}
+        {% assign custom_image = 'customizer-CC_Salpa_Brooklyn_Shoulder_Bag_39.jpg' | asset_url %}
+
+      {% when 'bandit-card-case-ch825' %}
+        {% assign custom_image = 'customizer-CC_Salpa_Bandit_Card_Case_WHT.jpg' | asset_url %}
+
+      {% when 'cj842' %}
+        {% assign custom_image = 'customizer-CC_Salpa_Hobo_Crossbody.jpg' | asset_url %}
+
+
+      {% when 'ch735' %}
+        {% assign custom_image = 'customizer-CC_Salpa_Tabby_Shoulder_Bag26_WHT.jpg' | asset_url %}
+
+      {% when 'tabby-shoulder-bag-26-cw631' %}
+        {% assign custom_image = 'customizer-CC_Salpa_Tabby_Shoulder_Bag26_WHT.jpg' | asset_url %}
+
+
+
+
+      {% when 'swing-zip-cm565' %}
+        {% assign custom_image = 'https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Salpa_Swing_Zip_WHT.jpg?v=1765097655' %}
+
+      {% when 'swing-zip-in-signature-canvas-cm580' %}
+        {% assign custom_image = 'customizer-CC_Salpa_Swing_Zip_WHT.jpg' | asset_url %}
+
+      {% when 'swing-zip-bag-cao34' %}
+        {% assign custom_image = 'customizer-CC_Salpa_Swing_Zip_WHT.jpg' | asset_url %}
+
+      {% when 'mila-small-flap-wallet-cao13' %}
+        {% assign custom_image = 'customizer-CC_Salpa_MilaSoftFlapWallet_WHT.jpg' | asset_url %}
+
+      {% when 'mila-small-flap-wallet-in-colorblock-cao14' %}
+        {% assign custom_image = 'customizer-CC_Salpa_MilaSoftFlapWallet_WHT.jpg' | asset_url %}
+
+      {% when 'mila-small-flap-wallet-in-signature-canvas-cat56' %}
+        {% assign custom_image = 'customizer-CC_Salpa_MilaSoftFlapWallet_WHT.jpg' | asset_url %}
+
+      {% when 'soft-empire-carryall-bag-28-cam05' %}
+        {% assign custom_image = 'https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Salpa_Soft_Empire_Carryall_40.jpg' %}
+
+      {% when 'soft-empire-carryall-bag-28-in-loved-leather-cbh46' %}
+        {% assign custom_image = 'customizer-CC_Salpa_SoftEmpireCarryall28.jpg' | asset_url %}
+
+      {% when 'curve-zip-bag-caf11' %}
+        {% assign custom_image = 'customizer-CC_Salpa_CurveZipBag_WHT.jpg' | asset_url %}
+
+      {% when 'swing-zip-bag-20-cam45' %}
+        {% assign custom_image = 'https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Salpa_Swing_Zip_WHT.jpg?v=1765097655' %}
+
+      {% when 'swing-zip-bag-20-can31' %}
+        {% assign custom_image = 'https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Salpa_Swing_Zip_WHT.jpg?v=1765097655' %}
+
+      {% when 'waverly-bag-ccc36' %}
+        {% assign custom_image = 'customizer-CC_Salpa_WaverlyBag_WHT.jpg' | asset_url %}
+
+      {% when 'bleecker-bucket-bag-ccc23' %}
+        {% assign custom_image = 'customizer-CC_Salpa_BleeckerBucketBag_WHT.jpg' | asset_url %}
+
+      {% when 'ridgewood-backpack-ccb81' %}
+        {% assign custom_image = 'customizer-CC_Salpa_Ridgewood_Backpack.jpg' | asset_url %}
+      {% when 'tabby-shoulder-bag-26-ch857' %}
+        {% assign custom_image = 'customizer-CC_Salpa_Tabby_Shoulder_Bag26_WHT.jpg' | asset_url %}
+      {% when 'tabby-shoulder-bag-26-in-signature-canvas-ci032' %}
+        {% assign custom_image = 'customizer-CC_Salpa_Tabby_Shoulder_Bag26_WHT.jpg' | asset_url %}  
+      {% when 'tabby-shoulder-bag-26-ccx04' %}
+        {% assign custom_image = 'customizer-CC_Salpa_Tabby_Shoulder_Bag26_WHT.jpg' | asset_url %}
+      {% else %}
+        {% assign custom_image = product.featured_image | img_url: '800x' %}
+        
+    {% endcase %}
+
+    <li class="customization-grid__item">
+      <a class="customization-start customization-start--validated" href="{{ product.url }}?pb=0&amp;pc=1">
+        <div class="customization-start__image">
+          <img alt="{{ product.title | escape }}" src="{{ custom_image }}">
+        </div>
+        <div class="customization-start__name">
+          <span>{{ product.title }}</span>
+        </div>
+      </a>
+    </li>
+
+  {% endif %}
+{% endfor %}
+
+</ul>
+</div>
+</section>
+</div>
+{% comment %} 
+{% assign product = all_products['test-brooklyn-shoulder-bag-39-not-for-sale'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<!-- DEMO (keep exactly like your example) -->
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/test-brooklyn-shoulder-bag-39-not-for-sale?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="BROOKLYN SHOULDER BAG 29" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CZ2-BROOKLYNSHOULDERBAG39-SALPA-WHITE_c9e80afb-b90b-4478-8eee-23ff639e7b75.jpg?v=1763898231"></div>
+<div class="customization-start__name"><span>BROOKLYN SHOULDER BAG 39</span></div>
+</a></li>
+{% endif %}
+
+<!-- CHAIN TABBY SHOULDER BAG 30 — CY920 -->
+<!-- CHAIN TABBY SHOULDER BAG 30 — CY920 -->
+{% assign product = all_products['chain-tabby-shoulder-bag-30-cy920'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/chain-tabby-shoulder-bag-30-cy920?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="CHAIN TABBY SHOULDER BAG 30" src="{{ 'customizer-CC_Salpa_ChainTabby30_WHT.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>CHAIN TABBY SHOULDER BAG 30</span></div>
+</a></li>
+{% endif %}
+
+<!-- CHAIN TABBY SHOULDER BAG — CY919 -->
+{% assign product = all_products['chain-tabby-shoulder-bag-cy919'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/chain-tabby-shoulder-bag-cy919?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="CHAIN TABBY SHOULDER BAG" src="{{ 'customizer-CC_Salpa_ChainTabby30_WHT.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>CHAIN TABBY SHOULDER BAG</span></div>
+</a></li>
+{% endif %}
+
+<!-- ESSENTIAL CARD HOLDER WALLET — CZ111 -->
+{% assign product = all_products['essential-card-holder-wallet-cz111'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/essential-card-holder-wallet-cz111?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="ESSENTIAL CARD HOLDER WALLET" src="{{ 'customizer-CC_Salpa_EssentialCardHolderWallet_WHT.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>ESSENTIAL CARD HOLDER WALLET</span></div>
+</a></li>
+{% endif %}
+
+
+<!-- ESSENTIAL CARD HOLDER WALLET — CAN48 -->
+{% assign product = all_products['essential-card-holder-wallet-in-signature-canvas-can48'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/essential-card-holder-wallet-in-signature-canvas-can48?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="ESSENTIAL CARD HOLDER WALLET" src="{{ 'customizer-CC_Salpa_EssentialCardHolderWallet_WHT.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>ESSENTIAL CARD HOLDER WALLET</span></div>
+</a></li>
+{% endif %}
+
+<!-- JULIET SHOULDER BAG 38 — CY817 -->
+{% assign product = all_products['juliet-shoulder-bag-38-cy817'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/juliet-shoulder-bag-38-cy817?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="JULIET SHOULDER BAG 38" src="{{ 'customizer-CC_Salpa_JulietShoulder38_WHT.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>JULIET SHOULDER BAG 38</span></div>
+</a></li>
+{% endif %}
+
+<!-- JULIET SHOULDER BAG 38 — CAM28 -->
+{% assign product = all_products['juliet-shoulder-bag-38-in-signature-canvas-cam28'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CAM28?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="JULIET SHOULDER BAG 38" src="{{ 'customizer-CC_Salpa_JulietShoulder38_WHT.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>JULIET SHOULDER BAG 38</span></div>
+</a></li>
+{% endif %}
+
+<!-- JULIET SHOULDER BAG 38 — CU201 -->
+ {% assign product = all_products['CU201'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CU201?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="JULIET SHOULDER BAG 38" src="{{ 'customizer-CC_Salpa_JulietShoulder38_WHT.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>JULIET SHOULDER BAG 38</span></div>
+</a></li>
+{% endif %} 
+
+<!-- SOFT EMPIRE CARRYALL 40 — CW616 -->
+{% assign product = all_products['soft-empire-carryall-bag-40-cw616'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CW616?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="SOFT EMPIRE CARRYALL 40" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Salpa_Soft_Empire_Carryall_40.jpg"></div>
+<div class="customization-start__name"><span>SOFT EMPIRE CARRYALL 40</span></div>
+</a></li>
+{% endif %}
+
+<!-- SOFT EMPIRE CARRYALL 48 — CW617 -->
+{% assign product = all_products['soft-empire-carryall-bag-48-cw617'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CW617?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="SOFT EMPIRE CARRYALL 48" src="{{ 'customizer-CC_Salpa_SoftEmpireCarryall48_WHT.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>SOFT EMPIRE CARRYALL 48</span></div>
+</a></li>
+{% endif %}
+
+<!-- ESSENTIAL LONG WALLET ON CHAIN — CW586 -->
+{% assign product = all_products['evie-long-wallet-with-chain-cw586'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CW586?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="ESSENTIAL LONG WALLET ON CHAIN" src="{{ 'customizer-CC_Salpa_Mila_Long_Flap_Wallet.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>ESSENTIAL LONG WALLET ON CHAIN</span></div>
+</a></li>
+{% endif %}
+
+<!-- EVIE LONG WALLET WITH CHAIN — CW586 -->
+{% assign product = all_products['evie-long-wallet-with-chain-cw586'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CW586?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="EVIE LONG WALLET WITH CHAIN" src="{{ 'customizer-CC_Salpa_EvieLongWalletChain_WHT.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>EVIE LONG WALLET WITH CHAIN</span></div>
+</a></li>
+{% endif %}
+
+ <!-- EVIE LONG WALLET WITH CHAIN — CZ482 -->
+{% assign product = all_products['evie-long-wallet-with-chain-in-signature-canvas-cz482'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CZ482?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="EVIE LONG WALLET WITH CHAIN" src="{{ 'customizer-CC_Salpa_EvieLongWalletChain_WHT.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>EVIE LONG WALLET WITH CHAIN</span></div>
+</a></li>
+{% endif %} 
+
+<!-- BROOKLYN SHOULDER BAG 28 — CU068 -->
+{% assign product = all_products['brooklyn-shoulder-bag-28-cu068'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CU068?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="BROOKLYN SHOULDER BAG 28" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Salpa_BrooklynShoulderBag28_2.jpg"></div>
+<div class="customization-start__name"><span>BROOKLYN SHOULDER BAG 28</span></div>
+</a></li>
+{% endif %}
+
+<!-- BROOKLYN SHOULDER BAG 28 — CBH44 -->
+{% assign product = all_products['brooklyn-shoulder-bag-28-in-loved-leather-cbh44'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CBH44?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="BROOKLYN SHOULDER BAG 28" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Salpa_BrooklynShoulderBag28_2.jpg"></div>
+<div class="customization-start__name"><span>BROOKLYN SHOULDER BAG 28</span></div>
+</a></li>
+{% endif %}
+
+<!-- BROOKLYN SHOULDER BAG 39 — CU044 -->
+{% assign product = all_products['brooklyn-shoulder-bag-39-cu044'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CU044?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="BROOKLYN SHOULDER BAG 39" src="{{ 'customizer-CC_Salpa_Brooklyn_Shoulder_Bag_39.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>BROOKLYN SHOULDER BAG 39</span></div>
+</a></li>
+{% endif %}
+
+<!-- BROOKLYN SHOULDER BAG 39 — CBH42 -->
+{% assign product = all_products['brooklyn-shoulder-bag-39-in-loved-leather-cbh42'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CBH42?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="BROOKLYN SHOULDER BAG 39" src="{{ 'customizer-CC_Salpa_Brooklyn_Shoulder_Bag_39.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>BROOKLYN SHOULDER BAG 39</span></div>
+</a></li>
+{% endif %}
+
+ <!-- Bandit Card Case — CH825 -->
+{% assign product = all_products['bandit-card-case-ch825'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CH825?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="BANDIT CARD CASE" src="{{ 'customizer-CC_Salpa_Bandit_Card_Case_WHT.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>Bandit Card Case</span></div>
+</a></li>
+{% endif %} 
+
+ <!-- Hobo Crossbody — CJ842 -->
+{% assign product = all_products['CJ842'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CJ842?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="HOBO CROSSBODY" src="{{ 'customizer-CC_Salpa_Hobo_Crossbody.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>Hobo Crossbody</span></div>
+</a></li>
+{% endif %} 
+
+<!-- Tabby Shoulder Bag 26 Refresh — CH857 -->
+{% assign product = all_products['tabby-shoulder-bag-26-ch857'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CH857?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="TABBY SHOULDER BAG 26 REFRESH" src="{{ 'customizer-CC_Salpa_Tabby_Shoulder_Bag26_WHT.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>Tabby Shoulder Bag 26 Refresh</span></div>
+</a></li>
+{% endif %}
+
+ <!-- Tabby Shoulder Bag 26 Refresh — CH735 -->
+{% assign product = all_products['ch735'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/ch735?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="TABBY SHOULDER BAG 26 REFRESH" src="{{ 'customizer-CC_Salpa_Tabby_Shoulder_Bag26_WHT.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>Tabby Shoulder Bag 26 Refresh</span></div>
+</a></li>
+{% endif %} 
+
+<!-- Tabby Shoulder Bag 26 Refresh — CW631 -->
+{% assign product = all_products['tabby-shoulder-bag-26-cw631'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CW631?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="TABBY SHOULDER BAG 26 REFRESH" src="{{ 'customizer-CC_Salpa_Tabby_Shoulder_Bag26_WHT.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>Tabby Shoulder Bag 26 Refresh</span></div>
+</a></li>
+{% endif %}
+
+<!-- Tabby Shoulder Bag 26 Refresh — CI032 -->
+{% assign product = all_products['tabby-shoulder-bag-26-in-signature-canvas-ci032'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CI032?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="TABBY SHOULDER BAG 26 REFRESH" src="{{ 'customizer-CC_Salpa_Tabby_Shoulder_Bag26_WHT.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>Tabby Shoulder Bag 26 Refresh</span></div>
+</a></li>
+{% endif %}
+
+<!-- Tabby Shoulder Bag 26 Refresh — CCX04 -->
+{% assign product = all_products['tabby-shoulder-bag-26-ccx04'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CCX04?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="TABBY SHOULDER BAG 26 REFRESH" src="{{ 'customizer-CC_Salpa_Tabby_Shoulder_Bag26_WHT.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>Tabby Shoulder Bag 26 Refresh</span></div>
+</a></li>
+{% endif %}
+
+<!-- Swing Zip — CM565 -->
+{% assign product = all_products['swing-zip-cm565'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CM565?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="SWING ZIP" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Salpa_Swing_Zip_WHT.jpg?v=1765097655"></div>
+<div class="customization-start__name"><span>Swing Zip</span></div>
+</a></li>
+{% endif %}
+
+<!-- Swing Zip — CM580 -->
+{% assign product = all_products['swing-zip-in-signature-canvas-cm580'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CM580?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="SWING ZIP" src="{{ 'customizer-CC_Salpa_Swing_Zip_WHT.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>Swing Zip</span></div>
+</a></li>
+{% endif %}
+
+<!-- Swing Zip — CAO34 -->
+{% assign product = all_products['swing-zip-bag-cao34'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CAO34?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="SWING ZIP" src="{{ 'customizer-CC_Salpa_Swing_Zip_WHT.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>Swing Zip</span></div>
+</a></li>
+{% endif %}
+
+<!-- Mila Small Flap Wallet — CAO13 -->
+{% assign product = all_products['mila-small-flap-wallet-cao13'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CAO13?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="MILA SMALL FLAP WALLET" src="{{ 'customizer-CC_Salpa_MilaSoftFlapWallet_WHT.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>Mila Small Flap Wallet</span></div>
+</a></li>
+{% endif %}
+
+<!-- Mila Small Flap Wallet — CAO14 -->
+{% assign product = all_products['mila-small-flap-wallet-in-colorblock-cao14'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CAO14?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="MILA SMALL FLAP WALLET" src="{{ 'customizer-CC_Salpa_MilaSoftFlapWallet_WHT.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>Mila Small Flap Wallet</span></div>
+</a></li>
+{% endif %}
+
+<!-- Mila Small Flap Wallet — CAT56 -->
+{% assign product = all_products['mila-small-flap-wallet-in-signature-canvas-cat56'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CAT56?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="MILA SMALL FLAP WALLET" src="{{ 'customizer-CC_Salpa_MilaSoftFlapWallet_WHT.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>Mila Small Flap Wallet</span></div>
+</a></li>
+{% endif %}
+
+<!-- Soft Empire Carryall 28 — CAM05 -->
+{% assign product = all_products['soft-empire-carryall-bag-28-cam05'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CAM05?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="SOFT EMPIRE CARRYALL 28" src="{{ 'customizer-CC_Salpa_SoftEmpireCarryall28.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>Soft Empire Carryall 28</span></div>
+</a></li>
+{% endif %}
+
+<!-- Soft Empire Carryall 28 — CBH46 -->
+{% assign product = all_products['soft-empire-carryall-bag-28-in-loved-leather-cbh46'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CBH46?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="SOFT EMPIRE CARRYALL 28" src="{{ 'customizer-CC_Salpa_SoftEmpireCarryall28.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>Soft Empire Carryall 28</span></div>
+</a></li>
+{% endif %}
+
+
+<!-- Curve Zip Bag — CAF11 -->
+{% assign product = all_products['curve-zip-bag-caf11'] %}
+{% comment %} {% if product.metafields.custom.coach_creative_stock == true %} {% endcomment %}
+  {% if product.metafields.custom.coach_creative_stock == true or product.metafields.custom.coach_creative_stock == "True" %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CAF11?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="CURVE ZIP BAG" src="{{ 'customizer-CC_Salpa_CurveZipBag_WHT.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>Curve Zip Bag</span></div>
+</a></li>
+{% endif %}
+
+<!-- Swing Zip 20 — CAM45 -->
+{% assign product = all_products['swing-zip-bag-20-cam45'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CAM45?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="SWING ZIP 20" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Salpa_Swing_Zip_WHT.jpg?v=1765097655"></div>
+<div class="customization-start__name"><span>Swing Zip 20</span></div>
+</a></li>
+{% endif %}
+
+<!-- Swing Zip 20 — CAN31 -->
+{% assign product = all_products['swing-zip-bag-20-can31'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CAN31?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="SWING ZIP 20" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Salpa_Swing_Zip_WHT.jpg?v=1765097655"></div>
+<div class="customization-start__name"><span>Swing Zip 20</span></div>
+</a></li>
+{% endif %}
+
+<!-- WAVERLY BAG — CCC36 -->
+{% assign product = all_products['waverly-bag-ccc36'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CCC36?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="WAVERLY BAG" src="{{ 'customizer-CC_Salpa_WaverlyBag_WHT.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>WAVERLY BAG</span></div>
+</a></li>
+{% endif %}
+
+<!-- BLEECKER BUCKET BAG — CCC23 -->
+{% assign product = all_products['bleecker-bucket-bag-ccc23'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CCC23?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="BLEECKER BUCKET BAG" src="{{ 'customizer-CC_Salpa_BleeckerBucketBag_WHT.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>BLEECKER BUCKET BAG</span></div>
+</a></li>
+{% endif %}
+
+<!-- RIDGEWOOD BACKPACK — CCB81 -->
+{% assign product = all_products['ridgewood-backpack-ccb81'] %}
+{% if product.metafields.custom.coach_creative_stock == true %}
+<li class="customization-grid__item"><a class="customization-start customization-start--validated" href="/products/CCB81?pb=0&amp;pc=1">
+<div class="customization-start__image"><img alt="RIDGEWOOD BACKPACK" src="{{ 'customizer-CC_Salpa_Ridgewood_Backpack.jpg' | asset_url }}"></div>
+<div class="customization-start__name"><span>RIDGEWOOD BACKPACK</span></div>
+</a></li>
+{% endif %} {% endcomment %}
+
+</ul>
+</div>
+</section>
+</div>
+<style>
+h1.main-page-title.page-title.h0 {
+  display: none;
+}
+
+.customer-detail__left-pane {
+  display: none !important;
+}
+
+.customer-detail__right-pane {
+  flex: unset !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+.container.customer-detail .row {
+  justify-content: center !important;
+}
+
+#maincontent {
+  background-color: #ffffff;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+.customization-landing {
+  padding: 80px 20px 60px;
+}
+
+.customization-landing--hero {
+  padding-top: 110px;
+  padding-bottom: 40px;
+}
+
+.customization-landing__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-content: center;
+  align-items: center;
+}
+
+.customization-title {
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 20px;
+  letter-spacing: 0;
+}
+
+.customization-subtitle {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.hidden-xs {
+  display: inline;
+}
+
+.customization-grid {
+  list-style: none;
+  padding: 0;
+  margin: 60px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 80px;
+  row-gap: 60px;
+}
+
+.customization-grid__item {
+  flex: 0 0 280px;
+  max-width: 280px;
+  display: flex;
+  justify-content: center;
+}
+
+.customization-start {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: center;
+  outline: none;
+  width: 100%;
+}
+
+.customization-start__image {
+  width: 100%;
+  max-width: 100%;
+}
+
+.customization-start__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: none !important;
+}
+
+.customization-start__name {
+  margin-top: 18px;
+}
+
+.customization-start__name span {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  display: inline-block;
+}
+
+/* ── TABLET & MOBILE ── */
+@media (max-width: 1024px) {
+  .customization-landing {
+    padding: 50px 15px 40px !important;
+  }
+
+  .customization-landing--hero {
+    padding-top: 70px !important;
+  }
+
+  .customization-title {
+    font-size: 28px !important;
+  }
+
+  .customization-subtitle {
+    font-size: 14px !important;
+    width: 80% !important;
+  }
+
+  .hidden-xs {
+    display: none !important;
+  }
+
+  .customization-grid {
+    column-gap: 16px !important;
+    row-gap: 40px !important;
+    padding: 0 16px !important;
+    margin-top: 40px !important;
+  }
+
+  .customization-grid__item {
+    flex: 0 0 calc(50% - 8px) !important;
+    max-width: calc(50% - 8px) !important;
+  }
+}
+
+/* ── SMALL MOBILE ── */
+@media (max-width: 480px) {
+  .customization-grid {
+    column-gap: 12px !important;
+    padding: 0 12px !important;
+  }
+
+  .customization-grid__item {
+    flex: 0 0 calc(50% - 6px) !important;
+    max-width: calc(50% - 6px) !important;
+  }
+
+  .customization-start__name span {
+    font-size: 11px !important;
+    letter-spacing: 0.08em !important;
+  }
+}
+</style>
+
+
+{% schema %}
+{
+  "name": "Customization Landing",
+  "settings": []
+}
+{% endschema %}

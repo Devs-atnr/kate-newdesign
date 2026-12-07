@@ -1,0 +1,47 @@
+{% comment %}
+  Single store LocalBusiness node.
+  Expects: org_id, handle, name, city, street, phone, fri_open, fri_close, sun_close, optional site_url
+{% endcomment %}
+{%- liquid
+  assign store_base = site_url | default: shop.url | default: request.origin | replace: 'http://', 'https://'
+-%}
+{
+  "@type": "Store",
+  "@id": {{ store_base | append: '/pages/' | append: handle | append: '#store' | json }},
+  "name": {{ name | json }},
+  "url": {{ store_base | append: '/pages/' | append: handle | json }},
+  {%- if settings.logo != blank -%}
+  "image": {{ settings.logo | image_url: width: 500 | prepend: 'https:' | json }},
+  {%- endif -%}
+  "telephone": {{ phone | json }},
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": {{ street | json }},
+    "addressLocality": {{ city | json }},
+    "addressCountry": "SA"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Saturday"],
+      "opens": "09:30",
+      "closes": "23:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Friday",
+      "opens": {{ fri_open | json }},
+      "closes": {{ fri_close | json }}
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Sunday",
+      "opens": "09:30",
+      "closes": {{ sun_close | json }}
+    }
+  ],
+  "parentOrganization": { "@id": {{ org_id | json }} },
+  "currenciesAccepted": "SAR",
+  "paymentAccepted": "Cash, Credit Card"
+}

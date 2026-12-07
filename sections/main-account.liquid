@@ -1,0 +1,1747 @@
+﻿{{ 'customer.css' | asset_url | stylesheet_tag }}
+
+{% render 'script-after-load', src: 'countries.js' %}
+{% render 'script-after-load', src: 'customer.js' %}
+{% layout none %}
+
+<meta name="csrf-token" content="{{ csrf_token }}">
+
+<div id="preloader" class="preloader-overlay">
+  <div class="preloader"></div>
+</div>
+
+<div class="account-layout page-width">
+
+  <!-- Sidebar -->
+{% render 'sidebar-customer' %}
+
+  <!-- Main Content Area -->
+  <main class="account-main">
+    {% assign profile_completion = 0 %}
+{% assign total_fields = 5 %}
+{% assign filled = 0 %}
+
+{% if customer.first_name and customer.last_name %}
+  {% assign filled = filled | plus: 1 %}
+{% endif %}
+{% if customer.email %}
+  {% assign filled = filled | plus: 1 %}
+{% endif %}
+{% if customer.default_address %}
+  {% assign filled = filled | plus: 1 %}
+{% endif %}
+{% assign dob_metafield = customer.metafields.klaviyo.DOB %}
+{% if dob_metafield %}
+  {% assign filled = filled | plus: 1 %}
+{% endif %}
+{% if customer.phone %}
+  {% assign filled = filled | plus: 1 %}
+{% endif %}
+
+{% assign total_fields = 5 %}
+{% assign filled = 0 %}
+
+{% if customer.first_name and customer.last_name %}
+  {% assign filled = filled | plus: 1 %}
+{% endif %}
+{% if customer.email %}
+  {% assign filled = filled | plus: 1 %}
+{% endif %}
+{% if customer.default_address %}
+  {% assign filled = filled | plus: 1 %}
+{% endif %}
+{% assign dob_metafield = customer.metafields.klaviyo.DOB %}
+{% if dob_metafield %}
+  {% assign filled = filled | plus: 1 %}
+{% endif %}
+{% if customer.phone %}
+  {% assign filled = filled | plus: 1 %}
+{% endif %}
+
+{% assign profile_completion = filled | times: 100 | divided_by: total_fields %}
+
+<div class="profile-completion-box">
+  <div class="profile-completion-box_customer_Name">
+    <div class="welcome-text" data-qa="mapi_txt_welcome_user">
+      Welcome, <span class="username-text">{{ customer.first_name }}</span>
+    </div>
+    <div class="hide-on-desktop sign_cus_out">
+      <a class="signout-btn" href="{{ routes.account_logout_url }}">
+        {{ 'customer.log_out' | t }}
+      </a>
+    </div>
+  </div>
+
+  <div class="profile-completion_ration">
+    <p class="comple_line">
+      <span class="complete">Complete Your Profile</span>
+      <span class="divider">|</span>
+      <span class="percentage">{{ profile_completion }}%</span>
+    </p>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar-wrapper">
+      <div class="progress-bar-fill" style="width: {{ profile_completion }}%;">&nbsp</div>
+    </div>
+
+    {% if profile_completion < 100 %}
+      <div class="missing-fields-messages">
+        {% if customer.default_address == blank %}
+          <p>
+            <a href="javascript:void(0)" onclick="openModal('details-modal')" class="profile-action-link">Add your address</a> to your profile.
+          </p>
+        {% elsif dob_metafield == blank %}
+          <p>
+            <a href="javascript:void(0)" onclick="openModal('details-modal')" class="profile-action-link">Add your birthday</a> to your profile.
+          </p>
+        {% elsif customer.phone == blank %}
+          <p>
+            <a href="javascript:void(0)" onclick="openModal('details-modal')" class="profile-action-link">Add your phone number</a> to your profile.
+          </p>
+        {% endif %}
+      </div>
+
+      <!-- <p>
+        <button id="add-birthday-btn" class="profile-action-btn btn" onclick="openModal('details-modal')">
+          Update your profile
+        </button>
+        then we'll send you a special something!
+      </p> -->
+    {% else %}
+      <p>Your profile is completed! ðŸŽ‰</p>
+    {% endif %}
+  </div>
+</div>
+
+    <!-- Customer Details Modal -->
+    <div id="details-modal" class="metafield-modal">
+      <div class="metafield-content">
+        <span class="close-btn" onclick="closeModal('details-modal')">&times;</span>
+        <div class="metafield-form">
+          <h4>My Details</h4>
+
+          {% form 'customer', id: 'details-form' %}
+            <!-- Email Address (non-editable) -->
+            <div class="form-group">
+              <input type="email" id="customer_email" name="customer[email]" value="{{ customer.email }}" placeholder=" " readonly>
+              <label for="customer_email">Account Email Address</label>
+            </div>
+
+            <!-- First Name -->
+            <div class="form-group">
+              <input type="text" id="customer_first_name" name="customer[first_name]" value="{{ customer.first_name }}" placeholder=" ">
+              <label for="customer_first_name">First Name</label>
+            </div>
+
+            <!-- Last Name -->
+            <div class="form-group">
+              <input type="text" id="customer_last_name" name="customer[last_name]" value="{{ customer.last_name }}" placeholder=" ">
+              <label for="customer_last_name">Last Name</label>
+            </div>
+
+            <!-- Gender -->
+            <div class="form-group">
+              <select id="customer_gender" name="customer_gender">
+                {% assign gender_metafield = customer.metafields.klaviyo.gender %}
+                {% if gender_metafield %}
+                  <option value="" disabled hidden></option>
+                {% else %}
+                  <option value="" disabled selected hidden>Please select</option>
+                {% endif %}
+                <option value="Male" {% if gender_metafield.value == "Male" %}selected{% endif %}>Male</option>
+                <option value="Female" {% if gender_metafield.value == "Female" %}selected{% endif %}>Female</option>
+                <option value="Not Specified" {% if gender_metafield.value == "Not Specified" %}selected{% endif %}>Not Specified</option>
+              </select>
+              <label for="customer_gender">Gender</label>
+            </div>
+            
+           <!-- Phone Number with Country Code -->
+            <div class="form-group">
+              <!-- <label for="customer_phone">Phone Number</label> -->
+              <div class="phone-input-container">
+                <div class="country-selector">
+                  <select id="country_code" name="country_code" class="country-select">
+                    <!-- Options will be populated by JavaScript -->
+                  </select>
+                  <span id="country_flag">ðŸ‡¸ðŸ‡¦</span>
+                </div>
+                <input type="tel" id="customer_phone" name="customer[phone]" value="" class="phone-input" placeholder="Phone Number">
+              </div>
+              <div id="phone-error" class="phone-error">Please enter a valid phone number</div>
+            </div>
+
+            <!-- Birthday Fields -->
+            <div class="form-group">
+              <h4 class="db-date">Birthday (Optional)</h4>
+              <div class="date-fields">
+                <div class="date-field">
+                  <select id="customer_birth_day" name="customer_birth_day">
+                    <option value="" disabled selected hidden></option>
+                    {% assign dob_metafield = customer.metafields.klaviyo.DOB %}
+                    {% assign dob_day = dob_metafield.value | date: '%d' %}
+                    {% for i in (1..31) %}
+                      {% assign padded_i = i | prepend: '0' | slice: -2 %}
+                      <option value="{{ i }}" {% if dob_day == padded_i %}selected{% endif %}>{{ i }}</option>
+                    {% endfor %}
+                  </select>
+                  <label for="customer_birth_day">Day</label>
+                </div>
+
+                <div class="date-field">
+                  <select id="customer_birth_month" name="customer_birth_month">
+                    <option value="" disabled selected hidden></option>
+                    {% assign dob_month = dob_metafield.value | date: '%m' %}
+                    <option value="1" {% if dob_month == '01' %}selected{% endif %}>January</option>
+                    <option value="2" {% if dob_month == '02' %}selected{% endif %}>February</option>
+                    <option value="3" {% if dob_month == '03' %}selected{% endif %}>March</option>
+                    <option value="4" {% if dob_month == '04' %}selected{% endif %}>April</option>
+                    <option value="5" {% if dob_month == '05' %}selected{% endif %}>May</option>
+                    <option value="6" {% if dob_month == '06' %}selected{% endif %}>June</option>
+                    <option value="7" {% if dob_month == '07' %}selected{% endif %}>July</option>
+                    <option value="8" {% if dob_month == '08' %}selected{% endif %}>August</option>
+                    <option value="9" {% if dob_month == '09' %}selected{% endif %}>September</option>
+                    <option value="10" {% if dob_month == '10' %}selected{% endif %}>October</option>
+                    <option value="11" {% if dob_month == '11' %}selected{% endif %}>November</option>
+                    <option value="12" {% if dob_month == '12' %}selected{% endif %}>December</option>
+                  </select>
+                  <label for="customer_birth_month">Month</label>
+                </div>
+
+                <div class="date-field">
+                  <select id="customer_birth_year" name="customer_birth_year">
+                    <option value="" disabled selected hidden></option>
+                    {% assign dob_year = dob_metafield.value | date: '%Y' %}
+                    {% assign current_year = 'now' | date: '%Y' | plus: 0 %}
+                    {% for i in (1920..current_year) %}
+                      <option value="{{ i }}" {% if dob_year == i %}selected{% endif %}>{{ i }}</option>
+                    {% endfor %}
+                  </select>
+                  <label for="customer_birth_year">Year</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit & Cancel -->
+            <button type="submit" class="metafield-submit-btn">Save</button>
+            <p class="close-btnn" onclick="closeModal('details-modal')">CANCEL</p>
+
+          {% endform %}
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Favorite Store Modal -->
+    <div id="favorite-store-modal" class="metafield-modal">
+      <div class="metafield-content">
+        <span class="close-btn" onclick="closeModal('favorite-store-modal')">&times;</span>
+        <div class="metafield-form">
+          <h4>Select Store</h4>
+          <form id="favorite-store-form">
+  <div class="form-group">
+    <select id="favorite_store" name="favorite_store" required>
+      <option value="" disabled selected hidden></option>
+      <option value="Al Noor Mall, Madinah">Al Noor Mall, Madinah</option>
+      <option value="Al Ahsa Mall, Al Hofuf">Al Ahsa Mall, Al Hofuf</option>
+      <option value="Al Rashid Mall, Khobar">Al Rashid Mall, Khobar</option>
+      <option value="Granada Mall, Riyadh">Granada Mall, Riyadh</option>
+      <option value="Kingdom Mall, Riyadh">Kingdom Mall, Riyadh</option>
+      <option value="Mall of Arabia, Jeddah">Mall of Arabia, Jeddah</option>
+      <option value="Nakheel Mall, Alâ€‘Qassim (Buraydah)">Nakheel Mall, Alâ€‘Qassim (Buraydah)</option>
+      <option value="Rashid Mall, Abha">Rashid Mall, Abha</option>
+      <option value="Red Sea Mall, Jeddah">Red Sea Mall, Jeddah</option>
+      <option value="Roshn Front Mall (Riyadh Front Mall), Riyadh">Roshn Front Mall (Riyadh Front Mall), Riyadh</option>
+      <option value="Riyadh Park Mall, Riyadh">Riyadh Park Mall, Riyadh</option>
+      <option value="Solitaire Mall, Riyadh">Solitaire Mall, Riyadh</option>
+      <option value="The Village Mall, Jeddah">The Village Mall, Jeddah</option>
+      <option value="The Zone Mall, Riyadh">The Zone Mall, Riyadh</option>
+      <option value="Yasmin Mall, Jeddah">Yasmin Mall, Jeddah</option>
+    </select>
+    <label for="favorite_store">Select your favorite Coach store</label>
+  </div>
+
+  <button type="submit" class="metafield-submit-btn">Save</button>
+  <p class="close-btnn" onclick="closeModal('favorite-store-modal')">CANCEL</p>
+</form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sizes Modal -->
+    <div id="sizes-modal" class="metafield-modal">
+      <div class="metafield-content">
+        <span class="close-btn" onclick="closeModal('sizes-modal')">&times;</span>
+        <div class="metafield-form">
+          <h4>My Sizes</h4>
+          <!-- Tab Buttons -->
+<div class="gender-tabs">
+  <button class="tab-btn active" data-tab="women">Women</button>
+  <button class="tab-btn" data-tab="men">Men</button>
+</div>
+
+<!-- Form -->
+<form id="sizes-form">
+  <div class="sizes-tab-content" id="women-tab">
+    <h5>Women's Sizes</h5>
+    <h4>Shoes</h4>
+    <div class="from-groups">
+      
+     <div class="form-group">
+      <select id="women_shoes" name="women_shoes">
+        <option value="" disabled selected hidden></option>
+        {% for i in (5..12) %}
+          <option value="{{ i }}">{{ i }}</option>
+        {% endfor %}
+      </select>
+      <label for="women_shoes">Size</label>
+    </div>
+    <div class="form-group">
+      <select id="width_shoes_women" name="width_shoes_women">
+      <option value="" disabled selected hidden></option>
+        <option value="Extra Narrow">Extra Narrow</option>
+        <option value="Narrow">Narrow</option>
+        <option value="Medium">Medium</option>
+        <option value="Wide">Wide</option>
+        <option value="Extra Wide">Extra Wide</option>
+      </select>
+      <label for="width_shoes_women">Width</label>
+    </div>
+    </div>
+
+    
+    <div class="form-group">
+      <h4>Jackets & Outerwear</h4>
+      <select id="women_jackets" name="women_jackets">
+        <option value="" disabled selected hidden></option>
+        <option value="XS">XS</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+        <option value="No Size">No Size</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <h4>Tops</h4>
+      <select id="women_tops" name="women_tops">
+        <option value="" disabled selected hidden></option>
+        <option value="XS">XS</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+      </select>
+    </div>
+
+     <div class="form-group">
+      <h4>Dresses</h4>
+      <select id="women_dresses" name="women_dresses">
+        <option value="" disabled selected hidden></option>
+        <option value="XS">XS</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+      </select>
+    </div>
+    
+    <div class="form-group">
+      <h4>Bottoms</h4>
+      <select id="women_bottoms" name="women_bottoms">
+        <option value="" disabled selected hidden></option>
+        <option value="XS">XS</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <h4>Belts</h4>
+      <select id="women_belts" name="women_belts">
+        <option value="" disabled selected hidden></option>
+        <option value="XS">XS</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+      </select>
+    </div>
+
+  </div>
+
+  <div class="sizes-tab-content hidden" id="men-tab">
+    <h5>Men's Sizes</h5>
+
+   <h4>Shoes</h4>
+    <div class="from-groups">
+      
+     <div class="form-group">
+      <select id="men_shoes" name="men_shoes">
+        <option value="" disabled selected hidden></option>
+        {% for i in (8..15) %}
+          <option value="{{ i }}">{{ i }}</option>
+        {% endfor %}
+      </select>
+      <label for="men_shoes">Size</label>
+    </div>
+    <div class="form-group">
+      <select id="width_shoes" name="width_shoes">
+      <option value="" disabled selected hidden></option>
+        <option value="Extra Narrow">Extra Narrow</option>
+        <option value="Narrow">Narrow</option>
+        <option value="Medium">Medium</option>
+        <option value="Wide">Wide</option>
+        <option value="Extra Wide">Extra Wide</option>
+        <option value="No Size">No Size</option>
+      </select>
+      <label for="width_shoes">Width</label>
+    </div>
+    </div>
+
+    
+    <div class="form-group">
+      <h4>Jackets & Outerwear</h4>
+      <select id="men_jackets" name="men_jackets">
+        <option value="" disabled selected hidden></option>
+        <option value="XS">XS</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+        <option value="No Size">No Size</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <h4>Tops</h4>
+      <select id="men_tops" name="men_tops">
+        <option value="" disabled selected hidden></option>
+        <option value="XS">XS</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+      </select>
+    </div>
+
+    
+    <div class="form-group">
+      <h4>Bottoms</h4>
+      <select id="men_bottoms" name="men_bottoms">
+        <option value="" disabled selected hidden></option>
+        <option value="XS">XS</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <h4>Belts</h4>
+      <select id="men_belts" name="men_belts">
+        <option value="" disabled selected hidden></option>
+        <option value="XS">XS</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+      </select>
+    </div>
+  </div>
+
+  <button type="submit" class="metafield-submit-btn">Save Sizes</button>
+  <p class="close-btnn" onclick="closeModal('sizes-modal')">CANCEL</p>
+</form>
+
+
+        </div>
+      </div>
+    </div>
+
+   <!-- Categories Modal -->
+<div id="categories-modal" class="metafield-modal">
+  <div class="metafield-content">
+    <span class="close-btn" onclick="closeModal('categories-modal')">&times;</span>
+    <div class="metafield-form">
+      <h4>Select Your Categories</h4>
+
+      <!-- Tab Buttons -->
+      <div class="gender-tabs">
+        <button class="tab-btn active" data-tab="women">Women</button>
+        <button class="tab-btn" data-tab="men">Men</button>
+      </div>
+
+      <!-- Form -->
+      <form id="categories-form">
+        <!-- Women Tab -->
+        <div class="sizes-tab-content" id="women-tab">
+
+          <div class="checkbox-item">
+            <input type="checkbox" id="category_women_bags" name="category_women_bags" value="Women's Bags" class="custom-checkbox">
+            <label for="category_women_bags">Women's Bags</label>
+          </div>
+
+          <div class="checkbox-item">
+            <input type="checkbox" id="category_women_leather_goods" name="category_women_leather_goods" value="Women's Small Leather Goods" class="custom-checkbox">
+            <label for="category_women_leather_goods">Women's Small Leather Goods</label>
+          </div>
+
+          <div class="checkbox-item">
+            <input type="checkbox" id="category_women_accessories" name="category_women_accessories" value="Women's Accessories" class="custom-checkbox">
+            <label for="category_women_accessories">Women's Accessories</label>
+          </div>
+
+          <div class="checkbox-item">
+            <input type="checkbox" id="category_women_shoes" name="category_women_shoes" value="Women's Shoes" class="custom-checkbox">
+            <label for="category_women_shoes">Women's Shoes</label>
+          </div>
+
+          <div class="checkbox-item">
+            <input type="checkbox" id="category_women_ready_to_wear" name="category_women_ready_to_wear" value="Women's Ready-to-Wear" class="custom-checkbox">
+            <label for="category_women_ready_to_wear">Women's Ready-to-Wear</label>
+          </div>
+        </div>
+
+        <!-- Men Tab -->
+        <div class="sizes-tab-content hidden" id="men-tab">
+
+          <div class="checkbox-item">
+            <input type="checkbox" id="category_men_bags" name="category_men_bags" value="Men's Bags & Accessories" class="custom-checkbox">
+            <label for="category_men_bags">Men's Bags & Accessories</label>
+          </div>
+
+          <div class="checkbox-item">
+            <input type="checkbox" id="category_men_shoes" name="category_men_shoes" value="Men's Shoes" class="custom-checkbox">
+            <label for="category_men_shoes">Men's Shoes</label>
+          </div>
+
+          <div class="checkbox-item">
+            <input type="checkbox" id="category_men_ready_to_wear" name="category_men_ready_to_wear" value="Men's Ready-to-Wear" class="custom-checkbox">
+            <label for="category_men_ready_to_wear">Men's Ready-to-Wear</label>
+          </div>
+        </div>
+
+        <button type="submit" class="metafield-submit-btn">Save</button>
+        <p class="close-btnn" onclick="closeModal('categories-modal')">CANCEL</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+    <!-- Special Moment Modal -->
+    <div id="special-moment-modal" class="metafield-modal">
+      <div class="metafield-content">
+        <span class="close-btn" onclick="closeModal('special-moment-modal')">&times;</span>
+        <div class="metafield-form">
+          <h4 id="special-moment-title">Add a Special Moment</h4>
+          <p class="special-moment-text">Share the important milestones in your life with us.</p>
+          <form id="special-moment-form">
+  <!-- Moment Type -->
+  <div class="form-group">
+    <select id="moment_type" name="moment_type" required>
+      <option value="" disabled selected hidden></option>
+      <option value="anniversary">Anniversary</option>
+      <option value="loved_one_birthday">Loved One's Birthday</option>
+      <option value="graduation">Graduation</option>
+      <option value="special_day">Special Day</option>
+    </select>
+    <label for="moment_type">Select Special Moment</label>
+  </div>
+
+  <!-- Description -->
+  <div class="form-group">
+    
+    <textarea 
+      id="moment_description" 
+      name="moment_description" 
+      placeholder=" " 
+      maxlength="120" 
+    ></textarea>
+    <label for="moment_description">Description (Optional)</label> 
+    <p id="char-count">0/120</p>
+  </div>
+
+  <!-- Month & Day -->
+  <div class="date-fields">
+    <div class="date-field">
+      <select id="moment_month" name="moment_month" required>
+        <option value="" disabled selected hidden></option>
+        <option value="1">January</option>
+        <option value="2">February</option>
+        <option value="3">March</option>
+        <option value="4">April</option>
+        <option value="5">May</option>
+        <option value="6">June</option>
+        <option value="7">July</option>
+        <option value="8">August</option>
+        <option value="9">September</option>
+        <option value="10">October</option>
+        <option value="11">November</option>
+        <option value="12">December</option>
+      </select>
+      <label for="moment_month">Month</label>
+    </div>
+
+    <div class="date-field">
+      <select id="moment_day" name="moment_day" required>
+        <option value="" disabled selected hidden></option>
+        {% for i in (1..31) %}
+          <option value="{{ i }}">{{ i }}</option>
+        {% endfor %}
+      </select>
+      <label for="moment_day">Day</label>
+    </div>
+  </div>
+
+  <button type="submit" class="metafield-submit-btn">Save</button>
+  <p class="close-btnn" onclick="closeModal('special-moment-modal')">CANCEL</p>
+</form>
+
+        </div>
+      </div>
+    </div>
+{% render 'dashboard' %}
+{% render 'order' %}
+{% render 'profile' %}
+{% render 'address' %}
+{% render 'password' %}
+{% render 'saved_later' %}
+{% render 'preferences' %}
+
+  </main>
+</div>
+<div id="addressModal" class="modal hidden customer">
+  <div class="modal-overlay" data-close-modal>&nbsp;</div>
+  <div class="modal-content">
+    <div class="modal-close" data-close-modal>&times;</div>
+    <div class="modal-body" id="modalAddressFormContainer"></div>
+  </div>
+</div>
+
+<script>
+// Apps Script URLs - CORRECTED
+const METAFIELDS_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzPpbeIWr8gN6ziL691jMjGUkKCUH1Dt_zj6hJk7J2Ltv2ff-FfnZFZgP1abCh7OcnS/exec';
+const CUSTOMER_UPDATE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbziPfsOw4UF0RhZTFgB2suv2b85FEyMD1Z8AI-lVH4zNM4pMZsXoxDRfY7Hc6ERRry3nQ/exec';
+const DOB_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyMLOIX1S2R0yDCYFHwqm_VoJMem7i5M92T4XiyYvALhLp8OFsnZ1_8Ui3ROLbGF5DI/exec';
+
+document.addEventListener("DOMContentLoaded", function () {
+  const tabs = document.querySelectorAll(".tab-link");
+  const contents = document.querySelectorAll(".tab-content");
+  const dashboardCards = document.querySelectorAll(".dashboard-card[data-tab]");
+
+  function showTab(target) {
+    contents.forEach(c => c.style.display = "none");
+    document.getElementById(target).style.display = "block";
+
+    // Update active state for both tabs and cards
+    tabs.forEach(t => t.classList.remove("active"));
+    dashboardCards.forEach(c => c.classList.remove("active"));
+    
+    // Activate corresponding tab or card
+    const activeElement = document.querySelector(`[data-tab="${target}"]`);
+    if (activeElement) {
+      activeElement.classList.add("active");
+    }
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener("click", function (e) {
+      e.preventDefault();
+      showTab(tab.dataset.tab);
+    });
+  });
+
+  dashboardCards.forEach(card => {
+    card.addEventListener("click", function (e) {
+      e.preventDefault();
+      showTab(card.dataset.tab);
+    });
+  });
+
+  // Default open dashboard
+  document.querySelector('[data-tab="dashboard"]').click();
+});
+
+// Phone validation function using CountryData
+function validatePhone(countryCode, phoneNumber) {
+  return window.CountryData ? window.CountryData.validatePhone(countryCode, phoneNumber) : true;
+}
+
+// Initialize country dropdown using CountryData
+function initializeCountryDropdown() {
+  const countrySelect = document.getElementById('country_code');
+  const phoneInput = document.getElementById('customer_phone');
+  
+  if (!countrySelect || !window.CountryData) return;
+  
+  // Clear existing options
+  countrySelect.innerHTML = '';
+  
+  // Populate dropdown with countries from CountryData
+  window.CountryData.countries.forEach(country => {
+    const option = document.createElement('option');
+    option.value = country.code;
+    option.textContent = country.flag; // Show only flag in selected state
+    option.setAttribute('data-flag', country.flag);
+    option.setAttribute('data-placeholder', country.placeholder);
+    option.setAttribute('data-full-text', `${country.flag} ${country.code} ${country.name}`);
+    countrySelect.appendChild(option);
+  });
+  
+  // Set default to Saudi Arabia
+  const saudiOption = countrySelect.querySelector('option[value="+966"]');
+  if (saudiOption) {
+    saudiOption.selected = true;
+  }
+  
+  // Custom display logic for dropdown
+  countrySelect.addEventListener('mousedown', function() {
+    // When opening dropdown, show full text
+    Array.from(this.options).forEach(option => {
+      const fullText = option.getAttribute('data-full-text');
+      if (fullText) {
+        option.textContent = fullText;
+      }
+    });
+  });
+  
+  countrySelect.addEventListener('change', function() {
+    const selectedOption = this.options[this.selectedIndex];
+    const flag = selectedOption.getAttribute('data-flag');
+    
+    // Show only flag in selected state
+    if (flag) {
+      selectedOption.textContent = flag;
+    }
+    
+    // Reset other options to show only flag
+    Array.from(this.options).forEach(option => {
+      if (option !== selectedOption) {
+        const optionFlag = option.getAttribute('data-flag');
+        if (optionFlag) {
+          option.textContent = optionFlag;
+        }
+      }
+    });
+    
+    // Clear any previous phone validation errors
+    const phoneError = document.getElementById('phone-error');
+    if (phoneError) {
+      phoneError.style.display = 'none';
+    }
+  });
+  
+  countrySelect.addEventListener('blur', function() {
+    // After closing dropdown, ensure selected shows only flag
+    const selectedOption = this.options[this.selectedIndex];
+    if (selectedOption) {
+      const flag = selectedOption.getAttribute('data-flag');
+      if (flag) {
+        selectedOption.textContent = flag;
+      }
+    }
+  });
+}
+
+// Show/hide preloader
+function showPreloader() {
+  document.getElementById('preloader').style.display = 'flex';
+}
+
+function hidePreloader() {
+  document.getElementById('preloader').style.display = 'none';
+}
+
+// Redirect with preloader
+function redirectWithPreloader(url, delay = 5000) {
+  showPreloader();
+  setTimeout(() => {
+    window.location.href = url;
+  }, delay);
+}
+
+// Validation function
+function validateCustomerForm() {
+  const countryCode = document.getElementById('country_code').value;
+  const phoneNumber = document.getElementById('customer_phone').value.trim();
+  const phoneError = document.getElementById('phone-error');
+  
+  // Reset phone error
+  phoneError.style.display = 'none';
+  
+  // Only validate phone if both country code and phone number are provided
+  if (countryCode && phoneNumber && !validatePhone(countryCode, phoneNumber)) {
+    phoneError.style.display = 'block';
+    const countryName = window.CountryData?.getCountryByCode(countryCode)?.name || countryCode;
+    phoneError.textContent = `Please enter a valid phone number for ${countryName}`;
+    return false;
+  }
+  
+  return true;
+}
+
+// Modal functions
+function openModal(modalId) {
+  document.getElementById(modalId).style.display = 'flex';
+  
+  if (modalId === 'details-modal') {
+    // Initialize country dropdown when details modal opens
+    setTimeout(() => {
+      if (window.CountryData) {
+        initializeCountryDropdown();
+        
+        // Pre-populate phone data
+        const phoneField = document.getElementById('customer_phone');
+        const countryCodeField = document.getElementById('country_code');
+        
+        // Clear any placeholder text first
+        phoneField.placeholder = '';
+        
+        // Handle existing phone number
+        const fullPhone = '{{ customer.phone | default: "" }}';
+        if (fullPhone && fullPhone.trim() !== '') {
+          let foundCountry = null;
+          let phoneNumber = fullPhone;
+          
+          // Try to match with country codes from CountryData
+          for (const country of window.CountryData.countries) {
+            if (fullPhone.startsWith(country.code)) {
+              foundCountry = country;
+              phoneNumber = fullPhone.substring(country.code.length);
+              break;
+            }
+          }
+          
+          if (foundCountry) {
+            countryCodeField.value = foundCountry.code;
+            // Update display to show only flag
+            const selectedOption = countryCodeField.options[countryCodeField.selectedIndex];
+            if (selectedOption) {
+              selectedOption.textContent = foundCountry.flag;
+            }
+          }
+          
+          // Set the actual phone number value (remove any leading zeros or spaces)
+          phoneField.value = phoneNumber.replace(/^0+/, '').trim();
+        } else {
+          // If no phone number, just clear the field
+          phoneField.value = '';
+        }
+      }
+    }, 100);
+    
+    // Pre-populate other fields
+    const firstNameField = document.getElementById('customer_first_name');
+    const lastNameField = document.getElementById('customer_last_name');
+    
+    if (firstNameField) firstNameField.value = '{{ customer.first_name | default: "" }}';
+    if (lastNameField) lastNameField.value = '{{ customer.last_name | default: "" }}';
+    
+    {% assign gender_metafield = customer.metafields.klaviyo.gender %}
+    {% if gender_metafield %}
+      const genderField = document.getElementById('customer_gender');
+      if (genderField) genderField.value = '{{ gender_metafield.value }}';
+    {% endif %}
+    
+    {% assign dob_metafield = customer.metafields.klaviyo.DOB %}
+    {% if dob_metafield %}
+      const dobDate = new Date('{{ dob_metafield.value }}');
+      const dayField = document.getElementById('customer_birth_day');
+      const monthField = document.getElementById('customer_birth_month');
+      const yearField = document.getElementById('customer_birth_year');
+      
+      if (dayField) dayField.value = dobDate.getDate();
+      if (monthField) monthField.value = dobDate.getMonth() + 1;
+      if (yearField) yearField.value = dobDate.getFullYear();
+    {% endif %}
+  } else if (modalId === 'favorite-store-modal') {
+    {% assign favorite_store_metafield = customer.metafields.klaviyo.favoritestore %}
+    {% if favorite_store_metafield %}
+      document.getElementById('favorite_store').value = '{{ favorite_store_metafield.value }}';
+    {% endif %}
+  } else if (modalId === 'categories-modal') {
+    // Clear all checkboxes first
+    document.querySelectorAll('#categories-modal input[type="checkbox"]').forEach(cb => cb.checked = false);
+    
+    // Pre-populate categories
+    {% assign categories_metafield = customer.metafields.klaviyo.mycategories %}
+    {% if categories_metafield %}
+      {% assign categories_array = categories_metafield.value | parse_json %}
+      {% for category in categories_array %}
+        {% assign checkbox_id = '' %}
+        {% case category %}
+          {% when 'Handbags' %}
+            {% assign checkbox_id = 'category_handbags' %}
+          {% when 'Shoes' %}
+            {% assign checkbox_id = 'category_shoes' %}
+          {% when 'Accessories' %}
+            {% assign checkbox_id = 'category_accessories' %}
+          {% when 'Clothing' %}
+            {% assign checkbox_id = 'category_clothing' %}
+          {% when 'Jewelry' %}
+            {% assign checkbox_id = 'category_jewelry' %}
+          {% when 'Fragrance' %}
+            {% assign checkbox_id = 'category_fragrance' %}
+          {% when 'Gifts' %}
+            {% assign checkbox_id = 'category_gifts' %}
+        {% endcase %}
+        {% if checkbox_id != '' %}
+          const {{ checkbox_id }}_checkbox = document.getElementById('{{ checkbox_id }}');
+          if ({{ checkbox_id }}_checkbox) {
+            {{ checkbox_id }}_checkbox.checked = true;
+          }
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  } else if (modalId === 'sizes-modal') {
+    // Clear all size fields first
+    document.querySelectorAll('#sizes-modal select').forEach(select => select.value = '');
+    
+    // Pre-populate sizes with concatenation handling
+    {% assign preferred_sizes_metafield = customer.metafields.klaviyo.prefferedsize %}
+    {% if preferred_sizes_metafield %}
+      {% assign sizes_obj = preferred_sizes_metafield.value | parse_json %}
+      {% for size in sizes_obj %}
+        {% if size[0] == 'Women Shoes' %}
+          // Handle concatenated women's shoe size
+          const womenShoeValue = '{{ size[1] }}';
+          const womenShoeParts = womenShoeValue.split(' ');
+          
+          if (womenShoeParts.length >= 1) {
+            const womenShoesField = document.getElementById('women_shoes');
+            if (womenShoesField && !isNaN(womenShoeParts[0])) {
+              womenShoesField.value = womenShoeParts[0];
+            }
+          }
+          
+          if (womenShoeParts.length >= 2) {
+            const womenWidthField = document.getElementById('width_shoes_women');
+            if (womenWidthField) {
+              const width = womenShoeParts.slice(1).join(' ');
+              womenWidthField.value = width;
+            }
+          }
+        {% elsif size[0] == 'Men Shoes' %}
+          // Handle concatenated men's shoe size
+          const menShoeValue = '{{ size[1] }}';
+          const menShoeParts = menShoeValue.split(' ');
+          
+          if (menShoeParts.length >= 1) {
+            const menShoesField = document.getElementById('men_shoes');
+            if (menShoesField && !isNaN(menShoeParts[0])) {
+              menShoesField.value = menShoeParts[0];
+            }
+          }
+          
+          if (menShoeParts.length >= 2) {
+            const menWidthField = document.getElementById('width_shoes');
+            if (menWidthField) {
+              const width = menShoeParts.slice(1).join(' ');
+              menWidthField.value = width;
+            }
+          }
+        {% else %}
+          // Handle other sizes normally
+          {% assign field_name = '' %}
+          {% case size[0] %}
+            {% when 'Women Jackets & Outerwear' %}
+              {% assign field_name = 'women_jackets' %}
+            {% when 'Women Tops' %}
+              {% assign field_name = 'women_tops' %}
+            {% when 'Women Dresses' %}
+              {% assign field_name = 'women_dresses' %}
+            {% when 'Women Bottoms' %}
+              {% assign field_name = 'women_bottoms' %}
+            {% when 'Women Belts' %}
+              {% assign field_name = 'women_belts' %}
+            {% when 'Men Jackets & Outerwear' %}
+              {% assign field_name = 'men_jackets' %}
+            {% when 'Men Tops' %}
+              {% assign field_name = 'men_tops' %}
+            {% when 'Men Bottoms' %}
+              {% assign field_name = 'men_bottoms' %}
+            {% when 'Men Belts' %}
+              {% assign field_name = 'men_belts' %}
+          {% endcase %}
+          {% if field_name != '' %}
+            const {{ field_name }}_field = document.getElementById('{{ field_name }}');
+            if ({{ field_name }}_field) {
+              {{ field_name }}_field.value = '{{ size[1] }}';
+            }
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+    
+    // Initialize tab functionality for sizes modal
+    setTimeout(() => {
+      initializeModalTabs('sizes-modal');
+    }, 100);
+  }
+}
+
+function closeModal(modalId) {
+  document.getElementById(modalId).style.display = 'none';
+}
+
+// Close modals when clicking outside
+window.addEventListener('click', function(e) {
+  if (e.target.classList.contains('metafield-modal')) {
+    e.target.style.display = 'none';
+  }
+});
+
+// Tab switching functionality for sizes modal
+function initializeModalTabs(modalId) {
+  const modal = document.querySelector(`#${modalId}`);
+  if (!modal) return;
+
+  const tabButtons = modal.querySelectorAll('.tab-btn');
+  const tabContents = modal.querySelectorAll('.sizes-tab-content');
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+
+      // Remove active class from all buttons
+      tabButtons.forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+
+      // Hide all tab contents
+      tabContents.forEach(tab => tab.classList.add('hidden'));
+
+      // Show selected tab
+      const selectedTab = this.dataset.tab;
+      const targetTab = modal.querySelector(`#${selectedTab}-tab`);
+      if (targetTab) {
+        targetTab.classList.remove('hidden');
+      }
+    });
+  });
+
+  // Default: activate 'women' tab if present
+  const defaultTab = modal.querySelector('.tab-btn[data-tab="women"]');
+  if (defaultTab) {
+    defaultTab.click();
+  }
+}
+initializeModalTabs('sizes-modal');
+initializeModalTabs('categories-modal');
+
+// Customer Apps Script submission function
+function submitToCustomerAppsScript(data, callback) {
+  // Create a hidden form
+  const form = document.createElement('form');
+  form.method = 'POST';
+  form.action = CUSTOMER_UPDATE_APPS_SCRIPT_URL;
+  form.target = 'customer-response-frame';
+  form.style.display = 'none';
+  
+  // Add form fields
+  Object.keys(data).forEach(key => {
+    const input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = key;
+    input.value = data[key];
+    form.appendChild(input);
+  });
+  
+  // Create iframe to capture response
+  let iframe = document.getElementById('customer-response-frame');
+  if (!iframe) {
+    iframe = document.createElement('iframe');
+    iframe.name = 'customer-response-frame';
+    iframe.id = 'customer-response-frame';
+    iframe.style.display = 'none';
+    document.body.appendChild(iframe);
+  }
+  
+  // Listen for response from Apps Script
+  const messageHandler = function(event) {
+    // Check if message is from our iframe
+    if (event.source === iframe.contentWindow) {
+      window.removeEventListener('message', messageHandler);
+      callback(event.data);
+    }
+  };
+  window.addEventListener('message', messageHandler);
+  
+  // Submit form
+  document.body.appendChild(form);
+  form.submit();
+  document.body.removeChild(form);
+  
+  // Timeout fallback
+  setTimeout(() => {
+    window.removeEventListener('message', messageHandler);
+    callback({ success: true, message: 'Update completed' });
+  }, 10000);
+}
+
+// Metafields Apps Script submission function
+function submitToAppsScript(data, callback) {
+  // Create a hidden form
+  const form = document.createElement('form');
+  form.method = 'POST';
+  form.action = METAFIELDS_APPS_SCRIPT_URL;
+  form.target = 'api-response-frame';
+  form.style.display = 'none';
+  
+  // Add form fields
+  Object.keys(data).forEach(key => {
+    const input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = key;
+    input.value = data[key];
+    form.appendChild(input);
+  });
+  
+  // Create iframe to capture response
+  let iframe = document.getElementById('api-response-frame');
+  if (!iframe) {
+    iframe = document.createElement('iframe');
+    iframe.name = 'api-response-frame';
+    iframe.id = 'api-response-frame';
+    iframe.style.display = 'none';
+    document.body.appendChild(iframe);
+  }
+  
+  // Listen for response from Apps Script
+  const messageHandler = function(event) {
+    // Check if message is from our iframe
+    if (event.source === iframe.contentWindow) {
+      window.removeEventListener('message', messageHandler);
+      callback(event.data);
+    }
+  };
+  window.addEventListener('message', messageHandler);
+  
+  // Submit form
+  document.body.appendChild(form);
+  form.submit();
+  document.body.removeChild(form);
+  
+  // Timeout fallback
+  setTimeout(() => {
+    window.removeEventListener('message', messageHandler);
+    callback({ success: true, message: 'Update completed' });
+  }, 10000);
+}
+
+// DOB Apps Script submission function - FIXED TO INCLUDE EMAIL
+function submitToDOBAppsScript(data, callback) {
+  // Create a hidden form
+  const form = document.createElement('form');
+  form.method = 'POST';
+  form.action = DOB_APPS_SCRIPT_URL;
+  form.target = 'dob-response-frame';
+  form.style.display = 'none';
+  
+  // Add form fields
+  Object.keys(data).forEach(key => {
+    const input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = key;
+    input.value = data[key];
+    form.appendChild(input);
+  });
+  
+  // Create iframe to capture response
+  let iframe = document.getElementById('dob-response-frame');
+  if (!iframe) {
+    iframe = document.createElement('iframe');
+    iframe.name = 'dob-response-frame';
+    iframe.id = 'dob-response-frame';
+    iframe.style.display = 'none';
+    document.body.appendChild(iframe);
+  }
+  
+  // Listen for response from Apps Script
+  const messageHandler = function(event) {
+    // Check if message is from our iframe
+    if (event.source === iframe.contentWindow) {
+      window.removeEventListener('message', messageHandler);
+      callback(event.data);
+    }
+  };
+  window.addEventListener('message', messageHandler);
+  
+  // Submit form
+  document.body.appendChild(form);
+  form.submit();
+  document.body.removeChild(form);
+  
+  // Timeout fallback
+  setTimeout(() => {
+    window.removeEventListener('message', messageHandler);
+    callback({ success: true, message: 'Update completed' });
+  }, 10000);
+}
+
+// MAIN FORM SUBMISSION - Details Form
+document.getElementById('details-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  if (!validateCustomerForm()) {
+    return;
+  }
+  
+  const submitBtn = this.querySelector('.metafield-submit-btn');
+  const originalText = submitBtn.textContent;
+  submitBtn.textContent = 'Saving...';
+  submitBtn.disabled = true;
+  
+  // Get form values
+  const newFirstName = document.getElementById('customer_first_name').value.trim();
+  const newLastName = document.getElementById('customer_last_name').value.trim();
+  const countryCode = document.getElementById('country_code').value;
+  const phoneNumber = document.getElementById('customer_phone').value.trim();
+  const newPhone = phoneNumber ? countryCode + phoneNumber : '';
+  const genderValue = document.getElementById('customer_gender').value;
+  
+  // Get current values for comparison
+  const currentFirstName = '{{ customer.first_name | default: "" }}';
+  const currentLastName = '{{ customer.last_name | default: "" }}';
+  const currentPhone = '{{ customer.phone | default: "" }}';
+  const currentGender = '{{ customer.metafields.klaviyo.gender.value | default: "" }}';
+  
+  // Check if customer info needs updating (first name, last name, phone)
+  const customerInfoChanged = (
+    (newFirstName && newFirstName !== currentFirstName) || 
+    (newLastName && newLastName !== currentLastName) || 
+    (newPhone && newPhone !== currentPhone)
+  );
+  
+  const promises = [];
+  
+  // 1. Handle customer basic info update (first name, last name, phone) via CUSTOMER UPDATE Apps Script
+  if (customerInfoChanged) {
+    console.log('Customer info changed, updating via Customer Apps Script...');
+    
+    const customerData = {
+      customerId: '{{ customer.id }}',
+      firstName: newFirstName || currentFirstName,
+      lastName: newLastName || currentLastName,
+      phone: newPhone || currentPhone
+    };
+    
+    promises.push(new Promise((resolve) => {
+      submitToCustomerAppsScript(customerData, function(result) {
+        console.log('Customer update result:', result);
+        resolve(result);
+      });
+    }));
+  }
+  
+  // 2. Handle gender metafield via METAFIELDS Apps Script
+  if (genderValue && genderValue !== currentGender) {
+    console.log('Updating gender metafield via Metafields Apps Script...', genderValue);
+    
+    const genderData = {
+      customer_id: '{{ customer.id }}',
+      metafield_type: 'gender',
+      gender: genderValue
+    };
+    
+    promises.push(new Promise((resolve) => {
+      submitToAppsScript(genderData, function(result) {
+        console.log('Gender metafield result:', result);
+        resolve(result);
+      });
+    }));
+  }
+  
+  // 3. Handle birthday fields via DOB Apps Script - FIXED TO INCLUDE EMAIL
+  const birthDay = document.getElementById('customer_birth_day').value;
+  const birthMonth = document.getElementById('customer_birth_month').value;
+  const birthYear = document.getElementById('customer_birth_year').value;
+  
+  if (birthDay && birthMonth && birthYear) {
+    console.log('Updating birthday via DOB Apps Script...');
+    
+    const birthdayData = {
+      customer_id: '{{ customer.id }}',
+      email: '{{ customer.email }}', // ADDED EMAIL TO FIX THE ERROR
+      dob_day: birthDay,
+      dob_month: birthMonth,
+      dob_year: birthYear
+    };
+    
+    promises.push(new Promise((resolve) => {
+      submitToDOBAppsScript(birthdayData, function(result) {
+        console.log('Birthday result:', result);
+        resolve(result);
+      });
+    }));
+  }
+  
+  // Wait for all updates to complete
+  if (promises.length > 0) {
+    Promise.allSettled(promises).then((results) => {
+      console.log('All updates completed:', results);
+      
+      const failures = results.filter(result => 
+        result.status === 'rejected' || (result.value && result.value.error)
+      );
+      
+      if (failures.length > 0) {
+        console.error('Some updates failed:', failures);
+        alert('Some updates may have failed. Please check your information and try again.');
+      }
+      
+      closeModal('details-modal');
+      redirectWithPreloader('https://coach.sa/account?tab=profile', 3000);
+    });
+  } else {
+    submitBtn.textContent = originalText;
+    submitBtn.disabled = false;
+    alert('No changes detected. Please update at least one field.');
+  }
+});
+
+// FAVORITE STORE FORM - via METAFIELDS Apps Script
+document.getElementById('favorite-store-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const submitBtn = this.querySelector('.metafield-submit-btn');
+  const originalText = submitBtn.textContent;
+  submitBtn.textContent = 'Saving...';
+  submitBtn.disabled = true;
+  
+  const formData = {
+    customer_id: '{{ customer.id }}',
+    metafield_type: 'favorite_store',
+    favorite_store: document.getElementById('favorite_store').value
+  };
+  
+  submitToAppsScript(formData, function(result) {
+    closeModal('favorite-store-modal');
+    redirectWithPreloader('https://coach.sa/account?tab=profile', 3000);
+  });
+});
+
+// SIZES FORM - via METAFIELDS Apps Script
+document.getElementById('sizes-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const submitBtn = this.querySelector('.metafield-submit-btn');
+  const originalText = submitBtn.textContent;
+  submitBtn.textContent = 'Saving...';
+  submitBtn.disabled = true;
+  
+  const sizes = {};
+  
+  // Handle women's shoes with width concatenation
+  const womenShoesSize = document.getElementById('women_shoes').value;
+  const womenShoesWidth = document.getElementById('width_shoes_women').value;
+  
+  if (womenShoesSize && womenShoesWidth) {
+    sizes['Women Shoes'] = `${womenShoesSize} ${womenShoesWidth}`;
+  } else if (womenShoesSize) {
+    sizes['Women Shoes'] = womenShoesSize;
+  }
+  
+  // Handle men's shoes with width concatenation
+  const menShoesSize = document.getElementById('men_shoes').value;
+  const menShoesWidth = document.getElementById('width_shoes').value;
+  
+  if (menShoesSize && menShoesWidth) {
+    sizes['Men Shoes'] = `${menShoesSize} ${menShoesWidth}`;
+  } else if (menShoesSize) {
+    sizes['Men Shoes'] = menShoesSize;
+  }
+  
+  // Handle other size fields (non-shoes)
+  const otherSizeFields = {
+    'women_jackets': 'Women Jackets & Outerwear',
+    'women_tops': 'Women Tops',
+    'women_dresses': 'Women Dresses',
+    'women_bottoms': 'Women Bottoms',
+    'women_belts': 'Women Belts',
+    'men_jackets': 'Men Jackets & Outerwear',
+    'men_tops': 'Men Tops',
+    'men_bottoms': 'Men Bottoms',
+    'men_belts': 'Men Belts'
+  };
+  
+  Object.keys(otherSizeFields).forEach(field => {
+    const value = document.getElementById(field).value;
+    if (value) {
+      sizes[otherSizeFields[field]] = value;
+    }
+  });
+  
+  if (Object.keys(sizes).length === 0) {
+    alert('Please select at least one size.');
+    submitBtn.textContent = originalText;
+    submitBtn.disabled = false;
+    return;
+  }
+  
+  const formData = {
+    customer_id: '{{ customer.id }}',
+    metafield_type: 'preferred_sizes',
+    preferred_sizes_json: JSON.stringify(sizes)
+  };
+  
+  submitToAppsScript(formData, function(result) {
+    closeModal('sizes-modal');
+    redirectWithPreloader('https://coach.sa/account?tab=profile', 3000);
+  });
+});
+
+// CATEGORIES FORM - via METAFIELDS Apps Script
+document.getElementById('categories-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const submitBtn = this.querySelector('.metafield-submit-btn');
+  const originalText = submitBtn.textContent;
+  submitBtn.textContent = 'Saving...';
+  submitBtn.disabled = true;
+  
+  const categories = [];
+  const checkboxes = this.querySelectorAll('input[type="checkbox"]:checked');
+  
+  checkboxes.forEach(checkbox => {
+    categories.push(checkbox.value);
+  });
+  
+  if (categories.length === 0) {
+    alert('Please select at least one category.');
+    submitBtn.textContent = originalText;
+    submitBtn.disabled = false;
+    return;
+  }
+  
+  const formData = {
+    customer_id: '{{ customer.id }}',
+    metafield_type: 'my_categories',
+    my_categories_json: JSON.stringify(categories)
+  };
+  
+  submitToAppsScript(formData, function(result) {
+    closeModal('categories-modal');
+    redirectWithPreloader('https://coach.sa/account?tab=profile', 3000);
+  });
+});
+
+// SPECIAL MOMENT FORM - via METAFIELDS Apps Script - REMOVED YEAR FIELD
+document.getElementById('special-moment-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const submitBtn = this.querySelector('.metafield-submit-btn');
+  const originalText = submitBtn.textContent;
+  submitBtn.textContent = 'Saving...';
+  submitBtn.disabled = true;
+  
+  const momentType = document.getElementById('moment_type').value;
+  const month = document.getElementById('moment_month').value;
+  const day = document.getElementById('moment_day').value;
+  let description = document.getElementById('moment_description').value.trim();
+
+// If description is empty, assign spaces (e.g., 3 spaces)
+if (!description) {
+  description = '   '; // 3 spaces (adjust as needed)
+}
+  
+  const specialMomentData = {
+    date: {
+      month: month,
+      day: day
+      // REMOVED YEAR FIELD
+    },
+    description: description
+  };
+  
+  let metafieldType = '';
+  switch(momentType) {
+    case 'anniversary':
+      metafieldType = 'special_moments_anniversary';
+      break;
+    case 'loved_one_birthday':
+      metafieldType = 'special_moments_loved_one_birthday';
+      break;
+    case 'graduation':
+      metafieldType = 'special_moments_graduation';
+      break;
+    case 'special_day':
+      metafieldType = 'special_moments_special_day';
+      break;
+  }
+  
+  const formData = {
+    customer_id: '{{ customer.id }}',
+    metafield_type: metafieldType,
+    special_moments_json: JSON.stringify(specialMomentData)
+  };
+  
+  submitToAppsScript(formData, function(result) {
+    closeModal('special-moment-modal');
+    redirectWithPreloader('https://coach.sa/account?tab=profile', 3000);
+  });
+});
+
+// Remove special moments functionality
+  let momentToRemoveElement = null;
+  let momentToRemoveType = null;
+  let momentToRemoveLabel = null;
+
+  document.addEventListener('DOMContentLoaded', function () {
+    // On Remove button click, open modal
+    document.querySelectorAll('.remove-moment-btn').forEach(button => {
+      button.addEventListener('click', function () {
+        momentToRemoveElement = this.closest('.special-moment-item');
+        momentToRemoveType = this.getAttribute('data-moment');
+        momentToRemoveLabel = momentToRemoveType.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase());
+
+        // Set modal text
+        document.getElementById('removeMomentText').textContent =
+          `Are you sure you want to remove "${momentToRemoveLabel}" Special Moment from your account?`;
+
+        // Show modal
+        document.getElementById('removeMomentModal').style.display = 'flex';
+      });
+    });
+
+    // Cancel button
+    document.getElementById('cancelRemoveBtn').addEventListener('click', function () {
+      document.getElementById('removeMomentModal').style.display = 'none';
+      momentToRemoveElement = null;
+      momentToRemoveType = null;
+    });
+
+    // Confirm remove from modal
+    document.getElementById('confirmRemoveBtn').addEventListener('click', function () {
+      if (!momentToRemoveElement || !momentToRemoveType) return;
+
+      // Disable button and show loading state
+      this.disabled = true;
+      this.textContent = 'Removing...';
+
+      // Map moment type to metafield key
+      let metafieldType = '';
+      switch(momentToRemoveType) {
+        case 'anniversary':
+          metafieldType = 'special_moments_anniversary';
+          break;
+        case 'loved_one':
+          metafieldType = 'special_moments_loved_one_birthday';
+          break;
+        case 'graduation':
+          metafieldType = 'special_moments_graduation';
+          break;
+        case 'special_day':
+          metafieldType = 'special_moments_special_day';
+          break;
+      }
+
+      const formData = {
+        customer_id: '{{ customer.id }}',
+        metafield_type: metafieldType,
+        special_moments_json: ''
+      };
+
+      submitToAppsScript(formData, function (result) {
+        if (result.success) {
+          momentToRemoveElement.remove();
+          redirectWithPreloader('https://coach.sa/account?tab=profile', 3000);
+        } else {
+          alert('Error removing special moment: ' + result.error);
+          this.disabled = false;
+          this.textContent = 'Remove';
+        }
+      }.bind(this));
+
+      // Close modal immediately (optional: you can wait for response before hiding)
+      document.getElementById('removeMomentModal').style.display = 'none';
+    });
+  });
+
+// Additional event listeners and functionality
+document.addEventListener('DOMContentLoaded', function () {
+  const tabLinks = document.querySelectorAll('.tab-link');
+
+  // Add click listener to each tab
+  tabLinks.forEach(button => {
+    button.addEventListener('click', function () {
+      const tabId = this.dataset.tab;
+
+      // Update URL without reloading the page
+      const url = new URL(window.location);
+      url.searchParams.set('tab', tabId);
+      window.history.pushState({}, '', url);
+    });
+  });
+
+  // Optional: Trigger tab on page load if ?tab=x is in URL
+  const params = new URLSearchParams(window.location.search);
+  const tabParam = params.get('tab');
+  if (tabParam) {
+    const tabButton = document.querySelector(`.tab-link[data-tab="${tabParam}"]`);
+    if (tabButton) {
+      tabButton.click();
+    }
+  }
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+  const forms = document.querySelectorAll('#favorite-store-form, #sizes-form, #special-moment-form, #categories-form');
+
+  forms.forEach(function (form) {
+    const submitBtn = form.querySelector('.metafield-submit-btn');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Saving...';
+
+      setTimeout(function () {
+        redirectWithPreloader('https://coach.sa/account?tab=profile', 3000);
+      }, 2000);
+    });
+  });
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+  const urlParams = new URLSearchParams(window.location.search);
+  const tab = urlParams.get("tab");
+  
+  // If it's not 'dashboard', hide the profile completion box
+  if (tab !== "dashboard") {
+    const profileBox = document.querySelector(".profile-completion-box");
+    if (profileBox) {
+      profileBox.style.display = "none";
+    }
+  }
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+  const tabButtons = document.querySelectorAll(".tab-link");
+
+  tabButtons.forEach(button => {
+    button.addEventListener("click", function () {
+      const tab = this.getAttribute("data-tab");
+      window.location.href = `/account?tab=${tab}`;
+    });
+  });
+});
+
+// Character count for special moment description
+const textarea = document.getElementById('moment_description');
+const charCount = document.getElementById('char-count');
+const maxLength = 120;
+
+// Initial value
+if (textarea && charCount) {
+  charCount.textContent = `0/${maxLength}`;
+
+  textarea.addEventListener('input', () => {
+    const currentLength = textarea.value.length;
+    charCount.textContent = `${currentLength}/${maxLength}`;
+  });
+}
+
+// Address modal functionality
+window.addEventListener('load', function () {
+  const modal = document.getElementById('address-modal');
+  const openBtn = document.getElementById('open-address-modal');
+  const closeBtns = modal ? modal.querySelectorAll('.modal-close') : [];
+
+  if (!modal || !openBtn) return;
+
+  openBtn.addEventListener('click', () => {
+    modal.classList.remove('hidden');
+  });
+
+  closeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      modal.classList.add('hidden');
+    });
+  });
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.classList.add('hidden');
+    }
+  });
+});
+
+
+   let momentToRemove = null;
+
+  document.addEventListener('DOMContentLoaded', function () {
+    // Open modal on any "Remove" button click
+    document.querySelectorAll('.remove-moment-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const momentType = btn.getAttribute('data-moment');
+        const parentItem = btn.closest('.special-moment-item');
+        const momentLabel = momentType.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase());
+
+        momentToRemove = parentItem;
+
+        document.getElementById('removeMomentText').textContent =
+          `Are you sure you want to remove "${momentLabel}" Special Moment from your account?`;
+
+        document.getElementById('removeMomentModal').style.display = 'flex';
+      });
+    });
+
+    // Cancel button
+    document.getElementById('cancelRemoveBtn').addEventListener('click', function () {
+      document.getElementById('removeMomentModal').style.display = 'none';
+      momentToRemove = null;
+    });
+
+    // Confirm remove button
+    document.getElementById('confirmRemoveBtn').addEventListener('click', function () {
+      if (momentToRemove) {
+        momentToRemove.remove();
+        momentToRemove = null;
+      }
+      document.getElementById('removeMomentModal').style.display = 'none';
+
+      // Optionally: trigger metafield removal via AJAX/API here
+    });
+  });
+document.getElementById('closeModalBtn').addEventListener('click', function () {
+  document.getElementById('removeMomentModal').style.display = 'none';
+  momentToRemoveElement = null;
+  momentToRemoveType = null;
+});
+  
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.main-addresses.name",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 0
+    }
+  ]
+}
+{% endschema %}

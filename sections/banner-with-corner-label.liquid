@@ -1,0 +1,835 @@
+{%- comment -%}
+  This section has separate layout controls for Arabic (/ar) on desktop and mobile.
+  English positioning is unchanged; all Arabic controls apply only when dir="rtl".
+{%- endcomment -%}
+{%- assign active_lang = request.locale.iso_code | default: localization.language.iso_code | default: shop.locale | downcase -%}
+{%- assign lang_root = active_lang | split: '-' | first -%}
+{%- assign path_first_segment = request.path | remove_first: '/' | split: '/' | first -%}
+{%- assign dir_value = 'ltr' -%}
+{%- if lang_root == 'ar' or path_first_segment == 'ar' -%}
+  {%- assign dir_value = 'rtl' -%}
+{%- endif -%}
+
+{%- assign d_width = section.settings.desktop_content_width -%}
+{%- assign d_horizontal = section.settings.desktop_horizontal -%}
+{%- assign d_vertical = section.settings.desktop_vertical -%}
+{%- assign d_align = section.settings.desktop_text_align -%}
+{%- assign d_button_align = section.settings.desktop_text_align -%}
+{%- assign d_offset_x = section.settings.desktop_offset_x -%}
+{%- assign d_offset_y = section.settings.desktop_offset_y -%}
+{%- assign d_shift_x = 0 -%}
+{%- assign d_shift_y = 0 -%}
+
+{%- assign m_width = section.settings.mobile_content_width -%}
+{%- assign m_horizontal = section.settings.mobile_horizontal -%}
+{%- assign m_vertical = section.settings.mobile_vertical -%}
+{%- assign m_align = section.settings.mobile_text_align -%}
+{%- assign m_button_align = section.settings.mobile_text_align -%}
+{%- assign m_offset_x = section.settings.mobile_offset_x -%}
+{%- assign m_offset_y = section.settings.mobile_offset_y -%}
+{%- assign m_shift_x = 0 -%}
+{%- assign m_shift_y = 0 -%}
+
+{%- if dir_value == 'rtl' -%}
+  {%- assign d_width = section.settings.ar_desktop_width -%}
+  {%- assign d_horizontal = section.settings.ar_desktop_horizontal -%}
+  {%- assign d_vertical = section.settings.ar_desktop_vertical -%}
+  {%- assign d_align = section.settings.ar_desktop_text_align -%}
+  {%- assign d_button_align = section.settings.ar_desktop_cta_align -%}
+  {%- assign d_offset_x = section.settings.ar_desktop_offset_x -%}
+  {%- assign d_offset_y = section.settings.ar_desktop_offset_y -%}
+  {%- assign d_shift_x = section.settings.ar_desktop_shift_x -%}
+  {%- assign d_shift_y = section.settings.ar_desktop_shift_y -%}
+
+  {%- assign m_width = section.settings.ar_mobile_width -%}
+  {%- assign m_horizontal = section.settings.ar_mobile_horizontal -%}
+  {%- assign m_vertical = section.settings.ar_mobile_vertical -%}
+  {%- assign m_align = section.settings.ar_mobile_text_align -%}
+  {%- assign m_button_align = section.settings.ar_mobile_cta_align -%}
+  {%- assign m_offset_x = section.settings.ar_mobile_offset_x -%}
+  {%- assign m_offset_y = section.settings.ar_mobile_offset_y -%}
+  {%- assign m_shift_x = section.settings.ar_mobile_shift_x -%}
+  {%- assign m_shift_y = section.settings.ar_mobile_shift_y -%}
+{%- endif -%}
+
+{%- comment -%}
+  Flex alignment is relative to writing direction. In RTL, flex-start is right.
+{%- endcomment -%}
+{%- assign d_justify = 'center' -%}
+{%- assign m_justify = 'center' -%}
+{%- if dir_value == 'rtl' -%}
+  {%- if d_button_align == 'right' -%}
+    {%- assign d_justify = 'flex-start' -%}
+  {%- elsif d_button_align == 'left' -%}
+    {%- assign d_justify = 'flex-end' -%}
+  {%- endif -%}
+  {%- if m_button_align == 'right' -%}
+    {%- assign m_justify = 'flex-start' -%}
+  {%- elsif m_button_align == 'left' -%}
+    {%- assign m_justify = 'flex-end' -%}
+  {%- endif -%}
+{%- else -%}
+  {%- if d_button_align == 'left' -%}
+    {%- assign d_justify = 'flex-start' -%}
+  {%- elsif d_button_align == 'right' -%}
+    {%- assign d_justify = 'flex-end' -%}
+  {%- endif -%}
+  {%- if m_button_align == 'left' -%}
+    {%- assign m_justify = 'flex-start' -%}
+  {%- elsif m_button_align == 'right' -%}
+    {%- assign m_justify = 'flex-end' -%}
+  {%- endif -%}
+{%- endif -%}
+<section
+  class="tabby-banner {{ section.settings.custom_class }}" id="tabby-banner-{{ section.id }}"
+  dir="{{ dir_value }}"
+>
+  <div class="banner-image-wrapper">
+    {%- if section.settings.image_desktop != blank or section.settings.image_mobile != blank -%}
+      <picture>
+        {%- if section.settings.image_mobile != blank -%}
+          <source
+            media="(max-width: 767px)"
+            srcset="
+              {{ section.settings.image_mobile | image_url: width: 375 }} 375w,
+              {{ section.settings.image_mobile | image_url: width: 550 }} 550w,
+              {{ section.settings.image_mobile | image_url: width: 750 }} 750w,
+              {{ section.settings.image_mobile | image_url: width: 1000 }} 1000w,
+              {{ section.settings.image_mobile | image_url: width: 1200 }} 1200w
+            "
+            sizes="100vw"
+          >
+        {%- endif -%}
+        {%- assign hero_img = section.settings.image_desktop | default: section.settings.image_mobile -%}
+        {{
+          hero_img
+          | image_url: width: 2400
+          | image_tag:
+            class: 'banner-bg',
+            widths: '750, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2400',
+            sizes: '100vw',
+            alt: section.settings.heading,
+            loading: 'eager',
+            fetchpriority: 'high',
+            decoding: 'async'
+        }}
+      </picture>
+    {%- else -%}
+      {{ 'image' | placeholder_svg_tag: 'placeholder-svg banner-bg' }}
+    {%- endif -%}
+    {% if section.settings.corner_text != blank %}
+      <div class="corner-text">
+        {{ section.settings.corner_text }}
+      </div>
+    {% endif %}
+    <div class="banner-content">
+      {% assign heading_tag = section.settings.heading_tag | default: 'h2' %}
+      {% if section.settings.heading != blank %}
+        <{{ heading_tag }} class="banner-heading">
+          {{ section.settings.heading }}
+        </{{ heading_tag }}>
+      {% endif %}
+      {% if section.settings.headingto != blank %}
+        <h2 class="banner-heading bh-class">
+          {{ section.settings.headingto }}
+        </h2>
+      {% endif %}
+      <div class="parallel-buttons">
+        {% comment %} Button 1 {% endcomment %}
+        {% if section.settings.button_text_one != blank and section.settings.button_link_one != blank %}
+          {%- capture button_one_href -%}{% render 'localized-url', url: section.settings.button_link_one %}{%- endcapture -%}
+          <a href="{{ button_one_href | strip }}" class="banner-buttontwo oneto">
+            {{ section.settings.button_text_one }}
+          </a>
+        {% endif %}
+        {% if section.settings.button_text != blank and section.settings.button_link != blank %}
+          {%- capture button_href -%}{% render 'localized-url', url: section.settings.button_link %}{%- endcapture -%}
+          <a href="{{ button_href | strip }}" class="banner-buttontwo toto">
+            {{ section.settings.button_text }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  /* Scoped styles prevent other banners from affecting this section. */
+  #tabby-banner-{{ section.id }} { position: relative; width: 100%; overflow: hidden; }
+  #tabby-banner-{{ section.id }} .banner-image-wrapper { position: relative; width: 100%; }
+  #tabby-banner-{{ section.id }} picture,
+  #tabby-banner-{{ section.id }} .banner-bg { display: block; width: 100%; }
+  #tabby-banner-{{ section.id }} .banner-bg { height: auto; max-width: 100%; }
+  #tabby-banner-{{ section.id }} .banner-content {
+    position: absolute;
+    z-index: 2;
+    box-sizing: border-box;
+    width: {{ d_width }}%;
+    max-width: 700px;
+    padding: 0 clamp(10px, 1.5vw, 24px);
+    left: {% case d_horizontal %}{% when 'left' %}{{ d_offset_x }}px{% when 'right' %}auto{% else %}50%{% endcase %};
+    right: {% if d_horizontal == 'right' %}{{ d_offset_x }}px{% else %}auto{% endif %};
+    top: {% case d_vertical %}{% when 'top' %}{{ d_offset_y }}px{% when 'bottom' %}auto{% else %}50%{% endcase %};
+    bottom: {% if d_vertical == 'bottom' %}{{ d_offset_y }}px{% else %}auto{% endif %};
+    transform: translate({% if d_horizontal == 'center' %}calc(-50% + {{ d_shift_x }}px){% else %}{{ d_shift_x }}px{% endif %}, {% if d_vertical == 'middle' %}calc(-50% + {{ d_shift_y }}px){% else %}{{ d_shift_y }}px{% endif %});
+    text-align: {{ d_align }};
+    color: #fff;
+  }
+  #tabby-banner-{{ section.id }} .banner-heading {
+    font-family: 'HelveticaNeue53ExtendedNormal', Arial, sans-serif;
+    font-size: clamp(12px, 1.65vw, 28px);
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: #fff;
+    margin: 0 0 clamp(2px, .3vw, 10px);
+    overflow-wrap: normal;
+  }
+  #tabby-banner-{{ section.id }} .banner-heading.bh-class {
+    font-size: clamp(9px, 1.05vw, 16px);
+    line-height: 1.5;
+    font-weight: 400;
+    margin: 0 auto clamp(5px, .9vw, 15px);
+  }
+  #tabby-banner-{{ section.id }} .parallel-buttons {
+    display: flex;
+    justify-content: {{ d_justify }};
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px 22px;
+  }
+  #tabby-banner-{{ section.id }} .banner-buttontwo {
+    font-family: 'HelveticaNeue53ExtendedNormal', Arial, sans-serif;
+    font-size: clamp(9px, .85vw, 14px);
+    line-height: 1.35;
+    color: #fff !important;
+    text-decoration: none;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    padding: 0 0 2px;
+    margin: 0;
+    width: auto;
+  }
+  #tabby-banner-{{ section.id }} .banner-buttontwo:hover { opacity: .8; }
+  #tabby-banner-{{ section.id }} .corner-text {
+    position: absolute;
+    z-index: 3;
+    bottom: 5px;
+    font-family: 'HelveticaNeue53ExtendedNormal', Arial, sans-serif;
+    font-size: 12px;
+    color: #fff;
+    padding: 4px;
+  }
+  #tabby-banner-{{ section.id }}[dir="ltr"] .corner-text { left: 5px; }
+  #tabby-banner-{{ section.id }}[dir="rtl"] .corner-text { right: 5px; left: auto; }
+
+  /* Arabic direction remains RTL, even with custom Arabic positioning. */
+  #tabby-banner-{{ section.id }}[dir="rtl"] .banner-content {
+    direction: rtl;
+    text-align: {{ d_align }} !important;
+  }
+  #tabby-banner-{{ section.id }}[dir="rtl"] .banner-heading {
+    direction: rtl;
+    text-align: inherit !important;
+  }
+  #tabby-banner-{{ section.id }}[dir="rtl"] .parallel-buttons {
+    direction: rtl;
+    flex-direction: row;
+    justify-content: {{ d_justify }} !important;
+  }
+  #tabby-banner-{{ section.id }}[dir="rtl"] .banner-buttontwo {
+    direction: rtl;
+    text-align: start;
+    unicode-bidi: isolate;
+  }
+  #tabby-banner-{{ section.id }}[dir="rtl"] .corner-text {
+    direction: rtl;
+    text-align: right;
+  }
+  @media screen and (max-width: 767px) {
+    #tabby-banner-{{ section.id }} .banner-content {
+      width: {{ m_width }}%;
+      max-width: none;
+      padding: 0 6px;
+      left: {% case m_horizontal %}{% when 'left' %}{{ m_offset_x }}px{% when 'right' %}auto{% else %}50%{% endcase %};
+      right: {% if m_horizontal == 'right' %}{{ m_offset_x }}px{% else %}auto{% endif %};
+      top: {% case m_vertical %}{% when 'top' %}{{ m_offset_y }}px{% when 'bottom' %}auto{% else %}55%{% endcase %};
+      bottom: {% if m_vertical == 'bottom' %}{{ m_offset_y }}px{% else %}auto{% endif %};
+      transform: translate({% if m_horizontal == 'center' %}calc(-50% + {{ m_shift_x }}px){% else %}{{ m_shift_x }}px{% endif %}, {% if m_vertical == 'middle' %}calc(-50% + {{ m_shift_y }}px){% else %}{{ m_shift_y }}px{% endif %});
+      text-align: {{ m_align }};
+    }
+    #tabby-banner-{{ section.id }} .banner-heading {
+      font-size: clamp(18px, 5.1vw, 28px);
+      line-height: 1.3;
+      margin-bottom: 5px;
+    }
+    #tabby-banner-{{ section.id }} .banner-heading.bh-class {
+      font-size: clamp(12px, 3.6vw, 18px);
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+    #tabby-banner-{{ section.id }} .parallel-buttons {
+      justify-content: {{ m_justify }};
+      gap: 5px 18px;
+    }
+    #tabby-banner-{{ section.id }}[dir="rtl"] .banner-content {
+      text-align: {{ m_align }} !important;
+    }
+    #tabby-banner-{{ section.id }}[dir="rtl"] .parallel-buttons {
+      justify-content: {{ m_justify }} !important;
+    }
+    #tabby-banner-{{ section.id }} .banner-buttontwo { font-size: clamp(11px, 3.15vw, 14px); }
+    #tabby-banner-{{ section.id }} .corner-text { font-size: 11px; }
+  }
+</style>
+{% schema %}
+{
+  "name": "Banner with Corner Label",
+  "settings": [
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom CSS Class (optional)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "Desktop Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile Background Image"
+    },
+    {
+      "type": "text",
+      "id": "corner_text",
+      "label": "Corner Text",
+      "default": "Lilas"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main Heading",
+      "default": "Take on new adventures with Tabby."
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Main Heading Tag",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "headingto",
+      "label": "Second Heading",
+      "default": "Take on new adventures with Tabby."
+    },
+    {
+      "type": "text",
+      "id": "button_text_one",
+      "label": "Button Text One",
+      "default": "Shop All Bags"
+    },
+    {
+      "type": "url",
+      "id": "button_link_one",
+      "label": "Button Link One"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop All Bags"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Desktop content layout"
+    },
+    {
+      "type": "range",
+      "id": "desktop_content_width",
+      "label": "Content width",
+      "min": 20,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 60
+    },
+    {
+      "type": "select",
+      "id": "desktop_horizontal",
+      "label": "Horizontal",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "desktop_vertical",
+      "label": "Vertical",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "middle",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "middle"
+    },
+    {
+      "type": "select",
+      "id": "desktop_text_align",
+      "label": "Text Align",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "desktop_offset_x",
+      "label": "Horizontal edge offset",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "desktop_offset_y",
+      "label": "Vertical edge offset",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile content layout"
+    },
+    {
+      "type": "range",
+      "id": "mobile_content_width",
+      "label": "Content width",
+      "min": 20,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 94
+    },
+    {
+      "type": "select",
+      "id": "mobile_horizontal",
+      "label": "Horizontal",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "mobile_vertical",
+      "label": "Vertical",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "middle",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "middle"
+    },
+    {
+      "type": "select",
+      "id": "mobile_text_align",
+      "label": "Text Align",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "mobile_offset_x",
+      "label": "Horizontal edge offset",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mobile_offset_y",
+      "label": "Vertical edge offset",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Arabic /ar - Desktop"
+    },
+    {
+      "type": "paragraph",
+      "content": "These controls affect only Arabic (/ar) on desktop. English layout stays unchanged."
+    },
+    {
+      "type": "range",
+      "id": "ar_desktop_width",
+      "label": "Content width",
+      "min": 20,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 60
+    },
+    {
+      "type": "select",
+      "id": "ar_desktop_horizontal",
+      "label": "Content position X",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "ar_desktop_vertical",
+      "label": "Content position Y",
+      "default": "middle",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "middle",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "ar_desktop_text_align",
+      "label": "Text alignment",
+      "default": "right",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "ar_desktop_cta_align",
+      "label": "CTA button alignment",
+      "default": "right",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "ar_desktop_offset_x",
+      "label": "Left/right edge inset",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "ar_desktop_offset_y",
+      "label": "Top/bottom edge inset",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "ar_desktop_shift_x",
+      "label": "Fine tune X (+ moves right)",
+      "min": -200,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "ar_desktop_shift_y",
+      "label": "Fine tune Y (+ moves down)",
+      "min": -200,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Arabic /ar - Mobile"
+    },
+    {
+      "type": "paragraph",
+      "content": "These controls affect only Arabic (/ar) on mobile. English layout stays unchanged."
+    },
+    {
+      "type": "range",
+      "id": "ar_mobile_width",
+      "label": "Content width",
+      "min": 20,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 94
+    },
+    {
+      "type": "select",
+      "id": "ar_mobile_horizontal",
+      "label": "Content position X",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "ar_mobile_vertical",
+      "label": "Content position Y",
+      "default": "middle",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "middle",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "ar_mobile_text_align",
+      "label": "Text alignment",
+      "default": "right",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "ar_mobile_cta_align",
+      "label": "CTA button alignment",
+      "default": "right",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "ar_mobile_offset_x",
+      "label": "Left/right edge inset",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "ar_mobile_offset_y",
+      "label": "Top/bottom edge inset",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "ar_mobile_shift_x",
+      "label": "Fine tune X (+ moves right)",
+      "min": -200,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "ar_mobile_shift_y",
+      "label": "Fine tune Y (+ moves down)",
+      "min": -200,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Banner with Corner Label",
+      "category": "Hero Banners"
+    }
+  ]
+}
+{% endschema %}

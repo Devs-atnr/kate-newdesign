@@ -1,0 +1,547 @@
+class StickyHeader extends HTMLElement {
+    constructor() {
+        super();
+    }
+    connectedCallback() {
+        this.header = document.querySelector(".section-header");
+        this.headerIsAlwaysSticky = this.getAttribute("data-sticky-type") === "always" || this.getAttribute("data-sticky-type") === "reduce-logo-size";
+        this.headerBounds = {};
+
+        this.setHeaderHeight();
+
+        window.matchMedia("(max-width: 990px)").addEventListener("change", this.setHeaderHeight.bind(this));
+
+        if (this.headerIsAlwaysSticky) {
+            this.header.classList.add("shopify-section-header-sticky");
+        }
+
+        this.currentScrollTop = 0;
+        this.preventReveal = false;
+        this.predictiveSearch = this.querySelector("predictive-search");
+
+        this.onScrollHandler = this.onScroll.bind(this);
+        this.hideHeaderOnScrollUp = () => (this.preventReveal = true);
+
+        this.addEventListener("preventHeaderReveal", this.hideHeaderOnScrollUp);
+        window.addEventListener("scroll", this.onScrollHandler, false);
+
+        this.createObserver();
+    }
+
+    setHeaderHeight() {
+        document.documentElement.style.setProperty("--header-height", `${this.header.offsetHeight}px`);
+    }
+
+    disconnectedCallback() {
+        this.removeEventListener("preventHeaderReveal", this.hideHeaderOnScrollUp);
+        window.removeEventListener("scroll", this.onScrollHandler);
+    }
+
+    createObserver() {
+        let observer = new IntersectionObserver((entries, observer) => {
+            this.headerBounds = entries[0].intersectionRect;
+            observer.disconnect();
+        });
+
+        observer.observe(this.header);
+    }
+
+    onScroll() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+        if (this.predictiveSearch && this.predictiveSearch.isOpen) return;
+
+        if (scrollTop > this.currentScrollTop && scrollTop > this.headerBounds.bottom) {
+            this.header.classList.add("scrolled-past-header");
+            if (this.preventHide) return;
+            requestAnimationFrame(this.hide.bind(this));
+        } else if (scrollTop < this.currentScrollTop && scrollTop > this.headerBounds.bottom) {
+            this.header.classList.add("scrolled-past-header");
+            if (!this.preventReveal) {
+                requestAnimationFrame(this.reveal.bind(this));
+            } else {
+                window.clearTimeout(this.isScrolling);
+
+                this.isScrolling = setTimeout(() => {
+                    this.preventReveal = false;
+                }, 66);
+
+                requestAnimationFrame(this.hide.bind(this));
+            }
+        } else if (scrollTop <= this.headerBounds.top) {
+            this.header.classList.remove("scrolled-past-header");
+            requestAnimationFrame(this.reset.bind(this));
+        }
+
+        this.currentScrollTop = scrollTop;
+    }
+
+    hide() {
+        if (this.headerIsAlwaysSticky) return;
+        this.header.classList.add("shopify-section-header-hidden", "shopify-section-header-sticky");
+        this.closeMenuDisclosure();
+        this.closeSearchModal();
+    }
+
+    reveal() {
+        if (this.headerIsAlwaysSticky) return;
+        this.header.classList.add("shopify-section-header-sticky", "animate");
+        this.header.classList.remove("shopify-section-header-hidden");
+    }
+
+    reset() {
+        if (this.headerIsAlwaysSticky) return;
+        this.header.classList.remove("shopify-section-header-hidden", "shopify-section-header-sticky", "animate");
+    }
+
+    closeMenuDisclosure() {
+        this.disclosures = this.disclosures || this.header.querySelectorAll("header-menu");
+        this.disclosures.forEach((disclosure) => disclosure.close());
+    }
+
+    closeSearchModal() {
+  this.searchModal = this.searchModal || this.header.querySelector("details-modal");
+
+  if (this.searchModal && typeof this.searchModal.close === "function") {
+    this.searchModal.close(false);
+  }
+}
+
+}
+
+customElements.define("sticky-header", StickyHeader);
+
+// Hover Mega menu opening function
+function bindMegaMenuHover(item) {
+    let timeout;
+
+    item.addEventListener("mouseenter", () => {
+        clearTimeout(timeout);
+        item.setAttribute("open", true);
+    });
+
+    item.addEventListener("mouseleave", () => {
+        timeout = setTimeout(() => {
+            item.removeAttribute("open");
+        }, 200);
+    });
+}
+
+document.querySelectorAll("details.mega-menu").forEach((menu) => {
+  bindMegaMenuHover(menu);
+
+  const tabs = menu.querySelectorAll(".mega-menu__tab");
+  const panels = menu.querySelectorAll(".mega-menu__tab-panel");
+  const allImages = menu.querySelectorAll(".mega-menu__image");
+
+  // Set the first tab as active by default when menu is hovered
+  const activateFirstTab = () => {
+    const firstTab = tabs[0];
+    const firstPanel = menu.querySelector(`.mega-menu__tab-panel[data-tab-id="${firstTab.getAttribute("data-tab")}"]`);
+    
+    // Activate the first tab and its associated panel
+    tabs.forEach((tab) => tab.classList.remove("active"));
+    panels.forEach((panel) => panel.classList.remove("active"));
+    firstTab.classList.add("active");
+    if (firstPanel) firstPanel.classList.add("active");
+
+    // Show the image related to the first tab
+    const imageId = `image-${firstTab.getAttribute("data-tab").replace("coach", "child-")}`;
+    const firstImage = menu.querySelector(`#${imageId}`);
+    allImages.forEach((img) => img.classList.remove("active"));
+    if (firstImage) firstImage.classList.add("active");
+  };
+
+  // Call the function to set the first tab active by default
+  activateFirstTab();
+
+  // Child tabs logic (hover/focus/click)
+  tabs.forEach((tab) => {
+    const targetPanelId = tab.getAttribute("data-tab");
+    const targetPanel = menu.querySelector(`.mega-menu__tab-panel[data-tab-id="${targetPanelId}"]`);
+
+    const activateTab = () => {
+      tabs.forEach((t) => t.classList.remove("active"));
+      panels.forEach((p) => p.classList.remove("active"));
+      tab.classList.add("active");
+      if (targetPanel) targetPanel.classList.add("active");
+
+      // Show child preview image
+      const imageId = `image-${targetPanelId.replace("coach", "child-")}`;
+      const imageToShow = menu.querySelector(`#${imageId}`);
+      allImages.forEach((img) => img.classList.remove("active"));
+      if (imageToShow) imageToShow.classList.add("active");
+    };
+
+    tab.addEventListener("mouseenter", activateTab);
+    tab.addEventListener("focus", activateTab);
+
+    tab.addEventListener("click", () => {
+      const url = tab.getAttribute("data-url");
+      if (url) window.location.href = url;
+    });
+  });
+
+  // Grandchild (nested) items logic
+  const childItems = menu.querySelectorAll(".mega-menu__nested-item");
+  childItems.forEach((item) => {
+    const imageId = `image-${item.dataset.image}`;
+    const targetImage = menu.querySelector(`#${imageId}`);
+
+    const activateImage = () => {
+      allImages.forEach((img) => img.classList.remove("active"));
+      if (targetImage) {
+        targetImage.classList.add("active");
+      } else {
+        console.warn("No image found for:", imageId);
+      }
+    };
+
+    item.addEventListener("mouseenter", activateImage);
+    item.addEventListener("focus", activateImage);
+
+    item.addEventListener("click", () => {
+      const url = item.dataset.url;
+      if (url) window.location.href = url;
+    });
+  });
+});
+
+
+// Toast function
+let toastTimeout;
+
+function isArabicLocale() {
+  var lang = (document.documentElement.lang || "").toLowerCase();
+  var path = location.pathname || "";
+  var block = document.querySelector(".js-wishlistBlock");
+  var fromBlock = block && block.getAttribute("data-wishlist-locale") === "ar";
+  return fromBlock || lang.indexOf("ar") === 0 || document.documentElement.dir === "rtl" || /^\/ar(\/|$)/.test(path);
+}
+
+function getWishlistPageUrl() {
+  return isArabicLocale() ? "/ar/pages/wishlist" : "/pages/wishlist";
+}
+
+function getProductHandleFromUrl(url) {
+  var m = String(url || "").match(/\/products\/([^\/?#]+)/);
+  return m ? decodeURIComponent(m[1]) : "";
+}
+
+function localizeProductUrl(url) {
+  var handle = getProductHandleFromUrl(url);
+  if (!handle) return url || "#";
+  var qs = "";
+  var qIdx = String(url).indexOf("?");
+  if (qIdx !== -1) qs = String(url).slice(qIdx);
+  return (isArabicLocale() ? "/ar" : "") + "/products/" + handle + qs;
+}
+
+function getWishlist() {
+  var list = [];
+  try {
+    list = JSON.parse(localStorage.getItem("wishlist")) || [];
+  } catch (e) {
+    list = [];
+  }
+  // Migrate older entries (title-only) to handle-based records
+  var changed = false;
+  list = list.map(function (item) {
+    if (!item) return item;
+    if (!item.productHandle) {
+      item.productHandle = getProductHandleFromUrl(item.productUrl);
+      changed = true;
+    }
+    if (!item.productTitleEn && !item.productTitleAr && item.productTitle) {
+      item.productTitleEn = item.productTitle;
+      changed = true;
+    }
+    return item;
+  });
+  if (changed) localStorage.setItem("wishlist", JSON.stringify(list));
+  return list;
+}
+
+function saveWishlist(list) {
+  localStorage.setItem("wishlist", JSON.stringify(list || []));
+}
+
+function resolveWishlistTitle(item) {
+  if (!item) return "";
+  if (isArabicLocale()) {
+    return item.productTitleAr || item.productTitle || item.productTitleEn || "";
+  }
+  return item.productTitleEn || item.productTitle || item.productTitleAr || "";
+}
+
+function readVisibleTitle(btn) {
+  var card = btn.closest(".card, .grid__item, .c-product, product-info, .product, li");
+  if (card) {
+    var el = card.querySelector(
+      ".card__heading a, .card__heading, .c-product__title a, .c-product__title, .product__title, h1.product__title, h1"
+    );
+    if (el) {
+      var text = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if (text) return text;
+    }
+  }
+  return (btn.getAttribute("data-title") || "").trim();
+}
+
+function showToast(t, e, i) {
+    e = e || "added";
+    i = i || getWishlistPageUrl();
+    var addedMsg = isArabicLocale()
+      ? 'تمت إضافة <strong>' + t + '</strong> إلى <a href="' + i + '" class="wishlist-link">قائمة الأمنيات</a>.'
+      : 'The <strong>' + t + '</strong> has been added to <a href="' + i + '" class="wishlist-link">your Wishlist</a>.';
+    var removedMsg = isArabicLocale()
+      ? 'تمت إزالة "' + t + '" من قائمة الأمنيات.'
+      : 'The "' + t + '" has been removed from your Wishlist.';
+    let l = document.getElementById("wishlist-toast"),
+        s = l && l.querySelector(".toast-message");
+    l &&
+        s &&
+        ("added" === e ? (s.innerHTML = addedMsg) : (s.textContent = removedMsg),
+        (l.style.display = "flex"),
+        l.classList.remove("animate"),
+        l.offsetWidth,
+        l.classList.add("animate"),
+        toastTimeout && clearTimeout(toastTimeout),
+        (toastTimeout = setTimeout(() => {
+            hideToast();
+        }, 3e3)));
+}
+function hideToast() {
+    let t = document.getElementById("wishlist-toast");
+    t && ((t.style.display = "none"), t.classList.remove("animate"));
+}
+function toggleWishlist(t) {
+  var title = readVisibleTitle(t) || t.getAttribute("data-title") || "";
+  var handle = t.getAttribute("data-handle") || getProductHandleFromUrl(t.getAttribute("data-url"));
+  var item = {
+    productTitle: title,
+    productHandle: handle,
+    productImg: t.getAttribute("data-img"),
+    productPrice: t.getAttribute("data-price"),
+    productUrl: t.getAttribute("data-url")
+  };
+  if (isArabicLocale()) item.productTitleAr = title;
+  else item.productTitleEn = title;
+
+  let wishlist = getWishlist();
+  let alreadyExists = wishlist.some(function (entry) {
+    if (handle && entry.productHandle) return entry.productHandle === handle;
+    return entry.productTitle === item.productTitle;
+  });
+
+  if (alreadyExists) {
+    wishlist = wishlist.filter(function (entry) {
+      if (handle && entry.productHandle) return entry.productHandle !== handle;
+      return entry.productTitle !== item.productTitle;
+    });
+    saveWishlist(wishlist);
+    showToast(title, "removed");
+
+    t.innerHTML = `
+      <svg class="heart-outline" width="25px" height="25px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" fill="none" width="24" height="24"/>
+        <g>
+          <path d="M16.5 4.5c2.206 0 4 1.794 4 4 0 4.67-5.543 8.94-8.5 11.023C9.043 17.44 3.5 13.17 3.5 8.5c0-2.206 1.794-4 4-4 1.298 0 2.522.638 3.273 1.706L12 7.953l1.227-1.746c.75-1.07 1.975-1.707 3.273-1.707m0-1.5c-1.862 0-3.505.928-4.5 2.344C11.005 3.928 9.362 3 7.5 3 4.462 3 2 5.462 2 8.5c0 5.72 6.5 10.438 10 12.85 3.5-2.412 10-7.13 10-12.85C22 5.462 19.538 3 16.5 3z"/>
+        </g>
+      </svg>
+    `;
+
+    let productBlock = t.closest(".wishlist-product__list");
+    if (productBlock) productBlock.remove();
+
+  } else {
+    wishlist.push(item);
+    saveWishlist(wishlist);
+    showToast(title, "added", getWishlistPageUrl());
+
+    t.innerHTML = `
+      <svg class="heart-filled" width="25px" height="25px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M19.3 5.71002C18.841 5.24601 18.2943 4.87797 17.6917 4.62731C17.0891 4.37666 16.4426 4.2484 15.79 4.25002C15.1373 4.2484 14.4909 4.37666 13.8883 4.62731C13.2857 4.87797 12.739 5.24601 12.28 5.71002L12 6.00002L11.72 5.72001C10.7917 4.79182 9.53273 4.27037 8.22 4.27037C6.90726 4.27037 5.64829 4.79182 4.72 5.72001C3.80386 6.65466 3.29071 7.91125 3.29071 9.22002C3.29071 10.5288 3.80386 11.7854 4.72 12.72L11.49 19.51C11.6306 19.6505 11.8212 19.7294 12.02 19.7294C12.2187 19.7294 12.4094 19.6505 12.55 19.51L19.32 12.72C20.2365 11.7823 20.7479 10.5221 20.7442 9.21092C20.7405 7.89973 20.2218 6.64248 19.3 5.71002Z" fill="#000000"/>
+      </svg>
+    `;
+  }
+
+  const updatedWishlist = getWishlist();
+  const container = document.querySelector(".js-wishlistBlock");
+  if (container && updatedWishlist.length === 0) {
+    container.innerHTML = isArabicLocale()
+      ? '<p class="empty-wishlist-message">قائمة الأمنيات فارغة.</p>'
+      : '<p class="empty-wishlist-message">Your wishlist is empty.</p>';
+  } else if (container) {
+    displayWishlist();
+  }
+}
+
+function removeFromWishlist(t) {
+    let e = getWishlist();
+    e = e.filter(function (entry) {
+      return entry.productTitle !== t && entry.productHandle !== t;
+    });
+    saveWishlist(e);
+    displayWishlist();
+}
+function displayWishlist() {
+    let t = getWishlist();
+    let i = document.querySelector(".js-wishlistBlock");
+    if (!i) return;
+    if (0 === t.length) {
+      i.innerHTML = isArabicLocale()
+        ? '<p class="empty-wishlist-message">قائمة الأمنيات فارغة.</p>'
+        : '<p class="empty-wishlist-message">Your wishlist is empty.</p>';
+      return;
+    }
+    let e = t
+            .map(function (item) {
+              var title = resolveWishlistTitle(item);
+              var url = localizeProductUrl(item.productUrl);
+              var handle = item.productHandle || getProductHandleFromUrl(item.productUrl);
+              var safeTitle = String(title || "").replace(/"/g, "&quot;");
+              return `
+<div class="wishlist-product__list">
+  <div class="c-product">
+    <a href="${url}">
+      <img src="${item.productImg}" alt="${safeTitle}">
+    </a>
+    <h3 class="c-product__title card__heading h5">
+      <a class="full-unstyled-link" href="${url}">${title}</a>
+    </h3>
+    
+
+    <button 
+      class="wishlist_button" 
+      data-title="${safeTitle}" 
+      data-handle="${handle}"
+      data-img="${item.productImg}" 
+      data-price="${item.productPrice || ""}" 
+      data-url="${item.productUrl}" 
+      onclick="toggleWishlist(this)"
+      aria-label="Remove from Wishlist"
+    >
+      <svg class="heart-filled" width="25px" height="25px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M19.3 5.71002C18.841 5.24601 18.2943 4.87797 17.6917 4.62731C17.0891 4.37666 16.4426 4.2484 15.79 4.25002C15.1373 4.2484 14.4909 4.37666 13.8883 4.62731C13.2857 4.87797 12.739 5.24601 12.28 5.71002L12 6.00002L11.72 5.72001C10.7917 4.79182 9.53273 4.27037 8.22 4.27037C6.90726 4.27037 5.64829 4.79182 4.72 5.72001C3.80386 6.65466 3.29071 7.91125 3.29071 9.22002C3.29071 10.5288 3.80386 11.7854 4.72 12.72L11.49 19.51C11.6306 19.6505 11.8212 19.7294 12.02 19.7294C12.2187 19.7294 12.4094 19.6505 12.55 19.51L19.32 12.72C20.2365 11.7823 20.7479 10.5221 20.7442 9.21092C20.7405 7.89973 20.2218 6.64248 19.3 5.71002Z" fill="#000000"/>
+      </svg>
+    </button>
+  </div>
+</div>
+    `;
+            })
+            .join("");
+    i.innerHTML = e;
+}
+
+function syncWishlistButtons() {
+    let t = getWishlist(),
+        e = document.querySelectorAll(".wishlist_button");
+    var changed = false;
+    e.forEach(function (btn) {
+        let handle = btn.getAttribute("data-handle") || getProductHandleFromUrl(btn.getAttribute("data-url"));
+        let titleAttr = btn.getAttribute("data-title") || "";
+        let visible = readVisibleTitle(btn);
+        let title = visible || titleAttr;
+        let match = t.find(function (entry) {
+          if (handle && entry.productHandle) return entry.productHandle === handle;
+          return entry.productTitle === titleAttr || entry.productTitle === title;
+        });
+        let inList = !!match;
+        if (match && title) {
+          if (isArabicLocale()) {
+            if (match.productTitleAr !== title) {
+              match.productTitleAr = title;
+              match.productTitle = title;
+              changed = true;
+            }
+          } else if (match.productTitleEn !== title) {
+            match.productTitleEn = title;
+            match.productTitle = title;
+            changed = true;
+          }
+          if (!match.productHandle && handle) {
+            match.productHandle = handle;
+            changed = true;
+          }
+        }
+        btn.innerHTML = inList
+            ? `<svg class="heart-filled" width="25px" height="25px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M19.3 5.71002C18.841 5.24601 18.2943 4.87797 17.6917 4.62731C17.0891 4.37666 16.4426 4.2484 15.79 4.25002C15.1373 4.2484 14.4909 4.37666 13.8883 4.62731C13.2857 4.87797 12.739 5.24601 12.28 5.71002L12 6.00002L11.72 5.72001C10.7917 4.79182 9.53273 4.27037 8.22 4.27037C6.90726 4.27037 5.64829 4.79182 4.72 5.72001C3.80386 6.65466 3.29071 7.91125 3.29071 9.22002C3.29071 10.5288 3.80386 11.7854 4.72 12.72L11.49 19.51C11.6306 19.6505 11.8212 19.7294 12.02 19.7294C12.2187 19.7294 12.4094 19.6505 12.55 19.51L19.32 12.72C20.2365 11.7823 20.7479 10.5221 20.7442 9.21092C20.7405 7.89973 20.2218 6.64248 19.3 5.71002Z" fill="#000000"/>
+               </svg>`
+            : `<svg class="heart-outline" width="25px" height="25px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="0" fill="none" width="24" height="24"/>
+                  <g>
+                    <path d="M16.5 4.5c2.206 0 4 1.794 4 4 0 4.67-5.543 8.94-8.5 11.023C9.043 17.44 3.5 13.17 3.5 8.5c0-2.206 1.794-4 4-4 1.298 0 2.522.638 3.273 1.706L12 7.953l1.227-1.746c.75-1.07 1.975-1.707 3.273-1.707m0-1.5c-1.862 0-3.505.928-4.5 2.344C11.005 3.928 9.362 3 7.5 3 4.462 3 2 5.462 2 8.5c0 5.72 6.5 10.438 10 12.85 3.5-2.412 10-7.13 10-12.85C22 5.462 19.538 3 16.5 3z"/>
+                  </g>
+               </svg>`;
+    });
+    if (changed) saveWishlist(t);
+}
+
+function initWishlistUI() {
+    syncWishlistButtons();
+    displayWishlist();
+    // Langify often translates card titles after paint — refresh titles once more
+    setTimeout(function () {
+      syncWishlistButtons();
+      displayWishlist();
+    }, 1200);
+}
+
+function initFooterAccordion() {
+    if (window.innerWidth <= 767) {
+      document.querySelectorAll("footer .accordion-toggle").forEach(function (toggle) {
+        toggle.addEventListener("click", function () {
+          const content = toggle.nextElementSibling;
+          if (!content) return;
+          const isOpen = content.classList.contains("active");
+          document.querySelectorAll("footer .accordion-content").forEach(c => c.classList.remove("active"));
+          document.querySelectorAll("footer .accordion-toggle").forEach(t => t.classList.remove("active"));
+          if (!isOpen) {
+            content.classList.add("active");
+            toggle.classList.add("active");
+          }
+        });
+      });
+    }
+}
+
+function initBannerVideos() {
+  const banner = document.querySelector(".banner-container-983adf");
+  if (!banner) return;
+  const videos = banner.querySelectorAll("video");
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          videos.forEach(v => { if (v.paused) v.play().catch(() => {}); });
+        } else {
+          videos.forEach(v => v.pause());
+        }
+      });
+    },
+    { threshold: 0.2 }
+  );
+  observer.observe(banner);
+}
+
+function bootDelayCustom() {
+  initWishlistUI();
+  initFooterAccordion();
+  initBannerVideos();
+  document.querySelectorAll(".search__input").forEach((t) => {
+    let e = t.getAttribute("placeholder"),
+        i = t.getAttribute("data-placeholder");
+    t.addEventListener("focus", () => t.setAttribute("placeholder", i));
+    t.addEventListener("blur", () => t.setAttribute("placeholder", e));
+  });
+}
+
+// Deferred via script-after-load — DOMContentLoaded may already have fired
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootDelayCustom);
+} else {
+  bootDelayCustom();
+}
+document.addEventListener("theme:scripts:loaded", initWishlistUI);

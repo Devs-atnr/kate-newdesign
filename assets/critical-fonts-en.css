@@ -1,0 +1,24 @@
+/* Critical EN fonts for above-the-fold text only. Full set loads deferred. */
+@font-face {
+  font-family: 'HelveticaLTW05-Roman';
+  src: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/Helvetica-Roman_1.woff2?v=1753201381') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'HelveticaNeueLTPro-BdEx';
+  src: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/neue_helvetica_73_extended_bold.woff2?v=1741341449') format('woff2');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'HelveticaNeue53ExtendedNormal';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/neue_helvetica_53_extended-v1.1_5443b974-0104-49f9-8c7a-9b3920361d61.woff2?v=1774964316') format('woff2');
+}

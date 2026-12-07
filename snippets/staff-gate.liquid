@@ -1,0 +1,438 @@
+{% comment %}
+  snippets/staff-gate.liquid
+
+  Include this near the top of sections/main-product.liquid:
+    {% render 'staff-gate' %}
+
+  Behavior:
+  - If the URL has ?pc=2 (or &pc=2), a full-screen overlay covers the page
+    and blocks all interaction until they enter a valid 4-digit staff ID.
+  - On success, the overlay disappears and the page behaves normally.
+  - Auth state is kept ONLY in memory (window.__staffAuth), not in
+    sessionStorage/localStorage. On purpose: refreshing the page, or
+    navigating to a new product page, always shows the login gate again.
+    Nothing about "being logged {% comment %}
+  snippets/staff-gate.liquid
+
+  Include this near the top of sections/main-product.liquid:
+    {% render 'staff-gate' %}
+
+  Behavior:
+  - If the URL has ?pc=2 (or &pc=2), a full-screen overlay covers the page
+    and blocks all interaction until they enter a valid 4-digit staff ID.
+  - On success, the overlay disappears and the page behaves normally.
+  - Auth state is kept ONLY in memory (window.__staffAuth), not in
+    sessionStorage/localStorage. On purpose: refreshing the page, or
+    navigating to a new product page, always shows the login gate again.
+    Nothing about "being logged in" survives a page load.
+
+  IMPORTANT: Prefer serving this API on standard HTTPS port 443
+  (e.g. https://api2.moallimunited.com) — non-standard ports like :8080
+  are frequently flagged by Norton / antivirus as suspicious.
+{% endcomment %}
+
+<style>
+  #staffgate-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999; /* above the pc- customizer overlay (9999) intentionally */
+    background: rgba(0, 0, 0, 0.75);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  #staffgate-card {
+    background: #fff;
+    width: 100%;
+    max-width: 320px;
+    padding: 36px 28px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    text-align: center;
+  }
+
+  #staffgate-card h2 {
+    margin: 0 0 4px;
+    font-size: 20px;
+  }
+
+  #staffgate-card p.staffgate-sub {
+    margin: 0 0 22px;
+    font-size: 13px;
+    color: #666;
+  }
+
+  #staffgate-form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+  }
+
+  #staffgate-form label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+  }
+
+  #staffgate-form input {
+    font-size: 20px;
+    letter-spacing: 6px;
+    text-align: center;
+    padding: 12px;
+    margin-bottom: 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+  }
+
+  #staffgate-form input:focus {
+    border-color: #111;
+  }
+
+  #staffgate-submit {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #111;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+
+  #staffgate-submit:disabled {
+    background: #999;
+    cursor: not-allowed;
+  }
+
+  #staffgate-error {
+    color: #d92d20;
+    font-size: 12px;
+    min-height: 16px;
+    margin: 10px 0 0;
+  }
+</style>
+
+<div id="staffgate-overlay">
+  <div id="staffgate-card">
+    <h2>Staff Login</h2>
+    <p class="staffgate-sub">Enter your staff ID to continue</p>
+    <form id="staffgate-form" autocomplete="off">
+      <label for="staffgate-uid">Staff ID</label>
+      <input type="text" id="staffgate-uid" inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="0000" autocomplete="off" required />
+
+      <button type="submit" id="staffgate-submit">Unlock</button>
+      <p id="staffgate-error"></p>
+    </form>
+  </div>
+</div>
+
+<script>
+  (function () {
+    // ⚠️ EDIT THIS to your real backend URL before going live.
+    // Exposed on window so other snippets (e.g. staff-cart-review) can hit
+    // the same backend without redefining this constant.
+    // Prefer central config (port 443). Do not hard-code :8080 — Norton flags it.
+    window.STAFF_API_BASE = window.STAFF_API_BASE || (window.__MOALLIM_API && window.__MOALLIM_API.staff) || "http://api2.moallimunited.com:8080";
+    const STAFF_API_BASE = window.STAFF_API_BASE;
+
+    const params = new URLSearchParams(window.location.search);
+    const gateRequested = params.get("pc") === "2";
+    if (!gateRequested) return; // no ?pc=2 present, do nothing at all
+
+    // In-memory only — intentionally NOT sessionStorage/localStorage, so a
+    // refresh (or a new product page) always re-prompts for login.
+    // Shape once authenticated: { token, staff }
+    window.__staffAuth = window.__staffAuth || null;
+
+    function alreadyAuthed() {
+      return !!(window.__staffAuth && window.__staffAuth.token);
+    }
+
+    if (alreadyAuthed()) return; // already logged in during THIS page load, skip the gate
+
+    const overlay = document.getElementById("staffgate-overlay");
+    const form = document.getElementById("staffgate-form");
+    const uidInput = document.getElementById("staffgate-uid");
+    const submitBtn = document.getElementById("staffgate-submit");
+    const errorEl = document.getElementById("staffgate-error");
+
+    function digitsOnly(input) {
+      input.addEventListener("input", function () {
+        input.value = input.value.replace(/\D/g, "").slice(0, 4);
+      });
+    }
+    digitsOnly(uidInput);
+
+    function showGate() {
+      document.documentElement.style.overflow = "hidden";
+      overlay.style.display = "flex";
+    }
+
+    function hideGate() {
+      document.documentElement.style.overflow = "";
+      overlay.style.display = "none";
+    }
+
+    showGate();
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      errorEl.textContent = "";
+
+      const uid = uidInput.value;
+
+      if (!/^\d{4}$/.test(uid)) {
+        errorEl.textContent = "Staff ID needs to be exactly 4 digits.";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Checking...";
+
+      fetch(STAFF_API_BASE + "/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ uid: uid }),
+      })
+        .then(function (res) {
+          return res.json().then(function (data) {
+            return { ok: res.ok, data: data };
+          });
+        })
+        .then(function (result) {
+          if (!result.ok) {
+            throw new Error(result.data.error || "Login failed.");
+          }
+          window.__staffAuth = {
+            token: result.data.token,
+            staff: result.data.staff,
+          };
+
+          // Let the rest of the page (e.g. the customizer) know staff mode is unlocked.
+          document.dispatchEvent(
+            new CustomEvent("staffgate:authenticated", { detail: result.data.staff })
+          );
+
+          hideGate();
+        })
+        .catch(function (err) {
+          errorEl.textContent = err.message || "Something went wrong. Try again.";
+        })
+        .finally(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Unlock";
+        });
+    });
+  })();
+</script>
+in" survives a page load.
+
+  IMPORTANT: Prefer serving this API on standard HTTPS port 443
+  (e.g. https://api2.moallimunited.com) — non-standard ports like :8080
+  are frequently flagged by Norton / antivirus as suspicious.
+{% endcomment %}
+
+<style>
+  #staffgate-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999; /* above the pc- customizer overlay (9999) intentionally */
+    background: rgba(0, 0, 0, 0.75);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  #staffgate-card {
+    background: #fff;
+    width: 100%;
+    max-width: 320px;
+    padding: 36px 28px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    text-align: center;
+  }
+
+  #staffgate-card h2 {
+    margin: 0 0 4px;
+    font-size: 20px;
+  }
+
+  #staffgate-card p.staffgate-sub {
+    margin: 0 0 22px;
+    font-size: 13px;
+    color: #666;
+  }
+
+  #staffgate-form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+  }
+
+  #staffgate-form label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+  }
+
+  #staffgate-form input {
+    font-size: 20px;
+    letter-spacing: 6px;
+    text-align: center;
+    padding: 12px;
+    margin-bottom: 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+  }
+
+  #staffgate-form input:focus {
+    border-color: #111;
+  }
+
+  #staffgate-submit {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #111;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+
+  #staffgate-submit:disabled {
+    background: #999;
+    cursor: not-allowed;
+  }
+
+  #staffgate-error {
+    color: #d92d20;
+    font-size: 12px;
+    min-height: 16px;
+    margin: 10px 0 0;
+  }
+</style>
+
+<div id="staffgate-overlay">
+  <div id="staffgate-card">
+    <h2>Staff Login</h2>
+    <p class="staffgate-sub">Enter your staff ID to continue</p>
+    <form id="staffgate-form" autocomplete="off">
+      <label for="staffgate-uid">Staff ID</label>
+      <input type="text" id="staffgate-uid" inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="0000" autocomplete="off" required />
+
+      <button type="submit" id="staffgate-submit">Unlock</button>
+      <p id="staffgate-error"></p>
+    </form>
+  </div>
+</div>
+
+<script>
+  (function () {
+    // ⚠️ EDIT THIS to your real backend URL before going live.
+    // Exposed on window so other snippets (e.g. staff-cart-review) can hit
+    // the same backend without redefining this constant.
+    // Prefer central config (port 443). Do not hard-code :8080 — Norton flags it.
+    window.STAFF_API_BASE = window.STAFF_API_BASE || (window.__MOALLIM_API && window.__MOALLIM_API.staff) || "http://api2.moallimunited.com:8080";
+    const STAFF_API_BASE = window.STAFF_API_BASE;
+
+    const params = new URLSearchParams(window.location.search);
+    const gateRequested = params.get("pc") === "2";
+    if (!gateRequested) return; // no ?pc=2 present, do nothing at all
+
+    // In-memory only — intentionally NOT sessionStorage/localStorage, so a
+    // refresh (or a new product page) always re-prompts for login.
+    // Shape once authenticated: { token, staff }
+    window.__staffAuth = window.__staffAuth || null;
+
+    function alreadyAuthed() {
+      return !!(window.__staffAuth && window.__staffAuth.token);
+    }
+
+    if (alreadyAuthed()) return; // already logged in during THIS page load, skip the gate
+
+    const overlay = document.getElementById("staffgate-overlay");
+    const form = document.getElementById("staffgate-form");
+    const uidInput = document.getElementById("staffgate-uid");
+    const submitBtn = document.getElementById("staffgate-submit");
+    const errorEl = document.getElementById("staffgate-error");
+
+    function digitsOnly(input) {
+      input.addEventListener("input", function () {
+        input.value = input.value.replace(/\D/g, "").slice(0, 4);
+      });
+    }
+    digitsOnly(uidInput);
+
+    function showGate() {
+      document.documentElement.style.overflow = "hidden";
+      overlay.style.display = "flex";
+    }
+
+    function hideGate() {
+      document.documentElement.style.overflow = "";
+      overlay.style.display = "none";
+    }
+
+    showGate();
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      errorEl.textContent = "";
+
+      const uid = uidInput.value;
+
+      if (!/^\d{4}$/.test(uid)) {
+        errorEl.textContent = "Staff ID needs to be exactly 4 digits.";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Checking...";
+
+      fetch(STAFF_API_BASE + "/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ uid: uid }),
+      })
+        .then(function (res) {
+          return res.json().then(function (data) {
+            return { ok: res.ok, data: data };
+          });
+        })
+        .then(function (result) {
+          if (!result.ok) {
+            throw new Error(result.data.error || "Login failed.");
+          }
+          window.__staffAuth = {
+            token: result.data.token,
+            staff: result.data.staff,
+          };
+
+          // Let the rest of the page (e.g. the customizer) know staff mode is unlocked.
+          document.dispatchEvent(
+            new CustomEvent("staffgate:authenticated", { detail: result.data.staff })
+          );
+
+          hideGate();
+        })
+        .catch(function (err) {
+          errorEl.textContent = err.message || "Something went wrong. Try again.";
+        })
+        .finally(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Unlock";
+        });
+    });
+  })();
+</script>

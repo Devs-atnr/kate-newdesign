@@ -1,0 +1,1671 @@
+
+
+{% comment %}
+  Renders product variant options
+
+  Accepts:
+  - product: {Object} product object.
+  - option: {Object} current product_option object.
+  - block: {Object} block object.
+  - picker_type: {String} type of picker to dispay
+
+
+  Usage:
+  {% render 'product-variant-options',
+    product: product,
+    option: option,
+    block: block
+    picker_type: picker_type
+  %}
+{% endcomment %}
+{%- liquid
+  assign product_form_id = 'product-form-' | append: section.id
+-%}
+
+{%- for value in option.values -%}
+  {%- liquid
+    assign swatch_focal_point = null
+    if value.swatch.image
+      assign image_url = value.swatch.image | image_url: width: 50
+      assign swatch_value = 'url(' | append: image_url | append: ')'
+      assign swatch_focal_point = value.swatch.image.presentation.focal_point
+    elsif value.swatch.color
+      assign swatch_value = 'rgb(' | append: value.swatch.color.rgb | append: ')'
+    else
+      assign swatch_value = null
+    endif
+
+    assign option_disabled = true
+    if value.available
+      assign option_disabled = false
+    endif
+  -%}
+
+  {%- unless option_disabled -%}
+  {%- capture input_id -%}
+    {{ section.id }}-{{ option.position }}-{{ forloop.index0 -}}
+  {%- endcapture -%}
+
+  {%- capture input_name -%}
+    {{ option.name }}-{{ option.position }}
+  {%- endcapture -%}
+
+  {%- capture input_dataset -%}
+    data-product-url="{{ value.product_url }}"
+    data-option-value-id="{{ value.id }}"
+  {%- endcapture -%}
+
+  {%- if picker_type == 'swatch' -%}
+    {%- capture help_text -%}
+      <span class="visually-hidden">{{ value | escape }}</span>
+    {%- endcapture -%}
+    {% render 'swatch-input', id: input_id, name: input_name, value: value, swatch: value.swatch, product_form_id: product_form_id, checked: value.selected, visually_disabled: false, shape: block.settings.swatch_shape, help_text: help_text, additional_props: input_dataset %}
+  {%- elsif picker_type == 'button' -%}
+    <input
+      type="radio"
+      id="{{ input_id }}"
+      name="{{ input_name | escape }}"
+      value="{{ value | escape }}"
+      form="{{ product_form_id }}"
+      {% if value.selected %}
+        checked
+      {% endif %}
+      {{ input_dataset }}
+    >
+    <label for="{{ input_id }}" class="color-swatch swatch-bg-{{ variant.id }}">
+      {{ value }}
+    </label>
+  {%- elsif picker_type == 'dropdown' or picker_type == 'swatch_dropdown' -%}
+    <option
+      id="{{ input_id }}"
+      value="{{ value | escape }}"
+      {% if value.selected %}
+        selected="selected"
+      {% endif %}
+      {% if swatch_value and picker_type == 'swatch_dropdown' %}
+        data-option-swatch-value="{{ swatch_value }}"
+        {% if swatch_focal_point %}
+          data-option-swatch-focal-point="{{ swatch_focal_point }}"
+        {% endif %}
+      {% endif %}
+      {{ input_dataset }}
+    >
+      {{- value -}}
+    </option>
+  {%- endif -%}
+  {%- endunless -%}
+{%- endfor -%}
+
+<script>
+(function () {
+
+  {% comment %} scheduleCustomizeAvailabilityCheck(); {% endcomment %}
+
+
+  // ---------- GLOBAL STATE ----------
+  var FALLBACK_VIRTUAL_URL = "https://coach.sa/cdn/shop/files/cbj64_xr9_a0.jpg?v=1755439452";
+
+  window._coachVirtual = window._coachVirtual || {};
+  if (!window._coachVirtual.slots) window._coachVirtual.slots = {};                  // { slotNumber: imageUrl }
+  if (!window._coachVirtual.slotExtras) window._coachVirtual.slotExtras = {};       // { slotNumber: extraPrice }
+  if (!window._coachVirtual.slotBaseVariantIds) window._coachVirtual.slotBaseVariantIds = {}; // { slotNumber: bagVariantId }
+  if (typeof window._coachVirtual.currentSlot !== "number") window._coachVirtual.currentSlot = 1;
+  if (!window._coachVirtual.maxSlots) window._coachVirtual.maxSlots = 10;
+  if (!window._coachVirtual.priceState) window._coachVirtual.priceState = {};       // { captured, baseNumeric, items[] }
+
+  // Track last selected "color" state for ATC
+  window._coachVirtual.lastSelectedLabel =
+    window._coachVirtual.lastSelectedLabel || "";
+  window._coachVirtual.lastSelectedIsVirtual = !!window._coachVirtual.lastSelectedIsVirtual;
+  window._coachVirtual.lastSelectedSlot =
+    window._coachVirtual.lastSelectedSlot || null;
+
+
+  // =========================================================
+  // PRICE HELPERS
+  // =========================================================
+
+  var PRICE_ROOT_SELECTOR = "#price-desktop-{{ section.id }}";
+
+  function getPriceRoot() {
+    return (
+      document.querySelector(PRICE_ROOT_SELECTOR) ||
+      document.querySelector(".price.price--large") ||
+      document.querySelector(".price")
+    );
+  }
+
+  function capturePriceStateOnce() {
+    var root = getPriceRoot();
+    if (!root) {
+      console.warn("[virtual variant] price root not found");
+      return window._coachVirtual.priceState;
+    }
+
+    var state = window._coachVirtual.priceState || {};
+    if (state.captured) return state;
+
+    var items = root.querySelectorAll(".price-item");
+    state.items = [];
+    var baseNumeric = 0;
+
+    items.forEach(function (item, idx) {
+      var text = item.textContent || "";
+      state.items.push({
+        index: idx,
+        original: text
+      });
+
+      if (!baseNumeric) {
+        var raw = text.replace(/[^0-9.]/g, "");
+        var val = parseFloat(raw);
+        if (val) baseNumeric = val;
+      }
+    });
+
+    state.baseNumeric = baseNumeric;
+    state.captured = true;
+
+    window._coachVirtual.priceState = state;
+
+    console.log("[virtual variant] captured price state:", {
+      baseNumeric: baseNumeric,
+      itemsCount: state.items.length
+    });
+
+    return state;
+  }
+
+  function formatNumber(num) {
+    try {
+      return num.toLocaleString(undefined, {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
+      });
+    } catch (e) {
+      return String(num);
+    }
+  }
+
+  function restorePriceFromState() {
+    var root = getPriceRoot();
+    var state = window._coachVirtual.priceState;
+    if (!root || !state || !state.items || !state.items.length) return;
+
+    var items = root.querySelectorAll(".price-item");
+    state.items.forEach(function (meta, i) {
+      if (items[i]) {
+        items[i].textContent = meta.original;
+      }
+    });
+
+    state.activeSlot = null;
+    console.log("[virtual variant] restored base price");
+  }
+
+  function applyPriceForSlot(slot) {
+    var root = getPriceRoot();
+    if (!root) {
+      console.warn("[virtual variant] no price root when applying slot price");
+      return;
+    }
+
+    var state = capturePriceStateOnce();
+    if (!state || !state.baseNumeric) {
+      console.warn("[virtual variant] baseNumeric missing");
+      return;
+    }
+
+    var extras = window._coachVirtual.slotExtras || {};
+    var extra = extras[slot] || 0;
+
+    var basePrices = window._coachVirtual.slotBasePrices || {};
+    var base = basePrices[slot] || state.baseNumeric;
+
+    var total = base + (extra || 0);
+    if (!total) return;
+
+    var items = root.querySelectorAll(".price-item");
+    items.forEach(function (item) {
+      var text = item.textContent || "";
+      if (/\d/.test(text)) {
+        item.textContent = formatNumber(total);
+const riyalSvg = document.createElement("span");
+riyalSvg.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1124.14 1256.39" style="width:20px;height:20px;vertical-align:middle;fill:currentColor;margin-right:3px;"><path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"></path><path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"></path></svg>`;
+item.prepend(riyalSvg);
+      }
+    });
+
+    state.activeSlot = slot;
+
+    console.log("[virtual variant] slot " + slot + " price applied:", {
+      base: base,
+      extra: extra,
+      total: total
+    });
+  }
+
+  // Called by customizer on FINISH to update slot extra price
+  window.setCustomizationPrice = function (extra, basePrice) {
+    try {
+      var slot = window._coachVirtual.currentSlot || 1;
+      window._coachVirtual.slotExtras = window._coachVirtual.slotExtras || {};
+      window._coachVirtual.slotExtras[slot] = extra;
+      // Base price of the bag color variant chosen in the customizer for this slot
+      if (typeof basePrice === "number" && basePrice > 0) {
+        window._coachVirtual.slotBasePrices = window._coachVirtual.slotBasePrices || {};
+        window._coachVirtual.slotBasePrices[slot] = basePrice;
+      }
+
+      console.log("[virtual variant] setCustomizationPrice for slot", slot, "extra:", extra);
+
+      var colorFieldset = document.querySelector(
+        "fieldset.js.product-form__input.product-form__input--pill.noiner.thirer"
+      );
+      if (!colorFieldset) return;
+
+      var virtualInput = colorFieldset.querySelector(
+        'input[type="radio"][data-virtual-slot="' + slot + '"]'
+      );
+
+      if (virtualInput && virtualInput.checked) {
+        applyPriceForSlot(slot);
+      }
+    } catch (e) {
+      console.warn("[virtual variant] setCustomizationPrice error", e);
+    }
+  };
+
+  // =========================================================
+  // HERO IMAGE HELPERS
+  // =========================================================
+
+  function getHeroImg() {
+    if (window._pc && typeof window._pc.getActiveHeroMedia === "function") {
+      var media = window._pc.getActiveHeroMedia();
+      if (media) {
+        var img = media.querySelector("img");
+        if (img) return img;
+      }
+    }
+    return (
+      document.querySelector("modal-opener .product__media.media img") ||
+      document.querySelector(".product__media.media img")
+    );
+  }
+
+  function ensureHeroOriginalStored(heroImg) {
+    if (!heroImg) return;
+    if (!heroImg.dataset.originalSrc) {
+      var originalSrcAttr =
+        heroImg.getAttribute("data-original-src") || heroImg.getAttribute("src");
+      var originalSrcsetAttr =
+        heroImg.getAttribute("data-original-srcset") ||
+        heroImg.getAttribute("srcset") ||
+        "";
+      heroImg.dataset.originalSrc = originalSrcAttr || "";
+      heroImg.dataset.originalSrcset = originalSrcsetAttr || "";
+    }
+  }
+
+  function applyHeroForSlot(slot) {
+    var heroImg = getHeroImg();
+    if (!heroImg) return;
+
+    ensureHeroOriginalStored(heroImg);
+
+    if (!slot) {
+      var originalSrc = heroImg.dataset.originalSrc;
+      var originalSrcset = heroImg.dataset.originalSrcset;
+      if (originalSrc) heroImg.src = originalSrc;
+      if (originalSrcset) heroImg.setAttribute("srcset", originalSrcset);
+      else heroImg.removeAttribute("srcset");
+    } else {
+      var url = window._coachVirtual.slots[slot] || FALLBACK_VIRTUAL_URL;
+      heroImg.src = url;
+      heroImg.removeAttribute("srcset");
+    }
+  }
+
+  // =========================================================
+  // VARIANT / FORM HELPERS
+  // =========================================================
+
+  function getProductForm() {
+    return document.querySelector('form[action*="/cart/add"]');
+  }
+
+  function getCurrentFormVariantId() {
+    var form = getProductForm();
+    if (!form) return null;
+    var idInput =
+      form.querySelector('input[name="id"]') ||
+      form.querySelector('select[name="id"]');
+    if (!idInput) return null;
+    return idInput.value || null;
+  }
+// Global guards against race conditions
+window.__pcAvailSeq = window.__pcAvailSeq || 0;
+window.__pcAvailAbort = window.__pcAvailAbort || null;
+
+async function updateCustomizeButtonAvailability() {
+  // Increment sequence: newest call wins
+  const seq = ++window.__pcAvailSeq;
+
+  // Abort previous in-flight request
+  if (window.__pcAvailAbort) {
+    try { window.__pcAvailAbort.abort(); } catch (e) {}
+  }
+  const controller = new AbortController();
+  window.__pcAvailAbort = controller;
+
+  try {
+    const customizeBtn = document.getElementById("coachCustomizeBtn");
+    const customizeAnotherBtn = document.getElementById("coachCustomizeAnotherBtn");
+    if (!customizeBtn) return;
+
+    // Default: hide until confirmed available
+    customizeBtn.style.display = "none";
+    {% comment %} if (customizeAnotherBtn) customizeAnotherBtn.style.display = "none"; {% endcomment %}
+
+    // Let variant input updates settle (important for themes)
+    await Promise.resolve();
+
+    const variantId = getCurrentFormVariantId();
+    if (!variantId) {
+      console.log(`[PDP] No variantId found.\nButton hidden.`);
+      return;
+    }
+
+    const customizeBase = (window.__MOALLIM_API && window.__MOALLIM_API.customize) || window.CUSTOMIZE_API_BASE || "https://api2.moallimunited.com:8443";
+    const url =
+      `${customizeBase}/check-variant-availability` +
+      `?variantIds=${encodeURIComponent(String(variantId))}` +
+      `&_ts=${Date.now()}`; // avoid caching
+
+    const res = await fetch(url, {
+      method: "GET",
+      cache: "no-store",
+      signal: controller.signal
+    });
+
+    // If a newer call started, ignore this response
+    if (seq !== window.__pcAvailSeq) return;
+
+    if (!res.ok) {
+      console.log(`[PDP] Backend non-OK (${res.status}) for variantId=${variantId}\nButton hidden.`);
+      return;
+    }
+
+    const json = await res.json();
+
+    // If a newer call started, ignore this response
+    if (seq !== window.__pcAvailSeq) return;
+
+    const list = Array.isArray(json.availableVariantIds) ? json.availableVariantIds.map(String) : [];
+    const isAvailable = list.includes(String(variantId));
+
+    /** alert(
+      `[PDP] Location availability check\n` +
+      `variantId: ${variantId}\n` +
+      `backend availableVariantIds: ${JSON.stringify(list)}\n` +
+      `isAvailable: ${isAvailable}\n` +
+      `seq: ${seq}`
+    ); **/
+
+    // Apply UI (newest call only)
+    customizeBtn.style.display = isAvailable ? "inline-flex" : "none";
+    {% comment %} if (customizeAnotherBtn) customizeAnotherBtn.style.display = isAvailable ? "inline-flex" : "none"; {% endcomment %}
+
+    console.log("[PDP] Customize availability", { variantId, isAvailable, seq, list });
+  } catch (e) {
+    // Abort is normal when variant changes quickly
+    if (e && e.name === "AbortError") return;
+    console.log(`[PDP] Error in availability check:\n${String(e)}\nButton hidden.`);
+    console.warn("[PDP] updateCustomizeButtonAvailability error", e);
+  }
+}
+
+let __pcAvailTimer = null;
+function scheduleCustomizeAvailabilityCheck() {
+  if (__pcAvailTimer) clearTimeout(__pcAvailTimer);
+  __pcAvailTimer = setTimeout(() => {
+    updateCustomizeButtonAvailability();
+  }, 150);
+}
+
+
+  function rememberBaseVariantForSlot(slot) {
+    if (!slot) return;
+    var variantId = getCurrentFormVariantId();
+    if (!variantId) return;
+
+    window._coachVirtual.slotBaseVariantIds =
+      window._coachVirtual.slotBaseVariantIds || {};
+    window._coachVirtual.slotBaseVariantIds[slot] = String(variantId);
+
+    console.log(
+      "[virtual variant] Remembering base variant for slot",
+      slot,
+      "→",
+      variantId
+    );
+  }
+
+  // Helper: expose selection to ATC / bundle logic
+  function updateButtonSelectionMeta(label, isVirtual, slot) {
+    var btn =
+      document.querySelector('form[action*="/cart/add"] [type="submit"]') ||
+      document.querySelector(".product-form__submit") ||
+      document.querySelector('button[name="add"]');
+
+    if (!btn) return;
+
+    btn.dataset.selectedColorLabel = label || "";
+    btn.dataset.selectedIsVirtual = isVirtual ? "true" : "false";
+    if (isVirtual && slot) {
+      btn.dataset.selectedVirtualSlot = String(slot);
+    } else {
+      delete btn.dataset.selectedVirtualSlot;
+    }
+  }
+
+  // =========================================================
+  // MAIN INIT
+  // =========================================================
+
+  function initVirtualVariants() {
+    var colorFieldset = document.querySelector(
+      "fieldset.js.product-form__input.product-form__input--pill.noiner.thirer"
+    );
+    if (!colorFieldset) {
+      console.warn("[virtual variant] Color fieldset not found");
+      return;
+    }
+
+    // =====================================================
+    // DYNAMIC OPTION NAME — works for any language (EN/AR)
+    // Instead of hardcoding "Color", we detect the actual
+    // radio input name from the fieldset at runtime.
+    // =====================================================
+    var anyRadioInFieldset = colorFieldset.querySelector('input[type="radio"]');
+    var DYNAMIC_COLOR_NAME = anyRadioInFieldset ? anyRadioInFieldset.name : "Color";
+    console.log("[virtual variant] Detected option name:", DYNAMIC_COLOR_NAME);
+
+    // selectedColorSpan: find by data attribute to avoid language-specific id issues
+    var selectedColorSpan =
+      colorFieldset.querySelector("[id^='selected-']") ||
+      colorFieldset.querySelector("#selected-Color");
+
+    // Real color radios (server-rendered) → have data-option-value-id
+    var realColorInputs = colorFieldset.querySelectorAll(
+      'input[type="radio"][data-option-value-id]'
+    );
+
+    if (!realColorInputs.length) {
+      console.warn("[virtual variant] No real color radios found inside fieldset");
+      // we still continue; virtual swatches can be created later
+    }
+
+    function clearAllSelectedBorders() {
+      colorFieldset
+        .querySelectorAll('input[type="radio"]')
+        .forEach(function (inp) {
+          inp.classList.remove("add-new-class");
+        });
+    }
+
+    // ---------- DEBUG: mark selected input + alert ----------
+    function markSelectedInput(input) {
+      if (!input) return;
+
+      colorFieldset
+        .querySelectorAll('input[type="radio"]')
+        .forEach(function (el) {
+          el.removeAttribute("data-selected-flag");
+        });
+
+      input.setAttribute("data-selected-flag", "true");
+
+      var labelValue =
+        input.value || input.getAttribute("value") || "";
+      var virtualSlot = input.dataset.virtualSlot || "";
+      var optionValueId = input.dataset.optionValueId || "";
+
+      var msg = [
+        "Variant selected:",
+        "id: " + input.id,
+        "name: " + input.name,
+        "value: " + labelValue,
+        virtualSlot ? "virtualSlot: " + virtualSlot : "virtualSlot: (real variant)",
+        optionValueId ? "optionValueId: " + optionValueId : ""
+      ].filter(Boolean).join("\n");
+
+      {% comment %} alert(msg); {% endcomment %}
+
+      console.log("[Variant Selected DEBUG]", {
+        id: input.id,
+        name: input.name,
+        value: labelValue,
+        virtualSlot: virtualSlot || null,
+        optionValueId: optionValueId || null
+      });
+    }
+    // --------------------------------------------------------
+
+    // ----- REAL VARIANT SELECTOR -----
+   function selectRealVariant(input) {
+  if (!input) return;
+  if (input.dataset.virtualSlot) return; // safety
+
+  // Explicitly uncheck virtual radios
+  colorFieldset
+    .querySelectorAll('input[type="radio"][data-virtual-slot]')
+    .forEach(function (inp) {
+      inp.checked = false;
+    });
+
+  // Ensure the real one is checked
+  input.checked = true;
+
+  clearAllSelectedBorders();
+  input.classList.add("add-new-class");
+
+  var colorValue = input.value || input.getAttribute("value") || "";
+  if (selectedColorSpan && colorValue) {
+    selectedColorSpan.textContent = colorValue;
+  }
+
+  window._coachVirtual.lastSelectedLabel = colorValue || "";
+  window._coachVirtual.lastSelectedIsVirtual = false;
+  window._coachVirtual.lastSelectedSlot = null;
+
+  updateButtonSelectionMeta(colorValue || "", false, null);
+
+  applyHeroForSlot(null);
+  restorePriceFromState();
+
+  markSelectedInput(input);
+}
+
+
+    // ----- INITIALISE STATE FROM DEFAULT CHECKED COLOR -----
+    // Use DYNAMIC_COLOR_NAME instead of hardcoded "Color"
+    var initialChecked = colorFieldset.querySelector(
+      'input[type="radio"][name="' + DYNAMIC_COLOR_NAME + '"]:checked'
+    );
+
+    if (initialChecked && !initialChecked.dataset.virtualSlot) {
+      console.log(
+        "[virtual variant] Init: default real color",
+        initialChecked.value || initialChecked.getAttribute("value") || ""
+      );
+      selectRealVariant(initialChecked);
+    } else {
+      window._coachVirtual.lastSelectedLabel = "";
+      window._coachVirtual.lastSelectedIsVirtual = false;
+      window._coachVirtual.lastSelectedSlot = null;
+      updateButtonSelectionMeta("", false, null);
+      console.log(
+        "[virtual variant] Init: no real default → flags reset to non-virtual"
+      );
+    }
+
+    var customizeBtn = document.getElementById("coachCustomizeBtn");
+    var customizeAnotherBtn = document.getElementById("coachCustomizeAnotherBtn");
+
+    if (customizeAnotherBtn) {
+      if (Object.keys(window._coachVirtual.slots).length) {
+        customizeAnotherBtn.style.display = "inline-flex";
+      } else {
+        customizeAnotherBtn.style.display = "none";
+      }
+    }
+
+    // ----- CREATE / UPDATE A VIRTUAL SWATCH FOR A SLOT -----
+    function createVirtualSwatch(slot) {
+      console.log("[virtual variant] createVirtualSwatch for slot:", slot, {
+        coachVirtual: window._coachVirtual
+      });
+
+      if (!colorFieldset) {
+        console.warn("[virtual variant] createVirtualSwatch: no colorFieldset");
+        return;
+      }
+
+      // If a virtual swatch for this slot already exists, just update its image
+      var existingInput = colorFieldset.querySelector(
+        'input[type="radio"][data-virtual-slot="' + slot + '"]'
+      );
+      if (existingInput) {
+        var existingLabel = colorFieldset.querySelector(
+          'label[for="' + existingInput.id + '"].variant-swatch'
+        );
+        if (existingLabel) {
+          existingLabel.style.backgroundImage =
+            'url("' +
+            (window._coachVirtual.slots[slot] || FALLBACK_VIRTUAL_URL) +
+            '")';
+          existingLabel.style.backgroundSize = "cover";
+          existingLabel.style.backgroundPosition = "center center";
+        }
+        console.log("[virtual variant] virtual swatch already existed; image updated");
+        return;
+      }
+
+      // Pick any existing color radio to copy the group name from
+      // Uses DYNAMIC_COLOR_NAME as fallback instead of hardcoded "Color"
+      var anyColorRadio =
+        colorFieldset.querySelector('input[type="radio"][data-option-value-id]') ||
+        colorFieldset.querySelector('input[type="radio"][name="' + DYNAMIC_COLOR_NAME + '"]') ||
+        colorFieldset.querySelector('input[type="radio"]');
+
+      var groupName = anyColorRadio ? anyColorRadio.name : DYNAMIC_COLOR_NAME;
+
+      // Decide where to insert the swatch box
+      var anySwatchBox = colorFieldset.querySelector(".swatch_P_box");
+      var containerForVirtual =
+        anySwatchBox && anySwatchBox.parentNode
+          ? anySwatchBox.parentNode
+          : colorFieldset;
+
+      var virtualBox = document.createElement("div");
+      virtualBox.className = "swatch_P_box";
+      virtualBox.id = "virtual-customized-swatch-" + slot;
+      virtualBox.setAttribute("data-virtual-slot", String(slot));
+
+      var swatchOver = document.createElement("div");
+      swatchOver.className = "swatch_over";
+      virtualBox.appendChild(swatchOver);
+
+      var virtualInput = document.createElement("input");
+      virtualInput.type = "radio";
+      virtualInput.id = "customized-variant-radio-" + slot;
+      virtualInput.name = groupName; // same group as real colors (dynamic)
+      virtualInput.value = "Customized " + slot;
+      virtualInput.setAttribute("data-virtual-slot", String(slot));
+      swatchOver.appendChild(virtualInput);
+
+      var baseVariantId =
+        (window._coachVirtual.slotBaseVariantIds || {})[slot] || null;
+      if (baseVariantId) {
+        virtualInput.setAttribute("data-base-variant-id", String(baseVariantId));
+      }
+
+      var primaryLabel = document.createElement("label");
+      primaryLabel.className =
+        "shoeas color-swatch variant-swatch custom-variant-swatch";
+      primaryLabel.setAttribute("for", virtualInput.id);
+      primaryLabel.setAttribute("data-color-original", "Customized " + slot);
+      primaryLabel.setAttribute("data-color", "Customized " + slot);
+      primaryLabel.style.backgroundImage =
+        'url("' + (window._coachVirtual.slots[slot] || FALLBACK_VIRTUAL_URL) + '")';
+      primaryLabel.style.backgroundSize = "cover";
+      primaryLabel.style.backgroundPosition = "center center";
+
+      var hiddenSpan1 = document.createElement("span");
+      hiddenSpan1.className = "visually-hidden";
+      hiddenSpan1.textContent = "Variant sold out or unavailable";
+      primaryLabel.appendChild(hiddenSpan1);
+      swatchOver.appendChild(primaryLabel);
+
+      var secondaryLabel = document.createElement("label");
+      secondaryLabel.className = "color-swatch";
+      secondaryLabel.setAttribute("for", virtualInput.id);
+      secondaryLabel.setAttribute("data-color-original", "Customized " + slot);
+      secondaryLabel.setAttribute("data-color", "Customized " + slot);
+      secondaryLabel.style.backgroundImage =
+        'url("//coach.sa/cdn/shopifycloud/storefront/assets/no-image-100-2a702f30_small.gif")';
+
+      var hiddenSpan2 = document.createElement("span");
+      hiddenSpan2.className = "visually-hidden";
+      hiddenSpan2.textContent = "Variant sold out or unavailable";
+      secondaryLabel.appendChild(hiddenSpan2);
+      swatchOver.appendChild(secondaryLabel);
+
+      containerForVirtual.appendChild(virtualBox);
+
+      function selectVirtualSlot() {
+        window._coachVirtual.currentSlot = slot;
+
+        // Uncheck all in this group, then check only this one
+        // Uses dynamic groupName (already set from DYNAMIC_COLOR_NAME above)
+        colorFieldset
+          .querySelectorAll('input[type="radio"][name="' + groupName + '"]')
+          .forEach(function (inp) {
+            inp.checked = (inp === virtualInput);
+          });
+
+        clearAllSelectedBorders();
+        virtualInput.classList.add("add-new-class");
+
+        if (selectedColorSpan) {
+          selectedColorSpan.textContent = "Customized " + slot;
+        }
+
+        window._coachVirtual.lastSelectedLabel = "Customized " + slot;
+        window._coachVirtual.lastSelectedIsVirtual = true;
+        window._coachVirtual.lastSelectedSlot = slot;
+
+        updateButtonSelectionMeta("Customized " + slot, true, slot);
+
+        applyHeroForSlot(slot);
+        applyPriceForSlot(slot);
+
+        markSelectedInput(virtualInput);
+      }
+
+      // Expose for renderVirtualCustomizedVariant
+      virtualInput.__selectVirtualSlot = selectVirtualSlot;
+
+      // Block theme's own variant JS from reacting to this "Color" change
+      virtualInput.addEventListener("change", function (e) {
+        e.stopImmediatePropagation();
+        e.stopPropagation();
+        selectVirtualSlot();
+      });
+
+      primaryLabel.addEventListener("click", function (e) {
+        e.preventDefault();
+        selectVirtualSlot();
+      });
+      secondaryLabel.addEventListener("click", function (e) {
+        e.preventDefault();
+        selectVirtualSlot();
+      });
+
+      console.log("[virtual variant] virtual swatch DOM created for slot", slot, {
+        groupName: groupName,
+        container: containerForVirtual
+      });
+    }
+
+    // REAL VARIANT CHANGE – shared handler
+    // Uses DYNAMIC_COLOR_NAME instead of hardcoded "Color"
+    colorFieldset.addEventListener("change", function (event) {
+      var target = event.target;
+      if (!target.matches('input[type="radio"][name="' + DYNAMIC_COLOR_NAME + '"]')) return;
+      if (target.dataset.virtualSlot) return; // virtual handled separately
+      selectRealVariant(target);
+      scheduleCustomizeAvailabilityCheck();
+    });
+
+    realColorInputs.forEach(function (input) {
+      input.addEventListener("click", function () {
+        if (this.dataset.virtualSlot) return;
+        selectRealVariant(this);
+      });
+    });
+
+    // Helper: which virtual slot is currently checked?
+    function getSelectedVirtualSlot() {
+      var checkedVirtual = colorFieldset.querySelector(
+        'input[type="radio"][data-virtual-slot]:checked'
+      );
+      if (!checkedVirtual) return null;
+      return parseInt(checkedVirtual.dataset.virtualSlot, 10) || null;
+    }
+
+    // Customizer buttons: remember which slot + base variant are used
+    if (customizeBtn) {
+      customizeBtn.addEventListener("click", function () {
+        var slot = getSelectedVirtualSlot() || 1;
+        window._coachVirtual.currentSlot = slot;
+        rememberBaseVariantForSlot(slot);
+      });
+    }
+
+    if (customizeAnotherBtn) {
+      customizeAnotherBtn.addEventListener("click", function () {
+        var used = new Set();
+        Object.keys(window._coachVirtual.slots).forEach(function (key) {
+          used.add(parseInt(key, 10));
+        });
+        colorFieldset
+          .querySelectorAll("input[data-virtual-slot]")
+          .forEach(function (inp) {
+            used.add(parseInt(inp.dataset.virtualSlot, 10));
+          });
+
+        var nextSlot = null;
+        for (var i = 1; i <= window._coachVirtual.maxSlots; i++) {
+          if (!used.has(i)) {
+            nextSlot = i;
+            break;
+          }
+        }
+        if (!nextSlot) {
+          console.warn("[virtual variant] Max custom slots reached");
+          return;
+        }
+
+        window._coachVirtual.currentSlot = nextSlot;
+        rememberBaseVariantForSlot(nextSlot);
+      });
+    }
+
+    // Rebuild any slots already in memory for this session
+    Object.keys(window._coachVirtual.slots).forEach(function (key) {
+      var slot = parseInt(key, 10);
+      if (slot) createVirtualSwatch(slot);
+    });
+
+    // Customizer callback – FINISH
+    window.renderVirtualCustomizedVariant = function (dataUrl) {
+      try {
+        if (!dataUrl) {
+          console.warn("[virtual variant] Empty dataUrl from customizer");
+          return;
+        }
+
+        var slot = window._coachVirtual.currentSlot || 1;
+        window._coachVirtual.slots[slot] = dataUrl;
+
+        // Ensure base variant id is remembered for this slot
+        if (!window._coachVirtual.slotBaseVariantIds[slot]) {
+          var fallbackId = getCurrentFormVariantId();
+          if (fallbackId) {
+            window._coachVirtual.slotBaseVariantIds[slot] = String(fallbackId);
+          }
+        }
+
+        console.log("[virtual variant] renderVirtualCustomizedVariant → slot", slot, {
+          dataUrlLength: dataUrl.length,
+          baseVariantId: window._coachVirtual.slotBaseVariantIds[slot]
+        });
+
+        createVirtualSwatch(slot);
+
+        var input = colorFieldset.querySelector(
+          'input[type="radio"][data-virtual-slot="' + slot + '"]'
+        );
+        var label = colorFieldset.querySelector(
+          'label[for="customized-variant-radio-' + slot + '"].variant-swatch'
+        );
+        if (label) {
+          label.style.backgroundImage = 'url("' + dataUrl + '")';
+          label.style.backgroundSize = "cover";
+          label.style.backgroundPosition = "center center";
+        }
+
+        // Auto-select the slot that was just saved (only our own logic)
+        if (input && typeof input.__selectVirtualSlot === "function") {
+          input.__selectVirtualSlot();
+        }
+
+        if (customizeAnotherBtn) {
+          customizeAnotherBtn.style.display = "inline-flex";
+        }
+
+        console.log(
+          "[virtual variant] Updated slot " + slot + " from customizer image"
+        );
+      } catch (e) {
+        console.warn("[virtual variant] renderVirtualCustomizedVariant error", e);
+      }
+    };
+
+    // Tiny logger on ATC – and the ONLY place we decide bundle vs normal add
+    (function attachLogOnATC() {
+      var btn =
+        document.querySelector('form[action*="/cart/add"] [type="submit"]') ||
+        document.querySelector(".product-form__submit") ||
+        document.querySelector('button[name="add"]');
+      if (!btn || btn.__coachLogAttached) return;
+      btn.__coachLogAttached = true;
+
+btn.addEventListener(
+  "click",
+  async function (ev) {
+    // --- Still read the currently checked radio just for logging ---
+    var selectedInput =
+      colorFieldset.querySelector('input[type="radio"]:checked') ||
+      document.querySelector(
+        'fieldset.js.product-form__input.product-form__input--pill.noiner.thirer input[type="radio"]:checked'
+      );
+
+    var label = "(none)";
+    if (selectedInput) {
+      label =
+        selectedInput.value ||
+        selectedInput.getAttribute("value") ||
+        label;
+    }
+
+    var formVariantId = getCurrentFormVariantId();
+
+    // --- Read our own state instead of trusting the DOM ---
+    var cv = window._coachVirtual || {};
+    var stateIsVirtual = !!cv.lastSelectedIsVirtual;
+    var effectiveSlot = cv.lastSelectedSlot || cv.currentSlot || null;
+    var hasCustomization =
+      !!(
+        stateIsVirtual &&
+        effectiveSlot &&
+        cv.slots &&
+        cv.slots[effectiveSlot]
+      );
+
+    console.log(
+      "[PDP Add LOG] Selected:",
+      label,
+      stateIsVirtual
+        ? "(virtual slot " + (effectiveSlot || "?") + ")"
+        : "(real variant)",
+      " → form variant id:",
+      formVariantId
+    );
+
+    console.log("[BundleDBG] ATC decision", {
+      stateIsVirtual: stateIsVirtual,
+      effectiveSlot: effectiveSlot,
+      hasCustomization: hasCustomization,
+      cv: cv
+    });
+
+    // ---------- FINAL BUNDLE DECISION ----------
+    // If our state says "not virtual" OR there is no custom image
+    // → ALWAYS behave like a normal Shopify add-to-cart.
+    if (!stateIsVirtual || !hasCustomization) {
+      console.log(
+        "[BundleDBG] ATC click → treat as REAL / normal submit"
+      );
+      return; // let theme handle submission
+    }
+
+    // Only here: we are definitely on a customized virtual slot
+    try {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+    } catch (e) {}
+
+    if (typeof createAndAddBundle === "function") {
+      await createAndAddBundle(effectiveSlot);
+    } else {
+      console.warn(
+        "[BundleDBG] createAndAddBundle missing → cannot run bundle; allowing normal submit"
+      );
+    }
+  },
+  { passive: false }
+);
+
+
+    })();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initVirtualVariants);
+        initVirtualVariants();
+        scheduleCustomizeAvailabilityCheck();
+  } else {
+        initVirtualVariants();
+        scheduleCustomizeAvailabilityCheck();  }
+})();
+</script>
+
+
+<script>
+(function () {
+  document.addEventListener('click', function (ev) {
+    // capture phase, runs before theme handlers
+    var input = ev.target.closest('input[type="radio"]');
+    if (!input) return;
+
+    // OPTIONAL: limit to Color radios only
+    // if (!/color/i.test(input.name)) return;
+
+    // Clear previous selection flag
+    document
+      .querySelectorAll('input[type="radio"][data-selected-flag="true"]')
+      .forEach(function (el) {
+        el.removeAttribute('data-selected-flag');
+      });
+
+    // Mark this one as the selected radio
+    input.setAttribute('data-selected-flag', 'true');
+
+    var labelValue = input.value || input.getAttribute('value') || '';
+    var virtualSlot = input.dataset.virtualSlot || '';
+    var optionValueId = input.dataset.optionValueId || '';
+
+    {% comment %} alert(
+      "GLOBAL RADIO CLICK\n" +
+      "name: " + input.name + "\n" +
+      "value: " + labelValue + "\n" +
+      "id: " + input.id + "\n" +
+      "virtualSlot: " + (virtualSlot || "(real variant)") + "\n" +
+      (optionValueId ? ("optionValueId: " + optionValueId + "\n") : "")
+    ); {% endcomment %}
+
+    console.log("[GLOBAL RADIO CLICK DEBUG]", {
+      id: input.id,
+      name: input.name,
+      value: labelValue,
+      virtualSlot: virtualSlot || null,
+      optionValueId: optionValueId || null
+    });
+  }, true); // <-- capture = true is IMPORTANT
+})();
+</script>
+
+
+
+
+
+
+{% comment %} 
+<script>
+(function () {
+  // Fallback image if customizer has never run yet
+  var FALLBACK_VIRTUAL_URL = "https://coach.sa/cdn/shop/files/cbj64_xr9_a0.jpg?v=1755439452";
+
+  // Global store for customized image – survives re-renders
+  window._coachVirtual = window._coachVirtual || {};
+  // window._coachVirtual.customImageUrl will be filled by the customizer
+
+  function getVirtualImageUrl() {
+    return window._coachVirtual.customImageUrl || FALLBACK_VIRTUAL_URL;
+  }
+
+  function initVirtualVariant() {
+    // Avoid double-init in the same DOM
+    if (document.getElementById("virtual-customized-swatch")) return;
+
+    // Second (visible) Color fieldset
+    var colorFieldset = document.querySelector(
+      "fieldset.js.product-form__input.product-form__input--pill.noiner.thirer"
+    );
+    if (!colorFieldset) {
+      console.warn("[virtual variant] Color fieldset not found");
+      return;
+    }
+
+    var selectedColorSpan = colorFieldset.querySelector("#selected-Color");
+    var realColorInputs = colorFieldset.querySelectorAll(
+      "input[type='radio'][name='Color']"
+    );
+    if (!realColorInputs.length) {
+      console.warn("[virtual variant] No Color radios in second fieldset");
+      return;
+    }
+
+    /* ---------------- HERO IMAGE HELPERS ---------------- */
+
+    function getHeroImg() {
+      if (window._pc && typeof window._pc.getActiveHeroMedia === "function") {
+        var media = window._pc.getActiveHeroMedia();
+        if (media) {
+          var img = media.querySelector("img");
+          if (img) return img;
+        }
+      }
+      return (
+        document.querySelector("modal-opener .product__media.media img") ||
+        document.querySelector(".product__media.media img")
+      );
+    }
+
+    function ensureHeroOriginalStored(heroImg) {
+      if (!heroImg) return;
+      if (!heroImg.dataset.originalSrc) {
+        var originalSrcAttr =
+          heroImg.getAttribute("data-original-src") || heroImg.getAttribute("src");
+        var originalSrcsetAttr =
+          heroImg.getAttribute("data-original-srcset") ||
+          heroImg.getAttribute("srcset") ||
+          "";
+        heroImg.dataset.originalSrc = originalSrcAttr || "";
+        heroImg.dataset.originalSrcset = originalSrcsetAttr || "";
+      }
+    }
+
+    function applyHeroForVirtual(isVirtualSelected) {
+      var heroImg = getHeroImg();
+      if (!heroImg) return;
+
+      ensureHeroOriginalStored(heroImg);
+
+      if (isVirtualSelected) {
+        var effectiveUrl = getVirtualImageUrl();
+        heroImg.src = effectiveUrl;
+        heroImg.removeAttribute("srcset");
+      } else {
+        var originalSrc = heroImg.dataset.originalSrc;
+        var originalSrcset = heroImg.dataset.originalSrcset;
+        if (originalSrc) heroImg.src = originalSrc;
+        if (originalSrcset) heroImg.setAttribute("srcset", originalSrcset);
+        else heroImg.removeAttribute("srcset");
+      }
+    }
+
+    /* ---------------- BUILD VIRTUAL SWATCH ---------------- */
+
+    var lastRealInput = realColorInputs[realColorInputs.length - 1];
+    var lastBox = lastRealInput.closest(".swatch_P_box");
+    var containerForVirtual =
+      lastBox && lastBox.parentNode ? lastBox.parentNode : colorFieldset;
+
+    var virtualBox = document.createElement("div");
+    virtualBox.className = "swatch_P_box";
+    virtualBox.id = "virtual-customized-swatch";
+    virtualBox.setAttribute("data-virtual-color", "1");
+
+    var swatchOver = document.createElement("div");
+    swatchOver.className = "swatch_over";
+    virtualBox.appendChild(swatchOver);
+
+    var virtualInput = document.createElement("input");
+    virtualInput.type = "radio";
+    virtualInput.id = "customized-variant-radio";
+    virtualInput.name = "Color";
+    virtualInput.value = "Customized 1";
+    virtualInput.setAttribute("data-virtual-color", "1");
+    virtualInput.setAttribute(
+      "form",
+      realColorInputs[0].getAttribute("form") || ""
+    );
+    swatchOver.appendChild(virtualInput);
+
+    var primaryLabel = document.createElement("label");
+    primaryLabel.className =
+      "shoeas color-swatch variant-swatch custom-variant-swatch";
+    primaryLabel.setAttribute("for", virtualInput.id);
+    primaryLabel.setAttribute("data-color-original", "Customized 1");
+    primaryLabel.setAttribute("data-color", "Customized 1");
+    // IMPORTANT: initial background uses global URL if exists, else fallback
+    primaryLabel.style.backgroundImage = 'url("' + getVirtualImageUrl() + '")';
+    primaryLabel.style.backgroundSize = "cover";
+    primaryLabel.style.backgroundPosition = "center center";
+
+    var hiddenSpan1 = document.createElement("span");
+    hiddenSpan1.className = "visually-hidden";
+    hiddenSpan1.textContent = "Variant sold out or unavailable";
+    primaryLabel.appendChild(hiddenSpan1);
+    swatchOver.appendChild(primaryLabel);
+
+    var secondaryLabel = document.createElement("label");
+    secondaryLabel.className = "color-swatch";
+    secondaryLabel.setAttribute("for", virtualInput.id);
+    secondaryLabel.setAttribute("data-color-original", "Customized 1");
+    secondaryLabel.setAttribute("data-color", "Customized 1");
+    secondaryLabel.style.backgroundImage =
+      'url("//coach.sa/cdn/shopifycloud/storefront/assets/no-image-100-2a702f30_small.gif")';
+
+    var hiddenSpan2 = document.createElement("span");
+    hiddenSpan2.className = "visually-hidden";
+    hiddenSpan2.textContent = "Variant sold out or unavailable";
+    secondaryLabel.appendChild(hiddenSpan2);
+    swatchOver.appendChild(secondaryLabel);
+
+    containerForVirtual.appendChild(virtualBox);
+
+    /* ---------------- SELECTION LOGIC ---------------- */
+
+    function clearAllSelectedBorders() {
+      colorFieldset
+        .querySelectorAll('input[type="radio"][name="Color"]')
+        .forEach(function (inp) {
+          inp.classList.remove("add-new-class");
+        });
+    }
+
+    function selectVirtual() {
+      realColorInputs.forEach(function (input) {
+        input.checked = false;
+      });
+
+      virtualInput.checked = true;
+      clearAllSelectedBorders();
+      virtualInput.classList.add("add-new-class");
+
+      if (selectedColorSpan) {
+        selectedColorSpan.textContent = "Customized 1";
+      }
+
+      applyHeroForVirtual(true);
+    }
+
+    virtualInput.addEventListener("change", function () {
+      if (virtualInput.checked) selectVirtual();
+    });
+
+    primaryLabel.addEventListener("click", selectVirtual);
+    secondaryLabel.addEventListener("click", selectVirtual);
+
+    realColorInputs.forEach(function (input) {
+      input.addEventListener("change", function () {
+        if (!input.checked) return;
+
+        virtualInput.checked = false;
+        clearAllSelectedBorders();
+        input.classList.add("add-new-class");
+
+        var colorValue = input.value || input.getAttribute("value") || "";
+        if (selectedColorSpan && colorValue) {
+          selectedColorSpan.textContent = colorValue;
+        }
+
+        applyHeroForVirtual(false);
+      });
+    });
+
+    /* ------------- BRIDGE FROM CUSTOMIZER ------------- */
+
+    // Called from saveSelectionAndClose(dataUrl) in the customizer
+    window.renderVirtualCustomizedVariant = function (dataUrl) {
+      try {
+        if (!dataUrl) {
+          console.warn("[virtual variant] Empty dataUrl from customizer");
+          return;
+        }
+
+        // Persist for the entire page session (and across section re-renders)
+        window._coachVirtual.customImageUrl = dataUrl;
+
+        // Update swatch thumbnail to customized image
+        primaryLabel.style.backgroundImage = 'url("' + dataUrl + '")';
+
+        // If virtual swatch is currently selected, update hero too
+        if (virtualInput.checked) {
+          applyHeroForVirtual(true);
+        }
+
+        console.log("[virtual variant] Updated from customizer image");
+      } catch (e) {
+        console.warn("[virtual variant] renderVirtualCustomizedVariant error", e);
+      }
+    };
+  }
+
+  // Run after DOM ready so the Color fieldset exists
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initVirtualVariant);
+  } else {
+    initVirtualVariant();
+  }
+})();
+</script> {% endcomment %}
+
+{% comment %} <script>
+(function () {
+  // Fallback image before any customization happens
+  var FALLBACK_VIRTUAL_URL = "https://coach.sa/cdn/shop/files/cbj64_xr9_a0.jpg?v=1755439452";
+
+  // Global store – survives re-renders of the section
+  window._coachVirtual = window._coachVirtual || {};
+  if (!window._coachVirtual.slots) window._coachVirtual.slots = {};      // { slotNumber: imageUrl }
+  if (typeof window._coachVirtual.currentSlot !== "number") window._coachVirtual.currentSlot = 1;
+  if (!window._coachVirtual.maxSlots) window._coachVirtual.maxSlots = 10;
+
+  function getSlotImage(slot) {
+    return window._coachVirtual.slots[slot] || FALLBACK_VIRTUAL_URL;
+  }
+
+  function initVirtualVariants() {
+    // Second (visible) Color fieldset
+    var colorFieldset = document.querySelector(
+      "fieldset.js.product-form__input.product-form__input--pill.noiner.thirer"
+    );
+    if (!colorFieldset) {
+      console.warn("[virtual variant] Color fieldset not found");
+      return;
+    }
+
+    var selectedColorSpan = colorFieldset.querySelector("#selected-Color");
+    var realColorInputs = colorFieldset.querySelectorAll(
+      "input[type='radio'][name='Color']"
+    );
+    if (!realColorInputs.length) {
+      console.warn("[virtual variant] No Color radios found");
+      return;
+    }
+
+    // The two buttons
+    var customizeBtn = document.getElementById("coachCustomizeBtn");
+    var customizeAnotherBtn = document.getElementById("coachCustomizeAnotherBtn");
+
+    // Hide/show "Customize Another" based on whether we have any customized slots
+    if (customizeAnotherBtn) {
+      if (Object.keys(window._coachVirtual.slots).length) {
+        customizeAnotherBtn.style.display = "inline-flex";
+      } else {
+        customizeAnotherBtn.style.display = "none";
+      }
+    }
+
+    /* ---------------- HERO IMAGE HELPERS ---------------- */
+
+    function getHeroImg() {
+      if (window._pc && typeof window._pc.getActiveHeroMedia === "function") {
+        var media = window._pc.getActiveHeroMedia();
+        if (media) {
+          var img = media.querySelector("img");
+          if (img) return img;
+        }
+      }
+      return (
+        document.querySelector("modal-opener .product__media.media img") ||
+        document.querySelector(".product__media.media img")
+      );
+    }
+
+    function ensureHeroOriginalStored(heroImg) {
+      if (!heroImg) return;
+      if (!heroImg.dataset.originalSrc) {
+        var originalSrcAttr =
+          heroImg.getAttribute("data-original-src") || heroImg.getAttribute("src");
+        var originalSrcsetAttr =
+          heroImg.getAttribute("data-original-srcset") ||
+          heroImg.getAttribute("srcset") ||
+          "";
+        heroImg.dataset.originalSrc = originalSrcAttr || "";
+        heroImg.dataset.originalSrcset = originalSrcsetAttr || "";
+      }
+    }
+
+    function applyHeroForSlot(slot) {
+      var heroImg = getHeroImg();
+      if (!heroImg) return;
+
+      ensureHeroOriginalStored(heroImg);
+
+      if (!slot) {
+        // Restore original
+        var originalSrc = heroImg.dataset.originalSrc;
+        var originalSrcset = heroImg.dataset.originalSrcset;
+        if (originalSrc) heroImg.src = originalSrc;
+        if (originalSrcset) heroImg.setAttribute("srcset", originalSrcset);
+        else heroImg.removeAttribute("srcset");
+      } else {
+        // Use this slot's custom image (or fallback if never customized)
+        var url = getSlotImage(slot);
+        heroImg.src = url;
+        heroImg.removeAttribute("srcset");
+      }
+    }
+
+    /* ---------------- BORDER HELPERS ---------------- */
+
+    function clearAllSelectedBorders() {
+      colorFieldset
+        .querySelectorAll('input[type="radio"][name="Color"]')
+        .forEach(function (inp) {
+          inp.classList.remove("add-new-class");
+        });
+    }
+
+    /* ---------------- VIRTUAL SWATCH CREATION ---------------- */
+
+    function createVirtualSwatch(slot) {
+      // If already exists in DOM, just update its thumbnail and return
+      var existingInput = colorFieldset.querySelector(
+        'input[type="radio"][name="Color"][data-virtual-slot="' + slot + '"]'
+      );
+      if (existingInput) {
+        var existingLabel = colorFieldset.querySelector(
+          'label[for="' + existingInput.id + '"].variant-swatch'
+        );
+        if (existingLabel) {
+          existingLabel.style.backgroundImage = 'url("' + getSlotImage(slot) + '")';
+          existingLabel.style.backgroundSize = "cover";
+          existingLabel.style.backgroundPosition = "center center";
+        }
+        return;
+      }
+
+      var lastRealInput = realColorInputs[realColorInputs.length - 1];
+      var lastBox = lastRealInput.closest(".swatch_P_box");
+      var containerForVirtual =
+        lastBox && lastBox.parentNode ? lastBox.parentNode : colorFieldset;
+
+      var virtualBox = document.createElement("div");
+      virtualBox.className = "swatch_P_box";
+      virtualBox.id = "virtual-customized-swatch-" + slot;
+      virtualBox.setAttribute("data-virtual-slot", String(slot));
+
+      var swatchOver = document.createElement("div");
+      swatchOver.className = "swatch_over";
+      virtualBox.appendChild(swatchOver);
+
+      // Radio for this virtual slot
+      var virtualInput = document.createElement("input");
+      virtualInput.type = "radio";
+      virtualInput.id = "customized-variant-radio-" + slot;
+      virtualInput.name = "Color";
+      virtualInput.value = "Customized " + slot;
+      virtualInput.setAttribute("data-virtual-slot", String(slot));
+      virtualInput.setAttribute(
+        "form",
+        realColorInputs[0].getAttribute("form") || ""
+      );
+      swatchOver.appendChild(virtualInput);
+
+      // Image label (big thumbnail)
+      var primaryLabel = document.createElement("label");
+      primaryLabel.className =
+        "shoeas color-swatch variant-swatch custom-variant-swatch";
+      primaryLabel.setAttribute("for", virtualInput.id);
+      primaryLabel.setAttribute("data-color-original", "Customized " + slot);
+      primaryLabel.setAttribute("data-color", "Customized " + slot);
+      primaryLabel.style.backgroundImage = 'url("' + getSlotImage(slot) + '")';
+      primaryLabel.style.backgroundSize = "cover";
+      primaryLabel.style.backgroundPosition = "center center";
+
+      var hiddenSpan1 = document.createElement("span");
+      hiddenSpan1.className = "visually-hidden";
+      hiddenSpan1.textContent = "Variant sold out or unavailable";
+      primaryLabel.appendChild(hiddenSpan1);
+      swatchOver.appendChild(primaryLabel);
+
+      // Small label (dummy, just to match structure)
+      var secondaryLabel = document.createElement("label");
+      secondaryLabel.className = "color-swatch";
+      secondaryLabel.setAttribute("for", virtualInput.id);
+      secondaryLabel.setAttribute("data-color-original", "Customized " + slot);
+      secondaryLabel.setAttribute("data-color", "Customized " + slot);
+      secondaryLabel.style.backgroundImage =
+        'url("//coach.sa/cdn/shopifycloud/storefront/assets/no-image-100-2a702f30_small.gif")';
+
+      var hiddenSpan2 = document.createElement("span");
+      hiddenSpan2.className = "visually-hidden";
+      hiddenSpan2.textContent = "Variant sold out or unavailable";
+      secondaryLabel.appendChild(hiddenSpan2);
+      swatchOver.appendChild(secondaryLabel);
+
+      containerForVirtual.appendChild(virtualBox);
+
+      // ----- selection behaviour for this virtual slot -----
+
+      function selectVirtualSlot() {
+        // this slot becomes "current" for customizer
+        window._coachVirtual.currentSlot = slot;
+
+        // deselect everything else
+        colorFieldset
+          .querySelectorAll('input[type="radio"][name="Color"]')
+          .forEach(function (inp) {
+            inp.checked = false;
+          });
+
+        virtualInput.checked = true;
+        clearAllSelectedBorders();
+        virtualInput.classList.add("add-new-class");
+
+        if (selectedColorSpan) {
+          selectedColorSpan.textContent = "Customized " + slot;
+        }
+
+        applyHeroForSlot(slot);
+      }
+
+      virtualInput.addEventListener("change", function () {
+        if (virtualInput.checked) selectVirtualSlot();
+      });
+
+      primaryLabel.addEventListener("click", selectVirtualSlot);
+      secondaryLabel.addEventListener("click", selectVirtualSlot);
+    }
+
+    /* ---------------- REAL VARIANT CHANGE ---------------- */
+
+    colorFieldset.addEventListener("change", function (event) {
+      var target = event.target;
+      if (!target.matches('input[type="radio"][name="Color"]')) return;
+
+      // If it's virtual, its own handler will do the work
+      if (target.dataset.virtualSlot) return;
+
+      // Real color
+      clearAllSelectedBorders();
+      target.classList.add("add-new-class");
+
+      var colorValue = target.value || target.getAttribute("value") || "";
+      if (selectedColorSpan && colorValue) {
+        selectedColorSpan.textContent = colorValue;
+      }
+
+      applyHeroForSlot(null);
+    });
+
+    /* ---------------- BUTTON BEHAVIOUR ---------------- */
+
+    function getSelectedVirtualSlot() {
+      var checkedVirtual = colorFieldset.querySelector(
+        'input[type="radio"][name="Color"][data-virtual-slot]:checked'
+      );
+      if (!checkedVirtual) return null;
+      return parseInt(checkedVirtual.dataset.virtualSlot, 10) || null;
+    }
+
+    if (customizeBtn) {
+      customizeBtn.addEventListener("click", function () {
+        // Edit currently selected virtual slot, or use slot 1 if none selected
+        var slot = getSelectedVirtualSlot() || 1;
+        window._coachVirtual.currentSlot = slot;
+        // IMPORTANT: do NOT create swatch here.
+        // We only create/update swatches when Finish is pressed (renderVirtualCustomizedVariant).
+      });
+    }
+
+    if (customizeAnotherBtn) {
+      customizeAnotherBtn.addEventListener("click", function () {
+        // Find next free slot from 1..maxSlots
+        var used = new Set();
+        Object.keys(window._coachVirtual.slots).forEach(function (key) {
+          used.add(parseInt(key, 10));
+        });
+        colorFieldset
+          .querySelectorAll('input[data-virtual-slot]')
+          .forEach(function (inp) {
+            used.add(parseInt(inp.dataset.virtualSlot, 10));
+          });
+
+        var nextSlot = null;
+        for (var i = 1; i <= window._coachVirtual.maxSlots; i++) {
+          if (!used.has(i)) {
+            nextSlot = i;
+            break;
+          }
+        }
+        if (!nextSlot) {
+          console.warn("[virtual variant] Max custom slots reached");
+          return;
+        }
+
+        window._coachVirtual.currentSlot = nextSlot;
+        // IMPORTANT: do NOT create swatch here.
+        // Swatch appears only after Finish (renderVirtualCustomizedVariant).
+      });
+    }
+
+    /* ---------------- INITIAL SWATCHES ---------------- */
+
+    // Rebuild any previously customized slots (from this page session)
+    var slotKeys = Object.keys(window._coachVirtual.slots);
+    if (slotKeys.length) {
+      slotKeys.forEach(function (key) {
+        var slot = parseInt(key, 10);
+        if (slot) createVirtualSwatch(slot);
+      });
+    }
+    // NOTE: No "else create slot 1". We only create swatches after FINISH.
+
+    /* ---------------- CUSTOMIZER CALLBACK ---------------- */
+
+    // Called by the customizer code: window.renderVirtualCustomizedVariant(dataUrl)
+    window.renderVirtualCustomizedVariant = function (dataUrl) {
+      try {
+        if (!dataUrl) {
+          console.warn("[virtual variant] Empty dataUrl from customizer");
+          return;
+        }
+
+        var slot = window._coachVirtual.currentSlot || 1;
+        window._coachVirtual.slots[slot] = dataUrl; // save for this session
+
+        // Ensure swatch exists and update its image
+        createVirtualSwatch(slot);
+        var input = colorFieldset.querySelector(
+          'input[type="radio"][name="Color"][data-virtual-slot="' + slot + '"]'
+        );
+        var label = colorFieldset.querySelector(
+          'label[for="customized-variant-radio-' + slot + '"].variant-swatch'
+        );
+        if (label) {
+          label.style.backgroundImage = 'url("' + dataUrl + '")';
+          label.style.backgroundSize = "cover";
+          label.style.backgroundPosition = "center center";
+        }
+
+        // If this slot is currently selected, refresh hero
+        if (input && input.checked) {
+          applyHeroForSlot(slot);
+        }
+
+        // Show "Customize Another" once first custom is done
+        if (customizeAnotherBtn) {
+          customizeAnotherBtn.style.display = "inline-flex";
+        }
+
+        console.log("[virtual variant] Updated slot " + slot + " from customizer image");
+      } catch (e) {
+        console.warn("[virtual variant] renderVirtualCustomizedVariant error", e);
+      }
+    };
+  }
+
+  // Run after DOM is ready (important because fieldset is rendered by Liquid)
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initVirtualVariants);
+  } else {
+    initVirtualVariants();
+  }
+})();
+</script> {% endcomment %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: |-
+    {%
+          render 'swatch-input',
+          id: input_id,
+          name: input_name,
+          value: value | escape,
+          swatch: value.swatch,
+          product_form_id: product_form_id,
+          checked: value.selected,
+          visually_disabled: false,
+          shape: block.settings.swatch_shape,
+          help_text: help_text,
+          additional_props: input_dataset
+        %}
+  to: "{% render 'swatch-input', id: input_id, name: input_name, value: value, swatch:
+    value.swatch, product_form_id: product_form_id, checked: value.selected, visually_disabled:
+    false, shape: block.settings.swatch_shape, help_text: help_text, additional_props:
+    input_dataset %}"
+  position: 1620..1891
+{% endcomment %}

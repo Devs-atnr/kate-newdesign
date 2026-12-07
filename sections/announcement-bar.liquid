@@ -1,0 +1,119 @@
+{%- if section.blocks.size > 0 and section.settings.show_announcement_bar -%}
+<div class="pro-announcement-bar slick-container">
+  <div class="pro-messages">
+    {%- for block in section.blocks -%}
+    <div class="pro-message">{{ block.settings.message }}</div>
+    {%- endfor -%}
+  </div>
+</div>
+
+<!-- code by websensepro.com -->
+<script>
+  $(document).ready(function () {
+    $('.slick-container .pro-messages').slick({
+      {% if section.settings.autoplay %}
+      autoplay: true,
+      autoplaySpeed: {{ section.settings.delay }},
+      {% endif %}
+      infinite: true,
+      prevArrow: '<button type="button" class="slick-prev pro-swiper-button">&lt;</button>',
+      nextArrow: '<button type="button" class="slick-next pro-swiper-button">&gt;</button>'
+    });
+  });
+</script>
+
+<style>
+  .pro-announcement-bar {
+    background: {{ section.settings.colorBackground }};
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pro-announcement-bar .pro-message {
+    text-align: center;
+    color: {{ section.settings.colorText }};
+    padding: 5px;
+  }
+.pro-messages button {
+    display: none !important;
+}
+
+.pro-message {
+    font-size: 12px;
+}
+  .pro-swiper-button {
+    display: block !important;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 15px;
+    color: {{ section.settings.colorText }};
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .slick-prev {
+    left: 10px;
+  }
+
+  .slick-next {
+    right: 10px;
+  }
+
+  {%- if section.blocks.size < 2 %}
+  .pro-swiper-button {
+    display: none !important;
+  }
+  {%- endif -%}
+</style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_announcement_bar",
+      "label": "Show"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay"
+    },
+    {
+      "type": "text",
+      "id": "delay",
+      "label": "Delay between transitions (in ms)",
+      "default": "5000"
+    },
+    {
+      "type": "color",
+      "id": "colorBackground",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "colorText",
+      "label": "Text color",
+      "default": "#000"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "name": "Message",
+      "settings": [
+        {
+          "id": "message",
+          "type": "textarea",
+          "label": "Message"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

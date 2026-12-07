@@ -1,0 +1,241 @@
+<div class="product-tabs{% if section.settings.hide_on_desktop %} hide-on-desktop{% endif %}">
+  <ul class="tab-nav">
+    {% for block in section.blocks %}
+      <li class="{% if forloop.first %}active{% endif %}" data-tab="tab-{{ block.id }}">
+       {% if block.settings.tab_title == 'For You' %}
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" class="additional-details_svg__icon-accordion-additional-details" id="icon-additional-details">
+      <title>Product Details</title>
+      <path d="M12.621 5.362l-.696-1.618-1.683-.745 1.683-.728.696-1.537.696 1.537L15 3l-1.683.745-.696 1.618zm0 9.629l-.696-1.554-1.683-.728 1.683-.728.696-1.634.696 1.634 1.683.728-1.683.728-.696 1.554zm-7.104-2.492L4.028 9.31.775 7.854l3.253-1.456 1.489-3.172 1.505 3.172 3.236 1.456-3.236 1.457-1.505 3.188zm0-2.395l.777-1.554 1.586-.696-1.586-.696-.777-1.553-.76 1.553-1.603.696 1.602.696.76 1.554z" fill="#000"/>
+    </svg>
+  {{ block.settings.tab_title }}
+{% else %}
+  {{ block.settings.tab_title }}
+{% endif %}
+
+      </li>
+    {% endfor %}
+  </ul>
+
+  {% for block in section.blocks %}
+    <div class="tab-content {% if forloop.first %}active{% endif %}" id="tab-{{ block.id }}">
+      {% case block.settings.snippet_to_render %}
+        {% when 'detail-tab' %}
+          {{ product.description }}
+        <!-- <div class="indent-class">
+        <h3>Shipping & Return</h3>
+      <p>Coach ships to all areas of the Kingdom of Saudi Arabia. Delivery times commence from the date of order.<br>
+      Please see the table below on shipping times and charges:</p>
+      <table class="shipping-table" border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+          <thead>
+              <tr>
+                  <th>Shipping Options</th>
+                  <th>Price</th>
+                  <th>Delivery Time</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Same Day Delivery (Riyadh)*</td>
+                  <td>Free delivery over 500 SAR; else, 50 SAR delivery fee.</td>
+                  <td>1 Business Day</td>
+              </tr>
+              <tr>
+                  <td>Standard Delivery</td>
+                  <td>Free delivery over 500 SAR; else, 50 SAR delivery fee.</td>
+                  <td>3–4 Business Days</td>
+              </tr>
+          </tbody>
+      </table>
+      <p>Same Day Delivery is subject to product availability and limited to Riyadh. Orders must be placed by 1:00 PM Saudi time.</p>
+        </div> -->
+
+        {% when 'reviews-tab' %}
+<div class="jdgm-widget jdgm-review-widget" data-product-id="{{ product.id }}">
+{{ product.metafields.judgeme.widget }}
+</div>
+
+        {% when 'related-products' %}
+          {% render 'related-products' %}
+
+        {% else %}
+          <p>No snippet selected.</p>
+      {% endcase %}
+    </div>
+  {% endfor %}
+</div>
+
+<style>
+ul.tab-nav {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    list-style: none;
+    padding: 5px;
+    justify-content: space-evenly;
+    border-radius: 10px;
+    box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.08);
+    gap: 0;
+    width: 100%;
+    margin: 0;
+}
+@media screen and (max-width: 767px) {
+  .product-tabs,
+  .product-tabs .tab-content,
+  .product-tabs .tab-content [class*="custom-related-products"],
+  .product-tabs .product-grid,
+  .product-tabs product-recommendations {
+    background: #fff;
+  }
+  .product-tabs {
+    margin: 12px 16px 0;
+    padding: 12px;
+    border-radius: 8px;
+  }
+  .product-tabs .tab-content {
+    padding: 12px 0 0;
+  }
+  .product-tabs .tab-content .jdgm-widget,
+  .product-tabs .tab-content .jdgm-rev-widg {
+    margin: 12px 0 0;
+    width: 100%;
+  }
+}
+.tab-nav li {
+    border: unset;
+    background: transparent;
+    padding: 10px;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+}
+  .wrapped-h3-p {
+    border-top: 1px solid rgba(36, 34, 34, 0.2);
+    padding-top: 23px;
+    padding-bottom: 26px;
+    display: flex;
+    margin-top: 14px;
+}
+  .tab-nav li.active {
+    background: #000;
+    color: #fff;
+    border-radius: 10px;
+  }
+  .tab-content {
+    display: none;
+    padding: 15px;
+  }
+  .tab-content.active {
+    display: block;
+  }
+  .tab-nav li.active svg#icon-additional-details path {
+    fill: #fff;
+}
+  
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.tab-nav li').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab-nav li').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+        tab.classList.add('active');
+        const tabId = tab.getAttribute('data-tab');
+        document.getElementById(tabId).classList.add('active');
+      });
+    });
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+  const h3s = document.querySelectorAll(".tab-content h3");
+
+  if (h3s.length >= 2) {
+    const secondH3 = h3s[1];
+    const nextP = secondH3.nextElementSibling;
+
+    if (nextP && nextP.tagName.toLowerCase() === "p") {
+      const wrapper = document.createElement("div");
+      wrapper.className = "wrapped-h3-p"; // optional class name
+
+      // Insert wrapper before h3
+      secondH3.parentNode.insertBefore(wrapper, secondH3);
+
+      // Move both h3 and p inside
+      wrapper.appendChild(secondH3);
+      wrapper.appendChild(nextP);
+    }
+  }
+});
+
+</script>
+
+{% schema %}
+{
+  "name": "Tabs with Snippets",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "hide_on_desktop",
+      "label": "Hide tab section on desktop",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_title",
+          "label": "Tab Title",
+          "default": "Tab Title"
+        },
+        {
+          "type": "select",
+          "id": "snippet_to_render",
+          "label": "Snippet to Render",
+          "options": [
+            { "value": "detail-tab", "label": "Detail Tab" },
+            { "value": "reviews-tab", "label": "Reviews Tab (Judge.me)" },
+            { "value": "related-products", "label": "Related Products" }
+          ],
+          "default": "detail-tab"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Product Tabs",
+      "blocks": [
+        {
+          "type": "tab",
+          "settings": {
+            "tab_title": "Details",
+            "snippet_to_render": "detail-tab"
+          }
+        },
+        {
+          "type": "tab",
+          "settings": {
+            "tab_title": "Reviews",
+            "snippet_to_render": "reviews-tab"
+          }
+        },
+        {
+          "type": "tab",
+          "settings": {
+            "tab_title": "For You",
+            "snippet_to_render": "related-products"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

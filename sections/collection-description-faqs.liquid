@@ -1,0 +1,355 @@
+{% if collection and collection.description != blank %}
+<section
+  id="CollectionDescriptionFaqs-{{ section.id }}"
+  class="collection-description-faqs"
+>
+  <div class="page-width">
+
+    {%- if section.settings.show_breadcrumbs and collection -%}
+      <nav class="collection-breadcrumbs bilal-hamza" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url }}">HOME</a>
+        <span class="collection-breadcrumbs__separator">/</span>
+        <span class="collection-breadcrumbs__current">{{ collection.title }}</span>
+      </nav>
+    {%- endif -%}
+
+    <div
+      class="collection-description-wrapper"
+      data-collection-description-wrapper
+      data-max-blocks="{{ section.settings.max_blocks | default: 3 }}"
+    >
+      <div
+        class="collection-description-content"
+        data-collection-description-content
+      >
+        {{ collection.description }}
+      </div>
+
+      <button
+        type="button"
+        class="collection-description-toggle collection-description-toggle--more"
+        data-read-more
+      >
+        {{ section.settings.read_more_label | default: 'Read more' }}
+      </button>
+
+      {%- assign faqs_meta = collection.metafields.custom.collection_faq_s -%}
+      {%- if faqs_meta and faqs_meta.value != blank -%}
+        {%- assign faq_items = faqs_meta.value -%}
+        <div class="collection-faqs" data-faq-block>
+          <h2 class="collection-faqs__heading">
+            {{ section.settings.faqs_heading | default: 'Frequently Asked Questions' }}
+          </h2>
+
+          <div class="collection-faqs-accordions" data-faq-accordions>
+            {%- for faq in faq_items -%}
+              <div class="faq-item">
+                <button class="faq-question" type="button">
+                  <span class="faq-question__text">{{ faq.question }}</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer">
+                  {{ faq.answer | metafield_tag }}
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      <button
+        type="button"
+        class="collection-description-toggle collection-description-toggle--less"
+        data-read-less
+      >
+        {{ section.settings.read_less_label | default: 'Read less' }}
+      </button>
+    </div>
+  </div>
+
+  {%- style -%}
+    .collection-description-faqs {
+    margin: 0px;
+    background: #f0f0f0;
+    padding-bottom: 50px;
+    padding-top: 40px;
+    }
+
+    .collection-description-faqs__heading {
+      margin-bottom: 0.25rem;
+      font-size: 2rem;
+      font-weight: 600;
+      text-align: left;
+    }
+    .collection-description-content p {
+    font-size: 14px;
+    line-height: 22px;
+    letter-spacing: 0.5px;
+    color: #000;
+    font-weight: lighter;
+}
+
+.collection-description-content p a {
+    border-bottom: 1px solid;
+}
+.collection-description-content h2 {
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'HelveticaNeue73ExtendedBold';
+    padding-top: 8px;
+}
+
+    .collection-breadcrumbs {
+    margin-bottom: 1.5rem;
+    font-size: 12px;
+    color: #000;
+    font-family: 'HelveticaNeueLTPro-Ex';
+    font-weight: 500;
+    }
+
+    .collection-breadcrumbs a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .collection-breadcrumbs a:hover {
+      text-decoration: underline;
+    }
+
+    .collection-breadcrumbs__separator {
+      margin: 0 0.3rem;
+    }
+
+    .collection-breadcrumbs__current {
+      font-weight: 500;
+    }
+
+    .collection-description-wrapper {
+      margin-top: 0.5rem;
+    }
+
+    .collection-description-content > * {
+      margin-bottom: 1rem;
+    }
+
+    .collection-description-toggle {
+    background: none;
+    border: none;
+    padding: 0;
+    margin-top: 30px;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+    margin-bottom: 1.5rem;
+    font-size: 12px;
+    color: #000;
+    font-weight: 500;
+    text-transform: uppercase;
+    }
+
+    .collection-description-toggle--less {
+      display: none; /* start hidden, JS toggles this */
+    }
+
+    .collection-faqs {
+      margin-top: 2.5rem;
+    }
+
+    .collection-faqs__heading {
+    margin-bottom: 1rem;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'HelveticaNeue73ExtendedBold';
+    padding-top: 8px;
+    }
+
+    /* FAQ accordions */
+    .collection-faqs-accordions {
+      border-radius: 4px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #ececec;
+    }
+
+    .faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 16px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    cursor: pointer;
+    font-size: 12px;
+    color: #000;
+    font-family: 'HelveticaNeueLTPro-Ex';
+    font-weight: 500;
+    border-bottom: 1px solid #0000005e;
+    }
+
+    .faq-question__text {
+      flex: 1;
+      text-align: start;
+      {% if request.locale.iso_code == 'en' %}
+      padding-right: 1.5rem;
+      {% else %}
+    padding-left: 1.5rem;
+{% endif %}
+    }
+
+    .faq-icon {
+      font-size: 15px;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+
+    .faq-answer {
+ display: none;
+    padding: 0 0 0.9rem;
+    font-size: 14px;
+    font-family: 'GaramondMTPro';
+    line-height: 20px;
+    letter-spacing: 0.5px;
+    color: #000;
+    padding-top: 12px;
+    }
+
+    .faq-item.faq-item--open .faq-answer {
+      display: block;
+    }
+
+    .faq-item.faq-item--open .faq-icon {
+      transform: rotate(45deg); /* turns + into x/minus */
+    }
+  {%- endstyle -%}
+
+  <script>
+    (function() {
+      var section = document.getElementById('CollectionDescriptionFaqs-{{ section.id }}');
+      if (!section) return;
+
+      /* ---------- READ MORE / LESS: collapse extra blocks ---------- */
+      var wrapper = section.querySelector('[data-collection-description-wrapper]');
+      if (wrapper) {
+        var content = wrapper.querySelector('[data-collection-description-content]');
+        var faqBlock = wrapper.querySelector('[data-faq-block]');
+        if (content) {
+          var blocks = Array.prototype.slice.call(content.children || []);
+          var maxBlocks = parseInt(wrapper.dataset.maxBlocks || '3', 10);
+
+          var readMoreBtn = wrapper.querySelector('[data-read-more]');
+          var readLessBtn = wrapper.querySelector('[data-read-less]');
+
+          if (blocks.length && readMoreBtn && readLessBtn) {
+            if (blocks.length <= maxBlocks && !faqBlock) {
+              readMoreBtn.style.display = 'none';
+              readLessBtn.style.display = 'none';
+            } else {
+              function setCollapsed(collapsed) {
+                blocks.forEach(function(el, index) {
+                  if (index >= maxBlocks) {
+                    el.style.display = collapsed ? 'none' : '';
+                  }
+                });
+
+                if (faqBlock) {
+                  faqBlock.style.display = collapsed ? 'none' : '';
+                }
+
+                if (collapsed) {
+                  readMoreBtn.style.display = 'inline-block';
+                  readLessBtn.style.display = 'none';
+                } else {
+                  readMoreBtn.style.display = 'none';
+                  readLessBtn.style.display = 'inline-block';
+                }
+              }
+
+              setCollapsed(true);
+
+              readMoreBtn.addEventListener('click', function() {
+                setCollapsed(false);
+              });
+
+              readLessBtn.addEventListener('click', function() {
+                setCollapsed(true);
+                var top = wrapper.getBoundingClientRect().top + window.pageYOffset - 80;
+                window.scrollTo({ top: top, behavior: 'smooth' });
+              });
+            }
+          }
+        }
+      }
+
+      /* ---------- FAQ ACCORDIONS ---------- */
+      var faqContainer = section.querySelector('[data-faq-accordions]');
+      if (faqContainer) {
+        var items = faqContainer.querySelectorAll('.faq-item');
+        items.forEach(function(item) {
+          var btn = item.querySelector('.faq-question');
+          if (!btn) return;
+
+          btn.addEventListener('click', function() {
+            var isOpen = item.classList.contains('faq-item--open');
+            // close others
+            items.forEach(function(i) { i.classList.remove('faq-item--open'); });
+            // toggle current
+            if (!isOpen) {
+              item.classList.add('faq-item--open');
+            }
+          });
+        });
+      }
+    })();
+  </script>
+</section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Collection description",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "Show breadcrumbs",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "max_blocks",
+      "label": "Visible blocks before Read more",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "read_more_label",
+      "label": "Read more label",
+      "default": "Read more"
+    },
+    {
+      "type": "text",
+      "id": "read_less_label",
+      "label": "Read less label",
+      "default": "Read less"
+    },
+    {
+      "type": "text",
+      "id": "faqs_heading",
+      "label": "FAQs heading",
+      "default": "Frequently Asked Questions"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection description + FAQs",
+      "category": "Collection"
+    }
+  ]
+}
+{% endschema %}

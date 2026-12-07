@@ -1,0 +1,248 @@
+{{ 'section-collection-list.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  #{{ section.id }} {
+    background-color: {{ section.settings.back_color }};
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .collection-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+  .collection-card {
+    text-align: center;
+    width: 100%;
+  }
+  @media screen and (min-width: 750px) {
+    .collection-card {
+      max-width: 300px;
+    }
+  }
+  .collection-card__image img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+  .collection-card__title {
+    margin-top: 10px;
+    font-weight: 600;
+    font-size: 1.2rem;
+  }
+  .collection-card__button {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 11px 16px 8px;
+    background-color: black !important;
+    color: white !important;
+    border-radius: 4px;
+    font-size: 14px;
+    text-transform: capitalize;
+    font-family: HelveticaNeueLTPro-BdEx;
+  }
+  .collection-card__info {
+    padding-top: 30px;
+}
+  .collection-card__button:hover {
+    background-color: #333;
+  }
+  
+</style>
+{% if search.results_count > 0 %}
+  <style>
+    .collection-list-wrapper,
+    .continue-button {
+      display: none !important;
+    }
+  </style>
+{% endif %}
+
+<div class="color-{{ section.settings.color_scheme }} section-{{ section.id }}">
+  <div class="collection-list-wrapper section-{{ section.id }}-padding">
+    {% unless section.settings.title == blank %}
+      <div class="title-wrapper">
+        <h2 class="{{ section.settings.heading_size }}">
+          {{ section.settings.title }}
+        </h2>
+      </div>
+    {% endunless %}
+
+    <div class="collection-grid grid grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down">
+      {% for block in section.blocks %}
+        {% assign collection = block.settings.collection %}
+        {% if collection != blank %}
+          <div class="collection-card grid__item">
+            <a href="{{ collection.url }}" class="collection-card__image">
+              {% if block.settings.custom_image != blank %}
+                <img src="{{ block.settings.custom_image | image_url: width: 800 }}" alt="{{ collection.title | escape }}" loading="lazy">
+              {% elsif collection.image != blank %}
+                <img src="{{ collection.image | image_url: width: 800 }}" alt="{{ collection.title | escape }}" loading="lazy">
+              {% elsif collection.featured_image != blank %}
+                <img src="{{ collection.featured_image | image_url: width: 800 }}" alt="{{ collection.title | escape }}" loading="lazy">
+              {% else %}
+                {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {% endif %}
+            </a>
+
+            <div class="collection-card__info">
+
+              {% if section.settings.enable_button %}
+                <a href="{{ collection.url }}" class="collection-card__button">
+                  {{ block.settings.button_text | default: 'Shop Now' }}
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    {% if section.settings.show_view_all %}
+      <div class="center">
+        <a href="{{ routes.collections_url }}" class="button">
+          View All Collections
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Custom Collection List",
+  "tag": "section",
+  "class": "section section-collection-list",
+  "max_blocks": 15,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "default": "Our Collections",
+      "label": "Section Title"
+    },
+    {
+      "type": "checkbox",
+      "id": "card_heading",
+      "label": "Show Collection Title",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_button",
+      "label": "Show Button",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "back_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        { "value": "h1", "label": "Heading 1" },
+        { "value": "h2", "label": "Heading 2" },
+        { "value": "h3", "label": "Heading 3" }
+      ],
+      "default": "h2",
+      "label": "Heading Size"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3,
+      "label": "Desktop Columns"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "options": [
+        { "value": "1", "label": "1 per row" },
+        { "value": "2", "label": "2 per row" }
+      ],
+      "default": "1",
+      "label": "Mobile Columns"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "default": false,
+      "label": "Show 'View All Collections' Button"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Padding Top"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Padding Bottom"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "featured_collection",
+      "name": "Featured Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Select Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "Custom Image (optional)"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Shop Now"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Grid",
+      "blocks": [
+        { "type": "featured_collection" },
+        { "type": "featured_collection" },
+        { "type": "featured_collection" }
+      ]
+    }
+  ]
+}
+{% endschema %}

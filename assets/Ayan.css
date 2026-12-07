@@ -1,0 +1,101 @@
+.coach-customize-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: 12px;
+  margin-bottom: 8px;
+}
+
+.coach-customize-button {
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.coach-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #007a3e;
+  margin-right: 8px;
+}
+
+.coach-text {
+  font-size: 14px;
+  color: #1a1a1a;
+  text-transform: none;
+  letter-spacing: 0.2px;
+  text-decoration: underline;
+}
+
+.coach-customize-button:hover .coach-text {
+  text-decoration: underline;
+}
+
+
+/* === COACH.COM STYLE - HEADING + SUBHEADINGS COMBINED === */
+
+/* Overall container for heading group */
+.customizer-header-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-left: 28px;
+  margin-bottom: 28px;
+}
+
+/* Top small header: EMBELLISH IT */
+/* .title-1 {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  color: #1a1a1a;
+  margin: 0;
+  padding: 0;
+} */
+
+/* Subheadings: 1. Embellishment / 2. Layout */
+/* .title {
+  font-family: "Bembo", "Times New Roman", Times, serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #1a1a1a;
+  letter-spacing: 0.2px;
+  line-height: 1.4;
+  text-align: left;
+  margin: 0;
+  padding: 0;
+} */
+
+/* Align name (Tea Rose / 4 Roses) beside subheading */
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 320px; /* adjust width to align with Coach.com */
+}
+
+/* Selected option name (Tea Rose / 4 Roses) */
+.title-selection {
+  font-family: "Bembo", "Times New Roman", Times, serif;
+  font-size: 14px;
+  color: #1a1a1a;
+  text-align: right;
+  margin-right: 10px;
+}
+
+/* Grid of cards below */
+.embellish-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px;
+  justify-content: flex-start;
+  margin-left: 28px;
+}

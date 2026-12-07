@@ -1,0 +1,65 @@
+{% comment %}
+  AMU Measurement — cart attribute persistence  (v2)
+  File: snippets/amu-attrs.liquid   Include in theme.liquid just before </body>:  {% render 'amu-attrs' %}
+  Purpose: capture click IDs + GA client id on landing, store first-party, write them into cart
+           attributes so they arrive on the orders/paid webhook (note_attributes) and the server
+           can join the purchase to the originating session and ad click.
+  v2: compares against the live cart (/cart.js) instead of a per-session cache, so a new cart
+      (second order in a session, cleared cart) always gets the attributes again.
+  One value to change per store: none.
+{% endcomment %}
+<script>
+(function () {
+  var KEYS = { gclid: "_gclid", gbraid: "_gbraid", wbraid: "_wbraid", fbclid: "_fbclid", ttclid: "_ttclid", ScCid: "_sccid" };
+  var MAX_AGE = 60 * 60 * 24 * 90; // 90 days
+  function setC(n, v) { try { document.cookie = n + "=" + encodeURIComponent(v) + ";max-age=" + MAX_AGE + ";path=/;SameSite=Lax;Secure"; } catch (e) {} }
+  function getC(n) { var m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : null; }
+
+  // 1. capture click IDs from landing URL
+  var q = new URLSearchParams(location.search);
+  Object.keys(KEYS).forEach(function (k) { var v = q.get(k); if (v) setC(KEYS[k], v); });
+  if (q.get("fbclid") && !getC("_fbc")) setC("_fbc", "fb.1." + Date.now() + "." + q.get("fbclid"));
+
+  // 2. everything we want on the order
+  function attrs() {
+    var out = {};
+    var ga = getC("_ga"); if (ga) { var p = ga.split("."); if (p.length >= 4) out["_ga_client_id"] = p[2] + "." + p[3]; }
+    var cid = getC("_amu_cid"); if (cid && !out["_ga_client_id"]) out["_ga_client_id"] = cid;
+    ["_fbp", "_fbc", "_gclid", "_gbraid", "_wbraid", "_ttclid", "_sccid", "_scid", "_ttp"].forEach(function (n) { var v = getC(n); if (v) out[n] = v; });
+    try {
+      var land = sessionStorage.getItem("_amu_landing");
+      if (!land) { land = location.href; sessionStorage.setItem("_amu_landing", land); }
+      out["_landing"] = land.slice(0, 500);
+    } catch (e) {}
+    if (navigator.userAgent) out["_user_agent"] = navigator.userAgent.slice(0, 400);
+    return out;
+  }
+
+  // 3. sync against the live cart: write only if the cart is missing/different
+  var busy = false;
+  function sync() {
+    if (busy) return; busy = true;
+    var want = attrs();
+    fetch("/cart.js", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (cart) {
+      var have = (cart && cart.attributes) || {};
+      var diff = Object.keys(want).some(function (k) { return have[k] !== want[k]; });
+      if (!diff) { busy = false; return; }
+      return fetch("/cart/update.js", { method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json" }, body: JSON.stringify({ attributes: want }) })
+        .then(function () { busy = false; });
+    }).catch(function () { busy = false; });
+  }
+  if (document.readyState === "complete") setTimeout(sync, 500); else window.addEventListener("load", function () { setTimeout(sync, 500); });
+
+  // 4. re-sync after cart changes (fetch AND XMLHttpRequest — themes use both)
+  var CART_RE = /\/cart\/(add|change|clear|update)(\.js)?(\?|$)/;
+  var of = window.fetch; window.fetch = function (u) { var r = of.apply(this, arguments);
+    var url = typeof u === "string" ? u : (u && u.url) || "";
+    if (CART_RE.test(url) && !/attributes/.test(String(arguments[1] && arguments[1].body))) r.then(function () { setTimeout(sync, 300); });
+    return r; };
+  var oo = XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open = function (m, u) {
+    if (CART_RE.test(String(u))) this.addEventListener("loadend", function () { setTimeout(sync, 300); });
+    return oo.apply(this, arguments); };
+  document.addEventListener("submit", function (e) { var f = e.target; if (f && /\/cart\/add/.test(f.action || "")) setTimeout(sync, 1500); }, true);
+})();
+</script>

@@ -1,0 +1,197 @@
+<!-- sections/map-section.liquid -->
+<section id="map-section-{{ section.id }}" class="map-section">
+  <style>
+    .map-section { width: 100%; margin: 0 auto; }
+    .map-wrapper { position: relative; width: 100%; overflow: hidden; }
+    .map-inner {
+      width: 100%;
+      height: {{ section.settings.map_height }}px;
+      border: 0;
+    }
+    .map-overlay {
+      position: relative;
+      margin: 6rem auto;
+      padding: 0;
+    }
+    .map-desc { margin: 12px 0 0; font-size: 14px; color: #333; }
+    @media (max-width: 749px) {
+      .map-inner { height: max(240px, {{ section.settings.map_height }}px); }
+    }
+  </style>
+
+  <div class="map-overlay page-width">
+    {% if section.settings.heading != blank %}
+      <h2 class="map-heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    <div class="map-wrapper">
+      {% comment %}
+        If user provided an API key AND selected "Google JS" we will load the Maps JS API.
+        Otherwise we use a fallback iframe (search/embed).
+      {% endcomment %}
+
+      {% if section.settings.map_mode == 'google_js' and section.settings.google_api_key != blank %}
+        <div id="map-{{ section.id }}" class="map-inner" role="application" aria-label="Map"></div>
+
+        <script>
+          (function() {
+            function initMap_{{ section.id }}() {
+              var lat = parseFloat("{{ section.settings.latitude | default: '0' }}");
+              var lng = parseFloat("{{ section.settings.longitude | default: '0' }}");
+              var center = { lat: lat, lng: lng };
+              var map = new google.maps.Map(document.getElementById('map-{{ section.id }}'), {
+                center: center,
+                zoom: parseInt("{{ section.settings.zoom | default: 14 }}"),
+                mapTypeId: "{{ section.settings.map_type }}",
+                disableDefaultUI: {{ section.settings.disable_ui }},
+                gestureHandling: "{{ section.settings.gesture_handling }}"
+              });
+
+              {% if section.settings.show_marker %}
+                var marker = new google.maps.Marker({
+                  position: center,
+                  map: map,
+                  title: "{{ section.settings.marker_title | escape }}"
+                });
+                {% if section.settings.marker_info != blank %}
+                  var infowindow = new google.maps.InfoWindow({
+                    content: '<div style="max-width:220px;">{{ section.settings.marker_info }}</div>'
+                  });
+                  marker.addListener('click', function() { infowindow.open(map, marker); });
+                {% endif %}
+              {% endif %}
+            }
+
+            // Load Google Maps script only once
+            if (!window._gmapsLoaded_{{ section.id }}) {
+              window._gmapsLoaded_{{ section.id }} = true;
+              var s = document.createElement('script');
+              s.src = 'https://maps.googleapis.com/maps/api/js?key={{ section.settings.google_api_key }}&callback=initMap_{{ section.id }}';
+              s.async = true;
+              s.defer = true;
+              document.head.appendChild(s);
+              window.initMap_{{ section.id }} = initMap_{{ section.id }};
+            } else if (window.google && window.google.maps) {
+              // If already loaded, just call the init
+              initMap_{{ section.id }}();
+            }
+          })();
+        </script>
+
+      {% else %}
+        {%- comment -%}
+          Fallback: simple embed iframe. Use address if provided, else lat/lng.
+        {%- endcomment -%}
+
+        {% assign iframe_src = '' %}
+        {% if section.settings.address != blank %}
+          {% capture q %}{{ section.settings.address | strip | url_encode }}{% endcapture %}
+          {% assign iframe_src = "https://www.google.com/maps?q=" | append: q | append: "&output=embed" %}
+        {% elsif section.settings.latitude != blank and section.settings.longitude != blank %}
+          {% capture coords %}{{ section.settings.latitude }},{{ section.settings.longitude }}{% endcapture %}
+          {% assign iframe_src = "https://www.google.com/maps?q=" | append: coords | append: "&output=embed" %}
+        {% endif %}
+
+        {% if iframe_src != '' %}
+          <iframe
+            src="{{ iframe_src }}"
+            class="map-inner"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            title="{{ section.settings.heading | default: 'Location map' }}">
+          </iframe>
+        {% else %}
+          <div class="map-inner" style="display:flex;align-items:center;justify-content:center;">
+            <small>No map data provided. Please add an address or coordinates in the section settings.</small>
+          </div>
+        {% endif %}
+      {% endif %}
+    </div>
+
+    {% if section.settings.show_address %}
+      <div class="map-desc">
+        {% if section.settings.address != blank %}
+          <strong>Address:</strong> {{ section.settings.address }}
+        {% elsif section.settings.latitude != blank and section.settings.longitude != blank %}
+          <strong>Coordinates:</strong> {{ section.settings.latitude }}, {{ section.settings.longitude }}
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+
+  {% schema %}
+  {
+    "name": "Map",
+    "settings": [
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Find Us" },
+      {
+        "type": "select",
+        "id": "map_mode",
+        "label": "Map mode",
+        "default": "iframe",
+        "options": [
+          { "value": "iframe", "label": "Iframe (no API key needed)" },
+          { "value": "google_js", "label": "Google Maps JS (API key required)" }
+        ]
+      },
+      { "type": "text", "id": "google_api_key", "label": "Google Maps API key", "info": "Only required for Google Maps JS mode. Keep it secret in theme settings." },
+      { "type": "text", "id": "address", "label": "Address (used by iframe fallback)" },
+      { "type": "text", "id": "latitude", "label": "Latitude (optional)" },
+      { "type": "text", "id": "longitude", "label": "Longitude (optional)" },
+      { "type": "range", "id": "zoom", "label": "Zoom level", "min": 1, "max": 20, "step": 1, "default": 14 },
+      {
+        "type": "select",
+        "id": "map_type",
+        "label": "Map type",
+        "default": "roadmap",
+        "options": [
+          { "value": "roadmap", "label": "Roadmap" },
+          { "value": "satellite", "label": "Satellite" },
+          { "value": "hybrid", "label": "Hybrid" },
+          { "value": "terrain", "label": "Terrain" }
+        ]
+      },
+      { "type": "checkbox", "id": "show_marker", "label": "Show marker", "default": true },
+      { "type": "text", "id": "marker_title", "label": "Marker title" },
+      { "type": "textarea", "id": "marker_info", "label": "Marker info window HTML (optional)" },
+      { "type": "checkbox", "id": "show_address", "label": "Show address below map", "default": true },
+      {
+  "type": "range",
+  "id": "map_height",
+  "label": "Map height (px)",
+  "min": 200,
+  "max": 1200,
+  "step": 20,
+  "default": 420
+},
+      {
+        "type": "select",
+        "id": "gesture_handling",
+        "label": "Map gesture handling",
+        "default": "auto",
+        "options": [
+          { "value": "auto", "label": "Auto" },
+          { "value": "cooperative", "label": "Cooperative" },
+          { "value": "greedy", "label": "Greedy" },
+          { "value": "none", "label": "None" }
+        ]
+      },
+      { "type": "checkbox", "id": "disable_ui", "label": "Disable default map UI (zoom/buttons)", "default": false }
+    ],
+    "blocks": [],
+    "presets": [
+      {
+        "name": "Map",
+        "category": "Custom",
+        "settings": {
+          "heading": "Our location",
+          "map_mode": "iframe",
+          "map_height": 420,
+          "show_address": true
+        }
+      }
+    ]
+  }
+  {% endschema %}
+</section>

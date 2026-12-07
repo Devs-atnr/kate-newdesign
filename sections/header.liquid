@@ -1,0 +1,1681 @@
+{{ 'component-list-menu.css' | asset_url | stylesheet_tag }}
+{{ 'component-menu-drawer.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.menu_type_desktop == 'mega' -%}
+  {{ 'component-mega-menu.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
+<link rel="stylesheet" href="{{ 'component-search.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ 'component-cart-notification.css' | asset_url }}" media="print" onload="this.media='all'">
+
+{%- if settings.predictive_search_enabled -%}
+  <link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" media="print" onload="this.media='all'">
+{%- endif -%}
+{% comment %}
+{%- if section.blocks.size  >= 2 -%}
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+  media="print"
+  onload="this.media='all'"
+/>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer="defer"></script>
+{%- endif -%}
+{% endcomment %}
+
+{% unless request.locale.iso_code == 'ar' %}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;700&display=swap">
+{% endunless %}
+
+<style>
+  {% if template == 'product' %}
+    @media screen and (max-width: 800px) {
+  .header-wrapper {
+    background-color: rgb(240 240 240);
+    box-shadow: unset !important;
+    border: 0;
+}
+    }
+  {% endif %}
+.ly-arabic-label {
+  font-family: 'Noto Kufi Arabic', 'Segoe UI', Tahoma, sans-serif;
+  letter-spacing: 0;
+}
+
+/* Closed mega menus must not reserve layout space (collection white gap) */
+.js .mega-menu__content {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 0 !important;
+  overflow: hidden !important;
+  transform: translateY(-1.5rem);
+}
+.mega-menu[open] .mega-menu__content {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  height: 57vh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  transform: translateY(0);
+}
+/* Parent Tabs */
+.mega-menu__tabs {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 0;
+  padding: 40px 0;
+  flex: 0 0 24%;
+}
+
+.mega-menu__tab {
+  padding: 10px;
+  border: none;
+  width: 100%;
+  {% if request.locale.iso_code == 'en' %}
+  text-align: left;
+  {% endif %}
+  cursor: pointer;
+  background: #fff;
+  font-size: 20px;
+  font-family: GaramondMTPro;
+  transition: background-color 0.3s ease;
+  text-transform: capitalize;
+}
+
+  .mega-menu__nested-item a {
+    font-family: GaramondMTPro;
+    font-size: 16px;
+    color: #000;
+    font-weight: 400;
+}
+.header__menu-item.list-menu__item.link {
+    font-size: 12px;
+}
+/* Tab Content */
+.mega-menu__tab-content {
+  flex: 0 0 76%;
+  padding: 0 16px;
+}
+.mega-menu__tab-panel.active {
+  display: block;
+}
+.mega-menu__tab-panel {
+  display: none;
+}
+/* Nested Items (Child Links) */
+.mega-menu__nested {
+  display: flex;
+  gap: 20px;
+}
+
+.mega-menu__nested-list {
+  list-style: none;
+  padding: 40px 0;
+  margin: 0;
+  flex: 1;
+}
+button.mega-menu__tab.active {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1px;
+}
+.mega-menu__nested-item {
+  padding: 2px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+/* Image Preview */
+.mega-menu__image-container {
+  position: relative;
+  width: 450px;
+  height: 450px;
+  overflow: hidden;
+  flex: 0 0 50%;
+}
+
+.mega-menu__image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+.mega-menu__image.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mega-menu__image img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.mega-menu__image .title {
+  text-align: center;
+  margin-top: 8px;
+  font-size: 14px;
+  color: #333;
+}
+
+  {%- if section.settings.sticky_header_type == 'reduce-logo-size' -%}
+    .scrolled-past-header .header__heading-logo-wrapper {
+      width: 75%;
+    }
+  {%- endif -%}
+
+  {%- if section.settings.menu_type_desktop != "drawer" -%}
+    @media screen and (min-width: 990px) {
+      header-drawer {
+        display: none;
+      }
+    }
+  {%- endif -%}
+
+  .menu-drawer-container {
+    display: flex;
+  }
+
+  .list-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .list-menu--inline {
+    display: inline-flex;
+    flex-wrap: wrap;
+  }
+
+  summary.list-menu__item {
+    padding-right: 2.7rem;
+  }
+
+  .list-menu__item {
+    display: flex;
+    align-items: center;
+    line-height: calc(1 + 0.3 / var(--font-body-scale));
+  }
+
+  .list-menu__item--link {
+    text-decoration: none;
+    padding-bottom: 1rem;
+    padding-top: 1rem;
+    line-height: calc(1 + 0.8 / var(--font-body-scale));
+  }
+
+  @media screen and (min-width: 750px) {
+    .list-menu__item--link {
+      padding-bottom: 0.5rem;
+      padding-top: 0.5rem;
+    }
+  }
+  {%- comment -%} mega-menu-images-style {%- endcomment -%}
+  .mega_menu_img img{
+  max-width:100%;
+  height: auto;
+  display: block;
+  margin-right: auto;
+  margin-left: auto;
+  object-fit: cover;
+  text-decoration: none;
+  transition: transform var(--duration-long) ease;
+}
+.mega_menu_img{
+  padding-bottom: 20px;
+}
+.mega_menu_img .mega-menu__link{
+  padding-top: 0;
+}
+.mega_menu_img div{
+  text-align: center;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+}
+
+.mega_menu_img .title{
+ padding-top: 0.8rem;
+ font-size: 1.5rem;
+}
+.mega_menu_img img{
+  transition: transform 0.5s ease;
+}
+.mega_menu_img:hover img{
+transform: scale(1.03);
+}
+.mega-menu__list {
+    gap: 0;
+    display: flex;
+    padding: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 20px;
+}
+@media (min-width: 768px) {
+  .mega-menu__list > li{
+      list-style: none;
+      display: block;
+      flex: 0 0 20%;
+      max-width: 25%;
+      padding-right: 15px;  
+  }
+}
+.mega_menu_img.slide{
+    flex: 0 0 260px;
+    max-width: 100%;
+    margin: 0;
+    padding-right: 15px;
+    scroll-snap-align: start;
+}
+.mega_menu_img.slide:first-child{
+    padding-left: 0;
+}
+.js .menu-drawer__submenu{
+  z-index: 2;
+}  
+
+.swiper .mega-menu__link .title{
+  text-align: start;
+}
+
+@media screen and (max-width: 989px) {
+  .js .menu-drawer {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+
+  .menu-drawer__inner-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .menu-drawer__navigation-container {
+    display: block;
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 48px;
+  }
+}
+</style>
+
+{%- style -%}
+  .section-header {
+    position: sticky; /* This is for fixing a Safari z-index issue. PR #2147 */
+    margin-bottom: {{ section.settings.margin_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-header {
+      margin-bottom: {{ section.settings.margin_bottom }}px;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .header {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{% render 'script-after-load', src: 'cart-notification.js' %}
+
+{%- liquid
+  for block in section.blocks
+    if block.type == '@app'
+      assign has_app_block = true
+    endif
+  endfor
+-%}
+
+<{% if section.settings.sticky_header_type != 'none' %}sticky-header data-sticky-type="{{ section.settings.sticky_header_type }}"{% else %}div{% endif %} class="header-wrapper color-{{ section.settings.color_scheme }} {% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %}">
+  {%- liquid
+    assign social_links = false
+    assign localization_forms = false
+
+    if settings.social_twitter_link != blank or settings.social_facebook_link != blank or settings.social_pinterest_link != blank or settings.social_instagram_link != blank or settings.social_youtube_link != blank or settings.social_vimeo_link != blank or settings.social_tiktok_link != blank or settings.social_tumblr_link != blank or settings.social_snapchat_link != blank
+      assign social_links = true
+    endif
+
+    if localization.available_countries.size > 1 and section.settings.enable_country_selector or section.settings.enable_language_selector and localization.available_languages.size > 1
+      assign localization_forms = true
+    endif
+  -%}
+  <header class="header header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if localization_forms %} header--has-localizations{% endif %}">
+    
+     
+    {% comment %}
+{%- liquid 
+      if section.settings.logo_position == 'top-center' or section.settings.menu == blank
+        render 'header-search', input_id: 'Search-In-Modal-1'
+      endif
+    -%}
+    <div class="header_Switcher">
+          <div class="desktop-localization-wrapper">
+        {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
+          <localization-form class="small-hide medium-hide" data-prevent-hide>
+            {%- form 'localization', id: 'HeaderCountryForm', class: 'localization-form' -%}
+              <div>
+                <h2 class="visually-hidden" id="HeaderCountryLabel">{{ 'localization.country_label' | t }}</h2>
+                {%- render 'country-localization', localPosition: 'HeaderCountry' -%}
+              </div>
+            {%- endform -%}
+          </localization-form>
+        {% endif %}
+
+        {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
+          <localization-form class="small-hide medium-hide" data-prevent-hide>
+            {%- form 'localization', id: 'HeaderLanguageForm', class: 'localization-form' -%}
+              <div>
+                <h2 class="visually-hidden" id="HeaderLanguageLabel">{{ 'localization.language_label' | t }}</h2>
+                {%- render 'language-localization', localPosition: 'HeaderLanguage' -%}
+              </div>
+            {%- endform -%}
+          </localization-form>
+        {%- endif -%}
+      </div>
+  </div>
+{% endcomment %}
+    <div class="header_Left_data hide-on-mob">
+    <div class="free-shipping-text">         
+<div class="Locator_container">
+  <div class="ad_Thelocate">
+    <svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="location_locator" disabled="true" clickable="false">
+      <g fill-rule="evenodd" clip-rule="evenodd" fill="#000">
+      <path d="M12.585 18.622l.22-.278a52.913 52.913 0 002.344-3.227c.368-.55.7-1.072.992-1.564 1.055-1.774 1.559-3.056 1.559-3.873 0-2.662-2.307-4.88-5.2-4.88-2.893 0-5.2 2.218-5.2 4.88 0 .817.504 2.099 1.56 3.873.292.492.623 1.014.99 1.564a52.89 52.89 0 002.565 3.505l.085.105.085-.105zm.85.216l-.228.287L12.5 20s-1.32-1.657-1.525-1.929a53.707 53.707 0 01-1.79-2.509 36.124 36.124 0 01-1.013-1.6C7.066 12.102 6.5 10.694 6.5 9.68 6.5 6.613 9.126 4 12.5 4s6 2.613 6 5.68c0 1.014-.566 2.423-1.672 4.282-.3.507-.64 1.04-1.013 1.6a53.645 53.645 0 01-2.38 3.276z"></path>
+      <path d="M12.5 12.143a2.143 2.143 0 100-4.286 2.143 2.143 0 000 4.286zm0 .857a3 3 0 110-6 3 3 0 010 6z"></path></g>
+    </svg><!--/$--></div>
+    <div class="store_Locat_data"><p class="store_Locat_Txt"><a class="links" href="/pages/store-locator">Stores</a></p></div></div>
+
+                                    </div>
+
+                                  
+    {% if request.locale.iso_code == 'en' %}
+                                    <img style="margin-inline-end: -15px; display: block; width: 20px; height: auto; object-fit: cover; flex-shrink: 0;" alt="Arabic-flag-icon" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/imageye___-_imgi_1_default_1.png?v=1785236952 ">
+                                    {% else %}
+                                      <img style="margin-inline-end: -15px; display: block; width: 20px; height: auto; object-fit: cover; flex-shrink: 0;" alt="English-flag-icon" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/imageye___-_imgi_1_default.png?v=1785236952 ">
+                                      {% endif %}
+                                      
+    <span class="ly-custom-1000"></span>
+  
+
+      </div>
+    {%- if section.settings.logo_position != 'middle-center' -%}
+      <span class="ly-custom-0"></span>
+      {%- if request.page_type == 'index' -%}
+        <h4 class="header__heading">
+      {%- endif -%}
+          <a href="{{ routes.root_url }}" class="header__heading-link link link--text focus-inset">
+            {%- if settings.logo != blank -%}
+              <div class="header__heading-logo-wrapper">
+                {%- assign logo_alt = settings.logo.alt | default: shop.name | escape -%}
+                {%- assign logo_height = settings.logo_width | divided_by: settings.logo.aspect_ratio -%}
+                {% capture sizes %}(max-width: {{ settings.logo_width | times: 2 }}px) 50vw, {{ settings.logo_width }}px{% endcapture %}
+                {% capture widths %}{{ settings.logo_width }}, {{ settings.logo_width | times: 1.5 | round }}, {{ settings.logo_width | times: 2 }}{% endcapture %}
+                {{ settings.logo | image_url: width: 600 | image_tag:
+                  class: 'header__heading-logo motion-reduce',
+                  widths: widths,
+                  height: logo_height,
+                  width: settings.logo_width,
+                  alt: logo_alt,
+                  sizes: sizes,
+                  preload: false,
+                  loading: 'eager',
+                  fetchpriority: 'low'
+                }}
+              </div>
+            {%- else -%}
+              <span class="h2">{{ shop.name }}</span>
+            {%- endif -%}
+          </a>
+      {%- if request.page_type == 'index' -%}
+        </h4>
+      {%- endif -%}
+    {%- endif -%}
+
+
+    {%  if section.settings.menu != blank %}
+     {%   if section.settings.menu_type_desktop == 'dropdown'  %}
+    {%      render 'header-dropdown-menu'  %}
+     {%   elsif section.settings.menu_type_desktop != 'drawer'  %}
+     {% comment %}
+  Renders a megamenu for the header.
+
+  Usage:
+  {% render 'header-mega-menu' %}
+{% endcomment %}
+       
+<!-- DESKTOP -->
+<nav class="header__inline-menu">
+  <ul class="list-menu list-menu--inline" role="list">
+    {%- for link in section.settings.menu.links -%}
+      {%- assign nav_collection = blank -%}
+      {%- if link.type == 'collection_link' and link.object -%}
+        {%- assign nav_collection = link.object -%}
+      {%- elsif link.url contains '/collections/' -%}
+        {%- assign nav_collection_handle = link.url | split: '/collections/' | last | split: '?' | first | strip -%}
+        {%- assign nav_collection = collections[nav_collection_handle] -%}
+      {%- endif -%}
+      {%- capture nav_collection_empty -%}{% render 'nav-collection-empty', url: link.url, collection: nav_collection, has_links: link.links %}{%- endcapture -%}
+      {%- assign nav_collection_empty = nav_collection_empty | strip -%}
+      {%- if nav_collection_empty == 'true' -%}
+        {%- assign nav_collection_empty = true -%}
+      {%- else -%}
+        {%- assign nav_collection_empty = false -%}
+      {%- endif -%}
+
+      {%- unless nav_collection_empty -%}
+        <li>
+        {%- assign imagesPresent = false -%}
+        {%- for block in section.blocks -%}
+          {%- if block.settings.link_name == link.title -%}
+            {%- assign imagesPresent = true -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if link.links != blank or imagesPresent -%}
+          <header-menu>
+            <details id="Details-HeaderMenu-{{ forloop.index }}" class="mega-menu">
+              <summary id="HeaderMenu-{{ link.handle }}" class="header__menu-item list-menu__item link focus-inset">
+                <a href="{{ link.url }}">
+                  <span {% if link.child_active %}class="header__active-menu-item"{% endif %}>
+                    {{ link.title | escape }}
+                  </span>
+                </a>
+              </summary>
+
+              <div id="MegaMenu-Content-{{ forloop.index }}" class="mega-menu__content color-{{ section.settings.menu_color_scheme }} motion-reduce global-settings-popup" tabindex="-1">
+                <div class="mega-menu__container">
+                  
+                  <!-- Tabs -->
+                  <div class="mega-menu__tabs">
+                    {%- for childlink in link.links -%}
+                      {%- assign child_collection = blank -%}
+                      {%- if childlink.type == 'collection_link' and childlink.object -%}
+                        {%- assign child_collection = childlink.object -%}
+                      {%- elsif childlink.url contains '/collections/' -%}
+                        {%- assign child_collection_handle = childlink.url | split: '/collections/' | last | split: '?' | first | strip -%}
+                        {%- assign child_collection = collections[child_collection_handle] -%}
+                      {%- endif -%}
+                      {%- capture child_collection_empty -%}{% render 'nav-collection-empty', url: childlink.url, collection: child_collection, has_links: childlink.links %}{%- endcapture -%}
+      {%- assign child_collection_empty = child_collection_empty | strip -%}
+      {%- if child_collection_empty == 'true' -%}
+        {%- assign child_collection_empty = true -%}
+      {%- else -%}
+        {%- assign child_collection_empty = false -%}
+      {%- endif -%}
+                      {%- unless child_collection_empty -%}
+                        <button 
+                          class="mega-menu__tab{% if childlink.current %} active{% endif %}" 
+                          data-tab="{{ link.handle }}-coach{{ childlink.handle }}"
+                          data-url="{{ childlink.url }}"
+                        >
+                          {{ childlink.title | escape }}
+                        </button>
+                      {%- endunless -%}
+                    {%- endfor -%}
+                  </div>
+                  <!-- Panels -->
+                  <div class="mega-menu__tab-content">
+          {%- assign menu_metaitems = shop.metaobjects.menu_image_mapping.values -%}
+                    {%- for childlink in link.links -%}
+                      {%- assign child_collection = blank -%}
+                      {%- if childlink.type == 'collection_link' and childlink.object -%}
+                        {%- assign child_collection = childlink.object -%}
+                      {%- elsif childlink.url contains '/collections/' -%}
+                        {%- assign child_collection_handle = childlink.url | split: '/collections/' | last | split: '?' | first | strip -%}
+                        {%- assign child_collection = collections[child_collection_handle] -%}
+                      {%- endif -%}
+                      {%- capture child_collection_empty -%}{% render 'nav-collection-empty', url: childlink.url, collection: child_collection, has_links: childlink.links %}{%- endcapture -%}
+      {%- assign child_collection_empty = child_collection_empty | strip -%}
+      {%- if child_collection_empty == 'true' -%}
+        {%- assign child_collection_empty = true -%}
+      {%- else -%}
+        {%- assign child_collection_empty = false -%}
+      {%- endif -%}
+                      {%- unless child_collection_empty -%}
+                        <div 
+                          class="mega-menu__tab-panel{% if childlink.current %} active{% endif %}" 
+                          data-tab-id="{{ link.handle }}-coach{{ childlink.handle }}"
+                        >
+                          {%- if childlink.links != blank -%}
+                            <div class="mega-menu__nested">
+                              <ul class="mega-menu__nested-list">
+                                {%- for grandchildlink in childlink.links -%}
+                                  {%- assign grand_collection = blank -%}
+                                  {%- if grandchildlink.type == 'collection_link' and grandchildlink.object -%}
+                                    {%- assign grand_collection = grandchildlink.object -%}
+                                  {%- elsif grandchildlink.url contains '/collections/' -%}
+                                    {%- assign grand_collection_handle = grandchildlink.url | split: '/collections/' | last | split: '?' | first | strip -%}
+                                    {%- assign grand_collection = collections[grand_collection_handle] -%}
+                                  {%- endif -%}
+                                  {%- capture grand_collection_empty -%}{% render 'nav-collection-empty', url: grandchildlink.url, collection: grand_collection, has_links: grandchildlink.links %}{%- endcapture -%}
+      {%- assign grand_collection_empty = grand_collection_empty | strip -%}
+      {%- if grand_collection_empty == 'true' -%}
+        {%- assign grand_collection_empty = true -%}
+      {%- else -%}
+        {%- assign grand_collection_empty = false -%}
+      {%- endif -%}
+
+                                  {%- unless grand_collection_empty -%}
+                                    {%- assign data_id = link.handle | append: '-' | append: childlink.handle | append: '-' | append: grandchildlink.handle -%}
+                                    <li 
+                                      class="mega-menu__nested-item"
+                                      data-image="{{ data_id }}"
+                                      data-url="{{ grandchildlink.url }}"
+                                    >
+                                      <a href="{{ grandchildlink.url }}">
+                                        {{ grandchildlink.title | escape }}
+                                      </a>
+                                    </li>
+                                  {%- endunless -%}
+                                {%- endfor -%}
+                              </ul>
+
+                         
+<div class="mega-menu__image-container">
+{% comment %}
+  Child preview images
+{% endcomment %}
+
+  {%- assign child_image_id = link.handle | append: '-child-' | append: childlink.handle -%}
+  {%- assign collection = blank -%}
+  {%- if childlink.type == 'collection_link' and childlink.object -%}
+    {%- assign collection = childlink.object -%}
+  {%- elsif childlink.url contains '/collections/' -%}
+    {%- assign collection_handle = childlink.url | split: '/collections/' | last | split: '?' | first | strip -%}
+    {%- assign collection = collections[collection_handle] -%}
+  {%- endif -%}
+  <div class="mega-menu__image" id="image-{{ child_image_id }}">
+    {%- if collection and collection.image != blank -%}
+      {{ collection.image | image_url: width: 500 | image_tag: alt: childlink.title }}
+    {%- else -%}
+      {%- assign matching_meta = menu_metaitems | where: "sub_link_url.value", childlink.url | first -%}
+      {%- if matching_meta -%}
+        {%- if matching_meta.sub_link_video != blank -%}
+          <video autoplay muted loop playsinline width="100%" height="auto" style="max-width: 100%; object-fit: cover;">
+            <source src="{{ matching_meta.sub_link_video | file_url }}" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        {%- elsif matching_meta.sub_link_image != blank -%}
+          {{ matching_meta.sub_link_image | image_url: width: 500 | image_tag: alt: childlink.title }}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+
+  {% comment %}
+  Child preview images
+{% endcomment %}
+  {%- for grandchildlink in childlink.links -%}
+    {%- assign grand_collection = blank -%}
+    {%- if grandchildlink.type == 'collection_link' and grandchildlink.object -%}
+      {%- assign grand_collection = grandchildlink.object -%}
+    {%- elsif grandchildlink.url contains '/collections/' -%}
+      {%- assign grand_collection_handle = grandchildlink.url | split: '/collections/' | last | split: '?' | first | strip -%}
+      {%- assign grand_collection = collections[grand_collection_handle] -%}
+    {%- endif -%}
+    {%- capture grand_collection_empty -%}{% render 'nav-collection-empty', url: grandchildlink.url, collection: grand_collection, has_links: grandchildlink.links %}{%- endcapture -%}
+      {%- assign grand_collection_empty = grand_collection_empty | strip -%}
+      {%- if grand_collection_empty == 'true' -%}
+        {%- assign grand_collection_empty = true -%}
+      {%- else -%}
+        {%- assign grand_collection_empty = false -%}
+      {%- endif -%}
+
+    {%- unless grand_collection_empty -%}
+      {%- assign image_id = link.handle | append: '-' | append: childlink.handle | append: '-' | append: grandchildlink.handle -%}
+      {%- assign collection = blank -%}
+      {%- if grandchildlink.type == 'collection_link' and grandchildlink.object -%}
+        {%- assign collection = grandchildlink.object -%}
+      {%- elsif grandchildlink.url contains '/collections/' -%}
+        {%- assign collection_handle = grandchildlink.url | split: '/collections/' | last | split: '?' | first | strip -%}
+        {%- assign collection = collections[collection_handle] -%}
+      {%- endif -%}
+      <div class="mega-menu__image" id="image-{{ image_id }}">
+        {%- if collection and collection.image != blank -%}
+          {{ collection.image | image_url: width: 500 | image_tag: alt: collection.title }}
+        {%- else -%}
+          {%- assign matching_meta = menu_metaitems | where: "sub_link_url.value", grandchildlink.url | first -%}
+          {%- if matching_meta -%}
+            {%- if matching_meta.sub_link_video != blank -%}
+              <video autoplay muted loop playsinline width="100%" height="auto" style="max-width: 100%; object-fit: cover;">
+                <source src="{{ matching_meta.sub_link_video | file_url }}" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            {%- elsif matching_meta.sub_link_image != blank -%}
+              {{ matching_meta.sub_link_image | image_url: width: 500 | image_tag: alt: grandchildlink.title }}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    {%- endunless -%}
+  {%- endfor -%}
+</div>
+
+
+                          </div>
+                        {%- endif -%}
+                        </div>
+                      {%- endunless -%}
+                    {%- endfor -%}
+                  </div>
+                </div>
+              </div>
+            </details>
+          </header-menu>
+        {%- else -%}
+          <a 
+            id="HeaderMenu-{{ link.handle }}" 
+            href="{{ link.url }}" 
+            class="header__menu-item list-menu__item link link--text focus-inset" 
+            {% if link.current %}aria-current="page"{% endif %}
+          >
+            <span {% if link.current %}class="header__active-menu-item"{% endif %}>
+              {{ link.title | escape }}
+            </span>
+          </a>
+        {%- endif -%}
+        </li>
+      {%- endunless -%}
+    {%- endfor -%}
+  </ul>
+</nav>
+
+
+     {%   endif  %} 
+   {%   endif  %}
+   
+
+    {%- if section.settings.logo_position == 'middle-center' -%}
+      {%- if request.page_type == 'index' -%}
+        <h1 class="header__heading">
+      {%- endif -%}
+<div style="margin-inline-start: 5px; margin-top: 5px; "> <span class="ly-custom-0"></span></div>
+          <a href="{{ routes.root_url }}" class="header__heading-link link link--text focus-inset">
+            {%- if settings.logo != blank -%}
+              <div class="header__heading-logo-wrapper">
+                {%- assign logo_alt = settings.logo.alt | default: shop.name | escape -%}
+                {%- assign logo_height = settings.logo_width | divided_by: settings.logo.aspect_ratio -%}
+                {% capture sizes %}(min-width: 750px) {{ settings.logo_width }}px, 50vw{% endcapture %}
+                {% capture widths %}{{ settings.logo_width }}, {{ settings.logo_width | times: 1.5 | round }}, {{ settings.logo_width | times: 2 }}{% endcapture %}
+                {{ settings.logo | image_url: width: 600 | image_tag:
+                  class: 'header__heading-logo',
+                  widths: widths,
+                  height: logo_height,
+                  width: settings.logo_width,
+                  alt: logo_alt,
+                  sizes: sizes,
+                  preload: true
+                }}
+              </div>
+            {%- else -%}
+              <span class="h2">{{ shop.name }}</span>
+            {%- endif -%}
+          </a>
+      {%- if request.page_type == 'index' -%}
+        </h1>
+      {%- endif -%}
+    {%- endif -%}
+
+    <div class="header__icons{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header__icons--localization header-localization{% endif %}">
+          <style>
+        :root {
+            --inputs-radius: 20px !important;
+        }
+
+        .mobile-search {
+          display: none;
+        }
+
+
+form.search.search-modal__form label.field__label, form.search.search-modal__form .field__input:focus~.field__label {
+    left: 5px;
+}
+            form.search.search-modal__form .field input.search__input.field__input, input#Search-In-Template {
+    border-bottom: solid 1px;
+    border-radius: 0;
+padding: 0;
+}
+            .reset__button.field__button {
+    display: none;
+}
+            ul#predictive-search-results-products-list {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+            .search__button.field__button span.svg-wrapper {
+    justify-content: end;
+    transform: rotate(16deg);
+                  padding-bottom: 5px;
+}
+        @media only screen and (min-width: 769px) {
+                      ul#predictive-search-results-products-list li {
+    width: calc(25%);
+}       
+        }
+
+        @media only screen and (max-width: 768px) {
+          .mobile-search {
+            display: block;
+          }
+
+          .desktop-search {
+            display: none;
+          }
+        }
+      </style>
+      {% comment %}
+      <div class="mobile-search">
+        {% render 'header-search', input_id: 'Search-In-Modal' %}
+      </div>
+      {% endcomment %}
+     <div class="desktop-search">
+  {%- if settings.predictive_search_enabled -%}
+    <predictive-search class="search-modal__form frequentsearch" data-loading-text="{{ 'accessibility.loading' | t }}">
+  {%- else -%}
+    <search-form class="search-modal__form">
+  {%- endif -%}
+
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search search-modal__form">
+      <div class="field">
+        <input
+          class="search__input field__input"
+          id="{{ input_id }}"
+          type="search"
+          name="q"
+          value="{{ search.terms | escape }}"
+          placeholder="{{ 'general.search.search' | t }}"
+          data-placeholder="What can we help you find?"
+          {%- if settings.predictive_search_enabled -%}
+            role="combobox"
+            aria-expanded="false"
+            aria-owns="predictive-search-results"
+            aria-controls="predictive-search-results"
+            aria-haspopup="listbox"
+            aria-autocomplete="list"
+            autocorrect="off"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+          {%- endif -%}
+        >
+        <label class="field__label" for="{{ input_id }}">{{ 'general.search.search' | t }}</label>
+        <input type="hidden" name="options[prefix]" value="last">
+        <button
+          type="reset"
+          class="reset__button field__button{% if search.terms == blank %} hidden{% endif %}"
+          aria-label="{{ 'general.search.reset' | t }}"
+        >
+          <span class="svg-wrapper">
+            {{- 'icon-reset.svg' | inline_asset_content -}}
+          </span>
+        </button>
+        <button type="submit" class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">
+          <span class="svg-wrapper">
+            {{- 'icon-search.svg' | inline_asset_content -}}
+          </span>
+        </button>
+      </div>
+
+      {%- if settings.predictive_search_enabled -%}
+        <div class="whenBeforeOpen" data-before-open hidden>
+          <div class="under_search_R">
+        <div class="afterOpen page-width">
+          <div class="recent_ViedBox">
+          {% render 'recently-viewed' %}
+</div>
+        <div class="recent_SearchesBox">
+          <p id="predictive-recent-searches" class="predictive-search__heading text-body caption-with-letter-spacing">
+            Recent Searches
+          </p>
+          <ul class="recent-searches" data-recent-searches hidden>
+            <!-- JS will populate this -->
+          </ul>
+          </div>
+        </div>
+          </div>
+</div>
+        <div class="predictive-search predictive-search--header" tabindex="-1" data-predictive-search>
+          <!-- Predictive search results will render here -->
+        </div>
+
+        <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
+      {%- endif -%}
+    </form>
+
+  {%- if settings.predictive_search_enabled -%}
+    </predictive-search>
+  {%- else -%}
+    </search-form>
+  {%- endif -%}
+</div>
+
+ <div class="wish-list-icon-header hide-on-mob">
+      <a class="wish-list-icon_link header__icon engage_icon" href="{% render 'wishlist-url' %}">
+        <p>{% if request.locale.iso_code == 'ar' %}قائمة الأمنيات{% else %}Wishlist{% endif %}</p>
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="favorite_svg__icon-navigation-favorite" disabled="true" clickable="false"><title>Wishlist</title><path fill-rule="evenodd" clip-rule="evenodd" d="M7.697 4c1.86 0 3.165.654 3.96 1.77.133.186.248.381.345.579C12.652 5.094 14.012 4 15.93 4c2.812 0 3.985 1.365 4.495 3.66.331 1.488-.452 3.979-2.09 6.11-.459.598-1.105 1.314-1.907 2.125a51.08 51.08 0 01-.77.764 79.072 79.072 0 01-3.38 3.089l-.293.252-.28-.268a136.046 136.046 0 01-.87-.837c-.651-.63-1.303-1.266-1.911-1.868l-.153-.152c-1.209-1.2-2.066-2.087-2.45-2.554-.098-.12-.497-.594-.48-.574a19.93 19.93 0 01-.542-.671C4.129 11.552 3.5 10.072 3.5 8.238 3.5 5.831 4.84 4 7.697 4zm1.83 12.395a235.352 235.352 0 002.488 2.425 84.665 84.665 0 003.045-2.798c.265-.257.518-.508.758-.751.778-.788 1.403-1.479 1.836-2.043 1.49-1.94 2.194-4.177 1.928-5.374-.432-1.938-1.321-2.973-3.652-2.973-1.269 0-2.183.516-2.808 1.4-.429.606-.69 1.391-.69 1.735h-.864c0-.438-.196-1.147-.61-1.73-.63-.883-1.673-1.405-3.26-1.405-2.315 0-3.333 1.39-3.333 3.357 0 1.61.554 2.913 1.615 4.295.154.201.314.398.52.643-.021-.024.382.455.484.58.358.435 1.205 1.312 2.39 2.488l.153.151z" fill="#000"></path></svg>
+    </a>
+</div>
+            
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{%- if customer -%}{{ routes.account_url }}?tab=dashboard{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="engage_icon header__icon header__icon--account link focus-inset{% if section.settings.menu != blank %} small-hide{% endif %}">
+          {%- if section.settings.enable_customer_avatar -%}
+            <account-icon>
+              {%- if customer and customer.has_avatar? -%}
+                {{ customer | avatar }}
+              {%- else -%}
+                <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
+              {%- endif -%}
+            </account-icon>
+          {%- else -%}
+            <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
+          {%- endif -%}
+          <span class="visually-hidden">
+            {%- liquid
+              if customer
+                echo 'customer.account_fallback' | t
+              else
+                echo 'customer.log_in' | t
+              endif
+            -%}
+          </span>
+        </a>
+      {%- endif -%}
+
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when '@app' -%}
+            {% render block %}
+        {%- endcase -%}
+      {%- endfor -%}
+      <a href="{{ routes.cart_url }}" class="engage_icon header__icon header__icon--cart link focus-inset" id="cart-icon-bubble">
+        <p class="">{{ 'templates.cart.cart' | t }} {{ cart.item_count }}</p>
+          {% if cart == empty %}
+            <span class="svg-wrapper">{{'icon-cart-empty.svg' | inline_asset_content }}</span>
+        <div class="cart-count-bubble">
+        <span aria-hidden="true">0</span>
+          </div>
+          {% else %}
+            <span class="svg-wrapper">{{'icon-cart.svg' | inline_asset_content }}</span>
+          {% endif %}
+        <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
+        {%- if cart != empty -%}
+          <div class="cart-count-bubble">
+            {%- if cart.item_count < 100 -%}
+              <span aria-hidden="true">{{ cart.item_count }}</span>
+               
+            {%- endif -%}
+            <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
+          </div>
+        {%- endif -%}
+      </a>
+            {%- if section.settings.menu != blank -%}
+{% comment %}
+  Renders a header drawer menu for mobile and desktop.
+
+  Usage:
+  {% render 'header-drawer' %}
+{% endcomment %}
+
+<header-drawer data-breakpoint="{% if section.settings.menu_type_desktop == 'drawer' %}desktop{% else %}tablet{% endif %}">
+  <details id="Details-menu-drawer-container" class="menu-drawer-container">
+    <summary
+      class="header__icon header__icon--menu header__icon--summary link focus-inset"
+      aria-label="{{ 'sections.header.menu' | t }}"
+    >
+      <!-- <button class="closet_menu_Drwaer" data-action="close">Close Menu</button> -->
+      <span>
+         {% comment %}     
+       {{- 'icon-hamburger.svg' | inline_asset_content -}}
+        {% endcomment %}  
+       {{- 'hamburger-search.svg' | inline_asset_content -}}
+       
+              {% comment %}
+        {{- 'icon-close.svg' | inline_asset_content -}}
+        {% endcomment %}
+      </span>
+    </summary>
+    <div id="menu-drawer" class="menu-drawer motion-reduce color-{{ section.settings.menu_color_scheme }}">
+       
+            <!-- SMALL DEVICES -->
+      <div class="menu-drawer__inner-container">
+              <div class="-search">
+              {%- if settings.predictive_search_enabled -%}
+          <predictive-search class="search-modal__form frequentsearch" data-loading-text="{{ 'accessibility.loading' | t }}">
+        {%- else -%}
+          <search-form class="search-modal__form">
+        {%- endif -%}
+        <form action="{{ routes.search_url }}" method="get" role="search" class="search search-modal__form">
+          <div class="field inputFormfield">
+              <div class="inputForm">
+              {% assign input_id = 'search-input-' | append: section.id %}
+            <input
+  class="search__input field__input"
+  id="{{ input_id }}"
+  type="search"
+  name="q"
+  value="{{ search.terms | escape }}"
+  placeholder="{{ 'general.search.search' | t }}"
+  data-placeholder="What can we help you find?"
+  {%- if settings.predictive_search_enabled -%}
+    role="combobox"
+    aria-expanded="false"
+    aria-owns="predictive-search-results"
+    aria-controls="predictive-search-results"
+    aria-haspopup="listbox"
+    aria-autocomplete="list"
+    autocorrect="off"
+    autocomplete="off"
+    autocapitalize="off"
+    spellcheck="false"
+  {%- endif -%}
+/>
+<label class="field__label" for="{{ input_id }}">{{ 'general.search.search' | t }}</label>
+
+            <input type="hidden" name="options[prefix]" value="last">
+             <button
+                type="reset"
+                class="reset__button field__button{% if search.terms == blank %} hidden{% endif %}"
+                aria-label="{{ 'general.search.reset' | t }}"
+              >
+                <span class="svg-wrapper">
+                  {{- 'icon-reset.svg' | inline_asset_content -}}
+                </span>
+              </button>
+              <button type="submit" class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">
+                <span class="svg-wrapper">
+                  {{- 'icon-search.svg' | inline_asset_content -}}
+                </span>
+              </button>
+          </div>
+            <span class="svg-wrapper seroul">
+                  {{- 'search-arrow.svg' | inline_asset_content -}}
+                </span>
+          </div>
+          {%- if settings.predictive_search_enabled -%}
+            <div class="predictive-search predictive-search--header" tabindex="-1" data-predictive-search>
+              
+            </div>
+
+            <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
+          {%- endif -%}
+        </form>
+         {%- if settings.predictive_search_enabled -%}
+        <div class="whenBeforeOpen" data-before-open hidden>
+        <div class="afterOpen page-width">
+          <div class="recent_ViedBox">
+          {% render 'recently-viewed' %}
+</div>
+        <div class="recent_SearchesBox">
+          <p id="predictive-recent-searches" class="predictive-search__heading text-body caption-with-letter-spacing">
+            Recent Searches
+          </p>
+          <ul class="recent-searches" data-recent-searches hidden>
+            <!-- JS will populate this -->
+          </ul>
+          </div>
+        </div>
+</div>          
+          </predictive-search>
+        {%- else -%}
+          </search-form>
+        {%- endif -%}
+      </div>
+        <div class="menu-drawer__navigation-container">
+         <nav class="menu-drawer__navigation">
+  <ul class="menu-drawer__menu has-submenu list-menu" role="list">
+    {%- assign menu_metaitems = shop.metaobjects.menu_image_mapping.values -%}
+    {%- for link in section.settings.menu.links -%}
+      {%- assign nav_collection = blank -%}
+      {%- if link.type == 'collection_link' and link.object -%}
+        {%- assign nav_collection = link.object -%}
+      {%- elsif link.url contains '/collections/' -%}
+        {%- assign nav_collection_handle = link.url | split: '/collections/' | last | split: '?' | first | strip -%}
+        {%- assign nav_collection = collections[nav_collection_handle] -%}
+      {%- endif -%}
+      {%- capture nav_collection_empty -%}{% render 'nav-collection-empty', url: link.url, collection: nav_collection, has_links: link.links %}{%- endcapture -%}
+      {%- assign nav_collection_empty = nav_collection_empty | strip -%}
+      {%- if nav_collection_empty == 'true' -%}
+        {%- assign nav_collection_empty = true -%}
+      {%- else -%}
+        {%- assign nav_collection_empty = false -%}
+      {%- endif -%}
+      {%- unless nav_collection_empty -%}
+      <li>
+        {%- assign imagesPresent = false -%}
+        {%- for block in section.blocks -%}
+          {%- if block.settings.link_name == link.title -%}
+            {%- assign imagesPresent = true -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if link.links != blank or imagesPresent -%}
+          <details id="Details-menu-drawer-menu-item-{{ forloop.index }}" class="nav_Culture">
+            <summary
+              id="HeaderDrawer-{{ link.handle }}"
+              class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if link.child_active %} menu-drawer__menu-item--active{% endif %} main_nav_Item"
+            >
+              {{ link.title | escape }}
+              {{- 'icon-caret.svg' | inline_asset_content -}}
+            </summary>
+
+            <div id="link-{{ link.handle | escape }}" class="menu-drawer__submenu has-submenu motion-reduce" tabindex="-1">
+              <div class="menu-drawer__inner-submenu">
+                <ul class="menu-drawer__menu list-menu" role="list" tabindex="-1">
+                  {%- for childlink in link.links -%}
+                    {%- assign child_collection = blank -%}
+                    {%- if childlink.type == 'collection_link' and childlink.object -%}
+                      {%- assign child_collection = childlink.object -%}
+                    {%- elsif childlink.url contains '/collections/' -%}
+                      {%- assign child_collection_handle = childlink.url | split: '/collections/' | last | split: '?' | first | strip -%}
+                      {%- assign child_collection = collections[child_collection_handle] -%}
+                    {%- endif -%}
+                    {%- capture child_collection_empty -%}{% render 'nav-collection-empty', url: childlink.url, collection: child_collection, has_links: childlink.links %}{%- endcapture -%}
+      {%- assign child_collection_empty = child_collection_empty | strip -%}
+      {%- if child_collection_empty == 'true' -%}
+        {%- assign child_collection_empty = true -%}
+      {%- else -%}
+        {%- assign child_collection_empty = false -%}
+      {%- endif -%}
+                    {%- unless child_collection_empty -%}
+                    <li>
+                      {%- if childlink.links == blank -%}
+                        <a
+                          id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
+                          href="{{ childlink.url }}"
+                          class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
+                          {% if childlink.current %}aria-current="page"{% endif %}
+                        >
+                          {{ childlink.title | escape }}
+                        </a>
+                      {%- else -%}
+                        <details id="Details-menu-drawer-{{ link.handle }}-{{ childlink.handle }}" class="nav_Culture_child">
+                          <summary
+                            id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
+                            class="menu-drawer__menu-item link link--text list-menu__item focus-inset"
+                          >
+                            <div class="under_naviator">
+                              {%- assign child_handle = childlink.url | split: '/' | last -%}
+                              {%- assign collection = collections[child_handle] -%}
+                              
+                              {%- if collection and collection.image != blank -%}
+                                <img src="{{ collection.image | image_url: width: large }}" alt="{{ childlink.title }}" />
+                              {%- else -%}
+                                {%- assign matching_meta = menu_metaitems | where: "sub_link_url.value", childlink.url | first -%}
+                                {%- if matching_meta and matching_meta.sub_link_image != blank -%}
+                                  <img src="{{ matching_meta.sub_link_image | image_url: width: large }}" alt="{{ childlink.title }}" />
+                                {%- endif -%}
+                              {%- endif -%}
+                              
+                              {{ childlink.title | escape }}
+                            </div>
+                            {{- 'icon-caret.svg' | inline_asset_content -}}
+                          </summary>
+
+                          <div id="childlink-{{ childlink.handle | escape }}" class="menu-drawer__submenu has-submenu motion-reduce">
+                            <ul class="menu-drawer__menu list-menu" role="list" tabindex="-1">
+                              {%- for grandchildlink in childlink.links -%}
+                                {%- assign grand_collection = blank -%}
+                                {%- if grandchildlink.type == 'collection_link' and grandchildlink.object -%}
+                                  {%- assign grand_collection = grandchildlink.object -%}
+                                {%- elsif grandchildlink.url contains '/collections/' -%}
+                                  {%- assign grand_collection_handle = grandchildlink.url | split: '/collections/' | last | split: '?' | first | strip -%}
+                                  {%- assign grand_collection = collections[grand_collection_handle] -%}
+                                {%- endif -%}
+                                {%- capture grand_collection_empty -%}{% render 'nav-collection-empty', url: grandchildlink.url, collection: grand_collection, has_links: grandchildlink.links %}{%- endcapture -%}
+      {%- assign grand_collection_empty = grand_collection_empty | strip -%}
+      {%- if grand_collection_empty == 'true' -%}
+        {%- assign grand_collection_empty = true -%}
+      {%- else -%}
+        {%- assign grand_collection_empty = false -%}
+      {%- endif -%}
+                                {%- unless grand_collection_empty -%}
+                                <li>
+                                  <a
+                                    id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
+                                    href="{{ grandchildlink.url }}"
+                                    class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %} subunder_naviator"
+                                    {% if grandchildlink.current %}aria-current="page"{% endif %}
+                                  >
+                                    {%- if grand_collection and grand_collection.image != blank -%}
+                                      <img src="{{ grand_collection.image | image_url: width: large }}" alt="{{ grandchildlink.title }}" />
+                                    {%- else -%}
+                                      {%- assign grand_meta = menu_metaitems | where: "sub_link_url.value", grandchildlink.url | first -%}
+                                      {%- if grand_meta and grand_meta.sub_link_image != blank -%}
+                                        <img src="{{ grand_meta.sub_link_image | image_url: width: large }}" alt="{{ grandchildlink.title }}" />
+                                      {%- endif -%}
+                                    {%- endif -%}
+
+                                    {{ grandchildlink.title | escape }}
+                                  </a>
+                                </li>
+                                {%- endunless -%}
+                              {%- endfor -%}
+                            </ul>
+                          </div>
+                        </details>
+                      {%- endif -%}
+                    </li>
+                    {%- endunless -%}
+                  {%- endfor -%}
+                </ul>
+              </div>
+            </div>
+          </details>
+        {%- else -%}
+          <a
+            id="HeaderDrawer-{{ link.handle }}"
+            href="{{ link.url }}"
+            class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if link.current %} menu-drawer__menu-item--active{% endif %} main_nav_Item"
+            {% if link.current %}aria-current="page"{% endif %}
+          >
+            {{ link.title | escape }}
+          </a>
+        {%- endif -%}
+      </li>
+      {%- endunless -%}
+    {%- endfor -%}
+  </ul>
+</nav>
+
+          <div class="menu-drawer__utility-links">
+            {%- if shop.customer_accounts_enabled -%}
+              <a
+                href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+                class="menu-drawer__account link focus-inset h5 medium-hide large-up-hide"
+              >
+                {%- if section.settings.enable_customer_avatar -%}
+                  <account-icon>
+                    {%- if customer and customer.has_avatar? -%}
+                      {{ customer | avatar }}
+                    {%- else -%}
+                      <span class="svg-wrapper">
+                        {{- 'icon-account.svg' | inline_asset_content -}}
+                      </span>
+                    {%- endif -%}
+                  </account-icon>
+                {%- else -%}
+                  <span class="svg-wrapper">
+                    {{- 'icon-account.svg' | inline_asset_content -}}
+                  </span>
+                {%- endif -%}
+                {%- liquid
+                  if customer
+                    echo 'customer.account_fallback' | t
+                  else
+                    echo 'customer.log_in' | t
+                  endif
+                -%}
+              </a>
+            {%- endif -%}
+       <div class="menu_bootem">
+                    <div class="menu-drawer__account link focus-inset h5 medium-hide large-up-hide">
+                      <div class="svg-wrapper">
+                        <svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="location_locator" disabled="true" clickable="false">
+                          <g fill-rule="evenodd" clip-rule="evenodd" fill="#000">
+                            <path d="M12.585 18.622l.22-.278a52.913 52.913 0 002.344-3.227c.368-.55.7-1.072.992-1.564 1.055-1.774 1.559-3.056 1.559-3.873 0-2.662-2.307-4.88-5.2-4.88-2.893 0-5.2 2.218-5.2 4.88 0 .817.504 2.099 1.56 3.873.292.492.623 1.014.99 1.564a52.89 52.89 0 002.565 3.505l.085.105.085-.105zm.85.216l-.228.287L12.5 20s-1.32-1.657-1.525-1.929a53.707 53.707 0 01-1.79-2.509 36.124 36.124 0 01-1.013-1.6C7.066 12.102 6.5 10.694 6.5 9.68 6.5 6.613 9.126 4 12.5 4s6 2.613 6 5.68c0 1.014-.566 2.423-1.672 4.282-.3.507-.64 1.04-1.013 1.6a53.645 53.645 0 01-2.38 3.276z"></path>
+                            <path d="M12.5 12.143a2.143 2.143 0 100-4.286 2.143 2.143 0 000 4.286zm0 .857a3 3 0 110-6 3 3 0 010 6z"></path>
+                          </g>
+                        </svg><!--/$-->
+                      </div>
+                      <div class="store_Locat_data"><p class="store_Locat_Txt"><a class="links" href="/pages/store-locator">Stores</a></p></div>
+                    </div>
+                  
+                <span class="ly-custom-1000"></span>
+        <div class="wish-list-icon-header-mob">
+      <a class="menu-drawer__account link focus-inset h5 medium-hide large-up-hide" href="{% render 'wishlist-url' %}">
+              <span class="svg-wrapper">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="favorite_svg__icon-navigation-favorite" disabled="true" clickable="false"><title>Wishlist</title><path fill-rule="evenodd" clip-rule="evenodd" d="M7.697 4c1.86 0 3.165.654 3.96 1.77.133.186.248.381.345.579C12.652 5.094 14.012 4 15.93 4c2.812 0 3.985 1.365 4.495 3.66.331 1.488-.452 3.979-2.09 6.11-.459.598-1.105 1.314-1.907 2.125a51.08 51.08 0 01-.77.764 79.072 79.072 0 01-3.38 3.089l-.293.252-.28-.268a136.046 136.046 0 01-.87-.837c-.651-.63-1.303-1.266-1.911-1.868l-.153-.152c-1.209-1.2-2.066-2.087-2.45-2.554-.098-.12-.497-.594-.48-.574a19.93 19.93 0 01-.542-.671C4.129 11.552 3.5 10.072 3.5 8.238 3.5 5.831 4.84 4 7.697 4zm1.83 12.395a235.352 235.352 0 002.488 2.425 84.665 84.665 0 003.045-2.798c.265-.257.518-.508.758-.751.778-.788 1.403-1.479 1.836-2.043 1.49-1.94 2.194-4.177 1.928-5.374-.432-1.938-1.321-2.973-3.652-2.973-1.269 0-2.183.516-2.808 1.4-.429.606-.69 1.391-.69 1.735h-.864c0-.438-.196-1.147-.61-1.73-.63-.883-1.673-1.405-3.26-1.405-2.315 0-3.333 1.39-3.333 3.357 0 1.61.554 2.913 1.615 4.295.154.201.314.398.52.643-.021-.024.382.455.484.58.358.435 1.205 1.312 2.39 2.488l.153.151z" fill="#000"></path></svg>
+   </span> Wishlist
+       </a>
+</div>
+
+            {% comment %} {%- if localization.available_countries or localization.available_languages -%}
+              <div class="menu-drawer__localization header-localization">
+                {%- if localization.available_countries and localization.available_countries.size > 1 -%}
+                  <localization-form>
+                    {%- form 'localization', id: 'HeaderCountryMobileForm', class: 'localization-form' -%}
+                      <div>
+                        <h2 class="visually-hidden" id="HeaderCountryMobileLabel">
+                          {{ 'localization.country_label' | t }}
+                        </h2>
+                        {%- render 'country-localization', localPosition: 'HeaderCountryMobile' -%}
+                      </div>
+                    {%- endform -%}
+                  </localization-form>
+                {% endif %}
+
+                {%- if localization.available_languages and localization.available_languages.size > 1 -%}
+                  <localization-form>
+                    {%- form 'localization', id: 'HeaderLanguageMobileForm', class: 'localization-form' -%}
+                      <div>
+                        <p class="visually-hidden" id="HeaderLanguageMobileLabel">
+                          {{ 'localization.language_label' | t }}
+                        </p>
+                        {%- render 'language-localization', localPosition: 'HeaderLanguageMobile' -%}
+                      </div>
+                    {%- endform -%}
+                  </localization-form>
+                {%- endif -%}
+              </div>
+            {%- endif -%} {% endcomment %}
+          </div>
+        <nav class="menu-drawer__navigation">
+  <ul class="menu-drawer__menu has-submenu list-menu" role="list">
+
+    {% assign menu_titles = "CUSTOMER CARE,SERVICES,STORES & SITES,ABOUT US" | split: "," %}
+    {% assign menu_handles = "customer-service,services,stores-sites,about-coach" | split: "," %}
+
+    {% for i in (0..menu_titles.size) %}
+      {% assign title = menu_titles[i] %}
+      {% assign handle = menu_handles[i] %}
+      {% assign submenu = linklists[handle] %}
+
+      {% if submenu and submenu.links != blank %}
+        <li>
+          <details id="Details-menu-drawer-menu-item-{{ handle }}" class="nav_Culture">
+            <summary
+              id="HeaderDrawer-{{ handle }}"
+              class="menu-drawer__menu-item list-menu__item link link--text focus-inset main_nav_Item"
+            >
+              {{ title | escape }}
+              {{- 'icon-caret.svg' | inline_asset_content -}}
+            </summary>
+            <div
+              id="link-{{ handle | escape }}"
+              class="menu-drawer__submenu has-submenu motion-reduce"
+              tabindex="-1"
+            >
+              <div class="menu-drawer__inner-submenu">
+                <ul class="menu-drawer__menu list-menu" role="list" tabindex="-1">
+                  {% for childlink in submenu.links %}
+                    <li>
+                      {% if childlink.links == blank %}
+                        <a
+                          id="HeaderDrawer-{{ handle }}-{{ childlink.handle }}"
+                          href="{{ childlink.url }}"
+                          class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
+                          {% if childlink.current %}
+                            aria-current="page"
+                          {% endif %}
+                        >
+                          {{ childlink.title | escape }}
+                        </a>
+                      {% else %}
+                        <!-- Nested submenu rendering, same as before -->
+                        <details id="Details-menu-drawer-{{ handle }}-{{ childlink.handle }}" class="nav_Culture_child">
+                          <summary
+                            id="HeaderDrawer-{{ handle }}-{{ childlink.handle }}"
+                            class="menu-drawer__menu-item link link--text list-menu__item focus-inset"
+                          >
+                            <div class="under_naviator">
+                              {{ childlink.title | escape }}
+                            </div>
+                            {{- 'icon-caret.svg' | inline_asset_content -}}
+                          </summary>
+
+                          <div
+                            id="childlink-{{ childlink.handle | escape }}"
+                            class="menu-drawer__submenu has-submenu motion-reduce"
+                          >
+                            <ul class="menu-drawer__menu list-menu" role="list" tabindex="-1">
+                              {% for grandchildlink in childlink.links %}
+                                <li>
+                                  <a
+                                    id="HeaderDrawer-{{ handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
+                                    href="{{ grandchildlink.url }}"
+                                    class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %} subunder_naviator"
+                                    {% if grandchildlink.current %}
+                                      aria-current="page"
+                                    {% endif %}
+                                  >
+                                    {{ grandchildlink.title | escape }}
+                                  </a>
+                                </li>
+                              {% endfor %}
+                            </ul>
+                          </div>
+                        </details>
+                      {% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+          </details>
+        </li>
+      {% endif %}
+    {% endfor %}
+
+  </ul>
+</nav>
+        </div>
+      </div>
+    </div>
+  </details>
+</header-drawer>
+
+     {%-  endif -%}
+    </div>
+  </header>
+</{% if section.settings.sticky_header_type != 'none' %}sticky-header{% else %}div{% endif %}>
+
+{%- if settings.cart_type == "notification" -%}
+  {%- render 'cart-notification', color_scheme: section.settings.color_scheme, desktop_menu_type: section.settings.menu_type_desktop -%}
+{%- endif -%}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // Top-level accordion (main categories)
+  const topLevelDetails = document.querySelectorAll(".menu-drawer__navigation > ul > li > details");
+
+  topLevelDetails.forEach((detail) => {
+    detail.addEventListener("toggle", function () {
+      if (detail.open) {
+        topLevelDetails.forEach((el) => {
+          if (el !== detail) {
+            el.removeAttribute("open");
+          }
+        });
+      }
+    });
+  });
+
+  // Nested accordion (child categories)
+  const nestedDetails = document.querySelectorAll(".nav_Culture_child");
+
+  nestedDetails.forEach((childDetail) => {
+    childDetail.addEventListener("toggle", function () {
+      if (childDetail.open) {
+        // Close siblings in the same parent list
+        const parentList = childDetail.closest("ul");
+        const siblingDetails = parentList.querySelectorAll("details");
+
+        siblingDetails.forEach((sibling) => {
+          if (sibling !== childDetail) {
+            sibling.removeAttribute("open");
+          }
+        });
+      }
+    });
+  });
+});
+</script>
+<script>
+(function () {
+  var LABEL = 'العربية';
+
+  function replaceArabicText(scope) {
+    var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, null);
+    var node;
+    var pending = [];
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue && /^\s*arabic\s*$/i.test(node.nodeValue)) pending.push(node);
+    }
+    pending.forEach(function (textNode) {
+      var match = textNode.nodeValue.match(/^(\s*)arabic(\s*)$/i);
+      if (!match || !textNode.parentNode) return;
+      var label = document.createElement('span');
+      label.className = 'ly-arabic-label';
+      label.lang = 'ar';
+      label.textContent = LABEL;
+      var fragment = document.createDocumentFragment();
+      if (match[1]) fragment.appendChild(document.createTextNode(match[1]));
+      fragment.appendChild(label);
+      if (match[2]) fragment.appendChild(document.createTextNode(match[2]));
+      textNode.parentNode.replaceChild(fragment, textNode);
+    });
+  }
+
+  function relabel() {
+    document.querySelectorAll('.ly-custom-0, .ly-custom-1000, .ly-languages-switcher').forEach(replaceArabicText);
+  }
+
+  function start() {
+    relabel();
+    var scheduled = false;
+    var observer = new MutationObserver(function (mutations) {
+      var relevant = false;
+      for (var i = 0; i < mutations.length; i++) {
+        var target = mutations[i].target;
+        var element = target.nodeType === 1 ? target : target.parentElement;
+        if (!element || !element.closest) continue;
+        if (element.closest('.ly-custom-0, .ly-custom-1000, .ly-languages-switcher')) {
+          relevant = true;
+          break;
+        }
+      }
+      if (!relevant || scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(function () {
+        scheduled = false;
+        relabel();
+      });
+    });
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+
+  if (document.body) start();
+  else document.addEventListener('DOMContentLoaded', start);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.header.name",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "select",
+      "id": "logo_position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "t:sections.header.settings.logo_position.options__2.label"
+        },
+        {
+          "value": "top-center",
+          "label": "t:sections.header.settings.logo_position.options__3.label"
+        },
+        {
+          "value": "middle-left",
+          "label": "t:sections.header.settings.logo_position.options__1.label"
+        },
+        {
+          "value": "middle-center",
+          "label": "t:sections.header.settings.logo_position.options__4.label"
+        }
+      ],
+      "default": "middle-left",
+      "label": "t:sections.header.settings.logo_position.label",
+      "info": "t:sections.header.settings.logo_help.content"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "t:sections.header.settings.menu.label"
+    },
+    {
+      "type": "select",
+      "id": "menu_type_desktop",
+      "options": [
+        {
+          "value": "dropdown",
+          "label": "t:sections.header.settings.menu_type_desktop.options__1.label"
+        },
+        {
+          "value": "mega",
+          "label": "t:sections.header.settings.menu_type_desktop.options__2.label"
+        },
+        {
+          "value": "drawer",
+          "label": "t:sections.header.settings.menu_type_desktop.options__3.label"
+        }
+      ],
+      "default": "dropdown",
+      "label": "t:sections.header.settings.menu_type_desktop.label",
+      "info": "t:sections.header.settings.menu_type_desktop.info"
+    },
+    {
+      "type": "select",
+      "id": "sticky_header_type",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.header.settings.sticky_header_type.options__1.label"
+        },
+        {
+          "value": "on-scroll-up",
+          "label": "t:sections.header.settings.sticky_header_type.options__2.label"
+        },
+        {
+          "value": "always",
+          "label": "t:sections.header.settings.sticky_header_type.options__3.label"
+        },
+        {
+          "value": "reduce-logo-size",
+          "label": "t:sections.header.settings.sticky_header_type.options__4.label"
+        }
+      ],
+      "default": "on-scroll-up",
+      "label": "t:sections.header.settings.sticky_header_type.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_line_separator",
+      "default": true,
+      "label": "t:sections.header.settings.show_line_separator.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.header__1.content"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color_scheme",
+      "id": "menu_color_scheme",
+      "label": "t:sections.header.settings.menu_color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.header__3.content",
+      "info": "t:sections.header.settings.header__4.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_country_selector",
+      "default": false,
+      "label": "t:sections.header.settings.enable_country_selector.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.header__5.content",
+      "info": "t:sections.header.settings.header__6.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_language_selector",
+      "default": false,
+      "label": "t:sections.header.settings.enable_language_selector.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.header__7.content",
+      "info": "t:sections.header.settings.header__7.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_customer_avatar",
+      "default": true,
+      "label": "t:sections.header.settings.enable_customer_avatar.label",
+      "info": "t:sections.header.settings.enable_customer_avatar.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.mobile_layout.content"
+    },
+    {
+      "type": "select",
+      "id": "mobile_logo_position",
+      "options": [
+        {
+          "value": "center",
+          "label": "t:sections.header.settings.mobile_logo_position.options__1.label"
+        },
+        {
+          "value": "left",
+          "label": "t:sections.header.settings.mobile_logo_position.options__2.label"
+        }
+      ],
+      "default": "center",
+      "label": "t:sections.header.settings.mobile_logo_position.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.spacing"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.header.settings.margin_bottom.label",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 36,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 36,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 20
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,581 @@
+{%- liquid
+  assign heading_tag = section.settings.heading_tag | default: 'p'
+  if section.settings.lazy_load
+    assign img_loading = 'lazy'
+  else
+    assign img_loading = 'eager'
+  endif
+  assign has_desktop_video = false
+  if section.settings.video_desktop != blank
+    assign has_desktop_video = true
+  endif
+  assign is_arabic = false
+  if request.locale.iso_code == 'ar'
+    assign is_arabic = true
+  endif
+-%}
+
+<section
+  id="CenteredCollectionBanner-{{ section.id }}"
+  class="centered-collection-banner{% if is_arabic %} centered-collection-banner--ar{% endif %}"
+  {% if is_arabic %}dir="rtl"{% endif %}
+>
+  <div class="centered-collection-banner__media">
+    <div class="centered-collection-banner__media-desktop">
+      {%- if has_desktop_video -%}
+        {{
+          section.settings.video_desktop
+          | video_tag:
+            autoplay: section.settings.autoplay,
+            loop: section.settings.loop,
+            muted: true,
+            controls: false,
+            playsinline: true,
+            class: 'centered-collection-banner__video'
+        }}
+      {%- elsif section.settings.image_desktop != blank -%}
+        {{
+          section.settings.image_desktop
+          | image_url: width: 2400
+          | image_tag:
+            class: 'centered-collection-banner__image',
+            widths: '750, 1100, 1500, 1800, 2400',
+            sizes: '100vw',
+            alt: section.settings.eyebrow | default: section.settings.text,
+            loading: img_loading
+        }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'centered-collection-banner__placeholder' }}
+      {%- endif -%}
+    </div>
+
+    <div class="centered-collection-banner__media-mobile">
+      {%- if section.settings.video_mobile != blank -%}
+        {{
+          section.settings.video_mobile
+          | video_tag:
+            autoplay: section.settings.autoplay,
+            loop: section.settings.loop,
+            muted: true,
+            controls: false,
+            playsinline: true,
+            class: 'centered-collection-banner__video'
+        }}
+      {%- elsif has_desktop_video -%}
+        {{
+          section.settings.video_desktop
+          | video_tag:
+            autoplay: section.settings.autoplay,
+            loop: section.settings.loop,
+            muted: true,
+            controls: false,
+            playsinline: true,
+            class: 'centered-collection-banner__video'
+        }}
+      {%- elsif section.settings.image_mobile != blank -%}
+        {{
+          section.settings.image_mobile
+          | image_url: width: 1200
+          | image_tag:
+            class: 'centered-collection-banner__image',
+            widths: '375, 550, 750, 1100, 1200',
+            sizes: '100vw',
+            alt: section.settings.eyebrow | default: section.settings.text,
+            loading: img_loading
+        }}
+      {%- elsif section.settings.image_desktop != blank -%}
+        {{
+          section.settings.image_desktop
+          | image_url: width: 1200
+          | image_tag:
+            class: 'centered-collection-banner__image',
+            widths: '375, 550, 750, 1100, 1200',
+            sizes: '100vw',
+            alt: section.settings.eyebrow | default: section.settings.text,
+            loading: img_loading
+        }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'centered-collection-banner__placeholder' }}
+      {%- endif -%}
+    </div>
+
+    <div class="centered-collection-banner__overlay" aria-hidden="true"></div>
+
+    <div class="centered-collection-banner__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="centered-collection-banner__eyebrow">
+          {{ section.settings.eyebrow | escape }}
+        </p>
+      {%- endif -%}
+
+      {%- if section.settings.text != blank -%}
+        <{{ heading_tag }} class="centered-collection-banner__text">
+          {{ section.settings.text | escape }}
+        </{{ heading_tag }}>
+      {%- endif -%}
+
+      {%- if section.settings.cta_label != blank -%}
+        <a
+          class="centered-collection-banner__cta"
+          href="{% render 'localized-url', url: section.settings.cta_link %}"
+          {% if section.settings.cta_link == blank %}aria-disabled="true"{% endif %}
+        >
+          {{ section.settings.cta_label | escape }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% style %}
+  #CenteredCollectionBanner-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #111;
+  }
+
+  #CenteredCollectionBanner-{{ section.id }} .centered-collection-banner__media {
+    position: relative;
+    width: 100%;
+    min-height: 0;
+    line-height: 0;
+  }
+
+  #CenteredCollectionBanner-{{ section.id }} .centered-collection-banner__media-desktop {
+    display: none;
+  }
+
+  #CenteredCollectionBanner-{{ section.id }} .centered-collection-banner__media-mobile {
+    display: block;
+  }
+
+  #CenteredCollectionBanner-{{ section.id }} .centered-collection-banner__image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  #CenteredCollectionBanner-{{ section.id }} .centered-collection-banner__video,
+  #CenteredCollectionBanner-{{ section.id }} .centered-collection-banner__placeholder {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: {{ section.settings.mobile_video_ratio }};
+    object-fit: cover;
+    object-position: {{ section.settings.mobile_focal_point }};
+  }
+
+  #CenteredCollectionBanner-{{ section.id }} .centered-collection-banner__placeholder {
+    background: #ddd;
+    min-height: 360px;
+  }
+
+  #CenteredCollectionBanner-{{ section.id }} .centered-collection-banner__overlay {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 55%;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, {{ section.settings.overlay_opacity | divided_by: 100.0 }}) 0%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  #CenteredCollectionBanner-{{ section.id }} .centered-collection-banner__content {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    z-index: 2;
+    width: 100%;
+    max-width: {{ section.settings.content_max_width_mobile }}px;
+    padding: 0 {{ section.settings.side_padding_mobile }}px {{ section.settings.content_padding_bottom_mobile }}px;
+    box-sizing: border-box;
+    text-align: center;
+    color: {{ section.settings.text_color }};
+  }
+
+  #CenteredCollectionBanner-{{ section.id }} .centered-collection-banner__eyebrow {
+    margin: 0 0 0.75rem;
+    color: {{ section.settings.text_color }};
+    font-family: HelveticaNeue53ExtendedNormal, Helvetica, Arial, sans-serif;
+    font-size: {{ section.settings.mobile_eyebrow_size }}px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  #CenteredCollectionBanner-{{ section.id }} .centered-collection-banner__text {
+    margin: 0 0 1rem;
+    color: {{ section.settings.text_color }};
+    font-family: HelveticaNeue53ExtendedNormal, Helvetica, Arial, sans-serif;
+    font-size: {{ section.settings.mobile_text_size }}px;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+
+  #CenteredCollectionBanner-{{ section.id }} .centered-collection-banner__cta {
+    display: inline-block;
+    color: {{ section.settings.text_color }};
+    font-family: HelveticaNeue53ExtendedNormal, Helvetica, Arial, sans-serif;
+    font-size: {{ section.settings.mobile_cta_size }}px;
+    line-height: 1.3;
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 1px;
+    transition: opacity 0.2s ease;
+  }
+
+  #CenteredCollectionBanner-{{ section.id }} .centered-collection-banner__cta:hover {
+    opacity: 0.8;
+  }
+
+  @media screen and (min-width: 750px) {
+    #CenteredCollectionBanner-{{ section.id }} .centered-collection-banner__media-desktop {
+      display: block;
+    }
+
+    #CenteredCollectionBanner-{{ section.id }} .centered-collection-banner__media-mobile {
+      display: none;
+    }
+
+    #CenteredCollectionBanner-{{ section.id }} .centered-collection-banner__video,
+    #CenteredCollectionBanner-{{ section.id }} .centered-collection-banner__placeholder {
+      aspect-ratio: {{ section.settings.desktop_video_ratio }};
+      object-position: {{ section.settings.desktop_focal_point }};
+    }
+
+    #CenteredCollectionBanner-{{ section.id }} .centered-collection-banner__placeholder {
+      min-height: 280px;
+    }
+
+    #CenteredCollectionBanner-{{ section.id }} .centered-collection-banner__content {
+      max-width: {{ section.settings.content_max_width_desktop }}px;
+      padding: 0 {{ section.settings.side_padding_desktop }}px {{ section.settings.content_padding_bottom_desktop }}px;
+    }
+
+    #CenteredCollectionBanner-{{ section.id }} .centered-collection-banner__eyebrow {
+      font-size: {{ section.settings.desktop_eyebrow_size }}px;
+      margin-bottom: 0.85rem;
+    }
+
+    #CenteredCollectionBanner-{{ section.id }} .centered-collection-banner__text {
+      font-size: {{ section.settings.desktop_text_size }}px;
+      margin-bottom: 1.1rem;
+    }
+
+    #CenteredCollectionBanner-{{ section.id }} .centered-collection-banner__cta {
+      font-size: {{ section.settings.desktop_cta_size }}px;
+    }
+  }
+
+  /* /ar: all text uses Noto Kufi Arabic */
+  #CenteredCollectionBanner-{{ section.id }}.centered-collection-banner--ar,
+  #CenteredCollectionBanner-{{ section.id }}.centered-collection-banner--ar .centered-collection-banner__eyebrow,
+  #CenteredCollectionBanner-{{ section.id }}.centered-collection-banner--ar .centered-collection-banner__text,
+  #CenteredCollectionBanner-{{ section.id }}.centered-collection-banner--ar .centered-collection-banner__cta {
+    font-family: 'Noto Kufi Arabic', sans-serif !important;
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Centered bh banner",
+  "tag": "section",
+  "class": "section-centered-collection-banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "LIVE YOUR STORY TABBY COLLECTION"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Description",
+      "default": "Special-edition bags inspired by the personal style and stories of the stars of our campaign."
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Description HTML tag",
+      "options": [
+        { "value": "p", "label": "Paragraph" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ],
+      "default": "p"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA label",
+      "default": "Shop Tabby"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA link"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Bottom overlay strength",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Desktop media"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "Desktop image",
+      "info": "Banner height matches this image’s aspect ratio."
+    },
+    {
+      "type": "video",
+      "id": "video_desktop",
+      "label": "Desktop video",
+      "info": "If set, video is used instead of the desktop image."
+    },
+    {
+      "type": "select",
+      "id": "desktop_video_ratio",
+      "label": "Desktop video aspect ratio",
+      "options": [
+        { "value": "1440 / 397", "label": "Wide (1440×397)" },
+        { "value": "16 / 9", "label": "16:9" },
+        { "value": "21 / 9", "label": "21:9" },
+        { "value": "3 / 1", "label": "3:1" },
+        { "value": "2 / 1", "label": "2:1" }
+      ],
+      "default": "1440 / 397",
+      "info": "Used only when a video (or placeholder) is shown."
+    },
+    {
+      "type": "select",
+      "id": "desktop_focal_point",
+      "label": "Desktop video focus",
+      "options": [
+        { "value": "center center", "label": "Center" },
+        { "value": "top center", "label": "Top" },
+        { "value": "bottom center", "label": "Bottom" },
+        { "value": "center left", "label": "Left" },
+        { "value": "center right", "label": "Right" }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "range",
+      "id": "content_max_width_desktop",
+      "label": "Desktop text max width",
+      "min": 400,
+      "max": 900,
+      "step": 20,
+      "unit": "px",
+      "default": 640
+    },
+    {
+      "type": "range",
+      "id": "content_padding_bottom_desktop",
+      "label": "Desktop bottom padding",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "side_padding_desktop",
+      "label": "Desktop side padding",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "desktop_eyebrow_size",
+      "label": "Desktop eyebrow size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "desktop_text_size",
+      "label": "Desktop description size",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "desktop_cta_size",
+      "label": "Desktop CTA size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Mobile media"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile image",
+      "info": "Falls back to desktop image if empty. Banner height matches this image’s aspect ratio."
+    },
+    {
+      "type": "video",
+      "id": "video_mobile",
+      "label": "Mobile video",
+      "info": "Falls back to desktop video if empty."
+    },
+    {
+      "type": "select",
+      "id": "mobile_video_ratio",
+      "label": "Mobile video aspect ratio",
+      "options": [
+        { "value": "3 / 4", "label": "3:4" },
+        { "value": "2 / 3", "label": "2:3" },
+        { "value": "4 / 5", "label": "4:5" },
+        { "value": "9 / 16", "label": "9:16" },
+        { "value": "1 / 1", "label": "1:1" }
+      ],
+      "default": "3 / 4",
+      "info": "Used only when a video (or placeholder) is shown."
+    },
+    {
+      "type": "select",
+      "id": "mobile_focal_point",
+      "label": "Mobile video focus",
+      "options": [
+        { "value": "center center", "label": "Center" },
+        { "value": "top center", "label": "Top" },
+        { "value": "bottom center", "label": "Bottom" },
+        { "value": "center left", "label": "Left" },
+        { "value": "center right", "label": "Right" }
+      ],
+      "default": "center right"
+    },
+    {
+      "type": "range",
+      "id": "content_max_width_mobile",
+      "label": "Mobile text max width",
+      "min": 260,
+      "max": 500,
+      "step": 10,
+      "unit": "px",
+      "default": 340
+    },
+    {
+      "type": "range",
+      "id": "content_padding_bottom_mobile",
+      "label": "Mobile bottom padding",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "side_padding_mobile",
+      "label": "Mobile side padding",
+      "min": 12,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "mobile_eyebrow_size",
+      "label": "Mobile eyebrow size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 11
+    },
+    {
+      "type": "range",
+      "id": "mobile_text_size",
+      "label": "Mobile description size",
+      "min": 13,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "mobile_cta_size",
+      "label": "Mobile CTA size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Video options"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "loop",
+      "label": "Loop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "lazy_load",
+      "label": "Lazy load images",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Centered collection banner",
+      "category": "Banners"
+    }
+  ]
+}
+{% endschema %}

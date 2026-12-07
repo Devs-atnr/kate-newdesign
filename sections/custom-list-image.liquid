@@ -1,0 +1,192 @@
+{% schema %}
+{
+  "name": "List Image Section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "grid", "label": "Grid" },
+        { "value": "list", "label": "List" }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Section Padding (px)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "spacing",
+      "label": "Spacing between items (px)",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "margin",
+      "label": "Margin around section (px)",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "image_width",
+      "label": "Image Width (%)",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "Grid Items Per Row"
+    },
+    {
+      "type": "range",
+      "id": "items_per_row_desktop",
+      "label": "Items Per Row (Desktop)",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "items_per_row_tablet",
+      "label": "Items Per Row (Tablet)",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "items_per_row_mobile",
+      "label": "Items Per Row (Mobile)",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 1
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Image Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Image Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "List Image Section"
+    }
+  ]
+}
+{% endschema %}
+<style>
+  #{{ section.id }} {
+    background-color: {{ section.settings.background_color }};
+    padding: {{ section.settings.padding }}px;
+    margin: {{ section.settings.margin }}px;
+  }
+
+  #{{ section.id }}.grid {
+    display: grid;
+    gap: {{ section.settings.spacing }}px;
+    grid-template-columns: repeat({{ section.settings.items_per_row_desktop }}, 1fr);
+  }
+
+  @media (max-width: 1024px) {
+    #{{ section.id }}.grid {
+      grid-template-columns: repeat({{ section.settings.items_per_row_tablet }}, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    #{{ section.id }}.grid {
+      grid-template-columns: repeat({{ section.settings.items_per_row_mobile }}, 1fr);
+    }
+  }
+
+  #{{ section.id }}.list {
+    display: flex;
+    flex-direction: column;
+    gap: {{ section.settings.spacing }}px;
+  }
+
+  #{{ section.id }} .list-image-item {
+    text-align: center;
+  }
+
+  #{{ section.id }} .list-image-item img {
+    width: {{ section.settings.image_width }}%;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  #{{ section.id }} .list-image-item a {
+    text-decoration: none;
+    color: inherit;
+  }
+</style>
+
+<div id="{{ section.id }}" class="list-image-section {{ section.settings.layout }}">
+  {% for block in section.blocks %}
+    <div class="list-image-item" {{ block.shopify_attributes }}>
+      {% if block.settings.link != blank %}
+        <a href="{{ block.settings.link }}">
+      {% endif %}
+      {% if block.settings.image != blank %}
+        <img src="{{ block.settings.image | img_url: '720x' }}" alt="{{ block.settings.title }}">
+      {% endif %}
+      {% if block.settings.link != blank %}
+        </a>
+      {% endif %}
+      {% if block.settings.title != blank %}
+        <h3>{{ block.settings.title }}</h3>
+      {% endif %}
+      {% if block.settings.description != blank %}
+        <p>{{ block.settings.description }}</p>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>

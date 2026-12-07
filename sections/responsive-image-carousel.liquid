@@ -1,0 +1,276 @@
+{% schema %}
+{
+  "name": "Responsive Image Carousel",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "grid_view", "label": "Grid" },
+        { "value": "list", "label": "List" }
+      ],
+      "default": "grid_view"
+    },
+    {
+      "type": "range",
+      "id": "spacing",
+      "label": "Spacing between items",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "margin",
+      "label": "Margin around items",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "image_width",
+      "label": "Image Width (%)",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "Padding Settings (Desktop, Tablet, Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding Top (Desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding Bottom (Desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_top_tablet",
+      "label": "Padding Top (Tablet)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_tablet",
+      "label": "Padding Bottom (Tablet)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top (Mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom (Mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "Slider Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Enable Autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Autoplay Speed (ms)",
+      "min": 1000,
+      "max": 9000,
+      "step": 500,
+      "default": 3000
+    },
+    {
+      "type": "range",
+      "id": "slides_mobile",
+      "label": "Slides to Show (Mobile)",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "slides_desktop",
+      "label": "Slides to Show (Desktop)",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Image Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Image Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Responsive Image Carousel"
+    }
+  ]
+}
+{% endschema %}
+
+{% style %}
+  #{{ section.id }} {
+    display: grid;
+    gap: {{ section.settings.spacing }}px;
+    padding-top: {{ section.settings.padding_top_desktop }}px;
+    padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+  }
+
+  @media (max-width: 1024px) {
+    #{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_tablet }}px;
+      padding-bottom: {{ section.settings.padding_bottom_tablet }}px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    #{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+@media only screen and (min-width: 800px) {
+   #{{ section.id }} {
+    grid-template-columns: repeat({{ section.settings.slides_desktop }}, 1fr);
+     width: 95%;
+    margin: 0 auto;
+    max-width: 95%;
+  }
+}
+  #{{ section.id }} .carousel-item {
+    text-align: center;
+    margin: {{ section.settings.margin }}px;
+  }
+  #{{ section.id }} .carousel-item img {
+    width: {{ section.settings.image_width }}%;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  #{{ section.id }}.grid {
+    flex-direction: row;
+    justify-content: center;
+  }
+  #{{ section.id }}.list {
+    flex-direction: column;
+  }
+  @media (max-width: 768px) {
+    #{{ section.id }} {
+      flex-wrap: nowrap;
+    }
+    #{{ section.id }} .carousel-item {
+      width: 100%;
+    }
+  }
+{% endstyle %}
+
+<div class="responsive-image-carousel">
+  <div id="{{ section.id }}" 
+       class="responsive-image-carousel {{ section.settings.layout }}"
+       data-autoplay="{{ section.settings.autoplay }}"
+       data-speed="{{ section.settings.autoplay_speed }}"
+       data-slides-mobile="{{ section.settings.slides_mobile }}">
+    {% for block in section.blocks %}
+      <div class="carousel-item" {{ block.shopify_attributes }}>
+        {% if block.settings.link != blank %}
+          <a href="{{ block.settings.link }}">
+        {% endif %}
+        {% if block.settings.image != blank %}
+          <img src="{{ block.settings.image | img_url: 'large' }}" alt="{{ block.settings.title }}" loading="lazy">
+        {% endif %}
+        {% if block.settings.link != blank %}
+          </a>
+        {% endif %}
+        {% if block.settings.title != blank %}
+          <a href="{{ block.settings.link }}">{{ block.settings.title }}</a>
+        {% endif %}
+        {% if block.settings.description != blank %}
+          <p>{{ block.settings.description }}</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<script>
+  $(document).ready(function(){
+    var $carousel = $('#{{ section.id }}');
+
+    if (window.innerWidth < 768) {
+      if (typeof $.fn.slick !== 'undefined') {
+        $carousel.slick({
+          centerMode: true,
+          slidesToShow: parseInt($carousel.data('slides-mobile')),
+          slidesToScroll: 1,
+          autoplay: $carousel.data('autoplay') === "true",
+          autoplaySpeed: parseInt($carousel.data('speed')),
+          dots: true,
+          arrows: false
+        });
+      }
+    }
+  });
+</script>

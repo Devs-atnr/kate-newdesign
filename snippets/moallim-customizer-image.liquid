@@ -1,0 +1,10 @@
+{% comment %}
+  Shopify CDN URL for customizer product images (formerly Rema1ncosta hosts).
+  Usage: {% render 'moallim-customizer-image', file: 'CC_Salpa_ChainTabby30_WHT.jpg' %}
+  Assets live in theme as customizer-<filename>.jpg
+{% endcomment %}
+{%- liquid
+  assign _name = file | default: '' | split: '/' | last
+  assign _base = _name | split: '.' | first
+  echo 'customizer-' | append: _base | append: '.jpg' | asset_url
+-%}

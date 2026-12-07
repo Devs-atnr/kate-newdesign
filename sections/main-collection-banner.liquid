@@ -1,0 +1,196 @@
+{% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
+{{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  @media screen and (max-width: 749px) {
+    .collection-hero--with-image .collection-hero__inner {
+      padding-bottom: calc({{ settings.media_shadow_vertical_offset | at_least: 0 }}px + 2rem);
+    }
+  }
+{%- endstyle -%}
+
+{% assign menu_handle = section.settings.collection_menu %}
+{% assign menu = linklists[menu_handle] %}
+{% assign found_active = false %}
+
+<div class="collection-hero{% if section.settings.show_collection_image and collection.image %} collection-hero--with-image{% endif %} color-{{ section.settings.color_scheme }} gradients">
+
+  <!-- MOBILE HEADER -->
+  <div class="collection-hero__inner page-width {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %} hide-on-desktop">
+
+    {%- if section.settings.show_collection_image and collection.image -%}
+      <div class="collection-hero__image-container media gradients">
+        <img
+          srcset="
+            {% if collection.image.width >= 165 %}{{ collection.image | image_url: width: 165 }} 165w,{% endif %}
+            {% if collection.image.width >= 360 %}{{ collection.image | image_url: width: 360 }} 360w,{% endif %}
+            {% if collection.image.width >= 535 %}{{ collection.image | image_url: width: 535 }} 535w,{% endif %}
+            {% if collection.image.width >= 750 %}{{ collection.image | image_url: width: 750 }} 750w,{% endif %}
+            {% if collection.image.width >= 1070 %}{{ collection.image | image_url: width: 1070 }} 1070w,{% endif %}
+            {% if collection.image.width >= 1500 %}{{ collection.image | image_url: width: 1500 }} 1500w,{% endif %}
+            {{ collection.image | image_url }} {{ collection.image.width }}w"
+          src="{{ collection.image | image_url: width: 750 }}"
+          sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px, (min-width: 750px) calc(50vw - 130px), calc(50vw - 55px)"
+          alt="{{ collection.image.alt | default: collection.title | escape }}"
+          width="{{ collection.image.width }}"
+          height="{{ collection.image.height }}"
+        >
+      </div>
+    {%- endif -%}
+  </div>
+
+  <!-- CUSTOM MENU RENDERING -->
+  {% if menu.links.size > 0 %}
+  <div class="a_Parent_collection">
+    {% for item in menu.links %}
+      {% assign is_active = item.active %}
+      {% assign has_active_child = false %}
+      {% assign show_block = false %}
+
+      {% for child in item.links %}
+        {% if child.active %}
+          {% assign is_active = true %}
+          {% assign has_active_child = true %}
+        {% endif %}
+        {% assign child_collection = collections[child.object.handle] %}
+        {% if child_collection and child_collection.image %}
+          {% assign show_block = true %}
+        {% endif %}
+        {% for grandchild in child.links %}
+          {% assign grandchild_collection = collections[grandchild.object.handle] %}
+          {% if grandchild_collection and grandchild_collection.image %}
+            {% assign show_block = true %}
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+
+      {% assign add_active_class = false %}
+      {% if is_active and found_active == false %}
+        {% assign add_active_class = true %}
+        {% assign found_active = true %}
+      {% endif %}
+
+      {% if show_block %}
+        <div class="{% if add_active_class %}active_Item{% endif %} childester">
+          <a href="{{ item.url }}" class="spectrum">
+            <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
+            {{ item.title | escape }}
+          </a>
+
+          {% if item.links.size > 0 %}
+          <div class="child_collection_Item {% if has_active_child %}has-active-child{% endif %}">
+            {% for child in item.links %}
+              {% assign child_collection = collections[child.object.handle] %}
+              {% assign has_renderable_grandchild = false %}
+              {% for grandchild in child.links %}
+                {% assign grandchild_collection = collections[grandchild.object.handle] %}
+                {% if grandchild_collection and grandchild_collection.image %}
+                  {% assign has_renderable_grandchild = true %}
+                {% endif %}
+              {% endfor %}
+
+              {% if child_collection.image or has_renderable_grandchild %}
+              <div class="{% if child.active %}active-child{% else %}inactive-child{% endif %}">
+                {% if child_collection.image %}
+                  <div class="item_tobe">
+                    <a href="{{ child.url }}">
+                      <img 
+                        src="{{ child_collection.image | image_url: width: 150 }}" 
+                        alt="{{ child.title | escape }}" 
+                        loading="lazy"
+                        style="width: 100px; height: auto; margin-bottom: 5px;">
+                      {{ child.title }}
+                    </a>
+                  </div>
+                {% endif %}
+
+                {% if has_renderable_grandchild %}
+                <div class="grandchild_collection_Item">
+                  {% for grandchild in child.links %}
+                    {% assign grandchild_collection = collections[grandchild.object.handle] %}
+                    {% if grandchild_collection and grandchild_collection.image %}
+                      <div class="item_tobe">
+                        <a href="{{ grandchild.url }}">
+                          <img 
+                            src="{{ grandchild_collection.image | image_url: width: 150 }}" 
+                            alt="{{ grandchild.title | escape }}" 
+                            loading="lazy"
+                            style="width: 100px; height: auto; margin-bottom: 5px;">
+                          {{ grandchild.title }}
+                        </a>
+                      </div>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+                {% endif %}
+              </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- DESKTOP HEADER -->
+  <div class="collection-hero__inner page-width {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %} hide-on-mob">
+    {%- if section.settings.show_collection_image and collection.image -%}
+      <div class="collection-hero__image-container media gradients">
+        <img
+          srcset="
+            {% if collection.image.width >= 165 %}{{ collection.image | image_url: width: 165 }} 165w,{% endif %}
+            {% if collection.image.width >= 360 %}{{ collection.image | image_url: width: 360 }} 360w,{% endif %}
+            {% if collection.image.width >= 535 %}{{ collection.image | image_url: width: 535 }} 535w,{% endif %}
+            {% if collection.image.width >= 750 %}{{ collection.image | image_url: width: 750 }} 750w,{% endif %}
+            {% if collection.image.width >= 1070 %}{{ collection.image | image_url: width: 1070 }} 1070w,{% endif %}
+            {% if collection.image.width >= 1500 %}{{ collection.image | image_url: width: 1500 }} 1500w,{% endif %}
+            {{ collection.image | image_url }} {{ collection.image.width }}w"
+          src="{{ collection.image | image_url: width: 750 }}"
+          sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px, (min-width: 750px) calc(50vw - 130px), calc(50vw - 55px)"
+          alt="{{ collection.image.alt | default: collection.title | escape }}"
+          width="{{ collection.image.width }}"
+          height="{{ collection.image.height }}"
+        >
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-collection-banner.name",
+  "class": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.main-collection-banner.settings.paragraph.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_description",
+      "default": true,
+      "label": "t:sections.main-collection-banner.settings.show_collection_description.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_image",
+      "default": false,
+      "label": "t:sections.main-collection-banner.settings.show_collection_image.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "link_list",
+      "id": "collection_menu",
+      "label": "Collection Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

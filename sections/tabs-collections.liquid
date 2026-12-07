@@ -1,0 +1,377 @@
+﻿{{ 'template-collection.css' | asset_url | stylesheet_tag }}
+{{ 'component-loading-overlay.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'custom-plp.css' | asset_url | stylesheet_tag }}
+ {{ 'custom-quick-add.css' | asset_url | stylesheet_tag }}
+
+{%- if section.settings.enable_quick_add -%}
+  {{ 'quick-add.css' | asset_url | stylesheet_tag }}
+  {% render 'script-after-load', src: 'quick-add.js' %}
+  {% render 'script-after-load', src: 'product-form.js' %}
+{%- endif -%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  .facet-filters__field .select select#SortBy:focus-visible {
+    border: none;
+    box-shadow: none;
+    outline: none;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  .price__regular .price-item--regular {
+  font-size: 1.3rem;
+}
+{%- endstyle -%}<section id="{{ section.id }}" class="collection-tabs">
+  <div class="tabs-heading">
+    {% if section.settings.section_heading != blank %}
+      <h2>{{ section.settings.section_heading }}</h2>
+    {% endif %}
+  </div>
+
+  <div class="tabs-header">
+    {% for block in section.blocks %}
+      <button 
+        class="tab-button {% if forloop.first %}active{% endif %}" 
+        data-tab="{{ block.id }}">
+        {{ block.settings.tab_title }}
+      </button>
+    {% endfor %}
+  </div>
+
+  <div class="tabs-content">
+    {% for block in section.blocks %}
+      <div class="tab-pane {% if forloop.first %}active{% endif %}" id="tab-{{ block.id }}">
+        {% if block.settings.collection != blank %}
+          {% assign collection = collections[block.settings.collection] %}
+          <div class="products-grid">
+            {% for product in collection.products limit: section.settings.products_limit %}
+              {% unless product.available %}
+                {% continue %}
+              {% endunless %}
+              <div class="product-item">
+                {% render 'new-card-product',
+                    card_product: product,
+                    media_aspect_ratio: section.settings.image_ratio,
+                    show_secondary_image: section.settings.show_secondary_image,
+                    show_vendor: section.settings.show_vendor,
+                    show_rating: section.settings.show_rating,
+                    lazy_load: lazy_load,
+                    show_quick_add: section.settings.enable_quick_add,
+                    section_id: section.id
+                  %}
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p>No collection selected.</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+#{{ section.id }}.collection-tabs {
+  width: 100%;
+  padding: 60px 0;
+  text-align: center;
+  background-color: {{ section.settings.section_bg }};
+}
+
+/* âœ… Section Heading */
+#{{ section.id }} .tabs-heading h2 {
+  font-size: {{ section.settings.heading_font_size }}px;
+  color: {{ section.settings.heading_color }};
+  font-weight: {{ section.settings.heading_font_weight }};
+  text-align: {{ section.settings.heading_alignment }};
+  margin-bottom: 30px;
+}
+
+/* âœ… Tabs Header */
+#{{ section.id }} .tabs-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+#{{ section.id }} .tab-button {
+  background-color: transparent;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 10px 22px;
+  cursor: pointer;
+  font-size: {{ section.settings.tab_font_size }}px;
+  font-weight: {{ section.settings.tab_font_weight }};
+  transition: all 0.3s ease;
+  color: {{ section.settings.tab_text_color }};
+}
+
+#{{ section.id }} .tab-button.active,
+#{{ section.id }} .tab-button:hover {
+  background-color: {{ section.settings.tab_active_bg }};
+  color: {{ section.settings.tab_active_text }};
+  border-color: {{ section.settings.tab_active_bg }};
+}
+
+/* âœ… Tabs Content */
+#{{ section.id }} .tabs-content {
+  position: relative;
+}
+
+#{{ section.id }} .tab-pane {
+  display: none;
+}
+
+#{{ section.id }} .tab-pane.active {
+  display: block;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* âœ… Product Grid */
+#{{ section.id }} .products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+#{{ section.id }} .product-item {
+  border: 1px solid #eee;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  transition: transform 0.3s ease;
+  padding: 20px;
+}
+
+#{{ section.id }} .product-item:hover {
+  transform: translateY(-5px);
+}
+
+#{{ section.id }} .product-item img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+#{{ section.id }} .product-item h3 {
+  font-size: 1rem;
+  margin: 12px 0 6px;
+  color: #222;
+}
+
+#{{ section.id }} .price {
+  font-size: 0.9rem;
+  color: #000;
+  margin-bottom: 12px;
+}
+
+#{{ section.id }} .old-price {
+  text-decoration: line-through;
+  color: #888;
+  margin-right: 6px;
+}
+
+#{{ section.id }} .new-price {
+  font-weight: 600;
+}
+
+/* âœ… Responsive */
+@media (max-width: 1024px) {
+  #{{ section.id }} .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  #{{ section.id }} .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #{{ section.id }} .tab-button {
+    font-size: calc({{ section.settings.tab_font_size }}px * 0.9);
+    padding: 8px 16px;
+  }
+}
+
+/* âœ… RTL */
+[dir="rtl"] #{{ section.id }} .tabs-header {
+  direction: rtl;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const section = document.querySelector('#{{ section.id }}');
+  if (!section) return;
+
+  const buttons = section.querySelectorAll('.tab-button');
+  const panes = section.querySelectorAll('.tab-pane');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const tabId = btn.getAttribute('data-tab');
+      panes.forEach(p => {
+        p.classList.remove('active');
+        if (p.id === 'tab-' + tabId) p.classList.add('active');
+      });
+    });
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Tabs by Collection",
+  "settings": [
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Section Heading",
+      "default": "Shop by Collection"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "label": "Heading Font Size (px)",
+      "min": 16,
+      "max": 60,
+      "step": 1,
+      "default": 32
+    },
+    {
+      "type": "select",
+      "id": "heading_font_weight",
+      "label": "Heading Font Weight",
+      "default": "700",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading Alignment",
+      "default": "center",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "products_limit",
+      "label": "Products per Tab",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "tab_font_size",
+      "label": "Tab Font Size (px)",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "tab_font_weight",
+      "label": "Tab Font Weight",
+      "default": "500",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "tab_text_color",
+      "label": "Tab Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "tab_active_bg",
+      "label": "Active Tab Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "tab_active_text",
+      "label": "Active Tab Text Color",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Collection Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_title",
+          "label": "Tab Title",
+          "default": "New Arrivals"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Select Collection"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tabs by Collection",
+      "blocks": [
+        { "type": "tab" },
+        { "type": "tab" },
+        { "type": "tab" }
+      ]
+    }
+  ]
+}
+{% endschema %}

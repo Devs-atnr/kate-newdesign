@@ -1,0 +1,85 @@
+/* custom banner css */
+.overlay-content-c9d4tx {
+  left: 50px;
+  text-align: left;
+}
+@media screen and (min-width: 750px) {
+  .drawer__inner{
+  transform: translateX(100%);
+    margin: 4% 0 0 62%;
+}
+}
+.drawer__close {
+  right: -10px;
+}
+.inventory-urgency-message {
+      text-align: left;  
+}
+.menu-drawer {
+  right: 0;
+  transform: translateX(100%);
+}
+.cart__ctas button {
+    font-family: 'HelveticaLTW05-Roman';
+    text-transform: uppercase;
+}
+.cart-item_Media_Title a.cart-item__name.h4.break {
+    font-family: GaramondMTPro;
+    font-size: 2rem;
+}
+.facets-layout-list--text input[type='checkbox'] {
+            left: -.4rem;
+      }
+      .facet-checkbox>svg, .facet-checkbox>.svg-wrapper{
+            margin-right: 1.2rem;
+      }
+      .facet-checkbox .svg-wrapper{
+            left: 1.8rem;
+      }
+button.wishlist_button {
+    right: 0;
+}
+      h3.card__heading.h5 .full-unstyled-link, .card__information h3.card__heading.h5 {
+    text-align: center;}
+      .accordion-header::after{
+        right: 0;
+      }
+      .facets__wrapper{
+     justify-content: left;
+   }
+      .facet-filters__label{
+            margin: 0 1rem 0 0;
+          }
+
+                .card:hover button.slick-prev.main-araa.slick-arrow {
+    left: 0 !important;}
+      .card:hover button.slick-next.main-araa.slick-arrow {
+    right: 0 !important;}
+      button.slick-next.main-araa.slick-arrow{
+            right: 50px;
+      }
+      button.slick-prev.main-araa.slick-arrow{
+        left: 50px;
+      }
+       svg.cartor {
+    top: -4px;
+}
+       @media screen and (min-width: 990px) {
+           .active-facets__button .svg-wrapper {
+    margin-right: -0.4rem;}
+         .active-facets__button {
+    margin-right: 1.5rem;
+  }
+              .product--large:not(.product--no-media) .product__info-wrapper {
+    padding: 0 0 0 4rem;}
+          }
+      @media screen and (min-width: 750px) {
+          .footer-block__details-content > li:not(:last-child) {
+    margin-right: 1.5rem;
+  }
+            button.product-form__submit.button.button--full-width.button--secondary {
+        width: 80%;
+        margin: 0 0 10px auto;
+        display: block;
+    }
+      }

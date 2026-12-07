@@ -1,0 +1,151 @@
+<style>
+  @media only screen and (max-width: 800px) {
+.drawer__footer {
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        width: 100%;
+        pointer-events: none;
+        z-index: 1000;
+        padding: 12px 14px 20px;
+        box-sizing: border-box;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        background: #fff;
+        text-align: unset;
+}
+.cart__ctas button {
+    max-width: 100%;
+}
+.drawer__footer.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+    div#CartToastWrapper {
+    border: 0;
+}
+.toast-close {
+  background: none;
+  border: none;
+  position: absolute;
+  top: 6px;
+  right: 0px;
+  cursor: pointer;
+}
+html[dir="rtl"] .toast-close {
+  right: auto;
+  left: 0;
+}
+    button#GoToCartButton{
+          font-size: 1.2rem;
+    }
+    .cart__ctas button#CartDrawer-Checkout {
+    padding: 14px;
+    font-size: 1.2rem;
+}
+    .toas_wrapper{
+      position: relative;
+    }
+    div#GlobalCartFeedback {
+    display: flex;
+    flex-direction: column;
+        gap: 10px;
+        padding-bottom: 14px;
+}
+    span.toast-message {
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+    .toast-close span.svg-wrapper {
+    width: 14px;
+    height: 14px;
+}
+    .inventory-urgency-message{
+          gap: 5px;
+    }
+  }
+</style>
+<div class="drawer__footer hide-on-desktop" id="CartToastWrapper">
+  <div class="toas_wrapper">
+    <button class="toast-close" aria-label="Close">
+        <span class="svg-wrapper">
+                  {{- 'icon-close.svg' | inline_asset_content -}}
+                </span>
+    </button>
+ 
+  <div id="GlobalCartFeedback" class="cart-feedback-toast">
+    <span class="toast-message"></span>
+        <div class="cart-drawer__footer" {{ block.shopify_attributes }}>
+          <div class="inventory-urgency-message">
+            <svg style="display: inline-block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns=" http://www.w3.org/2000/svg" class="icon-form-info-outlined" clickable="false" focusable="false" disabled="disabled" aria-hidden="true" role="presentation" tabindex="-1"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.44 5.592a1.093 1.093 0 0 1-.746.272c-.291 0-.54-.09-.749-.272a.849.849 0 0 1 0-1.318c.208-.183.458-.274.749-.274.29 0 .54.091.746.274.207.183.31.403.31.66a.844.844 0 0 1-.31.658Zm-.773 6.304c-.212.07-.458.104-.738.104-.431 0-.766-.099-1.005-.297a.938.938 0 0 1-.358-.754c0-.119.009-.24.027-.364a4.16 4.16 0 0 1 .086-.419l.442-1.483c.04-.142.072-.277.1-.404.026-.127.04-.243.04-.348 0-.19-.042-.321-.124-.396-.083-.074-.24-.112-.474-.112a1.3 1.3 0 0 0-.353.051 5.05 5.05 0 0 0-.31.097l.119-.457c.29-.112.569-.208.835-.287.265-.08.517-.12.754-.12.427 0 .757.098.989.292a.945.945 0 0 1 .347.76c0 .064-.008.178-.024.34a2.187 2.187 0 0 1-.089.447l-.442 1.478a3.908 3.908 0 0 0-.097.407 2.04 2.04 0 0 0-.043.345c0 .196.047.33.14.401.094.071.255.107.485.107.108 0 .23-.018.367-.054.136-.035.235-.066.296-.094l-.119.458c-.355.132-.64.232-.851.302Z" fill="#575757"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0Zm0 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Z" fill="#575757"></path></svg>
+            <span data-qa="sb_txt_itemRetentionDisclaimer">Items in the bag are not held and may sell out</span>
+          </div>
+        </div>
+        <!-- CTAs -->
+        <div class="cart__ctas" {{ block.shopify_attributes }}>
+          <button
+            type="submit"
+            id="CartDrawer-Checkout"
+            class="cart__checkout-button button"
+            name="checkout"
+            form="CartDrawer-Form"
+          >
+            {{ 'sections.cart.checkout' | t }}
+          </button>
+        </div>
+        <div class="cart__ctas cart__ctas_2nd" {{ block.shopify_attributes }}>
+          <button
+  type="button"
+  id="GoToCartButton"
+  class="button go-to-cart"
+  onclick="window.location.href='{{ routes.cart_url }}'"
+>
+            {{ 'sections.cart.goforcart' | t }}
+</button>
+        </div>
+      </div>
+     </div>
+     </div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  function showCartFeedback(message) {
+    const wrapper = document.getElementById('CartToastWrapper');
+    const el = document.getElementById('GlobalCartFeedback');
+    if (!el || !wrapper) return;
+
+    el.querySelector('.toast-message').textContent = message;
+    wrapper.classList.add('show');
+  }
+
+  document.body.addEventListener('click', function (e) {
+    if (e.target.closest('.toast-close')) {
+      document.getElementById('CartToastWrapper')?.classList.remove('show');
+    }
+  });
+
+  // Toast only — never POST /cart/add again (product-form.js already adds).
+  // A previous submit interceptor here caused qty 2 on every PDP/collection ATC.
+  function onCartAdded(event) {
+    if (!event || !event.cartData) return;
+    const source = event.source || '';
+    if (source && source !== 'product-form' && source !== 'quick-add' && source !== 'card-size-picker') return;
+
+    const data = event.cartData;
+    if (data.status) return;
+    const qty = data.quantity || 1;
+    if (!data.title && !qty) return;
+    showCartFeedback(`${qty} item(s) successfully added to bag.`);
+  }
+
+  function bindCartToast() {
+    if (window.__cartToastBound) return;
+    if (typeof subscribe !== 'function' || typeof PUB_SUB_EVENTS === 'undefined') return;
+    window.__cartToastBound = true;
+    subscribe(PUB_SUB_EVENTS.cartUpdate, onCartAdded);
+  }
+
+  bindCartToast();
+  document.addEventListener('theme:scripts:loaded', bindCartToast);
+});
+</script>

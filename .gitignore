@@ -1,0 +1,12 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Shopify CLI
+.shopify
+
+# Local dependencies
+node_modules
+
+# Original theme export archive
+*.zip

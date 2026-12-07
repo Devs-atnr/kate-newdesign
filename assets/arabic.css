@@ -1,0 +1,188 @@
+      body, .mega-menu__tab, .mega-menu__nested-item a, h1.collection-hero__title, .h0, .h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6, .text-body, .facet-filters__sort, .facet-filters__sort option, .share-product-section h4, span, a, h3.card__heading.h5 a, .newsletter-checkbox label {
+    font-family: 'Noto Kufi Arabic' !important;
+        letter-spacing: 0;
+}
+/* custom banner css */
+.overlay-content-c9d4tx {
+  right: 50px;
+  text-align: right !important;
+}
+@media screen and (min-width: 750px) {
+  .drawer__inner{
+  transform: translateX(-100%);
+    margin: 4% auto 0 16%;
+}
+}
+.drawer__close {
+  left: -10px;
+}
+.inventory-urgency-message {
+      text-align: right;  
+}
+.menu-drawer {
+  left: 0;
+  transform: translateX(-100%);
+}
+      .mega-menu__tab, .mega-menu__nested-item a, .newsletter-checkbox label{
+      text-align:right;
+      }
+      a{
+        text-underline-offset: 5px;
+      }
+      .iia-expandable .iia-chevron{
+        right: 10px;
+        left:unset;
+      }
+      .facets-layout-list--text input[type='checkbox'] {
+            right: -.4rem;
+      }
+      .badge{
+        letter-spacing: 0;
+      }
+button.wishlist_button {
+    left: 0;
+}
+      h3.card__heading.h5 .full-unstyled-link, .card__information h3.card__heading.h5 {
+    text-align: right;}
+      .newsletter-form__field-wrapper .field__input{
+        text-align: right;
+      }
+      input#Search-In-Template {
+    text-align: right;
+}
+          button.search__button.field__button{
+                left: 0;
+    right: unset;
+          }
+      .accordion-header::after{
+        left: 0;
+      }
+/* Product accordion content — force Arabic font over Helvetica/Garamond theme rules */
+.product__description,
+.product__description h3.accordion-header,
+.product__description .accordion-content,
+.product__description .accordion-content p,
+.product__description .accordion-content a,
+.product__description .accordion-content span,
+.product__description .accordion-content li,
+.product__description .accordion-content td,
+.product__description .accordion-content th,
+.product__description .accordion-content table,
+.product__description .accordion-content table.shipping-table,
+.product__description .accordion-content table.shipping-table td,
+.product__description .accordion-content table.shipping-table th,
+.product__description .accordion-content table.shipping-table tbody tr td,
+.product__description .accordion-content table.shipping-table tbody tr td:nth-child(1),
+.product__description tbody tr td,
+.product__description tbody tr td:nth-child(1),
+.product__description #inventory-info-app,
+.product__description #inventory-info-app *,
+.share-product-section,
+.share-product-section h4 {
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
+  letter-spacing: 0 !important;
+}
+      .facets__wrapper{
+     justify-content: flex-end;
+   }
+          .facet-filters__label{
+            margin: 0 0 0 1rem;
+          }
+      form.search.search-modal__form .field input.search__input.field__input, input#Search-In-Template {
+    text-align: right;
+}
+      .wish-list-icon-header {
+    margin-right: 10px;
+}
+.card:hover button.slick-prev.main-araa.slick-arrow {
+    left: 0 !important;
+    right: unset;
+}
+.card:hover button.slick-next.main-araa.slick-arrow {
+    right: 0 !important;
+    left: unset;
+}
+      .facet-checkbox>svg, .facet-checkbox>.svg-wrapper{
+            margin-left: 1.2rem;
+      }
+      .facet-checkbox .svg-wrapper{
+            right: 1.8rem;
+      }
+       button.slick-next.main-araa.slick-arrow{
+            right: 50px;
+      }
+        button.slick-prev.main-araa.slick-arrow{
+        left: 50px;
+      }
+          @media screen and (min-width: 990px) {
+            .active-facets__button .svg-wrapper {
+    margin-left: -0.4rem;}
+            .active-facets__button {
+    margin-left: 1.5rem;
+  }
+              .product--large:not(.product--no-media) .product__info-wrapper {
+    padding: 0 4rem 0 0;}
+          }
+     @media screen and (min-width: 750px) {
+            button.product-form__submit.button.button--full-width.button--secondary {
+        width: 80%;
+        margin: 0 auto 10px 0;
+        display: block;
+    }
+      }
+
+/* Mobile filter drawer: one straight column of arrows on the left of the titles */
+summary.mobile-facets__summary > div {
+  position: relative;
+  width: 100%;
+  padding-left: 2.4rem;
+}
+
+.mobile-facets__arrow,
+.mobile-facets__summary .svg-wrapper,
+.mobile-facets__summary .icon-caret {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  margin-inline-start: 0 !important;
+  margin-inline-end: 0 !important;
+}
+
+.mobile-facets__arrow {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  transform: translateY(-50%);
+}
+
+.mobile-facets__arrow .icon-arrow {
+  display: block;
+  width: 1.4rem;
+  height: 1rem;
+  transform: scaleX(-1);
+}
+
+.mobile-facets__sort .select .svg-wrapper {
+  right: auto;
+  left: 0;
+}
+
+.mobile-facets__sort .select__select {
+  padding-left: 1.8rem;
+  padding-right: 0.4rem;
+  text-align: left;
+}
+
+.js .mobile-facets__submenu {
+  transform: translateX(-100%);
+}
+
+.mobile-facets__close-button .icon-arrow {
+  transform: none;
+  margin-right: 0;
+  margin-left: 1rem;
+}

@@ -1,0 +1,630 @@
+{% comment %}
+  Product or ProductGroup node for @graph (no script wrapper).
+  Expects: product, org_id, product_id (stable @id URL)
+{% endcomment %}
+{%- liquid
+  assign rithum = product.metafields.rithum
+  assign schema_variant = product.selected_or_first_available_variant
+  assign variant_group_id = rithum.variant_group_id.value | default: rithum.variant_group_id
+  assign variant_count = product.variants.size
+  assign use_has_variant = false
+  if variant_count > 1 or variant_group_id != blank
+    assign use_has_variant = true
+  endif
+  assign use_product_group = use_has_variant
+  assign product_group_id = variant_group_id
+  if product_group_id == blank and use_product_group
+    assign product_group_id = product.id | append: ''
+  endif
+  if use_product_group
+    assign schema_type = 'ProductGroup'
+  else
+    assign schema_type = 'Product'
+  endif
+
+  comment
+    Description prefers filled metafields. Empty or tag-only metafields fall through
+    to the product description, then the title.
+  endcomment
+  assign schema_description = product.metafields.custom.rithum_description.value | default: product.metafields.custom.rithum_description | append: '' | strip_html | strip
+  if schema_description == blank
+    assign schema_description = rithum.description.value | default: rithum.description | append: '' | strip_html | strip
+  endif
+  if schema_description == blank
+    assign schema_description = product.metafields.custom.rithum_description_feed.value | default: product.metafields.custom.rithum_description_feed | append: '' | strip_html | strip
+  endif
+  if schema_description == blank
+    assign schema_description = rithum['description(feed)'].value | default: rithum['description(feed)'] | append: '' | strip_html | strip
+  endif
+  if schema_description == blank
+    assign schema_description = rithum.description_feed.value | default: rithum.description_feed | append: '' | strip_html | strip
+  endif
+  if schema_description == blank
+    assign schema_description = product.description | strip_html | strip
+  endif
+  if schema_description == blank
+    assign schema_description = product.title | strip
+  endif
+
+  assign schema_material = rithum.composition.value | default: rithum.composition
+  if schema_material == blank
+    assign schema_material = rithum.material.value | default: rithum.material
+  endif
+  if schema_material == blank
+    assign schema_material = rithum.primary_material.value | default: rithum.primary_material
+  endif
+  if schema_material == blank
+    assign schema_material = rithum.simple_material.value | default: rithum.simple_material
+  endif
+
+  assign schema_gender_raw = rithum.gender.value | default: rithum.gender
+  if schema_gender_raw == blank
+    assign schema_gender_raw = product.metafields.custom.rithum_gender.value | default: product.metafields.custom.rithum_gender
+  endif
+  assign schema_gender = blank
+  if schema_gender_raw != blank
+    assign g = schema_gender_raw | downcase | strip
+    if g contains 'female' or g contains 'women' or g == 'woman' or g == 'f'
+      assign schema_gender = 'Female'
+    elsif g contains 'male' or g contains 'men' or g == 'man' or g == 'm'
+      assign schema_gender = 'Male'
+    elsif g contains 'unisex'
+      assign schema_gender = 'Unisex'
+    else
+      assign schema_gender = schema_gender_raw | strip_html | split: '/' | last | capitalize
+    endif
+  endif
+
+  assign schema_height = rithum['height_(cm)'].value | default: rithum['height_(cm)']
+  if schema_height == blank
+    assign schema_height = rithum.height_cm.value | default: rithum.height_cm
+  endif
+  if schema_height == blank
+    assign schema_height = product.metafields.custom.rithum_height_cm.value | default: product.metafields.custom.rithum_height_cm
+  endif
+  assign schema_width = rithum['width_(cm)'].value | default: rithum['width_(cm)']
+  if schema_width == blank
+    assign schema_width = rithum.width_cm.value | default: rithum.width_cm
+  endif
+  if schema_width == blank
+    assign schema_width = product.metafields.custom.rithum_width_cm.value | default: product.metafields.custom.rithum_width_cm
+  endif
+  assign schema_length = rithum['length_(cm)'].value | default: rithum['length_(cm)']
+  if schema_length == blank
+    assign schema_length = rithum.length_cm.value | default: rithum.length_cm
+  endif
+  if schema_length == blank
+    assign schema_length = product.metafields.custom.rithum_length_cm.value | default: product.metafields.custom.rithum_length_cm
+  endif
+
+  assign schema_handbag_size = product.metafields.custom.bag_size.value | default: product.metafields.custom.bag_size
+  if schema_handbag_size == blank
+    assign schema_handbag_size = rithum.handbag_size.value | default: rithum.handbag_size
+  endif
+  assign prop_closure = rithum.closure.value | default: rithum.closure
+  assign prop_bag_lining = rithum.bag_lining.value | default: rithum.bag_lining
+  assign prop_handle = rithum.handle.value | default: rithum.handle
+  assign prop_strap_type = rithum.strap_type.value | default: rithum.strap_type
+  assign prop_heel_height = rithum.heel_height.value | default: rithum.heel_height
+  assign prop_external_pockets = rithum.external_pockets.value | default: rithum.external_pockets
+  assign prop_internal_functions = rithum.internal_functions.value | default: rithum.internal_functions
+  assign prop_lining = rithum.lining.value | default: rithum.lining
+  assign prop_feature_1 = rithum.feature_1.value | default: rithum.feature_1
+  assign prop_feature_2 = rithum.feature_2.value | default: rithum.feature_2
+  assign prop_feature_3 = rithum.feature_3.value | default: rithum.feature_3
+  assign prop_silhouette = rithum.silhouette.value | default: rithum.silhouette
+  assign prop_sub_category = rithum.sub_category.value | default: rithum.sub_category
+  assign prop_retail_v_outlet = rithum.retail_v_outlet.value | default: rithum.retail_v_outlet
+  assign prop_name_of_commodity = rithum.name_of_commodity.value | default: rithum.name_of_commodity
+
+  assign color_option_index = -1
+  assign size_option_index = -1
+  assign varies_by_color = false
+  assign varies_by_size = false
+  for option in product.options_with_values
+    assign opt_name = option.name | downcase
+    if opt_name contains 'color' or opt_name contains 'colour' or opt_name contains 'لون'
+      assign color_option_index = forloop.index0
+      if option.values.size > 1
+        assign varies_by_color = true
+      endif
+    endif
+    if opt_name contains 'size' or opt_name contains 'مقاس'
+      assign size_option_index = forloop.index0
+      if option.values.size > 1
+        assign varies_by_size = true
+      endif
+    endif
+  endfor
+
+  assign primary_color = blank
+  if color_option_index >= 0 and schema_variant != blank
+    assign primary_color = schema_variant.options[color_option_index]
+  endif
+
+  assign handle_style = product.handle | split: '-' | last | upcase
+  assign style_mpn = blank
+  if handle_style.size >= 4 and handle_style.size <= 8
+    assign style_mpn = handle_style
+  endif
+
+  assign rating_value = blank
+  assign rating_count = blank
+  assign rating_best = 5
+  assign rating_worst = 1
+  if product.metafields.reviews.rating.value != blank
+    assign rating_value = product.metafields.reviews.rating.value.rating
+    assign rating_best = product.metafields.reviews.rating.value.scale_max | default: 5
+    assign rating_worst = product.metafields.reviews.rating.value.scale_min | default: 1
+    assign rating_count = product.metafields.reviews.rating_count.value | default: product.metafields.reviews.rating_count
+  endif
+  assign jm_rating = product.metafields.judgeme.rating.value | default: product.metafields.judgeme.rating | append: '' | strip
+  assign jm_count = product.metafields.judgeme.reviews_count.value | default: product.metafields.judgeme.reviews_count | append: '' | strip
+  if jm_count == blank
+    assign jm_count = product.metafields.judgeme.rating_count.value | default: product.metafields.judgeme.rating_count | append: '' | strip
+  endif
+  assign jm_badge = product.metafields.judgeme.badge.value | default: product.metafields.judgeme.badge | append: ''
+  assign jm_widget = product.metafields.judgeme.widget.value | default: product.metafields.judgeme.widget | append: ''
+  assign jm_markup = jm_badge | append: jm_widget
+  if rating_value == blank and jm_rating != blank
+    assign rating_value = jm_rating
+  endif
+  if rating_count == blank and jm_count != blank
+    assign rating_count = jm_count
+  endif
+  if rating_value == blank and jm_markup contains 'data-average-rating'
+    assign jm_rating_parts = jm_markup | split: 'data-average-rating="'
+    if jm_rating_parts.size > 1
+      assign rating_value = jm_rating_parts[1] | split: '"' | first | strip
+    endif
+    if rating_value == blank
+      assign jm_rating_parts = jm_markup | split: "data-average-rating='"
+      if jm_rating_parts.size > 1
+        assign rating_value = jm_rating_parts[1] | split: "'" | first | strip
+      endif
+    endif
+  endif
+  if rating_count == blank and jm_markup contains 'data-number-of-reviews'
+    assign jm_count_parts = jm_markup | split: 'data-number-of-reviews="'
+    if jm_count_parts.size > 1
+      assign rating_count = jm_count_parts[1] | split: '"' | first | strip
+    endif
+    if rating_count == blank
+      assign jm_count_parts = jm_markup | split: "data-number-of-reviews='"
+      if jm_count_parts.size > 1
+        assign rating_count = jm_count_parts[1] | split: "'" | first | strip
+      endif
+    endif
+  endif
+  assign rating_value_num = rating_value | plus: 0
+  assign rating_count_num = rating_count | plus: 0
+  assign rating_best_num = rating_best | plus: 0
+  assign rating_worst_num = rating_worst | plus: 0
+  if rating_best_num == 0
+    assign rating_best_num = 5
+  endif
+  if rating_worst_num == 0
+    assign rating_worst_num = 1
+  endif
+  assign schema_has_rating = false
+  if rating_value != blank and rating_count != blank and rating_count_num > 0 and rating_value_num > 0
+    assign schema_has_rating = true
+  endif
+
+  assign site_base = site_url | default: shop.url | default: request.origin | replace: 'http://', 'https://'
+  assign product_url = site_base | append: product.url
+-%}
+
+{%- liquid
+  assign color_token = blank
+  if schema_variant.featured_image
+    assign hero_bits = schema_variant.featured_image.src | split: '/' | last | split: '_'
+    if hero_bits.size > 1
+      assign color_token = hero_bits[1] | downcase
+    endif
+  endif
+-%}
+{%- capture schema_images -%}
+{%- assign img_count = 0 -%}
+{%- assign img_sep = false -%}
+{%- assign seen_imgs = '' -%}
+{%- if schema_variant.featured_image -%}
+  {%- assign hero = schema_variant.featured_image | image_url: width: 2048 | prepend: 'https:' -%}
+  {{ hero | json }}
+  {%- assign seen_imgs = seen_imgs | append: hero | append: '||' -%}
+  {%- assign img_count = 1 -%}
+  {%- assign img_sep = true -%}
+{%- elsif product.featured_image -%}
+  {%- assign hero = product.featured_image | image_url: width: 2048 | prepend: 'https:' -%}
+  {{ hero | json }}
+  {%- assign seen_imgs = seen_imgs | append: hero | append: '||' -%}
+  {%- assign img_count = 1 -%}
+  {%- assign img_sep = true -%}
+{%- endif -%}
+{%- for media in product.media -%}
+  {%- if img_count >= 6 -%}{%- break -%}{%- endif -%}
+  {%- if media.media_type == 'image' -%}
+    {%- assign cand = media | image_url: width: 2048 | prepend: 'https:' -%}
+    {%- assign media_file = media.src | split: '/' | last | downcase -%}
+    {%- assign include_img = false -%}
+    {%- if color_token != blank -%}
+      {%- if media_file contains color_token -%}
+        {%- assign include_img = true -%}
+      {%- endif -%}
+    {%- else -%}
+      {%- assign include_img = true -%}
+    {%- endif -%}
+    {%- if include_img -%}
+      {%- unless seen_imgs contains cand -%}
+        {%- if img_sep -%},{%- endif -%}
+        {{ cand | json }}
+        {%- assign seen_imgs = seen_imgs | append: cand | append: '||' -%}
+        {%- assign img_count = img_count | plus: 1 -%}
+        {%- assign img_sep = true -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if img_count < 6 and color_token == blank -%}
+  {%- for media in product.media -%}
+    {%- if img_count >= 6 -%}{%- break -%}{%- endif -%}
+    {%- if media.media_type == 'image' -%}
+      {%- assign cand = media | image_url: width: 2048 | prepend: 'https:' -%}
+      {%- unless seen_imgs contains cand -%}
+        {%- if img_sep -%},{%- endif -%}
+        {{ cand | json }}
+        {%- assign seen_imgs = seen_imgs | append: cand | append: '||' -%}
+        {%- assign img_count = img_count | plus: 1 -%}
+        {%- assign img_sep = true -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- endcapture -%}
+
+{%- capture schema_additional_props -%}
+{%- assign prop_sep = false -%}
+{%- if prop_bag_lining != blank -%}
+{"@type":"PropertyValue","name":"Bag Lining","value":{{ prop_bag_lining | json }}}{%- assign prop_sep = true -%}
+{%- endif -%}
+{%- if prop_closure != blank -%}
+{%- if prop_sep -%},{%- endif -%}
+{"@type":"PropertyValue","name":"Closure","value":{{ prop_closure | json }}}{%- assign prop_sep = true -%}
+{%- endif -%}
+{%- if prop_handle != blank -%}
+{%- if prop_sep -%},{%- endif -%}
+{"@type":"PropertyValue","name":"Handle","value":{{ prop_handle | json }}}{%- assign prop_sep = true -%}
+{%- endif -%}
+{%- if prop_strap_type != blank -%}
+{%- if prop_sep -%},{%- endif -%}
+{"@type":"PropertyValue","name":"Strap Type","value":{{ prop_strap_type | json }}}{%- assign prop_sep = true -%}
+{%- endif -%}
+{%- if prop_heel_height != blank -%}
+{%- if prop_sep -%},{%- endif -%}
+{"@type":"PropertyValue","name":"Heel Height","value":{{ prop_heel_height | json }}}{%- assign prop_sep = true -%}
+{%- endif -%}
+{%- if prop_external_pockets != blank -%}
+{%- if prop_sep -%},{%- endif -%}
+{"@type":"PropertyValue","name":"External Pockets","value":{{ prop_external_pockets | json }}}{%- assign prop_sep = true -%}
+{%- endif -%}
+{%- if prop_internal_functions != blank -%}
+{%- if prop_sep -%},{%- endif -%}
+{"@type":"PropertyValue","name":"Internal Functions","value":{{ prop_internal_functions | json }}}{%- assign prop_sep = true -%}
+{%- endif -%}
+{%- if prop_lining != blank -%}
+{%- if prop_sep -%},{%- endif -%}
+{"@type":"PropertyValue","name":"Lining","value":{{ prop_lining | json }}}{%- assign prop_sep = true -%}
+{%- endif -%}
+{%- if prop_feature_1 != blank -%}
+{%- if prop_sep -%},{%- endif -%}
+{"@type":"PropertyValue","name":"Feature 1","value":{{ prop_feature_1 | json }}}{%- assign prop_sep = true -%}
+{%- endif -%}
+{%- if prop_feature_2 != blank -%}
+{%- if prop_sep -%},{%- endif -%}
+{"@type":"PropertyValue","name":"Feature 2","value":{{ prop_feature_2 | json }}}{%- assign prop_sep = true -%}
+{%- endif -%}
+{%- if prop_feature_3 != blank -%}
+{%- if prop_sep -%},{%- endif -%}
+{"@type":"PropertyValue","name":"Feature 3","value":{{ prop_feature_3 | json }}}{%- assign prop_sep = true -%}
+{%- endif -%}
+{%- if prop_silhouette != blank -%}
+{%- if prop_sep -%},{%- endif -%}
+{"@type":"PropertyValue","name":"Silhouette","value":{{ prop_silhouette | json }}}{%- assign prop_sep = true -%}
+{%- endif -%}
+{%- if prop_sub_category != blank -%}
+{%- if prop_sep -%},{%- endif -%}
+{"@type":"PropertyValue","name":"Sub Category","value":{{ prop_sub_category | json }}}{%- assign prop_sep = true -%}
+{%- endif -%}
+{%- if prop_retail_v_outlet != blank -%}
+{%- if prop_sep -%},{%- endif -%}
+{"@type":"PropertyValue","name":"Retail v Outlet","value":{{ prop_retail_v_outlet | json }}}{%- assign prop_sep = true -%}
+{%- endif -%}
+{%- if prop_name_of_commodity != blank -%}
+{%- if prop_sep -%},{%- endif -%}
+{"@type":"PropertyValue","name":"Name of Commodity","value":{{ prop_name_of_commodity | json }}}{%- assign prop_sep = true -%}
+{%- endif -%}
+{%- if schema_handbag_size != blank -%}
+{%- if prop_sep -%},{%- endif -%}
+{"@type":"PropertyValue","name":"Handbag Size","value":{{ schema_handbag_size | json }}}
+{%- endif -%}
+{%- endcapture -%}
+
+{%- capture schema_has_variants -%}
+{%- assign hv_sep = false -%}
+{%- for v in product.variants -%}
+  {%- liquid
+    assign v_color_raw = blank
+    assign v_size = blank
+    if color_option_index == 0
+      assign v_color_raw = v.option1
+    elsif color_option_index == 1
+      assign v_color_raw = v.option2
+    elsif color_option_index == 2
+      assign v_color_raw = v.option3
+    endif
+    if size_option_index == 0
+      assign v_size = v.option1
+    elsif size_option_index == 1
+      assign v_size = v.option2
+    elsif size_option_index == 2
+      assign v_size = v.option3
+    endif
+    if v_size == blank and schema_handbag_size != blank
+      assign v_size = schema_handbag_size
+    endif
+    assign v_gtin = blank
+    if v.barcode != blank
+      assign v_gtin = v.barcode | strip
+    endif
+    assign v_gtin_len = v_gtin | size
+    if v.featured_image
+      assign v_image = v.featured_image | image_url: width: 2048 | prepend: 'https:'
+    elsif product.featured_image
+      assign v_image = product.featured_image | image_url: width: 2048 | prepend: 'https:'
+    else
+      assign v_image = blank
+    endif
+  -%}
+  {%- capture v_color -%}{% render 'json-ld-clean-color', raw_color: v_color_raw %}{%- endcapture -%}
+  {%- if hv_sep -%},{%- endif -%}
+  {
+    "@type": "Product",
+    "@id": {{ site_base | append: product.url | append: '#/variant/' | append: v.id | json }},
+    "name": {{ product.title | json }},
+    "description": {{ schema_description | json }},
+    "url": {{ site_base | append: product.url | append: '?variant=' | append: v.id | json }},
+    {%- if v_image != blank -%}
+    "image": {{ v_image | json }},
+    {%- endif -%}
+    {%- if v.sku != blank -%}
+    "sku": {{ v.sku | json }},
+    {%- endif -%}
+    {%- if style_mpn != blank -%}
+    "mpn": {{ style_mpn | json }},
+    {%- endif -%}
+    {%- if v_gtin != blank -%}
+    "gtin": {{ v_gtin | json }},
+    {%- if v_gtin_len == 13 -%}
+    "gtin13": {{ v_gtin | json }},
+    {%- elsif v_gtin_len == 14 -%}
+    "gtin14": {{ v_gtin | json }},
+    {%- elsif v_gtin_len == 12 -%}
+    "gtin12": {{ v_gtin | json }},
+    {%- elsif v_gtin_len == 8 -%}
+    "gtin8": {{ v_gtin | json }},
+    {%- endif -%}
+    {%- endif -%}
+    {%- assign v_color_out = v_color | strip -%}
+    {%- if v_color_out == blank and v_color_raw != blank -%}
+      {%- assign v_color_out = v_color_raw | strip -%}
+    {%- endif -%}
+    {%- if v_color_out != blank -%}
+    "color": {{ v_color_out | json }},
+    {%- endif -%}
+    {%- if v_size != blank -%}
+    "size": {{ v_size | json }},
+    {%- endif -%}
+    {%- if use_product_group -%}
+    "inProductGroupWithID": {{ product_group_id | json }},
+    "isVariantOf": { "@id": {{ product_id | json }} },
+    {%- endif -%}
+    "offers": {% render 'json-ld-offer', product: product, variant: v, org_id: org_id, site_url: site_base %}
+  }
+  {%- assign hv_sep = true -%}
+{%- endfor -%}
+{%- endcapture -%}
+
+{%- capture schema_reviews -%}
+{%- assign rev_sep = false -%}
+{%- assign rev_parts = jm_widget | split: 'data-score="' -%}
+{%- for rev_part in rev_parts offset: 1 limit: 10 -%}
+  {%- liquid
+    assign rev_score = rev_part | split: '"' | first | strip
+    assign rev_score_num = rev_score | plus: 0
+    assign rev_author = blank
+    if rev_part contains 'jdgm-rev__author'
+      assign rev_author = rev_part | split: 'jdgm-rev__author' | last | split: '</' | first | remove: '">' | strip_html | strip
+    endif
+    assign rev_title = blank
+    if rev_part contains 'jdgm-rev__title'
+      assign rev_title = rev_part | split: 'jdgm-rev__title' | last | split: '</' | first | remove: '">' | strip_html | strip
+    endif
+    assign rev_body = blank
+    if rev_part contains 'jdgm-rev__body'
+      assign rev_body = rev_part | split: 'jdgm-rev__body' | last | split: '</div>' | first | strip_html | strip
+    endif
+    assign rev_date = blank
+    if rev_part contains 'data-content="'
+      assign rev_date = rev_part | split: 'data-content="' | last | split: '"' | first | split: ' ' | first | strip
+    endif
+  -%}
+  {%- if rev_author != blank and rev_score_num > 0 -%}
+    {%- if rev_sep -%},{%- endif -%}
+    {
+      "@type": "Review",
+      "author": { "@type": "Person", "name": {{ rev_author | json }} },
+      {%- if rev_date != blank and rev_date contains '-' -%}
+      "datePublished": {{ rev_date | json }},
+      {%- endif -%}
+      {%- if rev_title != blank -%}
+      "name": {{ rev_title | json }},
+      {%- endif -%}
+      {%- if rev_body != blank -%}
+      "reviewBody": {{ rev_body | json }},
+      {%- endif -%}
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": {{ rev_score_num | json }},
+        "bestRating": {{ rating_best_num | json }},
+        "worstRating": {{ rating_worst_num | json }}
+      }
+    }
+    {%- assign rev_sep = true -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+
+{
+  "@type": {{ schema_type | json }},
+  "@id": {{ product_id | json }},
+  {%- if use_product_group -%}
+  "productGroupID": {{ product_group_id | json }},
+  {%- if varies_by_color or varies_by_size -%}
+  "variesBy": [
+    {%- if varies_by_color -%}
+    "https://schema.org/color"{%- if varies_by_size -%},{%- endif -%}
+    {%- endif -%}
+    {%- if varies_by_size -%}
+    "https://schema.org/size"
+    {%- endif -%}
+  ],
+  {%- endif -%}
+  {%- endif -%}
+  "name": {{ product.title | json }},
+  "url": {{ product_url | json }},
+  "description": {{ schema_description | json }},
+  {%- assign schema_images_out = schema_images | strip_newlines | strip -%}
+  {%- if schema_images_out != blank -%}
+  "image": [{{ schema_images_out }}],
+  {%- endif -%}
+  "brand": {
+    "@type": "Brand",
+    "name": {{ product.vendor | default: shop.name | json }}
+  },
+  {%- if product.type != blank -%}
+  "category": {{ product.type | json }},
+  {%- endif -%}
+  {%- if schema_material != blank -%}
+  "material": {{ schema_material | json }},
+  {%- endif -%}
+  {%- if schema_gender != blank -%}
+  "audience": {
+    "@type": "PeopleAudience",
+    "suggestedGender": {{ schema_gender | json }}
+  },
+  {%- endif -%}
+  {%- if schema_height != blank -%}
+  "height": { "@type": "QuantitativeValue", "value": {{ schema_height | json }}, "unitCode": "CMT" },
+  {%- endif -%}
+  {%- if schema_width != blank -%}
+  "width": { "@type": "QuantitativeValue", "value": {{ schema_width | json }}, "unitCode": "CMT" },
+  {%- endif -%}
+  {%- if schema_length != blank -%}
+  "depth": { "@type": "QuantitativeValue", "value": {{ schema_length | json }}, "unitCode": "CMT" },
+  {%- endif -%}
+  {%- if schema_additional_props != blank and schema_additional_props != '' -%}
+  {%- assign props_trimmed = schema_additional_props | strip -%}
+  {%- if props_trimmed != blank -%}
+  "additionalProperty": [{{ props_trimmed | strip_newlines }}],
+  {%- endif -%}
+  {%- endif -%}
+  {%- liquid
+    assign id_variant = schema_variant
+    assign id_gtin = blank
+    if id_variant.barcode != blank
+      assign id_gtin = id_variant.barcode | strip
+    endif
+    assign id_gtin_len = id_gtin | size
+    assign id_color_raw = blank
+    assign id_size = blank
+    if color_option_index == 0
+      assign id_color_raw = id_variant.option1
+    elsif color_option_index == 1
+      assign id_color_raw = id_variant.option2
+    elsif color_option_index == 2
+      assign id_color_raw = id_variant.option3
+    endif
+    if size_option_index == 0
+      assign id_size = id_variant.option1
+    elsif size_option_index == 1
+      assign id_size = id_variant.option2
+    elsif size_option_index == 2
+      assign id_size = id_variant.option3
+    endif
+    if id_size == blank and schema_handbag_size != blank
+      assign id_size = schema_handbag_size
+    endif
+  -%}
+  {%- capture id_color -%}{% render 'json-ld-clean-color', raw_color: id_color_raw %}{%- endcapture -%}
+  {%- if id_variant.sku != blank -%}
+  "sku": {{ id_variant.sku | json }},
+  {%- endif -%}
+  {%- if style_mpn != blank -%}
+  "mpn": {{ style_mpn | json }},
+  {%- endif -%}
+  {%- if id_gtin != blank -%}
+  "gtin": {{ id_gtin | json }},
+  {%- if id_gtin_len == 13 -%}
+  "gtin13": {{ id_gtin | json }},
+  {%- elsif id_gtin_len == 14 -%}
+  "gtin14": {{ id_gtin | json }},
+  {%- elsif id_gtin_len == 12 -%}
+  "gtin12": {{ id_gtin | json }},
+  {%- elsif id_gtin_len == 8 -%}
+  "gtin8": {{ id_gtin | json }},
+  {%- endif -%}
+  {%- endif -%}
+  {%- if id_color != blank -%}
+  "color": {{ id_color | strip | json }},
+  {%- endif -%}
+  {%- if id_size != blank -%}
+  "size": {{ id_size | json }},
+  {%- endif -%}
+  {%- if schema_has_rating -%}
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": {{ rating_value_num | json }},
+    "reviewCount": {{ rating_count_num | json }},
+    "ratingCount": {{ rating_count_num | json }},
+    "bestRating": {{ rating_best_num | json }},
+    "worstRating": {{ rating_worst_num | json }}
+  },
+  {%- endif -%}
+  {%- assign reviews_out = schema_reviews | strip -%}
+  {%- if reviews_out != blank -%}
+  "review": [{{ reviews_out | strip_newlines }}],
+  {%- endif -%}
+  {%- assign first_video = product.media | where: 'media_type', 'video' | first -%}
+  {%- if first_video != blank and first_video.sources != blank and first_video.sources.size > 0 -%}
+  {%- assign video_src = blank -%}
+  {%- for source in first_video.sources -%}
+    {%- assign video_src = source.url -%}
+    {%- break -%}
+  {%- endfor -%}
+  {%- if video_src != blank -%}
+  "subjectOf": {
+    "@type": "VideoObject",
+    "name": {{ product.title | json }},
+    "description": {{ schema_description | default: product.title | json }},
+    "thumbnailUrl": {{ first_video.preview_image | image_url: width: 1200 | prepend: 'https:' | json }},
+    "uploadDate": {{ product.published_at | date: '%Y-%m-%d' | json }},
+    "contentUrl": {{ video_src | json }}
+  },
+  {%- endif -%}
+  {%- endif -%}
+  {%- if use_has_variant -%}
+  "hasVariant": [{{ schema_has_variants | strip_newlines }}]
+  {%- else -%}
+  "offers": {% render 'json-ld-offer', product: product, variant: schema_variant, org_id: org_id, site_url: site_base %}
+  {%- endif -%}
+}

@@ -1,0 +1,192 @@
+{% comment %}
+  Custom footwear size chart modal (Fall FY26 sizing grid).
+
+  Accepts:
+  - product: {Object} product object
+  - chart_type: {String} 'women' or 'men'
+  - show_trigger: {Boolean} render Size Chart button (default true)
+  - trigger_only: {Boolean} only button, no modal (default false)
+  - modal_only: {Boolean} only modal markup (default false)
+
+  Show when:
+  - product.type = Footwear AND tag = Women → women chart
+  - product.type = Footwear AND tag = Men → men chart
+{% endcomment %}
+
+{%- liquid
+  assign chart_type = chart_type | default: 'women' | downcase
+  if show_trigger == nil
+    assign show_trigger = true
+  endif
+  assign trigger_only = trigger_only | default: false
+  assign modal_only = modal_only | default: false
+
+  comment
+    Exact Fall FY26 values from Coach sizing grid (US / UK / EU / Foot Length mm).
+  endcomment
+  if chart_type == 'men'
+    assign chart_heading = 'Mens'
+    assign us_label = 'US'
+    assign us_sizes = '7,7.5,8,8.5,9,9.5,10,10.5,11,11.5,12,12.5,13,13.5' | split: ','
+    assign uk_sizes = '6.5,7,7.5,8,8.5,9,9.5,10,10.5,11,11.5,12,12.5,13' | split: ','
+    assign eu_sizes = '40,40.5,41.5,42,42.5,43,44,44.5,45,45.5,46.5,47,47.5,48' | split: ','
+    assign mm_sizes = '250,255,260,260,265,270,275,280,285,290,290,295,300,305' | split: ','
+  else
+    assign chart_heading = 'Womens'
+    assign us_label = 'US'
+    assign us_sizes = '5,5.5,6,6.5,7,7.5,8,8.5,9,9.5,10,10.5,11,11.5,12' | split: ','
+    assign uk_sizes = '3,3.5,4,4.5,5,5.5,6,6.5,7,7.5,8,8.5,9,9.5,10' | split: ','
+    assign eu_sizes = '35,36,37,37.5,38,38.5,39,39.5,40,40.5,41,42,43,44,45' | split: ','
+    assign mm_sizes = '220,225,230,235,235,240,245,250,255,260,260,265,270,275,280' | split: ','
+  endif
+
+  assign modal_id = 'CoachSizeChart-' | append: chart_type | append: '-' | append: section.id
+-%}
+
+{%- unless modal_only -%}
+  {%- if show_trigger -%}
+    <span class="coach-size-chart-trigger-wrap">
+      <button
+        type="button"
+        class="coach-size-chart-trigger"
+        data-coach-size-chart-open="{{ modal_id }}"
+        aria-haspopup="dialog"
+        aria-controls="{{ modal_id }}"
+      >
+        Size Chart
+      </button>
+    </span>
+  {%- endif -%}
+{%- endunless -%}
+
+{%- unless trigger_only -%}
+  <div
+    id="{{ modal_id }}"
+    class="coach-size-chart-modal"
+    hidden
+    data-coach-size-chart-modal
+    data-chart-type="{{ chart_type }}"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="{{ modal_id }}-title"
+  >
+    <button
+      type="button"
+      class="coach-size-chart-modal__overlay"
+      data-coach-size-chart-close
+      aria-label="Close size chart"
+    ></button>
+
+    <div class="coach-size-chart-modal__dialog" role="document">
+      <div class="coach-size-chart-modal__header">
+        <h2 id="{{ modal_id }}-title" class="coach-size-chart-modal__title">Size Chart</h2>
+        <button
+          type="button"
+          class="coach-size-chart-modal__close"
+          data-coach-size-chart-close
+          aria-label="Close"
+        >
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+            <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="coach-size-chart-modal__body">
+        <h3 class="coach-size-chart-modal__heading">{{ chart_heading }}</h3>
+        <p class="coach-size-chart-modal__hint">Scroll horizontally to see more sizes.</p>
+
+        <div class="coach-size-chart-modal__table-wrap">
+          <table class="coach-size-chart-modal__table">
+            <tbody>
+              <tr>
+                <th scope="row">{{ us_label }}</th>
+                {%- for size in us_sizes -%}
+                  <td>{{ size }}</td>
+                {%- endfor -%}
+              </tr>
+              <tr>
+                <th scope="row">UK</th>
+                {%- for size in uk_sizes -%}
+                  <td>{{ size }}</td>
+                {%- endfor -%}
+              </tr>
+              <tr>
+                <th scope="row">EU</th>
+                {%- for size in eu_sizes -%}
+                  <td>{{ size }}</td>
+                {%- endfor -%}
+              </tr>
+              <tr>
+                <th scope="row">Foot Length (mm)</th>
+                {%- for size in mm_sizes -%}
+                  <td>{{ size }}</td>
+                {%- endfor -%}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      if (window.__coachSizeChartInit) return;
+      window.__coachSizeChartInit = true;
+
+      document.documentElement.classList.add('coach-custom-size-chart-active');
+
+      function openModal(id) {
+        var modal = document.getElementById(id);
+        if (!modal) return;
+        modal.hidden = false;
+        document.body.classList.add('coach-size-chart-open');
+        var closeBtn = modal.querySelector('[data-coach-size-chart-close]');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeModal(modal) {
+        if (!modal) return;
+        modal.hidden = true;
+        if (!document.querySelector('[data-coach-size-chart-modal]:not([hidden])')) {
+          document.body.classList.remove('coach-size-chart-open');
+        }
+      }
+
+      document.addEventListener('click', function (e) {
+        var openBtn = e.target.closest('[data-coach-size-chart-open]');
+        if (openBtn) {
+          e.preventDefault();
+          openModal(openBtn.getAttribute('data-coach-size-chart-open'));
+          return;
+        }
+        var closeBtn = e.target.closest('[data-coach-size-chart-close]');
+        if (closeBtn) {
+          e.preventDefault();
+          closeModal(closeBtn.closest('[data-coach-size-chart-modal]'));
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        document.querySelectorAll('[data-coach-size-chart-modal]:not([hidden])').forEach(closeModal);
+      });
+
+      // Hide late-injected Kiwi nodes on footwear PDPs
+      function hideKiwi() {
+        var nodes = document.querySelectorAll(
+          '#KiwiSizingChart, .kiwi-sizing-container, [id*="kiwi-sizing" i], [class*="kiwi-sizing" i], [class*="KiwiSizing"], a[href*="kiwisizing"], iframe[src*="kiwisizing"]'
+        );
+        nodes.forEach(function (el) {
+          el.style.setProperty('display', 'none', 'important');
+        });
+      }
+      hideKiwi();
+      if (typeof MutationObserver !== 'undefined') {
+        var obs = new MutationObserver(hideKiwi);
+        obs.observe(document.documentElement, { childList: true, subtree: true });
+      }
+    })();
+  </script>
+{%- endunless -%}

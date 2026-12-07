@@ -1,0 +1,579 @@
+{% liquid
+  assign section_id = 'chapter-collection-grid-' | append: section.id
+  assign mobile_big_image = section.settings.big_image_mobile | default: section.settings.big_image
+%}
+
+<section id="{{ section_id }}" class="chapter-collection-grid section-{{ section.id }}">
+  <div class="chapter-collection-grid__inner page-width">
+    <div class="chapter-collection-grid__layout">
+
+      <div class="chapter-collection-grid__header">
+        {% if section.settings.eyebrow != blank %}
+          <p class="chapter-collection-grid__eyebrow">{{ section.settings.eyebrow }}</p>
+        {% endif %}
+
+        {% if section.settings.heading != blank %}
+          <h2 class="chapter-collection-grid__heading">{{ section.settings.heading }}</h2>
+        {% endif %}
+    
+
+        {% if section.settings.cta_label != blank and section.settings.cta_link != blank %}
+          <a href="{{ section.settings.cta_link }}" class="chapter-collection-grid__cta">
+            {{ section.settings.cta_label }}
+          </a>
+        {% endif %}
+      </div>
+
+      <div class="chapter-collection-grid__left">
+        {% if section.settings.big_image != blank or mobile_big_image != blank %}
+          <picture class="chapter-collection-grid__big-media">
+            {% if mobile_big_image != blank %}
+              <source media="(max-width: 989px)" srcset="{{ mobile_big_image | image_url: width: 1200 }}">
+            {% endif %}
+
+            {% if section.settings.big_image != blank %}
+              {{
+                section.settings.big_image
+                | image_url: width: 2200
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '550, 750, 900, 1100, 1400, 1800, 2200',
+                  sizes: '(min-width: 990px) 50vw, 100vw',
+                  class: 'chapter-collection-grid__big-image',
+                  alt: section.settings.big_image.alt | escape
+              }}
+            {% elsif mobile_big_image != blank %}
+              {{
+                mobile_big_image
+                | image_url: width: 2200
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '550, 750, 900, 1100, 1400, 1800, 2200',
+                  sizes: '(min-width: 990px) 50vw, 100vw',
+                  class: 'chapter-collection-grid__big-image',
+                  alt: mobile_big_image.alt | escape
+              }}
+            {% endif %}
+          </picture>
+        {% else %}
+          <div class="chapter-collection-grid__big-placeholder">
+            {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="chapter-collection-grid__right">
+        <div class="chapter-collection-grid__cards">
+          {% for block in section.blocks %}
+            <div class="chapter-collection-grid__card" {{ block.shopify_attributes }}>
+              {% if block.settings.link != blank %}
+                <a href="{{ block.settings.link }}" class="chapter-collection-grid__card-link">
+              {% endif %}
+
+              <div class="chapter-collection-grid__card-media">
+                {% if block.settings.image != blank %}
+                  {{
+                    block.settings.image
+                    | image_url: width: 1200
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '300, 400, 550, 750, 900, 1200',
+                      sizes: '(min-width: 990px) 25vw, 50vw',
+                      class: 'chapter-collection-grid__card-image',
+                      alt: block.settings.image.alt | escape
+                  }}
+                {% else %}
+                  <div class="chapter-collection-grid__card-placeholder">
+                    {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                  </div>
+                {% endif %}
+              </div>
+
+              {% if block.settings.title != blank %}
+                <div class="chapter-collection-grid__card-title-wrap">
+                  <span class="chapter-collection-grid__card-title">{{ block.settings.title }}</span>
+                </div>
+              {% endif %}
+
+              {% if block.settings.link != blank %}
+                </a>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  #{{ section_id }} {
+    --section-padding-top: {{ section.settings.padding_top }}px;
+    --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --content-max-width: {{ section.settings.content_max_width }}px;
+    --section-gap: {{ section.settings.desktop_gap }}px;
+    --card-gap: {{ section.settings.card_gap }}px;
+    --left-column-width: {{ section.settings.left_column_width }}%;
+     --right-column-width: calc(100% - {{ section.settings.left_column_width }}%); 
+    --big-image-min-height: {{ section.settings.big_image_min_height }}px;
+    --card-image-height: {{ section.settings.card_image_height }}px;
+    --section-bg: {{ section.settings.background_color }};
+    --text-color: {{ section.settings.text_color }};
+    --eyebrow-color: {{ section.settings.eyebrow_color }};
+    --cta-color: {{ section.settings.cta_color }};
+  }
+
+  #{{ section_id }}.chapter-collection-grid {
+    padding-top: var(--section-padding-top);
+    padding-bottom: var(--section-padding-bottom);
+    background: var(--section-bg);
+    color: var(--text-color);
+  }
+
+  #{{ section_id }} .chapter-collection-grid__inner {
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  #{{ section_id }} .chapter-collection-grid__layout {
+    display: grid;
+    grid-template-columns: minmax(0, var(--left-column-width)) minmax(0, var(--right-column-width));
+    grid-template-areas:
+      "left header"
+      "left right";
+    gap: var(--section-gap);
+    align-items: start;
+  }
+
+  #{{ section_id }} .chapter-collection-grid__header {
+    grid-area: header;
+    text-align: center;
+    max-width: var(--content-max-width);
+    margin-inline: auto;
+     padding: 36px 16px 0px;
+  }
+
+  #{{ section_id }} .chapter-collection-grid__left {
+    grid-area: left;
+    display: flex;
+    min-width: 0;
+  }
+
+  #{{ section_id }} .chapter-collection-grid__right {
+    grid-area: right;
+    min-width: 0;
+    padding: 0px 70px;
+  }
+
+  #{{ section_id }} .chapter-collection-grid__big-media,
+  #{{ section_id }} .chapter-collection-grid__big-placeholder {
+    width: 100%;
+    min-height: var(--big-image-min-height);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: transparent;
+  }
+
+  #{{ section_id }} .chapter-collection-grid__big-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    object-position: center center;
+  }
+
+  #{{ section_id }} .chapter-collection-grid__eyebrow {
+    margin: 0 0 8px;
+    color: var(--eyebrow-color);
+    font-size: 18px;
+    line-height: 1.4;
+    font-family: 'GaramondMTPro';
+  }
+
+  #{{ section_id }} .chapter-collection-grid__heading {
+    margin: 0;
+    color: var(--text-color);
+    font-size: clamp(28px, 2.2vw, 30px);
+    line-height: 1.15;
+    font-weight: 500;
+   font-family: 'HelveticaNeue53ExtendedNormal';
+  }
+
+  #{{ section_id }} .chapter-collection-grid__cta {
+    margin-top: 14px;
+    display: inline-block;
+    color: var(--cta-color);
+    text-decoration: underline;
+    text-underline-offset: 10px;
+    font-size: 15px;
+    line-height: 1.4;
+    font-family: 'HelveticaNeue53ExtendedNormal';
+  }
+
+  #{{ section_id }} .chapter-collection-grid__cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--card-gap);
+
+  }
+
+  #{{ section_id }} .chapter-collection-grid__card {
+    min-width: 0;
+    position: relative;
+  }
+
+  #{{ section_id }} .chapter-collection-grid__card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  #{{ section_id }} .chapter-collection-grid__card-media,
+  #{{ section_id }} .chapter-collection-grid__card-placeholder {
+    width: 100%;
+    {% comment %} height: var(--card-image-height); {% endcomment %}
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: transparent;
+  }
+
+  #{{ section_id }} .chapter-collection-grid__card-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    object-position: center center;
+  }
+
+  #{{ section_id }} .chapter-collection-grid__card-title-wrap {
+    text-align: center;
+    padding-top: 12px;
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+  }
+
+  #{{ section_id }} .chapter-collection-grid__card-title {
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--text-color);
+    text-decoration: underline;
+    text-underline-offset: 7px;
+     font-family: 'HelveticaNeue53ExtendedNormal';
+
+  }
+
+  #{{ section_id }} .placeholder-svg {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    background: rgba(0, 0, 0, 0.04);
+  }
+
+  html[dir="rtl"] #{{ section_id }} .chapter-collection-grid__layout,
+  [dir="rtl"] #{{ section_id }} .chapter-collection-grid__layout {
+    direction: ltr;
+  }
+
+  html[dir="rtl"] #{{ section_id }} .chapter-collection-grid__header,
+  html[dir="rtl"] #{{ section_id }} .chapter-collection-grid__card-title-wrap,
+  [dir="rtl"] #{{ section_id }} .chapter-collection-grid__header,
+  [dir="rtl"] #{{ section_id }} .chapter-collection-grid__card-title-wrap {
+    direction: rtl;
+    text-align: center;
+  }
+
+  @media screen and (max-width: 989px) {
+    #{{ section_id }} {
+      --section-gap: {{ section.settings.mobile_gap }}px;
+      --card-gap: {{ section.settings.mobile_card_gap }}px;
+    }
+
+    #{{ section_id }} .chapter-collection-grid__inner {
+      padding-left: {{ section.settings.mobile_side_padding }}px;
+      padding-right: {{ section.settings.mobile_side_padding }}px;
+    }
+
+    #{{ section_id }} .chapter-collection-grid__layout {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "header"
+        "left"
+        "right";
+      gap: var(--section-gap);
+    }
+
+    #{{ section_id }} .chapter-collection-grid__header {
+     padding: 15px 10px 15px;
+      max-width: 100%;
+    }
+
+    #{{ section_id }} .chapter-collection-grid__heading {
+      font-size: clamp(24px, 6vw, 34px);
+    }
+
+    #{{ section_id }} .chapter-collection-grid__big-media,
+    #{{ section_id }} .chapter-collection-grid__big-placeholder {
+      min-height: {{ section.settings.big_image_min_height_mobile }}px;
+    }
+
+    #{{ section_id }} .chapter-collection-grid__card-media,
+    #{{ section_id }} .chapter-collection-grid__card-placeholder {
+    height: 100%;
+      {% comment %} height: {{ section.settings.card_image_height_mobile }}px; {% endcomment %}
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+      #{{ section_id }} .chapter-collection-grid__card-title-wrap {bottom: 6px;}
+
+    #{{ section_id }} .chapter-collection-grid__card-title {
+      font-size: 11px;
+    }
+
+     #{{ section_id }} .chapter-collection-grid__right {
+    padding: 0px 0px;
+  }
+
+  }
+</style>
+
+{% if request.locale.iso_code == 'ar' %}
+    <style>
+p.chapter-collection-grid__eyebrow {
+    font-family: unset !important;
+}
+</style>
+{% else %}
+    
+{% endif %}
+
+{% schema %}
+{
+  "name": "Chapter collection grid",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "big_image",
+      "label": "Left big image (desktop/tablet)"
+    },
+    {
+      "type": "image_picker",
+      "id": "big_image_mobile",
+      "label": "Left big image (mobile optional)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Chapter One"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A bag to carry into your next chapter."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA label",
+      "default": "Shop the Collection"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA link"
+    },
+    {
+      "type": "range",
+      "id": "left_column_width",
+      "label": "Desktop left image width (%)",
+      "min": 40,
+      "max": 60,
+      "step": 1,
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "label": "Text area max width",
+      "min": 260,
+      "max": 700,
+      "step": 10,
+      "default": 430
+    },
+    {
+      "type": "range",
+      "id": "desktop_gap",
+      "label": "Desktop column gap",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "Desktop card gap",
+      "min": 0,
+      "max": 40,
+      "step": 4,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "mobile_gap",
+      "label": "Mobile section gap",
+      "min": 0,
+      "max": 40,
+      "step": 4,
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "mobile_card_gap",
+      "label": "Mobile card gap",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "mobile_side_padding",
+      "label": "Mobile side padding",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "big_image_min_height",
+      "label": "Big image min height (desktop)",
+      "min": 300,
+      "max": 1000,
+      "step": 20,
+      "default": 760
+    },
+    {
+      "type": "range",
+      "id": "big_image_min_height_mobile",
+      "label": "Big image min height (mobile)",
+      "min": 220,
+      "max": 800,
+      "step": 20,
+      "default": 360
+    },
+    {
+      "type": "range",
+      "id": "card_image_height",
+      "label": "Card image height (desktop)",
+      "min": 160,
+      "max": 500,
+      "step": 10,
+      "default": 280
+    },
+    {
+      "type": "range",
+      "id": "card_image_height_mobile",
+      "label": "Card image height (mobile)",
+      "min": 120,
+      "max": 360,
+      "step": 10,
+      "default": 200
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow color",
+      "default": "#4a4a4a"
+    },
+    {
+      "type": "color",
+      "id": "cta_color",
+      "label": "CTA color",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Collection card",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card image"
+        },
+        
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card title",
+          "default": "Shop category"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Card link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Chapter collection grid",
+      "blocks": [
+        { "type": "card" },
+        { "type": "card" },
+        { "type": "card" },
+        { "type": "card" }
+      ]
+    }
+  ]
+}
+{% endschema %}

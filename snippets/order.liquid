@@ -1,0 +1,18 @@
+    <div class="tab-content" id="orders" style="display:none;">
+      <!--orders content (keeping existing)-->
+      <h2>My Orders</h2>
+            {% if customer.orders_count > 0 %}
+        <ul class="order-history">
+          {% for order in customer.orders %}
+            <li>
+              <a href="{{ order.status_url }}">
+                Order #{{ order.name }} - {{ order.total_price | money }}
+              </a> 
+              <span>{{ order.created_at | date: "%B %d, %Y" }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>There are no orders associated with your account at this time. Your order history is saved for 2 years after an order is placed. If you have any questions about your order, please contact us below.</p>
+      {% endif %}
+    </div>

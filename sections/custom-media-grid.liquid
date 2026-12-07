@@ -1,0 +1,94 @@
+{% schema %}
+{
+  "name": "Custom Media Grid",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "media_item",
+      "name": "Media Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+       {
+          "type": "text",
+          "id": "video",
+          "label": "MP4 Video URL (Optional)"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_video",
+          "label": "This block is a video?",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Custom Media Grid",
+      "blocks": [
+        {
+          "type": "media_item"
+        },
+        {
+          "type": "media_item"
+        },
+        {
+          "type": "media_item"
+        },
+        {
+          "type": "media_item"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+{% stylesheet %}
+.custom-media-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media screen and (max-width: 768px) {
+  .custom-media-grid {
+    /* grid-template-columns: 1fr; */
+  }
+}
+.custom-media-grid .media-block img,
+.custom-media-grid .media-block video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+{% endstylesheet %}
+
+<div class="custom-media-grid">
+  {% for block in section.blocks %}
+    <div class="media-block">
+      {% if block.settings.is_video %}
+        <video
+          src="{{ block.settings.video }}"
+          autoplay
+          loop
+          muted
+          playsinline
+        ></video>
+      {% elsif block.settings.image %}
+        <a href="{{ block.settings.link }}">
+          <img src="{{ block.settings.image | img_url: 'master' }}" alt="Media Image">
+        </a>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>

@@ -1,0 +1,155 @@
+{% comment %}
+  Section: Main image + 2x2 product/media grid — with position toggle, links, fallbacks, background color, and section ID class
+{% endcomment %}
+<section class="site-layout-container site-layout--{{ section.settings.image_position }} site-layout-{{ section.id }}" style="background-color: {{ section.settings.background_color }};">
+  
+  <!-- Main Image -->
+  <div class="site-main-image">
+    {% assign main_image_url = section.settings.main_image | img_url: '720x' %}
+    {% if section.settings.main_image %}
+      {% if section.settings.main_image_link %}
+        <a href="{{ section.settings.main_image_link }}" target="_blank">
+          <img src="{{ main_image_url }}" alt="Main Visual">
+        </a>
+      {% else %}
+        <img src="{{ main_image_url }}" alt="Main Visual">
+      {% endif %}
+    {% else %}
+      <img src="https://cdn.shopify.com/s/files/1/0000/0001/t/1/assets/placeholder.png" alt="Fallback Main Image">
+    {% endif %}
+  </div>
+
+  <!-- Grid of Product Items -->
+  <div class="site-product-grid">
+    {% for block in section.blocks %}
+      <div class="site-product-item">
+        {% assign grid_image_url = block.settings.grid_image | img_url: '360x' %}
+        {% if block.settings.grid_image %}
+          {% if block.settings.grid_image_link %}
+            <a href="{{ block.settings.grid_image_link }}" target="_blank">
+              <img src="{{ grid_image_url }}" alt="{{ block.settings.alt_text }}">
+            </a>
+          {% else %}
+            <img src="{{ grid_image_url }}" alt="{{ block.settings.alt_text }}">
+          {% endif %}
+        {% else %}
+          <img src="https://cdn.shopify.com/s/files/1/0000/0001/t/1/assets/placeholder.png" alt="Fallback Product Image">
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+  .site-layout-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px;
+  }
+
+  .site-layout-container.site-layout--right {
+    flex-direction: row-reverse;
+  }
+
+  .site-layout-{{ section.id }} .site-main-image {
+    flex: 1;
+  }
+
+  .site-layout-{{ section.id }} .site-main-image img {
+    width: 100%;
+    display: block;
+  }
+
+  .site-layout-{{ section.id }} .site-product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    flex: 1;
+  }
+
+  .site-layout-{{ section.id }} .site-product-item img {
+    width: 100%;
+    border-radius: 8px;
+    display: block;
+  }
+
+  @media (max-width: 768px) {
+    .site-layout-container {
+      flex-direction: column !important;
+      align-items: center;
+    }
+
+    .site-layout-{{ section.id }} .site-product-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
+
+
+{% schema %}
+{
+  "name": "Site Product Showcase",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "main_image",
+      "label": "Main Image"
+    },
+    {
+      "type": "url",
+      "id": "main_image_link",
+      "label": "Main Image Link"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Main Image Position",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "grid_item",
+      "name": "Grid Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "grid_image",
+          "label": "Grid Image"
+        },
+        {
+          "type": "url",
+          "id": "grid_image_link",
+          "label": "Image Link"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Alt Text",
+          "default": "Product image"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Site Product Showcase",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

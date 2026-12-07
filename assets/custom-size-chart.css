@@ -1,0 +1,300 @@
+/* Custom footwear size chart (Fall FY26) */
+.coach-size-chart-trigger-wrap {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: auto;
+}
+
+.coach-size-chart-trigger {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  color: #000;
+  cursor: pointer;
+}
+
+.coach-size-chart-trigger:hover {
+  opacity: 0.7;
+}
+
+.product-form__input .form__label.coach-size-chart-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.coach-size-chart-modal[hidden] {
+  display: none !important;
+}
+
+.coach-size-chart-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.coach-size-chart-modal__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.coach-size-chart-modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: min(880px, 100%);
+  max-height: min(88vh, 680px);
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.coach-size-chart-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 18px 52px 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+  background: #fff;
+}
+
+.coach-size-chart-modal__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  text-align: center;
+  font-family: HelveticaNeueLTPro-Roman, Helvetica Neue, Helvetica, Arial, sans-serif;
+  color: #111;
+}
+
+.coach-size-chart-modal__close {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #111;
+  border-radius: 50%;
+}
+
+html[dir='rtl'] .coach-size-chart-modal__close {
+  right: auto;
+  left: 10px;
+}
+
+.coach-size-chart-modal__close:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.coach-size-chart-modal__body {
+  padding: 22px 24px 28px;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.coach-size-chart-modal__heading {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  font-family: HelveticaNeueLTPro-Roman, Helvetica Neue, Helvetica, Arial, sans-serif;
+  color: #111;
+}
+
+.coach-size-chart-modal__hint {
+  margin: 0 0 16px;
+  font-size: 12px;
+  color: #767676;
+  line-height: 1.4;
+}
+
+.coach-size-chart-modal__table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid #cfcfcf;
+  border-radius: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: #bdbdbd #f5f5f5;
+}
+
+.coach-size-chart-modal__table-wrap::-webkit-scrollbar {
+  height: 8px;
+}
+
+.coach-size-chart-modal__table-wrap::-webkit-scrollbar-track {
+  background: #f5f5f5;
+}
+
+.coach-size-chart-modal__table-wrap::-webkit-scrollbar-thumb {
+  background: #bdbdbd;
+  border-radius: 4px;
+}
+
+.coach-size-chart-modal__table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-size: 13px;
+  line-height: 1.3;
+  background: #fff;
+  font-family: HelveticaNeueLTPro-Roman, Helvetica Neue, Helvetica, Arial, sans-serif;
+  color: #222;
+}
+
+.coach-size-chart-modal__table th,
+.coach-size-chart-modal__table td {
+  border-right: 1px solid #e6e6e6;
+  border-bottom: 1px solid #e6e6e6;
+  padding: 12px 14px;
+  text-align: center;
+  white-space: nowrap;
+  min-width: 56px;
+  vertical-align: middle;
+}
+
+.coach-size-chart-modal__table tr:last-child th,
+.coach-size-chart-modal__table tr:last-child td {
+  border-bottom: 0;
+}
+
+.coach-size-chart-modal__table td:last-child {
+  border-right: 0;
+}
+
+/* Divider after first label column */
+.coach-size-chart-modal__table th:first-child,
+.coach-size-chart-modal__table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: #f7f7f7;
+  text-align: left;
+  font-weight: 700;
+  min-width: 148px;
+  padding-left: 16px;
+  padding-right: 16px;
+  color: #111;
+  border-right: 1px solid #cfcfcf;
+  box-shadow: none;
+}
+
+html[dir='rtl'] .coach-size-chart-modal__table th:first-child,
+html[dir='rtl'] .coach-size-chart-modal__table td:first-child {
+  left: auto;
+  right: 0;
+  text-align: right;
+  border-right: 1px solid #e6e6e6;
+  border-left: 1px solid #cfcfcf;
+  box-shadow: none;
+}
+
+/* Alternating rows for easier scanning */
+.coach-size-chart-modal__table tbody tr:nth-child(even) td {
+  background: #fafafa;
+}
+
+.coach-size-chart-modal__table tbody tr:nth-child(odd) td {
+  background: #fff;
+}
+
+.coach-size-chart-modal__table tbody tr:first-child td {
+  font-weight: 600;
+  background: #f3f3f3;
+}
+
+.coach-size-chart-modal__table tbody tr:hover td {
+  background: #f0f0f0;
+}
+
+.coach-size-chart-modal__table tbody tr:hover th:first-child {
+  background: #ececec;
+}
+
+body.coach-size-chart-open {
+  overflow: hidden;
+}
+
+/* Hide Kiwi sizing UI when custom chart is active */
+.coach-custom-size-chart-active #KiwiSizingChart,
+.coach-custom-size-chart-active .kiwi-sizing-container,
+.coach-custom-size-chart-active [id*='kiwi-sizing' i],
+.coach-custom-size-chart-active [class*='kiwi-sizing' i],
+.coach-custom-size-chart-active [class*='KiwiSizing'],
+.coach-custom-size-chart-active a[href*='kiwisizing'],
+.coach-custom-size-chart-active iframe[src*='kiwisizing'] {
+  display: none !important;
+}
+
+@media screen and (max-width: 749px) {
+  .coach-size-chart-modal {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .coach-size-chart-modal__dialog {
+    width: 100%;
+    max-height: 88vh;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .coach-size-chart-modal__header {
+    padding: 16px 48px 14px;
+  }
+
+  .coach-size-chart-modal__body {
+    padding: 18px 16px 24px;
+  }
+
+  .coach-size-chart-modal__heading {
+    font-size: 18px;
+  }
+
+  .coach-size-chart-modal__table th,
+  .coach-size-chart-modal__table td {
+    padding: 10px 12px;
+    font-size: 12px;
+    min-width: 48px;
+  }
+
+  .coach-size-chart-modal__table th:first-child,
+  .coach-size-chart-modal__table td:first-child {
+    min-width: 128px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}

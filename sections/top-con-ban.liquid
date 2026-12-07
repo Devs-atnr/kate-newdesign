@@ -1,0 +1,451 @@
+{%- comment -%}
+  Optimized responsive background-video hero.
+  - Display a responsive poster immediately for first paint / LCP.
+  - Only ever load the active device's MP4 rendition.
+  - Start when near the viewport, not on window.load or on first scroll.
+  - Don't autoplay for Reduced Motion or Save-Data visitors.
+  - Reuse existing images, text, positioning and links.
+{%- endcomment -%}
+{%- liquid
+  assign desktop_video = section.settings.video_desktop | default: section.settings.video_mobile
+  assign mobile_video = section.settings.video_mobile | default: section.settings.video_desktop
+
+  assign desktop_poster = section.settings.image_desktop | default: desktop_video.preview_image | default: section.settings.image_mobile
+  assign mobile_poster = section.settings.image_mobile | default: mobile_video.preview_image | default: section.settings.image_desktop
+  assign poster_image = desktop_poster | default: mobile_poster
+
+  assign desktop_limit = section.settings.desktop_video_quality | default: '720' | plus: 0
+  assign mobile_limit = section.settings.mobile_video_quality | default: '720' | plus: 0
+
+  assign desktop_source = blank
+  assign desktop_source_height = 0
+  assign desktop_fallback = blank
+  assign desktop_fallback_height = 99999
+  if desktop_video != blank
+    for video_source in desktop_video.sources
+      if video_source.format == 'mp4' or video_source.mime_type == 'video/mp4'
+        assign source_height = video_source.height | default: 99999
+        if desktop_fallback == blank or source_height < desktop_fallback_height
+          assign desktop_fallback = video_source
+          assign desktop_fallback_height = source_height
+        endif
+        if source_height <= desktop_limit and source_height > desktop_source_height
+          assign desktop_source = video_source
+          assign desktop_source_height = source_height
+        endif
+      endif
+    endfor
+  endif
+  if desktop_source == blank
+    assign desktop_source = desktop_fallback
+  endif
+
+  assign mobile_source = blank
+  assign mobile_source_height = 0
+  assign mobile_fallback = blank
+  assign mobile_fallback_height = 99999
+  if mobile_video != blank
+    for video_source in mobile_video.sources
+      if video_source.format == 'mp4' or video_source.mime_type == 'video/mp4'
+        assign source_height = video_source.height | default: 99999
+        if mobile_fallback == blank or source_height < mobile_fallback_height
+          assign mobile_fallback = video_source
+          assign mobile_fallback_height = source_height
+        endif
+        if source_height <= mobile_limit and source_height > mobile_source_height
+          assign mobile_source = video_source
+          assign mobile_source_height = source_height
+        endif
+      endif
+    endfor
+  endif
+  if mobile_source == blank
+    assign mobile_source = mobile_fallback
+  endif
+
+  assign poster_loading = 'eager'
+  assign poster_priority = 'auto'
+  if section.index > 2
+    assign poster_loading = 'lazy'
+    assign poster_priority = 'low'
+  elsif section.index == 1 or section.index == blank
+    assign poster_priority = 'high'
+  endif
+-%}
+<div class="hero-banner-{{ section.id }} banner-container" dir="auto">
+  <div class="banner-wrapper">
+    <div class="banner-media">
+      {%- if poster_image != blank -%}
+        <picture class="hero-static-picture">
+          {%- if mobile_poster != blank -%}
+            <source
+              media="(max-width: 767px)"
+              srcset="
+                {{ mobile_poster | image_url: width: 360 }} 360w,
+                {{ mobile_poster | image_url: width: 540 }} 540w,
+                {{ mobile_poster | image_url: width: 750 }} 750w,
+                {{ mobile_poster | image_url: width: 990 }} 990w"
+              sizes="100vw"
+            >
+          {%- endif -%}
+          {{
+            poster_image
+            | image_url: width: 1920
+            | image_tag:
+              class: 'hero-img',
+              loading: poster_loading,
+              fetchpriority: poster_priority,
+              widths: '360, 540, 750, 990, 1200, 1500, 1920, 2400',
+              sizes: '100vw'
+          }}
+        </picture>
+      {%- elsif desktop_video == blank and mobile_video == blank -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg hero-img' }}
+      {%- endif -%}
+
+      {%- if desktop_source != blank or mobile_source != blank -%}
+        <video
+          class="hero-video"
+          muted
+          playsinline
+          autoplay
+          loop
+          preload="none"
+          aria-hidden="true"
+          data-desktop-src="{{ desktop_source.url | default: mobile_source.url | escape }}"
+          data-mobile-src="{{ mobile_source.url | default: desktop_source.url | escape }}"
+        ></video>
+      {%- endif -%}
+    </div>
+
+    <div class="banner-content-fin">
+      <div class="content-inner">
+        {% if section.settings.text != blank %}
+          <div class="banner-text">{{ section.settings.text }}</div>
+        {% endif %}
+        {% if section.settings.button_label != blank and section.settings.button_link != blank %}
+          {%- capture banner_href -%}{% render 'localized-url', url: section.settings.button_link %}{%- endcapture -%}
+          <a href="{{ banner_href | strip }}" class="banner-cta">{{ section.settings.button_label }}</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if request.locale.iso_code == 'en' %}
+  <style>.hero-banner-{{ section.id }} .banner-text { font-family: HelveticaNeue53ExtendedNormal; }</style>
+{% else %}
+  <style>.hero-banner-{{ section.id }} .banner-text { font-family: unset !important; }</style>
+{% endif %}
+
+<style>
+  .hero-banner-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    margin: 0 0 16px;
+  }
+  .hero-banner-{{ section.id }} .banner-wrapper,
+  .hero-banner-{{ section.id }} .banner-media {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #000;
+  }
+  .hero-banner-{{ section.id }} .banner-media {
+    min-height: {{ section.settings.desktop_min_height }}px;
+  }
+  .hero-banner-{{ section.id }} .hero-static-picture {
+    display: block;
+    position: relative;
+    width: 100%;
+    z-index: 0;
+  }
+  .hero-banner-{{ section.id }} .hero-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    min-height: {{ section.settings.desktop_min_height }}px;
+    max-height: {{ section.settings.desktop_max_height }}px;
+  }
+  .hero-banner-{{ section.id }} .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    opacity: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .hero-banner-{{ section.id }}.is-playing .hero-video {
+    opacity: 1;
+  }
+  {%- liquid
+    assign desk_h = section.settings.desktop_horizontal | default: 'left'
+    assign desk_v = section.settings.desktop_vertical | default: 'top'
+    assign desk_align = section.settings.desktop_text_align | default: 'left'
+    assign mob_h = section.settings.mobile_horizontal | default: 'left'
+    assign mob_v = section.settings.mobile_vertical | default: 'bottom'
+    assign mob_align = section.settings.mobile_text_align | default: 'left'
+    if request.locale.iso_code == 'ar'
+      if desk_h == 'left'
+        assign desk_h = 'right'
+      elsif desk_h == 'right'
+        assign desk_h = 'left'
+      endif
+      if desk_align == 'left'
+        assign desk_align = 'right'
+      elsif desk_align == 'right'
+        assign desk_align = 'left'
+      endif
+      if mob_h == 'left'
+        assign mob_h = 'right'
+      elsif mob_h == 'right'
+        assign mob_h = 'left'
+      endif
+      if mob_align == 'left'
+        assign mob_align = 'right'
+      elsif mob_align == 'right'
+        assign mob_align = 'left'
+      endif
+    endif
+  -%}
+  .hero-banner-{{ section.id }} .banner-content-fin {
+    position: absolute;
+    z-index: 2;
+    box-sizing: border-box;
+    width: {{ section.settings.desktop_content_width | default: 40 }}%;
+    padding: 20px;
+    text-align: {{ desk_align }};
+    left: {% case desk_h %}{% when 'left' %}{{ section.settings.desktop_offset_x | default: 12 }}px{% when 'right' %}auto{% else %}50%{% endcase %};
+    right: {% if desk_h == 'right' %}{{ section.settings.desktop_offset_x | default: 12 }}px{% else %}auto{% endif %};
+    top: {% case desk_v %}{% when 'top' %}{{ section.settings.desktop_offset_y | default: 12 }}px{% when 'bottom' %}auto{% else %}50%{% endcase %};
+    bottom: {% if desk_v == 'bottom' %}{{ section.settings.desktop_offset_y | default: 12 }}px{% else %}auto{% endif %};
+    transform: translate({% if desk_h == 'center' %}-50%{% else %}0{% endif %}, {% if desk_v == 'middle' %}-50%{% else %}0{% endif %});
+  }
+  .hero-banner-{{ section.id }} .banner-text {
+    color: #fff;
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    max-width: 520px;
+  }
+  .hero-banner-{{ section.id }} .banner-text p { margin: 0; }
+  .hero-banner-{{ section.id }} .banner-cta {
+    font-size: 13px;
+    line-height: 23px;
+    font-family: 'HelveticaNeue53ExtendedNormal';
+    color: #fff !important;
+    display: inline-block;
+    border-bottom: 1px solid currentColor;
+    text-decoration: none;
+  }
+  @media (max-width: 767px) {
+    .hero-banner-{{ section.id }} { margin-bottom: 15px; }
+    .hero-banner-{{ section.id }} .banner-media {
+      min-height: {{ section.settings.mobile_min_height }}px;
+    }
+    .hero-banner-{{ section.id }} .hero-img {
+      min-height: {{ section.settings.mobile_min_height }}px;
+      max-height: {{ section.settings.mobile_max_height }}px;
+    }
+    .hero-banner-{{ section.id }} .banner-content-fin {
+      width: {{ section.settings.mobile_content_width | default: 100 }}%;
+      padding: 20px;
+      text-align: {{ mob_align }};
+      left: {% case mob_h %}{% when 'left' %}{{ section.settings.mobile_offset_x | default: 0 }}px{% when 'right' %}auto{% else %}50%{% endcase %};
+      right: {% if mob_h == 'right' %}{{ section.settings.mobile_offset_x | default: 0 }}px{% else %}auto{% endif %};
+      top: {% case mob_v %}{% when 'top' %}{{ section.settings.mobile_offset_y | default: 8 }}px{% when 'bottom' %}auto{% else %}50%{% endcase %};
+      bottom: {% if mob_v == 'bottom' %}{{ section.settings.mobile_offset_y | default: 8 }}px{% else %}auto{% endif %};
+      transform: translate({% if mob_h == 'center' %}-50%{% else %}0{% endif %}, {% if mob_v == 'middle' %}-50%{% else %}0{% endif %});
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    var root = document.querySelector('.hero-banner-{{ section.id }}');
+    if (!root || root.dataset.heroVideoInitialized === '1') return;
+    root.dataset.heroVideoInitialized = '1';
+
+    var video = root.querySelector('.hero-video');
+    if (!video) return;
+
+    var mobileQuery = window.matchMedia('(max-width: 767px)');
+    var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    var saveData = !!(connection && connection.saveData);
+    var isNearViewport = false;
+    var waitingForPoster = false;
+
+    function selectedVideoUrl() {
+      return video.getAttribute(mobileQuery.matches ? 'data-mobile-src' : 'data-desktop-src');
+    }
+
+    function stopVideo() {
+      video.pause();
+    }
+
+    function loadAndPlay() {
+      if (!isNearViewport || document.hidden || motionQuery.matches || saveData) return;
+
+      var url = selectedVideoUrl();
+      if (!url) return;
+
+      // Set only ONE source: the video for the current screen size.
+      if (video.dataset.currentVideoUrl !== url) {
+        stopVideo();
+        root.classList.remove('is-playing');
+        video.preload = 'auto';
+        video.src = url;
+        video.dataset.currentVideoUrl = url;
+        video.load();
+      }
+
+      var playRequest = video.play();
+      if (playRequest && typeof playRequest.catch === 'function') {
+        playRequest.catch(function () {
+          // Autoplay may be restricted: keep the poster visible.
+          root.classList.remove('is-playing');
+        });
+      }
+    }
+
+    function afterPosterLoads() {
+      waitingForPoster = false;
+      var image = root.querySelector('.hero-img');
+      if (image) {
+        image.removeEventListener('load', afterPosterLoads);
+        image.removeEventListener('error', afterPosterLoads);
+      }
+      loadAndPlay();
+    }
+
+    function prepareVideo() {
+      if (!isNearViewport || motionQuery.matches || saveData) return;
+
+      // Prioritize the visible poster and avoid making it compete with video bytes.
+      var poster = root.querySelector('.hero-img');
+      if (poster && !poster.complete) {
+        if (!waitingForPoster) {
+          waitingForPoster = true;
+          poster.addEventListener('load', afterPosterLoads);
+          poster.addEventListener('error', afterPosterLoads);
+        }
+        return;
+      }
+      loadAndPlay();
+    }
+
+    video.addEventListener('playing', function () {
+      root.classList.add('is-playing');
+    });
+    video.addEventListener('error', function () {
+      root.classList.remove('is-playing');
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stopVideo();
+      else prepareVideo();
+    });
+
+    function onScreenChange() {
+      prepareVideo();
+    }
+    if (mobileQuery.addEventListener) {
+      mobileQuery.addEventListener('change', onScreenChange);
+      motionQuery.addEventListener('change', function () {
+        if (motionQuery.matches) {
+          stopVideo();
+          root.classList.remove('is-playing');
+        } else {
+          prepareVideo();
+        }
+      });
+    } else if (mobileQuery.addListener) {
+      mobileQuery.addListener(onScreenChange);
+    }
+
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        isNearViewport = entries[0].isIntersecting;
+        if (isNearViewport) prepareVideo();
+        else stopVideo();
+      }, { rootMargin: '200px 0px', threshold: 0 });
+      observer.observe(root);
+    } else {
+      isNearViewport = true;
+      prepareVideo();
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Custom Hero Banner 2",
+  "settings": [
+    { "type": "video", "id": "video_desktop", "label": "Desktop Background Video" },
+    { "type": "video", "id": "video_mobile", "label": "Mobile Background Video" },
+    { "type": "image_picker", "id": "image_desktop", "label": "Desktop Background Image" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile Background Image" },
+    { "type": "header", "content": "Video optimization" },
+    { "type": "select", "id": "desktop_video_quality", "label": "Desktop maximum video resolution", "default": "720", "options": [
+      { "value": "480", "label": "480p - fastest" },
+      { "value": "720", "label": "720p - balanced" },
+      { "value": "1080", "label": "1080p - highest quality" }
+    ] },
+    { "type": "select", "id": "mobile_video_quality", "label": "Mobile maximum video resolution", "default": "720", "options": [
+      { "value": "480", "label": "480p - fastest" },
+      { "value": "720", "label": "720p - balanced" }
+    ] },
+    { "type": "range", "id": "desktop_min_height", "label": "Desktop Minimum Height", "min": 300, "max": 900, "step": 20, "unit": "px", "default": 500 },
+    { "type": "range", "id": "desktop_max_height", "label": "Desktop Maximum Height", "min": 400, "max": 1200, "step": 20, "unit": "px", "default": 760 },
+    { "type": "range", "id": "mobile_min_height", "label": "Mobile Minimum Height", "min": 300, "max": 900, "step": 20, "unit": "px", "default": 520 },
+    { "type": "range", "id": "mobile_max_height", "label": "Mobile Maximum Height", "min": 400, "max": 1000, "step": 20, "unit": "px", "default": 720 },
+    { "type": "richtext", "id": "text", "label": "Banner Text", "default": "<p>Wear your Tabby with a story worth sharing...</p>" },
+    { "type": "text", "id": "button_label", "label": "Button Label", "default": "Discover The Campaign" },
+    { "type": "url", "id": "button_link", "label": "Button Link" },
+    { "type": "header", "content": "Desktop content placement" },
+    { "type": "range", "id": "desktop_content_width", "label": "Content width", "min": 20, "max": 100, "step": 1, "unit": "%", "default": 40 },
+    { "type": "select", "id": "desktop_horizontal", "label": "Horizontal", "default": "left", "options": [
+      { "value": "left", "label": "Left" },
+      { "value": "center", "label": "Center" },
+      { "value": "right", "label": "Right" }
+    ] },
+    { "type": "select", "id": "desktop_vertical", "label": "Vertical", "default": "top", "options": [
+      { "value": "top", "label": "Top" },
+      { "value": "middle", "label": "Middle" },
+      { "value": "bottom", "label": "Bottom" }
+    ] },
+    { "type": "select", "id": "desktop_text_align", "label": "Text align", "default": "left", "options": [
+      { "value": "left", "label": "Left" },
+      { "value": "center", "label": "Center" },
+      { "value": "right", "label": "Right" }
+    ] },
+    { "type": "range", "id": "desktop_offset_x", "label": "Horizontal offset", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 12 },
+    { "type": "range", "id": "desktop_offset_y", "label": "Vertical offset", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 12 },
+    { "type": "header", "content": "Mobile content placement" },
+    { "type": "range", "id": "mobile_content_width", "label": "Content width", "min": 20, "max": 100, "step": 1, "unit": "%", "default": 100 },
+    { "type": "select", "id": "mobile_horizontal", "label": "Horizontal", "default": "left", "options": [
+      { "value": "left", "label": "Left" },
+      { "value": "center", "label": "Center" },
+      { "value": "right", "label": "Right" }
+    ] },
+    { "type": "select", "id": "mobile_vertical", "label": "Vertical", "default": "bottom", "options": [
+      { "value": "top", "label": "Top" },
+      { "value": "middle", "label": "Middle" },
+      { "value": "bottom", "label": "Bottom" }
+    ] },
+    { "type": "select", "id": "mobile_text_align", "label": "Text align", "default": "left", "options": [
+      { "value": "left", "label": "Left" },
+      { "value": "center", "label": "Center" },
+      { "value": "right", "label": "Right" }
+    ] },
+    { "type": "range", "id": "mobile_offset_x", "label": "Horizontal offset", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 0 },
+    { "type": "range", "id": "mobile_offset_y", "label": "Vertical offset", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 8 }
+  ],
+  "presets": [{ "name": "Custom Hero Banner 2" }]
+}
+{% endschema %}

@@ -1,0 +1,8 @@
+{% comment %}
+  Queues a theme JS file to load only after window "load" (full page load).
+  Usage:
+    {% render 'script-after-load', src: 'global.js' %}
+{% endcomment %}
+{%- if src != blank -%}
+  <script type="text/deferred-theme-js" data-src="{{ src | asset_url }}"></script>
+{%- endif -%}

@@ -1,0 +1,9 @@
+{%- comment -%}
+  Locale-aware wishlist page URL (Langify /ar prefix + Shopify locale).
+  Usage: href="{% render 'wishlist-url' %}"
+{%- endcomment -%}
+{%- if request.locale.iso_code == 'ar' or request.path contains '/ar/' or request.path == '/ar' -%}
+/ar/pages/wishlist
+{%- else -%}
+{{ routes.root_url | append: 'pages/wishlist' | replace: '//pages', '/pages' }}
+{%- endif -%}

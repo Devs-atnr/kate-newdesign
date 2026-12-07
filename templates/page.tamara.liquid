@@ -1,0 +1,1142 @@
+
+{% liquid
+  assign tamara_ar = false
+  unless request.locale.iso_code == 'en'
+    assign tamara_ar = true
+  endunless
+%}
+
+<!-- Load Arabic Font -->
+<link
+  rel="preconnect"
+  href="https://fonts.googleapis.com"
+>
+<link
+  rel="preconnect"
+  href="https://fonts.gstatic.com"
+  crossorigin
+>
+<link
+  href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap"
+  rel="stylesheet"
+>
+
+<section
+  class="sultan-tamara-full"
+  {% if tamara_ar %}
+    lang="ar"
+    dir="rtl"
+  {% else %}
+    lang="en"
+    dir="ltr"
+  {% endif %}
+>
+
+  {% if tamara_ar %}
+
+    <!-- ARABIC VERSION -->
+
+    <h1 class="tamara-main-title">
+      اشترِ الآن وادفع لاحقاً مع تمارا
+    </h1>
+
+    <div class="tamara-hero">
+      <h2>تمارا.. طريقة دفع تحبها</h2>
+      <p>
+        قسّم قيمة مشترياتك على 4 دفعات،
+        بدون رسوم تأخير، وبما يتوافق مع
+        أحكام الشريعة الإسلامية.
+      </p>
+    </div>
+
+    <div class="tamara-section">
+      <h2>قسّم مشترياتك على دفعات</h2>
+      <p>
+        اختر تمارا عند الدفع في متاجرك المفضلة.
+        سدّد الدفعة الأولى الآن، والباقي حسب
+        جدول دفعاتك.
+      </p>
+    </div>
+
+    <div class="tamara-section">
+
+      <h2>ليش تختار تمارا؟</h2>
+
+      <div class="tamara-benefit">
+        <span class="tamara-check">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12l5 5L20 7"/>
+          </svg>
+        </span>
+
+        <div class="tamara-benefit-content">
+          <h3>تسجيل سريع وسهل</h3>
+          <p>
+            بدون إجراءات طويلة؛ تحتاج رقم جوالك
+            والهوية أو الإقامة، ويمكن إتمام
+            التسجيل بسرعة.
+          </p>
+        </div>
+      </div>
+
+      <div class="tamara-benefit">
+        <span class="tamara-check">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12l5 5L20 7"/>
+          </svg>
+        </span>
+
+        <div class="tamara-benefit-content">
+          <h3>
+            بدون رسوم تأخير ومتوافقة مع الشريعة
+          </h3>
+          <p>
+            خدمات تمارا متوافقة مع الشريعة
+            الإسلامية ولا تتضمن رسوم تأخير.
+          </p>
+        </div>
+      </div>
+
+      <div class="tamara-benefit">
+        <span class="tamara-check">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12l5 5L20 7"/>
+          </svg>
+        </span>
+
+        <div class="tamara-benefit-content">
+          <h3>سهولة الاسترجاع والاسترداد</h3>
+          <p>
+            تتم معالجة المرتجعات والمبالغ
+            المستردة بناءً على سياسة المتجر.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tamara-section">
+
+      <h2>كيف تستخدم تمارا؟</h2>
+
+      <div class="tamara-steps">
+
+        <div class="tamara-step">
+          <span class="tamara-number">1</span>
+          <h3>اختر تمارا عند الدفع</h3>
+          <p>
+            تسوّق واختر تقسيم المبلغ باستخدام تمارا.
+          </p>
+        </div>
+
+        <div class="tamara-step">
+          <span class="tamara-number">2</span>
+          <h3>سدّد الدفعة الأولى</h3>
+          <p>
+            أدخل رقم جوالك، وأكمل التحقق من
+            الهوية إذا طُلب منك، ثم سدّد.
+          </p>
+        </div>
+
+        <div class="tamara-step">
+          <span class="tamara-number">3</span>
+          <h3>استمتع بمشترياتك</h3>
+          <p>
+            تابع بقية الدفعات والمتاجر والعروض
+            من تطبيق تمارا.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="tamara-section tamara-app">
+      <h2>تابع دفعاتك أول بأول</h2>
+      <p>
+        يتيح لك التطبيق متابعة مواعيد السداد
+        والتذكيرات والعروض الحصرية.
+      </p>
+    </div>
+
+    <!-- ARABIC FAQ -->
+
+    <div class="tamara-section tamara-faq">
+
+      <h2>أسئلة ممكن تجي ببالك</h2>
+
+      <details>
+        <summary>
+          إيش أحتاج للدفع باستخدام تمارا؟
+        </summary>
+
+        <div class="tamara-answer">
+          <p>
+            عمرك فوق 18 سنة، رقم جوال قابل للتحقق،
+            هوية أو إقامة سارية، وبطاقة دفع مقبولة
+            في السعودية أو الإمارات أو الكويت.
+            توفر تمارا قد يختلف حسب المتجر.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          متى راح أستلم طلبي؟
+        </summary>
+
+        <div class="tamara-answer">
+          <p>
+            يُسلّم الطلب وفق موعد المتجر،
+            وتستمر الدفعات حسب خطتك.
+            للاستفسارات المتعلقة بالدفع تواصل
+            مع خدمة عملاء تمارا.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          ماذا لو أردت إرجاع أو إلغاء طلبي؟
+        </summary>
+
+        <div class="tamara-answer">
+          <p>
+            قدّم طلب الإرجاع للمتجر وفق سياسته.
+            بعد إبلاغ تمارا، يتم تحديث الدفعات
+            وإعادة أي مبالغ مستحقة.
+          </p>
+
+          <a
+            href="https://support.tamara.co/"
+            target="_blank"
+            rel="noopener"
+          >
+            مركز مساعدة تمارا
+          </a>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          لماذا تم رفض طلبي؟
+        </summary>
+
+        <div class="tamara-answer">
+
+          <p>من الأسباب المحتملة:</p>
+
+          <ol>
+            <li>
+              البطاقة لا تدعم الشراء الإلكتروني.
+            </li>
+            <li>
+              التزامات مالية أو سجل لدى
+              جهات المعلومات الائتمانية.
+            </li>
+            <li>
+              دفعات متأخرة لدى تمارا.
+            </li>
+            <li>
+              تقييم المخاطر لقيمة الطلب.
+            </li>
+            <li>
+              تجاوز حد الشراء المسموح.
+            </li>
+          </ol>
+
+          <p>
+            إذا لم ينطبق أي سبب، جرّب بطاقة أخرى.
+          </p>
+
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          كيف أدفع باستخدام تمارا؟
+        </summary>
+
+        <div class="tamara-answer">
+          <p>
+            اختر تمارا عند الدفع إلكترونياً.
+            داخل المتجر، أخبر الكاشير واتبع التعليمات.
+          </p>
+        </div>
+      </details>
+
+    </div>
+
+    <!-- ARABIC SUPPORT -->
+
+    <div class="tamara-section tamara-support">
+
+      <h2>تحتاج مساعدة؟ حاضرين لخدمتك!</h2>
+
+      <p>
+        تواصل عبر التطبيق أو قنوات الدعم
+        يومياً من 9 صباحاً حتى منتصف الليل
+        بتوقيت السعودية.
+      </p>
+
+      <div class="tamara-socials">
+
+        <a
+          href="https://support.tamara.co/"
+          target="_blank"
+          rel="noopener"
+        >
+          مركز المساعدة
+        </a>
+
+        <a
+          href="https://twitter.com/usetamara"
+          target="_blank"
+          rel="noopener"
+        >
+          X: @usetamara
+        </a>
+
+        <a
+          href="https://www.instagram.com/usetamara/"
+          target="_blank"
+          rel="noopener"
+        >
+          Instagram: @usetamara
+        </a>
+
+      </div>
+
+    </div>
+
+  {% else %}
+
+    <!-- ENGLISH VERSION -->
+
+    <h1 class="tamara-main-title">
+      Buy Now &amp; Pay Later with Tamara.
+    </h1>
+
+    <div class="tamara-hero">
+      <h2>Your favorite way to pay</h2>
+      <p>
+        Divide purchases into four installments
+        with no late charges and Sharia-compliant terms.
+      </p>
+    </div>
+
+    <div class="tamara-section">
+      <h2>Split your payments</h2>
+      <p>
+        Choose Tamara at participating stores.
+        Pay the first portion at checkout and the
+        remainder according to your payment schedule.
+      </p>
+    </div>
+
+    <div class="tamara-section">
+
+      <h2>Why choose Tamara?</h2>
+
+      <div class="tamara-benefit">
+        <span class="tamara-check">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12l5 5L20 7"/>
+          </svg>
+        </span>
+
+        <div class="tamara-benefit-content">
+          <h3>Quick, straightforward registration</h3>
+          <p>
+            Sign up using your mobile number and ID,
+            without lengthy approval paperwork.
+          </p>
+        </div>
+      </div>
+
+      <div class="tamara-benefit">
+        <span class="tamara-check">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12l5 5L20 7"/>
+          </svg>
+        </span>
+
+        <div class="tamara-benefit-content">
+          <h3>No late fees and Sharia compliant</h3>
+          <p>
+            Tamara's payment service follows Sharia
+            principles without late-payment charges.
+          </p>
+        </div>
+      </div>
+
+      <div class="tamara-benefit">
+        <span class="tamara-check">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12l5 5L20 7"/>
+          </svg>
+        </span>
+
+        <div class="tamara-benefit-content">
+          <h3>Convenient returns and refunds</h3>
+          <p>
+            Refunds and returns are handled through
+            the retailer's applicable policies.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tamara-section">
+
+      <h2>How does Tamara work?</h2>
+
+      <div class="tamara-steps">
+
+        <div class="tamara-step">
+          <span class="tamara-number">1</span>
+          <h3>Select Tamara</h3>
+          <p>
+            Choose Tamara when checking out
+            at a participating store.
+          </p>
+        </div>
+
+        <div class="tamara-step">
+          <span class="tamara-number">2</span>
+          <h3>Pay the first installment</h3>
+          <p>
+            Enter your mobile number, complete ID
+            verification if required, and pay.
+          </p>
+        </div>
+
+        <div class="tamara-step">
+          <span class="tamara-number">3</span>
+          <h3>Enjoy your purchase</h3>
+          <p>
+            Track upcoming payments and discover
+            stores or offers through the app.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="tamara-section tamara-app">
+      <h2>Stay on top of payments</h2>
+      <p>
+        The Tamara app provides payment reminders,
+        your installment schedule, and special offers.
+      </p>
+    </div>
+
+    <!-- ENGLISH FAQ -->
+
+    <div class="tamara-section tamara-faq">
+
+      <h2>Frequently asked questions</h2>
+
+      <details>
+        <summary>
+          Who can pay using Tamara?
+        </summary>
+
+        <div class="tamara-answer">
+          <p>
+            Customers aged over 18 need a verifiable
+            phone number, valid ID, and eligible payment
+            card in Saudi Arabia, UAE, or Kuwait.
+            Availability depends on the retailer.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          When will my order arrive?
+        </summary>
+
+        <div class="tamara-answer">
+          <p>
+            Delivery follows the store's normal timeline.
+            Installments follow your payment plan.
+            Contact Tamara support for payment concerns.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          What if I return or cancel an order?
+        </summary>
+
+        <div class="tamara-answer">
+          <p>
+            Request it through the retailer under its
+            return policy. Once Tamara receives confirmation,
+            the payment schedule adjusts and applicable
+            refunds are processed.
+          </p>
+
+          <a
+            href="https://support.tamara.co/"
+            target="_blank"
+            rel="noopener"
+          >
+            Visit Tamara Help Center
+          </a>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          Why might my purchase be declined?
+        </summary>
+
+        <div class="tamara-answer">
+
+          <p>Possible reasons include:</p>
+
+          <ol>
+            <li>
+              An ineligible card for online shopping.
+            </li>
+            <li>
+              Bank, telecom, or credit-bureau
+              obligations or flags.
+            </li>
+            <li>
+              Overdue Tamara installments.
+            </li>
+            <li>
+              Order value triggering risk checks.
+            </li>
+            <li>
+              Exceeding the permitted purchase limit.
+            </li>
+          </ol>
+
+          <p>
+            Consider another card if none of these applies.
+          </p>
+
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          How can I pay with Tamara?
+        </summary>
+
+        <div class="tamara-answer">
+          <p>
+            Select Tamara during online checkout.
+            In physical stores, ask the cashier
+            and follow the provided instructions.
+          </p>
+        </div>
+      </details>
+
+    </div>
+
+    <!-- ENGLISH SUPPORT -->
+
+    <div class="tamara-section tamara-support">
+
+      <h2>Need additional help?</h2>
+
+      <p>
+        Reach Tamara through the app or support
+        channels daily, 9 AM–midnight Saudi time.
+      </p>
+
+      <div class="tamara-socials">
+
+        <a
+          href="https://support.tamara.co/"
+          target="_blank"
+          rel="noopener"
+        >
+          Help Center &amp; FAQs
+        </a>
+
+        <a
+          href="https://twitter.com/usetamaraen?s=21"
+          target="_blank"
+          rel="noopener"
+        >
+          X: @usetamaraen
+        </a>
+
+        <a
+          href="https://www.instagram.com/usetamaraen/"
+          target="_blank"
+          rel="noopener"
+        >
+          Instagram: @usetamaraen
+        </a>
+
+      </div>
+
+    </div>
+
+  {% endif %}
+
+</section>
+
+<style>
+
+/* ====================================
+   MAIN CONTAINER
+==================================== */
+
+.sultan-tamara-full {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 24px 60px;
+
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+
+  box-sizing: border-box;
+  color: #111;
+  background: #fff;
+
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
+}
+
+.sultan-tamara-full *,
+.sultan-tamara-full *::before,
+.sultan-tamara-full *::after {
+  box-sizing: border-box;
+}
+
+/* ====================================
+   ARABIC FONT
+   NOTO KUFI ARABIC
+==================================== */
+
+.sultan-tamara-full[lang="ar"],
+.sultan-tamara-full[lang="ar"] h1,
+.sultan-tamara-full[lang="ar"] h2,
+.sultan-tamara-full[lang="ar"] h3,
+.sultan-tamara-full[lang="ar"] p,
+.sultan-tamara-full[lang="ar"] span,
+.sultan-tamara-full[lang="ar"] summary,
+.sultan-tamara-full[lang="ar"] li,
+.sultan-tamara-full[lang="ar"] a {
+  font-family: "Noto Kufi Arabic", sans-serif !important;
+}
+
+.sultan-tamara-full[lang="ar"] {
+  direction: rtl;
+  text-align: right;
+  line-height: 2;
+}
+
+.sultan-tamara-full[lang="ar"] p {
+  line-height: 2;
+}
+
+.sultan-tamara-full[lang="ar"] h1,
+.sultan-tamara-full[lang="ar"] h2,
+.sultan-tamara-full[lang="ar"] h3 {
+  line-height: 1.8;
+}
+
+/* ====================================
+   HEADINGS AND TYPOGRAPHY
+==================================== */
+
+.sultan-tamara-full h1,
+.sultan-tamara-full h2,
+.sultan-tamara-full h3,
+.sultan-tamara-full p {
+  margin-top: 0;
+}
+
+.sultan-tamara-full p {
+  font-size: 17px;
+  line-height: 1.75;
+  font-weight: 400;
+  margin-bottom: 15px;
+}
+
+.sultan-tamara-full .tamara-main-title {
+  text-align: center;
+  font-family: HelveticaNeue73ExtendedBold,
+    Arial, sans-serif;
+
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.4;
+
+  margin: 0 0 45px;
+}
+
+/* ====================================
+   HERO SECTION
+==================================== */
+
+.sultan-tamara-full .tamara-hero {
+  background: #fff5f1;
+  text-align: center;
+
+  padding: 50px 25px;
+  border-radius: 8px;
+}
+
+.sultan-tamara-full .tamara-hero h2 {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+
+.sultan-tamara-full .tamara-hero p {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* ====================================
+   CONTENT SECTIONS
+==================================== */
+
+.sultan-tamara-full .tamara-section {
+  display: block;
+  width: 100%;
+
+  height: auto !important;
+  min-height: 0;
+  max-height: none !important;
+
+  overflow: visible !important;
+  margin: 60px 0;
+}
+
+.sultan-tamara-full .tamara-section > h2 {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 30px;
+}
+
+/* ====================================
+   BENEFITS
+==================================== */
+
+.sultan-tamara-full .tamara-benefit {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 28px;
+  margin-bottom: 45px;
+}
+
+.sultan-tamara-full .tamara-benefit-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.sultan-tamara-full .tamara-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 85px;
+  height: 85px;
+  flex: 0 0 85px;
+
+  background: #ff9b87;
+  border-radius: 50%;
+}
+
+.sultan-tamara-full .tamara-check svg {
+  width: 33px;
+  height: 33px;
+
+  fill: none;
+  stroke: #000;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sultan-tamara-full .tamara-benefit h3 {
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.sultan-tamara-full .tamara-benefit p {
+  margin-bottom: 0;
+}
+
+/* ====================================
+   HOW IT WORKS
+==================================== */
+
+.sultan-tamara-full .tamara-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.sultan-tamara-full .tamara-step {
+  min-width: 0;
+  height: auto;
+
+  padding: 28px;
+  background: #fafafa;
+  border-radius: 8px;
+}
+
+.sultan-tamara-full .tamara-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 60px;
+  height: 60px;
+
+  margin-bottom: 22px;
+
+  background: #ff9b87;
+  color: #000;
+
+  font-size: 25px;
+  font-weight: 700;
+  border-radius: 50%;
+}
+
+.sultan-tamara-full .tamara-step h3 {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.sultan-tamara-full .tamara-step p {
+  margin-bottom: 0;
+}
+
+/* ====================================
+   APP SECTION
+==================================== */
+
+.sultan-tamara-full .tamara-app {
+  background: #fff5f1;
+  padding: 38px;
+  border-radius: 8px;
+}
+
+/* ====================================
+   FAQ ACCORDION
+==================================== */
+
+.sultan-tamara-full .tamara-faq details {
+  display: block;
+
+  width: 100%;
+  height: auto !important;
+  max-height: none !important;
+
+  overflow: visible !important;
+
+  border-bottom: 1px solid #ddd;
+  padding: 22px 0;
+}
+
+.sultan-tamara-full .tamara-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 22px;
+  cursor: pointer;
+  list-style: none;
+
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.sultan-tamara-full .tamara-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.sultan-tamara-full .tamara-faq summary::after {
+  content: "+";
+  font-family: Arial, sans-serif;
+  font-size: 27px;
+  font-weight: 400;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.sultan-tamara-full .tamara-faq details[open] summary::after {
+  content: "−";
+}
+
+.sultan-tamara-full .tamara-answer {
+  padding: 20px 0 5px;
+
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.sultan-tamara-full .tamara-answer p {
+  margin-bottom: 15px;
+}
+
+.sultan-tamara-full .tamara-answer ol {
+  padding-inline-start: 28px;
+  margin: 15px 0;
+}
+
+.sultan-tamara-full .tamara-answer li {
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 10px;
+}
+
+.sultan-tamara-full .tamara-answer a {
+  color: #111;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ====================================
+   SUPPORT SECTION
+==================================== */
+
+.sultan-tamara-full .tamara-support {
+  text-align: center;
+}
+
+.sultan-tamara-full .tamara-socials {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 18px 30px;
+  margin-top: 28px;
+}
+
+.sultan-tamara-full .tamara-socials a {
+  font-size: 16px;
+  color: #111;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ====================================
+   ARABIC RTL ADJUSTMENTS
+==================================== */
+
+.sultan-tamara-full[lang="ar"] .tamara-benefit {
+  flex-direction: row;
+}
+
+.sultan-tamara-full[lang="ar"] .tamara-benefit-content {
+  text-align: right;
+}
+
+.sultan-tamara-full[lang="ar"] .tamara-step {
+  text-align: right;
+}
+
+.sultan-tamara-full[lang="ar"] .tamara-faq summary {
+  text-align: right;
+}
+
+.sultan-tamara-full[lang="ar"] .tamara-answer {
+  text-align: right;
+}
+
+.sultan-tamara-full[lang="ar"] .tamara-answer ol {
+  padding-right: 28px;
+  padding-left: 0;
+}
+
+.sultan-tamara-full[lang="ar"] .tamara-main-title,
+.sultan-tamara-full[lang="ar"] .tamara-hero,
+.sultan-tamara-full[lang="ar"] .tamara-support {
+  text-align: center;
+}
+
+/* ====================================
+   TABLET
+==================================== */
+
+@media screen and (max-width: 1024px) {
+
+  .sultan-tamara-full {
+    padding: 25px 20px 50px;
+  }
+
+  .sultan-tamara-full .tamara-steps {
+    gap: 18px;
+  }
+
+  .sultan-tamara-full .tamara-step {
+    padding: 22px;
+  }
+
+}
+
+/* ====================================
+   MOBILE
+==================================== */
+
+@media screen and (max-width: 767px) {
+
+  .sultan-tamara-full {
+    width: 100%;
+    padding: 20px 16px 35px;
+  }
+
+  .sultan-tamara-full .tamara-main-title {
+    font-size: 23px;
+    line-height: 1.5;
+    margin-bottom: 30px;
+  }
+
+  .sultan-tamara-full .tamara-hero {
+    padding: 32px 18px;
+  }
+
+  .sultan-tamara-full .tamara-hero h2 {
+    font-size: 27px;
+  }
+
+  .sultan-tamara-full p {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .sultan-tamara-full .tamara-section {
+    margin: 38px 0;
+  }
+
+  .sultan-tamara-full .tamara-section > h2 {
+    font-size: 24px;
+    margin-bottom: 25px;
+  }
+
+  .sultan-tamara-full .tamara-benefit {
+    gap: 16px;
+    margin-bottom: 35px;
+  }
+
+  .sultan-tamara-full .tamara-check {
+    width: 52px;
+    height: 52px;
+    flex-basis: 52px;
+  }
+
+  .sultan-tamara-full .tamara-check svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .sultan-tamara-full .tamara-benefit h3 {
+    font-size: 19px;
+    line-height: 1.6;
+  }
+
+  .sultan-tamara-full .tamara-steps {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .sultan-tamara-full .tamara-step {
+    padding: 22px;
+  }
+
+  .sultan-tamara-full .tamara-app {
+    padding: 25px 20px;
+  }
+
+  .sultan-tamara-full .tamara-faq summary {
+    font-size: 16px;
+    gap: 15px;
+  }
+
+  .sultan-tamara-full .tamara-answer li {
+    font-size: 15px;
+  }
+
+  .sultan-tamara-full .tamara-socials {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Arabic mobile typography */
+
+  .sultan-tamara-full[lang="ar"] .tamara-main-title {
+    font-size: 22px;
+  }
+
+  .sultan-tamara-full[lang="ar"] h2 {
+    line-height: 1.8;
+  }
+
+  .sultan-tamara-full[lang="ar"] p {
+    font-size: 14px;
+    line-height: 2;
+  }
+
+  .sultan-tamara-full[lang="ar"] .tamara-benefit h3 {
+    font-size: 18px;
+    line-height: 1.8;
+  }
+
+  .sultan-tamara-full[lang="ar"] .tamara-faq summary {
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+}
+
+/* ====================================
+   SMALL MOBILE
+==================================== */
+
+@media screen and (max-width: 375px) {
+
+  .sultan-tamara-full {
+    padding: 15px 12px 30px;
+  }
+
+  .sultan-tamara-full .tamara-main-title {
+    font-size: 21px;
+  }
+
+  .sultan-tamara-full .tamara-benefit {
+    gap: 12px;
+  }
+
+  .sultan-tamara-full .tamara-check {
+    width: 45px;
+    height: 45px;
+    flex-basis: 45px;
+  }
+
+  .sultan-tamara-full .tamara-check svg {
+    width: 22px;
+    height: 22px;
+  }
+
+}
+
+</style>

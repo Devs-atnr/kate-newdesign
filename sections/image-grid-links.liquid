@@ -1,0 +1,442 @@
+{% assign dir_value = 'ltr' %}
+{% if request.locale.iso_code == 'ar' %}
+  {% assign dir_value = 'rtl' %}
+{% endif %}
+
+<section
+  id="ImageGrid-{{ section.id }}"
+  class="image-grid-section {{ section.settings.custom_class }}"
+  dir="{{ dir_value }}"
+>
+  <div class="image-grid-container">
+
+    {% for block in section.blocks %}
+
+      <div
+        class="image-grid-item image-grid-item--{{ forloop.index }}"
+        {{ block.shopify_attributes }}
+      >
+
+        {% if block.settings.link != blank %}
+          <a
+            href="{{ block.settings.link }}"
+            class="image-grid-link"
+          >
+        {% else %}
+          <div class="image-grid-link">
+        {% endif %}
+
+          {% if block.settings.image_desktop != blank or block.settings.image_mobile != blank %}
+
+            <picture>
+
+              {% if block.settings.image_mobile != blank %}
+                <source
+                  media="(max-width: 767px)"
+                  srcset="
+                    {{ block.settings.image_mobile | image_url: width: 400 }} 400w,
+                    {{ block.settings.image_mobile | image_url: width: 600 }} 600w,
+                    {{ block.settings.image_mobile | image_url: width: 800 }} 800w,
+                    {{ block.settings.image_mobile | image_url: width: 1000 }} 1000w
+                  "
+                  sizes="100vw"
+                >
+              {% endif %}
+
+              {% assign desktop_image = block.settings.image_desktop | default: block.settings.image_mobile %}
+
+              {{
+                desktop_image
+                | image_url: width: 1800
+                | image_tag:
+                  class: 'image-grid-image',
+                  widths: '500, 700, 900, 1100, 1300, 1500, 1800',
+                  sizes: '(max-width: 767px) 100vw, 50vw',
+                  loading: 'lazy',
+                  decoding: 'async',
+                  alt: block.settings.title
+              }}
+
+            </picture>
+
+          {% else %}
+
+            {{ 'image' | placeholder_svg_tag: 'image-grid-image placeholder-svg' }}
+
+          {% endif %}
+
+          {% if block.settings.title != blank %}
+
+            <div class="image-grid-overlay">
+
+              <span class="image-grid-title">
+                {{ block.settings.title }}
+              </span>
+
+            </div>
+
+          {% endif %}
+
+        {% if block.settings.link != blank %}
+          </a>
+        {% else %}
+          </div>
+        {% endif %}
+
+      </div>
+
+    {% endfor %}
+
+  </div>
+</section>
+
+
+<style>
+
+  /* ==================================================
+     SECTION
+  ================================================== */
+
+  #ImageGrid-{{ section.id }} {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+
+  /* ==================================================
+     DESKTOP GRID
+
+     Column gap = 0px
+     Row gap = 2px
+  ================================================== */
+
+  #ImageGrid-{{ section.id }} .image-grid-container {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    column-gap: 0;
+    row-gap: 2px;
+
+    width: 100%;
+
+    margin: 0;
+    padding-top: 2px;
+  }
+
+
+  /* ==================================================
+     GRID ITEM
+  ================================================== */
+
+  #ImageGrid-{{ section.id }} .image-grid-item {
+    position: relative;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+
+    background: #f5f5f5;
+  }
+
+
+  #ImageGrid-{{ section.id }} .image-grid-link {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+
+    color: inherit;
+
+    text-decoration: none;
+  }
+
+
+  /* ==================================================
+     IMAGE
+  ================================================== */
+
+  #ImageGrid-{{ section.id }} picture {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+  }
+
+
+  #ImageGrid-{{ section.id }} .image-grid-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    object-fit: cover;
+
+    vertical-align: bottom;
+
+    transition: transform 0.5s ease;
+  }
+
+
+  {% if section.settings.enable_hover %}
+
+    @media screen and (min-width: 768px) {
+
+      #ImageGrid-{{ section.id }} .image-grid-item:hover .image-grid-image {
+        transform: scale(1.02);
+      }
+
+    }
+
+  {% endif %}
+
+
+  /* ==================================================
+     CTA POSITION
+  ================================================== */
+
+  #ImageGrid-{{ section.id }} .image-grid-overlay {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+
+    bottom: {{ section.settings.desktop_text_bottom }}px;
+
+    z-index: 1;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    padding: 0px 15px;
+
+    box-sizing: border-box;
+
+    pointer-events: none;
+  }
+
+
+  /* ==================================================
+     CTA DEFAULT STYLE
+
+     Font increased from previous version.
+  ================================================== */
+
+  #ImageGrid-{{ section.id }} .image-grid-title {
+font-family: 'HelveticaNeue53ExtendedNormal', Arial, sans-serif;
+    font-size: 14px;
+    line-height: 2.2;
+    font-weight: 400;
+    text-align: center;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    color: #fff;
+  }
+
+
+  /* ==================================================
+     MOBILE
+  ================================================== */
+
+  @media screen and (max-width: 767px) {
+
+    /*
+      One image per row.
+
+      No left/right grid gap.
+      2px between rows.
+    */
+
+    #ImageGrid-{{ section.id }} .image-grid-container {
+      grid-template-columns: 1fr;
+
+      column-gap: 0;
+      row-gap: 2px;
+    }
+
+
+    #ImageGrid-{{ section.id }} .image-grid-item {
+      width: 100%;
+
+      margin: 0;
+      padding: 0;
+    }
+
+
+    #ImageGrid-{{ section.id }} .image-grid-link {
+      width: 100%;
+
+      margin: 0;
+      padding: 0;
+    }
+
+
+    #ImageGrid-{{ section.id }} picture {
+      width: 100%;
+
+      margin: 0;
+      padding: 0;
+    }
+
+
+    #ImageGrid-{{ section.id }} .image-grid-image {
+      display: block;
+
+      width: 100%;
+      height: auto;
+
+      margin: 0;
+      padding: 0;
+
+      object-fit: cover;
+    }
+
+
+    #ImageGrid-{{ section.id }} .image-grid-overlay {
+      bottom: {{ section.settings.mobile_text_bottom }}px;
+
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+
+
+    #ImageGrid-{{ section.id }} .image-grid-title {
+      font-size: {{ section.settings.mobile_text_size }}px;
+    }
+
+
+  }
+
+</style>
+
+
+{% schema %}
+{
+  "name": "Image Link Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom CSS Class"
+    },
+    {
+      "type": "range",
+      "id": "desktop_text_size",
+      "label": "Desktop CTA Font Size",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_text_size",
+      "label": "Mobile CTA Font Size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "default": 13,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desktop_text_bottom",
+      "label": "Desktop CTA Distance From Bottom",
+      "min": 5,
+      "max": 100,
+      "step": 1,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_text_bottom",
+      "label": "Mobile CTA Distance From Bottom",
+      "min": 5,
+      "max": 100,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_hover",
+      "label": "Enable Image Hover Zoom",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "grid_item",
+      "name": "Grid Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image_desktop",
+          "label": "Desktop Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Mobile Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "CTA Text",
+          "default": "Shop Women's"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "CTA Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "Image Link Grid",
+      "blocks": [
+        {
+          "type": "grid_item"
+        },
+        {
+          "type": "grid_item"
+        },
+        {
+          "type": "grid_item"
+        },
+        {
+          "type": "grid_item"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

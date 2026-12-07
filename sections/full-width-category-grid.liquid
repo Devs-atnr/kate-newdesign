@@ -1,0 +1,357 @@
+{%- liquid
+  assign is_arabic = false
+  if request.locale.iso_code == 'ar' or request.path contains '/ar/'
+    assign is_arabic = true
+  endif
+
+  assign first_block = section.blocks.first
+  assign first_desktop_image = first_block.settings.image | default: first_block.settings.image_mobile
+  assign first_mobile_image = first_block.settings.image_mobile | default: first_desktop_image
+
+  assign desktop_ratio = first_desktop_image.aspect_ratio | default: 0.78
+  assign mobile_ratio = first_mobile_image.aspect_ratio | default: 0.75
+
+  if section.settings.height_mode == 'portrait'
+    assign desktop_ratio = 0.78
+    assign mobile_ratio = 0.75
+  endif
+-%}
+
+<section
+  id="CategoryGrid-{{ section.id }}"
+  class="category-grid{% if is_arabic %} category-grid--ar{% endif %}"
+  {% if is_arabic %}dir="rtl"{% endif %}
+  style="--category-ratio-desktop: {{ desktop_ratio }}; --category-ratio-mobile: {{ mobile_ratio }};"
+>
+  <div class="category-grid__tiles">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign tile_link = block.settings.link
+        assign tile_label = block.settings.label
+        assign desktop_image = block.settings.image | default: block.settings.image_mobile
+        assign mobile_image = block.settings.image_mobile | default: desktop_image
+        assign image_alt = desktop_image.alt | default: tile_label
+        assign image_loading = 'lazy'
+        if forloop.first
+          assign image_loading = 'eager'
+        endif
+      -%}
+
+      <article class="category-grid__tile" {{ block.shopify_attributes }}>
+        {%- if tile_link != blank -%}
+          {%- capture tile_href -%}{% render 'localized-url', url: tile_link %}{%- endcapture -%}
+          <a class="category-grid__link" href="{{ tile_href | strip | escape }}" aria-label="{{ tile_label | default: 'View category' | escape }}">
+        {%- else -%}
+          <div class="category-grid__link">
+        {%- endif -%}
+
+          <div class="category-grid__media">
+            {%- if desktop_image != blank -%}
+              <picture>
+                {%- if block.settings.image_mobile != blank -%}
+                  <source
+                    media="(max-width: 749px)"
+                    srcset="
+                      {{ mobile_image | image_url: width: 240 }} 240w,
+                      {{ mobile_image | image_url: width: 360 }} 360w,
+                      {{ mobile_image | image_url: width: 480 }} 480w,
+                      {{ mobile_image | image_url: width: 640 }} 640w,
+                      {{ mobile_image | image_url: width: 800 }} 800w
+                    "
+                    sizes="50vw"
+                  >
+                {%- endif -%}
+                {{-
+                  desktop_image
+                  | image_url: width: 1200
+                  | image_tag:
+                    class: 'category-grid__image',
+                    widths: '240, 360, 480, 640, 800, 1000, 1200',
+                    sizes: '(min-width: 750px) 25vw, 50vw',
+                    loading: image_loading,
+                    alt: image_alt
+                -}}
+              </picture>
+            {%- else -%}
+              {{ 'collection-apparel-1' | placeholder_svg_tag: 'category-grid__image category-grid__placeholder' }}
+            {%- endif -%}
+          </div>
+
+          {%- if tile_label != blank -%}
+            <span class="category-grid__label">{{ tile_label | escape }}</span>
+          {%- endif -%}
+
+        {%- if tile_link != blank -%}
+          </a>
+        {%- else -%}
+          </div>
+        {%- endif -%}
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% style %}
+  #shopify-section-{{ section.id }} {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  #CategoryGrid-{{ section.id }} {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: {{ section.settings.background }};
+  }
+
+  /* Mobile: 2 columns x 2 rows */
+  #CategoryGrid-{{ section.id }} .category-grid__tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: {{ section.settings.gap_mobile }}px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  #CategoryGrid-{{ section.id }} .category-grid__tile {
+    position: relative;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    aspect-ratio: var(--category-ratio-mobile);
+    background: #e8e8e8;
+  }
+
+  #CategoryGrid-{{ section.id }} .category-grid__link,
+  #CategoryGrid-{{ section.id }} .category-grid__media,
+  #CategoryGrid-{{ section.id }} .category-grid__media picture {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  #CategoryGrid-{{ section.id }} .category-grid__link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #CategoryGrid-{{ section.id }} .category-grid__image,
+  #CategoryGrid-{{ section.id }} .category-grid__placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Light darkening at the bottom for readable labels */
+  #CategoryGrid-{{ section.id }} .category-grid__media::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(to top, rgba(0, 0, 0, {{ section.settings.overlay_opacity | divided_by: 100.0 }}) 0%, transparent 38%);
+  }
+
+  #CategoryGrid-{{ section.id }} .category-grid__label {
+    position: absolute;
+    z-index: 2;
+    inset-inline-start: {{ section.settings.label_inset_mobile }}px;
+    bottom: {{ section.settings.label_inset_mobile }}px;
+    max-width: calc(100% - {{ section.settings.label_inset_mobile | times: 2 }}px);
+    color: {{ section.settings.label_color }};
+    font-family: HelveticaNeue53ExtendedNormal, Helvetica, Arial, sans-serif;
+    font-size: {{ section.settings.label_size_mobile }}px;
+    font-weight: 400;
+    line-height: 1.3;
+    pointer-events: none;
+  }
+
+  #CategoryGrid-{{ section.id }}.category-grid--ar .category-grid__label {
+    font-family: 'Noto Kufi Arabic', sans-serif;
+    text-align: start;
+  }
+
+  #CategoryGrid-{{ section.id }} .category-grid__link:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+  }
+
+  /* Desktop: all four cards in one equal-width row */
+  @media screen and (min-width: 750px) {
+    #CategoryGrid-{{ section.id }} .category-grid__tiles {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: {{ section.settings.gap_desktop }}px;
+    }
+
+    #CategoryGrid-{{ section.id }} .category-grid__tile {
+      aspect-ratio: var(--category-ratio-desktop);
+    }
+
+    #CategoryGrid-{{ section.id }} .category-grid__label {
+      inset-inline-start: {{ section.settings.label_inset_desktop }}px;
+      bottom: {{ section.settings.label_inset_desktop }}px;
+      max-width: calc(100% - {{ section.settings.label_inset_desktop | times: 2 }}px);
+      font-size: {{ section.settings.label_size_desktop }}px;
+    }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Full width category grid",
+  "tag": "section",
+  "class": "section-full-width-category-grid",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "height_mode",
+      "label": "Card height",
+      "options": [
+        { "value": "portrait", "label": "Portrait (match screenshots)" },
+        { "value": "adapt", "label": "Adapt to first image" }
+      ],
+      "default": "portrait"
+    },
+    {
+      "type": "range",
+      "id": "gap_desktop",
+      "label": "Desktop gap",
+      "min": 0,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "gap_mobile",
+      "label": "Mobile gap",
+      "min": 0,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Labels"
+    },
+    {
+      "type": "color",
+      "id": "label_color",
+      "label": "Label color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "label_size_desktop",
+      "label": "Desktop label size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "label_size_mobile",
+      "label": "Mobile label size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "label_inset_desktop",
+      "label": "Desktop label inset",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "label_inset_mobile",
+      "label": "Mobile label inset",
+      "min": 8,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Bottom gradient strength",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "unit": "%",
+      "default": 25
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Category tile",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Desktop image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Mobile image (optional)"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Category"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Full width category grid",
+      "blocks": [
+        { "type": "tile", "settings": { "label": "Shoulder Bags" } },
+        { "type": "tile", "settings": { "label": "Bestsellers" } },
+        { "type": "tile", "settings": { "label": "Charms" } },
+        { "type": "tile", "settings": { "label": "New Arrivals" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,125 @@
+@font-face {
+  font-family: "HelveticaNeue53ExtendedNormal";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://cdn.shopify.com/s/files/1/0360/3746/0012/files/neue_helvetica_53_extended-v1.1_5443b974-0104-49f9-8c7a-9b3920361d61.woff2?v=1774964316") format("woff2");
+}
+@font-face {
+  font-family: Helvetica-Neue-LT-Pro-53-Extended;
+  font-style: normal;
+  font-weight: normal;
+  font-stretch: normal;
+  font-display: swap;
+  src: local("Helvetica Neue LT Pro 53 Extended"),
+     url("https://cdn.shopify.com/s/files/1/0360/3746/0012/files/Helvetica_Neue_LT_Pro_53_Extended.woff?v=1763642360") format("woff");
+}
+@font-face {
+  font-family: GaramondMTProRegular;
+  font-style: normal;
+  font-weight: normal;
+  font-stretch: normal;
+  font-display: swap;
+  src: local("Garamond MT Pro Regular"),
+     url("https://cdn.shopify.com/s/files/1/0360/3746/0012/files/Garamond-Roman_1.woff2?v=1753204274") format("woff2");
+}
+@font-face {
+  font-family: HelveticaLTPro-Roman;
+  font-style: normal;
+  font-weight: normal;
+  font-stretch: normal;
+  font-display: swap;
+  src: local("Helvetica LT Pro Roman"),
+     url("https://cdn.shopify.com/s/files/1/0360/3746/0012/files/Helvetica-Roman_1.woff2?v=1753201381") format("woff2");
+}
+@font-face {
+  font-family: HelveticaNeue73ExtendedBold;
+  font-style: normal;
+  font-weight: normal;
+  font-stretch: normal;
+  font-display: swap;
+  src: local("Helvetica Neue LT Pro 73 Bold Extended"),
+     url("https://cdn.shopify.com/s/files/1/0360/3746/0012/files/neue_helvetica_73_extended_bold_9900b1bc-8902-490c-8a97-d2a105dc5582.woff2?v=1753200636") format("woff2");
+}
+@font-face {
+  font-family: HelveticaLTPro-Bold;
+  font-style: normal;
+  font-weight: normal;
+  font-stretch: normal;
+  font-display: swap;
+  src: local("Helvetica LT Pro Bold"),
+     url("https://cdn.shopify.com/s/files/1/0360/3746/0012/files/Helvetica-Bold-v1.1_a54eaed7-a4b9-48b5-a918-ff50326fb18f.woff2?v=1753108415") format("woff2");
+}
+
+@font-face {
+    font-family: 'GaramondMTPro';
+    src: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/Garamond-Roman_1.woff2?v=1753204274') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelveticaLTW05-Roman';
+    src: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/Helvetica-Roman_1.woff2?v=1753201381') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelveticaLTW05-Bold';
+    src: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/Helvetica-Bold.woff2?v=1741341450') format('woff2');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelveticaNeueLTPro-Ex';
+    src: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/neue_helvetica_53_extended.woff2?v=1741341450') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelveticaNeueLTPro-BdEx';
+    src: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/neue_helvetica_73_extended_bold.woff2?v=1741341449') format('woff2');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Newly Added Fonts — heavy OTF faces; keep last / rarely used */
+@font-face {
+    font-family: 'FuturaPT-Medium';
+    src: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/FuturaPT-Medium-9wNn0bzO.otf?v=1745918618') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: optional;
+}
+
+@font-face {
+    font-family: 'FuturaPT-Book';
+    src: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/FuturaPT-Book-4bSmRTYz.otf?v=1745918618') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: optional;
+}
+
+@font-face {
+    font-family: 'BemboMTPro-Regular';
+    src: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/BemboMTPro-Regular-ctM_Zpcv.woff2?v=1745918618') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelveticaLTW05-Bold-v1.1';
+    src: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/Helvetica-Bold-v1.1.woff2?v=1745925786') format('woff2');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}

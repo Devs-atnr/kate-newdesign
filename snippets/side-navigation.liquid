@@ -1,0 +1,130 @@
+{% comment %}
+  Section: Customer Detail Page Layout with Left Navigation
+{% endcomment %}
+
+<div class="container customer-detail page-width">
+  <div class="row">
+    <div class="customer-detail__left-pane">
+      <nav class="left-nav" role="navigation">
+        {% assign menu_handles = "customer-service,coach-cares,left-nav-contact,left-nav-fit,left-nav-coach-cares,left-nav-faq,left-nav-email-preferences" | split: "," %}
+
+        {% for handle in menu_handles %}
+          {% assign menu = linklists[handle] %}
+
+          {% if menu.links.size > 0 %}
+            <h6 class="customer-detail__left-pane-sub-heading">{{ menu.title }}</h6>
+            <ul class="list-unstyled customer-detail__left-pane-navbox" role="list">
+              {% for link in menu.links %}
+                <li class="customer-detail__left-pane-nav" role="list-item">
+                  <a href="{{ link.url }}"
+                     class="{% if link.url == request.path %}active{% endif %}">
+                    {{ link.title }}
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        {% endfor %}
+      </nav>
+    </div>
+
+    <div class="customer-detail__right-pane">
+ 
+
+{% style %}
+  .container.customer-detail .row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -12px;
+    margin-left: -12px;
+    position: relative;
+  }
+
+  .customer-detail__left-pane,
+  .customer-detail__right-pane {
+    width: 100%;
+    padding: 6rem 12px 0;
+  }
+
+  h1.main-page-title.page-title.h0 {
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1.2;
+    letter-spacing: .0125rem;
+    color: #000;
+    margin-top: 0;
+  }
+
+  ul.list-unstyled.customer-detail__left-pane-navbox {
+    margin-bottom: 1.5rem;
+  }
+
+  li.customer-detail__left-pane-nav {
+    font-size: 1.4rem;
+    line-height: 1.4;
+    letter-spacing: .0125rem;
+    margin-bottom: .75rem;
+    text-underline-position: under;
+    color: #000;
+  }
+
+  li.customer-detail__left-pane-nav a.active {
+    text-decoration: underline;
+  }
+
+  @media only screen and (max-width: 900px) {
+    .customer-detail__left-pane {
+      display: none;
+    }
+    .customer-detail__right-pane {
+      padding-top: 3rem;
+    }
+  }
+
+  @media only screen and (min-width: 900px) {
+    h6.customer-detail__left-pane-sub-heading {
+      font-size: 1.8rem;
+      margin: 0;
+      padding-bottom: 10px;
+    }
+
+    h1.main-page-title.page-title.h0 {
+      font-size: 2.4rem;
+      line-height: 1.1;
+    }
+
+    .customer-detail__left-pane {
+      flex: 0 0 25%;
+      max-width: 25%;
+      background-color: #f7f7f7;
+    }
+
+    .customer-detail__right-pane {
+      flex: 0 0 58.33333333%;
+      max-width: 58.33333333%;
+      {% if request.locale.iso_code == 'en' %}
+      margin-left: 8.33333333%;
+      {% else %}
+      margin-right: 8.33333333%;
+      {% endif %}
+      padding-bottom: 100px;
+    }
+
+    .customer-detail__left-pane:before {
+      content: "";
+      position: absolute;
+      display: block;
+      height: 100%;
+      width: 5000%;
+      top: 0;
+      {% if request.locale.iso_code == 'en' %}
+      right: 100%;
+      {% else %}
+      left: 100%;
+      {% endif %}
+      background-color: #f7f7f7;
+      overflow: hidden;
+    }
+  }
+{% endstyle %}
+

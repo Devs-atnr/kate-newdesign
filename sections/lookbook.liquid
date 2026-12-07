@@ -1,0 +1,868 @@
+{% schema %}
+{
+  "name": "Lookbook Slider",
+  "settings": [
+    {"type": "text",
+   "id": "custom_class",
+   "label": "Custom CSS Class (optional)" },
+
+    { "type": "text", "id": "corner_text", "label": "Corner Text", "default": "Soyeon" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Lookbook Collection" },
+    
+    { "type": "range", "id": "icon_size_desktop", "label": "Hotspot Icon Size (Desktop, px)", "min": 16, "max": 64, "default": 32 },
+    { "type": "range", "id": "icon_size_mobile", "label": "Hotspot Icon Size (Mobile, px)", "min": 16, "max": 64, "default": 24 },
+    { "type": "range", "id": "modal_width_desktop", "label": "Modal Width Desktop (px)", "min": 200, "max": 600, "step": 10, "default": 380 },
+    { "type": "range", "id": "modal_width_mobile", "label": "Modal Width Mobile (px)", "min": 180, "max": 360, "step": 10, "default": 280 },
+    { "type": "range", "id": "modal_padding_desktop", "label": "Modal Padding Desktop (px)", "min": 0, "max": 32, "step": 2, "default": 16 },
+    { "type": "range", "id": "modal_padding_mobile", "label": "Modal Padding Mobile (px)", "min": 0, "max": 24, "step": 2, "default": 12 },
+    { "type": "range", "id": "modal_image_height_desktop", "label": "Product Image Max Height Desktop (px)", "min": 100, "max": 400, "step": 20, "default": 260 },
+    { "type": "range", "id": "modal_image_height_mobile", "label": "Product Image Max Height Mobile (px)", "min": 100, "max": 300, "step": 20, "default": 200 },
+    { "type": "color", "id": "left_bg", "label": "Left Column Background", "default": "#ffffff" },
+    { "type": "range", "id": "heading_size", "label": "Heading Font Size (px)", "min": 16, "max": 80, "default": 32 },
+    { "type": "range", "id": "heading_size_tab", "label": "Heading Font Size (Tablet, px)", "min": 14, "max": 60, "default": 26 },
+    { "type": "range", "id": "heading_size_mobile", "label": "Heading Font Size (Mobile, px)", "min": 12, "max": 40, "default": 20 },
+    { "type": "color", "id": "heading_color", "label": "Heading Color", "default": "#000000" },
+    { "type": "range", "id": "desc_size", "label": "Description Font Size (px)", "min": 12, "max": 28, "default": 16 },
+    { "type": "range", "id": "desc_size_mobile", "label": "Description Font Size (Mobile, px)", "min": 10, "max": 24, "default": 14 },
+    { "type": "color", "id": "desc_color", "label": "Description Color", "default": "#4b5563" }
+  ],
+  "blocks": [
+   {
+  "type": "slide",
+  "name": "Slide",
+  "settings": [
+    { "type": "text", "id": "slide_id", "label": "Slide ID (unique, e.g. slide1)" },
+    { "type": "image_picker", "id": "slide_image_desktop", "label": "Slide Image (Desktop)" },
+    { "type": "image_picker", "id": "slide_image_mobile", "label": "Slide Image (Mobile)" },
+
+    { "type": "textarea", "id": "slide_heading", "label": "Slide Heading" },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "Explore the season’s highlights. Click the hotspots to discover more about each product." },
+    { "type": "text", "id": "button_text", "label": "Button Text", "default": "Shop All Bags" }, 
+    { "type": "url", "id": "button_link", "label": "Button Link" },
+
+     { "type": "text", "id": "button_texttwo", "label": "Button Text two", "default": "Shop All Bags" }, 
+    { "type": "url", "id": "button_linktwo", "label": "Button Link two" },
+
+    { "type": "color", "id": "slide_text_color", "label": "Text Color", "default": "#ffffff" },
+    { "type": "range", "id": "slide_text_size", "label": "Text Size (px)", "min": 12, "max": 48, "default": 20 },
+{ "type": "select", "id": "text_position_desktop", "label": "Text Position (Desktop)", "default": "bottom-center",
+  "options": [
+    { "value": "top-left", "label": "Top Left" },
+    { "value": "top-center", "label": "Top Center" },
+    { "value": "top-right", "label": "Top Right" },
+    { "value": "center-left", "label": "Center Left" },
+    { "value": "center", "label": "Center" },
+    { "value": "center-right", "label": "Center Right" },
+    { "value": "bottom-left", "label": "Bottom Left" },
+    { "value": "bottom-center", "label": "Bottom Center" },
+    { "value": "bottom-right", "label": "Bottom Right" }
+  ]
+},
+{ "type": "select", "id": "text_position_mobile", "label": "Text Position (Mobile)", "default": "bottom-center",
+  "options": [
+    { "value": "top-left", "label": "Top Left" },
+    { "value": "top-center", "label": "Top Center" },
+    { "value": "top-right", "label": "Top Right" },
+    { "value": "center-left", "label": "Center Left" },
+    { "value": "center", "label": "Center" },
+    { "value": "center-right", "label": "Center Right" },
+    { "value": "bottom-left", "label": "Bottom Left" },
+    { "value": "bottom-center", "label": "Bottom Center" },
+    { "value": "bottom-right", "label": "Bottom Right" }
+  ]
+}
+  ]
+},
+    {
+      "type": "hotspot",
+      "name": "Hotspot",
+      "settings": [
+        { "type": "text", "id": "parent_slide", "label": "Parent Slide ID (must match Slide ID)" },
+        { "type": "range", "id": "x_pos_desktop", "label": "X Position (Desktop, %)", "min": 0, "max": 100, "default": 50 },
+        { "type": "range", "id": "y_pos_desktop", "label": "Y Position (Desktop, %)", "min": 0, "max": 100, "default": 50 },
+        { "type": "range", "id": "x_pos_mobile", "label": "X Position (Mobile, %)", "min": 0, "max": 100, "default": 50 },
+        { "type": "range", "id": "y_pos_mobile", "label": "Y Position (Mobile, %)", "min": 0, "max": 100, "default": 50 },
+        {
+          "type": "select",
+          "id": "modal_position",
+          "label": "Modal Position",
+          "default": "bottom-center",
+          "options": [
+            { "value": "top-left", "label": "Top Left" },
+            { "value": "top-center", "label": "Top Center" },
+            { "value": "top-right", "label": "Top Right" },
+            { "value": "bottom-left", "label": "Bottom Left" },
+            { "value": "bottom-center", "label": "Bottom Center" },
+            { "value": "bottom-right", "label": "Bottom Right" },
+            { "value": "left", "label": "Left Center" },
+            { "value": "right", "label": "Right Center" }
+          ]
+        },
+        { "type": "product", "id": "product", "label": "Select Product" },
+        {
+  "type": "text",
+  "id": "variant_id",
+  "label": "Variant ID (optional — overrides product)"
+}
+      ]
+    }
+  ],
+  "presets": [{ "name": "Lookbook Slider", "category": "Custom" }]
+}
+{% endschema %}
+
+
+{% if request.locale.iso_code == 'en' %}
+ 
+{% else %}
+
+
+    <style>
+   @media (min-width: 300px) and (max-width: 399px) {    
+     {% comment %} .banner-button { top: 38vh !important;} {% endcomment %}
+          .banner-button { margin-top: 67px !important;}
+   }
+
+   
+</style>  
+
+
+{% endif %}
+
+
+
+
+{% style %}
+ .chri-ban-last .pos-desktop-top-center { top: 40px !important;}
+ .chri-ban-last .banner-button { font-family: 'Helvetica-Neue-LT-Pro-53-Extended' !important;}
+.for-mobi { display: none !important; }
+.rich-text__text.rte.text-base p {font-family: "Helvetica Neue 53 Extended"; }
+#lookbook-{{ section.id }} .banner-button {    margin: 10px 0;  display: inline-block; font-size:14px; line-height: 24px; background: white !important; color: black; font-weight: 600; border-radius: 30px;text-decoration: none; transition: 0.3s ease; }
+#lookbook-{{ section.id }} .banner-button:hover {color: #fff; background: black !important; }
+#lookbook-{{ section.id }} .soyeon-corner-text-t {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  font-weight: 600;
+  color: white;
+  {% comment %} background: rgba(0, 0, 0, 0.4); {% endcomment %}
+  padding: 4px 10px;
+  border-radius: 3px;
+  font-size: 13px;
+  z-index: 2;
+}
+#lookbook-{{ section.id }} .mobile-nav .slide-counter { z-index: 1 !important; }
+/* === Base Section Layout === */
+#lookbook-{{ section.id }}.lookbook-section {
+   font-family: HelveticaNeueLTPro-BdEx;
+  display: grid;
+  position: relative;
+  /* grid-template-columns: 1fr 1fr; */
+  /* min-height: 100vh; */
+
+  /* CSS variables injected from schema */
+  --icon-size-desktop: {{ section.settings.icon_size_desktop }}px;
+  --icon-size-mobile: {{ section.settings.icon_size_mobile }}px;
+  --modal-width-desktop: {{ section.settings.modal_width_desktop }}px;
+  --modal-width-mobile: {{ section.settings.modal_width_mobile }}px;
+  --modal-padding-desktop: {{ section.settings.modal_padding_desktop }}px;
+  --modal-padding-mobile: {{ section.settings.modal_padding_mobile }}px;
+  --modal-image-height-desktop: {{ section.settings.modal_image_height_desktop }}px;
+  --modal-image-height-mobile: {{ section.settings.modal_image_height_mobile }}px;
+}
+
+/* === Left Column === */
+#lookbook-{{ section.id }} .lookbook-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px;
+  position: relative;
+  background-color: {{ section.settings.left_bg }};
+}
+
+#lookbook-{{ section.id }} .lookbook-heading {
+  font-weight: 700;
+  margin-bottom: 16px;
+  font-size: {{ section.settings.heading_size }}px;
+  color: {{ section.settings.heading_color }};
+  font-family: 'HelveticaNeueLTPro-BdEx';
+  line-height: 1.2;
+}
+
+#lookbook-{{ section.id }} .lookbook-desc {
+  margin-bottom: 24px;
+  font-size: {{ section.settings.desc_size }}px;
+  color: {{ section.settings.desc_color }};
+  font-family: 'HelveticaNeueLTPro-Ex';
+}
+/* Tablet styles (769px to 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  #lookbook-{{ section.id }} .lookbook-heading {
+    font-size: {{ section.settings.heading_size_tab }}px;
+  }
+  #lookbook-{{ section.id }} .lookbook-desc {
+    font-size: {{ section.settings.desc_size }}px; /* keep same or make a tablet-specific option if you want */
+  }
+}
+ @media (min-width: 300px) and (max-width: 399px) { 
+  .banner-button { top: 28vh; }  
+  .pos-mobile-top-center :nth-child(4) {
+        top: 36vh;
+    } 
+
+
+} 
+
+@media (max-width: 768px) {
+  .banner-button { margin-top: 5px !important;}
+.pos-mobile-top-center :nth-child(4) { top: 30vh;   }
+  .soyeon-corner-text-t { display: none;}
+  #lookbook-{{ section.id }} .lookbook-heading {
+    font-size: {{ section.settings.heading_size_mobile }}px;
+  }
+  #lookbook-{{ section.id }} .lookbook-desc {
+    font-size: {{ section.settings.desc_size_mobile }}px;
+  }
+    #lookbook-{{ section.id }} a.banner-button {
+    display: inline;
+  }
+}
+
+
+#lookbook-{{ section.id }} .lookbook-controls {
+  display: flex;
+  gap: 36px;
+  /* position: absolute; */
+  bottom: 40px;
+  left: 40px;
+  align-items: center;
+}
+#lookbook-{{ section.id }} .swiper-button-next, #lookbook-{{ section.id }} .swiper-button-prev {
+    position: static;
+    background: transparent;
+    border: 0;
+    margin: 0;
+}
+/* === Swiper (Right Column) === */
+#lookbook-{{ section.id }} .lookbook-right {
+  position: relative;
+}
+
+#lookbook-{{ section.id }} .swiper {
+  width: 100%;
+  height: auto;
+  position: relative;
+}
+
+#lookbook-{{ section.id }} .swiper-wrapper {
+  width: 100%;
+  height: 100%;
+}
+
+#lookbook-{{ section.id }} .swiper-slide {
+  width: 100% !important;
+  height: auto;
+  position: relative;
+}
+
+#lookbook-{{ section.id }} .swiper-slide img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+#lookbook-{{ section.id }} .slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 20%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+  z-index: 5;
+}
+
+#lookbook-{{ section.id }} .slide-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Base: default hidden positions */
+#lookbook-{{ section.id }} .slide-text {
+  position: absolute;
+  max-width: 100%;
+  z-index: 15;
+}
+
+/* === Desktop Positions === */
+#lookbook-{{ section.id }} .pos-desktop-top-left    { top: 20px; left: 20px; text-align: start; }
+#lookbook-{{ section.id }} .pos-desktop-top-center  { top: 20px; left: 50%;  width: 100%; transform: translateX(-50%); text-align: center;}
+#lookbook-{{ section.id }} .pos-desktop-top-right   { top: 20px; right: 20px; text-align: right; }
+
+#lookbook-{{ section.id }} .pos-desktop-center-left { top: 23%; transform: translateY(-50%);text-align: start; }
+#lookbook-{{ section.id }} .pos-desktop-center      { top: 50%; left: 0; right: 0; transform: unset; text-align: center;}
+#lookbook-{{ section.id }} .pos-desktop-center-right{ top: 50%; right: 20px; transform: translateY(-50%); text-align: right; }
+
+#lookbook-{{ section.id }} .pos-desktop-bottom-left { bottom: 20px; left: 20px; text-align: start; }
+#lookbook-{{ section.id }} .pos-desktop-bottom-center { bottom: 20px; left: 50%; transform: translateX(-50%); text-align: center;}
+#lookbook-{{ section.id }} .pos-desktop-bottom-right{ bottom: 20px; right: 20px; text-align: right; }
+
+
+@media (min-width: 768px) and (max-width: 1100px) { 
+#lookbook-{{ section.id }} .slide-text h3 {  font-size: 3.2rem !important; }
+#lookbook-{{ section.id }} .slide-text p {font-size: 1.6rem !important;  }
+#lookbook-{{ section.id }} .pos-desktop-center      { top: 40%; }
+.section-template--20668592292060__custom_liquid_rNXYhL-padding { padding-top: 20px !important; padding-bottom: 40px; }
+.tiles { padding-left: 10px !important ; padding-right: 10px !important; }
+h3.card__heading.h5 a {  font-size: 14px !important; }
+
+}
+/* === Mobile Positions (overrides desktop) === */
+@media (max-width: 768px) {
+  .chri-ban .slide-text p {font-size: 1.5rem !important; line-height: 2.5rem !important; }
+      .chri-ban-last .slide-text h3 {
+        font-size: 1.9rem !important;
+        line-height: 2.2rem !important;
+        margin-left: 10px !important;
+        margin-right: 10px !important;
+    }
+    .chri-ban-last .pos-desktop-top-center {
+    top: 15px !important;
+}
+   .chri-ban-last .banner-button { top: 10vh; max-width: 170px;}
+
+.for-mobi { top: unset !important; bottom: 150px; }
+  .banner-button { position: unset; top: 2vh; right: 0; left: 0; font-size: 14px; padding: 10px 18px; max-width: 220px; width: 40%; text-align: center; margin: 0 auto;}
+  #lookbook-{{ section.id }} .slide-text p {font-size: 1.9rem; line-height: 2.9rem; }
+  #lookbook-{{ section.id }} .slide-text h3 {  margin-bottom: 15px !important; margin-top: 30px  }
+  #lookbook-{{ section.id }} .slide-text {
+   max-width: 100%;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    transform: none;
+    text-align: center;
+  }
+  #lookbook-{{ section.id }} .pos-mobile-top-left    { top: 20px; left: 20px; text-align: start; }
+  #lookbook-{{ section.id }} .pos-mobile-top-center  { bottom: 56px;  left: 10px; right: 0; transform: unset; margin-left: 0px;  margin-right: 0px; }
+  #lookbook-{{ section.id }} .pos-mobile-top-right   { top: 20px; right: 20px; text-align: right; }
+
+  #lookbook-{{ section.id }} .pos-mobile-center-left { top: 50%; left: 20px; transform: translateY(-50%); text-align: start; }
+  #lookbook-{{ section.id }} .pos-mobile-center      { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  #lookbook-{{ section.id }} .pos-mobile-center-right{ top: 50%; right: 20px; transform: translateY(-50%); text-align: right; }
+
+  #lookbook-{{ section.id }} .pos-mobile-bottom-left { bottom: 20px; left: 20px; text-align: start; }
+  #lookbook-{{ section.id }} .pos-mobile-bottom-center { bottom: 20px; left: 50%; transform: translateX(-50%); }
+  #lookbook-{{ section.id }} .pos-mobile-bottom-right{ bottom: 20px; right: 20px; text-align: right; }
+  {% if request.locale.iso_code == 'en' %}
+      #lookbook-{{ section.id }} .banner-button {  
+            padding: 14px 20px 10px;
+        font-size: 1.2rem;
+  }
+     {% else %}
+         #lookbook-{{ section.id }} .banner-button {  
+            padding: 10px 20px 10px;
+        font-size: 1.2rem;
+  }
+        {% endif %}
+}
+
+
+#lookbook-{{ section.id }} .slide-text h3 {
+  margin: 0 0 2px;
+  font-family: HelveticaNeueLTPro-BdEx;
+    font-size: 5rem;
+    font-weight: 700;
+    margin-bottom: 0px;
+    /* line-height: 1.2; */
+    color: #fff;
+}
+
+#lookbook-{{ section.id }} .slide-text p {
+  color: #fff;
+  font-size: 1.5rem;
+  font-family: 'Helvetica-Neue-LT-Pro-53-Extended';
+  {% if request.locale.iso_code == 'en' %}
+  margin: 0 0 10px 0;
+   {% else %}
+        margin: 10px 0 10px 0;
+        {% endif %}
+}
+
+/* === Hotspots === */
+#lookbook-{{ section.id }} .hotspot {
+  position: absolute;
+  top: var(--y-desktop);
+  left: var(--x-desktop);
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+#lookbook-{{ section.id }} .hotspot-btn {
+  width: var(--icon-size-desktop);
+  height: var(--icon-size-desktop);
+  background: #fff;
+  border: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background .2s;
+  padding: 0px;
+}
+
+#lookbook-{{ section.id }} .hotspot-btn:hover {
+  background: #f3f3f3;
+}
+
+#lookbook-{{ section.id }} .icon-plus,
+#lookbook-{{ section.id }} .icon-close {
+  width: 50%;
+  height: 50%;
+}
+/* Default: desktop nav visible, mobile nav hidden */
+#lookbook-{{ section.id }} .desktop-nav {
+  display: flex;
+  gap: 36px;
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  right: 0;
+  align-items: center;
+  z-index: 1;
+  justify-content: center;
+  color: #fff;
+}
+.swiper-button-next:after, .swiper-button-prev:after {color: #fff; }
+#lookbook-{{ section.id }} .mobile-nav {
+  display: none;
+}
+
+/* Mobile overrides */
+@media (max-width: 768px) {
+
+#lookbook-{{ section.id }} .slide-text h3 {
+    font-size: 2.5rem;
+
+}
+
+  #lookbook-{{ section.id }} .desktop-nav {
+    display: none;
+  }
+
+  #lookbook-{{ section.id }} .mobile-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    bottom: 16px;
+    left: 0;
+    right: 0;
+    padding: 0 12px;
+    z-index: 30;
+  }
+
+  #lookbook-{{ section.id }} .mobile-nav .swiper-button-prev,
+  #lookbook-{{ section.id }} .mobile-nav .swiper-button-next {
+        width: 36px;
+        height: 36px;
+        background: transparent;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+  }
+
+#lookbook-{{ section.id }} .swiper-button-next:after, #lookbook-{{ section.id }} .swiper-button-prev:after {
+    color: #ffffff;
+  }
+  #lookbook-{{ section.id }} .mobile-nav .slide-counter {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin: 0 auto;
+   z-index: 1;
+  }
+}
+
+/* === Hotspot Modal === */
+#lookbook-{{ section.id }} .hotspot-modal {
+  position: absolute;
+  max-width: min(var(--modal-width-desktop), 90vw);
+  width: var(--modal-width-desktop);
+  background: #F5F5F7;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+  --tx: 0;
+  --ty: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(var(--tx), var(--ty)) scale(.95);
+  transition: opacity .25s ease, transform .25s ease;
+  z-index: 20;
+  overflow: hidden;
+}
+
+#lookbook-{{ section.id }} .hotspot-modal.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(var(--tx), var(--ty)) scale(1);
+}
+
+
+#lookbook-{{ section.id }} .hotspot-modal .inner_Modal-data {
+padding: var(--modal-padding-desktop);
+    text-align: center;
+}
+#lookbook-{{ section.id }} .hotspot-modal img {
+  max-height: var(--modal-image-height-desktop);
+  width: 100%;
+  object-fit: cover;
+  margin-bottom: 12px;
+  border-radius: 4px;
+}
+
+#lookbook-{{ section.id }} .hotspot-modal h3 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 0;
+  font-family: 'HelveticaNeueLTPro-BdEx';
+}
+
+#lookbook-{{ section.id }} .hotspot-modal p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 6px;
+  margin-top: 0;
+  font-family: 'HelveticaNeueLTPro-Ex';
+}
+#lookbook-{{ section.id }} .hotspot-modal span.custom-currency {
+    margin-right: 5px;
+}
+#lookbook-{{ section.id }} .hotspot-modal a {
+    display: block;
+    text-align: center;
+    border-radius: 4px;
+    font-size: 12px;
+    text-decoration: underline;
+    font-family: 'HelveticaNeueLTPro-Ex';
+}
+
+/* === Modal Position Classes === */
+#lookbook-{{ section.id }} .pos-top-left    { bottom: 100%; left: 0; margin-bottom: 8px; }
+#lookbook-{{ section.id }} .pos-top-center  { bottom: 100%; left: 50%; margin-bottom: 8px; --tx: -50%; }
+#lookbook-{{ section.id }} .pos-top-right   { bottom: 100%; right: 0; margin-bottom: 8px; }
+#lookbook-{{ section.id }} .pos-bottom-left { top: 100%; left: 0; margin-top: 8px; }
+#lookbook-{{ section.id }} .pos-bottom-center { top: 100%; left: 50%; margin-top: 8px; --tx: -50%; }
+#lookbook-{{ section.id }} .pos-bottom-right { top: 100%; right: 0; margin-top: 8px; }
+#lookbook-{{ section.id }} .pos-left        { right: 100%; top: 50%; margin-right: 8px; --ty: -50%; }
+#lookbook-{{ section.id }} .pos-right       { left: 100%; top: 50%; margin-left: 8px; --ty: -50%; }
+
+/* === Responsive Adjustments === */
+@media (max-width: 768px) {
+  #lookbook-{{ section.id }}.lookbook-section {
+    grid-template-columns: 1fr;
+  }
+  #lookbook-{{ section.id }} .hotspot {
+    top: var(--y-mobile);
+    left: var(--x-mobile);
+  }
+  #lookbook-{{ section.id }} .hotspot-btn {
+    width: var(--icon-size-mobile);
+    height: var(--icon-size-mobile);
+  }
+  #lookbook-{{ section.id }} .hotspot-modal {
+    width: var(--modal-width-mobile);
+    max-width: min(var(--modal-width-mobile), 92vw);
+  }
+  #lookbook-{{ section.id }} .hotspot-modal .inner_Modal-data {
+    padding: var(--modal-padding-mobile);
+  }
+  #lookbook-{{ section.id }} .hotspot-modal img {
+    max-height: var(--modal-image-height-mobile);
+  }
+}
+/* Smooth rotation */
+#lookbook-{{ section.id }} .hotspot-btn .icon-plus {
+  transition: transform .25s ease;
+  transform-origin: center;
+}
+
+/* When modal is open */
+#lookbook-{{ section.id }} .hotspot-btn.active .icon-plus {
+  transform: rotate(45deg);
+}
+
+/* Optional: rotate also on hover */
+#lookbook-{{ section.id }} .hotspot-btn:hover .icon-plus {
+  transform: rotate(45deg);
+}
+{% if request.locale.iso_code == 'ar' %}
+      #lookbook-{{ section.id }} .desktop-nav {
+left:unset;
+    right: 40px;
+        direction: ltr;
+    justify-content: flex-end;
+    }
+    #lookbook-{{ section.id }} .pos-desktop-top-right   {  right: unset; text-align: start; left:20px; }
+    @media (min-width: 768px) {
+    #lookbook-{{ section.id }} .pos-desktop-center-left{right: 40px;}
+    }
+  #lookbook-{{ section.id }} .swiper-slide img {-webkit-transform: scaleX(-1);
+  transform: scaleX(-1);}
+  @media (max-width: 768px) {
+  #lookbook-{{ section.id }} .pos-mobile-top-center  {right: 10px; left:unset;}
+  #lookbook-{{ section.id }} .slide-text h3{
+    margin: 0 0px 30px !important
+  }
+  }
+  @media (min-width: 768px) {
+  #lookbook-{{ section.id }} .pos-mobile-top-center  {right: 40px; left:unset;}
+  #lookbook-{{ section.id }} .banner-button {padding: 10px 30px;}
+  }
+  
+{% else %}
+  @media (min-width: 768px) {
+  #lookbook-{{ section.id }} .pos-desktop-center-left{left: 40px;}
+  #lookbook-{{ section.id }} .banner-button {    padding: 10px 30px 6px;}
+  }
+  
+{% endif %}
+{% endstyle %}
+
+<section id="lookbook-{{ section.id }}" class="lookbook-section {{ section.settings.custom_class }}">
+  <div class="soyeon-corner-text-t">{{ section.settings.corner_text }}</div>
+  
+  <!-- ✅ Desktop Nav & Counter -->
+  {% comment %} <div class="lookbook-controls desktop-nav">
+    <button class="swiper-button-prev"></button>
+    {% assign total_slides = section.blocks | where: 'type', 'slide' | size %}
+    <div class="slide-counter"> 1 of {{ total_slides }}</div>
+    <button class="swiper-button-next"></button>
+  </div> {% endcomment %}
+
+
+  <!-- Right Column -->
+  <div class="lookbook-right">
+    <div id="swiper-{{ section.id }}" class="swiper">
+      <div class="swiper-wrapper">
+        {% assign slides = section.blocks | where: 'type', 'slide' %}
+        {% for slide in slides %}
+          <div class="swiper-slide" id="{{ slide.settings.slide_id }}">
+            <div class="slide-overlay">&nbsp;</div>
+            <picture>
+              {% if slide.settings.slide_image_mobile %}
+                <source media="(max-width: 768px)" srcset="{{ slide.settings.slide_image_mobile | img_url: 'master' }}">
+              {% endif %}
+              {% if slide.settings.slide_image_desktop %}
+                <img
+                  src="{{ slide.settings.slide_image_desktop | img_url: 'master' }}"
+                  alt="Lookbook Slide"
+                  {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy" fetchpriority="low"{% endif %}
+                >
+              {% endif %}
+            </picture>
+  <!-- ✅ Dynamic Text Overlay -->
+  {% if slide.settings.slide_heading or slide.settings.slide_text %}
+    <div class="slide-text pos-desktop-{{ slide.settings.text_position_desktop }} pos-mobile-{{ slide.settings.text_position_mobile }}">
+      {% if slide.settings.slide_heading %}
+        <h3 class="slide-heading" >{{ slide.settings.slide_heading }}</h3>
+      {% endif %}
+                        {% if slide.settings.description %}
+                       <p class="lookbook-desc">{{ slide.settings.description }}</p>
+                       {% endif %}
+
+                        {% if slide.settings.button_text %}
+                        <a href="{{ slide.settings.button_link }}" class="banner-button">{{ slide.settings.button_text }}</a>
+                        {% endif %}
+
+                        {% if slide.settings.button_texttwo %}
+                        <a href="{{ slide.settings.button_linktwo }}" class="banner-button">{{ slide.settings.button_texttwo }}</a>
+                          {% endif %}
+                       
+
+    </div>
+     <a href="{{ slide.settings.button_link }}" class="banner-button for-mobi">{{ slide.settings.button_text }}</a>
+  {% endif %}
+            <!-- Hotspots for this slide -->
+            {% for hotspot in section.blocks %}
+              {% if hotspot.type == 'hotspot' and hotspot.settings.parent_slide == slide.settings.slide_id %}
+                {% assign pos_class = '' %}
+                {% case hotspot.settings.modal_position %}
+                  {% when 'top-left' %}{% assign pos_class = 'pos-top-left' %}
+                  {% when 'top-center' %}{% assign pos_class = 'pos-top-center' %}
+                  {% when 'top-right' %}{% assign pos_class = 'pos-top-right' %}
+                  {% when 'bottom-left' %}{% assign pos_class = 'pos-bottom-left' %}
+                  {% when 'bottom-center' %}{% assign pos_class = 'pos-bottom-center' %}
+                  {% when 'bottom-right' %}{% assign pos_class = 'pos-bottom-right' %}
+                  {% when 'left' %}{% assign pos_class = 'pos-left' %}
+                  {% when 'right' %}{% assign pos_class = 'pos-right' %}
+                {% endcase %}
+                <div class="hotspot"
+  style="--x-desktop: {{ hotspot.settings.x_pos_desktop }}%; --y-desktop: {{ hotspot.settings.y_pos_desktop }}%; --x-mobile: {{ hotspot.settings.x_pos_mobile }}%; --y-mobile: {{ hotspot.settings.y_pos_mobile }}%;">
+
+  <!-- Hotspot Button -->
+
+
+  <!-- Modal -->
+  {% assign product = all_products[hotspot.settings.product] %}
+  {% assign variant = nil %}
+
+  {% if hotspot.settings.variant_id != blank and product %}
+    {% assign variant_id_num = hotspot.settings.variant_id | plus: 0 %}
+    {% for v in product.variants %}
+      {% if v.id == variant_id_num %}
+        {% assign variant = v %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+
+  <div class="hotspot-modal {{ pos_class }}" role="dialog" aria-modal="true">
+    {% if variant %}
+      {% if variant.featured_image %}
+        <img src="{{ variant.featured_image | img_url: '800x' }}" alt="{{ variant.title }}" loading="lazy">
+      {% endif %}
+      <div class="inner_Modal-data">
+        <h3>{{ product.title }} — {{ variant.title }}</h3>
+        <p>{{ variant.price | money }}</p>
+        <a href="{{ variant.url }}">Shop Now</a>
+      </div>
+    {% elsif product %}
+      {% if product.featured_image %}
+        <img src="{{ product.featured_image | img_url: '800x' }}" alt="{{ product.title }}" loading="lazy">
+      {% endif %}
+      <div class="inner_Modal-data">
+        <h3>{{ product.title }}</h3>
+        <p>{{ product.price | money }}</p>
+        <a href="{{ product.url }}">Shop Now</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+        <!-- Navigation Buttons -->
+  {% comment %} <div class="lookbook-controls mobile-nav">
+    <button class="swiper-button-prev"></button>
+    {% assign total_slides = section.blocks | where: 'type', 'slide' | size %}
+    <div class="slide-counter">1 of {{ total_slides }}</div>
+    <button class="swiper-button-next"></button>
+  </div> {% endcomment %}
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const section = document.querySelector('#lookbook-{{ section.id }}');
+  if (!section) return;
+
+  const swiperEl = section.querySelector('.swiper');
+
+  const swiper = new Swiper(swiperEl, {
+    slidesPerView: 1,
+    navigation: {
+      nextEl: [
+        section.querySelector('.desktop-nav .swiper-button-next'),
+        section.querySelector('.mobile-nav .swiper-button-next')
+      ],
+      prevEl: [
+        section.querySelector('.desktop-nav .swiper-button-prev'),
+        section.querySelector('.mobile-nav .swiper-button-prev')
+      ],
+    },
+    observer: true,
+    observeParents: true,
+    preloadImages: false,
+    lazy: true,
+  });
+
+  swiperEl.querySelectorAll('img').forEach(img => {
+    if (img.complete) {
+      swiper.update();
+    } else {
+      img.addEventListener('load', () => swiper.update());
+    }
+  });
+
+  function closeAllHotspots() {
+    section.querySelectorAll('.hotspot-modal').forEach(m => m.classList.remove('show'));
+    section.querySelectorAll('.slide-overlay').forEach(o => o.classList.remove('visible'));
+    section.querySelectorAll('.hotspot-btn').forEach(b => {
+      b.classList.remove('active');
+      b.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function toggleHotspot(btn) {
+    const modal = btn.nextElementSibling;
+    const slide = btn.closest('.swiper-slide');
+    const overlay = slide.querySelector('.slide-overlay');
+    const isOpen = modal.classList.contains('show');
+
+    if (isOpen) {
+      modal.classList.remove('show');
+      overlay.classList.remove('visible');
+      btn.classList.remove('active');
+      btn.setAttribute('aria-expanded', 'false');
+    } else {
+      closeAllHotspots();
+      modal.classList.add('show');
+      overlay.classList.add('visible');
+      btn.classList.add('active');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  }
+
+  swiper.on('slideChange', closeAllHotspots);
+
+  swiperEl.querySelectorAll('.swiper-slide').forEach(slide => {
+    slide.addEventListener('click', e => {
+      if (e.target.closest('.hotspot-btn') || e.target.closest('.hotspot-modal')) return;
+      closeAllHotspots();
+    });
+  });
+
+  swiperEl.querySelectorAll('.slide-overlay').forEach(overlay => {
+    overlay.addEventListener('click', closeAllHotspots);
+  });
+
+  const counterEls = section.querySelectorAll('.slide-counter');
+  if (counterEls.length) {
+    counterEls.forEach(el => {
+      el.textContent = '1 of ' + swiper.slides.length;
+    });
+    swiper.on('slideChange', () => {
+      counterEls.forEach(el => {
+        el.textContent = ' ' + (swiper.realIndex + 1) + ' of ' + swiper.slides.length;
+      });
+    });
+  }
+
+  if (window.innerWidth > 1024) {
+    section.querySelectorAll('.hotspot-btn').forEach(btn => {
+      btn.addEventListener('mouseenter', () => {
+        toggleHotspot(btn);
+      });
+    });
+  }
+
+  section.querySelectorAll('.hotspot-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      toggleHotspot(btn);
+    });
+  });
+});
+</script>
+

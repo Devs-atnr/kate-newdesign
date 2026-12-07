@@ -1,0 +1,41 @@
+{%- style -%}
+  .custom-related-products-{{ section.id }} .product-grid .card__badge.bottom.left {
+    display:none;
+  }
+  .custom-related-products-{{ section.id }} .product-grid {
+    display: flex;
+    gap: 0;
+        flex-wrap: wrap;
+        background: #fff;
+  }
+.custom-related-products-{{ section.id }} .product-grid .card-wrapper{
+  
+    flex: 0 0 50%;
+    width: 50%;
+}
+{%- endstyle -%}
+
+<div class="custom-related-products-{{ section.id }} color-scheme-1 gradient">
+  <product-recommendations
+    class="section-{{ section.id }}-spacing isolate"
+    data-url="{{ routes.product_recommendations_url }}?limit=4"
+    data-section-id="{{ section.id }}"
+    data-product-id="{{ product.id }}"
+  >
+    {% if recommendations.performed and recommendations.products_count > 0 %}
+      <div class="product-grid">
+        {% for recommendation in recommendations.products %}
+          {% render 'card-product',
+            card_product: recommendation,
+            media_aspect_ratio: 'adapt',
+            image_shape: 'default',
+            show_secondary_image: false,
+            show_vendor: false,
+            show_rating: false,
+            skip_styles: true
+          %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </product-recommendations>
+</div>

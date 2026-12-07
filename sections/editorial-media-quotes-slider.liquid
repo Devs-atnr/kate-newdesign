@@ -1,0 +1,871 @@
+{% liquid
+  assign section_id = 'editorial-media-quotes-slider-' | append: section.id
+%}
+
+<section id="{{ section_id }}" class="editorial-media-slider">
+  <div class="editorial-media-slider__wrap">
+    <div
+      class="editorial-media-slider__track"
+      data-slider-track
+      role="region"
+      aria-label="{{ section.settings.a11y_label | escape }}"
+    >
+      {% for block in section.blocks %}
+        {% liquid
+          assign has_link = false
+          if block.settings.slide_link != blank
+            assign has_link = true
+          endif
+        %}
+
+        <div
+          class="editorial-media-slider__slide editorial-media-slider__slide--{{ block.settings.slide_type }}"
+          style="--slide-bg: {{ block.settings.slide_bg }};"
+          {{ block.shopify_attributes }}
+          data-slide-index="{{ forloop.index0 }}"
+        >
+          {% if has_link %}
+            <a href="{{ block.settings.slide_link }}" class="editorial-media-slider__slide-link" aria-label="{{ block.settings.heading | default: block.settings.bottom_label | escape }}">
+          {% endif %}
+
+          <div class="editorial-media-slider__slide-inner">
+
+            {% case block.settings.slide_type %}
+              {% when 'image' %}
+                <div class="editorial-media-slider__media editorial-media-slider__media--image">
+                  {% if block.settings.image != blank %}
+                    {{
+                      block.settings.image
+                      | image_url: width: 2200
+                      | image_tag:
+                        loading: 'lazy',
+                        widths: '400, 550, 750, 900, 1100, 1500, 1800, 2200',
+                        sizes: '(min-width: 990px) 25vw, 72vw',
+                        class: 'editorial-media-slider__image',
+                        alt: block.settings.image.alt | escape
+                    }}
+                  {% else %}
+                    {{ 'image' | placeholder_svg_tag: 'editorial-media-slider__placeholder placeholder-svg' }}
+                  {% endif %}
+                </div>
+
+              {% when 'video' %}
+                <div class="editorial-media-slider__media editorial-media-slider__media--video">
+                  {% if block.settings.video != blank %}
+                    {{
+                      block.settings.video
+                      | video_tag:
+                        class: 'editorial-media-slider__video',
+                        autoplay: true,
+                        loop: true,
+                        muted: true,
+                        controls: false,
+                        playsinline: true,
+                        preload: 'metadata'
+                    }}
+                    <div class="editorial-media-slider__video-controls" {% if has_link %}data-prevent-link{% endif %}>
+                      <button
+                        type="button"
+                        class="editorial-media-slider__video-btn"
+                        data-video-toggle-play
+                        aria-label="Pause video"
+                      >
+                        <span data-play-state="pause">❚❚</span>
+                      </button>
+                      <button
+                        type="button"
+                        class="editorial-media-slider__video-btn"
+                        data-video-toggle-mute
+                        aria-label="Unmute video"
+                      >
+                        <span data-mute-state="muted">🔇</span>
+                      </button>
+                    </div>
+                  {% else %}
+                    <div class="editorial-media-slider__empty">
+                      Video not selected
+                    </div>
+                  {% endif %}
+                </div>
+
+              {% when 'content' %}
+                <div class="editorial-media-slider__content-slide">
+                  <div class="editorial-media-slider__content-wrap">
+                    {% if block.settings.heading != blank %}
+                      <div class="editorial-media-slider__quote rte">
+                        {{ block.settings.heading }}
+                      </div>
+                    {% endif %}
+
+                    {% if block.settings.subtext != blank %}
+                      <div class="editorial-media-slider__subtext">
+                        {{ block.settings.subtext }}
+                      </div>
+                    {% endif %}
+                  </div>
+                </div>
+            {% endcase %}
+
+            {% if block.settings.bottom_label != blank %}
+              <div class="editorial-media-slider__bottom-label">
+                {{ block.settings.bottom_label }}
+              </div>
+            {% endif %}
+
+          </div>
+
+          {% if has_link %}
+            </a>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="editorial-media-slider__dots" data-slider-dots>
+      {% for block in section.blocks %}
+        <button
+          type="button"
+          class="editorial-media-slider__dot{% if forloop.first %} is-active{% endif %}"
+          data-dot-index="{{ forloop.index0 }}"
+          aria-label="Go to slide {{ forloop.index }}"
+        ></button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  #{{ section_id }} {
+    --section-bg: {{ section.settings.section_bg }};
+    --section-padding-top: {{ section.settings.padding_top }}px;
+    --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --desktop-gap: {{ section.settings.desktop_gap }}px;
+    --mobile-gap: {{ section.settings.mobile_gap }}px;
+    {% comment %} --slide-height-desktop: {{ section.settings.slide_height_desktop }}px; {% endcomment %}
+    {% comment %} --slide-height-mobile: {{ section.settings.slide_height_mobile }}px; {% endcomment %}
+    --mobile-side-peek: {{ section.settings.mobile_side_peek }}px;
+    --slide-radius: {{ section.settings.slide_radius }}px;
+    --content-max-width: {{ section.settings.content_max_width }}px;
+    --quote-color: {{ section.settings.quote_color }};
+    --subtext-color: {{ section.settings.subtext_color }};
+    --bottom-label-color: {{ section.settings.bottom_label_color }};
+  }
+
+  #{{ section_id }}.editorial-media-slider {
+    background: var(--section-bg);
+    padding-top: var(--section-padding-top);
+    padding-bottom: var(--section-padding-bottom);
+    overflow: hidden;
+  }
+
+  #{{ section_id }} .editorial-media-slider__wrap {
+    width: 100%;
+  }
+
+  #{{ section_id }} .editorial-media-slider__track {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--desktop-gap);
+    align-items: stretch;
+  }
+
+  #{{ section_id }} .editorial-media-slider__slide {
+    min-width: 0;
+    background: var(--slide-bg, #f3efe5);
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--slide-radius);
+  }
+
+  #{{ section_id }} .editorial-media-slider__slide-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    height: 100%;
+  }
+
+  #{{ section_id }} .editorial-media-slider__slide-inner {
+    position: relative;
+    min-height: var(--slide-height-desktop);
+    height: 100%;
+  }
+
+  #{{ section_id }} .editorial-media-slider__media,
+  #{{ section_id }} .editorial-media-slider__content-slide {
+    width: 100%;
+    min-height: 100%;
+    height: 100%;
+    {% comment %} min-height: var(--slide-height-desktop); {% endcomment %}
+  }
+
+  #{{ section_id }} .editorial-media-slider__media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--slide-bg, #f3efe5);
+    position: relative;
+  }
+
+  #{{ section_id }} .editorial-media-slider__image,
+  #{{ section_id }} .editorial-media-slider__video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    object-position: center center;
+    background: var(--slide-bg, #f3efe5);
+  }
+
+  #{{ section_id }} .editorial-media-slider__video {
+    pointer-events: none;
+  }
+
+  #{{ section_id }} .editorial-media-slider__content-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 36px 26px;
+    background: var(--slide-bg, #f3efe5);
+  }
+
+  #{{ section_id }} .editorial-media-slider__content-wrap {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+  }
+
+  #{{ section_id }} .editorial-media-slider__quote {
+    color: var(--quote-color);
+    font-size: clamp(26px, 2vw, 27px);
+    line-height: 1.45;
+  }
+
+  #{{ section_id }} .editorial-media-slider__quote p {
+    margin: 0;
+    font-family: "GaramondMTPro";
+  }
+
+  #{{ section_id }} .editorial-media-slider__subtext {
+    margin-top: 18px;
+    color: var(--subtext-color);
+    font-size: 16px;
+    line-height: 1.4;
+    font-family: "GaramondMTPro";
+  }
+
+  #{{ section_id }} .editorial-media-slider__bottom-label {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    z-index: 3;
+    color: var(--bottom-label-color);
+    font-size: 14px;
+    line-height: 1.2;
+    font-weight: 400;
+    text-shadow: 0 1px 2px rgba(0,0,0,.28);
+    pointer-events: none;
+    font-family: "HelveticaNeue53ExtendedNormal";
+  }
+
+  #{{ section_id }} .editorial-media-slider__slide--content .editorial-media-slider__bottom-label {
+    color: var(--subtext-color);
+    text-shadow: none;
+  }
+
+  #{{ section_id }} .editorial-media-slider__video-controls {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    z-index: 4;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  #{{ section_id }} .editorial-media-slider__video-btn {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(0,0,0,.55);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    font-size: 14px;
+  }
+
+  #{{ section_id }} .editorial-media-slider__video-btn:hover {
+    background: rgba(0,0,0,.72);
+  }
+
+  #{{ section_id }} .editorial-media-slider__placeholder,
+  #{{ section_id }} .editorial-media-slider__empty {
+    width: 100%;
+    height: 100%;
+    min-height: var(--slide-height-desktop);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,.04);
+    color: #333;
+  }
+
+  #{{ section_id }} .editorial-media-slider__dots {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  #{{ section_id }} .editorial-media-slider__dot {
+    width: 8px;
+    height: 8px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(0,0,0,.22);
+    padding: 0;
+    cursor: pointer;
+  }
+
+  #{{ section_id }} .editorial-media-slider__dot.is-active {
+    background: rgba(0,0,0,.65);
+  }
+
+
+  
+  /* Base RTL settings for Desktop (CSS Grid auto-align kar lega) */
+  html[dir="rtl"] #{{ section_id }} .editorial-media-slider__track,
+  [dir="rtl"] #{{ section_id }} .editorial-media-slider__track {
+    direction: rtl;
+  }
+
+  html[dir="rtl"] #{{ section_id }} .editorial-media-slider__quote,
+  html[dir="rtl"] #{{ section_id }} .editorial-media-slider__subtext,
+  [dir="rtl"] #{{ section_id }} .editorial-media-slider__quote,
+  [dir="rtl"] #{{ section_id }} .editorial-media-slider__subtext {
+    direction: rtl;
+    text-align: center;
+  }
+
+  html[dir="rtl"] #{{ section_id }} .editorial-media-slider__bottom-label,
+  [dir="rtl"] #{{ section_id }} .editorial-media-slider__bottom-label {
+    left: auto;
+    right: 10px;
+  }
+
+  html[dir="rtl"] #{{ section_id }} .editorial-media-slider__video-controls,
+  [dir="rtl"] #{{ section_id }} .editorial-media-slider__video-controls {
+    right: auto;
+    left: 12px;
+  }
+
+  /* RTL settings specifically for Mobile Slider */
+  @media screen and (max-width: 989px) {
+    html[dir="rtl"] #{{ section_id }} .editorial-media-slider__track,
+    [dir="rtl"] #{{ section_id }} .editorial-media-slider__track {
+      direction: ltr !important; /* Force LTR to keep  JS math working */
+      flex-direction: row-reverse; /* Visually flip slides so order goes from right to left */
+    }
+
+    html[dir="rtl"] #{{ section_id }} .editorial-media-slider__dots,
+    [dir="rtl"] #{{ section_id }} .editorial-media-slider__dots {
+      direction: rtl; /* Flip dots so dot 1 is on the right */
+    }
+  }
+
+  @media screen and (max-width: 989px) {
+.sec-tee h2 {  font-size: 24px !important;}
+   #{{ section_id }} .editorial-media-slider__wrap {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    #{{ section_id }} .editorial-media-slider__track {
+      display: flex;
+      gap: var(--mobile-gap);
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-left: var(--mobile-side-peek);
+      padding-right: var(--mobile-side-peek);
+    }
+
+    #{{ section_id }} .editorial-media-slider__track::-webkit-scrollbar {
+      display: none;
+    }
+
+    #{{ section_id }} .editorial-media-slider__slide {
+      flex: 0 0 calc(100% - (var(--mobile-side-peek) * 2));
+      scroll-snap-align: center;
+    }
+
+    #{{ section_id }} .editorial-media-slider__slide-inner,
+    #{{ section_id }} .editorial-media-slider__media,
+    #{{ section_id }} .editorial-media-slider__content-slide,
+    #{{ section_id }} .editorial-media-slider__placeholder,
+    #{{ section_id }} .editorial-media-slider__empty {
+      min-height: var(--slide-height-mobile);
+    }
+
+    #{{ section_id }} .editorial-media-slider__quote {
+      font-size: clamp(22px, 4.6vw, 34px);
+    }
+
+    #{{ section_id }} .editorial-media-slider__dots {
+      display: flex;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #{{ section_id }} .editorial-media-slider__content-slide {
+      padding: 28px 20px;
+    }
+
+    #{{ section_id }} .editorial-media-slider__bottom-label {
+      font-size: 13px;
+    }
+
+    #{{ section_id }} .editorial-media-slider__video-btn {
+      width: 32px;
+      height: 32px;
+      font-size: 13px;
+    }
+  }
+</style>
+
+{% if request.locale.iso_code == 'ar' %}
+    <style>
+.editorial-media-slider__quote p {
+    font-family: unset !important;
+}
+.editorial-media-slider__subtext {
+    font-family: unset !important;
+}
+</style>
+{% else %}
+    
+{% endif %}
+
+<script>
+  (function() {
+    const section = document.getElementById('{{ section_id }}');
+    if (!section) return;
+
+    const track = section.querySelector('[data-slider-track]');
+    const dotsWrap = section.querySelector('[data-slider-dots]');
+    const dots = dotsWrap ? Array.from(dotsWrap.querySelectorAll('.editorial-media-slider__dot')) : [];
+    const mq = window.matchMedia('(max-width: 989px)');
+
+    function getSlides() {
+      return Array.from(track.querySelectorAll('.editorial-media-slider__slide'));
+    }
+
+    const isMobileSlider = () => window.matchMedia('(max-width: 989px)').matches;
+
+function setupLoopClones() {
+  if (!isMobileSlider()) return;
+  if (track.dataset.loopReady === 'true') return;
+
+  const slides = Array.from(track.querySelectorAll('.editorial-media-slider__slide'));
+  if (slides.length < 2) return;
+
+  const firstClone = slides[0].cloneNode(true);
+  const lastClone = slides[slides.length - 1].cloneNode(true);
+
+  firstClone.setAttribute('data-clone', 'true');
+  lastClone.setAttribute('data-clone', 'true');
+
+  track.appendChild(firstClone);
+  track.insertBefore(lastClone, track.firstChild);
+
+  track.dataset.loopReady = 'true';
+
+  requestAnimationFrame(() => {
+    const updatedSlides = Array.from(track.querySelectorAll('.editorial-media-slider__slide'));
+    const firstRealSlide = updatedSlides[1];
+    if (firstRealSlide) {
+      const left = firstRealSlide.offsetLeft - ((track.clientWidth - firstRealSlide.clientWidth) / 2);
+      track.scrollLeft = left;
+    }
+  });
+} 
+
+
+function handleInfiniteLoop() { if (!isMobileSlider()) return; if (track.dataset.loopReady !== 'true') return; const slides = Array.from(track.querySelectorAll('.editorial-media-slider__slide')); if (slides.length < 3) return; const firstSlide = slides[0]; const lastSlide = slides[slides.length - 1]; const secondSlide = slides[1]; const secondLastSlide = slides[slides.length - 2]; const trackCenter = track.scrollLeft + (track.clientWidth / 2); const firstCenter = firstSlide.offsetLeft + (firstSlide.clientWidth / 2); const lastCenter = lastSlide.offsetLeft + (lastSlide.clientWidth / 2); const threshold = 30; if (Math.abs(trackCenter - firstCenter) < threshold) { const target = secondLastSlide.offsetLeft - ((track.clientWidth - secondLastSlide.clientWidth) / 2); track.scrollLeft = target; } if (Math.abs(trackCenter - lastCenter) < threshold) { const target = secondSlide.offsetLeft - ((track.clientWidth - secondSlide.clientWidth) / 2); track.scrollLeft = target; } }
+
+    function updateDots() {
+      if (!dots.length || !mq.matches) return;
+
+      const slides = getSlides().filter(slide => !slide.hasAttribute('data-clone'));
+      const trackRect = track.getBoundingClientRect();
+      const trackCenter = trackRect.left + (trackRect.width / 2);
+
+      let activeIndex = 0;
+      let minDistance = Infinity;
+
+      slides.forEach((slide, index) => {
+        const rect = slide.getBoundingClientRect();
+        const slideCenter = rect.left + (rect.width / 2);
+        const distance = Math.abs(trackCenter - slideCenter);
+
+        if (distance < minDistance) {
+          minDistance = distance;
+          activeIndex = index;
+        }
+      });
+
+      dots.forEach((dot, index) => {
+        dot.classList.toggle('is-active', index === activeIndex);
+      });
+    }
+
+    function scrollToSlide(index) {
+      const slides = getSlides().filter(slide => !slide.hasAttribute('data-clone'));
+      const slide = slides[index];
+      if (!slide) return;
+
+      const left = slide.offsetLeft - ((track.clientWidth - slide.clientWidth) / 2);
+      track.scrollTo({
+        left: left,
+        behavior: 'smooth'
+      });
+    }
+
+       // --- Yahan Definitions add karein ---
+      let autoplayInterval;
+      const startAutoplay = () => {
+        if (!mq.matches || !dots.length) return;
+        autoplayInterval = setInterval(() => {
+          const activeDot = dotsWrap.querySelector('.is-active');
+          const currentIndex = activeDot ? parseInt(activeDot.getAttribute('data-dot-index')) : 0;
+          const nextIndex = (currentIndex + 1) % dots.length;
+          scrollToSlide(nextIndex);
+        }, 3000);
+      };
+
+      const stopAutoplay = () => {
+        if (autoplayInterval) clearInterval(autoplayInterval);
+      };
+
+    if (dots.length) {
+      dots.forEach((dot) => {
+        dot.addEventListener('click', function() {
+          if (!mq.matches) return;
+          const index = Number(this.getAttribute('data-dot-index'));
+          scrollToSlide(index);
+        });
+      });
+    }
+   
+
+   
+
+      let ticking = false;
+      function handleScroll() {
+          
+        if (!mq.matches) return;
+        if (!ticking) {
+          window.requestAnimationFrame(function() { 
+              handleInfiniteLoop();
+            updateDots();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }
+
+      track.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', function() {
+  updateDots();
+  setupLoopClones();
+
+
+  
+});
+    window.addEventListener('load', updateDots);
+    setupLoopClones();
+    updateDots();
+
+    startAutoplay(); 
+
+    // Touch interaction handle karne ke liye
+    track.addEventListener('touchstart', stopAutoplay, { passive: true });
+    track.addEventListener('touchend', startAutoplay, { passive: true });
+
+    const videoSlides = Array.from(section.querySelectorAll('.editorial-media-slider__slide--video'))
+  .filter(slide => !slide.hasAttribute('data-clone'));
+
+    videoSlides.forEach((slide) => {
+      const video = slide.querySelector('video');
+      const playBtn = slide.querySelector('[data-video-toggle-play]');
+      const muteBtn = slide.querySelector('[data-video-toggle-mute]');
+
+      if (!video) return;
+
+      video.muted = true;
+      video.setAttribute('muted', 'muted');
+
+      const playIcon = playBtn ? playBtn.querySelector('span') : null;
+      const muteIcon = muteBtn ? muteBtn.querySelector('span') : null;
+
+      function syncPlayUi() {
+        if (!playBtn || !playIcon) return;
+        if (video.paused) {
+          playIcon.textContent = '▶';
+          playBtn.setAttribute('aria-label', 'Play video');
+        } else {
+          playIcon.textContent = '❚❚';
+          playBtn.setAttribute('aria-label', 'Pause video');
+        }
+      }
+
+      function syncMuteUi() {
+        if (!muteBtn || !muteIcon) return;
+        if (video.muted) {
+          muteIcon.textContent = '🔇';
+          muteBtn.setAttribute('aria-label', 'Unmute video');
+        } else {
+          muteIcon.textContent = '🔊';
+          muteBtn.setAttribute('aria-label', 'Mute video');
+        }
+      }
+
+      syncPlayUi();
+      syncMuteUi();
+
+      if (playBtn) {
+        playBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+
+          if (video.paused) {
+            video.play();
+          } else {
+            video.pause();
+          }
+          syncPlayUi();
+        });
+      }
+
+      if (muteBtn) {
+        muteBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+
+          video.muted = !video.muted;
+          syncMuteUi();
+        });
+      }
+
+      video.addEventListener('play', syncPlayUi);
+      video.addEventListener('pause', syncPlayUi);
+      video.addEventListener('volumechange', syncMuteUi);
+    });
+
+    const preventLinkAreas = section.querySelectorAll('[data-prevent-link]');
+    preventLinkAreas.forEach((el) => {
+      el.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Editorial media slider",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "a11y_label",
+      "label": "Accessibility label",
+      "default": "Editorial media slider"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section background",
+      "default": "#f4f4f4"
+    },
+    {
+      "type": "color",
+      "id": "quote_color",
+      "label": "Quote text color",
+      "default": "#2d261f"
+    },
+    {
+      "type": "color",
+      "id": "subtext_color",
+      "label": "Subtext color",
+      "default": "#3e352d"
+    },
+    {
+      "type": "color",
+      "id": "bottom_label_color",
+      "label": "Bottom label color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "desktop_gap",
+      "label": "Desktop gap",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "mobile_gap",
+      "label": "Mobile gap",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "mobile_side_peek",
+      "label": "Mobile side peek",
+      "min": 8,
+      "max": 80,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "slide_height_desktop",
+      "label": "Desktop slide height",
+      "min": 300,
+      "max": 900,
+      "step": 20,
+      "default": 780
+    },
+    {
+      "type": "range",
+      "id": "slide_height_mobile",
+      "label": "Mobile slide height",
+      "min": 220,
+      "max": 700,
+      "step": 10,
+      "default": 520
+    },
+    {
+      "type": "range",
+      "id": "slide_radius",
+      "label": "Slide corner radius",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "label": "Content slide max width",
+      "min": 180,
+      "max": 500,
+      "step": 10,
+      "default": 300
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 20
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "select",
+          "id": "slide_type",
+          "label": "Slide type",
+          "options": [
+            { "value": "image", "label": "Image" },
+            { "value": "video", "label": "Video" },
+            { "value": "content", "label": "Plain content" }
+          ],
+          "default": "image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        },
+        {
+          "type": "richtext",
+          "id": "heading",
+          "label": "Content text",
+          "default": "<p>“ This bag is giving all the drama—especially with the book charm. ”</p>"
+        },
+        {
+          "type": "text",
+          "id": "subtext",
+          "label": "Subtext",
+          "default": "—Name"
+        },
+        {
+          "type": "text",
+          "id": "bottom_label",
+          "label": "Bottom left text",
+          "default": "Storm Reid"
+        },
+        {
+          "type": "url",
+          "id": "slide_link",
+          "label": "Optional slide link"
+        },
+        {
+          "type": "color",
+          "id": "slide_bg",
+          "label": "Slide background color",
+          "default": "#eae3d8"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Editorial media slider",
+      "blocks": [
+        { "type": "slide" },
+        { "type": "slide", "settings": { "slide_type": "content" } },
+        { "type": "slide", "settings": { "slide_type": "video" } },
+        { "type": "slide" }
+      ]
+    }
+  ]
+}
+{% endschema %}

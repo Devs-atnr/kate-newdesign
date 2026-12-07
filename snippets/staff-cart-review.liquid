@@ -1,0 +1,1325 @@
+{% comment %}
+  snippets/staff-cart-review.liquid
+
+  Include once, anywhere on the product page (end of main-product.liquid
+  is fine):
+    {% render 'staff-cart-review' %}
+
+  Flow (3 steps):
+  1. INFO    — customer details + delivery/pickup choice (+ store picker if pickup)
+  2. REVIEW  — items with per-item price, delivery fee if applicable, composite
+               image, and a summary of the info from step 1 with an Edit link.
+               "Continue" here POSTs everything to /api/orders.
+  3. PAYMENT — once the order is saved, generates a PayTab hosted payment page
+               link, shows it as a QR code + copyable link, offers "Email the
+               customer the link", and polls the backend until PayTab confirms
+               the payment, showing "Payment Verified".
+
+  Requires staff-gate.liquid to run first (sets window.__staffAuth + fires
+  "staffgate:authenticated"), and window.STAFF_API_BASE to be set.
+
+  ASSUMPTION (flag for Ahmed): per-item prices for the review-step breakdown
+  are read from item.price / item.unitPrice on each rose/souvenir object in
+  window._pc.savedSelection. If product-customizer.js uses a different field
+  name, only getItemPrice() below needs to change. The actual amount charged
+  is NOT derived from these per-item numbers — it still uses the existing
+  #total-price element on the page (same source of truth as before) plus the
+  delivery fee, so a missing/mislabeled per-item price only affects the
+  cosmetic breakdown, never what gets charged.
+{% endcomment %}
+
+<style>
+  #staffcart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 999998;
+    background: #fff;
+    display: none;
+    align-items: stretch;
+    justify-content: stretch;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  #staffcart-card {
+    background: #fff;
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    overflow-y: auto;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 32px 24px 40px;
+    box-sizing: border-box;
+    margin: 0 auto;
+  }
+
+  #staffcart-card .staffcart-step-inner {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  #staffcart-card h2 {
+    margin: 0 0 18px;
+    font-size: 19px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .staffcart-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+  }
+
+  .staffcart-row img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    flex-shrink: 0;
+    background: #fafafa;
+  }
+
+  .staffcart-row-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .staffcart-row-title {
+    font-weight: 600;
+  }
+
+  .staffcart-row-sub {
+    font-size: 12px;
+    color: #888;
+  }
+
+  .staffcart-row-price {
+    font-weight: 700;
+    white-space: nowrap;
+    align-self: center;
+  }
+
+  .staffcart-section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #999;
+    margin: 18px 0 4px;
+  }
+
+  .staffcart-price-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 14px;
+  }
+
+  #staffcart-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 10px;
+    padding-top: 14px;
+    border-top: 2px solid #111;
+  }
+
+  #staffcart-total-value {
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  #staffcart-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  #staffcart-actions button {
+    flex: 1;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  #staffcart-cancel,
+  #staffcart-back {
+    background: #fff;
+    border: 1.5px solid #ddd;
+    color: #333;
+  }
+
+  #staffcart-confirm {
+    background: #111;
+    border: none;
+    color: #fff;
+  }
+
+  #staffcart-confirm:disabled {
+    background: #999;
+    cursor: not-allowed;
+  }
+
+  .staffcart-field {
+    margin-bottom: 14px;
+  }
+
+  .staffcart-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+  }
+
+  .staffcart-field input,
+  .staffcart-field textarea,
+  .staffcart-field select {
+    width: 100%;
+    font-size: 14px;
+    padding: 11px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    box-sizing: border-box;
+    font-family: inherit;
+    resize: vertical;
+    background: #fff;
+  }
+
+  .staffcart-field input:focus,
+  .staffcart-field textarea:focus,
+  .staffcart-field select:focus {
+    border-color: #111;
+  }
+
+  #staffcart-info-error,
+  #staffcart-payment-error {
+    color: #d92d20;
+    font-size: 12px;
+    min-height: 16px;
+    margin: 6px 0 0;
+  }
+
+  .staffcart-fulfillment-options {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .staffcart-fulfillment-option {
+    flex: 1;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    user-select: none;
+  }
+
+  .staffcart-fulfillment-option.is-selected {
+    border-color: #111;
+    background: #111;
+    color: #fff;
+  }
+
+  .staffcart-fulfillment-option input {
+    display: none;
+  }
+
+  .staffcart-summary-box {
+    background: #fafafa;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 4px;
+  }
+
+  .staffcart-summary-box strong {
+    display: inline-block;
+    min-width: 76px;
+    color: #666;
+    font-weight: 600;
+  }
+
+  #staffcart-edit-info {
+    background: none;
+    border: none;
+    color: #111;
+    text-decoration: underline;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    margin-top: 8px;
+  }
+
+  #staffcart-composite-preview {
+    width: 100%;
+    max-height: 260px;
+    object-fit: contain;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    background: #fafafa;
+    margin: 6px 0 4px;
+    display: none;
+  }
+
+  #staffcart-payment-status {
+    text-align: center;
+    padding: 6px 0 4px;
+  }
+
+  #staffcart-qr-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 14px 0;
+  }
+
+  #staffcart-qr-image {
+    border-radius: 10px;
+    border: 1px solid #eee;
+    padding: 8px;
+    background: #fff;
+    width: 200px;
+    height: 200px;
+    display: none;
+  }
+
+  #staffcart-payment-link {
+    display: block;
+    text-align: center;
+    font-size: 12px;
+    color: #555;
+    word-break: break-all;
+    margin: 6px 0 14px;
+  }
+
+  #staffcart-payment-secondary {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  #staffcart-payment-secondary button {
+    flex: 1;
+    padding: 11px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #fff;
+    border: 1.5px solid #ddd;
+    color: #333;
+  }
+
+  #staffcart-payment-secondary button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .staffcart-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .staffcart-badge.paid {
+    background: #e6f6ec;
+    color: #0a7a2f;
+  }
+
+  .staffcart-badge.pending {
+    background: #f2f2f2;
+    color: #666;
+  }
+
+  .staffcart-badge.failed {
+    background: #fdecea;
+    color: #d92d20;
+  }
+
+  .staffcart-spinner {
+    width: 12px;
+    height: 12px;
+    border: 2px solid rgba(0,0,0,0.15);
+    border-top-color: #666;
+    border-radius: 50%;
+    display: inline-block;
+    animation: staffcart-spin 0.8s linear infinite;
+  }
+
+  @keyframes staffcart-spin {
+    to { transform: rotate(360deg); }
+  }
+</style>
+
+<div id="staffcart-overlay">
+  <div id="staffcart-card">
+    <div class="staffcart-step-inner">
+    <h2 id="staffcart-title">Customer Details — Staff Mode</h2>
+
+    {% comment %} STEP 1: customer info + fulfillment {% endcomment %}
+    <div id="staffcart-step-info" class="staffcart-step">
+      <div class="staffcart-field">
+        <label for="staffcart-name">Full Name</label>
+        <input type="text" id="staffcart-name" placeholder="Jane Doe" autocomplete="off" />
+      </div>
+      <div class="staffcart-field">
+        <label for="staffcart-email">Email</label>
+        <input type="email" id="staffcart-email" placeholder="jane@example.com" autocomplete="off" />
+      </div>
+      <div class="staffcart-field">
+        <label for="staffcart-phone">Phone Number</label>
+        <input type="tel" id="staffcart-phone" placeholder="05XXXXXXXX" inputmode="tel" autocomplete="off" />
+      </div>
+
+      <div class="staffcart-field">
+        <label>Delivery or Pickup?</label>
+        <div class="staffcart-fulfillment-options">
+          <label class="staffcart-fulfillment-option is-selected" id="staffcart-fulfillment-delivery-label">
+            <input type="radio" name="staffcart-fulfillment" value="delivery" checked />
+            Delivery (+50 SAR)
+          </label>
+          <label class="staffcart-fulfillment-option" id="staffcart-fulfillment-pickup-label">
+            <input type="radio" name="staffcart-fulfillment" value="pickup" />
+            Store Pickup
+          </label>
+        </div>
+      </div>
+
+      {% comment %}
+        Delivery address is now split: City (dropdown of major Saudi cities,
+        with an "Other" option that reveals a free-text city input), Area
+        (free text — no canonical per-city area list was provided), and a
+        street/building detail line. customers.city / customers.area /
+        customers.address map 1:1 to these three fields server-side.
+      {% endcomment %}
+      <div id="staffcart-address-field">
+        <div class="staffcart-field">
+          <label for="staffcart-city">City</label>
+          <select id="staffcart-city">
+            <option value="">Select city…</option>
+            <option value="Riyadh">Riyadh</option>
+            <option value="Jeddah">Jeddah</option>
+            <option value="Mecca">Mecca</option>
+            <option value="Medina">Medina</option>
+            <option value="Dammam">Dammam</option>
+            <option value="Khobar">Khobar</option>
+            <option value="Dhahran">Dhahran</option>
+            <option value="Taif">Taif</option>
+            <option value="Buraidah">Buraidah</option>
+            <option value="Tabuk">Tabuk</option>
+            <option value="Khamis Mushait">Khamis Mushait</option>
+            <option value="Abha">Abha</option>
+            <option value="Hail">Hail</option>
+            <option value="Najran">Najran</option>
+            <option value="Yanbu">Yanbu</option>
+            <option value="Jubail">Jubail</option>
+            <option value="__other__">Other…</option>
+          </select>
+        </div>
+        <div class="staffcart-field" id="staffcart-city-other-field" style="display:none;">
+          <label for="staffcart-city-other">City (specify)</label>
+          <input type="text" id="staffcart-city-other" placeholder="City name" autocomplete="off" />
+        </div>
+        <div class="staffcart-field">
+          <label for="staffcart-area">Area / District</label>
+          <input type="text" id="staffcart-area" placeholder="e.g. As Sahafah, An Nuzhah" autocomplete="off" />
+        </div>
+        <div class="staffcart-field">
+          <label for="staffcart-address">Street / Building Details</label>
+          <textarea id="staffcart-address" rows="2" placeholder="Street, building, floor, landmark…"></textarea>
+        </div>
+      </div>
+
+      <div class="staffcart-field" id="staffcart-store-field" style="display:none;">
+        <label for="staffcart-store">Pickup Store</label>
+        <select id="staffcart-store">
+          <option value="">Loading stores...</option>
+        </select>
+      </div>
+
+      <div class="staffcart-field">
+        <label for="staffcart-notes">Other Details</label>
+        <textarea id="staffcart-notes" rows="2" placeholder="Delivery instructions, gift note, etc."></textarea>
+      </div>
+      <p id="staffcart-info-error"></p>
+    </div>
+
+    {% comment %} STEP 2: review — items, pricing, composite image, info summary {% endcomment %}
+    <div id="staffcart-step-review" class="staffcart-step" style="display:none;">
+      <div id="staffcart-body">Loading...</div>
+
+      <div id="staffcart-price-breakdown"></div>
+
+      <div id="staffcart-total-row">
+        <span>Total</span>
+        <span id="staffcart-total-value">0.00</span>
+      </div>
+
+      <p class="staffcart-section-label">Final Preview</p>
+      <img id="staffcart-composite-preview" alt="Final design preview" />
+
+      <p class="staffcart-section-label">Customer Details</p>
+      <div class="staffcart-summary-box" id="staffcart-info-summary"></div>
+      <button type="button" id="staffcart-edit-info">Edit customer details</button>
+    </div>
+
+    {% comment %} STEP 3: payment — PayTab link, QR code, email button, verify status {% endcomment %}
+    <div id="staffcart-step-payment" class="staffcart-step" style="display:none;">
+      <div id="staffcart-payment-status">
+        <span class="staffcart-badge pending" id="staffcart-payment-badge">
+          <span class="staffcart-spinner"></span> Generating payment link...
+        </span>
+      </div>
+
+      <div id="staffcart-qr-wrap" style="display:none;">
+        <img id="staffcart-qr-image" alt="Payment link QR code" />
+      </div>
+      <a id="staffcart-payment-link" href="#" target="_blank" rel="noopener" style="display:none;"></a>
+
+      <div id="staffcart-payment-secondary" style="display:none;">
+        <button type="button" id="staffcart-send-email">Email Link to Customer</button>
+        <button type="button" id="staffcart-open-link">Open Payment Page</button>
+      </div>
+
+      <div id="staffcart-confirmation-wrap" style="display:none;">
+        <button type="button" id="staffcart-send-confirmation" style="width:100%;padding:13px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;background:#111;border:none;color:#fff;margin-top:6px;">
+          Send Order Confirmation Email
+        </button>
+      </div>
+
+      <p id="staffcart-payment-error"></p>
+    </div>
+
+    <div id="staffcart-actions">
+      <button id="staffcart-back" type="button" style="display:none;">Back</button>
+      <button id="staffcart-cancel" type="button">Cancel</button>
+      <button id="staffcart-confirm" type="button">Continue</button>
+    </div>
+    </div>
+  </div>
+</div>
+
+<button
+  type="button"
+  id="staffcart-adc-btn"
+  class="button button--full-width button--primary"
+  style="display:none;"
+>
+  Add to Cart (Staff Review)
+</button>
+
+{% comment %}
+  qrcode.min.js is the vanilla-JS "qrcode-generator" library (Kazuhiko
+  Arase, MIT), self-hosted as a theme asset rather than pulled from a
+  third-party CDN — the previous CDN URL (qrcode@1.5.3/build/qrcode.min.js)
+  didn't actually exist in that npm package, which is why QR codes were
+  never rendering (silently falling back to link-only). Upload the file at
+  Shopify/qrcode.min.js (in this repo) to the theme's Assets so this
+  resolves; asset_url serves it from Shopify's own CDN.
+{% endcomment %}
+<script src="{{ 'qrcode.min.js' | asset_url }}" defer></script>
+<script>
+(function () {
+  // Set to match DELIVERY_FEE in the backend .env — keep these in sync.
+  var DELIVERY_FEE_SAR = 50;
+  // How often to poll /api/payments/:id/status once the payment step is showing.
+  var PAYMENT_POLL_MS = 4000;
+
+  function isStaffModeUrl() {
+    return new URLSearchParams(window.location.search).get("pc") === "2";
+  }
+
+  function isStaffAuthenticated() {
+    return !!(window.__staffAuth && window.__staffAuth.token);
+  }
+
+  if (!isStaffModeUrl()) {
+    return;
+  }
+
+  var initialized = false;
+
+  function init() {
+    if (initialized) return;
+    initialized = true;
+
+    var overlay = document.getElementById("staffcart-overlay");
+    var body = document.getElementById("staffcart-body");
+    var priceBreakdownEl = document.getElementById("staffcart-price-breakdown");
+    var totalValueEl = document.getElementById("staffcart-total-value");
+    var cancelBtn = document.getElementById("staffcart-cancel");
+    var confirmBtn = document.getElementById("staffcart-confirm");
+    var backBtn = document.getElementById("staffcart-back");
+    var staffBtn = document.getElementById("staffcart-adc-btn");
+    var titleEl = document.getElementById("staffcart-title");
+
+    var infoStepEl = document.getElementById("staffcart-step-info");
+    var reviewStepEl = document.getElementById("staffcart-step-review");
+    var paymentStepEl = document.getElementById("staffcart-step-payment");
+
+    var infoErrorEl = document.getElementById("staffcart-info-error");
+    var nameInput = document.getElementById("staffcart-name");
+    var emailInput = document.getElementById("staffcart-email");
+    var phoneInput = document.getElementById("staffcart-phone");
+    var citySelect = document.getElementById("staffcart-city");
+    var cityOtherFieldEl = document.getElementById("staffcart-city-other-field");
+    var cityOtherInput = document.getElementById("staffcart-city-other");
+    var areaInput = document.getElementById("staffcart-area");
+    var addressInput = document.getElementById("staffcart-address");
+    var notesInput = document.getElementById("staffcart-notes");
+    var addressFieldEl = document.getElementById("staffcart-address-field");
+    var storeFieldEl = document.getElementById("staffcart-store-field");
+    var storeSelect = document.getElementById("staffcart-store");
+    var deliveryLabel = document.getElementById("staffcart-fulfillment-delivery-label");
+    var pickupLabel = document.getElementById("staffcart-fulfillment-pickup-label");
+    var fulfillmentRadios = document.querySelectorAll('input[name="staffcart-fulfillment"]');
+
+    var compositePreviewEl = document.getElementById("staffcart-composite-preview");
+    var infoSummaryEl = document.getElementById("staffcart-info-summary");
+    var editInfoBtn = document.getElementById("staffcart-edit-info");
+
+    var paymentBadgeEl = document.getElementById("staffcart-payment-badge");
+    var paymentErrorEl = document.getElementById("staffcart-payment-error");
+    var qrWrapEl = document.getElementById("staffcart-qr-wrap");
+    var qrImageEl = document.getElementById("staffcart-qr-image");
+    var paymentLinkEl = document.getElementById("staffcart-payment-link");
+    var paymentSecondaryEl = document.getElementById("staffcart-payment-secondary");
+    var sendEmailBtn = document.getElementById("staffcart-send-email");
+    var openLinkBtn = document.getElementById("staffcart-open-link");
+    var confirmationWrapEl = document.getElementById("staffcart-confirmation-wrap");
+    var sendConfirmationBtn = document.getElementById("staffcart-send-confirmation");
+
+    var currentStep = 1;
+    var storesLoaded = false;
+    var storesCache = [];
+    var savedOrderId = null;
+    var savedTotalPrice = null;
+    var pollTimer = null;
+
+    if (!overlay || !staffBtn) {
+      return;
+    }
+
+    // ---------- fulfillment type toggle ----------
+
+    function currentFulfillmentType() {
+      var checked = document.querySelector('input[name="staffcart-fulfillment"]:checked');
+      return checked ? checked.value : "delivery";
+    }
+
+    function updateFulfillmentUI() {
+      var type = currentFulfillmentType();
+      deliveryLabel.classList.toggle("is-selected", type === "delivery");
+      pickupLabel.classList.toggle("is-selected", type === "pickup");
+      addressFieldEl.style.display = type === "delivery" ? "" : "none";
+      storeFieldEl.style.display = type === "pickup" ? "" : "none";
+      if (type === "pickup" && !storesLoaded) {
+        loadStores();
+      }
+    }
+
+    fulfillmentRadios.forEach(function (radio) {
+      radio.addEventListener("change", updateFulfillmentUI);
+    });
+
+    citySelect.addEventListener("change", function () {
+      cityOtherFieldEl.style.display = citySelect.value === "__other__" ? "" : "none";
+    });
+
+    function currentCity() {
+      return citySelect.value === "__other__" ? cityOtherInput.value.trim() : citySelect.value;
+    }
+
+    // ---------- validation helpers (mirrored server-side in lib/validate.js) ----------
+
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function isValidEmail(email) {
+      return typeof email === "string" && EMAIL_RE.test(email.trim());
+    }
+
+    // Accepts 05XXXXXXXX, 5XXXXXXXX, +9665XXXXXXXX, 9665XXXXXXXX, 009665XXXXXXXX
+    // (spaces/dashes anywhere), normalizes to +9665XXXXXXXX. Returns null if invalid.
+    function normalizeSaudiPhone(raw) {
+      if (typeof raw !== "string") return null;
+      var digits = raw.replace(/\D/g, "");
+      if (digits.indexOf("00966") === 0) digits = digits.slice(5);
+      else if (digits.indexOf("966") === 0) digits = digits.slice(3);
+      else if (digits.indexOf("0") === 0) digits = digits.slice(1);
+      if (!/^5\d{8}$/.test(digits)) return null;
+      return "+966" + digits;
+    }
+
+    function loadStores() {
+      var apiBase = window.STAFF_API_BASE;
+      var token = window.__staffAuth && window.__staffAuth.token;
+      if (!apiBase || !token) return;
+
+      storeSelect.innerHTML = '<option value="">Loading stores...</option>';
+
+      fetch(apiBase + "/api/stores", {
+        headers: { "Authorization": "Bearer " + token },
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          storesCache = data.stores || [];
+          storesLoaded = true;
+          if (!storesCache.length) {
+            storeSelect.innerHTML = '<option value="">No stores configured</option>';
+            return;
+          }
+          storeSelect.innerHTML = storesCache
+            .map(function (s) {
+              var label = s.name + (s.pos_store_id ? " (#" + s.pos_store_id + ")" : "") + (s.city ? " — " + s.city : "");
+              return '<option value="' + s.id + '">' + label + "</option>";
+            })
+            .join("");
+        })
+        .catch(function () {
+          storeSelect.innerHTML = '<option value="">Could not load stores</option>';
+        });
+    }
+
+    // ---------- step navigation ----------
+
+    function goToStep(step) {
+      currentStep = step;
+
+      infoStepEl.style.display = step === 1 ? "" : "none";
+      reviewStepEl.style.display = step === 2 ? "" : "none";
+      paymentStepEl.style.display = step === 3 ? "" : "none";
+
+      if (step === 1) {
+        titleEl.textContent = "Customer Details — Staff Mode";
+        backBtn.style.display = "none";
+        cancelBtn.style.display = "";
+        confirmBtn.style.display = "";
+        confirmBtn.textContent = "Continue";
+      } else if (step === 2) {
+        titleEl.textContent = "Review Order — Staff Mode";
+        backBtn.style.display = "";
+        cancelBtn.style.display = "none";
+        confirmBtn.style.display = "";
+        confirmBtn.textContent = "Continue";
+        infoErrorEl.textContent = "";
+      } else if (step === 3) {
+        titleEl.textContent = "Payment — Staff Mode";
+        backBtn.style.display = "none";
+        cancelBtn.style.display = "";
+        cancelBtn.textContent = "Close";
+        confirmBtn.style.display = "none";
+      }
+    }
+
+    // ---------- step 1: info ----------
+
+    function validateInfoStep() {
+      var name = nameInput.value.trim();
+      var email = emailInput.value.trim();
+      var phone = phoneInput.value.trim();
+      var type = currentFulfillmentType();
+
+      if (!name || !email || !phone) {
+        infoErrorEl.textContent = "Name, email, and phone are required.";
+        return false;
+      }
+      if (!isValidEmail(email)) {
+        infoErrorEl.textContent = "Enter a valid email address.";
+        return false;
+      }
+      if (!normalizeSaudiPhone(phone)) {
+        infoErrorEl.textContent = "Enter a valid Saudi mobile number (e.g. 05XXXXXXXX).";
+        return false;
+      }
+      if (type === "delivery") {
+        if (!currentCity()) {
+          infoErrorEl.textContent = "Select a city, or choose \"Other\" and type one in.";
+          return false;
+        }
+        if (!areaInput.value.trim()) {
+          infoErrorEl.textContent = "Enter the area / district.";
+          return false;
+        }
+        if (!addressInput.value.trim()) {
+          infoErrorEl.textContent = "Enter street/building details, or switch to Store Pickup.";
+          return false;
+        }
+      }
+      if (type === "pickup" && !storeSelect.value) {
+        infoErrorEl.textContent = "Select a pickup store.";
+        return false;
+      }
+
+      infoErrorEl.textContent = "";
+      return true;
+    }
+
+    function collectCustomerInfo() {
+      var type = currentFulfillmentType();
+      var storeOption = storeSelect.options[storeSelect.selectedIndex];
+      return {
+        name: nameInput.value.trim(),
+        email: emailInput.value.trim(),
+        // Stored/sent in canonical +9665XXXXXXXX form regardless of how staff typed it.
+        phone: normalizeSaudiPhone(phoneInput.value.trim()) || phoneInput.value.trim(),
+        city: type === "delivery" ? currentCity() : "",
+        area: type === "delivery" ? areaInput.value.trim() : "",
+        address: type === "delivery" ? addressInput.value.trim() : "",
+        notes: notesInput.value.trim(),
+        fulfillmentType: type,
+        storeId: type === "pickup" ? storeSelect.value : null,
+        storeName: type === "pickup" && storeOption ? storeOption.textContent : null,
+      };
+    }
+
+    function resetInfoStep() {
+      nameInput.value = "";
+      emailInput.value = "";
+      phoneInput.value = "";
+      citySelect.value = "";
+      cityOtherInput.value = "";
+      cityOtherFieldEl.style.display = "none";
+      areaInput.value = "";
+      addressInput.value = "";
+      notesInput.value = "";
+      infoErrorEl.textContent = "";
+      document.querySelector('input[name="staffcart-fulfillment"][value="delivery"]').checked = true;
+      updateFulfillmentUI();
+    }
+
+    editInfoBtn.addEventListener("click", function () {
+      goToStep(1);
+    });
+
+    // ---------- step 2: review ----------
+
+    function getRosePrice(r) {
+      // Mirrors the lookup in product-customizer.js: roses don't carry their
+      // own price, it's looked up by size against window.dynamicRoseData.
+      var size = (r.size || r.roseSize || r.sizeKey || "medium").toLowerCase();
+      var variants = window.dynamicRoseData && window.dynamicRoseData[size];
+      if (Array.isArray(variants) && variants.length) {
+        var n = parseFloat(variants[0].price);
+        return isFinite(n) ? n : null;
+      }
+      return null;
+    }
+
+    function flattenSouvenirVariants() {
+      var raw = window.dynamicSouvenirData;
+      if (!raw) return [];
+      if (Array.isArray(raw)) return raw;
+      var all = [];
+      Object.keys(raw).forEach(function (key) {
+        if (Array.isArray(raw[key])) all = all.concat(raw[key]);
+      });
+      return all;
+    }
+
+    function getSouvenirPrice(s) {
+      // Mirrors the lookup in product-customizer.js: souvenirs are matched
+      // by variantId/fullId against window.dynamicSouvenirData.
+      var vid = s.variantId || (s.fullId && String(s.fullId).replace("gid://shopify/ProductVariant/", ""));
+      if (!vid) return null;
+      var all = flattenSouvenirVariants();
+      var match = all.find(function (v) {
+        var vVid = v.variantId || (v.fullId && String(v.fullId).replace("gid://shopify/ProductVariant/", ""));
+        return String(vVid) === String(vid);
+      });
+      if (!match) return null;
+      var n = parseFloat(match.price);
+      return isFinite(n) ? n : null;
+    }
+
+    function formatPrice(n) {
+      return n == null ? "—" : n.toFixed(2) + " SAR";
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? "" : str).replace(/[&<>"']/g, function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+      });
+    }
+
+    function buildReviewStep(customerInfo) {
+      try {
+        var pc = window._pc || {};
+        var saved = pc.savedSelection || {};
+        var roses = Array.isArray(saved.pins) ? saved.pins : [];
+        var souvenirs = Array.isArray(saved.souvenirs) ? saved.souvenirs : [];
+        var mono = pc.monogram || {};
+        var monogramText = Array.isArray(mono.text) ? mono.text.join("") : (mono.text || "");
+
+        var html = "";
+
+        var h1 = document.querySelector(".product__title h1, h1.product__title, h1");
+        var title = h1 ? h1.textContent.trim() : document.title;
+        html += '<div class="staffcart-row"><div class="staffcart-row-main"><span class="staffcart-row-title">' + title + "</span></div></div>";
+
+        if (roses.length) {
+          html += '<p class="staffcart-section-label">Roses (' + roses.length + ')</p>';
+          roses.forEach(function (r, i) {
+            var src = r.roseSrc || r.src || "";
+            var priceStr = formatPrice(getRosePrice(r));
+            html += '<div class="staffcart-row">' +
+              (src ? '<img src="' + src + '" />' : "") +
+              '<div class="staffcart-row-main"><span class="staffcart-row-title">Rose ' + (i + 1) + "</span>" +
+              (r.color ? '<span class="staffcart-row-sub">' + r.color + (r.size ? " — " + r.size : "") + "</span>" : "") +
+              "</div>" +
+              '<div class="staffcart-row-price">' + priceStr + "</div></div>";
+          });
+        }
+
+        if (souvenirs.length) {
+          html += '<p class="staffcart-section-label">Souvenirs (' + souvenirs.length + ')</p>';
+          souvenirs.forEach(function (s, i) {
+            var priceStr = formatPrice(getSouvenirPrice(s));
+            html += '<div class="staffcart-row">' +
+              (s.src ? '<img src="' + s.src + '" />' : "") +
+              '<div class="staffcart-row-main"><span class="staffcart-row-title">Souvenir ' + (i + 1) + "</span></div>" +
+              '<div class="staffcart-row-price">' + priceStr + "</div></div>";
+          });
+        }
+
+        if (monogramText) {
+          html += '<p class="staffcart-section-label">Monogram</p>';
+          html += '<div class="staffcart-row"><div class="staffcart-row-main"><span class="staffcart-row-title">' +
+            monogramText + '</span></div><div class="staffcart-row-price">Free</div></div>';
+        }
+
+        body.innerHTML = html || "<p>No customization selected.</p>";
+
+        // Subtotal stays sourced from the page's own #total-price element —
+        // that's already the trusted number the customizer computes (bag +
+        // roses/souvenirs + monogram). The per-item prices above are a
+        // cosmetic breakdown only.
+        var totalEl = document.getElementById("total-price");
+        var subtotal = totalEl ? parseFloat((totalEl.textContent || "0").replace(/[^0-9.]/g, "")) : 0;
+        if (!isFinite(subtotal)) subtotal = 0;
+
+        var fulfillmentType = customerInfo.fulfillmentType;
+        var deliveryFee = fulfillmentType === "delivery" ? DELIVERY_FEE_SAR : 0;
+        var total = subtotal + deliveryFee;
+
+        var breakdownHtml =
+          '<div class="staffcart-price-row"><span>Subtotal</span><span>' + subtotal.toFixed(2) + " SAR</span></div>";
+        if (fulfillmentType === "delivery") {
+          breakdownHtml += '<div class="staffcart-price-row"><span>Delivery</span><span>+' + deliveryFee.toFixed(2) + " SAR</span></div>";
+        }
+        priceBreakdownEl.innerHTML = breakdownHtml;
+        totalValueEl.textContent = total.toFixed(2) + " SAR";
+
+        savedTotalPrice = total;
+
+        // Composite image
+        var compositeSrc = pc.compositeImage || pc.latestCompositeUrl || null;
+        if (compositeSrc) {
+          compositePreviewEl.src = compositeSrc;
+          compositePreviewEl.style.display = "block";
+        } else {
+          compositePreviewEl.style.display = "none";
+        }
+
+        // Customer summary — values below are staff-typed free text, so they
+        // must be escaped before going into innerHTML (not just interpolated).
+        var fulfillmentLine = fulfillmentType === "delivery"
+          ? ("<strong>Delivery to:</strong> " + escapeHtml([customerInfo.city, customerInfo.area, customerInfo.address].filter(Boolean).join(", ")))
+          : ("<strong>Pickup at:</strong> " + escapeHtml(customerInfo.storeName || "—"));
+
+        infoSummaryEl.innerHTML =
+          "<div><strong>Name:</strong> " + escapeHtml(customerInfo.name) + "</div>" +
+          "<div><strong>Email:</strong> " + escapeHtml(customerInfo.email) + "</div>" +
+          "<div><strong>Phone:</strong> " + escapeHtml(customerInfo.phone) + "</div>" +
+          "<div>" + fulfillmentLine + "</div>" +
+          (customerInfo.notes ? "<div><strong>Notes:</strong> " + escapeHtml(customerInfo.notes) + "</div>" : "");
+      } catch (err) {
+        body.innerHTML = "<p>Could not load selection details.</p>";
+      }
+    }
+
+    // ---------- assemble + submit order ----------
+
+    function buildOrderPayload(customerInfo) {
+      var pc = window._pc || {};
+      var saved = pc.savedSelection || {};
+      var roses = Array.isArray(saved.pins) ? saved.pins : [];
+      var souvenirs = Array.isArray(saved.souvenirs) ? saved.souvenirs : [];
+
+      var selectionType = souvenirs.length && !roses.length ? "souvenirs" : "roses";
+      var totalEl = document.getElementById("total-price");
+      var subtotal = totalEl ? parseFloat((totalEl.textContent || "0").replace(/[^0-9.]/g, "")) : 0;
+      if (!isFinite(subtotal)) subtotal = 0;
+      var deliveryFee = customerInfo.fulfillmentType === "delivery" ? DELIVERY_FEE_SAR : 0;
+
+      // Attach the real looked-up price onto a shallow copy of each item so
+      // the backend stores it as unit_price (the raw saved pin/souvenir
+      // objects don't carry price themselves — see getRosePrice/getSouvenirPrice).
+      var rosesWithPrice = roses.map(function (r) {
+        var copy = Object.assign({}, r);
+        copy.price = getRosePrice(r);
+        return copy;
+      });
+      var souvenirsWithPrice = souvenirs.map(function (s) {
+        var copy = Object.assign({}, s);
+        copy.price = getSouvenirPrice(s);
+        return copy;
+      });
+
+      return {
+        customer: {
+          name: customerInfo.name,
+          email: customerInfo.email,
+          phone: customerInfo.phone,
+          // city/area only apply to delivery; the backend derives the pickup
+          // "Store pickup — X" address server-side (see routes/orders.js),
+          // so it's not built here for pickup orders anymore.
+          city: customerInfo.fulfillmentType === "delivery" ? customerInfo.city : "",
+          area: customerInfo.fulfillmentType === "delivery" ? customerInfo.area : "",
+          address: customerInfo.fulfillmentType === "delivery" ? customerInfo.address : "",
+          notes: customerInfo.notes,
+        },
+        fulfillment: {
+          type: customerInfo.fulfillmentType,
+          storeId: customerInfo.storeId,
+          deliveryFee: deliveryFee,
+        },
+        bagStyle: saved.style || null,
+        bagVariantId: saved.resolvedVariantId || saved.bagVariantId || null,
+        bagPrice: saved.bagPrice || null,
+        // 🏷️ bag SKU/barcode, captured in product-customizer.js from
+        // window.currentVariant / window._pcBaseVariantSku|Barcode
+        bagSku: saved.bagSku || null,
+        bagBarcode: saved.bagBarcode || null,
+        selectionType: selectionType,
+        roses: rosesWithPrice,
+        souvenirs: souvenirsWithPrice,
+        monogram: pc.monogram || {},
+        compositeImage: pc.compositeImage || pc.latestCompositeUrl || null,
+        subtotal: subtotal,
+        totalPrice: subtotal + deliveryFee,
+      };
+    }
+
+    function submitOrder(customerInfo) {
+      var apiBase = window.STAFF_API_BASE;
+      var token = window.__staffAuth && window.__staffAuth.token;
+
+      if (!apiBase || !token) {
+        infoErrorEl.textContent = "Not authenticated — please refresh and log in again.";
+        return;
+      }
+
+      var payload = buildOrderPayload(customerInfo);
+
+      confirmBtn.disabled = true;
+      confirmBtn.textContent = "Saving...";
+
+      fetch(apiBase + "/api/orders", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token,
+        },
+        body: JSON.stringify(payload),
+      })
+        .then(function (res) {
+          return res.json().then(function (data) {
+            return { ok: res.ok, data: data };
+          });
+        })
+        .then(function (result) {
+          if (!result.ok) {
+            throw new Error(result.data.error || "Could not save the order.");
+          }
+
+          savedOrderId = result.data.orderId;
+          goToStep(3);
+          startPayment();
+        })
+        .catch(function (err) {
+          alert(err.message || "Something went wrong saving the order. Try again.");
+        })
+        .finally(function () {
+          confirmBtn.disabled = false;
+          confirmBtn.textContent = "Continue";
+        });
+    }
+
+    // ---------- step 3: payment ----------
+
+    function setPaymentBadge(state, text) {
+      paymentBadgeEl.className = "staffcart-badge " + state;
+      if (state === "pending") {
+        paymentBadgeEl.innerHTML = '<span class="staffcart-spinner"></span> ' + text;
+      } else {
+        paymentBadgeEl.textContent = text;
+      }
+    }
+
+    function renderQr(url) {
+      // Renders entirely client-side via the self-hosted qrcode-generator
+      // library (window.qrcode) — no image is fetched from any third-party
+      // QR API. startPayment() always shows the tappable link right after
+      // calling this, so on failure we just hide the QR image and the link
+      // alone still lets staff open/copy the payment page.
+      qrWrapEl.style.display = "flex";
+      qrImageEl.style.display = "none";
+
+      try {
+        if (!window.qrcode) throw new Error("QR library not loaded");
+        var qr = window.qrcode(0, "M"); // 0 = auto-size to fit the URL, M = ~15% error correction
+        qr.addData(url);
+        qr.make();
+        qrImageEl.src = qr.createDataURL(4, 4);
+        qrImageEl.style.display = "block";
+      } catch (err) {
+        qrWrapEl.style.display = "none";
+      }
+    }
+
+    function startPayment() {
+      paymentErrorEl.textContent = "";
+      qrWrapEl.style.display = "none";
+      paymentLinkEl.style.display = "none";
+      paymentSecondaryEl.style.display = "none";
+      confirmationWrapEl.style.display = "none";
+      setPaymentBadge("pending", "Generating payment link...");
+
+      var apiBase = window.STAFF_API_BASE;
+      var token = window.__staffAuth && window.__staffAuth.token;
+
+      fetch(apiBase + "/api/payments/" + savedOrderId + "/create", {
+        method: "POST",
+        headers: { "Authorization": "Bearer " + token },
+      })
+        .then(function (res) {
+          return res.json().then(function (data) { return { ok: res.ok, data: data }; });
+        })
+        .then(function (result) {
+          if (!result.ok) throw new Error(result.data.error || "Could not generate the payment link.");
+
+          var url = result.data.paymentUrl;
+          renderQr(url);
+          paymentLinkEl.href = url;
+          paymentLinkEl.textContent = url;
+          paymentLinkEl.style.display = "block";
+          paymentSecondaryEl.style.display = "flex";
+          setPaymentBadge("pending", "Waiting for payment...");
+
+          pollPaymentStatus();
+        })
+        .catch(function (err) {
+          paymentErrorEl.textContent = err.message || "Could not generate the payment link.";
+          setPaymentBadge("failed", "Could not generate link");
+        });
+    }
+
+    function pollPaymentStatus() {
+      clearTimeout(pollTimer);
+      var apiBase = window.STAFF_API_BASE;
+      var token = window.__staffAuth && window.__staffAuth.token;
+
+      fetch(apiBase + "/api/payments/" + savedOrderId + "/status", {
+        headers: { "Authorization": "Bearer " + token },
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          if (data.paymentStatus === "paid") {
+            setPaymentBadge("paid", "✓ Payment Verified");
+            paymentSecondaryEl.style.display = "none";
+            confirmationWrapEl.style.display = "block";
+            return; // stop polling
+          }
+          if (data.paymentStatus === "failed") {
+            setPaymentBadge("failed", "Payment failed");
+          } else {
+            setPaymentBadge("pending", "Waiting for payment...");
+          }
+          pollTimer = setTimeout(pollPaymentStatus, PAYMENT_POLL_MS);
+        })
+        .catch(function () {
+          pollTimer = setTimeout(pollPaymentStatus, PAYMENT_POLL_MS);
+        });
+    }
+
+    sendEmailBtn.addEventListener("click", function () {
+      var apiBase = window.STAFF_API_BASE;
+      var token = window.__staffAuth && window.__staffAuth.token;
+
+      sendEmailBtn.disabled = true;
+      sendEmailBtn.textContent = "Sending...";
+
+      fetch(apiBase + "/api/payments/" + savedOrderId + "/send-email", {
+        method: "POST",
+        headers: { "Authorization": "Bearer " + token },
+      })
+        .then(function (res) {
+          return res.json().then(function (data) { return { ok: res.ok, data: data }; });
+        })
+        .then(function (result) {
+          if (!result.ok) throw new Error(result.data.error || "Could not send the email.");
+          sendEmailBtn.textContent = "Sent ✓";
+        })
+        .catch(function (err) {
+          paymentErrorEl.textContent = err.message || "Could not send the email.";
+          sendEmailBtn.textContent = "Email Link to Customer";
+        })
+        .finally(function () {
+          sendEmailBtn.disabled = false;
+        });
+    });
+
+    openLinkBtn.addEventListener("click", function () {
+      if (paymentLinkEl.href) window.open(paymentLinkEl.href, "_blank");
+    });
+
+    sendConfirmationBtn.addEventListener("click", function () {
+      var apiBase = window.STAFF_API_BASE;
+      var token = window.__staffAuth && window.__staffAuth.token;
+
+      sendConfirmationBtn.disabled = true;
+      sendConfirmationBtn.textContent = "Sending...";
+
+      fetch(apiBase + "/api/payments/" + savedOrderId + "/send-confirmation", {
+        method: "POST",
+        headers: { "Authorization": "Bearer " + token },
+      })
+        .then(function (res) {
+          return res.json().then(function (data) { return { ok: res.ok, data: data }; });
+        })
+        .then(function (result) {
+          if (!result.ok) throw new Error(result.data.error || "Could not send the confirmation email.");
+          sendConfirmationBtn.textContent = "Sent ✓";
+        })
+        .catch(function (err) {
+          paymentErrorEl.textContent = err.message || "Could not send the confirmation email.";
+          sendConfirmationBtn.textContent = "Send Order Confirmation Email";
+        })
+        .finally(function () {
+          sendConfirmationBtn.disabled = false;
+        });
+    });
+
+    // ---------- overlay open/close ----------
+
+    function showOverlay() {
+      resetInfoStep();
+      goToStep(1);
+      overlay.style.display = "flex";
+      document.documentElement.style.overflow = "hidden";
+    }
+
+    function hideOverlay() {
+      clearTimeout(pollTimer);
+      overlay.style.display = "none";
+      document.documentElement.style.overflow = "";
+    }
+
+    cancelBtn.addEventListener("click", hideOverlay);
+
+    backBtn.addEventListener("click", function () {
+      goToStep(1);
+    });
+
+    // Step 1 -> validate -> build review -> Step 2
+    // Step 2 -> save to DB -> Step 3 (payment)
+    confirmBtn.addEventListener("click", function () {
+      if (currentStep === 1) {
+        if (!validateInfoStep()) return;
+        var customerInfo = collectCustomerInfo();
+        window._pc = window._pc || {};
+        window._pc.staffCustomerInfo = customerInfo;
+        buildReviewStep(customerInfo);
+        goToStep(2);
+        return;
+      }
+
+      if (currentStep === 2) {
+        var info = window._pc && window._pc.staffCustomerInfo;
+        if (!info) { goToStep(1); return; }
+        submitOrder(info);
+      }
+    });
+
+    staffBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      showOverlay();
+    });
+
+    // Hide the real Add to Cart / Buy Now / Shop Pay buttons, poll until
+    // found in case they mount late, and keep checking in case the theme
+    // re-renders them (e.g. on variant change).
+    var REAL_BTN_SELECTOR =
+      'form[action*="/cart/add"] button[type="submit"], ' +
+      'form[action*="/cart/add"] input[type="submit"], ' +
+      'button[name="add"], .product-form__submit, .add-to-cart, ' +
+      'button[name="buy"], .shopify-payment-button, .product-form__payment-container';
+
+    function hideRealButtons() {
+      var found = document.querySelectorAll(REAL_BTN_SELECTOR);
+      found.forEach(function (btn) {
+        if (btn.id === "staffcart-adc-btn") return;
+        btn.style.display = "none";
+      });
+      return found.length > 0;
+    }
+
+    function showStaffButton() {
+      staffBtn.style.display = "block";
+    }
+
+    showStaffButton();
+    hideRealButtons();
+
+    var pollCount = 0;
+    var pollInterval = setInterval(function () {
+      pollCount++;
+      hideRealButtons();
+      showStaffButton();
+      if (pollCount > 20) clearInterval(pollInterval);
+    }, 500);
+
+    var debounceTimer = null;
+    var observer = new MutationObserver(function () {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(function () {
+        hideRealButtons();
+        showStaffButton();
+      }, 150);
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  } // end init()
+
+  if (isStaffAuthenticated()) {
+    init();
+  } else {
+    document.addEventListener("staffgate:authenticated", init, { once: true });
+  }
+})();
+</script>

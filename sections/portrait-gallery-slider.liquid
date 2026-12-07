@@ -1,0 +1,245 @@
+{% comment %}
+  Portrait Gallery Slider - Desktop Grid / Mobile Slider
+  Supports: RTL, Auto-slide, Touch Drag
+{% endcomment %}
+
+<style>
+  /* Section Container */
+  .pgs-section-wrapper {
+    padding: 40px 5rem;
+    margin: 0 auto;
+    overflow: hidden; /* Hide scrollbar overflow */
+  }
+
+  /* Grid Layout (Desktop) */
+  .pgs-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    width: 100%;
+  }
+
+  /* Item Styling */
+  .pgs-item {
+    position: relative;
+    display: block; /* For anchor tag */
+    text-decoration: none;
+    border-radius: 0px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+  }
+  
+  .pgs-item:hover {
+    transform: translateY(-5px);
+  }
+
+  /* Image Aspect Ratio (Portrait) */
+  .pgs-image-wrapper {
+    position: relative;
+    width: 100%;
+    padding-bottom: 122%; /* 2:3 Aspect Ratio (Portrait) */
+    background-color: #f4f4f4;
+  }
+
+  .pgs-image-wrapper img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    {% comment %} height: 100%; {% endcomment %}
+    {% comment %} object-fit: cover; {% endcomment %}
+  }
+
+  /* Text Overlay (Optional - style as needed) */
+  .pgs-caption {
+    margin-top: 10px;
+    text-align: center;
+    color: #333;
+    font-weight: 600;
+  }
+
+  /* MOBILE & TABLET LAYOUT (Slider) 
+     Applied when screen is smaller than 1024px
+  */
+
+   @media (max-width: 630px) {
+  .pgs-section-wrapper {padding: 30px 2rem 0; }
+   } 
+  @media (max-width: 1024px) {
+      .pgs-item:hover { transform: unset;}
+
+    .pgs-container {
+      display: flex;
+      gap: 30px; 
+      overflow-x: auto; /* Allows scrolling */
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch; /* Native smooth touch scroll */
+      scroll-snap-type: x mandatory;
+      padding-bottom: 20px; /* Space for scrollbar if visible */
+      
+      /* Hide Scrollbar for cleaner look */
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;  /* Firefox */
+    }
+    
+    .pgs-container::-webkit-scrollbar {
+      display: none; /* Chrome, Safari, Opera */
+    }
+
+    .pgs-item {
+      /* Calculation: 
+         (100% width - 20px gap) divided by 2 items = approx 2 columns
+      */
+      min-width: calc(50% - 10px); 
+      flex-shrink: 0; /* Prevent shrinking */
+      scroll-snap-align: start;
+    }
+  }
+</style>
+
+<div class="pgs-section-wrapper" data-section-id="{{ section.id }}">
+  {% if section.settings.heading != blank %}
+    <h2 style="text-align: center; margin-bottom: 30px;">{{ section.settings.heading }}</h2>
+  {% endif %}
+
+  <div class="pgs-container" id="pgs-slider-{{ section.id }}">
+    {% for block in section.blocks %}
+      <a href="{{ routes.root_url | append: block.settings.link | default: routes.root_url | replace: '//', '/' }}" class="pgs-item" {{ block.shopify_attributes }}>
+  <div class="pgs-image-wrapper">
+    {% if block.settings.image != blank %}
+      <img 
+        src="{{ block.settings.image | image_url: width: 600 }}" 
+        alt="{{ block.settings.image.alt | escape }}"
+        loading="lazy"
+        width="600"
+        height="900"
+      >
+    {% else %}
+      {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+    {% endif %}
+  </div>
+  {% if block.settings.title != blank %}
+    <div class="pgs-caption">{{ block.settings.title }}</div>
+  {% endif %}
+</a>
+
+    {% endfor %}
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const container = document.getElementById('pgs-slider-{{ section.id }}');
+  const isMobile = window.matchMedia("(max-width: 1024px)");
+  let autoSlideInterval;
+
+  // Check if RTL is active (Langify usually adds dir="rtl" to html)
+  const isRTL = document.documentElement.getAttribute('dir') === 'rtl';
+
+  function startAutoSlide() {
+    // Only run slider logic on mobile/tablet
+    if (!isMobile.matches) return;
+
+    autoSlideInterval = setInterval(() => {
+      // Calculate width of one item + gap
+      const itemWidth = container.querySelector('.pgs-item').offsetWidth + 20; 
+      
+      // Determine max scroll
+      const maxScroll = container.scrollWidth - container.clientWidth;
+      
+      // Current position (RTL safe math)
+      let currentScroll = Math.abs(container.scrollLeft);
+      
+      // Logic for RTL vs LTR scrolling
+      if (isRTL) {
+        // In RTL, scrollLeft is usually negative or 0 depending on browser.
+        // We want to move "left" visually, which means decreasing X.
+        if (currentScroll >= maxScroll - 10) {
+           container.scrollTo({ left: 0, behavior: 'smooth' }); // Reset to start
+        } else {
+           container.scrollBy({ left: -itemWidth, behavior: 'smooth' });
+        }
+      } else {
+        // LTR Logic
+        if (currentScroll >= maxScroll - 10) {
+           container.scrollTo({ left: 0, behavior: 'smooth' }); // Reset to start
+        } else {
+           container.scrollBy({ left: itemWidth, behavior: 'smooth' });
+        }
+      }
+      
+    }, 3000); // 3 Seconds
+  }
+
+  function stopAutoSlide() {
+    clearInterval(autoSlideInterval);
+  }
+
+  // Initialize
+  if (isMobile.matches) {
+    startAutoSlide();
+
+    // Stop auto-slide if user interacts (touch/drag)
+    container.addEventListener('touchstart', stopAutoSlide);
+    container.addEventListener('touchmove', stopAutoSlide);
+    
+    // Optional: Restart after interaction ends (uncomment if desired)
+    // container.addEventListener('touchend', startAutoSlide);
+  }
+
+  // Handle Resize events to turn on/off slider logic
+  window.addEventListener('resize', () => {
+    stopAutoSlide();
+    if (isMobile.matches) startAutoSlide();
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Portrait Gallery Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Shop The Look"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image Block",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Portrait Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Caption (Optional)"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Image Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Portrait Gallery Slider",
+      "blocks": [
+        {"type": "image"},
+        {"type": "image"},
+        {"type": "image"},
+        {"type": "image"}
+      ]
+    }
+  ]
+}
+{% endschema %}

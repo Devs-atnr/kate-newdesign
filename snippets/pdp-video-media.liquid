@@ -1,0 +1,79 @@
+{%- comment -%}
+  Renders one product video from a metafield value.
+  Accepts a Shopify video, a generic file, a list (uses the first item), or a URL string.
+
+  Accepts:
+  - media: {Object|String}
+  - class: {String}
+  - autoplay: {Boolean}
+  - loop: {Boolean}
+  - image_size: {String}
+{%- endcomment -%}
+
+{%- liquid
+  assign video_media = media
+  assign video_class = class | default: 'pdp-video-banner__media'
+  assign poster_size = image_size | default: '1600x'
+
+  if video_media.sources == blank and video_media.url == blank
+    if video_media.first.sources != blank or video_media.first.url != blank or video_media.first.media_type == 'video'
+      assign video_media = video_media.first
+    endif
+  endif
+-%}
+
+{%- if video_media.sources != blank or video_media.media_type == 'video' -%}
+  {{
+    video_media
+    | video_tag:
+      autoplay: autoplay,
+      loop: loop,
+      muted: true,
+      playsinline: true,
+      controls: false,
+      preload: 'metadata',
+      image_size: poster_size,
+      class: video_class
+  }}
+{%- elsif video_media.url != blank -%}
+  <video
+    class="{{ video_class }}"
+    {% if autoplay %}
+      autoplay
+    {% endif %}
+    {% if loop %}
+      loop
+    {% endif %}
+    muted
+    playsinline
+    preload="metadata"
+    {% if video_media.preview_image != blank %}
+      poster="{{ video_media.preview_image | image_url: width: 1600 }}"
+    {% endif %}
+  >
+    <source
+      src="{{ video_media.url }}"
+      {% if video_media.mime_type != blank %}
+        type="{{ video_media.mime_type }}"
+      {% endif %}
+    >
+  </video>
+{%- else -%}
+  {%- assign media_url = video_media | append: '' -%}
+  {%- if media_url contains '://' -%}
+    <video
+      class="{{ video_class }}"
+      {% if autoplay %}
+        autoplay
+      {% endif %}
+      {% if loop %}
+        loop
+      {% endif %}
+      muted
+      playsinline
+      preload="metadata"
+    >
+      <source src="{{ media_url }}">
+    </video>
+  {%- endif -%}
+{%- endif -%}

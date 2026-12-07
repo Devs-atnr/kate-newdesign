@@ -1,0 +1,72 @@
+<div class="tab-content" id="preferences">
+  <h2>Communication Preferences</h2>
+  <div class="parent_summry_card">
+  <div class="summary-card  about-me">
+    <h3 class="summary-card__title">Email Preferences</h3>
+    <div class="summary-card__attribute">        
+            <p class="summary-card__subscription-label">
+                Subscribed
+            </p>        
+        <div class="summary-card__attribute-value">
+            {{ customer.email }}
+        </div>
+    </div>
+    
+    <div class="summary-card__btn">
+     <button class="btn btn-link open-preferences-modal" data-action="email preferences edit">
+  <span class="d-inline-block edit-text">Edit</span>
+</button>
+      
+    </div>
+    
+</div>
+</div>
+
+<!-- Customer Details Modal -->
+    <div id="preferences-details-modal" class="preferences-modal">
+      <div class="preferences-modal-content">
+        <span class="close-btn" onclick="closeModalpref('preferences-details-modal')">&times;</span>
+        <div class="metafield-form">
+          <h4>Email Preferences</h4>
+          {% form 'customer', id: 'preferences-details-form' %}
+            <!-- Email Address (non-editable) -->
+            <div class="form-group">
+              <input type="email" id="customer_email" name="customer[email]" value="{{ customer.email }}" placeholder=" " readonly>
+              <label for="customer_email">Email sent to:</label>
+            </div>
+<div class="row">
+        <div class="col-12">
+            <div class="summary-card comm-pref-card active-card">
+                <input class="selected-field d-none js-email-subscribed" type="radio" name="emailSubscribed" checked="checked">
+                <h5 class="summary-card__title_inner">YES, I WANT TO RECEIVE EMAILS</h5>
+                
+    
+    <div class="content-asset">
+        <p class="email-description">
+          By checking the box, you consent to receive emails about Coach latest collections, offers and news, as well as information on how to participate in Coach events, competitions or promotions.
+          You have certain rights under applicable privacy laws, and can withdraw your consent at any time. See our
+          <a href="/pages/privacy-policy">Privacy Policy</a>
+          for more information.</p>
+    </div> 
+            </div>
+        </div>
+        <div class="col-12">
+            <div class="summary-card comm-pref-card">
+                <input class="selected-field d-none js-email-unsubscribed" type="radio" name="emailUnsubscribed">
+                <h5 class="summary-card__title_inner">NO, I DO NOT WANT TO RECEIVE EMAILS</h5>
+              <div class="content-asset">
+                <p class="email-description">If you unsubscribe, you will no longer receive any marketing emails from Coach or our partners.</p>
+                </div> 
+            </div>
+        </div>
+    </div>
+            <!-- Submit & Cancel -->
+            <button type="submit" class="pref-submit-btn">Save</button>
+            <p class="close-btnn" onclick="">CANCEL</p>
+
+          {% endform %}
+
+        </div>
+      </div>
+    </div>
+</div>

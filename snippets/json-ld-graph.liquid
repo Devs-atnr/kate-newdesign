@@ -1,0 +1,206 @@
+{% comment %}
+  Site-wide JSON-LD @graph.
+  Stable @ids use shop.url (coach.sa), not preview hosts.
+  Stores emit on /pages/store-locator (all 16) and each store-inner page (one).
+{% endcomment %}
+{%- liquid
+  assign site_url = shop.url | default: request.origin | split: '?' | first
+  if site_url == blank
+    assign site_url = request.origin
+  endif
+  assign site_url = site_url | replace: 'http://', 'https://'
+  assign org_id = site_url | append: '/#organization'
+  assign website_id = site_url | append: '/#website'
+  assign is_product = false
+  assign is_collection = false
+  assign is_store_surface = false
+  assign template_name = template.name | default: template | append: ''
+  if template_name == 'product'
+    if product
+      assign is_product = true
+    endif
+  endif
+  if template_name == 'collection'
+    if collection
+      assign is_collection = true
+    endif
+  endif
+  assign template_str = template | append: ''
+  if template_str contains 'store-locator' or template_str contains 'store-inner'
+    assign is_store_surface = true
+  endif
+  if page
+    if page.handle == 'store-locator'
+      assign is_store_surface = true
+    endif
+    if template.suffix == 'store-inner-page' or template.suffix == 'store-locator'
+      assign is_store_surface = true
+    endif
+  endif
+  assign product_node_id = blank
+  if is_product
+    assign product_node_id = site_url | append: product.url | append: '#product'
+  endif
+  assign collection_page_id = blank
+  assign collection_list_id = blank
+  assign breadcrumb_id = blank
+  if is_product
+    assign breadcrumb_id = site_url | append: product.url | append: '#breadcrumb'
+  elsif is_collection
+    assign breadcrumb_id = site_url | append: collection.url | append: '#breadcrumb'
+    assign collection_page_id = site_url | append: collection.url | append: '#webpage'
+    assign collection_list_id = site_url | append: collection.url | append: '#itemlist'
+  endif
+-%}
+{%- capture same_as_links -%}
+{%- assign same_sep = false -%}
+{%- assign social_links = settings.social_facebook_link | append: '||' | append: settings.social_instagram_link | append: '||' | append: settings.social_twitter_link | append: '||' | append: settings.social_youtube_link | append: '||' | append: settings.social_tiktok_link | append: '||' | append: settings.social_pinterest_link | append: '||' | append: settings.social_snapchat_link | split: '||' -%}
+{%- for social_link in social_links -%}
+  {%- if social_link != blank -%}
+    {%- assign social_href = social_link | strip | replace: 'http://', 'https://' -%}
+    {%- if same_sep -%},{%- endif -%}{{ social_href | json }}{%- assign same_sep = true -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": {{ org_id | json }},
+      "name": {{ shop.name | json }},
+      "url": {{ site_url | json }},
+      {%- if settings.logo != blank -%}
+      "logo": {{ settings.logo | image_url: width: 500 | prepend: 'https:' | json }},
+      "image": {{ settings.logo | image_url: width: 500 | prepend: 'https:' | json }},
+      {%- endif -%}
+      "areaServed": "SA",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "email": "customercare@coach.sa",
+        "availableLanguage": ["English", "Arabic"]
+      },
+      {%- if same_as_links != blank -%}
+      "sameAs": [{{ same_as_links | strip_newlines }}],
+      {%- endif -%}
+      "hasMerchantReturnPolicy": {% render 'json-ld-return-policy', site_url: site_url %}
+    },
+    {
+      "@type": "WebSite",
+      "@id": {{ website_id | json }},
+      "url": {{ site_url | json }},
+      "name": {{ shop.name | json }},
+      "publisher": { "@id": {{ org_id | json }} },
+      "inLanguage": {{ request.locale.iso_code | json }}
+    }
+    {%- if is_product -%}
+    {%- liquid
+      assign crumb_collection = collection
+      if crumb_collection == blank and product.collections.size > 0
+        assign crumb_collection = product.collections.first
+      endif
+      assign crumb_has_collection = false
+      if crumb_collection != blank and crumb_collection.title != blank and crumb_collection.url != blank
+        assign crumb_has_collection = true
+      endif
+    -%}
+    ,{
+      "@type": "BreadcrumbList",
+      "@id": {{ breadcrumb_id | json }},
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": {{ site_url | json }}
+        }
+        {%- if crumb_has_collection -%}
+        ,{
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ crumb_collection.title | json }},
+          "item": {{ site_url | append: crumb_collection.url | json }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": {{ product.title | json }},
+          "item": {{ site_url | append: product.url | json }}
+        }
+        {%- else -%}
+        ,{
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ product.title | json }},
+          "item": {{ site_url | append: product.url | json }}
+        }
+        {%- endif -%}
+      ]
+    },
+    {% render 'json-ld-product-node', product: product, org_id: org_id, product_id: product_node_id, site_url: site_url %}
+    {%- endif -%}
+    {%- if is_collection -%}
+    ,{
+      "@type": "BreadcrumbList",
+      "@id": {{ breadcrumb_id | json }},
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": {{ site_url | json }}
+        }
+        {%- if collection.title != blank and collection.url != blank -%}
+        ,{
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ collection.title | json }},
+          "item": {{ site_url | append: collection.url | json }}
+        }
+        {%- endif -%}
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": {{ collection_page_id | json }},
+      "url": {{ site_url | append: collection.url | json }},
+      "name": {{ collection.title | json }},
+      {%- if collection.description != blank -%}
+      "description": {{ collection.description | strip_html | strip | json }},
+      {%- endif -%}
+      "isPartOf": { "@id": {{ website_id | json }} },
+      "breadcrumb": { "@id": {{ breadcrumb_id | json }} },
+      "mainEntity": { "@id": {{ collection_list_id | json }} }
+    },
+    {
+      "@type": "ItemList",
+      "@id": {{ collection_list_id | json }},
+      "name": {{ collection.title | json }},
+      "numberOfItems": {{ collection.all_products_count | json }},
+      "itemListElement": [
+        {%- assign list_sep = false -%}
+        {%- for list_product in collection.products limit: 48 -%}
+          {%- if list_sep -%},{%- endif -%}
+          {
+            "@type": "ListItem",
+            "position": {{ forloop.index }},
+            "url": {{ site_url | append: list_product.url | json }},
+            "name": {{ list_product.title | json }}
+          }
+          {%- assign list_sep = true -%}
+        {%- endfor -%}
+      ]
+    }
+    {%- endif -%}
+    {%- if is_store_surface -%}
+    {%- capture store_nodes -%}{% render 'json-ld-stores', org_id: org_id, site_url: site_url %}{%- endcapture -%}
+    {%- if store_nodes != blank -%}
+    ,{{ store_nodes | strip }}
+    {%- endif -%}
+    {%- endif -%}
+  ]
+}
+</script>

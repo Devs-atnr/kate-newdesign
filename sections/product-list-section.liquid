@@ -1,0 +1,99 @@
+{% schema %}
+{
+  "name": "Product List Section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "grid", "label": "Grid" },
+        { "value": "list", "label": "List" }
+      ],
+      "default": "grid"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product Item",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product List Section"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  .product-list-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .product-list-section.grid {
+    flex-direction: row;
+    justify-content: center;
+  }
+  .product-list-section.list {
+    flex-direction: column;
+  }
+  .product-item {
+    text-align: center;
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 8px;
+  }
+  .product-item img {
+    max-width: 100%;
+    border-radius: 8px;
+  }
+  .product-item h3 {
+    margin: 10px 0;
+    font-size: 18px;
+  }
+  .product-item .price {
+    color: #d9534f;
+    font-weight: bold;
+  }
+  .product-item .add-to-cart {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 15px;
+    background: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+  }
+  .product-item .add-to-cart:hover {
+    background: #0056b3;
+  }
+</style>
+
+<div class="product-list-section {{ section.settings.layout }}">
+  {% for block in section.blocks %}
+    {% if block.settings.product != blank %}
+      {% assign product = all_products[block.settings.product] %}
+      {% if product %}
+        <div class="product-item" {{ block.shopify_attributes }}>
+          <a href="{{ product.url }}">
+            <img src="{{ product.featured_image | img_url: 'medium' }}" alt="{{ product.title }}">
+          </a>
+          <h3>{{ product.title }}</h3>
+          <p class="price">{{ product.price | money }}</p>
+          <a href="{{ product.url }}" class="add-to-cart">View Product</a>
+        </div>
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+</div>
+

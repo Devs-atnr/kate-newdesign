@@ -1,0 +1,25 @@
+{% comment %}
+  Shared MerchantReturnPolicy — Organization-level (uniform catalogue policy).
+  returnPolicyCountry required as ISO 3166-1 alpha-2 text.
+  Expects optional site_url.
+{% endcomment %}
+{%- liquid
+  assign policy_base = site_url | default: shop.url | default: request.origin | replace: 'http://', 'https://'
+-%}
+{
+  "@type": "MerchantReturnPolicy",
+  "applicableCountry": "SA",
+  "returnPolicyCountry": "SA",
+  "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+  "merchantReturnDays": 14,
+  "returnMethod": "https://schema.org/ReturnByMail",
+  "returnFees": "https://schema.org/ReturnShippingFees",
+  "returnShippingFeesAmount": {
+    "@type": "MonetaryAmount",
+    "value": 50,
+    "currency": "SAR"
+  },
+  "refundType": "https://schema.org/FullRefund",
+  "itemCondition": "https://schema.org/NewCondition",
+  "merchantReturnLink": {{ policy_base | append: '/pages/exchange-return-policy' | json }}
+}

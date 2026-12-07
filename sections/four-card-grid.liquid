@@ -1,0 +1,435 @@
+{% comment %}
+  Responsive category grid
+  - Desktop: 4 columns / Mobile: 2 columns
+  - Optional mobile images
+  - Responsive Shopify image sizes; no external JS or slider library
+  - Retains the original card setting IDs so existing images and links continue to work
+{% endcomment %}
+
+{% style %}
+  #shopify-section-{{ section.id }} .four-card-grid {
+    width: 100%;
+    background: {{ section.settings.section_bg_color }};
+    padding: {{ section.settings.section_padding_top }}px 0 {{ section.settings.section_padding_bottom }}px;
+    color: {{ section.settings.text_color }};
+    font-family: 'HelveticaNeue53ExtendedNormal', Helvetica, Arial, sans-serif;
+  }
+
+  #shopify-section-{{ section.id }} .four-card-grid,
+  #shopify-section-{{ section.id }} .four-card-grid * {
+    box-sizing: border-box;
+  }
+
+  #shopify-section-{{ section.id }} .four-card-grid__header {
+    text-align: center;
+    padding: {{ section.settings.header_padding_top }}px 12px {{ section.settings.header_padding_bottom }}px;
+  }
+
+  #shopify-section-{{ section.id }} .four-card-grid__eyebrow {
+    margin: 0;
+    font-size: {{ section.settings.desktop_eyebrow_font_size }}px;
+    line-height: 1.2;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  #shopify-section-{{ section.id }} .four-card-grid__heading {
+    margin: 10px 0 0;
+    font-family: inherit;
+    font-size: {{ section.settings.desktop_heading_font_size }}px;
+    line-height: 1.35;
+    font-weight: 400;
+    color: inherit;
+    letter-spacing: 0;
+  }
+
+  #shopify-section-{{ section.id }} .four-card-grid__heading:first-child {
+    margin-top: 0;
+  }
+
+  #shopify-section-{{ section.id }} .four-card-grid__inner {
+    width: 100%;
+    max-width: {{ section.settings.grid_max_width }}px;
+    margin: 0 auto;
+    padding: 0 {{ section.settings.desktop_side_padding }}px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: {{ section.settings.desktop_gap }}px;
+  }
+
+  #shopify-section-{{ section.id }} .four-card-grid__card {
+    min-width: 0;
+  }
+
+  #shopify-section-{{ section.id }} .four-card-grid__media {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: {{ section.settings.image_background_color }};
+  }
+
+  #shopify-section-{{ section.id }} .four-card-grid__image-link,
+  #shopify-section-{{ section.id }} .four-card-grid__picture {
+    display: block;
+    width: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .four-card-grid__image,
+  #shopify-section-{{ section.id }} .four-card-grid__placeholder {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: var(--card-image-position, center);
+  }
+
+  {% if section.settings.image_ratio == 'square' %}
+    #shopify-section-{{ section.id }} .four-card-grid__image,
+    #shopify-section-{{ section.id }} .four-card-grid__placeholder {
+      aspect-ratio: 1 / 1;
+    }
+  {% elsif section.settings.image_ratio == 'natural' %}
+    #shopify-section-{{ section.id }} .four-card-grid__image {
+      aspect-ratio: auto;
+    }
+  {% endif %}
+
+  #shopify-section-{{ section.id }} .four-card-grid__actions {
+    display: flex;
+    justify-content: {{ section.settings.label_alignment }};
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px 12px;
+    width: 100%;
+    text-align: center;
+  }
+
+  #shopify-section-{{ section.id }} .four-card-grid__actions--inside {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: {{ section.settings.desktop_label_bottom }}px;
+    left: 0;
+    padding: 0 5px;
+    pointer-events: none;
+  }
+
+  #shopify-section-{{ section.id }} .four-card-grid__actions--outside {
+    padding: 10px 5px 0;
+  }
+
+  #shopify-section-{{ section.id }} .four-card-grid__button {
+    display: inline-block;
+    pointer-events: auto;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: {{ section.settings.text_color }};
+    font-family: inherit;
+    font-size: {{ section.settings.desktop_label_font_size }}px;
+    line-height: 1.25;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    text-transform: none;
+    white-space: normal;
+  }
+
+  #shopify-section-{{ section.id }} a.four-card-grid__button:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  #shopify-section-{{ section.id }} .four-card-grid__image-link:focus-visible,
+  #shopify-section-{{ section.id }} .four-card-grid__button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .four-card-grid {
+      padding-top: {{ section.settings.section_mobile_padding_top }}px;
+      padding-bottom: {{ section.settings.section_mobile_padding_bottom }}px;
+    }
+
+    #shopify-section-{{ section.id }} .four-card-grid__header {
+      padding-top: {{ section.settings.mobile_header_padding_top }}px;
+      padding-bottom: {{ section.settings.mobile_header_padding_bottom }}px;
+    }
+
+    #shopify-section-{{ section.id }} .four-card-grid__eyebrow {
+      font-size: {{ section.settings.mobile_eyebrow_font_size }}px;
+    }
+
+    #shopify-section-{{ section.id }} .four-card-grid__heading {
+      font-size: {{ section.settings.mobile_heading_font_size }}px;
+    }
+
+    #shopify-section-{{ section.id }} .four-card-grid__inner {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: {{ section.settings.mobile_gap }}px;
+      padding: 0 {{ section.settings.mobile_side_padding }}px;
+    }
+
+    #shopify-section-{{ section.id }} .four-card-grid__actions--inside {
+      bottom: {{ section.settings.mobile_label_bottom }}px;
+      padding-right: 3px;
+      padding-left: 3px;
+    }
+
+    #shopify-section-{{ section.id }} .four-card-grid__button {
+      font-size: {{ section.settings.mobile_label_font_size }}px;
+    }
+  }
+{% endstyle %}
+
+<section class="four-card-grid" aria-label="{{ section.settings.eyebrow_text | default: 'Shop by category' | escape }}">
+  {% if section.settings.eyebrow_text != blank or section.settings.heading_text != blank %}
+    <header class="four-card-grid__header">
+      {% if section.settings.eyebrow_text != blank %}
+        <p class="four-card-grid__eyebrow">{{ section.settings.eyebrow_text | escape }}</p>
+      {% endif %}
+      {% if section.settings.heading_text != blank %}
+        <h2 class="four-card-grid__heading">{{ section.settings.heading_text | escape }}</h2>
+      {% endif %}
+    </header>
+  {% endif %}
+
+  <div class="four-card-grid__inner">
+    {% for block in section.blocks %}
+      {% liquid
+        assign desktop_image = block.settings.image
+        if desktop_image == blank
+          assign desktop_image = block.settings.mobile_image
+        endif
+
+        assign card_image_link = block.settings.image_link
+        if card_image_link == blank
+          assign card_image_link = block.settings.link
+        endif
+
+        assign card_image_href = card_image_link
+        assign card_button_href = block.settings.link
+        assign card_button_2_href = block.settings.link_2
+
+        # Keep all internal card links in Arabic when viewing the /ar storefront.
+        # External links, anchors and already-localized /ar links remain unchanged.
+        if request.locale.iso_code == 'ar'
+          assign shop_origin = shop.url
+          assign shop_origin_length = shop_origin.size
+
+          # Also handle absolute links pointing to this shop's main domain.
+          assign image_origin = card_image_href | slice: 0, shop_origin_length
+          if image_origin == shop_origin
+            assign image_domain_path = card_image_href | remove_first: shop_origin
+            assign image_domain_path_first = image_domain_path | slice: 0, 1
+            if image_domain_path_first == '/'
+              assign card_image_href = image_domain_path
+            endif
+          endif
+
+          assign button_origin = card_button_href | slice: 0, shop_origin_length
+          if button_origin == shop_origin
+            assign button_domain_path = card_button_href | remove_first: shop_origin
+            assign button_domain_path_first = button_domain_path | slice: 0, 1
+            if button_domain_path_first == '/'
+              assign card_button_href = button_domain_path
+            endif
+          endif
+
+          assign button_2_origin = card_button_2_href | slice: 0, shop_origin_length
+          if button_2_origin == shop_origin
+            assign button_2_domain_path = card_button_2_href | remove_first: shop_origin
+            assign button_2_domain_path_first = button_2_domain_path | slice: 0, 1
+            if button_2_domain_path_first == '/'
+              assign card_button_2_href = button_2_domain_path
+            endif
+          endif
+
+          assign image_first = card_image_href | slice: 0, 1
+          assign image_first_two = card_image_href | slice: 0, 2
+          assign image_ar_start = card_image_href | slice: 0, 4
+          if image_first == '/' and image_first_two != '//'
+            unless image_ar_start == '/ar/' or card_image_href == '/ar'
+              assign card_image_href = '/ar' | append: card_image_href
+            endunless
+          endif
+
+          assign button_first = card_button_href | slice: 0, 1
+          assign button_first_two = card_button_href | slice: 0, 2
+          assign button_ar_start = card_button_href | slice: 0, 4
+          if button_first == '/' and button_first_two != '//'
+            unless button_ar_start == '/ar/' or card_button_href == '/ar'
+              assign card_button_href = '/ar' | append: card_button_href
+            endunless
+          endif
+
+          assign button_2_first = card_button_2_href | slice: 0, 1
+          assign button_2_first_two = card_button_2_href | slice: 0, 2
+          assign button_2_ar_start = card_button_2_href | slice: 0, 4
+          if button_2_first == '/' and button_2_first_two != '//'
+            unless button_2_ar_start == '/ar/' or card_button_2_href == '/ar'
+              assign card_button_2_href = '/ar' | append: card_button_2_href
+            endunless
+          endif
+        endif
+
+        assign image_alt = desktop_image.alt | default: block.settings.button_text | default: 'Shop category'
+        assign image_loading = 'lazy'
+        assign image_priority = 'auto'
+        if forloop.first and section.settings.prioritize_first_image
+          assign image_loading = 'eager'
+          assign image_priority = 'high'
+        endif
+      %}
+
+      <div class="four-card-grid__card" style="--card-image-position: {{ block.settings.image_position }};" {{ block.shopify_attributes }}>
+        <div class="four-card-grid__media">
+          {% if card_image_link != blank %}
+            <a class="four-card-grid__image-link" href="{{ card_image_href | escape }}" aria-label="{{ block.settings.button_text | default: image_alt | escape }}">
+          {% endif %}
+
+          {% if desktop_image != blank %}
+            <picture class="four-card-grid__picture">
+              {% if block.settings.mobile_image != blank %}
+                <source
+                  media="(max-width: 749px)"
+                  sizes="50vw"
+                  srcset="
+                    {{ block.settings.mobile_image | image_url: width: 180 }} 180w,
+                    {{ block.settings.mobile_image | image_url: width: 270 }} 270w,
+                    {{ block.settings.mobile_image | image_url: width: 360 }} 360w,
+                    {{ block.settings.mobile_image | image_url: width: 540 }} 540w,
+                    {{ block.settings.mobile_image | image_url: width: 720 }} 720w
+                  "
+                >
+              {% endif %}
+              {{ desktop_image | image_url: width: 960 | image_tag: class: 'four-card-grid__image', widths: '180, 270, 360, 480, 600, 720, 960', sizes: '(min-width: 750px) 25vw, 50vw', loading: image_loading, fetchpriority: image_priority, decoding: 'async', alt: image_alt }}
+            </picture>
+          {% else %}
+            {{ 'collection-1' | placeholder_svg_tag: 'four-card-grid__placeholder' }}
+          {% endif %}
+
+          {% if card_image_link != blank %}
+            </a>
+          {% endif %}
+
+          {% if section.settings.label_placement == 'inside' %}
+            <div class="four-card-grid__actions four-card-grid__actions--inside">
+              {% if block.settings.button_text != blank %}
+                {% if block.settings.link != blank %}
+                  <a class="four-card-grid__button" href="{{ card_button_href | escape }}">{{ block.settings.button_text | escape }}</a>
+                {% else %}
+                  <span class="four-card-grid__button">{{ block.settings.button_text | escape }}</span>
+                {% endif %}
+              {% endif %}
+              {% if block.settings.button_text_2 != blank %}
+                {% if block.settings.link_2 != blank %}
+                  <a class="four-card-grid__button" href="{{ card_button_2_href | escape }}">{{ block.settings.button_text_2 | escape }}</a>
+                {% else %}
+                  <span class="four-card-grid__button">{{ block.settings.button_text_2 | escape }}</span>
+                {% endif %}
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+
+        {% if section.settings.label_placement == 'outside' %}
+          <div class="four-card-grid__actions four-card-grid__actions--outside">
+            {% if block.settings.button_text != blank %}
+              {% if block.settings.link != blank %}
+                <a class="four-card-grid__button" href="{{ card_button_href | escape }}">{{ block.settings.button_text | escape }}</a>
+              {% else %}
+                <span class="four-card-grid__button">{{ block.settings.button_text | escape }}</span>
+              {% endif %}
+            {% endif %}
+            {% if block.settings.button_text_2 != blank %}
+              {% if block.settings.link_2 != blank %}
+                <a class="four-card-grid__button" href="{{ card_button_2_href | escape }}">{{ block.settings.button_text_2 | escape }}</a>
+              {% else %}
+                <span class="four-card-grid__button">{{ block.settings.button_text_2 | escape }}</span>
+              {% endif %}
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Four card image grid",
+  "tag": "section",
+  "settings": [
+    { "type": "header", "content": "Heading" },
+    { "type": "text", "id": "eyebrow_text", "label": "Small heading", "default": "SHOP BY CATEGORY" },
+    { "type": "text", "id": "heading_text", "label": "Main heading", "default": "For all your plans—all fall long." },
+    { "type": "header", "content": "Font sizes" },
+    { "type": "range", "id": "desktop_eyebrow_font_size", "label": "Small heading - desktop", "min": 8, "max": 36, "step": 1, "unit": "px", "default": 9 },
+    { "type": "range", "id": "mobile_eyebrow_font_size", "label": "Small heading - mobile", "min": 8, "max": 32, "step": 1, "unit": "px", "default": 9 },
+    { "type": "range", "id": "desktop_heading_font_size", "label": "Main heading - desktop", "min": 8, "max": 48, "step": 1, "unit": "px", "default": 12 },
+    { "type": "range", "id": "mobile_heading_font_size", "label": "Main heading - mobile", "min": 8, "max": 40, "step": 1, "unit": "px", "default": 12 },
+    { "type": "range", "id": "desktop_label_font_size", "label": "Category labels - desktop", "min": 9, "max": 36, "step": 1, "unit": "px", "default": 12 },
+    { "type": "range", "id": "mobile_label_font_size", "label": "Category labels - mobile", "min": 9, "max": 32, "step": 1, "unit": "px", "default": 12 },
+    { "type": "header", "content": "Grid layout" },
+    { "type": "range", "id": "grid_max_width", "label": "Maximum grid width", "min": 1000, "max": 3000, "step": 50, "unit": "px", "default": 2400 },
+    { "type": "range", "id": "desktop_side_padding", "label": "Desktop side padding", "min": 0, "max": 80, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "desktop_gap", "label": "Desktop card gap", "min": 0, "max": 50, "step": 1, "unit": "px", "default": 14 },
+    { "type": "range", "id": "mobile_side_padding", "label": "Mobile side padding", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "mobile_gap", "label": "Mobile card gap", "min": 0, "max": 30, "step": 1, "unit": "px", "default": 3 },
+    { "type": "select", "id": "image_ratio", "label": "Card image proportions", "options": [{ "value": "portrait", "label": "Portrait 3:4 (reference layout)" }, { "value": "square", "label": "Square 1:1" }, { "value": "natural", "label": "Natural image height" }], "default": "portrait" },
+    { "type": "header", "content": "Card labels" },
+    { "type": "select", "id": "label_placement", "label": "Label placement", "options": [{ "value": "inside", "label": "Bottom of image" }, { "value": "outside", "label": "Below image" }], "default": "inside" },
+    { "type": "select", "id": "label_alignment", "label": "Label alignment", "options": [{ "value": "flex-start", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "flex-end", "label": "Right" }], "default": "center" },
+    { "type": "range", "id": "desktop_label_bottom", "label": "Desktop label bottom offset", "min": 0, "max": 50, "step": 1, "unit": "px", "default": 10 },
+    { "type": "range", "id": "mobile_label_bottom", "label": "Mobile label bottom offset", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 8 },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "section_bg_color", "label": "Section background", "default": "#ffffff" },
+    { "type": "color", "id": "image_background_color", "label": "Card background while loading", "default": "#ede6df" },
+    { "type": "color", "id": "text_color", "label": "Text and label color", "default": "#111111" },
+    { "type": "header", "content": "Section spacing" },
+    { "type": "range", "id": "section_padding_top", "label": "Desktop section top padding", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "section_padding_bottom", "label": "Desktop section bottom padding", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 20 },
+    { "type": "range", "id": "section_mobile_padding_top", "label": "Mobile section top padding", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "section_mobile_padding_bottom", "label": "Mobile section bottom padding", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 20 },
+    { "type": "range", "id": "header_padding_top", "label": "Desktop heading top padding", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 24 },
+    { "type": "range", "id": "header_padding_bottom", "label": "Desktop heading bottom padding", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 19 },
+    { "type": "range", "id": "mobile_header_padding_top", "label": "Mobile heading top padding", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 24 },
+    { "type": "range", "id": "mobile_header_padding_bottom", "label": "Mobile heading bottom padding", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 19 },
+    { "type": "header", "content": "Image loading" },
+    { "type": "checkbox", "id": "prioritize_first_image", "label": "Eagerly load first card (when above the fold)", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Image card",
+      "limit": 4,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Desktop image" },
+        { "type": "image_picker", "id": "mobile_image", "label": "Mobile image (optional)" },
+        { "type": "select", "id": "image_position", "label": "Image crop focus", "options": [{ "value": "center", "label": "Center" }, { "value": "center top", "label": "Top" }, { "value": "center bottom", "label": "Bottom" }], "default": "center" },
+        { "type": "url", "id": "image_link", "label": "Whole image link", "info": "If empty, the image uses the first label link." },
+        { "type": "text", "id": "button_text", "label": "Category label", "default": "Shop now" },
+        { "type": "url", "id": "link", "label": "Category label link" },
+        { "type": "text", "id": "button_text_2", "label": "Second label (optional)" },
+        { "type": "url", "id": "link_2", "label": "Second label link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Four card image grid",
+      "blocks": [
+        { "type": "card" },
+        { "type": "card" },
+        { "type": "card" },
+        { "type": "card" }
+      ]
+    }
+  ]
+}
+{% endschema %}

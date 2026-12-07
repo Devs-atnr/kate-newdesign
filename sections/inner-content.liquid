@@ -1,0 +1,574 @@
+ <style>
+    .product_cart img {
+    width: 25% !important;
+    place-self: center !important;;
+}
+    .links-container {
+    margin-top: 3rem;
+}
+   .btn-secondary {
+      color: #000000;
+      background-color: initial;
+      border: 1px solid #000000;
+      padding: 12px 24px;
+      font-size: 1.2rem;
+      letter-spacing: 0.0125rem;
+      font-family: HelveticaNeue73ExtendedBold;
+      text-transform: capitalize;
+   }
+   .btn-secondary:hover {
+     background-color: black;
+     color: #fff;
+   }
+   section.container-carry_main{
+max-width: 94%;
+      margin: 58px auto 20px; }
+   section.container-carry {
+      max-width: 94%;
+      margin: 0px auto;      
+  }
+   .at-body-text,
+   .customize_body_Text {
+     font-size: 20px;
+     letter-spacing: 0.0125rem;
+     font-family: "GaramondMTProRegular";
+     line-height: 1.4;
+     margin-bottom: 0.5rem;
+         text-align: center;
+         color: #000;
+             margin-top: .8rem;
+   }
+   section.container-carry .row {
+    display: flex;
+}
+section.container-carry .row .col-md-6 {
+    flex: 1;
+    text-align: center;
+    position: relative;
+}
+   .at-headline-text {
+     font-size: 3.2rem;
+      text-align: center;
+      font-family: HelveticaNeue73ExtendedBold;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.0125rem;
+      color: black;
+      margin: 0;
+      margin-bottom: 0.5rem;
+   }
+    .customize_heading {
+    font-size: 60px;
+    text-align: center;
+    font-family: HelveticaNeue73ExtendedBold;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0.0125rem;
+    color: black;
+    margin: 0;
+    margin-bottom: 0.3rem;
+}
+   .customize_heading.md {
+     font-size: 4.4rem;
+   }
+section.container-carry.mt-5 {
+    margin-top: 5rem;
+}
+.flex-col{
+    flex-direction: column;
+}
+.mx-12.row {
+    max-width: 1240px;
+    margin: 0 auto;
+}
+/* cus_Tabd */
+ /* Basic styling for the cus_Tabs */
+     /* Basic styling for the cus_Tabs */
+     .cus_Tabs {
+            display: flex;
+            justify-content: center;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .cus_Tab {
+            padding: 10px 26px;
+            cursor: pointer;
+            font-size: 1.4rem;
+            letter-spacing: 0.0125rem;
+            font-family: 'Helvetica-Regular';
+          color: #1a202c;
+        }
+        .cus_Tab.active {
+    text-decoration: underline;
+    text-underline-offset: 12px;
+}
+        /* Basic styling for cus_Tab content */
+        .cus_Tab-content {
+            display: none;
+            padding: 24px 10px;
+            width: 100%;
+              justify-content: space-between;
+        }
+
+        .cus_Tab-content.active {
+            display: flex;
+            /* grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); */
+            gap: 60px;
+        }
+
+        .product_cart {
+            padding: 0px;
+            text-align: center;
+            width: 100%;
+        }
+   .private{
+     flex: 1;
+   }
+        .product_cart img{
+            width: 100%;
+        }
+        .product_cart:hover img.hover_img {
+    display: none;
+}
+
+.product_cart img.nonhover_img {
+    display: none;
+}
+.product_cart:hover img.nonhover_img {
+    display: block;
+}
+p.teXt_name {
+    display: inline-block;
+    font-size: 14px;
+    letter-spacing: .5px;
+    line-height: normal !important;
+    text-transform: uppercase;
+    color: #000;
+    border-bottom: 1px solid #000;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    margin-top: .8rem;
+}
+/* end */
+/* video */
+video.myVideo {
+    width: 100%;
+}
+   .row .col-md-12,
+   .row .col-md-6 {
+     padding: 0;
+         flex: 1;
+   }
+.videoControl {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background-color: transparent;
+    color: black;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.pause-icon::before {
+    content: '❚❚'; /* Pause icon */
+}
+
+.play-icon::before {
+    content: '▶'; /* Play icon */
+}
+.align-center{
+    align-items: center;
+}
+  .container-fluid2 {
+     max-width: 100%!important;
+    padding: 0;
+    overflow: hidden;
+  }
+
+   @media screen and (min-width: 700px) {
+    video.myVideo.video-mobile.video_w.play-icon {
+    display: none;
+}
+}
+   @media screen and (max-width: 700px) and (min-width: 200px) {
+        video.myVideo.video-desktop.video_w {
+    display: none;
+}
+    .row.flex-col.down_Tab {
+    flex-direction: column;
+    gap: 0 !important;
+}
+.cus_Tabs {
+    margin-bottom: 0;
+}
+    .cus_Tab-content.active{
+        gap: 20px;
+    }
+    .cus_Tab {
+    padding: 5px 17px;
+    font-size: 1.2rem;
+}
+    .at-body-text, .customize_body_Text{
+        font-size: 1.6rem;
+    }
+    .customize_heading {
+      font-size: 3.2rem;
+    }
+     .customize_heading.md {
+        font-size: 2.8rem;
+      }
+     br {
+       display: none;
+     }
+     section.container-carry {
+        max-width: 92%;
+        margin: 60px auto;      
+    }
+     .cus_Tab-content {
+       flex-wrap: wrap;
+               padding: 24px 0px;
+     }
+     .product_cart {
+       flex-basis: calc(100% / 2 - 20px)!important;
+     }
+     .container-carry .row {
+       margin-left: 0;
+       margin-right: 0;
+       gap: 50px!important;
+               flex-direction: column-reverse;
+     }
+     .row {
+       margin-left: 0;
+       margin-right: 0;
+     }
+     .product_cart.full-width {
+       flex-basis: calc(100% / 1 - 0px)!important;
+     }
+     .at-headline-text{
+            font-size: 2.4rem;
+    }
+    p.at-body-text {
+    width: 72%;
+    margin: 0 auto;
+}
+  }
+
+  .customize_heading.low_md {
+    font-size: 3.2rem;
+    margin-top: 11rem;
+    margin-bottom: 6rem;
+}
+    </style>
+<section class="container-carry_main text-center">
+    <div class="row">
+        <div class="col-md-12">
+            <h1 class="customize_heading"> Start here.</h1>
+            <p class="customize_body_Text"> Take it anywhere.</p>
+        </div>
+    </div>
+    <div class="row flex-col mx-12">
+        <div class="cus_Tabs">
+            {% comment %} <div class="cus_Tab active" data-target="women">Women</div> {% endcomment %}
+            {% comment %} <div class="cus_Tab" data-target="men">Men</div> {% endcomment %}
+        </div>
+        
+        <div id="women" class="cus_Tab-content active">
+            <div class="product_cart private">
+                <a href="/pages/customize-bags">
+           <img class="hover_img" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/bag-white.jpg?v=1728049077" alt="">   
+           <img class="nonhover_img" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/bag-over.gif?v=1728049078" alt="">   
+           <div class="product_detail_box">
+            <p class="teXt_name">
+                Bags
+            </p>
+           </div>
+        </a>
+            </div>
+            {% comment %} <div class="product_cart private">
+                <a href="/">
+           <img class="hover_img" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/wallet-white.jpg?v=1728049077" alt="">   
+           <img class="nonhover_img" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/wallet-over.gif?v=1728049077" alt="">   
+           <div class="product_detail_box">
+            <p class="teXt_name">
+                Wallets
+            </p>
+           </div>
+        </a>
+            </div>
+            <div class="product_cart private">
+                <a href="/">
+           <img class="hover_img" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Sneaker.jpg?v=1728049077" alt="">   
+           <img class="nonhover_img" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Sneaker.gif?v=1728049077" alt="">   
+           <div class="product_detail_box">
+            <p class="teXt_name">
+                Sneakers
+            </p>
+           </div>
+        </a>
+            </div>
+            <div class="product_cart private">
+                <a href="/">
+           <img class="hover_img" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/jacket-white.jpg?v=1728049078" alt="">   
+           <img class="nonhover_img" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/jacket-over.gif?v=1728049077" alt="">   
+           <div class="product_detail_box">
+            <p class="teXt_name">
+                Jackets
+            </p>
+           </div>
+        </a>
+            </div> {% endcomment %}
+          
+            
+        </div>
+        
+        <div id="men" class="cus_Tab-content">
+            <div class="product_cart private">
+               <img class="hover_img" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/bag-white_1.jpg?v=1728050766" alt="">   
+           <img class="nonhover_img" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/bag-over_769c8f88-5a93-4003-8040-c8d39801bb8c.gif?v=1728050766" alt=""> 
+                <div class="product_detail_box">
+                 <p class="teXt_name">
+                     Bags
+                 </p>
+                </div>
+                 </div>
+                 <div class="product_cart private">
+               <img class="hover_img" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/wallet-white_c4f52258-da4d-41b3-9639-73dc65bb45ef.jpg?v=1728050765" alt="">   
+           <img class="nonhover_img" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/wallet-over_a229e8b7-4bf7-4b33-a3b4-31cd116f751c.gif?v=1728050767" alt="">  
+                <div class="product_detail_box">
+                 <p class="teXt_name">
+                     Accessories
+                 </p>
+                </div>
+                 </div>
+                 <div class="product_cart private">
+           <img class="hover_img" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Sneaker.jpg?v=1728049077" alt="">   
+           <img class="nonhover_img" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Sneaker.gif?v=1728049077" alt=""> 
+                <div class="product_detail_box">
+                 <p class="teXt_name">
+                     Sneakers
+                 </p>
+                </div>
+                 </div>
+        </div>
+    </div>
+</section>
+<!-- section Start -->
+<section class="container-carry">
+<div class="row align-center">
+    <div class="col-md-6">
+     
+        <video class="myVideo" autoplay loop muted class="video_w">
+            <source src="https://cdn.shopify.com/videos/c/o/v/37650afb3613451395bae395f22a0714.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <button class="videoControl pause-icon"></button>
+        
+    </div>
+    <div class="col-md-6">
+        <div class="mol-header-block text-center"> 
+            <div class="at-text-block"> 
+                <h2 class="at-headline-text"> Let your creativity shine<br> with Coach Create.</h2> 
+                <p class="at-body-text"> Add stamps, monograms and<br> embellishments to make your bag<br> one of a kind.</p>
+             </div>
+              <div class="links-container">
+                 <a href="/pages/customize-bags"  class="btn text-cta-underline btn-secondary text-cta3-s" data-custom-link="true">Start Customizing</a> </div> </div>
+    </div>
+</div>
+</section>
+<!-- section Start -->
+{% comment %} <section class="container-carry mt-5 text-center">
+    <div class="row">
+        <div class="col-md-12">
+            <h2 class="customize_heading md"> Made to order icons</h2>
+          
+        </div>
+    </div>
+    <div class="row flex-col down_Tab">
+        <div class="cus_Tabs">
+            <div class="cus_Tab active" data-target="women">TABBY</div>
+            <div class="cus_Tab" data-target="men">Rogue</div>
+        </div>
+        
+        <div id="women" class="cus_Tab-content active">
+            <div class="product_cart full-width">
+                <div class="row align-center">
+                    <div class="col-md-6">
+                        <div class="mol-header-block text-center"> 
+                            <div class="at-text-block"> 
+                                <h2 class="at-headline-text"> Design your Tabby 26 <br> from scratch.</h2> 
+                                <p class="at-body-text">One icon. Unlimited possibilities.</p>
+                             </div>
+                              <div class="links-container">
+                                 <a href="/"  class="btn text-cta-underline btn-secondary text-cta3-s" data-custom-link="true">Design yours now</a> </div> </div>
+                    </div>
+                    <div class="col-md-6">
+                     
+                        <!-- <video class="myVideo" autoplay loop muted class="video_w">
+                            <source src="https://cdn.shopify.com/videos/c/o/v/37650afb3613451395bae395f22a0714.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video> -->
+                        <img src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/0309-tabby-m1-1.webp?v=1761651032" alt="">  
+                        <!-- <button class="videoControl pause-icon"></button> -->
+                        
+                       
+                    </div>
+                 
+                </div>
+            </div>
+            
+          
+            
+        </div>
+        
+        <div id="men" class="cus_Tab-content">
+            <div class="product_cart  full-width">
+                <div class="row align-center">
+                    <div class="col-md-6">
+                     
+                        <video class="myVideo" autoplay loop muted class="video_w">
+                            <source src="https://cdn.shopify.com/videos/c/o/v/0b99d296401441ecbd219b8bc8a8d388.webm" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <button class="videoControl pause-icon"></button>
+                        
+                       
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mol-header-block text-center"> 
+                            <div class="at-text-block"> 
+                                <h2 class="at-headline-text">A new way to go Rogue.</h2> 
+                                <p class="at-body-text">Good news: now you can design your own runway bag online—just choose your <br>leather, hardware, lining and more. (There are over a million ways to make it yours.)</p>
+                             </div>
+                              <div class="links-container">
+                                 <a href="/"  class="btn text-cta-underline btn-secondary text-cta3-s" data-custom-link="true">Design yours now</a> </div> </div>
+                    </div>
+                </div>  
+        </div>
+    </div>
+       </div>
+</section> {% endcomment %}
+
+<!-- section Start -->
+<section class="container-carry text-center container-fluid2">
+    <div class="row">
+        <div class="col-md-12">
+            <h2 class="customize_heading low_md">The possibilities are endless.</h2>
+        </div>
+    </div>
+    <div class="row position-relative">
+        <div class="col-md-12">
+              <video class="myVideo video-desktop video_w" autoplay loop muted playsinline>
+      <source src="https://cdn.shopify.com/videos/c/o/v/0aada71929a44202ac62f6498bed3f0f.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+
+    <!-- Mobile Video -->
+    <video class="myVideo video-mobile video_w" autoplay loop muted playsinline>
+      <source src="https://cdn.shopify.com/videos/c/o/v/84ff6e89cd35484bb88186ceeb439de7.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+            <button class="videoControl pause-icon"></button>
+        </div>
+    </div>
+</section>
+
+<!-- section Start -->
+<section class="container-carry mt-5 text-center">
+    <div class="row align-center">
+        <div class="col-md-6">
+            <div class="mol-header-block text-center"> 
+                <div class="at-text-block"> 
+                    <h2 class="at-headline-text"> Add a charm (or two)<br> as a finishing touch.</h2> 
+                 </div>
+                  <div class="links-container">
+                     <a href="/collections/charms-and-key-fobs"  class="btn text-cta-underline btn-secondary text-cta3-s" data-custom-link="true">Shop Charms</a> </div> </div>
+        </div>
+        <div class="col-md-6">
+         
+            <video class="myVideo" autoplay loop muted class="video_w">
+                <source src="https://cdn.shopify.com/videos/c/o/v/18a56f9de7854d15a087a89664897514.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <button class="videoControl pause-icon"></button>
+            
+        </div>
+    </div>
+    </section>
+<script>
+// Get all cus_Tab sections
+const tabSections = document.querySelectorAll('.row.flex-col'); // Adjust to target your specific tab section container
+
+tabSections.forEach(section => {
+    const cus_Tabs = section.querySelectorAll('.cus_Tab');
+    const cus_TabContents = section.querySelectorAll('.cus_Tab-content');
+
+    // Add click event listener to each tab within the section
+    cus_Tabs.forEach(cus_Tab => {
+        cus_Tab.addEventListener('click', function() {
+            // Remove active class from all tabs in this section
+            cus_Tabs.forEach(t => t.classList.remove('active'));
+            // Add active class to the clicked tab
+            this.classList.add('active');
+
+            // Hide all tab contents in this section
+            cus_TabContents.forEach(content => content.classList.remove('active'));
+            // Show the selected tab content
+            section.querySelector(`#${this.dataset.target}`).classList.add('active');
+        });
+    });
+});
+
+
+</script>
+<script>
+// Function to handle video play/pause on button click
+document.querySelectorAll('.videoControl').forEach(button => {
+    button.addEventListener('click', function() {
+        const video = this.previousElementSibling; // Finds the video element just before the button
+
+        if (video.paused) {
+            video.play();
+            this.classList.remove('play-icon');
+            this.classList.add('pause-icon');
+            this.innerText = ""; // Update button text or icon
+        } else {
+            video.pause();
+            this.classList.remove('pause-icon');
+            this.classList.add('play-icon');
+            this.innerText = ""; // Update button text or icon
+        }
+    });
+});
+
+// Intersection Observer to play/pause videos based on visibility in the viewport
+const videoObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        const video = entry.target;
+        const controlButton = video.nextElementSibling; // Assumes the button comes after the video
+
+        if (entry.isIntersecting) {
+            if (video.paused) {  // Only play if paused
+                video.play();
+                controlButton.classList.remove('play-icon');
+                controlButton.classList.add('pause-icon');
+            }
+        } else {
+            if (!video.paused) {  // Only pause if playing
+                video.pause();
+                controlButton.classList.remove('pause-icon');
+                controlButton.classList.add('play-icon');
+            }
+        }
+    });
+});
+
+// Apply observer to all video elements
+document.querySelectorAll('video').forEach(video => {
+    videoObserver.observe(video);
+});
+
+
+</script>

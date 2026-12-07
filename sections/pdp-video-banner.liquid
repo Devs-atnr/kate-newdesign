@@ -1,0 +1,419 @@
+{%- liquid
+  assign metafield_namespace = section.settings.metafield_namespace | strip | default: 'custom'
+  assign desktop_key = section.settings.desktop_metafield_key | strip | default: 'pdp_video_banner_desktop'
+  assign mobile_key = section.settings.mobile_metafield_key | strip | default: 'pdp_video_banner_mobile'
+
+  if desktop_key == 'pdp_video_desktop'
+    assign desktop_key = 'pdp_video_banner_desktop'
+  endif
+  if mobile_key == 'pdp_video_mobile'
+    assign mobile_key = 'pdp_video_banner_mobile'
+  endif
+
+  assign desktop_media = product.metafields[metafield_namespace][desktop_key].value
+  assign mobile_media = product.metafields[metafield_namespace][mobile_key].value
+
+  if desktop_media == blank
+    assign desktop_fallbacks = 'pdp_video_banner_desktop,pdp_video_banner__desktop,pdp_video_desktop' | split: ','
+    for fallback_key in desktop_fallbacks
+      assign fallback_media = product.metafields[metafield_namespace][fallback_key].value
+      if fallback_media != blank
+        assign desktop_media = fallback_media
+        assign desktop_key = fallback_key
+        break
+      endif
+    endfor
+  endif
+
+  if mobile_media == blank
+    assign mobile_fallbacks = 'pdp_video_banner_mobile,pdp_video_banner__mobile,pdp_video_mobile' | split: ','
+    for fallback_key in mobile_fallbacks
+      assign fallback_media = product.metafields[metafield_namespace][fallback_key].value
+      if fallback_media != blank
+        assign mobile_media = fallback_media
+        assign mobile_key = fallback_key
+        break
+      endif
+    endfor
+  endif
+
+  assign has_desktop = false
+  assign has_mobile = false
+
+  if desktop_media.sources != blank or desktop_media.media_type == 'video' or desktop_media.url != blank or desktop_media.first.sources != blank or desktop_media.first.url != blank or desktop_media.first.media_type == 'video'
+    assign has_desktop = true
+  else
+    assign desktop_url = desktop_media | append: ''
+    if desktop_url contains '://'
+      assign has_desktop = true
+    endif
+  endif
+
+  if mobile_media.sources != blank or mobile_media.media_type == 'video' or mobile_media.url != blank or mobile_media.first.sources != blank or mobile_media.first.url != blank or mobile_media.first.media_type == 'video'
+    assign has_mobile = true
+  else
+    assign mobile_url = mobile_media | append: ''
+    if mobile_url contains '://'
+      assign has_mobile = true
+    endif
+  endif
+
+  assign has_video = false
+  if has_desktop or has_mobile
+    assign has_video = true
+  endif
+-%}
+
+{%- if has_video or request.design_mode -%}
+  {%- style -%}
+    #pdp-video-banner-{{ section.id }} {
+      padding-top: {{ section.settings.mobile_padding_top }}px;
+      padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+    }
+
+    @media screen and (min-width: 750px) {
+      #pdp-video-banner-{{ section.id }} {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+
+    #pdp-video-banner-{{ section.id }} .pdp-video-banner__frame {
+      position: relative;
+      width: 100%;
+      background: #000;
+      overflow: hidden;
+    }
+
+    #pdp-video-banner-{{ section.id }} .pdp-video-banner__inner {
+      width: 100%;
+    }
+
+    {% unless section.settings.full_width %}
+      #pdp-video-banner-{{ section.id }} .pdp-video-banner__inner {
+        width: min(1100px, calc(100% - 32px));
+        margin-inline: auto;
+      }
+    {% endunless %}
+
+    #pdp-video-banner-{{ section.id }} .pdp-video-banner__media {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #000;
+    }
+
+    #pdp-video-banner-{{ section.id }} .pdp-video-banner__desktop {
+      display: block;
+    }
+
+    #pdp-video-banner-{{ section.id }} .pdp-video-banner__mobile {
+      display: none;
+    }
+
+    #pdp-video-banner-{{ section.id }} .pdp-video-banner__mobile--only {
+      display: block;
+    }
+
+    @media screen and (max-width: 749px) {
+      #pdp-video-banner-{{ section.id }} .pdp-video-banner__desktop {
+        display: none;
+      }
+
+      #pdp-video-banner-{{ section.id }} .pdp-video-banner__desktop--only,
+      #pdp-video-banner-{{ section.id }} .pdp-video-banner__mobile {
+        display: block;
+      }
+    }
+
+    #pdp-video-banner-{{ section.id }} .pdp-video-banner__controls {
+      position: absolute;
+      z-index: 1;
+      inset-block-end: 12px;
+      inset-inline-end: 12px;
+      display: flex;
+      gap: 8px;
+    }
+
+    #pdp-video-banner-{{ section.id }} .pdp-video-banner__controls button {
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 50%;
+      padding: 0;
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 40px;
+    }
+
+    #pdp-video-banner-{{ section.id }} .pdp-video-banner__empty {
+      margin: 0;
+      padding: 24px 16px;
+      text-align: center;
+      background: #f6f6f6;
+      color: #333;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+  {%- endstyle -%}
+
+  <div
+    id="pdp-video-banner-{{ section.id }}"
+    class="pdp-video-banner"
+  >
+    {%- if has_video -%}
+      <div class="pdp-video-banner__inner">
+        <div class="pdp-video-banner__frame">
+          {%- if has_desktop -%}
+            <div class="pdp-video-banner__desktop{% unless has_mobile %} pdp-video-banner__desktop--only{% endunless %}">
+              {% render 'pdp-video-media',
+                media: desktop_media,
+                class: 'pdp-video-banner__media',
+                autoplay: false,
+                loop: section.settings.loop,
+                image_size: '1920x'
+              %}
+            </div>
+          {%- endif -%}
+
+          {%- if has_mobile -%}
+            <div class="pdp-video-banner__mobile{% unless has_desktop %} pdp-video-banner__mobile--only{% endunless %}">
+              {% render 'pdp-video-media',
+                media: mobile_media,
+                class: 'pdp-video-banner__media',
+                autoplay: false,
+                loop: section.settings.loop,
+                image_size: '900x'
+              %}
+            </div>
+          {%- endif -%}
+
+          <div class="pdp-video-banner__controls">
+            <button class="pdp-video-banner__play" type="button" aria-label="Play or pause video">▶</button>
+            <button class="pdp-video-banner__mute" type="button" aria-label="Mute or unmute video">🔇</button>
+          </div>
+        </div>
+      </div>
+    {%- elsif request.design_mode -%}
+      <p class="pdp-video-banner__empty">
+        PDP video banner. Upload videos on the product using
+        {{ metafield_namespace }}.{{ desktop_key }} for desktop and
+        {{ metafield_namespace }}.{{ mobile_key }} for mobile.
+        This section stays hidden on the storefront until a video is added.
+      </p>
+    {%- endif -%}
+  </div>
+
+  {%- if has_video -%}
+    <script>
+      (function () {
+        const section = document.getElementById('pdp-video-banner-{{ section.id }}');
+        if (!section) return;
+
+        const desktopVideo = section.querySelector('.pdp-video-banner__desktop video');
+        const mobileVideo = section.querySelector('.pdp-video-banner__mobile video');
+        const playButton = section.querySelector('.pdp-video-banner__play');
+        const muteButton = section.querySelector('.pdp-video-banner__mute');
+        const mobileQuery = window.matchMedia('(max-width: 749px)');
+        const shouldAutoplay = {{ section.settings.autoplay | json }};
+
+        let currentVideo = null;
+        let userPaused = false;
+        let observer = null;
+
+        function getVideo() {
+          if (mobileQuery.matches) {
+            return mobileVideo || desktopVideo;
+          }
+          return desktopVideo || mobileVideo;
+        }
+
+        function safePlay(video) {
+          if (!video) return;
+          video.playsInline = true;
+          const playPromise = video.play();
+          if (playPromise) playPromise.catch(function () {});
+        }
+
+        function updateButtons(video) {
+          if (!video || !playButton || !muteButton) return;
+          playButton.textContent = video.paused ? '▶' : '⏸';
+          muteButton.textContent = video.muted ? '🔇' : '🔊';
+        }
+
+        function watch(video) {
+          if (observer) observer.disconnect();
+          if (!video) return;
+
+          observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                if (shouldAutoplay && !userPaused) safePlay(video);
+              } else {
+                video.pause();
+              }
+              updateButtons(video);
+            });
+          }, { threshold: 0.5 });
+
+          observer.observe(video);
+        }
+
+        function activate() {
+          const nextVideo = getVideo();
+          if (!nextVideo || nextVideo === currentVideo) return;
+
+          const keepMuted = currentVideo ? currentVideo.muted : true;
+          if (currentVideo) currentVideo.pause();
+          currentVideo = nextVideo;
+          currentVideo.muted = keepMuted;
+          currentVideo.playsInline = true;
+          watch(currentVideo);
+          updateButtons(currentVideo);
+        }
+
+        activate();
+
+        if (playButton) {
+          playButton.addEventListener('click', function () {
+            if (!currentVideo) return;
+            if (currentVideo.paused) {
+              userPaused = false;
+              safePlay(currentVideo);
+            } else {
+              currentVideo.pause();
+              userPaused = true;
+            }
+            updateButtons(currentVideo);
+          });
+        }
+
+        if (muteButton) {
+          muteButton.addEventListener('click', function () {
+            if (!currentVideo) return;
+            currentVideo.muted = !currentVideo.muted;
+            updateButtons(currentVideo);
+          });
+        }
+
+        if (desktopVideo) {
+          desktopVideo.addEventListener('play', function () { updateButtons(currentVideo); });
+          desktopVideo.addEventListener('pause', function () { updateButtons(currentVideo); });
+        }
+
+        if (mobileVideo) {
+          mobileVideo.addEventListener('play', function () { updateButtons(currentVideo); });
+          mobileVideo.addEventListener('pause', function () { updateButtons(currentVideo); });
+        }
+
+        if (typeof mobileQuery.addEventListener === 'function') {
+          mobileQuery.addEventListener('change', activate);
+        } else if (typeof mobileQuery.addListener === 'function') {
+          mobileQuery.addListener(activate);
+        }
+      })();
+    </script>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "PDP video banner",
+  "tag": "section",
+  "class": "section pdp-video-banner-section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shows a product video above You may also like. Uses the product file metafields pdp video banner | desktop (custom.pdp_video_banner_desktop) and pdp video banner | mobile (custom.pdp_video_banner_mobile). If only one video is uploaded, that video is used on both screen sizes. The banner is hidden when both are empty."
+    },
+    {
+      "type": "text",
+      "id": "metafield_namespace",
+      "label": "Metafield namespace",
+      "default": "custom"
+    },
+    {
+      "type": "text",
+      "id": "desktop_metafield_key",
+      "label": "Desktop video metafield key",
+      "default": "pdp_video_banner_desktop",
+      "info": "Key for the definition named pdp video banner | desktop. Full name is custom.pdp_video_banner_desktop."
+    },
+    {
+      "type": "text",
+      "id": "mobile_metafield_key",
+      "label": "Mobile video metafield key",
+      "default": "pdp_video_banner_mobile",
+      "info": "Key for the definition named pdp video banner | mobile. Full name is custom.pdp_video_banner_mobile."
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay when visible",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "loop",
+      "label": "Loop video",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Desktop padding top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Desktop padding bottom",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Mobile padding top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Mobile padding bottom",
+      "default": 16
+    }
+  ],
+  "presets": [
+    {
+      "name": "PDP video banner"
+    }
+  ]
+}
+{% endschema %}

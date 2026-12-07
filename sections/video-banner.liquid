@@ -1,0 +1,711 @@
+{% assign desktop_video = section.settings.video_file | video_tag: autoplay: section.settings.autoplay, loop: section.settings.loop, muted: section.settings.muted, playsinline: true %}
+{% assign mobile_video = section.settings.video_file_mob | video_tag: autoplay: section.settings.autoplay, loop: section.settings.loop, muted: section.settings.muted, playsinline: true %}
+{% assign video_heading_tag = section.settings.video_heading_tag | default: 'h2' %}
+
+{%- comment -%}
+  Localize both configured CTA destinations when the Arabic storefront is active.
+  Handle Shopify's relative URLs and same-store absolute URLs, but never
+  change external destinations or add /ar twice.
+{%- endcomment -%}
+{% assign button1_href = section.settings.button1_link | default: '' %}
+{% assign button2_href = section.settings.button2_link | default: '' %}
+
+{% if request.locale.iso_code == 'ar' %}
+  {% assign current_site_prefix = request.origin | append: '/' %}
+  {% assign current_site_prefix_size = current_site_prefix | size %}
+  {% assign shop_site_prefix = shop.url | append: '/' %}
+  {% assign shop_site_prefix_size = shop_site_prefix | size %}
+
+  {% assign button1_site_prefix = button1_href | slice: 0, current_site_prefix_size %}
+  {% assign button1_shop_prefix = button1_href | slice: 0, shop_site_prefix_size %}
+  {% if button1_href == request.origin or button1_href == shop.url %}
+    {% assign button1_href = '/' %}
+  {% elsif button1_site_prefix == current_site_prefix %}
+    {% assign button1_href = button1_href | remove_first: request.origin %}
+  {% elsif button1_shop_prefix == shop_site_prefix %}
+    {% assign button1_href = button1_href | remove_first: shop.url %}
+  {% endif %}
+  {% assign button1_first_char = button1_href | slice: 0, 1 %}
+  {% assign button1_first_two = button1_href | slice: 0, 2 %}
+  {% assign button1_first_four = button1_href | slice: 0, 4 %}
+  {% if button1_first_char == '/' and button1_first_two != '//' and button1_first_four != '/ar/' and button1_first_four != '/ar?' and button1_href != '/ar' %}
+    {% assign button1_href = '/ar' | append: button1_href %}
+  {% endif %}
+
+  {% assign button2_site_prefix = button2_href | slice: 0, current_site_prefix_size %}
+  {% assign button2_shop_prefix = button2_href | slice: 0, shop_site_prefix_size %}
+  {% if button2_href == request.origin or button2_href == shop.url %}
+    {% assign button2_href = '/' %}
+  {% elsif button2_site_prefix == current_site_prefix %}
+    {% assign button2_href = button2_href | remove_first: request.origin %}
+  {% elsif button2_shop_prefix == shop_site_prefix %}
+    {% assign button2_href = button2_href | remove_first: shop.url %}
+  {% endif %}
+  {% assign button2_first_char = button2_href | slice: 0, 1 %}
+  {% assign button2_first_two = button2_href | slice: 0, 2 %}
+  {% assign button2_first_four = button2_href | slice: 0, 4 %}
+  {% if button2_first_char == '/' and button2_first_two != '//' and button2_first_four != '/ar/' and button2_first_four != '/ar?' and button2_href != '/ar' %}
+    {% assign button2_href = '/ar' | append: button2_href %}
+  {% endif %}
+{% endif %}
+
+{% style %}
+
+/* =========================
+   SECTION WRAPPER
+========================= */
+#{{ section.id }} {
+  position: relative;
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+  background-color: {{ section.settings.section_bg_color }};
+}
+
+/* mobile padding */
+@media (max-width: 767px) {
+  #{{ section.id }} {
+    padding-top: {{ section.settings.mobile_padding_top }}px;
+    padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+  }
+}
+
+/* =========================
+   VIDEO WRAPPER
+========================= */
+#{{ section.id }} .video-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* video */
+#{{ section.id }} video {
+  width: 100%;
+  display: block;
+  background: #000;
+}
+
+/* responsive switch */
+#{{ section.id }} .desktop-video {
+  display: block;
+}
+
+#{{ section.id }} .mobile-video {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  #{{ section.id }} .desktop-video {
+    display: none;
+  }
+
+  #{{ section.id }} .mobile-video {
+    display: block;
+  }
+}
+
+/* =========================
+   BASE CONTENT STYLE
+========================= */
+#{{ section.id }} .content-section {
+  width: 100%;
+  text-align: center;
+}
+
+/* =========================
+   OVER VIDEO CENTER OVERLAY
+========================= */
+#{{ section.id }} .content-over {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+  padding: 20px;
+}
+
+/* =========================
+   ABOVE VIDEO
+========================= */
+#{{ section.id }} .content-above {
+  position: relative;
+  margin-bottom: 40px;
+  padding: 0 20px;
+}
+
+/* =========================
+   BELOW VIDEO
+========================= */
+#{{ section.id }} .content-below {
+  position: relative;
+  margin-top: 20px;
+}
+
+/* =========================
+   HEADING
+========================= */
+#{{ section.id }} .video_heading {
+  font-size: {{ section.settings.heading_font_size1 }}rem;
+  color: {{ section.settings.heading_color }};
+  text-align: {{ section.settings.heading_alignment }};
+  font-family: HelveticaNeue73ExtendedBold;
+  margin: 0 0 10px 0;
+  line-height: 1.2;
+}
+
+#{{ section.id }} p {
+  color: {{ section.settings.description_color }};
+  font-size: {{ section.settings.description_font_size }}rem;
+  line-height: 1.3;
+  margin: 0 0 10px;
+  {% if request.locale.iso_code == 'en' %}
+    font-family: HelveticaNeue53ExtendedNormal, Helvetica, Arial, sans-serif;
+  {% endif %}
+}
+
+/* mobile heading */
+@media (max-width: 767px) {
+  #{{ section.id }} .video_heading {
+    font-size: {{ section.settings.mobile_heading_font_size1 }}rem;
+    color: {{ section.settings.mobile_heading_color }};
+  }
+
+  #{{ section.id }} p {
+    font-size: {{ section.settings.mobile_description_font_size }}rem;
+  }
+}
+
+/* =========================
+   BUTTONS
+========================= */
+#{{ section.id }} .video_buttons a {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 8px 24px 6px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-family: HelveticaNeue53ExtendedNormal;
+  font-size: 1.6rem;
+  transition: 0.3s ease;
+}
+
+#{{ section.id }} .video_buttons a:hover {
+  opacity: 0.85;
+}
+
+/* =========================
+   VIDEO CONTROLS
+========================= */
+#{{ section.id }} .videoControls {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  z-index: 1;
+  display: flex;
+  gap: 10px;
+}
+
+#{{ section.id }} .videoControls button {
+  background: transparent;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+{% endstyle %}
+
+<div id="{{ section.id }}" class="video-banner content-{{ section.settings.content_position }}">
+
+  {% if section.settings.content_section and section.settings.content_position == 'above' %}
+    <div class="content-section content-above">
+      {% if section.settings.video_heading != blank %}
+        <{{ video_heading_tag }} class="video_heading">
+          {{ section.settings.video_heading }}
+        </{{ video_heading_tag }}>
+      {% endif %}
+
+      {% if section.settings.video_description_P != blank %}
+        <p>{{ section.settings.video_description_P }}</p>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <div class="video-wrapper">
+
+    {% if section.settings.video_file != blank %}
+      <div class="desktop-video">
+        {{ desktop_video }}
+      </div>
+    {% endif %}
+
+    {% if section.settings.video_file_mob != blank %}
+      <div class="mobile-video">
+        {{ mobile_video }}
+      </div>
+    {% endif %}
+
+    {% if section.settings.content_section and section.settings.content_position == 'over' %}
+      <div class="content-section content-over">
+        {% if section.settings.video_heading != blank %}
+          <{{ video_heading_tag }} class="video_heading">
+            {{ section.settings.video_heading }}
+          </{{ video_heading_tag }}>
+        {% endif %}
+
+        {% if section.settings.video_description_P != blank %}
+          <p>{{ section.settings.video_description_P }}</p>
+        {% endif %}
+
+        <div class="video_buttons">
+          {% if section.settings.button1_text != blank and section.settings.button1_link != blank %}
+            <a
+              href="{{ button1_href | escape }}"
+              style="background: {{ section.settings.button1_bg_color }}; color: {{ section.settings.button1_text_color }};"
+            >
+              {{ section.settings.button1_text }}
+            </a>
+          {% endif %}
+
+          {% if section.settings.button2_text != blank and section.settings.button2_link != blank %}
+            <a
+              href="{{ button2_href | escape }}"
+              style="background: {{ section.settings.button2_bg_color }}; color: {{ section.settings.button2_text_color }};"
+            >
+              {{ section.settings.button2_text }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="videoControls">
+      <button class="playPause" type="button" aria-label="Play or pause video">⏯</button>
+      <button class="muteToggle" type="button" aria-label="Mute or unmute video">🔊</button>
+    </div>
+
+  </div>
+
+  {% if section.settings.content_section and section.settings.content_position == 'below' %}
+    <div class="content-section content-below">
+      {% if section.settings.video_heading != blank %}
+        <{{ video_heading_tag }} class="video_heading">
+          {{ section.settings.video_heading }}
+        </{{ video_heading_tag }}>
+      {% endif %}
+
+      {% if section.settings.video_description_P != blank %}
+        <p>{{ section.settings.video_description_P }}</p>
+      {% endif %}
+    </div>
+  {% endif %}
+
+</div>
+
+<script>
+(function () {
+  const section = document.getElementById("{{ section.id }}");
+  if (!section) return;
+
+  const desktopVideo = section.querySelector(".desktop-video video");
+  const mobileVideo = section.querySelector(".mobile-video video");
+
+  const playBtn = section.querySelector(".playPause");
+  const muteBtn = section.querySelector(".muteToggle");
+
+  if (!playBtn || !muteBtn) return;
+
+  let currentVideo;
+  let userPaused = false;
+  let observer = null;
+
+  function getVideo() {
+    return window.matchMedia("(max-width: 767px)").matches
+      ? mobileVideo
+      : desktopVideo;
+  }
+
+  function safePlay(video) {
+    if (!video) return;
+
+    video.muted = true;
+    video.playsInline = true;
+
+    const playPromise = video.play();
+
+    if (playPromise) {
+      playPromise.catch(function () {});
+    }
+  }
+
+  function updateIcons(video) {
+    if (!video) return;
+
+    playBtn.textContent = video.paused ? "▶" : "⏸";
+    muteBtn.textContent = video.muted ? "🔇" : "🔊";
+  }
+
+  function attachObserver(video) {
+    if (!video) return;
+
+    if (observer) {
+      observer.disconnect();
+    }
+
+    observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!video) return;
+
+        if (entry.isIntersecting) {
+          if (!userPaused) {
+            safePlay(video);
+          }
+        } else {
+          video.pause();
+        }
+
+        updateIcons(video);
+      });
+    }, {
+      threshold: 0.65
+    });
+
+    observer.observe(video);
+  }
+
+  function bindEvents(video) {
+    if (!video) return;
+
+    video.addEventListener("play", function () {
+      updateIcons(video);
+    });
+
+    video.addEventListener("pause", function () {
+      updateIcons(video);
+    });
+  }
+
+  function initVideo() {
+    const newVideo = getVideo();
+
+    if (!newVideo) return;
+    if (newVideo === currentVideo) return;
+
+    currentVideo = newVideo;
+
+    currentVideo.muted = true;
+    currentVideo.playsInline = true;
+
+    attachObserver(currentVideo);
+    bindEvents(currentVideo);
+    updateIcons(currentVideo);
+  }
+
+  initVideo();
+
+  let resizeTimeout;
+
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimeout);
+
+    resizeTimeout = setTimeout(function () {
+      initVideo();
+    }, 200);
+  });
+
+  playBtn.addEventListener("click", function () {
+    if (!currentVideo) return;
+
+    if (currentVideo.paused) {
+      userPaused = false;
+      safePlay(currentVideo);
+    } else {
+      currentVideo.pause();
+      userPaused = true;
+    }
+
+    updateIcons(currentVideo);
+  });
+
+  muteBtn.addEventListener("click", function () {
+    if (!currentVideo) return;
+
+    currentVideo.muted = !currentVideo.muted;
+    updateIcons(currentVideo);
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Video Banner",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "content_section",
+      "label": "Show Content Section",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "label": "Content Position",
+      "default": "over",
+      "options": [
+        {
+          "value": "above",
+          "label": "Above Video"
+        },
+        {
+          "value": "over",
+          "label": "Over Video"
+        },
+        {
+          "value": "below",
+          "label": "Below Video"
+        }
+      ]
+    },
+    {
+      "type": "textarea",
+      "id": "video_heading",
+      "label": "Heading",
+      "default": "Your Video Heading"
+    },
+    {
+      "type": "select",
+      "id": "video_heading_tag",
+      "label": "Heading Tag",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        }
+      ]
+    },
+    {
+      "type": "html",
+      "id": "video_description_P",
+      "label": "Description",
+      "default": "Your Video Description"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size1",
+      "min": 1,
+      "max": 10,
+      "step": 0.1,
+      "default": 1.6,
+      "unit": "rem",
+      "label": "Desktop Heading Size"
+    },
+    {
+      "type": "range",
+      "id": "description_font_size",
+      "min": 1,
+      "max": 10,
+      "step": 0.1,
+      "default": 1.6,
+      "unit": "rem",
+      "label": "Description Font Size"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "default": "#ffffff",
+      "label": "Desktop Heading Color"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "default": "center",
+      "label": "Desktop Alignment",
+      "options": [
+        {
+          "label": "Left",
+          "value": "left"
+        },
+        {
+          "label": "Center",
+          "value": "center"
+        },
+        {
+          "label": "Right",
+          "value": "right"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_font_size1",
+      "min": 1,
+      "max": 10,
+      "step": 0.1,
+      "default": 2.4,
+      "unit": "rem",
+      "label": "Mobile Heading Size"
+    },
+    {
+      "type": "range",
+      "id": "mobile_description_font_size",
+      "min": 1,
+      "max": 10,
+      "step": 0.1,
+      "default": 1.4,
+      "unit": "rem",
+      "label": "Mobile Description Size"
+    },
+    {
+      "type": "color",
+      "id": "mobile_heading_color",
+      "default": "#ffffff",
+      "label": "Mobile Heading Color"
+    },
+    {
+      "type": "video",
+      "id": "video_file",
+      "label": "Desktop Video"
+    },
+    {
+      "type": "video",
+      "id": "video_file_mob",
+      "label": "Mobile Video"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "default": true,
+      "label": "Autoplay"
+    },
+    {
+      "type": "checkbox",
+      "id": "loop",
+      "default": true,
+      "label": "Loop"
+    },
+    {
+      "type": "checkbox",
+      "id": "muted",
+      "default": true,
+      "label": "Muted"
+    },
+    {
+      "type": "text",
+      "id": "button1_text",
+      "default": "Learn More",
+      "label": "Button 1 Text"
+    },
+    {
+      "type": "url",
+      "id": "button1_link",
+      "label": "Button 1 Link"
+    },
+    {
+      "type": "color",
+      "id": "button1_bg_color",
+      "default": "#ff6600",
+      "label": "Button 1 BG"
+    },
+    {
+      "type": "color",
+      "id": "button1_text_color",
+      "default": "#ffffff",
+      "label": "Button 1 Text Color"
+    },
+    {
+      "type": "text",
+      "id": "button2_text",
+      "default": "Shop Now",
+      "label": "Button 2 Text"
+    },
+    {
+      "type": "url",
+      "id": "button2_link",
+      "label": "Button 2 Link"
+    },
+    {
+      "type": "color",
+      "id": "button2_bg_color",
+      "default": "#0099ff",
+      "label": "Button 2 BG"
+    },
+    {
+      "type": "color",
+      "id": "button2_text_color",
+      "default": "#ffffff",
+      "label": "Button 2 Text Color"
+    },
+    {
+      "type": "color",
+      "id": "section_bg_color",
+      "label": "Section Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top (Desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom (Desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Padding Top (Mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Padding Bottom (Mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video Banner"
+    }
+  ]
+}
+{% endschema %}

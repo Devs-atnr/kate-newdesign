@@ -1,0 +1,28 @@
+{% comment %}
+  Render OUTSIDE the product form:
+  {% render 'coach-customizer', product: product, engine_url: 'https://customize.example.com', product_form_id: product_form_id %}
+  Copy both assets from theme-integration/assets into the theme's assets folder.
+{% endcomment %}
+{% if engine_url != blank %}
+  {{ 'coach-customizer.css' | asset_url | stylesheet_tag }}
+  <coach-customizer-embed
+    data-inline="{{ inline | default: false }}"
+    data-mode="{% if picker %}picker{% else %}product{% endif %}"
+    data-engine-url="{{ engine_url | escape }}"
+    data-cart-root="{{ routes.root_url | escape }}"
+    data-product-form-id="{{ product_form_id | escape }}">
+    <button type="button" class="coach-customize-button" data-open{% if inline %} hidden{% endif %}>Customize this bag</button>
+    <dialog class="coach-customizer-dialog" aria-label="Customize {{ product.title | escape }}"{% if inline %} open{% endif %}>
+      <div class="coach-customizer-toolbar">
+        <span>Make it yours</span>
+        <button type="button" data-close aria-label="Close customizer"{% if inline %} hidden{% endif %}>Close ×</button>
+      </div>
+      <p class="coach-customizer-status" data-status role="status" aria-live="polite"></p>
+      <iframe title="Customize {{ product.title | escape }}" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin"></iframe>
+    </dialog>
+    <script type="application/json" data-product>{{ product | json }}</script>
+    <script type="application/json" data-currency>{{ cart.currency.iso_code | default: shop.currency | json }}</script>
+    <script type="application/json" data-selected>{{ product.selected_or_first_available_variant.id | json }}</script>
+  </coach-customizer-embed>
+  <script src="{{ 'coach-customizer.js' | asset_url }}" defer></script>
+{% endif %}

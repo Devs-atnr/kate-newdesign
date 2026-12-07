@@ -1,0 +1,30 @@
+{% comment %}
+  Whether a nav link to a collection should be hidden.
+
+  Params:
+    - url: menu link URL
+    - collection: resolved collection object (optional)
+    - has_links: child menu links (optional); parents with children stay visible
+
+  Outputs: true | false
+  Hide when URL is /collections/... and there is no available product
+  (sold-out-only collections count as empty). Parents with submenu children
+  stay visible so nested links can still render.
+{% endcomment %}
+{%- liquid
+  assign result = false
+  if url contains '/collections/'
+    assign result = true
+    if has_links != blank
+      assign result = false
+    elsif collection != blank
+      for product in collection.products limit: 50
+        if product.available
+          assign result = false
+          break
+        endif
+      endfor
+    endif
+  endif
+-%}
+{{- result -}}

@@ -1,0 +1,712 @@
+{% comment %}
+  Coach-style Story Section for Shopify
+  - Responsive layout matching desktop alternating structure and mobile text-on-top layout.
+  - Fully RTL-friendly using CSS logical properties and flex layouts.
+  - Customizable headings, texts, links, images, videos, and visual styles (Standard, Collage Pink, Collage Yellow, Polaroid).
+  - Native video support with custom play/pause controller.
+  - Designed for Shopify Customizer.
+{% endcomment %}
+
+<style>
+  /* Import elegant serif font for headings if not using theme fonts */
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Outfit:wght@300;400;500&display=swap');
+
+  .coach-story-section-wrapper-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    overflow: hidden;
+  }
+
+  .coach-story-section-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+    max-width: {{ section.settings.max_width }}px;
+    margin-inline: auto;
+    padding-inline: 24px;
+    box-sizing: border-box;
+  }
+
+  /* Base row layout - mobile stacked by default */
+  .coach-story-row {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .coach-story-col {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Text column styles */
+  .coach-story-col--text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: start; /* Automatically mirrors in RTL */
+  }
+
+  .coach-story-text-wrapper {
+    {% comment %} max-width: 520px; {% endcomment %}
+    margin-inline: 0 auto; /* In LTR, margin-right: auto (starts left). In RTL, margin-left: auto (starts right) */
+  }
+
+  .coach-story-heading {
+   font-family: HelveticaNeueLTPro-BdEx;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #121212;
+    margin-top: 0;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+
+  .coach-story-description {
+   font-family: 'GaramondMTPro';
+    font-size: 15px;
+    line-height: 1.6;
+    color: #000;
+    margin-bottom: 24px;
+  }
+
+  .coach-story-description p {
+    margin: 0 0 16px 0;
+  }
+  .coach-story-description p:last-child {
+    margin-bottom: 0;
+  }
+
+  .coach-story-link {
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    color: #0066cc;
+    transition: color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .coach-story-link:hover {
+    color: #004488;
+  }
+
+  /* Image column styles */
+  .coach-story-col--image {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    width: 100%;
+  }
+
+  /* Outer container that holds the image card and background cards */
+  .coach-story-image-card-container {
+    position: relative;
+    width: 100%;
+    {% comment %} max-width: 460px; /* limits width to maintain aesthetics */ {% endcomment %}
+    margin-inline: auto;
+  }
+
+  /* Inner wrapper for standard image sizing */
+  .coach-story-image-card {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    display: block;
+    overflow: visible;
+  }
+
+  .coach-story-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+
+  .coach-story-placeholder {
+    width: 100%;
+    background-color: #f0f0f0;
+    fill: #cccccc;
+    aspect-ratio: 4/5;
+  }
+
+  /* Video wrapper styles */
+  .coach-story-video-wrapper {
+    position: relative;
+    width: 100%;
+    display: block;
+    line-height: 0;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+
+  .coach-story-video {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Sleek video controller button */
+  .coach-story-video-control {
+    position: absolute;
+    inset-block-end: 12px;
+    inset-inline-end: 12px; /* Auto-mirrors to bottom-left in RTL */
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #121212;
+    transition: background-color 0.2s, transform 0.2s;
+    z-index: 10;
+    padding: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  .coach-story-video-control:hover {
+    background: #ffffff;
+    transform: scale(1.05);
+  }
+
+  .coach-story-video-control svg {
+    display: block;
+  }
+
+  /* Outside caption style (for non-polaroid images/videos) */
+  .coach-story-caption {
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    color: #666666;
+    text-align: center;
+    margin-top: 16px;
+    margin-bottom: 0;
+    line-height: 1.4;
+  }
+
+  /* STYLE VARIANT 1: Collage Pink */
+  .coach-story-row--style-collage-pink .coach-story-image-card-container::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    bottom: -15px;
+    inset-inline-start: -15px;
+    inset-inline-end: 15px; /* Shifts background card block in LTR/RTL naturally */
+    background-color: #d11252; /* Coach premium pink */
+    z-index: -1;
+    border-radius: 2px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  }
+
+  /* STYLE VARIANT 2: Collage Yellow */
+  .coach-story-row--style-collage-yellow .coach-story-image-card-container::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    bottom: -15px;
+    inset-inline-start: 15px;
+    inset-inline-end: -15px; /* Mirrors alignment naturally */
+    background-color: #f3a913; /* Coach gold/yellow */
+    z-index: -1;
+    border-radius: 2px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  }
+
+  /* STYLE VARIANT 3: Polaroid */
+  .coach-story-row--style-polaroid-brown .coach-story-image-card-container {
+    padding: 10px; /* add spacing for tilt effect */
+  }
+
+  .coach-story-row--style-polaroid-brown .coach-story-image-card {
+    background: #ffffff;
+    padding: 16px 16px 40px 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    transform: rotate(1.5deg);
+    transition: transform 0.3s ease;
+    z-index: 2;
+  }
+
+  .coach-story-row--style-polaroid-brown .coach-story-image-card-container::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    inset-inline-start: 10px;
+    inset-inline-end: 10px;
+    background-color: #8c684d; /* Craft paper brown backdrop */
+    z-index: 1;
+    transform: rotate(-3deg);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  }
+
+  /* In polaroid style, caption is placed inside the polaroid frame at the bottom */
+  .coach-story-caption-polaroid {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+    color: #444444;
+    text-align: center;
+    margin-top: 16px;
+    margin-bottom: 0;
+  }
+
+  /* QUOTE BLOCK STYLES */
+  .coach-story-quote-container {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 60px 24px;
+    text-align: center;
+    border-radius: 4px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+
+  .coach-story-quote {
+    font-family: 'GaramondMTPro';
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.45;
+   
+    margin: 0 auto 20px auto;
+    letter-spacing: -0.01em;
+  }
+
+  .coach-story-quote-author {
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #666666;
+    margin: 0;
+  }
+
+  /* Desktop layout overrides (990px and up) */
+  @media screen and (min-width: 990px) {
+    .coach-story-section-{{ section.id }} {
+      gap: 120px; /* Larger gap on desktop */
+    }
+
+    .coach-story-row {
+      flex-direction: row;
+      gap: 10px;
+    }
+
+    .coach-story-col {
+      width: 50%;
+    }
+
+    /* Standard alternating settings on desktop */
+    .coach-story-row--text-left {
+      flex-direction: row;
+    }
+
+    .coach-story-row--image-left {
+      flex-direction: row-reverse;
+    }
+
+    .coach-story-heading {
+      font-size: 40px;
+    }
+
+    .coach-story-description {
+      font-size: 18px;
+    }
+
+    .coach-story-quote {
+      font-size: 32px;
+    }
+
+    .coach-story-quote-container {
+      padding: 80px 60px;
+    }
+  }
+
+  /* Hover effect for interactive visual look */
+  .coach-story-row--style-polaroid-brown .coach-story-image-card-container:hover .coach-story-image-card {
+    transform: rotate(0deg) translateY(-5px);
+  }
+</style>
+
+<div class="coach-story-section-wrapper-{{ section.id }}">
+  <div class="coach-story-section-{{ section.id }}">
+    
+    {% for block in section.blocks %}
+      {% case block.type %}
+        
+        {% when 'text_and_image' %}
+          <div class="coach-story-row coach-story-row--{{ block.settings.layout }} coach-story-row--style-{{ block.settings.image_style }}" {{ block.shopify_attributes }}>
+            
+            <!-- Text Column -->
+            <div class="coach-story-col coach-story-col--text">
+              <div class="coach-story-text-wrapper">
+                {% if block.settings.title != blank %}
+                  <h2 class="coach-story-heading">{{ block.settings.title }}</h2>
+                {% endif %}
+                {% if block.settings.description != blank %}
+                  <div class="coach-story-description">
+                    {{ block.settings.description }}
+                  </div>
+                {% endif %}
+                {% if block.settings.link_label != blank and block.settings.link_url != blank %}
+                  <a href="{{ block.settings.link_url }}" class="coach-story-link">
+                    {{ block.settings.link_label }}
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+
+            <!-- Image/Video Column -->
+            <div class="coach-story-col coach-story-col--image">
+              <div class="coach-story-image-card-container">
+                <div class="coach-story-image-card">
+                  {% if block.settings.video != blank %}
+                    <!-- Render native Shopify Video -->
+                    <div class="coach-story-video-wrapper">
+                      {{ block.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, class: 'coach-story-img coach-story-video' }}
+                      <button class="coach-story-video-control" aria-label="Pause Video" data-video-control>
+                        <!-- Pause Icon (Default playing) -->
+                        <svg class="icon-pause" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                          <rect x="6" y="4" width="4" height="16" />
+                          <rect x="14" y="4" width="4" height="16" />
+                        </svg>
+                        <!-- Play Icon (Hidden) -->
+                        <svg class="icon-play" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="display: none;">
+                          <polygon points="8,5 19,12 8,19" />
+                        </svg>
+                      </button>
+                    </div>
+                  {% elsif block.settings.image != blank %}
+                    <!-- Render standard Image -->
+                    <img 
+                      src="{{ block.settings.image | img_url: '800x' }}" 
+                      srcset="{{ block.settings.image | img_url: '400x' }} 400w, {{ block.settings.image | img_url: '800x' }} 800w"
+                      sizes="(max-width: 989px) 100vw, 460px"
+                      alt="{{ block.settings.image.alt | default: block.settings.title | escape }}" 
+                      class="coach-story-img" 
+                      loading="lazy"
+                    >
+                  {% else %}
+                    {{ 'image' | placeholder_svg_tag: 'coach-story-placeholder' }}
+                  {% endif %}
+                  
+                  <!-- Polaroid frame caption (Inside Polaroid Card) -->
+                  {% if block.settings.caption != blank and block.settings.image_style == 'polaroid-brown' %}
+                    <p class="coach-story-caption-polaroid">{{ block.settings.caption }}</p>
+                  {% endif %}
+                </div>
+              </div>
+
+              <!-- Standard outside caption -->
+              {% if block.settings.caption != blank and block.settings.image_style != 'polaroid-brown' %}
+                <p class="coach-story-caption">{{ block.settings.caption }}</p>
+              {% endif %}
+            </div>
+
+          </div>
+
+        {% when 'quote_block' %}
+          <div class="coach-story-quote-container" style="background-color: {{ block.settings.bg_color }}; color: {{ block.settings.text_color }};" {{ block.shopify_attributes }}>
+            {% if block.settings.quote != blank %}
+              <blockquote class="coach-story-quote">
+                {{ block.settings.quote }}
+              </blockquote>
+            {% endif %}
+            {% if block.settings.author != blank %}
+              <p class="coach-story-quote-author" style="color: {{ block.settings.text_color | color_modify: 'alpha', 0.7 | default: '#666666' }};">
+                &mdash; {{ block.settings.author }}
+              </p>
+            {% endif %}
+          </div>
+
+      {% endcase %}
+    {% endfor %}
+
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const controls = document.querySelectorAll('[data-video-control]');
+    controls.forEach(button => {
+      const wrapper = button.closest('.coach-story-video-wrapper');
+      if (!wrapper) return;
+      const video = wrapper.querySelector('video');
+      if (!video) return;
+
+      const playIcon = button.querySelector('.icon-play');
+      const pauseIcon = button.querySelector('.icon-pause');
+
+      button.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (video.paused) {
+          video.play().catch(err => console.log('Video play failed:', err));
+          playIcon.style.display = 'none';
+          pauseIcon.style.display = 'block';
+          button.setAttribute('aria-label', 'Pause Video');
+        } else {
+          video.pause();
+          playIcon.style.display = 'block';
+          pauseIcon.style.display = 'none';
+          button.setAttribute('aria-label', 'Play Video');
+        }
+      });
+
+      // Synchronize icons if video changes state externally
+      video.addEventListener('play', () => {
+        playIcon.style.display = 'none';
+        pauseIcon.style.display = 'block';
+      });
+      video.addEventListener('pause', () => {
+        playIcon.style.display = 'block';
+        pauseIcon.style.display = 'none';
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Coach Story",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Layout"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Container Max Width (px)",
+      "min": 800,
+      "max": 1800,
+      "step": 50,
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top (px)",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom (px)",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text_and_image",
+      "name": "Text & Image/Video Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Who we are."
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description",
+          "default": "<p>Introduce your brand, mission, or story here. Make it compelling and descriptive.</p>"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link Label",
+          "default": "See who we're celebrating >"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video (Optional - overrides image above)"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Image/Video Caption",
+          "default": "Media description caption text"
+        },
+        {
+          "type": "select",
+          "id": "layout",
+          "label": "Desktop Image Position",
+          "options": [
+            {
+              "value": "text-left",
+              "label": "Text Left, Image Right"
+            },
+            {
+              "value": "image-left",
+              "label": "Image Left, Text Right"
+            }
+          ],
+          "default": "text-left"
+        },
+        {
+          "type": "select",
+          "id": "image_style",
+          "label": "Media Design Style",
+          "options": [
+            {
+              "value": "standard",
+              "label": "Standard (Clean)"
+            },
+            {
+              "value": "collage-pink",
+              "label": "Collage (Pink Backdrop Shadow)"
+            },
+            {
+              "value": "collage-yellow",
+              "label": "Collage (Yellow Backdrop Shadow)"
+            },
+            {
+              "value": "polaroid-brown",
+              "label": "Polaroid Frame (Brown Shadow & Tilt)"
+            }
+          ],
+          "default": "standard"
+        }
+      ]
+    },
+    {
+      "type": "quote_block",
+      "name": "Quote Banner",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote Text",
+          "default": "\"It was only at Coach would I really accomplish something that I've wanted to show fashion since I was a student, that it should be about joy, about celebration, and to design things that are built to last. Having it book to be for everyone.\""
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author Name / Citation",
+          "default": "Stuart Vevers, Creative Director"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Background Color",
+          "default": "#fbf7f0"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color",
+          "default": "#121212"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Coach Story Page",
+      "blocks": [
+        {
+          "type": "text_and_image",
+          "settings": {
+            "title": "Who we are.",
+            "description": "<p>Coach has always stood for the freedom to express yourself with confidence. Crafted with care, our bags, accessories, and shoes are designed to last. We're proud to support creativity and self-expression in communities around the world.</p>",
+            "link_label": "See who we're celebrating for Pride >",
+            "layout": "text-left",
+            "image_style": "standard",
+            "caption": "Woman and dog on a bench in the park"
+          }
+        },
+        {
+          "type": "text_and_image",
+          "settings": {
+            "title": "What we believe.",
+            "description": "<p>We believe in crafting beautiful things that are made to last. Our leather is sourced from gold-rated tanneries and our bags are designed to be passed down through generations. Sustainable luxury, built to accompany you on every journey.</p>",
+            "link_label": "Shop the Coach Bag collection >",
+            "layout": "image-left",
+            "image_style": "collage-pink",
+            "caption": "This is a Coach Bag."
+          }
+        },
+        {
+          "type": "text_and_image",
+          "settings": {
+            "title": "Our story.",
+            "description": "<p>Founded in 1941 in a small loft in New York City, Coach began as a family-run workshop of six leather artisans. Inspired by the durability of a baseball glove, we created our signature glovetanned leather and forever changed the fashion landscape.</p>",
+            "link_label": "Learn more about our heritage >",
+            "layout": "text-left",
+            "image_style": "collage-yellow",
+            "caption": "Vintage shop window showing bags"
+          }
+        },
+        {
+          "type": "text_and_image",
+          "settings": {
+            "title": "Our Creative Director.",
+            "description": "<p>Stuart Vevers has led Coach since 2013, bringing his vision of modern heritage and playful luxury to the forefront. By blending New York style with classic craftsmanship, Stuart continues to shape the future of fashion while honoring our past.</p>",
+            "link_label": "Shop Stuart's collection for Coach >",
+            "layout": "image-left",
+            "image_style": "polaroid-brown",
+            "caption": "Stuart Vevers with dinosaur"
+          }
+        },
+        {
+          "type": "quote_block",
+          "settings": {
+            "quote": "\"It was only at Coach would I really accomplish something that I've wanted to show fashion since I was a student, that it should be about joy, about celebration, and to design things that are built to last. Having it book to be for everyone.\"",
+            "author": "Stuart Vevers, Creative Director",
+            "bg_color": "#fbf7f0",
+            "text_color": "#121212"
+          }
+        },
+        {
+          "type": "text_and_image",
+          "settings": {
+            "title": "Our Coach family.",
+            "description": "<p>From artists and musicians to designers and changemakers, our Coach family represents a diverse community united by creativity. Together, we celebrate authentic self-expression and invite everyone to join the family.</p>",
+            "link_label": "Explore the Coach family >",
+            "layout": "text-left",
+            "image_style": "polaroid-brown",
+            "caption": "Our Coach family member with bag"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

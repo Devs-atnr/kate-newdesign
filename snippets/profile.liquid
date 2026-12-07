@@ -1,0 +1,238 @@
+<div class="tab-content" id="profile" style="display:none;">
+      <h2>My Profile</h2>
+      
+      <div class="profile-sections">
+        <!-- My Details Section -->
+        <div class="profile-section">
+          <h3>My Details</h3>
+          
+          <div class="profile-field">
+            <strong>EMAIL</strong>
+            <span>{{ customer.email }}</span>
+          </div>
+          
+          <div class="profile-field">
+            <strong>NAME</strong>
+            <span>{{ customer.first_name }} {{ customer.last_name }}</span>
+          </div>
+          
+          <div class="profile-field">
+            <strong>GENDER</strong>
+            {% assign gender_metafield = customer.metafields.klaviyo.gender %}
+            {% if gender_metafield %}
+              <span>{{ gender_metafield.value }}</span>
+            {% else %}
+              <span style="color: #000;">Please select</span>
+            {% endif %}
+          </div>
+          
+          <div class="profile-field">
+            <strong>BIRTHDAY</strong>
+            {% assign dob_metafield = customer.metafields.klaviyo.DOB %}
+            {% if dob_metafield %}
+              <span>{{ dob_metafield.value | date: "%B %d, %Y" }}</span>
+            {% else %}
+              <span style="color: #000;">Not provided</span>
+            {% endif %}
+          </div>
+          
+          <div class="profile-field">
+            <strong>MOBILE</strong>
+            {% if customer.phone %}
+              <span>{{ customer.phone }}</span>
+            {% else %}
+              <span style="color: #000;">Not provided</span>
+            {% endif %}
+          </div>
+          
+          <button class="profile-action-btn" onclick="openModal('details-modal')">Edit</button>
+        </div>
+
+        <!-- Special Moments Section -->
+        <div class="profile-section">
+          <h3>Special Moments</h3>
+          <p>Share the important milestones in your life with us and we'll give you a special treat to celebrate.</p>
+          
+          {% assign anniversary_metafield = customer.metafields.klaviyo.SM_anniversary %}
+          {% assign loved_one_metafield = customer.metafields.klaviyo.SM_lovedonebirthday %}
+          {% assign graduation_metafield = customer.metafields.klaviyo.SM_graduation %}
+          {% assign special_day_metafield = customer.metafields.klaviyo.SM_specialday %}
+          
+          {% assign has_special_moments = false %}
+          {% if anniversary_metafield or loved_one_metafield or graduation_metafield or special_day_metafield %}
+            {% assign has_special_moments = true %}
+          {% endif %}
+          
+{% if has_special_moments %}
+
+{% if anniversary_metafield %}
+  {% assign anniversary_data = anniversary_metafield.value | parse_json %}
+  {% assign month_num = anniversary_data.date.month | plus: 0 %}
+  {% assign day_num = anniversary_data.date.day | plus: 0 %}
+  {% assign date_string = "2024-" | append: month_num | append: "-" | append: day_num %}
+  <div class="special-moment-item">
+    <div class="item-class">
+      <h5>Anniversary ({{ date_string | date: "%B %d" }})</h5>
+      <p>{{ anniversary_data.description }}</p>
+    </div>
+    <button type="button" class="remove-moment-btn" data-moment="anniversary">Remove</button>
+  </div>
+{% endif %}
+
+{% if loved_one_metafield %}
+  {% assign loved_one_data = loved_one_metafield.value | parse_json %}
+  {% assign month_num = loved_one_data.date.month | plus: 0 %}
+  {% assign day_num = loved_one_data.date.day | plus: 0 %}
+  {% assign date_string = "2024-" | append: month_num | append: "-" | append: day_num %}
+  <div class="special-moment-item">
+    <div class="item-class">
+      <h5>Loved One's Birthday ({{ date_string | date: "%B %d" }})</h5>
+      <p>{{ loved_one_data.description }}</p>
+    </div>
+    <button type="button" class="remove-moment-btn" data-moment="loved_one">Remove</button>
+  </div>
+{% endif %}
+
+{% if graduation_metafield %}
+  {% assign graduation_data = graduation_metafield.value | parse_json %}
+  {% assign month_num = graduation_data.date.month | plus: 0 %}
+  {% assign day_num = graduation_data.date.day | plus: 0 %}
+  {% assign date_string = "2024-" | append: month_num | append: "-" | append: day_num %}
+  <div class="special-moment-item">
+    <div class="item-class">
+      <h5>Graduation ({{ date_string | date: "%B %d" }})</h5>
+      <p>{{ graduation_data.description }}</p>
+    </div>
+    <button type="button" class="remove-moment-btn" data-moment="graduation">Remove</button>
+  </div>
+{% endif %}
+
+{% if special_day_metafield %}
+  {% assign special_day_data = special_day_metafield.value | parse_json %}
+  {% assign month_num = special_day_data.date.month | plus: 0 %}
+  {% assign day_num = special_day_data.date.day | plus: 0 %}
+  {% assign date_string = "2024-" | append: month_num | append: "-" | append: day_num %}
+  <div class="special-moment-item">
+    <div class="item-class">
+      <h5>Special Day ({{ date_string | date: "%B %d" }})</h5>
+      <p>{{ special_day_data.description }}</p>
+    </div>
+    <button type="button" class="remove-moment-btn" data-moment="special_day">Remove</button>
+  </div>
+{% endif %}
+
+
+{% endif %}
+          
+          <button class="profile-action-btn" onclick="openModal('special-moment-modal')">Add a Special Moment</button>
+        </div>
+<!-- Remove Confirmation Modal -->
+<div id="removeMomentModal" class="modal-overlay" style="display:none;">
+  <div class="modal-content">
+    <button id="closeModalBtn" class="modal-close-btn" aria-label="Close modal">×</button>
+    <h4>Remove Special Moment</h4>
+    <p id="removeMomentText">Are you sure you want to remove this special moment?</p>
+    <div class="modal-buttons">
+      <button id="confirmRemoveBtn" class="btn-remove">Remove</button>
+      <button id="cancelRemoveBtn" class="btn-cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+        <!-- My Favorite Store Section -->
+        <div class="profile-section">
+          <h3>My Favorite Store</h3>
+          <p>Select your favorite Coach store to see what's happening near you.</p>
+          
+          {% assign favorite_store_metafield = customer.metafields.klaviyo.favoritestore %}
+          {% if favorite_store_metafield %}
+            <div class="profile-field">
+              <strong>Current Store:</strong>
+              <span>{{ favorite_store_metafield.value }}</span>
+            </div>
+          {% else %}
+            <p style="color: #000;"></p>
+          {% endif %}
+          
+          <button class="profile-action-btn" onclick="openModal('favorite-store-modal')">Select Store</button>
+        </div>
+
+        <!-- My Categories Section -->
+        <div class="profile-section">
+          <h3>My Categories</h3>
+          <p>Set your Preferred Categories to get promotions tailored just for you!</p>
+          
+          {% assign categories_metafield = customer.metafields.klaviyo.mycategories %}
+          {% if categories_metafield %}
+            {% assign categories_array = categories_metafield.value | parse_json %}
+            <div class="profile-field">
+              <strong>Selected Categories:</strong>
+              <span>
+                {% for category in categories_array %}
+                  {{ category }}{% unless forloop.last %}, {% endunless %}
+                {% endfor %}
+              </span>
+            </div>
+          {% else %}
+            <p style="color: #000;">You have not set your Preferred Categories. Please select them now.</p>
+          {% endif %}
+          
+          <button class="profile-action-btn" onclick="openModal('categories-modal')">Edit</button>
+          
+        </div>
+
+        <!-- My Sizes Section -->
+        <div class="profile-section">
+          <h3>My Sizes</h3>
+          
+          {% assign preferred_sizes_metafield = customer.metafields.klaviyo.prefferedsize %}
+          {% if preferred_sizes_metafield %}
+            {% assign sizes_obj = preferred_sizes_metafield.value | parse_json %}
+            
+            {% assign women_sizes = '' %}
+            {% assign men_sizes = '' %}
+            
+{% for size in sizes_obj %}
+  {% if size[0] contains 'Women' %}
+    {% if women_sizes != '' %}
+      {% assign women_sizes = women_sizes | append: '<br>' %}
+    {% endif %}
+    {% assign clean_label = size[0] | remove: 'Women ' | remove: 'Women' %}
+    {% assign women_sizes = women_sizes | append: clean_label | append: ': ' | append: size[1] %}
+  {% elsif size[0] contains 'Men' %}
+    {% if men_sizes != '' %}
+      {% assign men_sizes = men_sizes | append: '<br>' %}
+    {% endif %}
+    {% assign clean_label = size[0] | remove: 'Men ' | remove: 'Men' %}
+    {% assign men_sizes = men_sizes | append: clean_label | append: ': ' | append: size[1] %}
+  {% endif %}
+{% endfor %}
+
+{% if women_sizes != '' %}
+  <div class="profile-field">
+    <strong>WOMEN</strong>
+    <span>{{ women_sizes }}</span>
+  </div>
+{% endif %}
+
+{% if men_sizes != '' %}
+  <div class="profile-field">
+    <strong>MEN</strong>
+    <span>{{ men_sizes }}</span>
+  </div>
+{% endif %}
+          {% else %}
+            <p style="color: #000;">No sizes selected.</p>
+          {% endif %}
+          
+          <button class="profile-action-btn" onclick="openModal('sizes-modal')">Edit</button>
+        </div>
+      </div>
+      
+      <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #ddd;">
+        <p style="color: #000; font-size: 14px;">
+          Your information will be collected and handled in accordance with our 
+          <a href="/pages/privacy-policy" style="color: #333; text-decoration: underline;">Privacy Policy</a>.
+        </p>
+      </div>
+    </div>

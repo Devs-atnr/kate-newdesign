@@ -1,0 +1,217 @@
+{% schema %}
+{
+  "name": "Soyeon Featured Image",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Heading",
+      "default": "Some for everyone."
+    },
+    {
+      "type": "html",
+      "id": "section_subheading",
+      "label": "Subheading"
+      
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image_block",
+      "name": "Image Card",
+      "settings": [
+        { "type": "image_picker", "id": "image_desktop", "label": "Desktop Image" },
+        { "type": "image_picker", "id": "image_mobile", "label": "Mobile Image" },
+        { "type": "text", "id": "corner_text", "label": "Corner Text", "default": "Soyeon" },
+        { "type": "text", "id": "button_text", "label": "Button Text", "default": "Shop New Arrivals" },
+        { "type": "url", "id": "link", "label": "Button Link" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Soyeon Featured Image", "category": "Image" }
+  ]
+}
+{% endschema %}
+
+{% assign dir_value = 'ltr' %}
+{% if shop.locale contains 'ar' %}
+  {% assign dir_value = 'rtl' %}
+{% endif %}
+
+<section class="soyeon-featured-dual" dir="{{ dir_value }}">
+
+  <div class="tabby-grid-header-t">
+    <h2 class="tabby-grid-title-t">{{ section.settings.section_heading }}</h2>
+    <p class="tabby-grid-subtitle-t">{{ section.settings.section_subheading }}</p>
+  </div>
+
+
+  <div class="soyeon-dual-grid">
+    {% for block in section.blocks %}
+      <div class="soyeon-dual-item">
+        <a href="{{ block.settings.link | default: '#' }}" class="soyeon-dual-link">
+          {% if block.settings.image_desktop %}
+            <img 
+              src="{{ block.settings.image_desktop | image_url: width: 1000 }}" 
+              alt="{{ block.settings.button_text | escape }}" 
+              class="soyeon-img-desktop" 
+              loading="lazy">
+          {% endif %}
+          {% if block.settings.image_mobile %}
+            <img 
+              src="{{ block.settings.image_mobile | image_url: width: 700 }}" 
+              alt="{{ block.settings.button_text | escape }}" 
+              class="soyeon-img-mobile" 
+              loading="lazy">
+          {% endif %}
+          <div class="soyeon-corner-text">{{ block.settings.corner_text }}</div>
+          <div class="soyeon-overlay-button">
+            <span>{{ block.settings.button_text }}</span>
+          </div>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+
+    .tabby-grid-header-t {
+   margin-bottom: 60px;
+   font-family: HelveticaNeueLTPro-BdEx;
+   text-align: center;
+}
+
+.tabby-grid-title-t {
+  font-size: 4.8rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  font-family: HelveticaNeueLTPro-BdEx;
+}
+
+.tabby-grid-subtitle-t {
+  color: #000;
+  font-size: 2.1rem;
+   font-family: "Helvetica Neue 53 Extended";
+margin: 0;
+}
+
+.soyeon-featured-dual {
+  width: 100%;
+  padding: 0 40px 60px 40px;
+  overflow: hidden;
+font-family: HelveticaNeueLTPro-BdEx;
+}
+
+.soyeon-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.soyeon-dual-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.soyeon-img-desktop,
+.soyeon-img-mobile {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.soyeon-img-mobile {
+  display: none;
+}
+
+.soyeon-corner-text {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  font-weight: 600;
+  color: white;
+  {% comment %} background: rgba(0, 0, 0, 0.4); {% endcomment %}
+  padding: 4px 10px;
+  border-radius: 3px;
+  font-size: 13px;
+  z-index: 2;
+}
+
+[dir="rtl"] .soyeon-corner-text {
+  left: auto;
+  right: 15px;
+}
+
+.soyeon-overlay-button {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  color: black;
+  font-weight: 600;
+  padding: 10px 25px;
+  border-radius: 50px;
+  font-size: 15px;
+  text-align: center;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.soyeon-dual-link {
+  display: block;
+  text-decoration: none;
+}
+
+.soyeon-dual-link:hover .soyeon-overlay-button {
+  background: #000;
+  color: #fff;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+ .tabby-grid-header-t { margin-left: 0px; margin-right: 0px; margin-bottom: 30px; }
+  .soyeon-featured-dual { padding: 0 10px 60px 10px; }
+  .soyeon-dual-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .soyeon-img-desktop {
+    display: none !important;
+  }
+
+  .soyeon-img-mobile {
+    display: block !important;
+  }
+
+  .soyeon-overlay-button {
+    bottom: 40px;
+    font-size: 14px;
+    padding: 9px 22px;
+    left: 0;
+    right: 0;
+    transform: unset;
+        max-width: 220px;
+        width: 100%;
+        text-align: center;
+        margin: 0 auto;
+  }
+
+  .soyeon-corner-text {
+    top: 10px;
+    right: 10px;
+  }
+
+   .tabby-grid-title-t { font-size: 3.2rem; }
+  .tabby-grid-subtitle-t {font-size: 1.9rem; line-height: 2.9rem; }
+  .tabby-grid-header-t {  margin-left: 10px; margin-right: 10px;  }
+
+  [dir="rtl"] .soyeon-corner-text {
+    left: 10px;
+  }
+}
+</style>

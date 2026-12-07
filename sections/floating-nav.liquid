@@ -1,0 +1,105 @@
+<div class="floating-nav-container" id="floating-nav-{{ section.id }}">
+  <div class="floating-nav-wrapper">
+    {% for block in section.blocks %}
+        {% if request.locale.iso_code == 'ar' %}
+      <a href="/ar{{ block.settings.link }}" class="nav-item-ot"> {{ block.settings.label }}</a>
+        {% else %}
+      <a href="{{ block.settings.link }}" class="nav-item-ot"> {{ block.settings.label }}</a>   
+        {% endif %} 
+
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+  .floating-nav-container {
+    position: fixed;
+    bottom: 45px; /* Screen  bottom distance */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    width: auto;
+    max-width: 90%;
+  }
+
+  .floating-nav-wrapper {
+    background-color: #000000;
+    border-radius: 50px; /* Rounded pill shape */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 50px 10px 50px;
+    gap: 50px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  }
+
+  .nav-item-ot {
+    font-family: 'HelveticaNeueLTPro-BdEx';
+    color: #ffffff !important;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 400;
+    white-space: nowrap;
+    transition: opacity 0.3s ease;
+  }
+
+  .nav-item-ot:hover {
+
+    text-decoration: underline;
+  }
+
+  /* Mobile Adjustments */
+  @media (max-width: 767px) {
+    .floating-nav-container {
+      bottom: 20px;
+    }
+    .floating-nav-wrapper {
+      padding: 10px 25px;
+      gap: 55px;
+    }
+    .nav-item-ot {
+      font-size: 10px;
+    }
+  }
+
+  /* RTL Support */
+  [dir="rtl"] .floating-nav-wrapper {
+    flex-direction: row-reverse;
+  }
+</style>
+{% schema %}
+{
+  "name": "Floating Navigation",
+  "max_blocks": 3,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "nav_link",
+      "name": "Button Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Button Label",
+          "default": "New Arrivals"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Button Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Floating Navigation",
+      "blocks": [
+        { "type": "nav_link", "settings": { "label": "New Arrivals" } },
+        { "type": "nav_link", "settings": { "label": "Bags" } },
+        { "type": "nav_link", "settings": { "label": "Women's" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

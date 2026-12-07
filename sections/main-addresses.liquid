@@ -1,0 +1,1986 @@
+﻿{{ 'customer.css' | asset_url | stylesheet_tag }}
+
+{% render 'script-after-load', src: 'customer.js' %}
+{% layout none %}
+
+<meta name="csrf-token" content="{{ csrf_token }}">
+
+<div class="account-layout page-width">
+
+  <!-- Sidebar -->
+{% render 'sidebar-customer' %}
+
+  <!-- Main Content Area -->
+  <main class="account-main">
+    {% assign profile_completion = 0 %}
+{% assign total_fields = 5 %}
+{% assign filled = 0 %}
+
+{% if customer.first_name and customer.last_name %}
+  {% assign filled = filled | plus: 1 %}
+{% endif %}
+{% if customer.email %}
+  {% assign filled = filled | plus: 1 %}
+{% endif %}
+{% if customer.default_address %}
+  {% assign filled = filled | plus: 1 %}
+{% endif %}
+{% assign dob_metafield = customer.metafields.klaviyo.DOB %}
+{% if dob_metafield %}
+  {% assign filled = filled | plus: 1 %}
+{% endif %}
+{% if customer.phone %}
+  {% assign filled = filled | plus: 1 %}
+{% endif %}
+
+{% assign total_fields = 5 %}
+{% assign filled = 0 %}
+
+{% if customer.first_name and customer.last_name %}
+  {% assign filled = filled | plus: 1 %}
+{% endif %}
+{% if customer.email %}
+  {% assign filled = filled | plus: 1 %}
+{% endif %}
+{% if customer.default_address %}
+  {% assign filled = filled | plus: 1 %}
+{% endif %}
+{% assign dob_metafield = customer.metafields.klaviyo.DOB %}
+{% if dob_metafield %}
+  {% assign filled = filled | plus: 1 %}
+{% endif %}
+{% if customer.phone %}
+  {% assign filled = filled | plus: 1 %}
+{% endif %}
+
+{% assign profile_completion = filled | times: 100 | divided_by: total_fields %}
+
+<div class="profile-completion-box">
+  <div class="profile-completion-box_customer_Name">
+    <div class="welcome-text" data-qa="mapi_txt_welcome_user">
+      Welcome, <span class="username-text">{{ customer.first_name }}</span>
+    </div>
+    <div class="hide-on-desktop sign_cus_out">
+      <a class="signout-btn" href="{{ routes.account_logout_url }}">
+        {{ 'customer.log_out' | t }}
+      </a>
+    </div>
+  </div>
+
+  <div class="profile-completion_ration">
+    <p class="comple_line">
+      <span class="complete">Complete Your Profile</span>
+      <span class="divider">|</span>
+      <span class="percentage">{{ profile_completion }}%</span>
+    </p>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar-wrapper">
+      <div class="progress-bar-fill" style="width: {{ profile_completion }}%;">&nbsp</div>
+    </div>
+
+    {% if profile_completion < 100 %}
+      <div class="missing-fields-messages">
+        {% if customer.default_address == blank %}
+          <p>
+            <a href="javascript:void(0)" onclick="openModal('details-modal')" class="profile-action-link">Add your address</a> to your profile.
+          </p>
+        {% elsif dob_metafield == blank %}
+          <p>
+            <a href="javascript:void(0)" onclick="openModal('details-modal')" class="profile-action-link">Add your birthday</a> to your profile.
+          </p>
+        {% elsif customer.phone == blank %}
+          <p>
+            <a href="javascript:void(0)" onclick="openModal('details-modal')" class="profile-action-link">Add your phone number</a> to your profile.
+          </p>
+        {% endif %}
+      </div>
+
+      <!-- <p>
+        <button id="add-birthday-btn" class="profile-action-btn btn" onclick="openModal('details-modal')">
+          Update your profile
+        </button>
+        then we'll send you a special something!
+      </p> -->
+    {% else %}
+      <p>Your profile is completed! ðŸŽ‰</p>
+    {% endif %}
+  </div>
+</div>
+
+
+    <!-- Customer Details Modal -->
+    <div id="details-modal" class="metafield-modal">
+      <div class="metafield-content">
+        <span class="close-btn" onclick="closeModal('details-modal')">&times;</span>
+        <div class="metafield-form">
+          <h4>My Details</h4>
+<form id="details-form">
+
+  <!-- Email Address (non-editable) -->
+  <div class="form-group">
+    <input type="email" id="customer_email" name="customer_email" value="{{ customer.email }}" placeholder=" " readonly>
+    <label for="customer_email">Account Email Address</label>
+  </div>
+
+  <!-- First Name -->
+  <div class="form-group">
+    <input type="text" id="customer_first_name" name="customer_first_name" placeholder=" " required>
+    <label for="customer_first_name">First Name</label>
+  </div>
+
+  <!-- Last Name -->
+  <div class="form-group">
+    <input type="text" id="customer_last_name" name="customer_last_name" placeholder=" " required>
+    <label for="customer_last_name">Last Name</label>
+  </div>
+
+  <!-- Gender -->
+  <div class="form-group">
+    <select id="customer_gender" name="customer_gender" required>
+      <option value="" disabled selected hidden></option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+      <option value="Not Specified">Not Specified</option>
+    </select>
+    <label for="customer_gender">Gender</label>
+  </div>
+  
+  <!-- Phone Number -->
+  <div class="form-group">
+    <input type="tel" id="customer_phone" name="customer_phone" placeholder=" ">
+    <label for="customer_phone">Phone Number</label>
+  </div>
+
+
+
+  <!-- Birthday Fields -->
+  <div class="form-group">
+    <div class="date-fields">
+      <div class="date-field">
+        <select id="customer_birth_day" name="customer_birth_day" required>
+          <option value="" disabled selected hidden></option>
+          {% for i in (1..31) %}
+            <option value="{{ i }}">{{ i }}</option>
+          {% endfor %}
+        </select>
+        <label for="customer_birth_day">Day</label>
+      </div>
+
+      <div class="date-field">
+        <select id="customer_birth_month" name="customer_birth_month" required>
+          <option value="" disabled selected hidden></option>
+          <option value="1">January</option>
+          <option value="2">February</option>
+          <option value="3">March</option>
+          <option value="4">April</option>
+          <option value="5">May</option>
+          <option value="6">June</option>
+          <option value="7">July</option>
+          <option value="8">August</option>
+          <option value="9">September</option>
+          <option value="10">October</option>
+          <option value="11">November</option>
+          <option value="12">December</option>
+        </select>
+        <label for="customer_birth_month">Month</label>
+      </div>
+
+      <div class="date-field">
+        <select id="customer_birth_year" name="customer_birth_year" required>
+          <option value="" disabled selected hidden></option>
+          {% assign current_year = 'now' | date: '%Y' | plus: 0 %}
+          {% for i in (1920..current_year) %}
+            {% assign year = current_year | minus: i | plus: 1920 %}
+            <option value="{{ year }}">{{ year }}</option>
+          {% endfor %}
+        </select>
+        <label for="customer_birth_year">Year</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit & Cancel -->
+  <button type="submit" class="metafield-submit-btn">Save</button>
+  <p class="close-btnn" onclick="closeModal('details-modal')">CANCEL</p>
+
+</form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Favorite Store Modal -->
+    <div id="favorite-store-modal" class="metafield-modal">
+      <div class="metafield-content">
+        <span class="close-btn" onclick="closeModal('favorite-store-modal')">&times;</span>
+        <div class="metafield-form">
+          <h4>Select Store</h4>
+          <form id="favorite-store-form">
+  <div class="form-group">
+    <select id="favorite_store" name="favorite_store" required>
+      <option value="" disabled selected hidden></option>
+      <option value="Al Noor Mall, Madinah">Al Noor Mall, Madinah</option>
+      <option value="Al Ahsa Mall, Al Hofuf">Al Ahsa Mall, Al Hofuf</option>
+      <option value="Al Rashid Mall, Khobar">Al Rashid Mall, Khobar</option>
+      <option value="Granada Mall, Riyadh">Granada Mall, Riyadh</option>
+      <option value="Kingdom Mall, Riyadh">Kingdom Mall, Riyadh</option>
+      <option value="Mall of Arabia, Jeddah">Mall of Arabia, Jeddah</option>
+      <option value="Nakheel Mall, Alâ€‘Qassim (Buraydah)">Nakheel Mall, Alâ€‘Qassim (Buraydah)</option>
+      <option value="Rashid Mall, Abha">Rashid Mall, Abha</option>
+      <option value="Red Sea Mall, Jeddah">Red Sea Mall, Jeddah</option>
+      <option value="Roshn Front Mall (Riyadh Front Mall), Riyadh">Roshn Front Mall (Riyadh Front Mall), Riyadh</option>
+      <option value="Riyadh Park Mall, Riyadh">Riyadh Park Mall, Riyadh</option>
+      <option value="Solitaire Mall, Riyadh">Solitaire Mall, Riyadh</option>
+      <option value="The Village Mall, Jeddah">The Village Mall, Jeddah</option>
+      <option value="The Zone Mall, Riyadh">The Zone Mall, Riyadh</option>
+      <option value="Yasmin Mall, Jeddah">Yasmin Mall, Jeddah</option>
+    </select>
+    <label for="favorite_store">Select your favorite Coach store</label>
+  </div>
+
+  <button type="submit" class="metafield-submit-btn">Save Store</button>
+  <p class="close-btnn" onclick="closeModal('favorite-store-modal')">CANCEL</p>
+</form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sizes Modal -->
+    <div id="sizes-modal" class="metafield-modal">
+      <div class="metafield-content">
+        <span class="close-btn" onclick="closeModal('sizes-modal')">&times;</span>
+        <div class="metafield-form">
+          <h4>Edit Sizes</h4>
+          <!-- Tab Buttons -->
+<div class="gender-tabs">
+  <button class="tab-btn active" data-tab="women">Women</button>
+  <button class="tab-btn" data-tab="men">Men</button>
+</div>
+
+<!-- Form -->
+<form id="sizes-form">
+  <div class="sizes-tab-content" id="women-tab">
+    <h5>Women's Sizes</h5>
+
+    <div class="form-group">
+      <select id="women_jackets" name="women_jackets">
+        <option value="" disabled selected hidden></option>
+        <option value="XS">XS</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+      </select>
+      <label for="women_jackets">Jackets & Outerwear</label>
+    </div>
+
+    <div class="form-group">
+      <select id="women_tops" name="women_tops">
+        <option value="" disabled selected hidden></option>
+        <option value="XS">XS</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+      </select>
+      <label for="women_tops">Tops</label>
+    </div>
+
+    <div class="form-group">
+      <select id="women_bottoms" name="women_bottoms">
+        <option value="" disabled selected hidden></option>
+        <option value="XS">XS</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+      </select>
+      <label for="women_bottoms">Bottoms</label>
+    </div>
+
+    <div class="form-group">
+      <select id="women_shoes" name="women_shoes">
+        <option value="" disabled selected hidden></option>
+        {% for i in (5..12) %}
+          <option value="{{ i }}">{{ i }}</option>
+        {% endfor %}
+      </select>
+      <label for="women_shoes">Shoes</label>
+    </div>
+  </div>
+
+  <div class="sizes-tab-content hidden" id="men-tab">
+    <h5>Men's Sizes</h5>
+
+    <div class="form-group">
+      <select id="men_jackets" name="men_jackets">
+        <option value="" disabled selected hidden></option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+        <option value="XXL">XXL</option>
+      </select>
+      <label for="men_jackets">Jackets & Outerwear</label>
+    </div>
+
+    <div class="form-group">
+      <select id="men_tops" name="men_tops">
+        <option value="" disabled selected hidden></option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+        <option value="XXL">XXL</option>
+      </select>
+      <label for="men_tops">Tops</label>
+    </div>
+
+    <div class="form-group">
+      <select id="men_bottoms" name="men_bottoms">
+        <option value="" disabled selected hidden></option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+        <option value="XXL">XXL</option>
+      </select>
+      <label for="men_bottoms">Bottoms</label>
+    </div>
+
+    <div class="form-group">
+      <select id="men_shoes" name="men_shoes">
+        <option value="" disabled selected hidden></option>
+        {% for i in (7..15) %}
+          <option value="{{ i }}">{{ i }}</option>
+        {% endfor %}
+      </select>
+      <label for="men_shoes">Shoes</label>
+    </div>
+  </div>
+
+  <button type="submit" class="metafield-submit-btn">Save Sizes</button>
+  <p class="close-btnn" onclick="closeModal('sizes-modal')">CANCEL</p>
+</form>
+
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Categories Modal -->
+    <div id="categories-modal" class="metafield-modal">
+      <div class="metafield-content">
+        <span class="close-btn" onclick="closeModal('categories-modal')">&times;</span>
+        <div class="metafield-form">
+          <h4>Select Categories</h4>
+<!-- Form -->
+<form id="categories-form">
+  <!-- Women Section -->
+<div class="sizes-tab-content" id="women-tab">
+  <h5>Women Categories</h5>
+
+  <div class="checkbox-item">
+    <input type="checkbox" id="category_women_bags" name="category_women_bags" value="Women's Bags">
+    <label for="category_women_bags">Women's Bags</label>
+  </div>
+
+  <div class="checkbox-item">
+    <input type="checkbox" id="category_women_leather_goods" name="category_women_leather_goods" value="Women's Small Leather Goods">
+    <label for="category_women_leather_goods">Women's Small Leather Goods</label>
+  </div>
+
+  <div class="checkbox-item">
+    <input type="checkbox" id="category_women_accessories" name="category_women_accessories" value="Women's Accessories">
+    <label for="category_women_accessories">Women's Accessories</label>
+  </div>
+
+  <div class="checkbox-item">
+    <input type="checkbox" id="category_women_shoes" name="category_women_shoes" value="Women's Shoes">
+    <label for="category_women_shoes">Women's Shoes</label>
+  </div>
+
+  <div class="checkbox-item">
+    <input type="checkbox" id="category_women_ready_to_wear" name="category_women_ready_to_wear" value="Women's Ready-to-Wear">
+    <label for="category_women_ready_to_wear">Women's Ready-to-Wear</label>
+  </div>
+</div>
+
+<!-- Men Section -->
+<div class="sizes-tab-content" id="men-tab">
+  <h5>Men Categories</h5>
+
+  <div class="checkbox-item">
+    <input type="checkbox" id="category_men_bags" name="category_men_bags" value="Men's Bags & Accessories">
+    <label for="category_men_bags">Men's Bags & Accessories</label>
+  </div>
+
+  <div class="checkbox-item">
+    <input type="checkbox" id="category_men_shoes" name="category_men_shoes" value="Men's Shoes">
+    <label for="category_men_shoes">Men's Shoes</label>
+  </div>
+
+  <div class="checkbox-item">
+    <input type="checkbox" id="category_men_ready_to_wear" name="category_men_ready_to_wear" value="Men's Ready-to-Wear">
+    <label for="category_men_ready_to_wear">Men's Ready-to-Wear</label>
+  </div>
+</div>
+
+  <button type="submit" class="metafield-submit-btn">Save Categories</button>
+  <p class="close-btnn" onclick="closeModal('categories-modal')">CANCEL</p>
+</form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Special Moment Modal -->
+    <div id="special-moment-modal" class="metafield-modal">
+      <div class="metafield-content">
+        <span class="close-btn" onclick="closeModal('special-moment-modal')">&times;</span>
+        <div class="metafield-form">
+          <h4 id="special-moment-title">Add a Special Moment</h4>
+          <form id="special-moment-form">
+  <!-- Moment Type -->
+  <div class="form-group">
+    <select id="moment_type" name="moment_type" required>
+      <option value="" disabled selected hidden></option>
+      <option value="anniversary">Anniversary</option>
+      <option value="loved_one_birthday">Loved One's Birthday</option>
+      <option value="graduation">Graduation</option>
+      <option value="special_day">Special Day</option>
+    </select>
+    <label for="moment_type">Type of Special Moment</label>
+  </div>
+
+  <!-- Description -->
+  <div class="form-group">
+    
+    <textarea 
+      id="moment_description" 
+      name="moment_description" 
+      placeholder=" " 
+      maxlength="120" 
+      required
+    ></textarea>
+    <label for="moment_description">Description (Optional)</label> 
+    <p id="char-count">0/120</p>
+  </div>
+
+  <!-- Month & Day -->
+  <div class="date-fields">
+    <div class="date-field">
+      <select id="moment_month" name="moment_month" required>
+        <option value="" disabled selected hidden></option>
+        <option value="1">January</option>
+        <option value="2">February</option>
+        <option value="3">March</option>
+        <option value="4">April</option>
+        <option value="5">May</option>
+        <option value="6">June</option>
+        <option value="7">July</option>
+        <option value="8">August</option>
+        <option value="9">September</option>
+        <option value="10">October</option>
+        <option value="11">November</option>
+        <option value="12">December</option>
+      </select>
+      <label for="moment_month">Month</label>
+    </div>
+
+    <div class="date-field">
+      <select id="moment_day" name="moment_day" required>
+        <option value="" disabled selected hidden></option>
+        {% for i in (1..31) %}
+          <option value="{{ i }}">{{ i }}</option>
+        {% endfor %}
+      </select>
+      <label for="moment_day">Day</label>
+    </div>
+  </div>
+
+  <button type="submit" class="metafield-submit-btn">Save Special Moment</button>
+  <p class="close-btnn" onclick="closeModal('special-moment-modal')">CANCEL</p>
+</form>
+
+        </div>
+      </div>
+    </div>
+    
+    <div class="tab-content" id="dashboard">
+      
+      <div class="dashboard-grid">
+        <!-- Dashboard cards (same as before) -->
+        <a href="/account/orders"  class="dashboard-card" data-tab="orders">
+          <svg fill="none" width="32" height="32" viewBox="0 0 32 32" id="package-icon" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.333 2.395L5 7.728a3.333 3.333 0 00-1.667 2.883V21.28A3.333 3.333 0 005 24.163l9.336 5.334c1.029.595 2.3.595 3.33 0l9.331-5.333a3.334 3.334 0 001.67-2.885V10.612A3.334 3.334 0 0027 7.728l-9.336-5.335a3.332 3.332 0 00-3.33.002zM17 3.549l9.336 5.335c.616.356.997 1.015.997 1.729v10.666a2 2 0 01-1 1.73l-9.33 5.33a2.001 2.001 0 01-2.003.002l-9.336-5.334a1.999 1.999 0 01-.997-1.729V10.612c0-.713.381-1.372.997-1.728l9.333-5.333A2.001 2.001 0 0117 3.549z" fill="#000001"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M27.306 8.648a.667.667 0 01.766 1.085l-.098.07-11.64 6.733a.667.667 0 01-.561.05l-.107-.05-11.64-6.734a.667.667 0 01.559-1.204l.109.05L16 15.188l11.306-6.54z" fill="#000001"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M16 15.279c.327 0 .6.236.656.547l.01.12v13.44a.667.667 0 01-1.322.12l-.01-.12v-13.44c0-.369.298-.667.666-.667z" fill="#000001"></path></svg>
+         My Order History</a>
+       
+        <a href="{% render 'wishlist-url' %}"  class="dashboard-card"> <svg width="26" height="26" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 50 50" style="enable-background:new 0 0 50 50;" xml:space="preserve">
+<g id="Layer_1">
+	<path d="M45.281,25.915c4.949-5.004,4.949-13.146,0-18.15C42.881,5.337,39.688,4,36.292,4c-0.001,0-0.001,0-0.001,0
+	c-3.396,0-6.59,1.337-8.991,3.765L25,10.09l-2.3-2.325C20.299,5.337,17.106,4,13.709,4c-3.396,0-6.589,1.337-8.99,3.765
+	c-4.949,5.004-4.949,13.146,0,18.15L25,46.422L45.281,25.915z M6.141,9.171C8.163,7.126,10.852,6,13.709,6
+	c2.858,0,5.547,1.126,7.569,3.171L25,12.935l3.722-3.764C30.744,7.126,33.433,6,36.291,6c2.858,0,5.546,1.126,7.568,3.171
+	c4.183,4.229,4.183,11.109,0,15.338L25,43.578L6.141,24.509C1.958,20.28,1.958,13.399,6.141,9.171z"></path>
+</g>
+<g>
+</g>
+</svg>My Wishlist</a>
+        <a href="/account?tab=profile" class="dashboard-card" data-tab="profile"> 
+          <svg fill="none" width="32" height="32" viewBox="0 0 32 32" id="account-icon" xmlns="http://www.w3.org/2000/svg"><path d="M24.242 24.921c0-.29-.097-.679-.097-.97a14.507 14.507 0 00-.872-3.102c-.97-2.23-2.619-3.782-4.752-4.461 1.94-.97 3.297-2.91 3.297-5.237 0-3.2-2.618-5.818-5.818-5.818-3.2 0-5.818 2.618-5.818 5.819 0 2.327 1.357 4.266 3.297 5.236-2.23.679-3.782 2.133-4.752 4.46a14.51 14.51 0 00-.873 3.104c-.097.387-.097.678-.097.97v1.745h16.485v-1.358-.388zm-13.09-13.77c0-2.715 2.133-4.848 4.848-4.848s4.848 2.133 4.848 4.849C20.848 13.867 18.715 16 16 16s-4.849-2.133-4.849-4.848zm12.024 14.546H8.824v-.388-.388c0-.29 0-.582.097-.97.097-.97.388-1.939.776-2.812 1.067-2.52 3.103-4.17 6.303-4.17 3.2 0 5.236 1.65 6.303 4.267.388.873.679 1.843.776 2.813 0 .29.097.678.097.97v.677z" fill="#000"></path></svg>
+          My Profile</a>
+        
+
+       <a href="/account?tab=address"  class="dashboard-card">
+         <svg fill="none" width="40" height="40" viewBox="0 0 32 32" id="location-icon" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M16.114 24.829l.293-.37a70.53 70.53 0 003.125-4.302c.491-.734.932-1.43 1.323-2.086 1.407-2.366 2.078-4.075 2.078-5.165C22.933 9.357 19.857 6.4 16 6.4c-3.857 0-6.933 2.957-6.933 6.506 0 1.09.672 2.799 2.079 5.165.39.656.831 1.352 1.321 2.086a70.461 70.461 0 003.42 4.672l.113.14.114-.14zm1.133.288c-.128.163-.236.299-.304.382L16 26.667s-1.76-2.21-2.033-2.572a71.663 71.663 0 01-2.386-3.345 48.177 48.177 0 01-1.352-2.134C8.754 16.136 8 14.258 8 12.906c0-4.088 3.502-7.573 8-7.573s8 3.485 8 7.573c0 1.352-.754 3.23-2.229 5.71a48.177 48.177 0 01-1.352 2.134 71.663 71.663 0 01-3.172 4.367z" fill="#000"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M16 16.19a2.857 2.857 0 100-5.714 2.857 2.857 0 000 5.714zm0 1.143a4 4 0 110-8 4 4 0 010 8z" fill="#000"></path></svg>
+         My Addresses</a>     
+
+                    <a href="/account?tab=password"  class="dashboard-card">
+          <svg width="32px" height="32px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:sketch="http://www.bohemiancoding.com/sketch/ns">
+    <!-- Generator: Sketch 3.0.3 (7891) - http://www.bohemiancoding.com/sketch -->
+    <title>icon 114 lock</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" sketch:type="MSPage">
+        <g id="icon-114-lock" sketch:type="MSArtboardGroup" fill="#000000">
+            <path d="M16,21.9146472 L16,24.5089948 C16,24.7801695 16.2319336,25 16.5,25 C16.7761424,25 17,24.7721195 17,24.5089948 L17,21.9146472 C17.5825962,21.708729 18,21.1531095 18,20.5 C18,19.6715728 17.3284272,19 16.5,19 C15.6715728,19 15,19.6715728 15,20.5 C15,21.1531095 15.4174038,21.708729 16,21.9146472 L16,21.9146472 L16,21.9146472 Z M15,22.5001831 L15,24.4983244 C15,25.3276769 15.6657972,26 16.5,26 C17.3284271,26 18,25.3288106 18,24.4983244 L18,22.5001831 C18.6072234,22.04408 19,21.317909 19,20.5 C19,19.1192881 17.8807119,18 16.5,18 C15.1192881,18 14,19.1192881 14,20.5 C14,21.317909 14.3927766,22.04408 15,22.5001831 L15,22.5001831 L15,22.5001831 Z M9,14.0000125 L9,10.499235 C9,6.35670485 12.3578644,3 16.5,3 C20.6337072,3 24,6.35752188 24,10.499235 L24,14.0000125 C25.6591471,14.0047488 27,15.3503174 27,17.0094776 L27,26.9905224 C27,28.6633689 25.6529197,30 23.991212,30 L9.00878799,30 C7.34559019,30 6,28.652611 6,26.9905224 L6,17.0094776 C6,15.339581 7.34233349,14.0047152 9,14.0000125 L9,14.0000125 L9,14.0000125 Z M10,14 L10,10.4934269 C10,6.90817171 12.9101491,4 16.5,4 C20.0825462,4 23,6.90720623 23,10.4934269 L23,14 L22,14 L22,10.5090731 C22,7.46649603 19.5313853,5 16.5,5 C13.4624339,5 11,7.46140289 11,10.5090731 L11,14 L10,14 L10,14 Z M12,14 L12,10.5008537 C12,8.0092478 14.0147186,6 16.5,6 C18.9802243,6 21,8.01510082 21,10.5008537 L21,14 L12,14 L12,14 L12,14 Z M8.99742191,15 C7.89427625,15 7,15.8970601 7,17.0058587 L7,26.9941413 C7,28.1019465 7.89092539,29 8.99742191,29 L24.0025781,29 C25.1057238,29 26,28.1029399 26,26.9941413 L26,17.0058587 C26,15.8980535 25.1090746,15 24.0025781,15 L8.99742191,15 L8.99742191,15 Z" id="lock" sketch:type="MSShapeGroup"></path>
+        </g>
+    </g>
+</svg>
+          Change Password</a>
+        
+       <a href="/pages/contact-us"  class="dashboard-card">
+         <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 36 36"><path fill="currentColor" d="M18 2a16 16 0 1 0 16 16A16 16 0 0 0 18 2Zm0 30a14 14 0 1 1 14-14a14 14 0 0 1-14 14Z" class="clr-i-outline clr-i-outline-path-1"/><path fill="currentColor" d="M18.29 8.92a7.38 7.38 0 0 0-5.72 2.57a1 1 0 0 0-.32.71a.92.92 0 0 0 .95.92a1.08 1.08 0 0 0 .71-.29a5.7 5.7 0 0 1 4.33-2c2.36 0 3.83 1.52 3.83 3.41v.05c0 2.21-1.76 3.44-4.54 3.65a.8.8 0 0 0-.76.92s0 2.32 0 2.75a1 1 0 0 0 1 .9h.11a1 1 0 0 0 .9-1v-2.06c3-.42 5.43-2 5.43-5.28v-.05c-.03-3-2.37-5.2-5.92-5.2Z" class="clr-i-outline clr-i-outline-path-2"/><circle cx="17.78" cy="26.2" r="1.25" fill="currentColor" class="clr-i-outline clr-i-outline-path-3"/><path fill="none" d="M0 0h36v36H0z"/></svg>
+         Customer Care</a>
+      </div>
+    </div>
+
+    <div class="tab-content" id="orders" style="display:none;">
+      <!--orders content (keeping existing)-->
+      <h2>{{ 'customer.orders.title' | t }}</h2>
+            {% if customer.orders_count > 0 %}
+        <ul class="order-history">
+          {% for order in customer.orders %}
+            <li>
+              <a href="{{ order.status_url }}">
+                Order #{{ order.name }} - {{ order.total_price | money }}
+              </a> 
+              <span>{{ order.created_at | date: "%B %d, %Y" }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>There are no orders associated with your account at this time. Your order history is saved for 2 years after an order is placed. If you have any questions about your order, please contact us below.</p>
+      {% endif %}
+    </div>
+
+    <div class="tab-content" id="profile" style="display:none;">
+      <h2>My Profile</h2>
+      
+      <div class="profile-sections">
+        <!-- My Details Section -->
+        <div class="profile-section">
+          <h3>My Details</h3>
+          
+          <div class="profile-field">
+            <strong>EMAIL</strong>
+            <span>{{ customer.email }}</span>
+          </div>
+          
+          <div class="profile-field">
+            <strong>NAME</strong>
+            <span>{{ customer.first_name }} {{ customer.last_name }}</span>
+          </div>
+          
+          <div class="profile-field">
+            <strong>GENDER</strong>
+            {% assign gender_metafield = customer.metafields.klaviyo.gender %}
+            {% if gender_metafield %}
+              <span>{{ gender_metafield.value }}</span>
+            {% else %}
+              <span style="color: #000;">Not provided</span>
+            {% endif %}
+          </div>
+          
+          <div class="profile-field">
+            <strong>BIRTHDAY</strong>
+            {% assign dob_metafield = customer.metafields.klaviyo.DOB %}
+            {% if dob_metafield %}
+              <span>{{ dob_metafield.value | date: "%B %d, %Y" }}</span>
+            {% else %}
+              <span style="color: #000;">Not provided</span>
+            {% endif %}
+          </div>
+          
+          <div class="profile-field">
+            <strong>MOBILE</strong>
+            {% if customer.phone %}
+              <span>{{ customer.phone }}</span>
+            {% else %}
+              <span style="color: #000;">Not provided</span>
+            {% endif %}
+          </div>
+          
+          <button class="profile-action-btn" onclick="openModal('details-modal')">Edit</button>
+        </div>
+
+        <!-- Special Moments Section -->
+        <div class="profile-section">
+          <h3>Special Moments</h3>
+          <p>Share the important milestones in your life with us and we'll give you a special treat to celebrate.</p>
+          
+          {% assign anniversary_metafield = customer.metafields.klaviyo.SM_anniversary %}
+          {% assign loved_one_metafield = customer.metafields.klaviyo.SM_lovedonebirthday %}
+          {% assign graduation_metafield = customer.metafields.klaviyo.SM_graduation %}
+          {% assign special_day_metafield = customer.metafields.klaviyo.SM_specialday %}
+          
+          {% assign has_special_moments = false %}
+          {% if anniversary_metafield or loved_one_metafield or graduation_metafield or special_day_metafield %}
+            {% assign has_special_moments = true %}
+          {% endif %}
+          
+{% if has_special_moments %}
+
+  {% if anniversary_metafield %}
+    {% assign anniversary_data = anniversary_metafield.value | parse_json %}
+    <div class="special-moment-item">
+      <div class="item-class">
+      <h5>Anniversary ({{ anniversary_data.date.month | date: "%B" }} {{ anniversary_data.date.day }})</h5>
+      <p>{{ anniversary_data.description }}</p>
+      </div>
+      <button type="button" class="remove-moment-btn" data-moment="anniversary">Remove</button>
+    </div>
+  {% endif %}
+
+  {% if loved_one_metafield %}
+    {% assign loved_one_data = loved_one_metafield.value | parse_json %}
+    <div class="special-moment-item">
+      <div class="item-class">
+      <h5>Loved One's Birthday ({{ loved_one_data.date.month | date: "%B" }} {{ loved_one_data.date.day }})</h5>
+      <p>{{ loved_one_data.description }}</p>
+      </div>
+      <button type="button" class="remove-moment-btn" data-moment="loved_one">Remove</button>
+    </div>
+  {% endif %}
+
+  {% if graduation_metafield %}
+    {% assign graduation_data = graduation_metafield.value | parse_json %}
+    <div class="special-moment-item">
+      <div class="item-class">
+      <h5>Graduation ({{ graduation_data.date.month | date: "%B" }} {{ graduation_data.date.day }})</h5>
+      <p>{{ graduation_data.description }}</p>
+      </div>
+      <button type="button" class="remove-moment-btn" data-moment="graduation">Remove</button>
+    </div>
+  {% endif %}
+
+  {% if special_day_metafield %}
+    {% assign special_day_data = special_day_metafield.value | parse_json %}
+    <div class="special-moment-item">
+      <div class="item-class">
+      <h5>Special Day ({{ special_day_data.date.month | date: "%B" }} {{ special_day_data.date.day }})</h5>
+      <p>{{ special_day_data.description }}</p>
+      </div>
+      <button type="button" class="remove-moment-btn" data-moment="special_day">Remove</button>
+    </div>
+  {% endif %}
+
+{% endif %}
+          
+          <button class="profile-action-btn" onclick="openModal('special-moment-modal')">Add a Special Moment</button>
+        </div>
+
+        <!-- My Favorite Store Section -->
+        <div class="profile-section">
+          <h3>My Favorite Store</h3>
+          <p>Select your favorite Coach store to see what's happening near you.</p>
+          
+          {% assign favorite_store_metafield = customer.metafields.klaviyo.favoritestore %}
+          {% if favorite_store_metafield %}
+            <div class="profile-field">
+              <strong>Current Store:</strong>
+              <span>{{ favorite_store_metafield.value }}</span>
+            </div>
+          {% else %}
+            <p style="color: #000;">You have not selected a favorite store.</p>
+          {% endif %}
+          
+          <button class="profile-action-btn" onclick="openModal('favorite-store-modal')">Select Store</button>
+        </div>
+
+        <!-- My Categories Section -->
+        <div class="profile-section">
+          <h3>My Categories</h3>
+          <p>Set your Preferred Categories to get promotions tailored just for you!</p>
+          
+          {% assign categories_metafield = customer.metafields.klaviyo.mycategories %}
+          {% if categories_metafield %}
+            {% assign categories_array = categories_metafield.value | parse_json %}
+            <div class="profile-field">
+              <strong>Selected Categories:</strong>
+              <span>
+                {% for category in categories_array %}
+                  {{ category }}{% unless forloop.last %}, {% endunless %}
+                {% endfor %}
+              </span>
+            </div>
+          {% else %}
+            <p style="color: #000;">You have not set your Preferred Categories. Please select them now.</p>
+          {% endif %}
+          
+          <button class="profile-action-btn" onclick="openModal('categories-modal')">Select Categories</button>
+          
+        </div>
+
+        <!-- My Sizes Section -->
+        <div class="profile-section">
+          <h3>My Sizes</h3>
+          
+          {% assign preferred_sizes_metafield = customer.metafields.klaviyo.prefferedsize %}
+          {% if preferred_sizes_metafield %}
+            {% assign sizes_obj = preferred_sizes_metafield.value | parse_json %}
+            
+            {% assign women_sizes = '' %}
+            {% assign men_sizes = '' %}
+            
+            {% for size in sizes_obj %}
+              {% if size[0] contains 'Women' %}
+                {% if women_sizes != '' %}
+                  {% assign women_sizes = women_sizes | append: '<br>' %}
+                {% endif %}
+                {% assign women_sizes = women_sizes | append: size[0] | append: ': ' | append: size[1] %}
+              {% elsif size[0] contains 'Men' %}
+                {% if men_sizes != '' %}
+                  {% assign men_sizes = men_sizes | append: '<br>' %}
+                {% endif %}
+                {% assign men_sizes = men_sizes | append: size[0] | append: ': ' | append: size[1] %}
+              {% endif %}
+            {% endfor %}
+            
+            {% if women_sizes != '' %}
+              <div class="profile-field">
+                <strong>WOMEN</strong>
+                <span>{{ women_sizes }}</span>
+              </div>
+            {% endif %}
+            
+            {% if men_sizes != '' %}
+              <div class="profile-field">
+                <strong>MEN</strong>
+                <span>{{ men_sizes }}</span>
+              </div>
+            {% endif %}
+          {% else %}
+            <p style="color: #000;">No sizes selected.</p>
+          {% endif %}
+          
+          <button class="profile-action-btn" onclick="openModal('sizes-modal')">Edit</button>
+        </div>
+      </div>
+      
+      <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #ddd;">
+        <p style="color: #000; font-size: 14px;">
+          Your information will be collected and handled in accordance with our 
+          <a href="/pages/privacy-policy" style="color: #333; text-decoration: underline;">Privacy Policy</a>.
+        </p>
+      </div>
+    </div>
+
+    <div class="tab-content" id="address" style="display:none;">
+      <h2>My Address Book</h2>
+      
+<div>
+    <div class="main-address-box-bh">
+      
+      <h3>Address Information</h3>
+      {% if customer.default_address %}
+        <p><strong>Address:</strong> {{ customer.default_address.address1 }}</p>
+        <p><strong>City:</strong> {{ customer.default_address.city }}</p>
+        <p><strong>Province:</strong> {{ customer.default_address.province }}</p>
+        <p><strong>Postal Code:</strong> {{ customer.default_address.zip }}</p>
+        <p><strong>Country:</strong> {{ customer.default_address.country }}</p>
+      {% else %}
+        <p>No default address available.</p>
+      {% endif %}
+
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+
+
+
+{%- paginate customer.addresses by 5 -%}
+  <div class="customer addresses section-{{ section.id }}-padding" data-customer-addresses>
+
+    <div data-address>
+      <button
+        type="button"
+        aria-expanded="false"
+        aria-controls="AddAddress"
+      >
+        {{ 'customer.addresses.add_new' | t }}
+      </button>
+      <div id="AddAddress">
+        <h2 id="AddressNewHeading">{{ 'customer.addresses.add_new' | t }}</h2>
+        {%- form 'customer_address', customer.new_address, aria-labelledBy: 'AddressNewHeading' -%}
+          <div class="field">
+            <input
+              type="text"
+              id="AddressFirstNameNew"
+              name="address[first_name]"
+              value="{{ form.first_name }}"
+              autocomplete="given-name"
+              placeholder="{{ 'customer.addresses.first_name' | t }}"
+            >
+            <label for="AddressFirstNameNew">{{ 'customer.addresses.first_name' | t }}</label>
+          </div>
+          <div class="field">
+            <input
+              type="text"
+              id="AddressLastNameNew"
+              name="address[last_name]"
+              value="{{ form.last_name }}"
+              autocomplete="family-name"
+              placeholder="{{ 'customer.addresses.last_name' | t }}"
+            >
+            <label for="AddressLastNameNew">{{ 'customer.addresses.last_name' | t }}</label>
+          </div>
+          <div class="field">
+            <input
+              type="text"
+              id="AddressCompanyNew"
+              name="address[company]"
+              value="{{ form.company }}"
+              autocomplete="organization"
+              placeholder="{{ 'customer.addresses.company' | t }}"
+            >
+            <label for="AddressCompanyNew">{{ 'customer.addresses.company' | t }}</label>
+          </div>
+          <div class="field">
+            <input
+              type="text"
+              id="AddressAddress1New"
+              name="address[address1]"
+              value="{{ form.address1 }}"
+              autocomplete="address-line1"
+              placeholder="{{ 'customer.addresses.address1' | t }}"
+            >
+            <label for="AddressAddress1New">{{ 'customer.addresses.address1' | t }}</label>
+          </div>
+          <div class="field">
+            <input
+              type="text"
+              id="AddressAddress2New"
+              name="address[address2]"
+              value="{{ form.address2 }}"
+              autocomplete="address-line2"
+              placeholder="{{ 'customer.addresses.address2' | t }}"
+            >
+            <label for="AddressAddress2New">{{ 'customer.addresses.address2' | t }}</label>
+          </div>
+          <div class="field">
+            <input
+              type="text"
+              id="AddressCityNew"
+              name="address[city]"
+              value="{{ form.city }}"
+              autocomplete="address-level2"
+              placeholder="{{ 'customer.addresses.city' | t }}"
+            >
+            <label for="AddressCityNew">{{ 'customer.addresses.city' | t }}</label>
+          </div>
+          <div>
+            <label for="AddressCountryNew">{{ 'customer.addresses.country' | t }}</label>
+            <div class="select">
+              <select
+                id="AddressCountryNew"
+                name="address[country]"
+                data-default="{{ form.country }}"
+                autocomplete="country"
+              >
+                {{ all_country_option_tags }}
+              </select>
+              <span class="svg-wrapper">
+                {{- 'icon-caret.svg' | inline_asset_content -}}
+              </span>
+            </div>
+          </div>
+          <div id="AddressProvinceContainerNew" style="display: none">
+            <label for="AddressProvinceNew">{{ 'customer.addresses.province' | t }}</label>
+            <div class="select">
+              <select
+                id="AddressProvinceNew"
+                name="address[province]"
+                data-default="{{ form.province }}"
+                autocomplete="address-level1"
+              ></select>
+              <span class="svg-wrapper">
+                {{- 'icon-caret.svg' | inline_asset_content -}}
+              </span>
+            </div>
+          </div>
+          <div class="field">
+            <input
+              type="text"
+              id="AddressZipNew"
+              name="address[zip]"
+              value="{{ form.zip }}"
+              autocapitalize="characters"
+              autocomplete="postal-code"
+              placeholder="{{ 'customer.addresses.zip' | t }}"
+            >
+            <label for="AddressZipNew">{{ 'customer.addresses.zip' | t }}</label>
+          </div>
+          <div class="field">
+            <input
+              type="tel"
+              id="AddressPhoneNew"
+              name="address[phone]"
+              value="{{ form.phone }}"
+              autocomplete="tel"
+              placeholder="{{ 'customer.addresses.phone' | t }}"
+            >
+            <label for="AddressPhoneNew">{{ 'customer.addresses.phone' | t }}</label>
+          </div>
+          <div>
+            {{ form.set_as_default_checkbox }}
+            <label for="address_default_address_new">{{ 'customer.addresses.set_default' | t }}</label>
+          </div>
+          <div>
+            <button>{{ 'customer.addresses.add' | t }}</button>
+            <button type="reset">{{ 'customer.addresses.cancel' | t }}</button>
+          </div>
+        {%- endform -%}
+      </div>
+    </div>
+
+    <ul role="list">
+      {%- for address in customer.addresses -%}
+        <li data-address>
+          {%- if address == customer.default_address -%}
+            <h2>{{ 'customer.addresses.default' | t }}</h2>
+          {%- endif -%}
+          {{ address | format_address }}
+          <button
+            type="button"
+            id="EditFormButton_{{ address.id }}"
+            aria-label="{{ 'customer.addresses.edit_address' | t }} {{ forloop.index }}"
+            aria-controls="EditAddress_{{ address.id }}"
+            aria-expanded="false"
+            data-address-id="{{ address.id }}"
+          >
+            {{ 'customer.addresses.edit' | t }}
+          </button>
+          <button
+            type="button"
+            aria-label="{{ 'customer.addresses.delete' | t }} {{ forloop.index }}"
+            data-target="{{ address.url }}"
+            data-confirm-message="{{ 'customer.addresses.delete_confirm' | t }}"
+          >
+            {{ 'customer.addresses.delete' | t }}
+          </button>
+          <div id="EditAddress_{{ address.id }}">
+            <h2>{{ 'customer.addresses.edit_address' | t }}</h2>
+            {%- form 'customer_address', address -%}
+              <div class="field">
+                <input
+                  type="text"
+                  id="AddressFirstName_{{ form.id }}"
+                  name="address[first_name]"
+                  value="{{ form.first_name }}"
+                  autocomplete="given-name"
+                  placeholder="{{ 'customer.addresses.first_name' | t }}"
+                >
+                <label for="AddressFirstName_{{ form.id }}">{{ 'customer.addresses.first_name' | t }}</label>
+              </div>
+              <div class="field">
+                <input
+                  type="text"
+                  id="AddressLastName_{{ form.id }}"
+                  name="address[last_name]"
+                  value="{{ form.last_name }}"
+                  autocomplete="family-name"
+                  placeholder="{{ 'customer.addresses.last_name' | t }}"
+                >
+                <label for="AddressLastName_{{ form.id }}">{{ 'customer.addresses.last_name' | t }}</label>
+              </div>
+              <div class="field">
+                <input
+                  type="text"
+                  id="AddressCompany_{{ form.id }}"
+                  name="address[company]"
+                  value="{{ form.company }}"
+                  autocomplete="organization"
+                  placeholder="{{ 'customer.addresses.company' | t }}"
+                >
+                <label for="AddressCompany_{{ form.id }}">{{ 'customer.addresses.company' | t }}</label>
+              </div>
+              <div class="field">
+                <input
+                  type="text"
+                  id="AddressAddress1_{{ form.id }}"
+                  name="address[address1]"
+                  value="{{ form.address1 }}"
+                  autocomplete="address-line1"
+                  placeholder="{{ 'customer.addresses.address1' | t }}"
+                >
+                <label for="AddressAddress1_{{ form.id }}">{{ 'customer.addresses.address1' | t }}</label>
+              </div>
+              <div class="field">
+                <input
+                  type="text"
+                  id="AddressAddress2_{{ form.id }}"
+                  name="address[address2]"
+                  value="{{ form.address2 }}"
+                  autocomplete="address-line2"
+                  placeholder="{{ 'customer.addresses.address2' | t }}"
+                >
+                <label for="AddressAddress2_{{ form.id }}">{{ 'customer.addresses.address2' | t }}</label>
+              </div>
+              <div class="field">
+                <input
+                  type="text"
+                  id="AddressCity_{{ form.id }}"
+                  name="address[city]"
+                  value="{{ form.city }}"
+                  autocomplete="address-level2"
+                  placeholder="{{ 'customer.addresses.city' | t }}"
+                >
+                <label for="AddressCity_{{ form.id }}">{{ 'customer.addresses.city' | t }}</label>
+              </div>
+              <div>
+                <label for="AddressCountry_{{ form.id }}">
+                  {{ 'customer.addresses.country' | t }}
+                </label>
+                <div class="select">
+                  <select
+                    id="AddressCountry_{{ form.id }}"
+                    name="address[country]"
+                    data-address-country-select
+                    data-default="{{ form.country }}"
+                    data-form-id="{{ form.id }}"
+                    autocomplete="country"
+                  >
+                    {{ all_country_option_tags }}
+                  </select>
+                  <span class="svg-wrapper">
+                    {{- 'icon-caret.svg' | inline_asset_content -}}
+                  </span>
+                </div>
+              </div>
+              <div id="AddressProvinceContainer_{{ form.id }}" style="display:none;">
+                <label for="AddressProvince_{{ form.id }}">
+                  {{ 'customer.addresses.province' | t }}
+                </label>
+                <div class="select">
+                  <select
+                    id="AddressProvince_{{ form.id }}"
+                    name="address[province]"
+                    data-default="{{ form.province }}"
+                    autocomplete="address-level1"
+                  ></select>
+                  <span class="svg-wrapper">
+                    {{- 'icon-caret.svg' | inline_asset_content -}}
+                  </span>
+                </div>
+              </div>
+              <div class="field">
+                <input
+                  type="text"
+                  id="AddressZip_{{ form.id }}"
+                  name="address[zip]"
+                  value="{{ form.zip }}"
+                  autocapitalize="characters"
+                  autocomplete="postal-code"
+                  placeholder="{{ 'customer.addresses.zip' | t }}"
+                >
+                <label for="AddressZip_{{ form.id }}">{{ 'customer.addresses.zip' | t }}</label>
+              </div>
+              <div class="field">
+                <input
+                  type="tel"
+                  id="AddressPhone_{{ form.id }}"
+                  name="address[phone]"
+                  value="{{ form.phone }}"
+                  autocomplete="tel"
+                  placeholder="{{ 'customer.addresses.phone' | t }}"
+                >
+                <label for="AddressPhone_{{ form.id }}">{{ 'customer.addresses.phone' | t }}</label>
+              </div>
+              <div>
+                {{ form.set_as_default_checkbox }}
+                <label for="address_default_address_{{ form.id }}">
+                  {{ 'customer.addresses.set_default' | t }}
+                </label>
+              </div>
+              <div>
+                <button>{{ 'customer.addresses.update' | t }}</button>
+                <button type="reset">{{ 'customer.addresses.cancel' | t }}</button>
+              </div>
+            {%- endform -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if paginate.pages > 1 -%}
+      {%- if paginate.parts.size > 0 -%}
+        <nav class="pagination" role="navigation" aria-label="{{ 'general.pagination.label' | t }}">
+          <ul role="list">
+            {%- if paginate.previous -%}
+              <li>
+                <a href="{{ paginate.previous.url }}" aria-label="{{ 'general.pagination.previous' | t }}">
+                  <span class="svg-wrapper">
+                    {{- 'icon-caret.svg' | inline_asset_content -}}
+                  </span>
+                </a>
+              </li>
+            {%- endif -%}
+
+            {%- for part in paginate.parts -%}
+              <li>
+                {%- if part.is_link -%}
+                  <a href="{{ part.url }}" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">
+                    {{- part.title -}}
+                  </a>
+                {%- else -%}
+                  {%- if part.title == paginate.current_page -%}
+                    <span aria-current="page" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">
+                      {{- part.title -}}
+                    </span>
+                  {%- else -%}
+                    <span>{{ part.title }}</span>
+                  {%- endif -%}
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+
+            {%- if paginate.next -%}
+              <li>
+                <a href="{{ paginate.next.url }}" aria-label="{{ 'general.pagination.next' | t }}">
+                  <span class="svg-wrapper">
+                    {{- 'icon-caret.svg' | inline_asset_content -}}
+                  </span>
+                </a>
+              </li>
+            {%- endif -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+{%- endpaginate -%}
+
+<script>
+  window.addEventListener('load', () => {
+    typeof CustomerAddresses !== 'undefined' && new CustomerAddresses();
+  });
+</script>
+    </div>
+  </div>
+    </div>
+
+    <div class="tab-content" id="password" style="display:none;">
+      
+  <h2 id="recover" tabindex="-1">
+ {{ 'customer.recover_password.title' | t }} 
+ 
+  </h2>
+  <div>
+    <p>
+      {{ 'customer.recover_password.subtext' | t }}
+    </p>
+
+    {%- form 'recover_customer_password' -%}
+      {% assign recover_success = form.posted_successfully? %}
+      <div class="field rbtn">
+        <input
+          type="email"
+          value=""
+          name="email"
+          id="RecoverEmail"
+          autocorrect="off"
+          autocapitalize="off"
+          autocomplete="email"
+          {% if form.errors %}
+            aria-invalid="true"
+            aria-describedby="RecoverEmail-email-error"
+            autofocus
+          {% endif %}
+          placeholder="{{ 'customer.login_page.email' | t }}"
+        >
+ 
+      </div>
+      {%- if form.errors -%}
+        <small id="RecoverEmail-email-error" class="form__message">
+          <span class="svg-wrapper">
+            {{- 'icon-error.svg' | inline_asset_content -}}
+          </span>
+          {{ form.errors.messages.form }}
+        </small>
+      {%- endif -%}
+
+<button class="signout-btnto">
+        {{ 'customer.login_page.submit' | t }}
+      </button>
+    {%- endform -%}
+  </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// Apps Script URL for metafields
+const METAFIELDS_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzPpbeIWr8gN6ziL691jMjGUkKCUH1Dt_zj6hJk7J2Ltv2ff-FfnZFZgP1abCh7OcnS/exec';
+
+document.addEventListener("DOMContentLoaded", function () {
+  const tabs = document.querySelectorAll(".tab-link");
+  const contents = document.querySelectorAll(".tab-content");
+  const dashboardCards = document.querySelectorAll(".dashboard-card[data-tab]");
+
+  function showTab(target) {
+    contents.forEach(c => c.style.display = "none");
+    document.getElementById(target).style.display = "block";
+
+    // Update active state for both tabs and cards
+    tabs.forEach(t => t.classList.remove("active"));
+    dashboardCards.forEach(c => c.classList.remove("active"));
+    
+    // Activate corresponding tab or card
+    const activeElement = document.querySelector(`[data-tab="${target}"]`);
+    if (activeElement) {
+      activeElement.classList.add("active");
+    }
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener("click", function (e) {
+      e.preventDefault();
+      showTab(tab.dataset.tab);
+    });
+  });
+
+  dashboardCards.forEach(card => {
+    card.addEventListener("click", function (e) {
+      e.preventDefault();
+      showTab(card.dataset.tab);
+    });
+  });
+
+  // Default open dashboard
+  document.querySelector('[data-tab="dashboard"]').click();
+});
+
+
+
+// Modal functions
+function openModal(modalId) {
+  document.getElementById(modalId).style.display = 'flex';
+  
+  // Pre-populate forms with existing data
+  if (modalId === 'details-modal') {
+    // Pre-populate customer details
+    document.getElementById('customer_first_name').value = '{{ customer.first_name }}';
+    document.getElementById('customer_last_name').value = '{{ customer.last_name }}';
+    document.getElementById('customer_phone').value = '{{ customer.phone }}';
+    
+    {% assign gender_metafield = customer.metafields.klaviyo.gender %}
+    {% if gender_metafield %}
+      document.getElementById('customer_gender').value = '{{ gender_metafield.value }}';
+    {% endif %}
+    
+    {% assign dob_metafield = customer.metafields.klaviyo.DOB %}
+    {% if dob_metafield %}
+      const dobDate = new Date('{{ dob_metafield.value }}');
+      document.getElementById('customer_birth_day').value = dobDate.getDate();
+      document.getElementById('customer_birth_month').value = dobDate.getMonth() + 1;
+      document.getElementById('customer_birth_year').value = dobDate.getFullYear();
+    {% endif %}
+  } else if (modalId === 'favorite-store-modal') {
+    {% assign favorite_store_metafield = customer.metafields.klaviyo.favoritestore %}
+    {% if favorite_store_metafield %}
+      document.getElementById('favorite_store').value = '{{ favorite_store_metafield.value }}';
+    {% endif %}
+  } else if (modalId === 'categories-modal') {
+    // Clear all checkboxes first
+    document.querySelectorAll('#categories-modal input[type="checkbox"]').forEach(cb => cb.checked = false);
+    
+    // Pre-populate categories
+    {% assign categories_metafield = customer.metafields.klaviyo.mycategories %}
+    {% if categories_metafield %}
+      {% assign categories_array = categories_metafield.value | parse_json %}
+      {% for category in categories_array %}
+        {% assign checkbox_id = '' %}
+        {% case category %}
+          {% when 'Handbags' %}
+            {% assign checkbox_id = 'category_handbags' %}
+          {% when 'Shoes' %}
+            {% assign checkbox_id = 'category_shoes' %}
+          {% when 'Accessories' %}
+            {% assign checkbox_id = 'category_accessories' %}
+          {% when 'Clothing' %}
+            {% assign checkbox_id = 'category_clothing' %}
+          {% when 'Jewelry' %}
+            {% assign checkbox_id = 'category_jewelry' %}
+          {% when 'Fragrance' %}
+            {% assign checkbox_id = 'category_fragrance' %}
+          {% when 'Gifts' %}
+            {% assign checkbox_id = 'category_gifts' %}
+        {% endcase %}
+        {% if checkbox_id != '' %}
+          const {{ checkbox_id }}_checkbox = document.getElementById('{{ checkbox_id }}');
+          if ({{ checkbox_id }}_checkbox) {
+            {{ checkbox_id }}_checkbox.checked = true;
+          }
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  } else if (modalId === 'sizes-modal') {
+    // Clear all size fields first
+    document.querySelectorAll('#sizes-modal select').forEach(select => select.value = '');
+    
+    // Pre-populate sizes
+    {% assign preferred_sizes_metafield = customer.metafields.klaviyo.prefferedsize %}
+    {% if preferred_sizes_metafield %}
+      {% assign sizes_obj = preferred_sizes_metafield.value | parse_json %}
+      {% for size in sizes_obj %}
+        {% assign field_name = '' %}
+        {% case size[0] %}
+          {% when 'Women Jackets & Outerwear' %}
+            {% assign field_name = 'women_jackets' %}
+          {% when 'Women Tops' %}
+            {% assign field_name = 'women_tops' %}
+          {% when 'Women Bottoms' %}
+            {% assign field_name = 'women_bottoms' %}
+          {% when 'Women Shoes' %}
+            {% assign field_name = 'women_shoes' %}
+          {% when 'Men Jackets & Outerwear' %}
+            {% assign field_name = 'men_jackets' %}
+          {% when 'Men Tops' %}
+            {% assign field_name = 'men_tops' %}
+          {% when 'Men Bottoms' %}
+            {% assign field_name = 'men_bottoms' %}
+          {% when 'Men Shoes' %}
+            {% assign field_name = 'men_shoes' %}
+        {% endcase %}
+        {% if field_name != '' %}
+          const {{ field_name }}_field = document.getElementById('{{ field_name }}');
+          if ({{ field_name }}_field) {
+            {{ field_name }}_field.value = '{{ size[1] }}';
+          }
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+    
+    // Initialize tab functionality for sizes modal
+    setTimeout(() => {
+      initializeSizesModalTabs();
+    }, 100);
+  }
+}
+
+function closeModal(modalId) {
+  document.getElementById(modalId).style.display = 'none';
+}
+
+// Close modals when clicking outside
+window.addEventListener('click', function(e) {
+  if (e.target.classList.contains('metafield-modal')) {
+    e.target.style.display = 'none';
+  }
+});
+
+// Tab switching functionality for sizes modal
+function initializeSizesModalTabs() {
+  const tabButtons = document.querySelectorAll('#sizes-modal .tab-btn');
+  const tabContents = document.querySelectorAll('#sizes-modal .sizes-tab-content');
+  
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      // Remove active class from all buttons
+      tabButtons.forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+
+      // Hide all tab contents
+      tabContents.forEach(tab => tab.classList.add('hidden'));
+
+      // Show selected tab
+      const selectedTab = this.dataset.tab;
+      const targetTab = document.querySelector(`#sizes-modal #${selectedTab}-tab`);
+      if (targetTab) {
+        targetTab.classList.remove('hidden');
+      }
+    });
+  });
+  
+  // Ensure women tab is active by default
+  const womenTab = document.querySelector('#sizes-modal .tab-btn[data-tab="women"]');
+  const menTab = document.querySelector('#sizes-modal .tab-btn[data-tab="men"]');
+  const womenContent = document.querySelector('#sizes-modal #women-tab');
+  const menContent = document.querySelector('#sizes-modal #men-tab');
+  
+  if (womenTab && menTab && womenContent && menContent) {
+    womenTab.classList.add('active');
+    menTab.classList.remove('active');
+    womenContent.classList.remove('hidden');
+    menContent.classList.add('hidden');
+  }
+}
+
+// CORS-friendly API communication using form submission
+function submitToAppsScript(data, callback) {
+  // Create a hidden form
+  const form = document.createElement('form');
+  form.method = 'POST';
+  form.action = METAFIELDS_APPS_SCRIPT_URL;
+  form.target = 'api-response-frame';
+  form.style.display = 'none';
+  
+  // Add form fields
+  Object.keys(data).forEach(key => {
+    const input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = key;
+    input.value = data[key];
+    form.appendChild(input);
+  });
+  
+  // Create iframe to capture response
+  let iframe = document.getElementById('api-response-frame');
+  if (!iframe) {
+    iframe = document.createElement('iframe');
+    iframe.name = 'api-response-frame';
+    iframe.id = 'api-response-frame';
+    iframe.style.display = 'none';
+    document.body.appendChild(iframe);
+  }
+  
+  // Listen for response from Apps Script
+  const messageHandler = function(event) {
+    // Check if message is from our iframe
+    if (event.source === iframe.contentWindow) {
+      window.removeEventListener('message', messageHandler);
+      callback(event.data);
+    }
+  };
+  window.addEventListener('message', messageHandler);
+  
+  // Submit form
+  document.body.appendChild(form);
+  form.submit();
+  document.body.removeChild(form);
+}
+
+// Updated form handlers with proper CSRF handling
+document.getElementById('details-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const submitBtn = this.querySelector('.metafield-submit-btn');
+  const originalText = submitBtn.textContent;
+  submitBtn.textContent = 'Saving...';
+  submitBtn.disabled = true;
+  
+  // Handle metafields first (gender and birthday)
+  const promises = [];
+  
+  // Handle gender metafield
+  const genderValue = document.getElementById('customer_gender').value;
+  if (genderValue) {
+    const genderData = {
+      customer_id: '{{ customer.id }}',
+      metafield_type: 'gender',
+      gender: genderValue
+    };
+    
+    promises.push(new Promise((resolve) => {
+      submitToAppsScript(genderData, function(result) {
+        console.log('Gender result:', result);
+        resolve(result);
+      });
+    }));
+  }
+  
+  // Handle birthday metafield
+  const birthDay = document.getElementById('customer_birth_day').value;
+  const birthMonth = document.getElementById('customer_birth_month').value;
+  const birthYear = document.getElementById('customer_birth_year').value;
+  
+  if (birthDay && birthMonth && birthYear) {
+    const birthdayForm = document.createElement('form');
+    birthdayForm.method = 'POST';
+    birthdayForm.action = 'https://script.google.com/macros/s/AKfycbyMLOIX1S2R0yDCYFHwqm_VoJMem7i5M92T4XiyYvALhLp8OFsnZ1_8Ui3ROLbGF5DI/exec';
+    birthdayForm.target = 'birthday-response-frame';
+    birthdayForm.style.display = 'none';
+    
+    const dayInput = document.createElement('input');
+    dayInput.type = 'hidden';
+    dayInput.name = 'dob_day';
+    dayInput.value = birthDay;
+    birthdayForm.appendChild(dayInput);
+    
+    const monthInput = document.createElement('input');
+    monthInput.type = 'hidden';
+    monthInput.name = 'dob_month';
+    monthInput.value = birthMonth;
+    birthdayForm.appendChild(monthInput);
+    
+    const yearInput = document.createElement('input');
+    yearInput.type = 'hidden';
+    yearInput.name = 'dob_year';
+    yearInput.value = birthYear;
+    birthdayForm.appendChild(yearInput);
+    
+    const idInput = document.createElement('input');
+    idInput.type = 'hidden';
+    idInput.name = 'id';
+    idInput.value = '{{ customer.id }}';
+    birthdayForm.appendChild(idInput);
+    
+    // Create iframe for birthday response
+    let birthdayIframe = document.getElementById('birthday-response-frame');
+    if (!birthdayIframe) {
+      birthdayIframe = document.createElement('iframe');
+      birthdayIframe.name = 'birthday-response-frame';
+      birthdayIframe.id = 'birthday-response-frame';
+      birthdayIframe.style.display = 'none';
+      document.body.appendChild(birthdayIframe);
+    }
+    
+    document.body.appendChild(birthdayForm);
+    birthdayForm.submit();
+    document.body.removeChild(birthdayForm);
+  }
+  
+  // Handle customer info update (name and phone) - ONLY if values have changed
+  const currentFirstName = '{{ customer.first_name }}';
+  const currentLastName = '{{ customer.last_name }}';
+  const currentPhone = '{{ customer.phone }}';
+  
+  const newFirstName = document.getElementById('customer_first_name').value;
+  const newLastName = document.getElementById('customer_last_name').value;
+  const newPhone = document.getElementById('customer_phone').value;
+  
+  if (newFirstName !== currentFirstName || newLastName !== currentLastName || newPhone !== currentPhone) {
+    // Only update customer info if something actually changed
+    const customerForm = document.createElement('form');
+    customerForm.method = 'POST';
+    customerForm.action = '/account';
+    customerForm.style.display = 'none';
+    
+    // Add customer fields
+    const firstNameInput = document.createElement('input');
+    firstNameInput.type = 'hidden';
+    firstNameInput.name = 'customer[first_name]';
+    firstNameInput.value = newFirstName;
+    customerForm.appendChild(firstNameInput);
+    
+    const lastNameInput = document.createElement('input');
+    lastNameInput.type = 'hidden';
+    lastNameInput.name = 'customer[last_name]';
+    lastNameInput.value = newLastName;
+    customerForm.appendChild(lastNameInput);
+    
+    const phoneInput = document.createElement('input');
+    phoneInput.type = 'hidden';
+    phoneInput.name = 'customer[phone]';
+    phoneInput.value = newPhone;
+    customerForm.appendChild(phoneInput);
+    
+    // Add form token
+    const tokenInput = document.createElement('input');
+    tokenInput.type = 'hidden';
+    tokenInput.name = 'form_type';
+    tokenInput.value = 'customer';
+    customerForm.appendChild(tokenInput);
+    
+    // Add CSRF token
+    const csrfInput = document.createElement('input');
+    csrfInput.type = 'hidden';
+    csrfInput.name = 'authenticity_token';
+    csrfInput.value = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+    customerForm.appendChild(csrfInput);
+    
+    document.body.appendChild(customerForm);
+    customerForm.submit();
+    return; // Exit here to let Shopify handle the redirect
+  }
+  
+  // If no customer info changed, just show success and close modal
+  setTimeout(() => {
+    closeModal('details-modal');
+    window.location.reload();
+  }, 1000);
+});
+
+document.getElementById('favorite-store-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const submitBtn = this.querySelector('.metafield-submit-btn');
+  const originalText = submitBtn.textContent;
+  submitBtn.textContent = 'Saving...';
+  submitBtn.disabled = true;
+  
+  const formData = {
+    customer_id: '{{ customer.id }}',
+    metafield_type: 'favorite_store',
+    favorite_store: document.getElementById('favorite_store').value
+  };
+  
+  submitToAppsScript(formData, function(result) {
+    if (result.success) {
+      alert('Favorite store saved successfully!');
+      closeModal('favorite-store-modal');
+      window.location.reload();
+    } else {
+      alert('Error: ' + result.error);
+    }
+    
+    submitBtn.textContent = originalText;
+    submitBtn.disabled = false;
+  });
+});
+
+document.getElementById('sizes-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const submitBtn = this.querySelector('.metafield-submit-btn');
+  const originalText = submitBtn.textContent;
+  submitBtn.textContent = 'Saving...';
+  submitBtn.disabled = true;
+  
+  const sizes = {};
+  const sizeFields = ['women_jackets', 'women_tops', 'women_bottoms', 'women_shoes', 'men_jackets', 'men_tops', 'men_bottoms', 'men_shoes'];
+  const sizeLabels = {
+    'women_jackets': 'Women Jackets & Outerwear',
+    'women_tops': 'Women Tops',
+    'women_bottoms': 'Women Bottoms',
+    'women_shoes': 'Women Shoes',
+    'men_jackets': 'Men Jackets & Outerwear',
+    'men_tops': 'Men Tops',
+    'men_bottoms': 'Men Bottoms',
+    'men_shoes': 'Men Shoes'
+  };
+  
+  sizeFields.forEach(field => {
+    const value = document.getElementById(field).value;
+    if (value) {
+      sizes[sizeLabels[field]] = value;
+    }
+  });
+  
+  if (Object.keys(sizes).length === 0) {
+    alert('Please select at least one size.');
+    submitBtn.textContent = originalText;
+    submitBtn.disabled = false;
+    return;
+  }
+  
+  const formData = {
+    customer_id: '{{ customer.id }}',
+    metafield_type: 'preferred_sizes',
+    preferred_sizes_json: JSON.stringify(sizes)
+  };
+  
+  submitToAppsScript(formData, function(result) {
+    if (result.success) {
+      alert('Preferred sizes saved successfully!');
+      closeModal('sizes-modal');
+      window.location.reload();
+    } else {
+      alert('Error: ' + result.error);
+    }
+    
+    submitBtn.textContent = originalText;
+    submitBtn.disabled = false;
+  });
+});
+
+document.getElementById('categories-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const submitBtn = this.querySelector('.metafield-submit-btn');
+  const originalText = submitBtn.textContent;
+  submitBtn.textContent = 'Saving...';
+  submitBtn.disabled = true;
+  
+  const categories = [];
+  const checkboxes = this.querySelectorAll('input[type="checkbox"]:checked');
+  
+  checkboxes.forEach(checkbox => {
+    categories.push(checkbox.value);
+  });
+  
+  if (categories.length === 0) {
+    alert('Please select at least one category.');
+    submitBtn.textContent = originalText;
+    submitBtn.disabled = false;
+    return;
+  }
+  
+  const formData = {
+    customer_id: '{{ customer.id }}',
+    metafield_type: 'my_categories',
+    my_categories_json: JSON.stringify(categories)
+  };
+  
+  submitToAppsScript(formData, function(result) {
+    if (result.success) {
+      alert('Categories saved successfully!');
+      closeModal('categories-modal');
+      window.location.reload();
+    } else {
+      alert('Error: ' + result.error);
+    }
+    
+    submitBtn.textContent = originalText;
+    submitBtn.disabled = false;
+  });
+});
+
+document.getElementById('special-moment-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const submitBtn = this.querySelector('.metafield-submit-btn');
+  const originalText = submitBtn.textContent;
+  submitBtn.textContent = 'Saving...';
+  submitBtn.disabled = true;
+  
+  const momentType = document.getElementById('moment_type').value;
+  const month = document.getElementById('moment_month').value;
+  const day = document.getElementById('moment_day').value;
+  const description = document.getElementById('moment_description').value;
+  
+  const specialMomentData = {
+    date: {
+      month: month,
+      day: day
+    },
+    description: description
+  };
+  
+  let metafieldType = '';
+  switch(momentType) {
+    case 'anniversary':
+      metafieldType = 'special_moments_anniversary';
+      break;
+    case 'loved_one_birthday':
+      metafieldType = 'special_moments_loved_one_birthday';
+      break;
+    case 'graduation':
+      metafieldType = 'special_moments_graduation';
+      break;
+    case 'special_day':
+      metafieldType = 'special_moments_special_day';
+      break;
+  }
+  
+  const formData = {
+    customer_id: '{{ customer.id }}',
+    metafield_type: metafieldType,
+    special_moments_json: JSON.stringify(specialMomentData)
+  };
+  
+  submitToAppsScript(formData, function(result) {
+    if (result.success) {
+      alert('Special moment saved successfully!');
+      closeModal('special-moment-modal');
+      window.location.reload();
+    } else {
+      alert('Error: ' + result.error);
+    }
+    
+    submitBtn.textContent = originalText;
+    submitBtn.disabled = false;
+  });
+});
+
+////
+
+    document.addEventListener('DOMContentLoaded', function () {
+    const tabLinks = document.querySelectorAll('.tab-link');
+
+    // Add click listener to each tab
+    tabLinks.forEach(button => {
+      button.addEventListener('click', function () {
+        const tabId = this.dataset.tab;
+
+        // Update URL without reloading the page
+        const url = new URL(window.location);
+        url.searchParams.set('tab', tabId);
+        window.history.pushState({}, '', url);
+
+        // Optionally: Trigger tab content load here
+        // loadTabContent(tabId);
+      });
+    });
+
+    // Optional: Trigger tab on page load if ?tab=x is in URL
+    const params = new URLSearchParams(window.location.search);
+    const tabParam = params.get('tab');
+    if (tabParam) {
+      const tabButton = document.querySelector(`.tab-link[data-tab="${tabParam}"]`);
+      if (tabButton) {
+        tabButton.click();
+      }
+    }
+  });
+
+   document.addEventListener('DOMContentLoaded', function () {
+    const forms = document.querySelectorAll('#favorite-store-form, #sizes-form, #special-moment-form, #categories-form');
+
+    forms.forEach(function (form) {
+      const submitBtn = form.querySelector('.metafield-submit-btn');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Saving...';
+
+        setTimeout(function () {
+          window.location.reload();
+          // Or use form.submit(); if you want to submit the form instead
+        }, 3000);
+      });
+    });
+  });
+
+
+    document.addEventListener("DOMContentLoaded", function () {
+    const urlParams = new URLSearchParams(window.location.search);
+    const tab = urlParams.get("tab");
+    
+    // If it's not 'dashboard', hide the profile completion box
+    if (tab !== "dashboard") {
+      const profileBox = document.querySelector(".profile-completion-box");
+      if (profileBox) {
+        profileBox.style.display = "none";
+      }
+    }
+  });
+    document.addEventListener("DOMContentLoaded", function () {
+    const tabButtons = document.querySelectorAll(".tab-link");
+
+    tabButtons.forEach(button => {
+      button.addEventListener("click", function () {
+        const tab = this.getAttribute("data-tab");
+        window.location.href = `/account?tab=${tab}`;
+      });
+    });
+  });
+    
+  document.querySelectorAll('.remove-moment-btn').forEach(button => {
+  button.addEventListener('click', function() {
+    const momentType = this.getAttribute('data-moment');
+    const momentItem = this.closest('.special-moment-item');
+    
+    // Disable button and show loading state
+    this.disabled = true;
+    this.textContent = 'Removing...';
+    
+    // Map moment types to metafield types
+    let metafieldType = '';
+    switch(momentType) {
+      case 'anniversary':
+        metafieldType = 'special_moments_anniversary';
+        break;
+      case 'loved_one':
+        metafieldType = 'special_moments_loved_one_birthday';
+        break;
+      case 'graduation':
+        metafieldType = 'special_moments_graduation';
+        break;
+      case 'special_day':
+        metafieldType = 'special_moments_special_day';
+        break;
+    }
+    
+    // Send API call to clear the metafield
+    const formData = {
+      customer_id: '{{ customer.id }}',
+      metafield_type: metafieldType,
+      special_moments_json: '' // Send empty string to clear the metafield
+    };
+    
+    submitToAppsScript(formData, function(result) {
+      if (result.success) {
+        // Remove from DOM on success
+        if (momentItem) {
+          momentItem.remove();
+        }
+        
+        // Change button text to "Updating..." and wait 10 seconds
+        this.textContent = 'Updating...';
+        
+        setTimeout(function() {
+          // Reload page to reflect changes after 10 seconds
+          window.location.reload();
+        }, 10000); // 10 seconds delay
+        
+      } else {
+        alert('Error removing special moment: ' + result.error);
+        // Reset button state on error
+        this.disabled = false;
+        this.textContent = 'Remove';
+      }
+    }.bind(this));
+  });
+});
+/////
+  const textarea = document.getElementById('moment_description');
+  const charCount = document.getElementById('char-count');
+  const maxLength = 120;
+
+  // Initial value
+  charCount.textContent = `0/${maxLength}`;
+
+  textarea.addEventListener('input', () => {
+    const currentLength = textarea.value.length;
+    charCount.textContent = `${currentLength}/${maxLength}`;
+  });
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.main-addresses.name",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 0
+    }
+  ]
+}
+{% endschema %}

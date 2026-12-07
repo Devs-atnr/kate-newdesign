@@ -1,0 +1,538 @@
+{{ 'section-main-page.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+{% if template == 'page' and handle != 'store-locator' and handle != 'tabby' and handle != 'student-discount' %}
+ <div class="container customer-detail page-width{% if request.locale.iso_code == 'ar' %} customer-detail--faq-ar{% endif %}">
+  <div class="row">
+    <div class="customer-detail__left-pane">
+      <nav class="left-nav" role="navigation">
+        {% assign menu_handles = "customer-service,coach-cares,left-nav-contact,left-nav-fit,left-nav-coach-cares,left-nav-faq,left-nav-email-preferences" | split: "," %}
+
+        {% for handle in menu_handles %}
+          {% assign menu = linklists[handle] %}
+
+          {% if menu.links.size > 0 %}
+            <h6 class="customer-detail__left-pane-sub-heading">{{ menu.title }}</h6>
+            <ul class="list-unstyled customer-detail__left-pane-navbox" role="list">
+              {% for link in menu.links %}
+                <li class="customer-detail__left-pane-nav" role="list-item">
+                  <a href="{{ link.url }}"
+                     class="{% if link.url == request.path %}active{% endif %}">
+                    {{ link.title }}
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        {% endfor %}
+      </nav>
+    </div>
+
+    <div class="customer-detail__right-pane"{% if request.locale.iso_code == 'ar' %} dir="rtl"{% endif %}>
+      <h1 class="main-page-title page-title h0{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+        {{ page.title | escape }}
+      </h1>
+      <div class="rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+        {{ page.content }}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% style %}
+  .container.customer-detail .row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -12px;
+    margin-left: -12px;
+    position: relative;
+  }
+
+  .customer-detail__left-pane,
+  .customer-detail__right-pane {
+    width: 100%;
+    padding: 6rem 12px 0;
+  }
+
+  h1.main-page-title.page-title.h0 {
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1.2;
+    letter-spacing: .0125rem;
+    color: #000;
+        margin-top: 0;
+  }
+
+  ul.list-unstyled.customer-detail__left-pane-navbox {
+    margin-bottom: 1.5rem;
+  }
+
+  li.customer-detail__left-pane-nav {
+    font-size: 1.4rem;
+    line-height: 1.4;
+    letter-spacing: .0125rem;
+    margin-bottom: .75rem;
+    text-underline-position: under;
+    color: #000;
+  }
+
+  li.customer-detail__left-pane-nav a.active {
+    text-decoration: underline;
+  }
+
+  @media only screen and (max-width: 900px) {
+    .customer-detail__left-pane {
+      display: none;
+    }
+    .customer-detail__right-pane {
+      padding-top: 3rem;
+    }
+  }
+
+  @media only screen and (min-width: 900px) {
+    h6.customer-detail__left-pane-sub-heading {
+      font-size: 1.8rem;
+      margin: 0;
+      padding-bottom: 10px;
+    }
+
+    h1.main-page-title.page-title.h0 {
+      font-size: 2.4rem;
+      line-height: 1.1;
+    }
+
+    .customer-detail__left-pane {
+      flex: 0 0 25%;
+      max-width: 25%;
+      background-color: #f7f7f7;
+    }
+
+    .customer-detail__right-pane {
+      flex: 0 0 58.33333333%;
+      max-width: 58.33333333%;
+      margin-left: 8.33333333%;
+      padding-bottom: 100px;
+    }
+
+    .customer-detail__left-pane:before {
+      content: "";
+      position: absolute;
+      display: block;
+      height: 100%;
+      width: 5000%;
+      top: 0;
+      right: 100%;
+      background-color: #f7f7f7;
+      overflow: hidden;
+    }
+  }
+  /* Arabic content pages: keep the column on the right and override editor left/center alignment. */
+  .customer-detail--faq-ar .row {
+    direction: ltr;
+  }
+
+  .customer-detail--faq-ar .customer-detail__right-pane,
+  .customer-detail--faq-ar .customer-detail__right-pane .rte,
+  .customer-detail--faq-ar .customer-detail__right-pane .rte *,
+  .customer-detail--faq-ar .main-page-title {
+    direction: rtl !important;
+    text-align: right !important;
+    font-family: 'Noto Kufi Arabic', sans-serif !important;
+    letter-spacing: 0 !important;
+    line-height: 1.8 !important;
+  }
+
+  .customer-detail--faq-ar .customer-detail__right-pane .rte p,
+  .customer-detail--faq-ar .customer-detail__right-pane .rte div,
+  .customer-detail--faq-ar .customer-detail__right-pane .rte ol,
+  .customer-detail--faq-ar .customer-detail__right-pane .rte ul,
+  .customer-detail--faq-ar .customer-detail__right-pane .rte li,
+  .customer-detail--faq-ar .customer-detail__right-pane .rte h1,
+  .customer-detail--faq-ar .customer-detail__right-pane .rte h2,
+  .customer-detail--faq-ar .customer-detail__right-pane .rte h3,
+  .customer-detail--faq-ar .customer-detail__right-pane .rte h4 {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    float: none !important;
+  }
+
+  .customer-detail--faq-ar .customer-detail__right-pane .rte ol,
+  .customer-detail--faq-ar .customer-detail__right-pane .rte ul {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-inline-start: 0 !important;
+    padding-inline-end: 0 !important;
+  }
+
+  @media only screen and (min-width: 900px) {
+    .customer-detail--faq-ar .customer-detail__right-pane {
+      margin-left: 8.33333333%;
+      margin-right: 0;
+    }
+  }
+
+
+  .customer-detail--faq-ar .customer-detail__right-pane .rte a[href^="mailto:"],
+  .customer-detail--faq-ar .customer-detail__right-pane .rte a[href^="http"] {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  /* CarePages */
+  .temp-content {
+    margin-top: 32px;
+}
+  p.para-text {
+    width: 100%;
+    font-size: 20px;
+    font-weight: normal;
+    letter-spacing: .1px;
+    color: black;
+    line-height: 1.4;
+    padding: 0;
+}
+  p.para-text a{
+        text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  p.helvetica-link {
+    text-transform: uppercase;
+    text-decoration: underline;
+}
+  .explore-more-container.home-explore {
+    gap: 10px;
+    justify-content: center;
+}
+  .text-center{
+    text-align: center;
+  }
+
+  /* Product care */
+  h2.dashboard-template__heading {
+    margin: 0;
+    font-size: 60px;
+    font-weight: bold;
+    font-stretch: normal;
+    font-style: normal;
+    letter-spacing: 0px;
+    line-height: 1.2;
+    padding-bottom: 50px;
+}
+  .figure-sec {
+    margin: 0 0 120px 0;
+}
+  .coach-care-rows.mt-0.col-sec-space {
+    display: flex;
+    align-items: center;
+        text-align: center;
+    padding-bottom: 80px;
+}
+  .coach-care-columns.flex-one {
+    flex: 1 0 50%;
+}
+  .text_contect {
+    padding: 30px;
+}
+  .heading-v2 {
+    font-weight: bold;
+    font-size: 45px;
+    padding-top: 0;
+    color: black;
+    line-height: 1.4;
+    font-family: 'HelveticaLTW05-Bold';
+}
+  .toggle-text {
+    font-size: 20px;
+    letter-spacing: .1px;
+    color: black;
+    line-height: 1.4;
+    padding: 30px 0;
+  }
+  a.helvetica-link.cursor-pointer.product-care-link {
+    text-decoration: underline;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: .4px;
+}
+  video.video-class {
+    display: block;
+    position: relative;
+    margin-bottom: 50px;
+    width: 100%;
+    height: auto;
+}
+    .product-care {
+  overflow: hidden;
+}
+
+.product-care details {
+  margin-bottom: 1rem;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+}
+.product-care summary{
+  display: flex;
+  align-items: center;
+}
+.product-care summary h3, .anacrodo .item {
+  position: relative;
+  padding: 2rem 1rem 2rem 2rem !important;
+  font-size: 2rem;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  list-style: none;
+  background-size: cover;
+  background-position: center left;
+  background-repeat: no-repeat;
+  transition: background 0.3s ease, color 0.3s ease;
+  min-height: 80px;
+    display: flex;
+  align-items: center;  
+  backdrop-filter: brightness(0.7);
+  width:94%;
+      margin: 0;
+}
+details.last_detail {
+    margin: 0 0 120px 0;
+}
+  .Fabric_seCtion {
+    padding: 30px 0;
+}
+.product-care summary::marker {
+  display: none;
+}
+
+.product-care summary::after {
+  content: "➕";
+  position: absolute;
+  right: 1rem;
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.product-care details[open] summary::after {
+  content: "➖";
+  transform: rotate(180deg);
+}
+
+.product-care details div {
+  padding: 32px 4px;
+  animation: slideDown 0.3s ease;
+}
+
+.product-care p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.product-care img {
+  margin-top: 1rem;
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-5%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.product-care summary:hover {
+  filter: brightness(0.85);
+}
+
+.anacrodo {
+    margin: 60px 0 80px;
+}
+  a.link_underline {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+  .ProductTLC summary {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+.ProductTLC summary h3 {
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 120%;
+    letter-spacing: 0;
+    text-transform: initial;
+    margin: 0 0 15px -1px;
+}
+details p.para-text {
+    width: 94%;
+}
+  .toggle-icon::before {
+    content: '▼';
+    display: inline-block;
+    transition: transform 0.3s ease;
+  }
+
+  .ProductTLC.open .toggle-icon::before {
+    content: '▲';
+  }
+details.ProductTLC {
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #000000;
+    padding: 1rem;
+}
+  details.ProductTLC .content {
+    overflow: hidden;
+    height: 0;
+    opacity: 0;
+    transition: height 0.4s ease, opacity 0.4s ease;
+  }
+
+  details.ProductTLC.open .content {
+    opacity: 1;
+  }
+  h5.title-Medium {
+    font-size: 20px;
+}
+  details.ProductTLC h3 {
+    margin-bottom: 0;
+}
+  details.ProductTLC h3~p.para-text {
+    margin-top: 0;
+}
+  h2.explore-more-font {
+    font-weight: bold;
+    font-size: 60px;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: 1.15;
+    letter-spacing: 0px;
+    margin-bottom: 40px;
+}
+  .explore-img-container {
+    flex: 0 0 33%;
+}
+  .reloved-content-container .para p {
+    margin: 0px;
+    font-size: 20px;
+    letter-spacing: .1px;
+    line-height: 1.4;
+}
+  .reloved-content-container h2 {
+    font-size: 45px;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: 1.2;
+    letter-spacing: 0px;
+    text-align: left;
+    color: #000;
+    margin-bottom: 40px;
+}
+  .reloved-content-container .para li {
+    margin-bottom: 16px;
+    font-size: 20px;
+        color: #000;
+}
+  .reloved-content-container .para {
+    width: 100%;
+    font-weight: normal;
+    line-height: 160%;
+    letter-spacing: .1px;
+    color: black;
+    font-size: 20px;
+}
+  .reloved-content-container .title-Jumbo {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+{% endstyle %}
+
+  {% else %}
+<div class="page-width page-width--narrow section-{{ section.id }}-padding">
+  <h1 class="main-page-title page-title h0{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+    {{ page.title | escape }}
+  </h1>
+  <div class="rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    {{ page.content }}
+  </div>
+</div>
+{% endif %}
+<script>
+document.querySelectorAll('details.ProductTLC').forEach(detail => {
+    const content = detail.querySelector('.content');
+
+    detail.addEventListener('toggle', () => {
+      if (detail.open) {
+        detail.classList.add('open');
+        const contentHeight = content.scrollHeight;
+        content.style.height = contentHeight + 'px';
+      } else {
+        content.style.height = content.scrollHeight + 'px'; // Set current height
+        requestAnimationFrame(() => {
+          content.style.height = '0';
+        });
+        detail.classList.remove('open');
+      }
+    });
+
+    // Reset height after transition ends
+    content.addEventListener('transitionend', () => {
+      if (detail.open) {
+        content.style.height = 'auto';
+      }
+    });
+  });
+</script>
+{% schema %}
+{
+  "name": "t:sections.main-page.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ]
+
+}
+{% endschema %}

@@ -1,0 +1,6 @@
+ /* Please use this file to customize the styles of the custom product builder */ 
+#product-builder { 
+  width: 100%; 
+  position: relative; 
+  border: none; 
+}

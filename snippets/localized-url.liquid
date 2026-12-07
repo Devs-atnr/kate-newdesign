@@ -1,0 +1,74 @@
+{%- comment -%}
+  Locale-aware href.
+  Arabic store links become /ar after the domain.
+  External, mailto, tel, and hash links stay unchanged.
+{%- endcomment -%}
+{%- liquid
+  assign raw_url = url | strip
+  assign is_arabic = false
+  if request.locale.iso_code == 'ar' or request.path == '/ar' or request.path contains '/ar/'
+    assign is_arabic = true
+  endif
+
+  if raw_url == blank
+    echo '#'
+  else
+    assign first_char = raw_url | slice: 0, 1
+    if raw_url contains 'mailto:' or raw_url contains 'tel:' or first_char == '#'
+      echo raw_url
+    elsif raw_url contains '://'
+      assign scheme = raw_url | split: '://' | first
+      assign host = raw_url | split: '://' | last | split: '/' | first
+      assign shop_host = shop.domain
+      assign www_host = 'www.' | append: shop_host
+      assign same_store = false
+      if host == shop_host or host == www_host or host == request.host or host == shop.permanent_domain
+        assign same_store = true
+      endif
+
+      if same_store == false
+        echo raw_url
+      else
+        assign path = raw_url | split: host | last | remove_first: '/'
+        assign path_prefix = path | slice: 0, 3
+        if path == 'ar' or path == 'ar/'
+          assign path = ''
+        elsif path_prefix == 'ar/'
+          assign path = path | remove_first: 'ar/'
+        endif
+        assign origin = scheme | append: '://' | append: host
+        if is_arabic
+          if path == blank
+            echo origin | append: '/ar'
+          else
+            echo origin | append: '/ar/' | append: path
+          endif
+        elsif path == blank
+          echo origin | append: '/'
+        else
+          echo origin | append: '/' | append: path
+        endif
+      endif
+    else
+      assign path = raw_url | remove_first: '/'
+      assign path_prefix = path | slice: 0, 3
+      if path == 'ar' or path == 'ar/'
+        assign path = ''
+      elsif path_prefix == 'ar/'
+        assign path = path | remove_first: 'ar/'
+      endif
+      assign locale_prefix = routes.root_url
+      if is_arabic
+        if locale_prefix == blank or locale_prefix == '/'
+          assign locale_prefix = '/ar'
+        endif
+      endif
+      if path == blank
+        echo locale_prefix
+      else
+        assign localized = locale_prefix | append: '/' | append: path | replace: '//', '/'
+        echo localized
+      endif
+    endif
+  endif
+-%}

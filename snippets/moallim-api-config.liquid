@@ -1,0 +1,30 @@
+{% comment %}
+  Central Moallim API bases.
+  Staff / customize prefer HTTPS :443 (Norton-safe) when proxied.
+  Tracking still uses :3001 until /get_tracking_by_mobile is proxied on 443.
+
+  OPS: reverse-proxy api2.moallimunited.com:443 to:
+    /api/auth/* , staff cart endpoints  → former :8080
+    /get-roses, /get-souvenirs, /create-bundle,
+    /check-*-availability             → former :8443
+    /get_tracking_by_mobile           → former :3001  (then switch tracking below to HOST)
+
+  Include once near top of layout or before any Moallim fetch:
+    {% render 'moallim-api-config' %}
+{% endcomment %}
+<script>
+  (function () {
+    if (window.__MOALLIM_API) return;
+    var HOST = 'https://api2.moallimunited.com';
+    window.__MOALLIM_API = {
+      host: HOST,
+      staff: HOST,
+      customize: HOST,
+      // Working Postman endpoint — restore until 443 proxy is live
+      tracking: HOST + ':3001/get_tracking_by_mobile'
+    };
+    // Back-compat aliases used by existing snippets
+    window.STAFF_API_BASE = window.STAFF_API_BASE || window.__MOALLIM_API.staff;
+    window.CUSTOMIZE_API_BASE = window.CUSTOMIZE_API_BASE || window.__MOALLIM_API.customize;
+  })();
+</script>

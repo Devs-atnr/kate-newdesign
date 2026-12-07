@@ -1,0 +1,550 @@
+
+{%- liquid
+  assign adapt_to_image = section.settings.adapt_to_image
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  #shopify-section-{{ section.id }} .ramadan-banner__container {
+    width: 100%;
+    background: #fff;
+  }
+
+  /* White sale information area */
+  #shopify-section-{{ section.id }} .ramadan-banner__content {
+    width: 100%;
+    min-height: 100px;
+    padding: 7px 12px 8px;
+    box-sizing: border-box;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+        gap: 6px;
+  }
+
+  #shopify-section-{{ section.id }} .ramadan-banner__heading {
+    font-family: HelveticaNeueLTPro-BdEx, Helvetica, Arial, sans-serif;
+    font-size: {{ section.settings.desktop_heading_size }}px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: {{ section.settings.text_color }};
+    margin: 0 0 7px;
+  }
+
+  /* Keep all three CTAs on the same line */
+  #shopify-section-{{ section.id }} .ramadan-banner__buttons {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    width: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .ramadan-banner__button {
+font-family: 'HelveticaNeueLTPro-BdEx';
+    font-size: 14px;
+    font-weight: 700;
+    color: #000000;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    white-space: nowrap;
+    display: inline-block;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    transition: opacity 0.2s ease;
+    border-bottom: 1px solid;
+    padding: 0px;
+    line-height: 14px;
+  }
+
+  #shopify-section-{{ section.id }} .ramadan-banner__button:hover {
+    opacity: 0.7;
+  }
+
+  #shopify-section-{{ section.id }} .ramadan-banner__cta-text {
+    font-family: HelveticaLTW05-Roman, Helvetica, Arial, sans-serif;
+    font-size: {{ section.settings.cta_text_size }}px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: {{ section.settings.cta_text_color }};
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    text-align: center;
+    margin: 10px 0 0;
+  }
+
+  /* Banner image below the white content */
+  #shopify-section-{{ section.id }} .ramadan-banner__media {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    {% if adapt_to_image %}
+      height: auto;
+    {% else %}
+      height: {{ section.settings.desktop_height }}px;
+    {% endif %}
+  }
+
+  #shopify-section-{{ section.id }} .ramadan-banner__media picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .ramadan-banner__media img {
+    display: block;
+    width: 100%;
+    {% if adapt_to_image %}
+      height: auto;
+    {% else %}
+      height: 100%;
+      object-fit: cover;
+    {% endif %}
+  }
+
+  /* Mobile layout */
+  @media screen and (max-width: 767px) {
+    #shopify-section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+
+    #shopify-section-{{ section.id }} .ramadan-banner__content {
+        min-height: 100px;
+        padding: 20px 8px;
+        gap: 0px;
+    }
+
+    #shopify-section-{{ section.id }} .ramadan-banner__heading {
+      font-size: {{ section.settings.mobile_heading_size }}px;
+      margin-bottom: 10px;
+      line-height: 1.1;
+    }
+
+    #shopify-section-{{ section.id }} .ramadan-banner__buttons {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(6px, 5vw, 24px);
+      width: 100%;
+    }
+
+    #shopify-section-{{ section.id }} .ramadan-banner__button {
+      font-size: min({{ section.settings.mobile_button_size }}px, 2.75vw);
+      line-height: 1.3;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    #shopify-section-{{ section.id }} .ramadan-banner__cta-text {
+      font-size: {{ section.settings.mobile_cta_text_size }}px;
+        letter-spacing: 0.7px;
+        margin-top: 12px;
+        padding: 0 4px;
+    }
+
+    #shopify-section-{{ section.id }} .ramadan-banner__media {
+      {% unless adapt_to_image %}
+        height: {{ section.settings.mobile_height }}px;
+      {% endunless %}
+    }
+  }
+{%- endstyle -%}
+
+<div class="ramadan-banner__container">
+
+  <div class="ramadan-banner__content">
+
+    {% if section.settings.heading != blank %}
+      <h2 class="ramadan-banner__heading">
+        {{ section.settings.heading }}
+      </h2>
+    {% endif %}
+
+    {% if section.settings.button_text != blank
+      or section.settings.button_text_2 != blank
+      or section.settings.button_text_3 != blank %}
+
+      <div class="ramadan-banner__buttons">
+
+        {% if section.settings.button_text != blank %}
+          <a
+            href="{% render 'localized-url', url: section.settings.button_link %}"
+            class="ramadan-banner__button"
+          >
+            {{ section.settings.button_text }}
+          </a>
+        {% endif %}
+
+        {% if section.settings.button_text_2 != blank %}
+          <a
+            href="{% render 'localized-url', url: section.settings.button_link_2 %}"
+            class="ramadan-banner__button"
+          >
+            {{ section.settings.button_text_2 }}
+          </a>
+        {% endif %}
+
+        {% if section.settings.button_text_3 != blank %}
+          <a
+            href="{% render 'localized-url', url: section.settings.button_link_3 %}"
+            class="ramadan-banner__button"
+          >
+            {{ section.settings.button_text_3 }}
+          </a>
+        {% endif %}
+
+      </div>
+    {% endif %}
+
+    {% if section.settings.cta_bottom_text != blank %}
+      <p class="ramadan-banner__cta-text">
+        {{ section.settings.cta_bottom_text }}
+      </p>
+    {% endif %}
+
+  </div>
+
+  {% if section.settings.image_desktop != blank
+    or section.settings.image_mobile != blank
+    or section.settings.image_tablet != blank %}
+
+    <div class="ramadan-banner__media">
+      <picture>
+
+        {% if section.settings.image_mobile != blank %}
+          <source
+            media="(max-width: 767px)"
+            srcset="{{ section.settings.image_mobile | image_url: width: 750 }}"
+          >
+        {% endif %}
+
+        {% if section.settings.image_tablet != blank %}
+          <source
+            media="(max-width: 1024px)"
+            srcset="{{ section.settings.image_tablet | image_url: width: 1200 }}"
+          >
+        {% endif %}
+
+        {% assign sale_img = section.settings.image_desktop
+          | default: section.settings.image_tablet
+          | default: section.settings.image_mobile %}
+
+        <img
+          class="ramadan-banner__img"
+          src="{{ sale_img | image_url: width: 1600 }}"
+          srcset="{{ sale_img | image_url: width: 750 }} 750w, {{ sale_img | image_url: width: 1200 }} 1200w, {{ sale_img | image_url: width: 1600 }} 1600w"
+          sizes="100vw"
+          alt="{{ section.settings.heading | escape }}"
+          width="{{ sale_img.width }}"
+          height="{{ sale_img.height }}"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        >
+
+      </picture>
+    </div>
+
+  {% endif %}
+
+</div>
+
+{% schema %}
+{
+  "name": "Summer Sale Banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "Desktop Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_tablet",
+      "label": "Tablet Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile Image"
+    },
+    {
+      "type": "header",
+      "content": "Section Height"
+    },
+    {
+      "type": "checkbox",
+      "id": "adapt_to_image",
+      "label": "Adapt section height to image",
+      "default": false,
+      "info": "When enabled, image height follows its aspect ratio."
+    },
+    {
+      "type": "range",
+      "id": "desktop_height",
+      "label": "Desktop Image Height",
+      "min": 100,
+      "max": 900,
+      "step": 10,
+      "unit": "px",
+      "default": 500
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "label": "Mobile Image Height",
+      "min": 100,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "default": 450
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top Padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom Padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Mobile Top Padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Mobile Bottom Padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Content Position"
+    },
+    {
+      "type": "select",
+      "id": "content_vertical_position",
+      "label": "Desktop Content Vertical Position",
+      "default": "center",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Middle"
+        },
+        {
+          "value": "flex-end",
+          "label": "Bottom"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_content_vertical_position",
+      "label": "Mobile Content Vertical Position",
+      "default": "center",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Middle"
+        },
+        {
+          "value": "flex-end",
+          "label": "Bottom"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Sale"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Heading Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "desktop_heading_size",
+      "label": "Desktop Heading Size",
+      "min": 20,
+      "max": 64,
+      "step": 1,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "label": "Mobile Heading Size",
+      "min": 16,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "CTA Buttons"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button 1 Text",
+      "default": "Shop New Lines Added"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button 1 Link"
+    },
+    {
+      "type": "text",
+      "id": "button_text_2",
+      "label": "Button 2 Text",
+      "default": "Shop Women's"
+    },
+    {
+      "type": "url",
+      "id": "button_link_2",
+      "label": "Button 2 Link"
+    },
+    {
+      "type": "url",
+      "id": "button_link_3",
+      "label": "Button 3 Link"
+    },
+    {
+      "type": "range",
+      "id": "desktop_button_size",
+      "label": "Desktop CTA Font Size",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "mobile_button_size",
+      "label": "Mobile CTA Font Size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Text Under CTAs"
+    },
+    {
+      "type": "text",
+      "id": "cta_bottom_text",
+      "label": "Text Under CTAs",
+      "default": "EXCLUSIONS APPLY. VALID UNTIL 12/08/26, 23:59 GMT. FULL T&CS HERE"
+    },
+    {
+      "type": "color",
+      "id": "cta_text_color",
+      "label": "Bottom Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "cta_text_size",
+      "label": "Desktop Bottom Text Size",
+      "min": 5,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "mobile_cta_text_size",
+      "label": "Mobile Bottom Text Size",
+      "min": 5,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 10
+    }
+  ],
+  "presets": [
+    {
+      "name": "Summer Sale Banner"
+    }
+  ]
+}
+{% endschema %}

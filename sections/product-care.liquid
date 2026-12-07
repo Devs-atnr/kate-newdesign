@@ -1,0 +1,722 @@
+{% style %}
+  .container.customer-detail .row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -12px;
+    margin-left: -12px;
+    position: relative;
+  }
+
+  .customer-detail__left-pane,
+  .customer-detail__right-pane {
+    width: 100%;
+    padding: 6rem 12px 0;
+  }
+
+  h1.main-page-title.page-title.h0 {
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1.2;
+    letter-spacing: .0125rem;
+    color: #000;
+        margin-top: 0;
+  }
+
+  ul.list-unstyled.customer-detail__left-pane-navbox {
+    margin-bottom: 1.5rem;
+  }
+
+  li.customer-detail__left-pane-nav {
+    font-size: 1.4rem;
+    line-height: 1.4;
+    letter-spacing: .0125rem;
+    margin-bottom: .75rem;
+    text-underline-position: under;
+    color: #000;
+  }
+
+  li.customer-detail__left-pane-nav a.active {
+    text-decoration: underline;
+  }
+
+  @media only screen and (max-width: 900px) {
+    .customer-detail__left-pane {
+      display: none;
+    }
+    .customer-detail__right-pane {
+      padding-top: 3rem;
+    }
+  }
+
+  @media only screen and (min-width: 900px) {
+    h6.customer-detail__left-pane-sub-heading {
+      font-size: 1.8rem;
+      margin: 0;
+      padding-bottom: 10px;
+    }
+
+    h1.main-page-title.page-title.h0 {
+      font-size: 2.4rem;
+      line-height: 1.1;
+    }
+
+    .customer-detail__left-pane {
+      flex: 0 0 25%;
+      max-width: 25%;
+      background-color: #f7f7f7;
+    }
+
+    .customer-detail__right-pane {
+      flex: 0 0 58.33333333%;
+      max-width: 58.33333333%;
+      margin-left: 8.33333333%;
+      padding-bottom: 100px;
+    }
+
+    .customer-detail__left-pane:before {
+      content: "";
+      position: absolute;
+      display: block;
+      height: 100%;
+      width: 5000%;
+      top: 0;
+      right: 100%;
+      background-color: #f7f7f7;
+      overflow: hidden;
+    }
+  }
+  /* CarePages */
+  .temp-content {
+    margin-top: 32px;
+}
+  p.para-text {
+    width: 100%;
+    font-size: 20px;
+    font-weight: normal;
+    letter-spacing: .1px;
+    color: black;
+    line-height: 1.4;
+    padding: 0;
+}
+  p.para-text a{
+        text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  p.helvetica-link {
+    text-transform: uppercase;
+    text-decoration: underline;
+}
+  .explore-more-container.home-explore {
+    gap: 10px;
+    justify-content: center;
+}
+  .text-center{
+    text-align: center;
+  }
+
+  /* Product care */
+  h2.dashboard-template__heading {
+    margin: 0;
+    font-size: 60px;
+    font-weight: bold;
+    font-stretch: normal;
+    font-style: normal;
+    letter-spacing: 0px;
+    line-height: 1.2;
+    padding-bottom: 50px;
+}
+  .figure-sec {
+    margin: 0 0 120px 0;
+}
+  .coach-care-rows.mt-0.col-sec-space {
+    display: flex;
+    align-items: center;
+        text-align: center;
+    padding-bottom: 80px;
+}
+  .coach-care-columns.flex-one {
+    flex: 1 0 50%;
+}
+  .text_contect {
+    padding: 30px;
+}
+  .heading-v2 {
+    font-weight: bold;
+    font-size: 45px;
+    padding-top: 0;
+    color: black;
+    line-height: 1.4;
+    font-family: 'HelveticaLTW05-Bold';
+}
+  .toggle-text {
+    font-size: 20px;
+    letter-spacing: .1px;
+    color: black;
+    line-height: 1.4;
+    padding: 30px 0;
+  }
+  a.helvetica-link.cursor-pointer.product-care-link {
+    text-decoration: underline;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: .4px;
+}
+  video.video-class {
+    display: block;
+    position: relative;
+    margin-bottom: 50px;
+    width: 100%;
+    height: auto;
+}
+    .product-care {
+  overflow: hidden;
+}
+
+.product-care details {
+  margin-bottom: 1rem;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+}
+.product-care summary{
+  display: flex;
+  align-items: center;
+}
+.product-care summary h3, .anacrodo .item {
+  position: relative;
+  padding: 2rem 1rem 2rem 2rem !important;
+  font-size: 2rem;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  list-style: none;
+  background-size: cover;
+  background-position: center left;
+  background-repeat: no-repeat;
+  transition: background 0.3s ease, color 0.3s ease;
+  min-height: 80px;
+    display: flex;
+  align-items: center;  
+  backdrop-filter: brightness(0.7);
+  width:94%;
+      margin: 0;
+}
+details.last_detail {
+    margin: 0 0 120px 0;
+}
+  .Fabric_seCtion {
+    padding: 30px 0;
+}
+.product-care summary::marker {
+  display: none;
+}
+
+.product-care summary::after {
+  content: "➕";
+  position: absolute;
+  right: 1rem;
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.product-care details[open] summary::after {
+  content: "➖";
+  transform: rotate(180deg);
+}
+
+.product-care details div {
+  padding: 32px 4px;
+  animation: slideDown 0.3s ease;
+}
+
+.product-care p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.product-care img {
+  margin-top: 1rem;
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-5%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.product-care summary:hover {
+  filter: brightness(0.85);
+}
+
+.anacrodo {
+    margin: 60px 0 80px;
+}
+  a.link_underline {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+  .ProductTLC summary {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+.ProductTLC summary h3 {
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 120%;
+    letter-spacing: 0;
+    text-transform: initial;
+    margin: 0 0 15px -1px;
+}
+details p.para-text {
+    width: 94%;
+}
+  .toggle-icon::before {
+    content: '▼';
+    display: inline-block;
+    transition: transform 0.3s ease;
+  }
+
+  .ProductTLC.open .toggle-icon::before {
+    content: '▲';
+  }
+details.ProductTLC {
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #000000;
+    padding: 1rem;
+}
+  details.ProductTLC .content {
+    overflow: hidden;
+    height: 0;
+    opacity: 0;
+    transition: height 0.4s ease, opacity 0.4s ease;
+  }
+
+  details.ProductTLC.open .content {
+    opacity: 1;
+  }
+  h5.title-Medium {
+    font-size: 20px;
+}
+  details.ProductTLC h3 {
+    margin-bottom: 0;
+}
+  details.ProductTLC h3~p.para-text {
+    margin-top: 0;
+}
+  h2.explore-more-font {
+    font-weight: bold;
+    font-size: 60px;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: 1.15;
+    letter-spacing: 0px;
+    margin-bottom: 40px;
+}
+  .explore-img-container {
+    flex: 0 0 33%;
+}
+  .reloved-content-container .para p {
+    margin: 0px;
+    font-size: 20px;
+    letter-spacing: .1px;
+    line-height: 1.4;
+}
+  .reloved-content-container h2 {
+    font-size: 45px;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: 1.2;
+    letter-spacing: 0px;
+    text-align: left;
+    color: #000;
+    margin-bottom: 40px;
+}
+  .reloved-content-container .para li {
+    margin-bottom: 16px;
+    font-size: 20px;
+        color: #000;
+}
+  .reloved-content-container .para {
+    width: 100%;
+    font-weight: normal;
+    line-height: 160%;
+    letter-spacing: .1px;
+    color: black;
+    font-size: 20px;
+}
+  .reloved-content-container .title-Jumbo {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+{% endstyle %}
+
+
+<div class="content-inners">
+<div class="inside-mid">
+<div class="">
+<h2 class="dashboard-template__heading zh-all-eng cht-all-eng jp-all-eng ko-all-eng fw-bold inside-head">How do I treat my bag to some TLC?</h2>
+</div>
+<div class="figure-sec"><img src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/product-care.jpg?v=1746702112" class="w-100"></div>
+<div class="mt-md-5"><br></div>
+</div>
+<div class="">
+<div class="mt-md-5">
+<div class="content-description-padding">
+<h2 class="fw-bold heading-v2">Start here to find the care you need.</h2>
+</div>
+<div class="on-hover-grey mt-3 content-bot-space">
+<p class="para-text">We offer free lifetime leather care at our Coach Retail stores, but you can also care for your bag at home with our easy tips.</p>
+</div>
+</div>
+</div>
+<div class="cr-page-sec">
+<div class="responsibility_content responsibility_row leather-content-row">
+<div class="responsibility_inner responsibility_padding leftright">
+<div class="coach-care-rows mt-0 col-sec-space">
+<div class="coach-care-columns flex-one textspace text_contect">
+<div class="heading-v2">Coach Leathers</div>
+<div class="toggle-text">Our core leathers, crafted to last a lifetime (with a little love and care along the way).</div>
+<a class="helvetica-link cursor-pointer product-care-link" href="#coach-leather">Learn More</a>
+</div>
+<div class="coach-care-columns flex-one" style="text-align: right;"><a class="img-link col-img" href="/"> <img src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/leather.jpg?v=1746702112" alt="" class="leather-image"> </a></div>
+</div>
+<div class="coach-care-rows mt-0 col-sec-space">
+<div class="coach-care-columns flex-one" style="text-align: right;"><a class="img-link col-img" href="/"> <img src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/sportcalf.jpg?v=1746702112" alt="" class="leather-image"> </a></div>
+<div class="coach-care-columns flex-one textspace text_contect">
+<div class="heading-v2">Sport Calf</div>
+<div class="toggle-text">A classic Coach leather that requires special care, with a vintage look that gets better with age.</div>
+<a class="helvetica-link cursor-pointer product-care-link" href="#sport-calf">Learn More</a>
+</div>
+</div>
+<div class="coach-care-rows mt-0 col-sec-space">
+<div class="coach-care-columns flex-one textspace text_contect">
+<div class="heading-v2">Fabrics and Woven Materials</div>
+<div class="toggle-text">Lightweight and low-maintenance materials perfect for everyday style<br><a href="/pages/product-care#coach_fabric"></a>
+</div>
+<a class="helvetica-link cursor-pointer product-care-link" href="#fabric">Learn More</a>
+</div>
+<div class="coach-care-columns flex-one" style="text-align: right;"><a class="img-link col-img" href="/"> <img src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/fabric.jpg?v=1746702111" alt="" class="leather-image"> </a></div>
+</div>
+<div class="coach-care-rows mt-0 col-sec-space">
+<div class="coach-care-columns flex-one" style="text-align: right;"><a class="img-link col-img" href="/"> <img src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/special.jpg?v=1746702112" alt="" class="leather-image"> </a></div>
+<div class="coach-care-columns flex-one textspace text_contect">
+<div class="heading-v2">Specialty Leathers</div>
+<div class="toggle-text">Some leathers require care that’s unique to them (don’t we all?).<br><a href="/pages/product-care#coach_fabric"></a>
+</div>
+<a class="helvetica-link cursor-pointer product-care-link" href="#specialty-leather">Learn More</a>
+</div>
+</div>
+<div class="coach-care-rows mt-0 col-sec-space">
+<div class="coach-care-columns flex-one textspace text_contect">
+<div class="heading-v2">More Product TLC</div>
+<div class="toggle-text">How to keep sneakers box-fresh, and more.<br><a href="/pages/product-care#coach_fabric"></a>
+</div>
+<a class="helvetica-link cursor-pointer product-care-link" href="#more-product">Learn More</a>
+</div>
+<div class="coach-care-columns flex-one" style="text-align: right;"><a class="img-link col-img" href="/"> <img src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/tlc.jpg?v=1746702112" alt="" class="leather-image"> </a></div>
+</div>
+</div>
+</div>
+</div>
+<div class="sec-mid-content" id="coach-leather">
+<h2 class="heading-v2">Coach Leathers</h2>
+<p class="para-text toggle-text">All of our leathers are crafted to last—and naturally, they need a little care from time to time to keep them looking their best. Most of our core Coach leathers can be cleaned with our Coach Leather Cleaner and Coach Leather Moisturizer set.<br><br>Watch the video to see how to give your leather a spa treatment at home.</p>
+<video class="video-class" autoplay="autoplay" loop="loop" alt="video content spot" playsinline="" controls="controls"><source src="https://cdn.shopify.com/videos/c/o/v/1ffe3a8b433749ffbb1c8b26a265c788.mp4" type="video/mp4"></video>
+<p class="para-text toggle-text mb-60">You can also visit <a href="/pages/store-locator">your nearest Coach Retail store</a>, and we’ll clean and condition your bag for you. (Appointments are recommended to avoid a wait). No Coach store in your area? We're sorry to hear that. We recommend checking out our <a href="#what_are_you_looking_for">video series</a> with leather expert Debi the Restorer for tips on how to give your bag some TLC at home.<br></p>
+</div>
+<div class="product-care">
+<details>
+<summary>
+<h3 class="tabcare-heading" style="background: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/download.jpg?v=1784800733'); background-repeat: no-repeat; padding: 1rem; cursor: pointer; list-style: none;">Glovetanned</h3>
+</summary>
+<div>
+<p>Soft, supple and as durable as its namesake the baseball glove, Glovetanned earned us our name as the Original American House of Leather. (You know when you see someone carrying a gorgeous vintage Coach bag? That’s our Glovetanned Leather). Wear it out to wear it in. It will only get more beautiful with age.</p>
+<img src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/baseball.jpg?v=1746702360" style="margin-bottom: 5rem; max-width: 100%;">
+</div>
+</details>
+<details>
+<summary>
+<h3 class="tabcare-heading" style="background: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/swatch2.jpg?v=1784800733'); background-repeat: no-repeat; padding: 1rem; cursor: pointer; list-style: none;">Glovetanned Pebble</h3>
+</summary>
+<div>
+<p>Soft, supple and durable like our Original Glovetanned leather, Glovetanned Pebble features an embossed pebble grain and a silky hand-feel.</p>
+</div>
+</details>
+<details>
+<summary>
+<h3 class="tabcare-heading" style="background: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/OHP-11.png?v=1784801169'); background-repeat: no-repeat; padding: 1rem; cursor: pointer; list-style: none;">Regenerative Leather</h3>
+</summary>
+<div>
+<p>We are proud to partner with the Leather Working Group and Savory Institute to bring regenerative leather into our collections that can help have a positive impact on the environment. Uniquely designed to maintain and rejuvenate grasslands and to increase biological diversity, soil health and productivity, our regenerative leather is soft and easygoing with a lightly pebbled grain.</p>
+</div>
+</details>
+<details>
+<summary>
+<h3 class="tabcare-heading" style="background: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/swatch3.jpg?v=1784800733'); background-repeat: no-repeat; padding: 1rem; cursor: pointer; list-style: none;">Smooth Calf</h3>
+</summary>
+<div>
+<p>Classic and smooth (like the name implies), smooth calf is a fine-grained, durable leather with a polished finish.</p>
+</div>
+</details>
+<details>
+<summary>
+<h3 class="tabcare-heading" style="background: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/swatch4.jpg?v=1784800733'); background-repeat: no-repeat; padding: 1rem; cursor: pointer; list-style: none;">Soft Grain</h3>
+</summary>
+<div>
+<p>Crafted of lightweight goatskin with a special grain, soft grain leather is silky soft with a beautiful drape.</p>
+</div>
+</details>
+<details>
+<summary>
+<h3 class="tabcare-heading" style="background: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/swatch5-1.jpg?v=1784800733'); background-repeat: no-repeat; padding: 1rem; cursor: pointer; list-style: none;">Crossgrain</h3>
+</summary>
+<div>
+<p>Inspired by the everyday hustle, crossgrain is lightweight and durable with a finely grained surface.</p>
+</div>
+</details>
+<details>
+<summary>
+<h3 class="tabcare-heading" style="background: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/swatch6.jpg?v=1784800732'); background-repeat: no-repeat; padding: 1rem; cursor: pointer; list-style: none;">Pebble</h3>
+</summary>
+<div>
+<p>Soft and easy going, pebble leather is recognizable by its special pebbled grain.</p>
+</div>
+</details>
+<details>
+<summary>
+<h3 class="tabcare-heading" style="background: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/swatch7.jpg?v=1784800733'); background-repeat: no-repeat; padding: 1rem; cursor: pointer; list-style: none;">Signature Pebble</h3>
+</summary>
+<div>
+<p>Our soft and easygoing pebble leather, embossed with our iconic pattern.</p>
+</div>
+</details>
+<details>
+<summary>
+<h3 class="tabcare-heading" style="background: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/swatch14.jpg?v=1784800733'); background-repeat: no-repeat; padding: 1rem; cursor: pointer; list-style: none;">Lambskin Nappa</h3>
+</summary>
+<div class="crafteds">
+<p>Crafted from fine-grained Italian lambskin, our nappa has a natural sheen and buttery handfeel. To keep it looking its best, avoid exposure to heat and moisture.</p>
+</div>
+</details>
+<details class="last_detail">
+<summary>
+<h3 class="tabcare-heading" style="background: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/NATURAL_CALF_LEATHER.jpg?v=1746626730'); background-repeat: no-repeat; padding: 1rem; cursor: pointer; list-style: none;">Natural Grain Leather</h3>
+</summary>
+<div class="crafteds">
+<p>Our Natural Grain Leather features a natural grain texture for that classic leathery feel, as well as semi-vegetable tanning a process that accentuates the unique charm and character of each cut, like variations in shade and color. Because of the nature of the material, it is also prone to abrasion.</p>
+</div>
+</details>
+<div class="material-margin-top mt-110" id="sport-calf">
+<h2 class="heading-v2">Sport Calf</h2>
+<p class="para-text mb-60">A cousin of our Glovetanned Leather, Sport Calf is a soft, durable leather with a “vintage” look. To care for it, clean with a damp cloth and moisturize with our <a href="/products/coach-moisturizer-coach-moisturizer-224">Coach Leather Moisturizer.</a></p>
+<div class="anacrodo">
+<div class="item" style="background: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/swatch8.jpg?v=1746626986'); border-radius: 0; border: none; background-repeat: no-repeat;">Sport Calf</div>
+</div>
+</div>
+<div class="material-margin-top mt-110 gap_detail">
+<h2 class="heading-v2" id="coach_fabric">Fabric and Woven Materials</h2>
+<p class="para-text mb-60">Bags and accessories crafted in canvas or fabric (including jacquard) can be cleaned with a damp or dry soft cloth.</p>
+<div class="Fabric_seCtion">
+<details>
+<summary>
+<h3 class="tabcare-heading" style="background: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/swatch9.jpg?v=1746705699'); background-repeat: no-repeat; padding: 1rem; cursor: pointer; list-style: none;">Signature Canvas</h3>
+</summary>
+<div class="crafteds">
+<p class="para-text">Sturdy and lightweight—and printed with our iconic pattern—Signature canvas is style for your everyday.</p>
+</div>
+</details>
+<details>
+<summary>
+<h3 class="tabcare-heading" style="background: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/swatch10.jpg?v=1746705699'); background-repeat: no-repeat; padding: 1rem; cursor: pointer; list-style: none;">Signature Jacquard</h3>
+</summary>
+<div class="crafteds">
+<p class="para-text">Crafted of fabric woven with our iconic pattern, Signature Jacquard was introduced in 2001 (and still going strong).</p>
+</div>
+</details>
+<details>
+<summary>
+<h3 class="tabcare-heading" style="background: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/swatch11.jpg?v=1746705699'); background-repeat: no-repeat; padding: 1rem; cursor: pointer; list-style: none;">Nylon</h3>
+</summary>
+<div class="crafteds">
+<p class="para-text">Lightweight and easy to clean, it doesn't get more practical than nylon.</p>
+</div>
+</details>
+<details>
+<summary>
+<h3 class="tabcare-heading" style="background: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/swatch12.jpg?v=1746705699'); background-repeat: no-repeat; padding: 1rem; cursor: pointer; list-style: none;">Straw</h3>
+</summary>
+<div class="crafteds">
+<p class="para-text">For that carefree summer feeling anywhere, straw is an all-natural and delicate material that should be cleaned and handled carefully.</p>
+</div>
+</details>
+<details>
+<summary>
+<h3 class="tabcare-heading" style="background: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/swatch13.jpg?v=1746705699'); background-repeat: no-repeat; padding: 1rem; cursor: pointer; list-style: none;">Denim</h3>
+</summary>
+<div class="crafteds">
+<p class="para-text">An enduring symbol of American cool, lightweight and carefree denim is an essential part of our Coach story. Note: colours may transfer to other items.</p>
+</div>
+</details>
+<details>
+<summary>
+<h3 class="tabcare-heading" style="background: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/0807canvas.jpg?v=1746705699'); background-repeat: no-repeat; padding: 1rem; cursor: pointer; list-style: none;">Canvas</h3>
+</summary>
+<div class="crafteds">
+<p class="para-text">Coach canvas is a durable and easygoing material crafted with the everyday in mind. Note: colour may fade naturally over time.</p>
+</div>
+</details>
+</div>
+</div>
+<div class="material-margin-top mt-110">
+<h2 class="heading-v2">Specialty Leathers</h2>
+<p class="para-text mb-60">The below leathers and materials can be cleaned with a dry cloth, but they also require care that's unique to them (don't we all?).</p>
+<div class="Fabric_seCtion">
+<details>
+<summary>
+<h3 class="tabcare-heading" style="background: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/swatch20.jpg?v=1746705699'); background-repeat: no-repeat; padding: 1rem; cursor: pointer; list-style: none;">Haircalf</h3>
+</summary>
+<div class="crafteds">
+<p class="para-text">This delicate material can also be cleaned professionally. Handle it with care and avoid exposing to moisture.</p>
+</div>
+</details>
+<details>
+<summary>
+<h3 class="tabcare-heading" style="background: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/swatch15.jpg?v=1746705699'); background-repeat: no-repeat; padding: 1rem; cursor: pointer; list-style: none;">Suede</h3>
+</summary>
+<div class="crafteds">
+<p class="para-text">Extra soft and luxurious, Coach suede is durable but should not be exposed to water.</p>
+</div>
+</details>
+<details>
+<summary>
+<h3 class="tabcare-heading" style="background: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/swatch16.jpg?v=1746705699'); background-repeat: no-repeat; padding: 1rem; cursor: pointer; list-style: none;">Exotics</h3>
+</summary>
+<div class="crafteds">
+<p class="para-text">These delicate leathers should not be exposed to water or moisture. When cleaning, wipe in the direction of the scales.</p>
+</div>
+</details>
+<details>
+<summary>
+<h3 class="tabcare-heading" style="background: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/swatch17.jpg?v=1746705699'); background-repeat: no-repeat; padding: 1rem; cursor: pointer; list-style: none;">Shearling</h3>
+</summary>
+<div class="crafteds">
+<p class="para-text">Shearling is a luxuriously soft material considered a symbol of American cool (and one of our house codes). Shearling can be cleaned professionally.</p>
+</div>
+</details>
+<details>
+<summary>
+<h3 class="tabcare-heading" style="background: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/swatch18.jpg?v=1746705699'); background-repeat: no-repeat; padding: 1rem; cursor: pointer; list-style: none;">Original Natural Leather</h3>
+</summary>
+<div class="crafteds">
+<p class="para-text">Vegetable-tanned and made with all-natural dyes and finishes, Original Natural Leather is made in partnership with a Leather Working Group Gold-Rated tannery (Learn more about what this means here.) Featuring natural marks and wrinkles, this leather will develop its own character over time. Do not expose to water, as colors may run. Do not leave in direct sunlight, as color fading may occur.</p>
+</div>
+</details>
+</div>
+</div>
+</div>
+<div class="product-repair-content-container" id="what_are_you_looking_for">
+<div class="">
+<div class="heading-v2">Still don’t see what you’re looking for?</div>
+<div class="toggle-text">Contact <a href="/pages/contact-us" class="link_underline">Coach Customer Care</a> or visit a store and we'll recommend the right care for your bag. <br role="presentation"><br role="presentation">For frequently asked Coach product care questions, check out our YouTube series with our leather expert Debi the Restorer: <br role="presentation"><br role="presentation"><a href="https://www.youtube.com/watch?v=21QSjbjOtMI" class="link_underline" aria-describedby="audioeye_new_window_message" target="_blank">How to Remove Stains From Your Coach Bag</a> <br role="presentation"><br role="presentation"><a href="https://www.youtube.com/watch?v=tCUSG5-e27Y" class="link_underline" aria-describedby="audioeye_new_window_message" target="_blank">How to Store Your Coach Bag</a> <br role="presentation"><br role="presentation"><a href="https://www.youtube.com/watch?v=UcwxzsI4y58" class="link_underline" aria-describedby="audioeye_new_window_message" target="_blank">How to Clean and Replace Your Coach Hardware</a>
+</div>
+</div>
+</div>
+<div class="inner-accodian-sec">
+<h2 id="more-product" class="heading-v2 mb-3">More Product TLC (Including keeping sneakers box-fresh✨)</h2>
+<details class="ProductTLC">
+<summary>Ready-to-wear and soft accessories<span class="toggle-icon"></span></summary>
+<p class="para-text">Each Coach ready-to-wear piece and soft accessory is unique. To learn more about the care of your garment, read the instructions on its care label (sewn to the product). Still have questions? Contact <a class="link_underline" href="/pages/contact-us">Coach Customer Care</a>.</p>
+</details>
+<details class="ProductTLC" open="">
+<summary>Sneakers and shoes<span class="toggle-icon"></span></summary>
+<h5 class="title-Medium">Leather (Sneakers and Dress Shoes)</h5>
+<p class="para-text">Leather dress shoes and sneakers can be cleaned and conditioned with <a href="/products/coach-leather-cleaner-223">Coach Leather Cleaner</a><a class="link_underline" href="/products/223"></a> and <a class="link_underline" href="/products/224">Coach Leather Moisturizer</a>. You can also call to make an appointment at a Coach Retail store, and we'll professionally clean and condition your sneakers for free. (Note: our sneaker-cleaning services in stores are currently on pause, but we look forward to offering them again when it is safe to do so).</p>
+<br role="presentation">
+<h5 class="title-Medium">Suede</h5>
+<p class="para-text">Clean with a suede eraser and brush. Use the eraser to gently rub away spots, then use the brush to remove surface dirt and scuff marks. Brush all over to revive the nap (the soft fibers that give suede its velvety texture).</p>
+<br role="presentation">
+<h5 class="title-Medium">Coated Canvas and Fabric/Jacquard</h5>
+<p class="para-text">Clean with a damp cloth or a soft, dry cloth only.</p>
+<br role="presentation">
+<h5 class="title-Medium">Metallic Leather</h5>
+<p class="para-text">Wipe with a damp cloth. Rub gently to avoid scuffing the metallic finish.</p>
+</details>
+<details class="ProductTLC" open="">
+<summary>Watches<span class="toggle-icon"></span></summary>
+<p class="para-text">Clean and condition leather watchbands with <a href="/products/coach-leather-cleaner-223">Coach Leather Cleaner</a> and <a class="link_underline" href="/products/224">Coach Leather Moisturizer</a>. <br role="presentation">Clean ceramic, rubber and metal watchbands with a soft, damp cloth and a touch of non-moisturized liquid soap if needed. Remove the watchband from the case beforehand. Do not soak the watchband in water (the pins will rust!).</p>
+</details>
+<details class="ProductTLC">
+<summary>Jewelry<span class="toggle-icon"></span></summary>
+<p class="para-text">We want your Coach jewellery to shine as brightly as you do, so here are couple care tips to keep it looking its best. We recommend removing your jewellery before swimming, bathing or exercising, and limiting exposure to abrasive household cleaners and cosmetic products. Avoid extreme heat and remember to store your pieces in our cotton pouch to prevent tarnishing (our jewellery is protected with anti-tarnish solution but this will help keep it looking fresh over time).</p>
+<h3>14K Gold Jewellery</h3>
+<p class="para-text">Our 14k gold jewellery is crafted to last a lifetime, but a little extra love never hurts! Our gold standard? Keep it shining with a gentle hand soap lather and rinse. Jewellery dips and polishes can contain harsh ingredients so we like to keep it simple—hand-drying with a clean, soft cloth works wonders.</p>
+<h3>Sterling Silver Jewellery</h3>
+<p class="para-text">Your Coach silver wants self-care, too, and a charming sterling piece deserves some special TLC. To give it that award-winning gleam, gently clean with our polishing cloth, rubbing in one direction. We do not recommend using harsh products or fabrics like jewellery cleaner, tissue paper or paper towels.</p>
+</details>
+<details class="ProductTLC">
+<summary>Eyewear<span class="toggle-icon"></span></summary>
+<p class="para-text">Clean Coach eyewear with gentle non-moisturized liquid soap and warm water. Dry with a soft cloth. Avoid using solvents, alcohol or abrasive cloths (they can damage the finish on the lenses).</p>
+</details>
+</div>
+<!-- Explore More Section -->
+<div class="customer-detail">
+<h2 class="explore-more-font text-center fw-bolder">Explore More</h2>
+<div class="explore-more-container home-explore">
+<div class="explore-img-container"><a href="/pages/product-repair" class="helvetica-link"><img src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/care-explore2.jpg?v=1746700894" class="w-100">
+<p class="text-center helvetica-link text-uppercase">Product Repairs</p>
+</a></div>
+<div class="explore-img-container"><a href="/pages/coach-create" class="helvetica-link"><img src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/care-explore3.jpg?v=1746701198" class="w-100">
+<p class="text-center helvetica-link text-uppercase">COACH CREATE</p>
+</a></div>
+<div class="explore-img-container"><a href="/pages/coach-reloved" class="helvetica-link"><img src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/explore4.jpg?v=1746700895" class="w-100">
+<p class="text-center helvetica-link text-uppercase">COACH (RE)LOVED</p>
+</a></div>
+</div>
+</div>
+</div>
+
+
+{% schema %}
+{
+  "name": "product care",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+    "presets": [ { "name": "product care"} ]
+
+}
+{% endschema %}

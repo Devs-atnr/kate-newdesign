@@ -1,0 +1,195 @@
+{% liquid
+  assign is_arabic = false
+  if request.locale.iso_code == 'ar'
+    assign is_arabic = true
+  endif
+
+  assign matched_map_url = blank
+  assign matched_contact = blank
+  assign current_page_handle = page.handle | handleize
+  assign page_title_handle = page.title | handleize
+
+  for block in section.blocks
+    assign block_name_handle = block.settings.store_name | handleize
+    assign linked_page = block.settings.store_page
+    assign store_matches = false
+
+    if linked_page != blank and linked_page.id == page.id
+      assign store_matches = true
+    elsif block_name_handle == current_page_handle or block_name_handle == page_title_handle
+      assign store_matches = true
+    endif
+
+    if store_matches
+      assign matched_map_url = block.settings.map_url
+      assign matched_contact = block.settings.contact
+      break
+    endif
+  endfor
+
+  assign english_intro = 'Coach is a global fashion house founded in New York in 1941, celebrated for its legacy of leather craftsmanship, modern design, and distinctive American style. From iconic handbags to men’s wallets and women’s footwear, Coach continues to blend timeless quality with contemporary vision under the creative direction of Stuart Vevers.'
+  assign title_prefix = section.settings.title_prefix | default: 'About Coach —'
+  assign intro_text = section.settings.intro_text | default: english_intro
+  assign contact_before = section.settings.contact_before | default: 'For inquiries, feel free to contact us at'
+  assign contact_after = section.settings.contact_after | default: 'We look forward to connecting with you.'
+
+  if is_arabic
+    if title_prefix == 'About Coach —'
+      assign title_prefix = 'عن كوتش —'
+    endif
+    if intro_text == english_intro
+      assign intro_text = 'كوتش هي دار أزياء عالمية تأسست في نيويورك عام 1941، وتشتهر بإرثها العريق في صناعة المنتجات الجلدية والتصميم العصري والأسلوب الأمريكي المميز. من حقائب اليد الأيقونية إلى محافظ الرجال وأحذية النساء، تواصل كوتش الجمع بين الجودة الخالدة والرؤية المعاصرة تحت الإدارة الإبداعية لستيوارت فيفرز.'
+    endif
+    if contact_before == 'For inquiries, feel free to contact us at'
+      assign contact_before = 'للاستفسارات، يُرجى التواصل معنا على الرقم'
+    endif
+    if contact_after == 'We look forward to connecting with you.'
+      assign contact_after = 'نتطلع إلى التواصل معك.'
+    endif
+  endif
+
+  assign phone_href = matched_contact | remove: ' ' | remove: '-' | remove: '(' | remove: ')'
+%}
+
+<div class="store-details-overview-section page-width"
+  {% if is_arabic %}dir="rtl" lang="ar"{% else %}dir="ltr"{% endif %}>
+
+  {% if matched_map_url != blank %}
+    <div class="store-map">
+      <iframe
+        src="{{ matched_map_url | escape }}"
+        title="{% if is_arabic %}موقع {{ page.title | escape }} على الخريطة{% else %}Map of {{ page.title | escape }}{% endif %}"
+        width="100%"
+        height="280"
+        style="border:0;"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  {% endif %}
+
+  {% if section.settings.show_title %}
+    <h2 class="About-title">{{ title_prefix | escape }} {{ page.title | escape }}</h2>
+  {% endif %}
+
+  <div class="store-overview-content">
+    {% if intro_text != blank %}
+      <p class="trim_Set_Start">{{ intro_text | escape | newline_to_br }}</p>
+    {% endif %}
+
+    {% if matched_contact != blank %}
+      <p class="trim_Set">
+        {{ contact_before | escape }}
+        <a href="tel:{{ phone_href | escape }}" class="contact-phone" dir="ltr"><bdi>{{ matched_contact | escape }}</bdi></a>{% if is_arabic %}،{% else %}.{% endif %}
+        {{ contact_after | escape }}
+      </p>
+    {% else %}
+      <p class="trim_Set">{{ contact_after | escape }}</p>
+    {% endif %}
+  </div>
+</div>
+
+{% style %}
+  #shopify-section-{{ section.id }} p.trim_Set_Start {
+    margin-bottom: 0;
+  }
+  #shopify-section-{{ section.id }} p.trim_Set {
+    margin: 0;
+  }
+  #shopify-section-{{ section.id }} .store-details-overview-section {
+    text-align: center;
+  }
+  #shopify-section-{{ section.id }} h2.About-title {
+    font-family: 'BemboMTPro-Regular';
+    font-size: 1.8rem;
+    margin-top: 20px;
+  }
+  #shopify-section-{{ section.id }} .store-overview-content {
+    width: 99%;
+    margin: 0 auto;
+  }
+  #shopify-section-{{ section.id }} .store-overview-content p {
+    color: #000;
+    font-size: 1.6rem;
+  }
+  #shopify-section-{{ section.id }} .store-map {
+    margin-bottom: 20px;
+  }
+  #shopify-section-{{ section.id }} .store-overview-content .contact-phone {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Store Details Overview",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "Show store title",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "title_prefix",
+      "label": "Title prefix (translatable)",
+      "default": "About Coach —"
+    },
+    {
+      "type": "textarea",
+      "id": "intro_text",
+      "label": "About paragraph (translatable)",
+      "default": "Coach is a global fashion house founded in New York in 1941, celebrated for its legacy of leather craftsmanship, modern design, and distinctive American style. From iconic handbags to men’s wallets and women’s footwear, Coach continues to blend timeless quality with contemporary vision under the creative direction of Stuart Vevers."
+    },
+    {
+      "type": "text",
+      "id": "contact_before",
+      "label": "Text before phone (translatable)",
+      "default": "For inquiries, feel free to contact us at"
+    },
+    {
+      "type": "text",
+      "id": "contact_after",
+      "label": "Text after phone (translatable)",
+      "default": "We look forward to connecting with you."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "store",
+      "name": "Store",
+      "settings": [
+        {
+          "type": "page",
+          "id": "store_page",
+          "label": "Store page (English and Arabic)"
+        },
+        {
+          "type": "text",
+          "id": "store_name",
+          "label": "Store Name (fallback match)"
+        },
+        {
+          "type": "text",
+          "id": "contact",
+          "label": "Contact Number"
+        },
+        {
+          "type": "text",
+          "id": "map_url",
+          "label": "Map URL (Google Maps embed link)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Store Details Overview"
+    }
+  ]
+}
+{% endschema %}

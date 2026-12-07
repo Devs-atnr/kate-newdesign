@@ -1,0 +1,216 @@
+{% comment %}
+  Renders product variant-picker
+
+  Accepts:
+  - product: {Object} product object.
+  - block: {Object} passing the block information.
+  - product_form_id: {String} Id of the product form to which the variant picker is associated.
+
+  Usage:
+  {% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id %}
+{% endcomment %}
+
+{%- unless product.has_only_default_variant -%}
+  {%- liquid
+    assign footwear_chart = blank
+    assign product_type_down = product.type | strip | downcase
+    if product_type_down == 'footwear'
+      for tag in product.tags
+        assign tag_down = tag | strip | downcase
+        if tag_down == 'women'
+          assign footwear_chart = 'women'
+          break
+        elsif tag_down == 'men'
+          assign footwear_chart = 'men'
+          break
+        endif
+      endfor
+    endif
+  -%}
+
+  {%- if footwear_chart != blank -%}
+    {{ 'custom-size-chart.css' | asset_url | stylesheet_tag }}
+  {%- endif -%}
+
+  <variant-selects
+    id="variant-selects-{{ section.id }}"
+    class="variant_pdp{% if footwear_chart != blank %} coach-custom-size-chart-active{% endif %}"
+    data-section="{{ section.id }}"
+    {{ block.shopify_attributes }}
+  >
+    {%- for option in product.options_with_values -%}
+      {%- liquid
+        assign option_handle = option.name | strip | handleize
+        assign swatch_count = option.values | map: 'swatch' | compact | size
+        assign picker_type = block.settings.picker_type
+
+        assign translated_option_name = option.name
+        if option_handle == 'color' or option_handle == 'colour' or option_handle == 'اللون' or option_handle == 'arabic-2'
+          assign translated_option_name = 'products.color' | t
+        elsif option_handle == 'size'
+          assign translated_option_name = 'products.size' | t
+        elsif option_handle == 'material'
+          assign translated_option_name = 'products.material' | t
+        endif
+
+        assign is_size_option = false
+        if option_handle == 'size' or option_handle contains 'size' or option.name contains 'Size' or option.name contains 'مقاس'
+          assign is_size_option = true
+        endif
+
+        if swatch_count > 0 and block.settings.swatch_shape != 'none'
+          if block.settings.picker_type == 'dropdown'
+            assign picker_type = 'swatch_dropdown'
+          else
+            assign picker_type = 'swatch'
+          endif
+        endif
+
+        assign useColor = false
+
+        comment
+          Strongest fallback:
+          If your color option is always the 2nd option, this guarantees Arabic/English both work.
+        endcomment
+        if option.position == 2
+          assign useColor = true
+        endif
+
+        comment
+          Extra safety: also match setting-based names and translated handles.
+        endcomment
+        assign optionNames = settings.optionName | downcase | replace: ', ', ',' | split: ','
+        for optionColor in optionNames
+          assign optionColorClean = optionColor | strip | handleize
+          if optionColorClean == option_handle
+            assign useColor = true
+            break
+          endif
+        endfor
+
+        if option_handle == 'color' or option_handle == 'colour' or option_handle == 'اللون' or option_handle == 'arabic-2'
+          assign useColor = true
+        endif
+      -%}
+
+      {%- if option.values.size <= 1 and useColor == false -%}
+        {%- continue -%}
+      {%- endif -%}
+
+      {%- if picker_type == 'swatch' -%}
+        <fieldset class="js product-form__input product-form__input--swatch firster">
+          <legend class="form__label{% if footwear_chart != blank and is_size_option %} coach-size-chart-label{% endif %}">
+            <span>
+              {{ translated_option_name }}:
+              <span data-selected-value>
+                {{- option.selected_value -}}
+              </span>
+            </span>
+            {%- if footwear_chart != blank and is_size_option -%}
+              {% render 'custom-size-chart', chart_type: footwear_chart, trigger_only: true %}
+            {%- endif -%}
+          </legend>
+
+          {% render 'product-variant-options',
+            product: product,
+            option: option,
+            block: block,
+            picker_type: picker_type
+          %}
+        </fieldset>
+
+      {%- elsif picker_type == 'button' -%}
+        <fieldset class="js product-form__input product-form__input--pill add-new seconer">
+          <legend class="form__label{% if footwear_chart != blank and is_size_option %} coach-size-chart-label{% endif %}">
+            <span>{{ translated_option_name }}</span>
+            {%- if footwear_chart != blank and is_size_option -%}
+              {% render 'custom-size-chart', chart_type: footwear_chart, trigger_only: true %}
+            {%- endif -%}
+          </legend>
+
+          {% render 'product-variant-options',
+            product: product,
+            option: option,
+            block: block,
+            picker_type: picker_type
+          %}
+        </fieldset>
+
+        <fieldset class="js product-form__input product-form__input--pill noiner thirer">
+          {%- if useColor -%}
+            <legend class="form__label sadaqa hide-on-mob">
+              <span class="hide-on-mob">{{ translated_option_name }}</span>
+              <span id="selected-{{ option.name | handleize }}">
+                {{ option.selected_value | split: '|' | last | strip }}
+              </span>
+            </legend>
+
+            {% render 'color-option',
+              product: product,
+              option: option,
+              block: block
+            %}
+          {%- else -%}
+            <legend class="form__label{% if footwear_chart != blank and is_size_option %} coach-size-chart-label{% endif %}">
+              <span>{{ translated_option_name }}</span>
+              {%- if footwear_chart != blank and is_size_option -%}
+                {% render 'custom-size-chart', chart_type: footwear_chart, trigger_only: true %}
+              {%- endif -%}
+            </legend>
+
+            {% render 'product-variant-options',
+              product: product,
+              option: option,
+              block: block,
+              picker_type: picker_type
+            %}
+          {%- endif -%}
+        </fieldset>
+
+      {%- else -%}
+        <div class="product-form__input product-form__input--dropdown">
+          <label class="form__label{% if footwear_chart != blank and is_size_option %} coach-size-chart-label{% endif %}" for="Option-{{ section.id }}-{{ forloop.index0 }}">
+            <span>{{ translated_option_name }}</span>
+            {%- if footwear_chart != blank and is_size_option -%}
+              {% render 'custom-size-chart', chart_type: footwear_chart, trigger_only: true %}
+            {%- endif -%}
+          </label>
+
+          <div class="select">
+            {%- if picker_type == 'swatch_dropdown' -%}
+              <span data-selected-value class="dropdown-swatch">
+                {% render 'swatch', swatch: option.selected_value.swatch, shape: block.settings.swatch_shape %}
+              </span>
+            {%- endif -%}
+
+            <select
+              id="Option-{{ section.id }}-{{ forloop.index0 }}"
+              class="select__select"
+              name="options[{{ option.name | escape }}]"
+              form="{{ product_form_id }}"
+            >
+              {% render 'product-variant-options',
+                product: product,
+                option: option,
+                block: block,
+                picker_type: picker_type
+              %}
+            </select>
+
+            <span class="svg-wrapper">
+              {{- 'icon-caret.svg' | inline_asset_content -}}
+            </span>
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+
+    <script type="application/json" data-selected-variant>
+      {{ product.selected_or_first_available_variant | json }}
+    </script>
+  </variant-selects>
+
+  {%- if footwear_chart != blank -%}
+    {% render 'custom-size-chart', chart_type: footwear_chart, modal_only: true %}
+  {%- endif -%}
+{%- endunless -%}

@@ -1,0 +1,355 @@
+{%- style -%}
+section#shopify-section-template--19397222826204__coach_services_Kkh9Ln {
+  background: #ebebeb;
+}
+
+a.coach-service__link {
+  font-family: HelveticaNeueLTPro-BdEx;
+    border-bottom: 1px solid;
+    line-height: 25px;
+}
+
+.coach-service__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.coach-service__icon img {
+  max-width: 100%;
+  height: auto;
+}
+
+.coach-services {
+  padding: 50px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.coach-services__title {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 32px;
+  font-family: 'HelveticaNeueLTPro-BdEx';
+}
+
+/* Desktop Grid */
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.grid-3-centered {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  justify-content: center;
+  margin: 0px 10%;
+}
+
+.coach-service {
+  padding: 25px;
+  text-align: center;
+}
+
+.coach-service__title {
+  font-size: 16px;
+  margin-bottom: 0;
+  font-weight: bold;
+  font-family: HelveticaNeueLTPro-BdEx;
+}
+
+.coach-service__description {
+  font-family: 'GaramondMTPro';
+  font-size: 14px;
+  color: #000;
+  line-height: 20px;
+}
+
+.coach-service__link {
+  display: inline-block;
+  text-decoration: underline;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.custom-section {
+  background-color: #ebebeb;
+}
+
+/* Mobile Accordion */
+@media screen and (max-width: 989px) {
+  .coach-service__icon {
+    flex-direction: unset;
+    gap: 10px;
+  }
+  .grid-3-centered {
+  margin: 0px !important;
+}
+
+  .coach-service__icon img {
+    width: 40px;
+    height: auto;
+  }
+
+  .coach-services__title {
+    text-align: left;
+    font-size: 20px;
+    margin-bottom: 30px;
+  }
+
+  .grid-4, .grid-3-centered {
+    display: block;
+  }
+
+  .coach-service {
+    text-align: left;
+    padding: 16px 0px;
+    margin-bottom: 10px;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+  }
+
+  .coach-service.active {
+    display: flex;
+    justify-content: flex-start;
+    flex-direction: column;
+    align-content: flex-start;
+    align-items: flex-start;
+  }
+
+  .coach-service__content {
+    display: none;
+    padding-top: 10px;
+  }
+
+  .coach-service.active .coach-service__content {
+    display: block;
+  }
+
+  .coach-service__title {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-right: 10px;
+  }
+
+  .coach-service__title:after {
+    content: '';
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background-image: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/down.png?v=1750859900');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .coach-service.active .coach-service__title:after {
+    background-image: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/up.png?v=1750859900');
+    top: 0;
+    transform: translateY(130%);
+  }
+}
+{%- endstyle -%}
+
+{% if request.locale.iso_code == 'ar' %}
+  <style>
+    .coach-service__description,
+    .coach-service__description * {
+      font-family: 'Noto Kufi Arabic', sans-serif !important;
+      letter-spacing: 0;
+    }
+    @media screen and (max-width: 989px) {
+    .coach-service__title:after {
+        content: '';
+        position: absolute;
+        left: 15px !important;
+      right: unset;
+    }
+          .coach-services__title {
+        text-align: right;
+        font-size: 20px;
+        margin-bottom: 30px;
+    }
+    .coach-service__title {
+      font-size: 13px;
+      line-height: 1.35;
+    }
+      .coach-service__content {
+    text-align: right;
+}
+}
+    </style>
+{% else %}
+{% endif %}
+
+<div class="coach-services page-width">
+  <h2 class="coach-services__title">{{ section.settings.title }}</h2>
+
+  <!-- First Row -->
+  <div class="coach-services__grid-row grid-4">
+    {% for block in section.blocks limit:4 %}
+      <div class="coach-service" {{ block.shopify_attributes }}>
+        {% if block.settings.icon != blank %}
+          <div class="coach-service__icon">
+            <img src="{{ block.settings.icon | image_url: width: 80 }}" alt="{{ block.settings.title }}" loading="lazy">
+            <h3 class="coach-service__title">{{ block.settings.title }}</h3>
+          </div>
+        {% endif %}
+
+        <div class="coach-service__content">
+          <p class="coach-service__description">{{ block.settings.description }}</p>
+          {% if block.settings.link_text != blank and block.settings.link_url != blank %}
+            {%- capture service_href -%}{% render 'localized-url', url: block.settings.link_url %}{%- endcapture -%}
+            <a href="{{ service_href | strip }}" class="coach-service__link">{{ block.settings.link_text }}</a>
+          {% endif %}
+          {% if block.settings.link_text_two != blank and block.settings.link_urltwo != blank %}
+            {%- capture service_href_two -%}{% render 'localized-url', url: block.settings.link_urltwo %}{%- endcapture -%}
+            <a href="{{ service_href_two | strip }}" class="coach-service__link">{{ block.settings.link_text_two }}</a>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- Second Row -->
+  <div class="coach-services__grid-row grid-4">
+    {% for block in section.blocks offset:4 %}
+      <div class="coach-service" {{ block.shopify_attributes }}>
+        {% if block.settings.icon != blank %}
+          <div class="coach-service__icon">
+            <img src="{{ block.settings.icon | image_url: width: 80 }}" alt="{{ block.settings.title }}" loading="lazy">
+            <h3 class="coach-service__title">{{ block.settings.title }}</h3>
+          </div>
+        {% endif %}
+
+        <div class="coach-service__content">
+          <p class="coach-service__description">{{ block.settings.description }}</p>
+          {% if block.settings.link_text != blank and block.settings.link_url != blank %}
+            {%- capture service_href -%}{% render 'localized-url', url: block.settings.link_url %}{%- endcapture -%}
+            <a href="{{ service_href | strip }}" class="coach-service__link">{{ block.settings.link_text }}</a>
+          {% endif %}
+          {% if block.settings.link_text_two != blank and block.settings.link_urltwo != blank %}
+            {%- capture service_href_two -%}{% render 'localized-url', url: block.settings.link_urltwo %}{%- endcapture -%}
+            <a href="{{ service_href_two | strip }}" class="coach-service__link">{{ block.settings.link_text_two }}</a>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    if (window.innerWidth <= 989) {
+      const services = document.querySelectorAll('.coach-service');
+
+      services.forEach(service => {
+        service.addEventListener('click', function() {
+          services.forEach(s => {
+            if (s !== service) s.classList.remove('active');
+          });
+          this.classList.toggle('active');
+        });
+      });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Coach Services Accordion",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Coach at your service."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "service",
+      "name": "Service",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Service Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Service description goes here."
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Link Text",
+          "default": "Learn More"
+        },
+        {
+          "type": "text",
+          "id": "link_text_two",
+          "label": "Link Text Two",
+          "default": "Learn More"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL"
+        },
+        {
+          "type": "url",
+          "id": "link_urltwo",
+          "label": "Link URL TWO"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Coach Services Accordion",
+      "blocks": [
+        {
+          "type": "service"
+        },
+        {
+          "type": "service"
+        },
+        {
+          "type": "service"
+        },
+        {
+          "type": "service"
+        },
+        {
+          "type": "service"
+        },
+        {
+          "type": "service"
+        },
+        {
+          "type": "service"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

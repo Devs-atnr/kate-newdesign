@@ -1,0 +1,1717 @@
+/* Walaa 10-30-2025 */
+.customizer-total button.menu-button {
+    font-size: 12px;
+    font-family: 'Helvetica-Regular';
+}
+.embellishment-text {
+    font-size: 16px;
+}
+.menu-button.checked::before {
+  content: ""; /* required to make ::before/::after visible */
+  display: inline-block; /* allow dimensions */
+  width: 24px; /* adjust as needed */
+  height: 24px;
+  margin-right: 8px; /* space between image and text */
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAAAeFBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVyEiIAAAAJ3RSTlMA+g+l7bpKIxxaBPK83gj2qnp0MZ6ITikTdTrFk2qR22vks2PPmQ2QHth3AAABp0lEQVRIx52W7ZpDMBCFJ5KwiNL6KC36tbvn/u9wn9rqQ0KK83teJpOTmSFTjt/KSDAmItn6Dn3UVyMZBmKy+bID2TNKVa5XBkHpuZV68tk85OQxWOI74ywThjifya8QAPfIkMcBUUwRe0ClNKlUAXvStePAgWZ1APhOI84IXbLIDXEeMxzRkaw6RuDjc4Q6YTLh8DwF4NJHuUDxrr0YntxWA9HfTw5Ji6SQv1wSI12GpIj/vZOB00JxZN1PwLyliMfw/M0VCS1WgoaIJHx72GPgfR+SyGHMsRJ7XHqnvKJ9qA8EHqM6+1TbrzEHG+VdoSZp9UoLVmiukRTBUuIfxNoHPUQkUM4BQWYQVEIQQzB6a8npTSQIT8ZnwHTk8A4L7hrRI3piAX8F7u4QnVvNxLrjm8xOTRLk4dIV2WR+z7j1T9soco2KTOYbt+naV2g7w5gMIpPoDTNtS36Z7txd9Iz5x9ermZ+alU9sw0Ne3y62NiXKoRa3vg0Ndn0bXz8s1o+kDYNvy3g1e5y0DfH1q8KmhWT72mNCV325ulqBPpe6X+HqqRXuD0ubKvTSs9BvAAAAAElFTkSuQmCC");
+  background-size: contain;
+  background-repeat: no-repeat;
+  vertical-align: middle;
+}
+.menu-button::before {
+  content: ""; /* required to make ::before/::after visible */
+  display: inline-block; /* allow dimensions */
+  width: 24px; /* adjust as needed */
+  height: 24px;
+  margin-right: 8px; /* space between image and text */
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyBAMAAADsEZWCAAAAHlBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC3KG9qAAAACnRSTlMAJgUMHRkSFQgiIvdWhAAAAQJJREFUOMt1lD1uwkAQhZ8McdI+7A2hW4jS40hJjZskZZxcwAgOABIHAImGko7jwgpssJn3qtF82p3ZnR/Uel3tOfh+R1vRnGd9+RYomM5GGH3mdL4Blvz3Z+uD/VuU8a+235hcQcwfXLVlWdvFM241dZXV5bhBOpxURw5oaueqKOsWebpEypIWqFwRyzsS0wN4THGvfAFg+GKQTS9k9muQBxfCeIMEb+xgqSjRTUySTTDsWeDkDtBQuGpZmiTuIx+bpJNi700SDUBBCMIWNdG36Qx01vql+nf0j+oq6MrpausO0V2lO1F3r+54PSV6svQ06gnWU683hd4ueiPpLaY33xER0SrnE1hdogAAAABJRU5ErkJggg==");
+  background-size: contain;
+  background-repeat: no-repeat;
+  vertical-align: middle;
+}
+
+button.rose-button {
+    height: 160px;
+    width: 50% !important;
+}
+
+button.souvenirs-button{
+    height: 160px;
+    width: 50% !important;
+}
+
+button.rose-button {
+  background-image: url("https://cdn.shopify.com/s/files/1/0360/3746/0012/files/y635J4EF0C185MCZHN.png?v=1761751385") !important;
+  /* background-size: cover  !important;         */
+  background-position: center  !important;   
+  background-repeat: no-repeat  !important;
+  background-size: 50% !important;
+        display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+button.souvenirs-button {
+  background-image: url("https://cdn.shopify.com/s/files/1/0360/3746/0012/files/y5C5I244D2111a0LaI.png?v=1761751385") !important;
+  /* background-size: cover  !important;         */
+  background-position: center  !important;   
+  background-repeat: no-repeat  !important;
+  background-size: 50% !important;
+      display: flex;
+    align-items: flex-end;
+    justify-content: center; 
+}
+
+.style-tile {
+    flex-direction: column-reverse;
+}
+
+button.customize_button_option{
+    width: 90%;
+    margin: 0 0 10px auto;
+    /* display: block; */
+    font-family: HelveticaLTW05-Roman;
+    padding: 16px;
+    letter-spacing: 1.25px;
+    text-transform: uppercase;
+        background: #fff;
+    border: 1px solid #222;
+}
+
+
+b.customizer-total-price {
+    display: none;
+}
+.customizer-text.hide {
+    display: none;
+}
+
+button.customizer-total-price-done {
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+}
+
+span.customizer-total-price-value {
+    padding-left: 5px;
+    color: #818181;
+}
+
+.customizer-total-price-currancy{
+   color: #818181;
+}
+
+h2.customizer-text{
+
+    font-size: 16px !important;
+    font-family: 'Helvetica-Regular' !important;
+}
+
+/* =========================================================
+   COACH.COM EXACT "EMBELLISH IT" PANEL – 1:1 CLONE
+   ========================================================= */
+/* === EMBELLISH IT SECTION === */
+.embellish-grid {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.embellish-card {
+  width: 11vw;
+  height: 180px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 1780px) {
+  .embellish-card {
+width: 9vw;
+    height: 150px;
+  }
+}
+.embellish-card:hover {
+  border-color: #000;
+  transform: translateY(-3px);
+}
+
+/* --- Image --- */
+.embellish-card img {
+  width: 90px;
+  height: 8vh;
+  object-fit: contain;
+  margin: 30px auto 12px;
+  display: block;
+  transition: opacity 0.5s ease;
+}
+
+.embellish-card:hover img {
+  opacity: 0; /* hides image smoothly */
+}
+
+/* --- Text Block --- */
+.embellish-text {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  transition: all 0.5s ease;
+  padding: 10px 0;
+  opacity: 1;
+  transform: translateY(75%);
+
+}
+.souviner-group-title{
+      position: relative !important;
+      margin: 0;
+}
+
+.embellish-card:hover .embellish-text {
+  bottom: 50%;
+  transform: translateY(50%);
+  opacity: 1;
+}
+
+/* --- Text Styles --- */
+.embellish-name {
+  font-family: BemboBuiltin !important;  
+  font-size: 16px;
+  color: #111;
+  margin: 0 0 4px 0;
+}
+
+.embellish-desc {
+  font-family: BemboBuiltin !important;  
+  font-size: 16px;
+  color: #444;
+  margin: 0;
+  margin-top: 10px;
+  line-height: 1.3;
+}
+
+
+/* === COACH-LIKE ROSE STYLE GRID === */
+.rose-style-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
+    justify-items: center;
+    margin: 0;
+}
+
+.rose-style-card {
+  width: 100%;
+  height: 180px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  text-align: center;
+  cursor: pointer;
+  padding: 12px 8px;
+  transition: all 0.25s ease;
+  font-family: "Times New Roman", serif;
+}
+
+.rose-style-card:hover {
+  border-color: #000;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.rose-style-card img {
+     width: 95px;
+    height: 90px;
+    object-fit: contain;
+    display: block;
+    margin: 10px auto 6px;
+}
+.rose-style-title {
+    font-size: 16px;
+    font-weight: 400;
+    color: #000;
+    margin: 0;
+    font-family: Noto Kufi Arabic !important;
+}
+
+.rose-style-sub {
+  font-size: 16px;
+  color: #555;
+  margin: 2px 0 0 0;
+  font-family: Noto Kufi Arabic !important;
+}
+
+.rose-style-note {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #666;
+  text-align: center;
+}
+
+.title{
+  font-weight: 300;
+    font-size: 16px;
+    font-family: Noto Kufi Arabic !important;
+}
+.title-monogram{
+  font-weight: 300;
+    font-size: 16px;
+    font-family: Noto Kufi Arabic !important;
+    margin: 20px;
+}
+.title-1 {
+    font-family: 'HelveticaLTW05-Roman';
+    font-size: 12px;
+        margin-bottom: 40px;
+
+}
+.title-container {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+        align-items: center;
+}
+.customizer-price {
+    display: flex;
+    font-family: Noto Kufi Arabic !important;
+    justify-content: center;
+    align-items: center;
+}
+
+.remove-embellishments-btn {
+    margin-top: 16px;
+    width: 100%;
+    height: 60px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: #fff;
+    font-weight: 200;
+    cursor: pointer;
+    transition: background .3s 
+ease;
+    font-family: sans-serif;
+    font-size: 13px;
+    margin-bottom: 100px;
+}
+
+
+/* .char-boxes {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+} */
+
+/* Walaa Edit 11-2-2025 */
+
+/* .char-box {
+  width: 100%;
+  height: 60px;
+  border: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.char-box.active {
+  border-color: black;
+  background: #f3f3f3;
+}
+.keyboard-section {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.keyboard-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+} */
+/* Commented by walaa 11-2-2025 */
+/* .keyboard-tabs button.active {
+  background: black;
+  color: white;
+} */
+ /* .keyboard-tabs button.active {
+    color: #000000;
+    border-bottom: 1px solid #000000 !important;
+}
+ .keyboard-tabs button {
+    border:none;
+}
+.key {
+  margin: 3px;
+  padding: 10px;
+  min-width: 40px;
+  font-size: 16px;
+  cursor: pointer;
+} */
+
+
+.char-boxes {
+  display: flex;
+  gap: 10px;
+  margin: 20px 25px;
+}
+.char-box {
+    height: 60px;
+    border: 1px solid #333;
+    display: flex
+;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all .2s 
+ease;
+    flex: 4;
+}
+.char-box.active {
+  border-color: black;
+}
+.keyboard-wrapper.hidden {
+  display: none;
+}
+.keyboard-section,
+.keyboard-wrapper {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  /* align-items: center; */
+}
+.keyboard-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.keyboard-tabs button.active {
+    border-bottom: 1px solid #000;
+}
+.key {
+  margin: 3px;
+  padding: 20px;
+  min-width: 40px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.key.delete {
+background: #f0f0f0;
+    border-radius: 6px;
+    width: 95%;
+    padding: 25px 0;
+    border: 1px solid #d7d7d7 !important;
+        font-size: 12px;
+    letter-spacing: 1px;
+}
+.key.delete:hover{
+  border-radius: 6px !important;
+}
+.monogram-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 30vw;
+    margin-left: 70vw;
+    background: #fff;
+    border-top: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    z-index: 999;
+}
+
+.monogram-footer-btn {
+  flex: 1;
+  margin: 0 5px;
+  height: 55px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #000;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.monogram-footer-btn.cancel {
+  background: #fff;
+  color: #000;
+}
+
+.monogram-footer-btn.save {
+    background: #000;
+    color: #fff;
+    display: inline-block;
+    flex: 1 1 0%;
+    padding: 20px;
+    border: 1px solid rgb(221, 221, 221);
+    /* background: rgb(255, 255, 255); */
+    cursor: pointer;
+    height: 70px;
+    margin-bottom: 10px;
+}
+
+.monogram-footer-btn.save:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  display: none;
+}
+
+.monogram-footer-btn.save:hover:not(:disabled) {
+  background: #333;
+}
+.color-options button{
+  height: 50px !important;
+  width: 50px !important;
+  border: none !important;
+}
+
+.color-info {
+  float: right;
+  font-size: 14px;
+  color: #212529;
+  width:12vw;
+  text-align: end;
+}
+div#pc-main-menu button {
+    font-family: 'Noto Kufi Arabic';
+    font-size: 11px;
+}
+
+.souvenir-category {
+  margin-bottom: 24px;
+}
+
+.souvenir-category h3 {
+  font-family: serif;
+  font-size: 16px;
+  margin-bottom: 6px;
+  color: #111;
+}
+
+.souvenir-swatch {
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+#croppedImage.monogram-rotated {
+  /* transform: rotate(-90deg); */
+  transform-origin: center center;
+  transition: none !important;
+}
+#croppedImage:not(.monogram-rotated) {
+  transform: rotate(0deg) !important;
+  transition: none !important;
+}
+
+@media (min-width: 1024px) {
+/* === Coach.com style footer (for existing pc-back-btn & pc-done-btn) === */
+.pc-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: end;
+  width: 100%;
+  height: 60px;
+  z-index: 9999;
+  border-top: 1px solid #e5e5e5;
+}
+.title {
+    padding-left: 22px;
+}
+}
+.pc-footer-inner {
+  display: flex;
+  width: 30%;
+      border: none;
+  /* height: 100%; */
+}
+
+.pc-back-btn,
+.pc-done-btn {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-family: Noto Kufi Arabic !important;;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display:block;
+}
+
+/* Cancel (left side white) */
+.pc-back-btn {
+  background-color: #fff;
+  color: #000;
+}
+
+/* Done (right side black) */
+.pc-done-btn {
+      background-color: #000;
+    color: #fff;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    gap:10px;
+}
+
+.pc-done-btn:hover {
+  opacity: 0.9;
+}
+
+/* Optional price text inside Done */
+.pc-done-btn span {
+  font-size: 12px;
+  color: #aaa;
+}
+.pin.selected {
+    z-index: 20;
+}
+
+#pc-btn-embellishments > div {
+    flex: 1;
+    text-align: left !important;
+}
+
+
+
+
+
+
+
+
+
+.coach-customize-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: 12px;
+  margin-bottom: 8px;
+}
+
+.coach-customize-button {
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 0;
+  font-family: Noto Kufi Arabic !important;;
+}
+
+.coach-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #007a3e;
+  margin-right: 8px;
+}
+
+.coach-text {
+  font-size: 14px;
+  color: #1a1a1a;
+  text-transform: none;
+  letter-spacing: 0.2px;
+  text-decoration: underline;
+}
+
+.coach-customize-button:hover .coach-text {
+  text-decoration: underline;
+}
+
+
+/* === COACH.COM STYLE - HEADING + SUBHEADINGS COMBINED === */
+
+/* Overall container for heading group */
+.customizer-header-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-left: 28px;
+  margin-bottom: 28px;
+}
+
+/* Top small header: EMBELLISH IT */
+/* .title-1 {
+  font-family: "Noto Kufi Arabic !important;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  color: #1a1a1a;
+  margin: 0;
+  padding: 0;
+} */
+
+/* Subheadings: 1. Embellishment / 2. Layout */
+/* .title {
+  font-family: "Noto Kufi Arabic !important;
+  font-size: 15px;
+  font-weight: 400;
+  color: #1a1a1a;
+  letter-spacing: 0.2px;
+  line-height: 1.4;
+  text-align: left;
+  margin: 0;
+  padding: 0;
+} */
+
+/* Align name (Tea Rose / 4 Roses) beside subheading */
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 320px; /* adjust width to align with Coach.com */
+}
+
+/* Selected option name (Tea Rose / 4 Roses) */
+.title-selection {
+  font-family: Noto Kufi Arabic !important;
+  font-size: 14px;
+  color: #1a1a1a;
+  text-align: right;
+  margin-right: 10px;
+}
+
+/* Grid of cards below */
+.embellish-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px;
+  justify-content: flex-start;
+  margin-left: 28px;
+}
+
+
+
+
+
+
+
+
+/* Walaa 11-2-2025  */
+
+button.monogran-original
+ {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #fff;
+    border: #d5d5d5 solid 1px;
+    border-radius: 10px;
+    width: 100%;
+    align-items: center;
+        padding: 5%;
+}
+
+.monogram-icon {
+  width: 150px;              /* control icon size */
+  vertical-align: middle;   /* align with text baseline */
+}
+
+span.monogram-description {
+    font-size: 16px;
+        margin-top: 5px;
+}
+
+button.monogran-original {
+    font-size: 16px;
+    color:#000;
+    
+}
+.keyboard-tabs,.keyboard-tabs button {
+    color: #000;
+}
+.monogram-menu .embellishment-text {
+    font-weight: 400 !important;
+}
+.monogram-menu {
+    align-items: flex-start;
+}
+
+.chinese-options button {
+    height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+button.souvenir-swatch div {
+    display: none;
+}
+
+div#souvenir-grid {
+    justify-content: flex-start !important;
+}
+
+.color-options button {
+    border-radius: 50%;
+}
+
+.font-size-section button {
+    border: 1px solid #bbbbbb;
+    height: 49px;
+    width: 100px;
+    border-radius: 50px;
+    background: #fff;
+    color:#000;
+}
+.font-size-section.mono-btn {
+    width: 100%;
+    display: flex
+;
+    flex-direction: row;
+}
+div#keyboardContainer .key {
+    background: #fff !important;
+    border:none;
+}
+div#keyboardContainer .key:hover {
+    border-radius: 50%;
+    border: 1px solid #ddd;
+}
+.keyboard-tabs button {
+    background: #fff;
+    border: none;
+    /* border-bottom: 1px solid #000; */
+}
+
+.keyboard-section {
+    display: flex;
+    align-items: flex-start;
+}
+
+/* Applies to dynamically generated color buttons */
+button[data-action="setBag"] {
+  padding: 6px;
+  border: 1px solid #eee;
+  overflow: hidden; /* keeps image crop inside */
+      border-radius: 100%;
+    width: 50px;
+    height: 50px;
+
+}
+
+button[data-action="setBag"] img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+    transform: scale(300);
+    transform-origin: 50% 60%;
+}
+
+/* Every color button has a visible base border */
+button[data-action="setBag"] {
+  border: 2px solid #eee !important;  /* light gray border always visible */
+  overflow: hidden;
+  /* transition: border-color 0.2s ease, outline 0.2s ease; */
+  background-clip: padding-box;
+      border: 4px solid #eee;
+}
+
+/* The selected button gets a stronger border and spacing effect */
+button[data-action="setBag"].selected {
+  outline: 1px solid #000;
+  outline-offset: 4px;
+        border: 4px solid #eee !important;
+}
+
+.font-color-section, .font-size-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.embellishment-text {
+    font-size: 16px;
+    font-family: 'HelveticaLTW05-Roman' !important;
+    font-weight: 400;
+    font-style: normal;
+}
+
+
+.monogram-btn-container {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+}
+
+
+/* Animation */ 
+
+.pin {
+  position: absolute;
+  display: inline-block;
+}
+
+/* animated dashed circle for selected pin */
+.pin.selected::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: repeating-conic-gradient(
+    #ffffff 0deg 10deg,
+    transparent 10deg 20deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), black 100%);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), black 100%);
+  animation: spin-dash 8s linear infinite;  /* slower rotation */
+  pointer-events: none;
+  z-index: 5;
+  box-sizing: border-box;
+}
+
+/* slower rotation speed */
+@keyframes spin-dash {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.pin.selected::after {
+  /* ...same styles above... */
+  /* Sized directly from the exact rose px size (set as --ring-size by
+     applyPinSize() in JS) instead of a % of .pin's own box, so the ring
+     always tracks the rose's real rendered size at any viewport/zoom.
+     calc(100% + 15px) stays only as a fallback if --ring-size is ever missing. */
+  width: var(--ring-size, calc(100% + 15px));
+  height: var(--ring-size, calc(100% + 15px));
+}
+
+
+
+/* --- Souvenir Animation --- */
+.souvenir {
+  position: absolute;
+  display: inline-block;
+}
+
+/* animated dashed circle for selected souvenir */
+.souvenir.selected::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: repeating-conic-gradient(
+    #ffffff 0deg 10deg,
+    transparent 10deg 20deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), black 100%);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), black 100%);
+  animation: souvenir-spin 8s linear infinite; /* same slow rotation */
+  pointer-events: none;
+  z-index: 5;
+  box-sizing: border-box;
+  width: calc(100% + 15px);
+  height: calc(100% + 15px);
+}
+
+/* Keyframes shared with the pin animation but unique name for clarity */
+@keyframes souvenir-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+
+/* souvenir */ 
+button.souvenir-swatch {
+    border: none;
+    background: none;
+}
+
+div#souvenir-grid {
+    gap: 5%;
+    width: 80%;
+}
+button.souvenir-swatch:hover {
+    border: solid #DDD 1px;
+    border-radius: 50%;
+}
+
+
+/* .color-options button:active {
+    outline: black 1px solid;
+    outline-offset: 5px;
+    width: 35px !important;
+    height: 35px !important;
+}
+.color-options button:target {
+    outline: black 1px solid;
+    outline-offset: 5px;
+    width: 35px !important;
+    height: 35px !important;
+} */
+.color-options button:focus {
+    outline: black 1px solid;
+    outline-offset: 5px;
+    width: 35px !important;
+    height: 35px !important;
+    transition: all .5s ease;
+
+
+}
+.color-options {
+    align-items: center;
+}
+
+@media (max-width: 1024px) {
+  /* body:has(input[data-virtual-slot]:checked) ul#Slider-Gallery-template--22106478805212__main .product__media-item.is-active {
+
+height:425px !important;
+width:425px !important;
+  } */
+body:has(input[data-virtual-slot]:checked) ul#Slider-Gallery-template--22106478805212__main .product__media-item.is-active img {
+height:49vh !important;
+
+}
+
+#pc-overlay {
+  inset: 0;   
+    padding-bottom: 15%;
+
+    }
+div#pc-overlay {
+    height: 100vh !important;
+    width: 100vw !important; 
+    z-index: 2147483647;;  
+}
+.embellish-card {
+    text-align: center;
+    display: flex;
+    justify-content: center;
+}
+.menu-button{
+    color: #000;
+}
+div#product-customizer-section div#pc-panel {
+    display: flex;
+    flex-direction: column !important;
+    flex-basis: auto;
+    height: 100% !important;
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0;
+    right: 0;
+    height: auto !important; /* This overrides your old height setting */
+    overflow-y: auto;
+}
+
+
+div#pc-panel div#pc-right {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+div#croppedContainer {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+}
+
+.pc-footer {
+    width: 100% !important;
+    justify-content: space-around;
+    border-bottom: 1px solid rgba(0, 0, 0, .1);
+    bottom: unset !important;
+    position: absolute !important;
+    height: 49px !important;
+
+}
+.pc-footer-inner {
+    width: 100% !important;
+}
+div#stepContent {
+    flex-direction: column !important;
+        display: flex !important;
+
+}
+
+.pc-done-btn {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: 1px #000 solid !important;
+}
+
+.pc-done-btn {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: none !important;
+    border-left: 1px solid rgba(0, 0, 0, .1) !important;
+}
+
+.coach-customize-container {
+    order: 3 !important;
+}
+div#pc-right > div:first-child {
+    display: flex;
+    justify-content: end;
+    align-items: flex-start;
+    top: 0;
+    position: fixed;
+}
+div#stepContent {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.title-container {
+    padding-left: 20px;
+}
+
+div#stepContent > div:nth-of-type(2) {
+    padding-left: 20px;
+}
+
+.title-container {
+    align-items: center !important;
+}
+
+div#pc-main-menu {
+    padding: 0 !important;
+}
+.embellish-card {
+    width: 100% !important;
+    height: 190px !important;
+    margin: 0 5% !important;
+    margin-bottom: 5% !important;
+}
+
+button.souvenir-swatch img {
+    width: 53px !important;
+    height: 53px !important;
+    object-fit: unset !important;
+}
+.embellish-text {
+    transform: unset !important;
+}
+.embellish-grid {
+    margin-left: unset !important;
+}
+.embellish-card img {
+    margin: unset !important;
+    justify-self: center !important;
+}
+div#stepContent .title, div#stepContent .title-1, .embellish-grid {
+    /* padding-left: 5%; */
+}
+.title-container {
+    padding-right: 5% !important;
+    padding-top: 40px;
+}
+    div#stepContent>div:nth-of-type(2) {
+        padding-left: 20px;
+        padding-right: 5%;
+        width: 100% !important;
+        background: #fff;
+    }
+div#rose-dynamic-list {
+    padding-left: 5%;
+    padding-right: 5%;
+}
+.monogram-intro {
+    padding: 5% !important;
+}
+
+.remove-embellishments-btn {
+    padding: 10% 0 !important;
+    place-content: center !important;
+    color:#000;
+}
+div#souvenir-container {
+    padding-left: 5%;
+}
+
+.souvenir.selected:after{
+    width: 120% !important;
+    height: 120% !important;
+}
+/* .pin[data-size] fixed widths removed - .pin is now sized exactly in JS
+   (applyPinSize) to match the real rose image, so a hardcoded width here
+   would just fight with that and desync the ring again. */
+
+.pin.selected:after {
+    width: var(--ring-size, 120%) !important;
+    height: var(--ring-size, 120%) !important;
+}
+.exit-btn {
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    padding: 1%;
+    margin: 3%;
+}
+.pc-footer-inner button {
+    height: 49px !important;
+    border-bottom: 1px solid rgba(0, 0, 0, .1) !important;
+}
+
+h2.title.color {
+    height: 0;
+}
+div#stepContent>div:nth-of-type(2) {
+    align-items: center !important;
+}
+button[data-action=setBag].selected {
+    width: 31px !important;
+    height: 31px !important;
+}
+
+button[data-action=setBag] {
+    width: 43px !important;
+    height: 43px !important;
+}
+h3.title-1.embellishment {
+    display: none;
+}
+
+.embellish-grid {
+    padding-top: 0 !important;
+    margin-top: 50px !important;
+}
+h3.title.embellishment {
+    padding-left: 5%;
+    margin: 0;
+    margin: 5% 0;
+}
+.embellish-grid {
+    gap: 0 !important;
+}
+
+    .Pick-layout.Souvenirs {
+        align-items: center !important;
+        flex-direction: row !important;
+        width: 50% !important;
+        flex-wrap: unset !important;
+    }
+    .Pick-layout.Souvenirs {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px !important;
+  justify-content: center !important;
+}
+.Pick-layout.Souvenirs {
+    width: 100% !important;
+}
+.souvenir {
+    width: 25px;
+}
+
+.monogram-box-select h2.title-1 {
+    padding-left: 5% !important;
+    margin: 5% 0 0 0 !important;
+}
+.monogram-box-select h2.title {
+    padding-left: 5% !important;
+}
+.monogram-box-select {
+    display: flex;
+    flex-direction: column;
+            overflow: scroll;
+}
+.monogram-footer {
+    position: relative !important;
+    bottom: unset !important;
+    left: unset !important;
+    margin-left: unset !important;
+    order: -1 !important;
+            width: 100%;
+
+}
+.title-container.monogram {
+    padding: 0 !important;
+}
+h2.title-1.monogram {
+    display: none;
+}
+div#keyboardContainer .key {
+    font-size: 10px !important;
+    color: #000 !important
+}
+
+
+div#keyboardContainer .key:hover {
+    border-radius: 50%;
+    border: 1px solid #000000;
+}
+.monogram-box-select h2.title-1 {
+    display: none !important;
+}
+button.key.delete {
+    font-size: 12px !important;
+    font-family: 'Helvetica-Regular' !important;
+        margin: 5% 2%;
+}
+exit-btn{
+    color: #000;
+}
+div#monogramFooter {
+    padding: 0;
+    border: none !important;
+    border-radius: unset !important;
+    position: sticky !important;
+    order:-1 !important;
+    color:#000;
+}
+.monogram-footer.pc-footer-inner button {
+    color: #000 !important;
+    text-transform: uppercase !important;
+    font-size: 12px !important; 
+}
+button.monogram-footer-btn.save.pc-done-btn {
+    margin: 0 !important;
+}
+.monogram-footer.pc-footer-inner button.pc-footer-inner {
+    border: none;
+    margin: 0 !important;
+    padding: 0 !important;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+button#monogramSaveBtn {
+    border-radius: unset;
+}
+.monogram-footer{
+        padding: 0 !important;
+}
+button.monogram-footer-btn.save.pc-done-btn {
+    padding: 0 !important;
+}
+button#numbersTab,button#lettersTab,button#motifsTab {
+    font-size: 12px !important;
+    font-family: 'Helvetica-Regular';
+}
+.char-box {
+    font-size: 18px !important;
+}
+.title-container h2.title {
+    padding: 0 !important;
+}
+.pc-footer.main-menu-selection {
+    /* display: none; */
+}
+button.back-btn.pc-footer-inner {
+    display: inline-block;
+    flex: 1 1 0%;
+    padding: 20px;
+    background: rgb(255, 255, 255);
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+.font-color-section {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+button.back-btn.pc-footer-inner {
+    border: unset;
+}
+button.back-btn.pc-footer-inner {
+    border-radius: unset !important;
+}
+button.monogram-footer-btn.save.pc-done-btn {
+    border-radius: unset !important;
+}
+h2.title.color-section {
+    padding-left: 5%;
+}
+.color-options {
+    padding-left: 5%;
+}
+h2.title.size-section {
+    padding-left: 5%;
+}
+/* Default: show ring on all pins when none is selected */
+.product-image:not(:has(.pin.selected)) .pin::after {
+content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: repeating-conic-gradient(#ffffff 0deg 10deg, transparent 10deg 20deg);
+        -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), black 10%);
+        animation: spin-dash 8s linear infinite;
+        pointer-events: none;
+        z-index: 5;
+        width: var(--ring-size, 120%);
+        height: var(--ring-size, 120%);
+}
+
+/* When at least one pin is selected: remove rings from all pins */
+.product-image:has(.pin.selected) .pin::after {
+  content: none;
+}
+
+/* Show ring ONLY on the selected pin */
+.product-image:has(.pin.selected) .pin.selected::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: repeating-conic-gradient(#ffffff 0deg 10deg, transparent 10deg 20deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), black 100%);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), black 100%);
+  animation: spin-dash 8s linear infinite;
+  pointer-events: none;
+  z-index: 5;
+  width: var(--ring-size, 120%);
+  height: var(--ring-size, 120%);
+}
+/* Ensure souvenirs are positioned for ::after overlay */
+.product-image .souvenir {
+  position: absolute;
+}
+
+/* Default state: all souvenirs have the ring when none is selected */
+.product-image:not(:has(.souvenir.selected)) .souvenir::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: repeating-conic-gradient(#ffffff 0deg 5deg, transparent 5deg 10deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), black 100%);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), black 100%);
+  animation: spin-dash 8s linear infinite;
+  pointer-events: none;
+  z-index: 5;
+  width: 120%;
+  height: 120%;
+}
+
+/* When at least one souvenir is selected: hide rings from all */
+.product-image:has(.souvenir.selected) .souvenir::after {
+  content: none;
+}
+
+/* Show ring ONLY on the selected souvenir */
+.product-image:has(.souvenir.selected) .souvenir.selected::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: repeating-conic-gradient(#ffffff 0deg 10deg, transparent 10deg 20deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), black 100%);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), black 100%);
+  animation: spin-dash 8s linear infinite;
+  pointer-events: none;
+  z-index: 5;
+  width: 120%;
+  height: 120%;
+}
+button.style-tile.Souvenirs-tile {
+    display: flex;
+    flex-direction: column;
+}
+h2.title.embellish-text.souvenir-tap {
+    display: none;
+}
+/* .main-menu-selection .pc-footer-inner {
+    display: none;
+} */
+
+
+.Souvenirs-style-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+}
+
+.Souvenirs-style-grid .Souvenirs-tile {
+  flex: 0 1 calc(50% - 12px) !important;
+  max-width: calc(50% - 12px)  !important;
+}
+
+button.pc-done-btn.finish-btn {
+    position: fixed;
+    right: 20px; /* Adjust distance from right */
+    top: 20px; /* Adjust distance from top */
+    left: auto; /* Override any left property */
+    transform: none; /* Remove transform */
+    border-radius: 50px;
+    width: fit-content;
+    background: transparent !important;
+    border: 1px solid #ddd !important;
+    display: flex !important;
+    align-items: center;
+    padding: 2% 5%;
+    margin: 0;
+    height: fit-content !important;
+    z-index: 1000; /* Ensure it stays on top */
+}
+.main-menu-btn-done button.pc-back-btn {
+    display: none !important;
+}
+.main-menu-btn-done .save-btn-class {
+    display: none !important;
+}
+}
+
+
+@media (min-width: 1024px) {
+h2.title.size-section {
+    padding: 0 !important;
+    margin: 0;
+            margin-top: 5%;
+}
+.font-size-section.mono-btn {
+    padding: 0 !important;
+}
+.font-color-section, .font-size-section {
+    justify-content: flex-start;
+}
+.monogram-footer.pc-footer-inner {
+    border-top: 1px solid #ddd;
+}
+.style-tile {
+    flex-direction: column !important;
+}
+.keyboard-tabs button {
+    font-size: 12px !important;
+    font-family: 'Helvetica-Regular' !important;
+    
+}
+
+/* Make sure pin is positioned correctly for the :after element */
+.product-image .pin {
+  position: absolute;
+}
+
+/* Default: show ring on all pins when none is selected */
+.product-image:not(:has(.pin.selected)) .pin::after {
+ content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: repeating-conic-gradient(#ffffff 0deg 5deg, transparent 5deg 10deg);
+        -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), black 10%);
+        animation: spin-dash 8s linear infinite;
+        pointer-events: none;
+        z-index: 5;
+        width: var(--ring-size, 120%);
+        height: var(--ring-size, 120%);
+}
+
+/* When at least one pin is selected: remove rings from all pins */
+.product-image:has(.pin.selected) .pin::after {
+  content: none;
+}
+
+/* Show ring ONLY on the selected pin */
+.product-image:has(.pin.selected) .pin.selected::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+        background: repeating-conic-gradient(#ffffff 0deg 10deg, transparent 10deg 20deg);
+        -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), black 10%);
+        animation: spin-dash 8s linear infinite;
+        pointer-events: none;
+
+  z-index: 5;
+  width: var(--ring-size, 120%);
+  height: var(--ring-size, 120%);
+}
+
+
+/* Ensure souvenirs are positioned for ::after overlay */
+.product-image .souvenir {
+  position: absolute;
+}
+
+/* Default state: all souvenirs have the ring when none is selected */
+.product-image:not(:has(.souvenir.selected)) .souvenir::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: repeating-conic-gradient(#ffffff 0deg 5deg, transparent 5deg 10deg);
+        -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), black 10%);
+        animation: spin-dash 8s linear infinite;
+        pointer-events: none;
+
+  z-index: 5;
+  width: 120%;
+  height: 120%;
+}
+
+/* When at least one souvenir is selected: hide rings from all */
+.product-image:has(.souvenir.selected) .souvenir::after {
+  content: none;
+}
+
+/* Show ring ONLY on the selected souvenir */
+.product-image:has(.souvenir.selected) .souvenir.selected::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: repeating-conic-gradient(#ffffff 0deg 10deg, transparent 10deg 20deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), black 100%);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), black 100%);
+  animation: spin-dash 8s linear infinite;
+  pointer-events: none;
+  z-index: 5;
+  width: 120%;
+  height: 120%;
+}
+
+}
+
+.keyboard-tabs button {
+    font-family: 'Helvetica-Regular' !important;
+    color:000;
+}
+span#selectedColorInfo ,p#customizerState{
+    font-family: BemboBuiltin !important;
+    width:40%;
+}
+h2.title.colors{
+    font-family: 'Helvetica-Regular';
+    font-weight: 400 !important;
+    color: #212529;
+    font-size: 12px;
+}
+h2.title.pick-color {
+    color: #212529;
+}
+
+h2.title.pick-color {
+    color: #212529;
+    padding: 0;
+    margin: 5% 0;
+}
+
+.color-info {
+    font-family: BemboBuiltin !important;
+    width:40%;
+}
+.customizer-price {
+    font-size: 16px;
+}
+
+p#customizerState {
+    font-size: 16px !important;
+    font-family: Noto Kufi Arabic !important;
+}
+
+.customizer-rose-count ,.customizer-pin-count.customizer-customization-price-value{
+    color: #818181;
+}
+button.white-color-mono {
+    border: 1px solid #aaaaaa33 !important;
+    border-radius: 50%;
+}
+
+button.white-color-mono {
+    width: 30% ;
+    padding: 0 50px !important;
+    border-radius: 50px !important;
+        display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+
+button.white-color-mono:after {
+    content: 'NO COLOR' !important;
+        color: #000;
+}
+
+
+@media (max-width: 1024px) {
+button#pc-main-cancel {
+    z-index: 1000;
+}
+    .pc-footer-inner button{
+      height: 93px !important;
+    }
+  }
+
+  .font-color-section, .font-size-section {
+    padding-bottom: 10vh;
+  } 
+
+
+  .product-option dt:empty {
+  display: none;
+}
+.cart-item__details dl .product-option:nth-child(3) dt {
+  display: none;
+}
+
+
+
+
+.souvenir-tap {
+    left: -19vw;
+    background: #fff;
+    transition: all .5s ease;
+    position: relative;
+    padding: 10px 0;
+    opacity: 1;
+    transform: translate(75%);
+    font-size: 14px !important;
+}
+ 
+
+
+
+
+@media screen and (min-width: 370px) and (max-width: 390px) {
+  .product-image  {
+    height: 45vh !important;
+}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

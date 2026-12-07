@@ -1,0 +1,193 @@
+{% schema %}
+{
+  "name": "Tabby Image Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Heading",
+      "default": "Some for everyone."
+    },
+    {
+      "type": "html",
+      "id": "section_subheading",
+      "label": "Subheading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image_block",
+      "name": "Image Card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "text", "label": "Heading Text", "default": "Shop Bestsellers" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "checkbox", "id": "hide_on_mobile", "label": "Hide on Mobile", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Tabby Image Grid", "category": "Image" }
+  ]
+}
+{% endschema %}
+
+<section class="tabby-grid-section">
+  <div class="tabby-grid-header">
+    <h1 class="tabby-grid-title">{{ section.settings.section_heading }}</h1>
+    <p class="tabby-grid-subtitle">{{ section.settings.section_subheading }}</p>
+  </div>
+
+  <div class="tabby-grid-container">
+    {% for block in section.blocks %}
+  <div 
+  class="tabby-grid-item tabby-grid-item-{{ forloop.index }}{% if block.settings.hide_on_mobile %} hide-mobile{% endif %}">
+
+        <a href="{{ block.settings.link | default: '#' }}" class="tabby-grid-link">
+          {% if block.settings.image != blank %}
+            <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.text | escape }}" loading="lazy">
+          {% endif %}
+          <div class="tabby-grid-overlay">
+            {% if block.settings.text != blank %}
+              <span>{{ block.settings.text }}</span>
+            {% endif %}
+          </div>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+/* Hide <br> on desktop */ 
+{% comment %} .mobile-break { display: none; }  {% endcomment %}
+.tabby-grid-section { text-align: center; padding: 60px 0; font-family: HelveticaNeueLTPro-BdEx; }
+.tabby-grid-header { margin-bottom: 60px; font-family: HelveticaNeueLTPro-BdEx; }
+
+.tabby-grid-title { font-size: 4.8rem; font-weight: 700; margin-bottom: 10px; font-family: HelveticaNeueLTPro-BdEx; }
+
+.tabby-grid-subtitle { color: #000; font-size: 2.2rem; font-family: "Helvetica Neue 53 Extended"; margin: 0; }
+
+.tabby-grid-container {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 30px;
+  justify-content: center;
+}
+
+.tabby-grid-item {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 6 / 7;
+}
+
+.tabby-grid-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.tabby-grid-item:hover img {
+  transform: scale(1.05);
+}
+
+.tabby-grid-overlay {
+  position: absolute;
+  bottom: 10px;
+  display: flex;
+  justify-content: center;
+  left: 0;
+  right: 0;
+  color: white;
+  font-weight: 600;
+  padding: 10px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+.tabby-grid-overlay span {
+  text-decoration: underline;
+}
+
+.tabby-grid-link {
+  display: block;
+  text-decoration: none;
+}
+
+/* Hide toggle */
+.hide-mobile {
+  display: block;
+}
+
+
+
+@media (min-width: 768px) and (max-width: 1100px) {
+.banner-heading { font-size: 5rem;  }
+.banner-content { top: 30%;}
+.tabby-grid-subtitle {  font-size: 1.9rem; }
+.tabby-grid-header { margin-left: 20px; margin-right: 20px;}
+.tabby-grid-overlay {  font-size: 0.95rem; line-height: 20px; }  
+.tabby-grid-subtitle-t { font-size: 1.9rem !important; }   
+.tabby-grid-container { gap:10px;}
+.soyeon-overlay-button {bottom: 13px !important; font-size: 10px !important;  left: 0 !important; right: 0; transform: unset !important; max-width: 175px; width: 100%; text-align: center !important; margin: 0 auto; }
+
+}
+/* 🔹 Mobile layout + reordering logic handled in JS below */
+@media (max-width: 767px) {
+  .mobile-break { display: inline; }
+  .tabby-grid-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .tabby-grid-item {
+    width: calc(50% - 7.5px);
+  }
+
+  .tabby-grid-item.hide-mobile {
+    display: none !important;
+  }
+
+  .tabby-grid-title { font-size: 3.2rem; }
+  .tabby-grid-subtitle { font-size: 1.9rem; line-height: 2.9rem; }
+  .tabby-grid-header { margin-left: 10px; margin-right: 10px; }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const grid = document.querySelector('.tabby-grid-container');
+  if (!grid) return;
+
+  // 👉 set your preferred mobile order here by class index numbers
+  // Example: show item 3 first, then 1, 5, 2, 4
+  const mobileOrder = [2, 1, 7, 4, 8, 6];
+
+  function reorderForMobile() {
+    if (window.innerWidth <= 767) {
+      const items = Array.from(grid.querySelectorAll('.tabby-grid-item:not(.hide-mobile)'));
+      const ordered = [];
+
+      // push items in manual order
+      mobileOrder.forEach(num => {
+        const match = items.find(el => el.classList.contains(`tabby-grid-item-${num}`));
+        if (match) ordered.push(match);
+      });
+
+      // append any leftover (new or unlisted) items after the defined ones
+      items.forEach(el => {
+        if (!ordered.includes(el)) ordered.push(el);
+      });
+
+      // re-append in the new order
+      ordered.forEach(el => grid.appendChild(el));
+    }
+  }
+
+  reorderForMobile();
+  window.addEventListener('resize', reorderForMobile);
+});
+</script>
+

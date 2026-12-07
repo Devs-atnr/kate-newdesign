@@ -1,0 +1,75 @@
+{% comment %}
+  Coach KSA LocalBusiness nodes from /pages/store-locator data.
+  Geo omitted until GBP coordinates are confirmed.
+  Expects: org_id, optional site_url
+  All 16 on /pages/store-locator; one match on store-inner pages.
+{% endcomment %}
+{%- liquid
+  assign filter_handle = blank
+  assign template_str = template | append: ''
+  if page
+    if page.handle != 'store-locator'
+      if template.suffix == 'store-inner-page' or template_str contains 'store-inner'
+        assign filter_handle = page.handle
+      endif
+    endif
+  endif
+  assign emit_all = false
+  if page
+    if page.handle == 'store-locator'
+      assign emit_all = true
+    endif
+  endif
+  if template_str contains 'store-locator' and filter_handle == blank
+    assign emit_all = true
+  endif
+  assign store_sep = false
+-%}
+{%- if emit_all or filter_handle == 'mall-of-arabia' -%}
+{%- if store_sep -%},{%- endif -%}{% render 'json-ld-store-node', org_id: org_id, handle: 'mall-of-arabia', name: 'COACH Mall of Arabia', city: 'Jeddah', street: 'Mall of Arabia, Al Madina Street, An Nuzhah Ground Floor', phone: '+966593018774', fri_open: '15:00', fri_close: '23:00', sun_close: '23:00', site_url: site_url %}{%- assign store_sep = true -%}
+{%- endif -%}
+{%- if emit_all or filter_handle == 'yasmin-mall' -%}
+{%- if store_sep -%},{%- endif -%}{% render 'json-ld-store-node', org_id: org_id, handle: 'yasmin-mall', name: 'COACH Yasmin Mall', city: 'Jeddah', street: 'Yasmin Mall, Al Ajawad Street, Al Manar Ground Floor, Gate No. 4', phone: '+966593018787', fri_open: '15:00', fri_close: '23:00', sun_close: '23:00', site_url: site_url %}{%- assign store_sep = true -%}
+{%- endif -%}
+{%- if emit_all or filter_handle == 'red-sea-mall' -%}
+{%- if store_sep -%},{%- endif -%}{% render 'json-ld-store-node', org_id: org_id, handle: 'red-sea-mall', name: 'COACH Red Sea Mall', city: 'Jeddah', street: 'Red Sea Mall, King Abdulaziz Road Ground Floor, Gate No. 1', phone: '+966593018792', fri_open: '15:00', fri_close: '23:00', sun_close: '23:00', site_url: site_url %}{%- assign store_sep = true -%}
+{%- endif -%}
+{%- if emit_all or filter_handle == 'al-noor' -%}
+{%- if store_sep -%},{%- endif -%}{% render 'json-ld-store-node', org_id: org_id, handle: 'al-noor', name: 'COACH Al-Noor Mall', city: 'Madina', street: 'Al-Noor Mall, King Abdullah Ring Road, Ground Floor, Gate No. 2', phone: '+966593951731', fri_open: '15:00', fri_close: '23:00', sun_close: '23:00', site_url: site_url %}{%- assign store_sep = true -%}
+{%- endif -%}
+{%- if emit_all or filter_handle == 'the-village-mall' -%}
+{%- if store_sep -%},{%- endif -%}{% render 'json-ld-store-node', org_id: org_id, handle: 'the-village-mall', name: 'COACH The Village Mall', city: 'Jeddah', street: 'The Village Mall, Prince Talal Bin Mansour Rd, Al Asalah', phone: '+966590459362', fri_open: '15:00', fri_close: '23:00', sun_close: '23:00', site_url: site_url %}{%- assign store_sep = true -%}
+{%- endif -%}
+{%- if emit_all or filter_handle == 'solitaire-mall' -%}
+{%- if store_sep -%},{%- endif -%}{% render 'json-ld-store-node', org_id: org_id, handle: 'solitaire-mall', name: 'COACH Solitaire Mall', city: 'Riyadh', street: 'Solitaire Mall, Ground Floor Imam Saud Bin Faisal branch Road, As Sahafa', phone: '+966543566345', fri_open: '15:00', fri_close: '23:00', sun_close: '23:00', site_url: site_url %}{%- assign store_sep = true -%}
+{%- endif -%}
+{%- if emit_all or filter_handle == 'panorama-mall' -%}
+{%- if store_sep -%},{%- endif -%}{% render 'json-ld-store-node', org_id: org_id, handle: 'panorama-mall', name: 'COACH Panorama Mall', city: 'Riyadh', street: 'Panorama Mall, Al-Takhasosi Street Ground Floor, Gate No. 2', phone: '+966593018812', fri_open: '15:00', fri_close: '23:00', sun_close: '23:00', site_url: site_url %}{%- assign store_sep = true -%}
+{%- endif -%}
+{%- if emit_all or filter_handle == 'granada-mall' -%}
+{%- if store_sep -%},{%- endif -%}{% render 'json-ld-store-node', org_id: org_id, handle: 'granada-mall', name: 'COACH Granada Mall', city: 'Riyadh', street: 'Granada Mall, North Ring Road Ground Floor, Gate No. 5', phone: '+966593018776', fri_open: '09:30', fri_close: '23:00', sun_close: '23:00', site_url: site_url %}{%- assign store_sep = true -%}
+{%- endif -%}
+{%- if emit_all or filter_handle == 'riyadh-park' -%}
+{%- if store_sep -%},{%- endif -%}{% render 'json-ld-store-node', org_id: org_id, handle: 'riyadh-park', name: 'COACH Riyadh Park', city: 'Riyadh', street: 'Riyadh Park Mall, Northern Ring Branch Road Ground Floor', phone: '+966500036754', fri_open: '15:00', fri_close: '23:00', sun_close: '23:00', site_url: site_url %}{%- assign store_sep = true -%}
+{%- endif -%}
+{%- if emit_all or filter_handle == 'al-nakheel-mall' -%}
+{%- if store_sep -%},{%- endif -%}{% render 'json-ld-store-node', org_id: org_id, handle: 'al-nakheel-mall', name: 'COACH Al Nakheel Mall', city: 'Riyadh', street: 'Al Nakheel Mall, Al Imam Saud Ibn Abdul Aziz Rd, Al Mughrizat Ground Floor', phone: '+966595653881', fri_open: '15:00', fri_close: '23:00', sun_close: '23:00', site_url: site_url %}{%- assign store_sep = true -%}
+{%- endif -%}
+{%- if emit_all or filter_handle == 'the-zone-mall' -%}
+{%- if store_sep -%},{%- endif -%}{% render 'json-ld-store-node', org_id: org_id, handle: 'the-zone-mall', name: 'COACH The Zone Mall', city: 'Riyadh', street: 'The Zone Mall, Takhassusi St, Al Mohammadiyyah', phone: '+966583754428', fri_open: '15:00', fri_close: '23:00', sun_close: '23:00', site_url: site_url %}{%- assign store_sep = true -%}
+{%- endif -%}
+{%- if emit_all or filter_handle == 'roshn-front' -%}
+{%- if store_sep -%},{%- endif -%}{% render 'json-ld-store-node', org_id: org_id, handle: 'roshn-front', name: 'COACH Roshn Front', city: 'Riyadh', street: 'Roshn Front Mall, King Khalid International Airport Road', phone: '+966583754479', fri_open: '15:00', fri_close: '23:00', sun_close: '23:00', site_url: site_url %}{%- assign store_sep = true -%}
+{%- endif -%}
+{%- if emit_all or filter_handle == 'alrashid-mall' -%}
+{%- if store_sep -%},{%- endif -%}{% render 'json-ld-store-node', org_id: org_id, handle: 'alrashid-mall', name: 'COACH Alrashid Mall', city: 'Khobar', street: 'Rashid Mall, Dhahran Street with King Abdullah Road Ground Floor, Gate 4', phone: '+966593018805', fri_open: '15:00', fri_close: '23:00', sun_close: '23:00', site_url: site_url %}{%- assign store_sep = true -%}
+{%- endif -%}
+{%- if emit_all or filter_handle == 'alahsa-mall' -%}
+{%- if store_sep -%},{%- endif -%}{% render 'json-ld-store-node', org_id: org_id, handle: 'alahsa-mall', name: 'COACH Alahsa Mall', city: 'Al Hofuf', street: 'Al Ahsa Mall, King Abdullah Road Ground Floor, Gate No. 2', phone: '+966593295906', fri_open: '15:00', fri_close: '23:00', sun_close: '23:00', site_url: site_url %}{%- assign store_sep = true -%}
+{%- endif -%}
+{%- if emit_all or filter_handle == 'rashid-mall-abha' -%}
+{%- if store_sep -%},{%- endif -%}{% render 'json-ld-store-node', org_id: org_id, handle: 'rashid-mall-abha', name: 'COACH Rashid Mall Abha', city: 'Abha', street: 'Rashid Mall, Badie Dist., King Fahd Road Gate 6', phone: '+966500036947', fri_open: '15:00', fri_close: '23:00', sun_close: '18:00', site_url: site_url %}{%- assign store_sep = true -%}
+{%- endif -%}
+{%- if emit_all or filter_handle == 'nakheel-mall-al-qassim' -%}
+{%- if store_sep -%},{%- endif -%}{% render 'json-ld-store-node', org_id: org_id, handle: 'nakheel-mall-al-qassim', name: 'COACH Nakheel Mall Al-Qassim', city: 'Buraydah', street: "Nakheel Mall, King Khaled Ibn Abd Al Aziz, Al Safra'", phone: '+966596579054', fri_open: '15:00', fri_close: '23:00', sun_close: '23:00', site_url: site_url %}{%- assign store_sep = true -%}
+{%- endif -%}

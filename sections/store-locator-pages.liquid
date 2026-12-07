@@ -1,0 +1,1451 @@
+{% schema %}
+{
+  "name": "Store Locator Pages",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero - Desktop & Mobile"
+    },
+    {
+      "type": "video",
+      "id": "desktop_video",
+      "label": "Desktop background video"
+    },
+    {
+      "type": "video",
+      "id": "mobile_video",
+      "label": "Mobile background video"
+    },
+    {
+      "type": "text",
+      "id": "desktop_video_url",
+      "label": "Desktop MP4 URL (optional)",
+      "info": "Alternative to the desktop video picker. Paste a direct Shopify Files MP4 URL."
+    },
+    {
+      "type": "text",
+      "id": "mobile_video_url",
+      "label": "Mobile MP4 URL (optional)",
+      "info": "Alternative to the mobile video picker. Paste a direct Shopify Files MP4 URL."
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_poster",
+      "label": "Desktop poster image (recommended)"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_poster",
+      "label": "Mobile poster image (recommended)"
+    },
+    {
+      "type": "image_picker",
+      "id": "brand_logo",
+      "label": "Brand logo (optional)"
+    },
+    {
+      "type": "text",
+      "id": "brand_text",
+      "label": "Brand text (fallback if no logo)",
+      "default": "COACH"
+    },
+    {
+      "type": "select",
+      "id": "title_source",
+      "label": "Hero heading source",
+      "options": [
+        {
+          "value": "store",
+          "label": "Matched store name / page title"
+        },
+        {
+          "value": "custom",
+          "label": "Custom heading below"
+        }
+      ],
+      "default": "store"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Find a Store"
+    },
+    {
+      "type": "range",
+      "id": "hero_max_width",
+      "label": "Hero maximum width",
+      "min": 1000,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1320
+    },
+    {
+      "type": "range",
+      "id": "hero_desktop_height",
+      "label": "Desktop hero height",
+      "min": 350,
+      "max": 850,
+      "step": 10,
+      "unit": "px",
+      "default": 550
+    },
+    {
+      "type": "range",
+      "id": "hero_mobile_height",
+      "label": "Mobile hero height",
+      "min": 300,
+      "max": 760,
+      "step": 10,
+      "unit": "px",
+      "default": 440
+    },
+    {
+      "type": "select",
+      "id": "desktop_media_position",
+      "label": "Desktop video/image alignment",
+      "options": [
+        {
+          "value": "center center",
+          "label": "Center"
+        },
+        {
+          "value": "center top",
+          "label": "Top"
+        },
+        {
+          "value": "center bottom",
+          "label": "Bottom"
+        },
+        {
+          "value": "left center",
+          "label": "Left"
+        },
+        {
+          "value": "right center",
+          "label": "Right"
+        }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "select",
+      "id": "mobile_media_position",
+      "label": "Mobile video/image alignment",
+      "options": [
+        {
+          "value": "center center",
+          "label": "Center"
+        },
+        {
+          "value": "center top",
+          "label": "Top"
+        },
+        {
+          "value": "center bottom",
+          "label": "Bottom"
+        },
+        {
+          "value": "left center",
+          "label": "Left"
+        },
+        {
+          "value": "right center",
+          "label": "Right"
+        }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "header",
+      "content": "Breadcrumbs"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "Show breadcrumbs above hero",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "all_locations_link",
+      "label": "All locations link"
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_override",
+      "label": "Current location breadcrumb (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Store information below hero"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_sidebar",
+      "label": "Hide Filters / Sidebar",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_region_counts",
+      "label": "Hide Region Counts Bar",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_search",
+      "label": "Hide Search Bar",
+      "default": false
+    },
+    {
+      "type": "textarea",
+      "id": "regions",
+      "label": "Regions (one per line)",
+      "default": "Western Province\nCentral Province\nEastern Province\nSouth Province\nAl-Qassim Province"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "store",
+      "name": "Store",
+      "settings": [
+        {
+          "type": "select",
+          "id": "timezone",
+          "label": "Store Timezone",
+          "options": [
+            {
+              "value": "UTC",
+              "label": "UTC"
+            },
+            {
+              "value": "Asia/Riyadh",
+              "label": "Asia/Riyadh (Saudi Arabia)"
+            },
+            {
+              "value": "Asia/Karachi",
+              "label": "Asia/Karachi (Pakistan)"
+            },
+            {
+              "value": "Asia/Dubai",
+              "label": "Asia/Dubai (UAE)"
+            },
+            {
+              "value": "Europe/London",
+              "label": "Europe/London"
+            },
+            {
+              "value": "America/New_York",
+              "label": "America/New_York"
+            },
+            {
+              "value": "America/Los_Angeles",
+              "label": "America/Los_Angeles"
+            },
+            {
+              "value": "Africa/Johannesburg",
+              "label": "Africa/Johannesburg (South Africa / SAST)"
+            },
+            {
+              "value": "Australia/Sydney",
+              "label": "Australia/Sydney"
+            }
+          ],
+          "default": "Asia/Riyadh"
+        },
+        {
+          "type": "text",
+          "id": "timezone_abbreviation",
+          "label": "Displayed time zone abbreviation (e.g., SAST)",
+          "info": "Optional; overrides automatic time zone label"
+        },
+        {
+          "type": "text",
+          "id": "region",
+          "label": "Region"
+        },
+        {
+          "type": "text",
+          "id": "city",
+          "label": "City"
+        },
+        {
+          "type": "text",
+          "id": "store_name",
+          "label": "Store Name"
+        },
+        {
+          "type": "page",
+          "id": "store_page",
+          "label": "Store page (English / Arabic)",
+          "info": "Optional but recommended: link the Shopify page here. The same linked page is recognized in English and Arabic."
+        },
+        {
+          "type": "text",
+          "id": "store_slug",
+          "label": "Original English page handle (optional)",
+          "info": "Only needed when your Arabic translation changes the store name and no page is linked, e.g. yasmin-mall."
+        },
+        {
+          "type": "textarea",
+          "id": "address",
+          "label": "Address"
+        },
+        {
+          "type": "text",
+          "id": "contact",
+          "label": "Contact Number"
+        },
+        {
+          "type": "header",
+          "content": "Store Hours (set open & close time for each day)"
+        },
+        {
+          "type": "text",
+          "id": "monday_open",
+          "label": "Monday Opening Time",
+          "default": "10:00 AM"
+        },
+        {
+          "type": "text",
+          "id": "monday_close",
+          "label": "Monday Closing Time",
+          "default": "9:00 PM"
+        },
+        {
+          "type": "text",
+          "id": "tuesday_open",
+          "label": "Tuesday Opening Time",
+          "default": "10:00 AM"
+        },
+        {
+          "type": "text",
+          "id": "tuesday_close",
+          "label": "Tuesday Closing Time",
+          "default": "9:00 PM"
+        },
+        {
+          "type": "text",
+          "id": "wednesday_open",
+          "label": "Wednesday Opening Time",
+          "default": "10:00 AM"
+        },
+        {
+          "type": "text",
+          "id": "wednesday_close",
+          "label": "Wednesday Closing Time",
+          "default": "9:00 PM"
+        },
+        {
+          "type": "text",
+          "id": "thursday_open",
+          "label": "Thursday Opening Time",
+          "default": "10:00 AM"
+        },
+        {
+          "type": "text",
+          "id": "thursday_close",
+          "label": "Thursday Closing Time",
+          "default": "9:00 PM"
+        },
+        {
+          "type": "text",
+          "id": "friday_open",
+          "label": "Friday Opening Time",
+          "default": "10:00 AM"
+        },
+        {
+          "type": "text",
+          "id": "friday_close",
+          "label": "Friday Closing Time",
+          "default": "9:00 PM"
+        },
+        {
+          "type": "text",
+          "id": "saturday_open",
+          "label": "Saturday Opening Time",
+          "default": "10:00 AM"
+        },
+        {
+          "type": "text",
+          "id": "saturday_close",
+          "label": "Saturday Closing Time",
+          "default": "9:00 PM"
+        },
+        {
+          "type": "text",
+          "id": "sunday_open",
+          "label": "Sunday Opening Time",
+          "default": "12:00 PM"
+        },
+        {
+          "type": "text",
+          "id": "sunday_close",
+          "label": "Sunday Closing Time",
+          "default": "6:00 PM"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Store Locator Pages",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+
+{% liquid
+  assign is_arabic = false
+  if request.locale.iso_code == 'ar'
+    assign is_arabic = true
+  endif
+
+  assign region_list = section.settings.regions | newline_to_br | split: '<br />'
+  assign days = 'monday,tuesday,wednesday,thursday,friday,saturday,sunday' | split: ','
+  assign matched_store = blank
+
+  # Use a permanent page reference if one has been selected on the store block.
+  # Unlike store names, page IDs are the same for /pages/... and /ar/pages/....
+  assign current_handle = page.handle | handle
+  assign current_title_handle = page.title | handle
+  assign request_handle = request.path | split: '/' | last | handle
+  assign current_page_id = page.id | append: ''
+  for block in section.blocks
+    assign linked_page = block.settings.store_page
+    if linked_page != blank
+      assign linked_id = linked_page.id | append: ''
+      if current_page_id != blank and linked_id == current_page_id
+        assign matched_store = block
+        break
+      endif
+    endif
+  endfor
+
+  # Automatic fallback for existing stores: no need to re-create the blocks.
+  # This also handles translated page URLs, titles and optional stable slugs.
+  if matched_store == blank
+    for block in section.blocks
+      assign candidate_slug = block.settings.store_slug | default: block.settings.store_name | handle
+      assign linked_page = block.settings.store_page
+      assign linked_handle = linked_page.handle | handle
+      if candidate_slug != blank
+        if candidate_slug == current_handle or candidate_slug == request_handle or candidate_slug == current_title_handle
+          assign matched_store = block
+          break
+        endif
+      endif
+      if linked_page != blank and linked_handle != blank
+        if linked_handle == current_handle or linked_handle == request_handle
+          assign matched_store = block
+          break
+        endif
+      endif
+    endfor
+  endif
+
+  # Prepare the status data before the hero renders: client-side translations,
+  # filters or a missing details table cannot remove the status calculation.
+  assign times_json = '{}'
+  if matched_store != blank
+    assign store_block = matched_store
+    capture times_json
+      echo '{'
+      for d in days
+        assign open_key = d | append: '_open'
+        assign close_key = d | append: '_close'
+        assign hours_pair = store_block.settings[open_key] | default: '' | append: '|' | append: store_block.settings[close_key]
+        echo d | json
+        echo ':'
+        echo hours_pair | json
+        unless forloop.last
+          echo ','
+        endunless
+      endfor
+      echo '}'
+    endcapture
+  endif
+
+  # Render real store opening status as HTML before JavaScript runs.
+  # This prevents a permanent "See hours below" placeholder on translated pages.
+  # UTC offsets below are exact year-round. DST zones are handled by client JS.
+  assign server_status_available = false
+  assign server_status_open = false
+  assign server_status_time = ''
+  assign server_status_label = ''
+  assign server_status_suffix = ''
+
+  if matched_store != blank
+    assign store_tz = matched_store.settings.timezone | default: 'Asia/Riyadh'
+    assign offset_seconds = 0
+    assign server_zone_supported = true
+    case store_tz
+      when 'Asia/Riyadh'
+        assign offset_seconds = 10800
+        assign server_zone_label = 'AST'
+      when 'Asia/Dubai'
+        assign offset_seconds = 14400
+        assign server_zone_label = 'GST'
+      when 'Asia/Karachi'
+        assign offset_seconds = 18000
+        assign server_zone_label = 'PKT'
+      when 'Africa/Johannesburg'
+        assign offset_seconds = 7200
+        assign server_zone_label = 'SAST'
+      when 'UTC'
+        assign offset_seconds = 0
+        assign server_zone_label = 'UTC'
+      else
+        assign server_zone_supported = false
+    endcase
+
+    if server_zone_supported
+      assign server_status_label = matched_store.settings.timezone_abbreviation | default: server_zone_label
+      assign store_epoch = 'now' | date: '%s' | plus: offset_seconds
+      assign store_epoch_days = store_epoch | divided_by: 86400
+      assign weekday_index = store_epoch_days | plus: 4 | modulo: 7
+      assign yesterday_index = weekday_index | plus: 6 | modulo: 7
+      assign minutes_into_day = store_epoch | modulo: 86400 | divided_by: 60
+      assign clock_days = 'sunday,monday,tuesday,wednesday,thursday,friday,saturday' | split: ','
+      assign server_week = ''
+
+      for clock_day in clock_days
+        assign clock_open_key = clock_day | append: '_open'
+        assign clock_close_key = clock_day | append: '_close'
+        assign raw_clock_open = matched_store.settings[clock_open_key] | default: '' | strip
+        assign raw_clock_close = matched_store.settings[clock_close_key] | default: '' | strip
+        assign normalized_clock_open = raw_clock_open | replace: '٠', '0' | replace: '١', '1' | replace: '٢', '2' | replace: '٣', '3' | replace: '٤', '4' | replace: '٥', '5' | replace: '٦', '6' | replace: '٧', '7' | replace: '٨', '8' | replace: '٩', '9' | replace: '۰', '0' | replace: '۱', '1' | replace: '۲', '2' | replace: '۳', '3' | replace: '۴', '4' | replace: '۵', '5' | replace: '۶', '6' | replace: '۷', '7' | replace: '۸', '8' | replace: '۹', '9' | replace: 'صباحًا', 'AM' | replace: 'صباحا', 'AM' | replace: 'صباح', 'AM' | replace: 'مساءً', 'PM' | replace: 'مساءا', 'PM' | replace: 'مساء', 'PM' | replace: ' ص', ' AM' | replace: ' م', ' PM' | upcase | strip
+        assign normalized_clock_close = raw_clock_close | replace: '٠', '0' | replace: '١', '1' | replace: '٢', '2' | replace: '٣', '3' | replace: '٤', '4' | replace: '٥', '5' | replace: '٦', '6' | replace: '٧', '7' | replace: '٨', '8' | replace: '٩', '9' | replace: '۰', '0' | replace: '۱', '1' | replace: '۲', '2' | replace: '۳', '3' | replace: '۴', '4' | replace: '۵', '5' | replace: '۶', '6' | replace: '۷', '7' | replace: '۸', '8' | replace: '۹', '9' | replace: 'صباحًا', 'AM' | replace: 'صباحا', 'AM' | replace: 'صباح', 'AM' | replace: 'مساءً', 'PM' | replace: 'مساءا', 'PM' | replace: 'مساء', 'PM' | replace: ' ص', ' AM' | replace: ' م', ' PM' | upcase | strip
+
+        assign server_open_minutes = -1
+        assign server_close_minutes = -1
+        if normalized_clock_open contains ':'
+          assign open_parts = normalized_clock_open | remove: 'AM' | remove: 'PM' | strip | split: ':'
+          if open_parts.size == 2
+            assign clock_open_hour = open_parts[0] | strip | plus: 0
+            assign clock_open_minute = open_parts[1] | strip | plus: 0
+            assign clock_open_valid = true
+            if clock_open_hour > 23 or clock_open_minute > 59
+              assign clock_open_valid = false
+            endif
+            if normalized_clock_open contains 'AM' or normalized_clock_open contains 'PM'
+              if clock_open_hour < 1 or clock_open_hour > 12
+                assign clock_open_valid = false
+              endif
+              if normalized_clock_open contains 'PM' and clock_open_hour < 12
+                assign clock_open_hour = clock_open_hour | plus: 12
+              elsif normalized_clock_open contains 'AM' and clock_open_hour == 12
+                assign clock_open_hour = 0
+              endif
+            endif
+            if clock_open_valid
+              assign server_open_minutes = clock_open_hour | times: 60 | plus: clock_open_minute
+            endif
+          endif
+        endif
+        if normalized_clock_close contains ':'
+          assign close_parts = normalized_clock_close | remove: 'AM' | remove: 'PM' | strip | split: ':'
+          if close_parts.size == 2
+            assign clock_close_hour = close_parts[0] | strip | plus: 0
+            assign clock_close_minute = close_parts[1] | strip | plus: 0
+            assign clock_close_valid = true
+            if clock_close_hour > 23 or clock_close_minute > 59
+              assign clock_close_valid = false
+            endif
+            if normalized_clock_close contains 'AM' or normalized_clock_close contains 'PM'
+              if clock_close_hour < 1 or clock_close_hour > 12
+                assign clock_close_valid = false
+              endif
+              if normalized_clock_close contains 'PM' and clock_close_hour < 12
+                assign clock_close_hour = clock_close_hour | plus: 12
+              elsif normalized_clock_close contains 'AM' and clock_close_hour == 12
+                assign clock_close_hour = 0
+              endif
+            endif
+            if clock_close_valid
+              assign server_close_minutes = clock_close_hour | times: 60 | plus: clock_close_minute
+            endif
+          endif
+        endif
+        capture server_day_record
+          echo server_open_minutes
+          echo '~'
+          echo server_close_minutes
+          echo '~'
+          echo raw_clock_open
+          echo '~'
+          echo raw_clock_close
+        endcapture
+        assign server_week = server_week | append: server_day_record
+        unless forloop.last
+          assign server_week = server_week | append: '|'
+        endunless
+      endfor
+
+      assign week_records = server_week | split: '|'
+      assign today_schedule = week_records[weekday_index] | split: '~'
+      assign yesterday_schedule = week_records[yesterday_index] | split: '~'
+      assign today_open_min = today_schedule[0] | plus: 0
+      assign today_close_min = today_schedule[1] | plus: 0
+      assign yesterday_open_min = yesterday_schedule[0] | plus: 0
+      assign yesterday_close_min = yesterday_schedule[1] | plus: 0
+
+      if today_open_min >= 0 and today_close_min >= 0
+        if today_close_min > today_open_min
+          if minutes_into_day >= today_open_min and minutes_into_day < today_close_min
+            assign server_status_open = true
+            assign server_status_time = today_schedule[3]
+          endif
+        elsif minutes_into_day >= today_open_min
+          assign server_status_open = true
+          assign server_status_time = today_schedule[3]
+        endif
+      endif
+
+      if server_status_open == false and yesterday_open_min >= 0 and yesterday_close_min >= 0
+        if yesterday_close_min <= yesterday_open_min and minutes_into_day < yesterday_close_min
+          assign server_status_open = true
+          assign server_status_time = yesterday_schedule[3]
+        endif
+      endif
+
+      if server_status_open
+        assign server_status_available = true
+      else
+        if today_open_min >= 0 and minutes_into_day < today_open_min
+          assign server_status_time = today_schedule[2]
+        else
+          for clock_offset in (1..7)
+            assign target_day_index = weekday_index | plus: clock_offset | modulo: 7
+            assign next_schedule = week_records[target_day_index] | split: '~'
+            assign next_open_min = next_schedule[0] | plus: 0
+            assign next_close_min = next_schedule[1] | plus: 0
+            if next_open_min >= 0 and next_close_min >= 0
+              assign server_status_time = next_schedule[2]
+              break
+            endif
+          endfor
+        endif
+        if server_status_time != blank
+          assign server_status_available = true
+        endif
+      endif
+
+      if is_arabic
+        assign server_status_time = server_status_time | replace: 'AM', 'ص' | replace: 'PM', 'م' | replace: 'am', 'ص' | replace: 'pm', 'م'
+      endif
+    endif
+  endif
+
+  assign hero_heading = page.title
+  if matched_store != blank and matched_store.settings.store_name != blank
+    assign hero_heading = matched_store.settings.store_name
+  endif
+  if section.settings.title_source == 'custom' and section.settings.heading != blank
+    assign hero_heading = section.settings.heading
+  endif
+
+  assign crumb_title = page.title
+  if matched_store != blank and matched_store.settings.region != blank
+    assign crumb_title = matched_store.settings.region
+  endif
+  if section.settings.breadcrumb_override != blank
+    assign crumb_title = section.settings.breadcrumb_override
+  endif
+
+  assign show_renovation_notice = false
+  if page.handle == 'mall-of-arabia'
+    assign show_renovation_notice = true
+  endif
+  if matched_store != blank
+    assign notice_phone = matched_store.settings.contact | remove: '+' | remove: '-' | remove: ' ' | remove: '(' | remove: ')'
+    if notice_phone contains '966593018774' or matched_store.settings.address contains 'Mall of Arabia' or matched_store.settings.store_name contains 'ARABIA'
+      assign show_renovation_notice = true
+    endif
+  endif
+
+  assign desktop_mp4 = section.settings.desktop_video.sources | where: 'mime_type', 'video/mp4' | first
+  assign mobile_mp4 = section.settings.mobile_video.sources | where: 'mime_type', 'video/mp4' | first
+  assign desktop_src = desktop_mp4.url | default: section.settings.desktop_video_url
+  assign mobile_src = mobile_mp4.url | default: section.settings.mobile_video_url
+  assign desktop_src = desktop_src | default: mobile_src
+  assign mobile_src = mobile_src | default: desktop_src
+  assign desktop_poster = section.settings.desktop_poster | default: section.settings.desktop_video.preview_image
+  assign mobile_poster = section.settings.mobile_poster | default: section.settings.mobile_video.preview_image | default: desktop_poster
+  assign fallback_poster = desktop_poster | default: mobile_poster
+  assign locale_root_url = routes.root_url
+  assign locale_root_last = locale_root_url | slice: -1, 1
+  unless locale_root_last == '/'
+    assign locale_root_url = locale_root_url | append: '/'
+  endunless
+  assign default_crumb_url = locale_root_url | append: 'pages/store-locator'
+  assign crumb_url = section.settings.all_locations_link | default: default_crumb_url
+  if is_arabic
+    assign crumb_start = crumb_url | slice: 0, 7
+    if crumb_start == '/pages/'
+      assign crumb_relative = crumb_url | remove_first: '/'
+      assign crumb_url = locale_root_url | append: crumb_relative
+    endif
+  endif
+%}
+
+<div class="store-hero-shell" id="store-hero-{{ section.id }}"{% if is_arabic %} dir="rtl" lang="ar"{% endif %}>
+  {% if section.settings.show_breadcrumbs %}
+    <nav class="store-hero__breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ crumb_url }}">{% if is_arabic %}جميع الفروع{% else %}All locations{% endif %}</a>
+      <span class="store-hero__slash" aria-hidden="true">/</span>
+      <span aria-current="page">{{ crumb_title }}</span>
+    </nav>
+  {% endif %}
+
+  <div class="store-hero" aria-label="{{ hero_heading | escape }}">
+    <div class="store-hero__media">
+      {% if fallback_poster != blank %}
+        <picture class="store-hero__picture">
+          {% if mobile_poster != blank %}
+            <source media="(max-width: 767px)" srcset="{{ mobile_poster | image_url: width: 800 }} 800w, {{ mobile_poster | image_url: width: 1200 }} 1200w" sizes="(max-width: 767px) calc(100vw - 40px), 100vw">
+          {% endif %}
+          {{ fallback_poster | image_url: width: 2000 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '750,1100,1500,2000', sizes: '(max-width: 767px) calc(100vw - 40px), (max-width: 1400px) calc(100vw - 60px), 1320px', class: 'store-hero__poster', alt: '' }}
+        </picture>
+      {% endif %}
+      {% if desktop_src != blank or mobile_src != blank %}
+        {% comment %}
+          Native autoplay keeps the hero working even when the theme editor
+          replaces the section without executing its inline JavaScript.
+          Only the matching <source> is selected by the browser.
+        {% endcomment %}
+        <video
+          class="store-hero__video"
+          autoplay
+          muted
+          playsinline
+          webkit-playsinline
+          loop
+          preload="metadata"
+          disablepictureinpicture
+          {% if fallback_poster != blank %}poster="{{ fallback_poster | image_url: width: 1800 }}"{% endif %}
+          {% if desktop_poster != blank %}data-desktop-poster="{{ desktop_poster | image_url: width: 1800 }}"{% endif %}
+          {% if mobile_poster != blank %}data-mobile-poster="{{ mobile_poster | image_url: width: 1000 }}"{% endif %}
+          aria-hidden="true"
+        >
+          {% if mobile_src != blank %}
+            <source src="{{ mobile_src | escape }}" media="(max-width: 767px)" type="video/mp4">
+          {% endif %}
+          {% if desktop_src != blank %}
+            <source src="{{ desktop_src | escape }}" media="(min-width: 768px)" type="video/mp4">
+            <source src="{{ desktop_src | escape }}" type="video/mp4">
+          {% endif %}
+        </video>
+        <button type="button" class="store-hero__play-button" hidden aria-label="{% if is_arabic %}تشغيل فيديو الخلفية{% else %}Play background video{% endif %}">{% if is_arabic %}تشغيل الفيديو{% else %}Play video{% endif %}</button>
+      {% elsif request.design_mode %}
+        <p class="store-hero__video-placeholder">Choose a Desktop or Mobile background video in the theme editor.</p>
+      {% endif %}
+    </div>
+
+    <div class="store-hero__card">
+      {% if section.settings.brand_logo != blank %}
+        {{ section.settings.brand_logo | image_url: width: 360 | image_tag: loading: 'eager', widths: '180,270,360', class: 'store-hero__logo', alt: section.settings.brand_text }}
+      {% else %}
+        <div class="store-hero__brand">{{ section.settings.brand_text }}</div>
+      {% endif %}
+      <h1 class="store-hero__title">{{ hero_heading }}</h1>
+      <div class="store-status{% if show_renovation_notice %} temporarily-closed{% endif %}"
+           role="status" aria-live="polite"
+           data-times="{{ times_json | strip_newlines | escape }}"
+           data-timezone="{{ matched_store.settings.timezone | default: 'Asia/Riyadh' | escape }}"
+           data-timezone-abbreviation="{{ matched_store.settings.timezone_abbreviation | escape }}"
+           data-store-found="{% if matched_store != blank %}true{% else %}false{% endif %}"
+           {% if show_renovation_notice %}data-renovation="1"{% endif %}>
+        {% if show_renovation_notice %}
+          {% if is_arabic %}مغلق مؤقتاً للتجديد{% else %}Temporarily closed for renovation{% endif %}
+        {% elsif server_status_available %}
+          {% if server_status_open %}
+            {% if is_arabic %}مفتوح - يغلق الساعة{% else %}Open - Closes at{% endif %}
+          {% else %}
+            {% if is_arabic %}مغلق - يفتح الساعة{% else %}Closed - Opens at{% endif %}
+          {% endif %}
+          <bdi>{{ server_status_time | escape }}{% if server_status_label != blank %} {{ server_status_label | escape }}{% endif %}</bdi>
+        {% elsif matched_store != blank %}
+          {% if is_arabic %}ساعات العمل غير متوفرة{% else %}Hours not available{% endif %}
+        {% else %}
+          {% if is_arabic %}ساعات العمل غير متوفرة{% else %}Hours not available{% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="store-locator-container"{% if is_arabic %} dir="rtl" lang="ar"{% endif %}>
+  {% unless section.settings.hide_sidebar %}
+  <aside class="store-sidebar">
+    <div class="accordion">
+      <h3>{% if is_arabic %}تصفية حسب{% else %}Filter by{% endif %}</h3>
+      <button class="accordion-toggle" aria-expanded="true">
+        {% if is_arabic %}المناطق{% else %}Regions{% endif %}
+        <span class="accordion-arrow">&#9654;</span>
+      </button>
+      <div class="accordion-content">
+        <div class="region-checkboxes">
+          {% for region in region_list %}
+          {% assign region_value = region | handle %}
+          <label><input type="checkbox" name="region" value="{{ region_value }}">{{ region }}</label>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </aside>
+  {% endunless %}
+
+  <main class="store-main">
+    {% unless section.settings.hide_search %}
+    <div class="store-search-bar">
+      <input type="text" id="store-search" class="store-search" placeholder="{% if is_arabic %}ابحث عن فرع أو مدينة أو منطقة{% else %}e.g. COACH MALL, WESTERN{% endif %}" />
+    </div>
+    {% endunless %}
+
+    {% unless section.settings.hide_region_counts %}
+    <div class="region-counts-bar">
+      <div id="region-counts" class="region-counts"></div>
+      <button id="clear-filters" class="clear-filters">{% if is_arabic %}مسح التصفية{% else %}Clear Filters{% endif %}</button>
+    </div>
+    {% endunless %}
+
+    <div id="store-list" class="store-list">
+  {% if matched_store != blank %}
+    {% assign block = matched_store %}
+      <div class="store-card" 
+     data-region="{{ block.settings.region | handle }}" 
+     data-name="{{ block.settings.store_name | handle }}"
+     data-city="{{ block.settings.city | handle }}"
+     data-times='{{ times_json | strip_newlines | escape }}'
+     data-timezone="{{ block.settings.timezone }}"
+      data-timezone-abbreviation="{{ block.settings.timezone_abbreviation | escape }}"
+     {% if show_renovation_notice %}data-renovation="1"{% endif %}>
+        <div class="store-card-main">
+          <div class="store-card-left">
+            <h4 class="store_Box_Heading">{% if is_arabic %}العنوان{% else %}Address{% endif %}</h4>
+            <p>{{ block.settings.region }}</p>
+            <div class="icon-inline-box">
+                <div class="icon-inline">
+                  <!-- Address SVG -->
+                  <svg class="h-5 w-5" viewBox="0 0 18 25" version="1.1" xmlns="http://www.w3.org/2000/svg" role="presentation"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-3.000000, 0.760000)"><g><rect id="Padding" x="0" y="0" width="24" height="24"></rect></g><g transform="translate(3.000000, 0.000000)" fill="#000000"><path d="M9.1275,21.933 L9.4575,21.516 C9.7365,21.162 10.029,20.781 10.3305,20.3835 C11.283,19.1205 12.1755,17.8725 12.9735,16.677 C13.5255,15.852 14.0235,15.0675 14.4615,14.3295 C16.044,11.6685 16.8,9.7455 16.8,8.52 C16.8,4.527 13.3395,1.2 9,1.2 C4.6605,1.2 1.2,4.527 1.2,8.52 C1.2,9.7455 1.956,11.6685 3.54,14.3295 C3.978,15.0675 4.4745,15.8505 5.025,16.677 C5.826,17.8725 6.717,19.122 7.6695,20.382 C7.9695,20.781 8.2635,21.162 8.541,21.516 L8.871,21.933 L9,22.0905 L9.1275,21.933 L9.1275,21.933 Z M10.4025,22.257 L10.0605,22.6875 L9,24 C9,24 7.02,21.5145 6.7125,21.1065 C5.7555,19.8405 4.8495,18.5715 4.0275,17.343 C3.468,16.503 2.9595,15.7035 2.508,14.943 C0.849,12.153 0,10.041 0,8.52 C0,3.9195 3.939,0 9,0 C14.061,0 18,3.9195 18,8.52 C18,10.041 17.151,12.1545 15.492,14.943 C15.042,15.7035 14.532,16.503 13.9725,17.343 C13.1505,18.573 12.2445,19.8405 11.2875,21.108 C10.98,21.513 10.6815,21.9 10.4025,22.257 L10.4025,22.257 Z"></path><path d="M9,11.7145 C10.7745,11.7145 12.2145,10.2745 12.2145,8.5 C12.2145,6.7255 10.7745,5.2855 9,5.2855 C7.2255,5.2855 5.7855,6.7255 5.7855,8.5 C5.7855,10.2745 7.2255,11.7145 9,11.7145 Z M9,13 C6.5145,13 4.5,10.9855 4.5,8.5 C4.5,6.0145 6.5145,4 9,4 C11.4855,4 13.5,6.0145 13.5,8.5 C13.5,10.9855 11.4855,13 9,13 Z"></path></g></g></g></svg>
+                </div>
+                <div class="icon-inlineText"> {{ block.settings.address }}</div>
+              </div>
+          </div>
+          <div class="store-card-mid">
+            <div class="store-hours">
+              <h4 class="store_Box_Heading">{% if is_arabic %}ساعات العمل{% else %}Store Hours{% endif %}</h4>
+              <table class="store-hours-table">
+  <tbody class="store-hours-body">
+    {% for d in days %}
+      {% assign open_key = d | append: '_open' %}
+      {% assign close_key = d | append: '_close' %}
+      {% assign open_time = block.settings[open_key] %}
+      {% assign close_time = block.settings[close_key] %}
+      <tr class="store-hours-row">
+        <td class="store-hours-day">
+           {% if is_arabic %}
+             {% case d %}
+               {% when 'monday' %}الاثنين
+               {% when 'tuesday' %}الثلاثاء
+               {% when 'wednesday' %}الأربعاء
+               {% when 'thursday' %}الخميس
+               {% when 'friday' %}الجمعة
+               {% when 'saturday' %}السبت
+               {% when 'sunday' %}الأحد
+             {% endcase %}
+           {% else %}
+             {{ d | capitalize }}
+           {% endif %}
+         </td>
+        <td class="store-hours-time" data-opening="{{ open_time | escape }}" data-closing="{{ close_time | escape }}">
+          <span dir="auto">{{ open_time }}{% if open_time != blank and close_time != blank %} - {{ close_time }}{% endif %}</span>
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+            </div>
+          </div>
+          <div class="store-card-right">
+            <div class="store-card-right_Inner">
+              <a href="tel:{{ block.settings.contact }}" class="contact-phone" target="_blank">
+              <div class="icon-inline-box-call">
+                <div class="icon-inline">
+      <svg width="22px" height="23px" viewBox="0 0 22 23" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-1.000000, -1.000000)" fill="#000000"><path d="M14.6078079,5.01001303 C16.8251487,5.44180532 18.5585948,7.17509923 18.990425,9.39224549 C19.0445314,9.66785759 18.8638365,9.9363242 18.5871793,9.99042583 C18.311543,10.0445275 18.0430528,9.86384842 17.9889464,9.58721553 C17.6357236,7.7783835 16.2207906,6.36459548 14.4128207,6.01140367 C14.1361635,5.95730204 13.9554686,5.68985622 14.009575,5.41322333 C14.058577,5.15904772 14.2882739,4.98653496 14.5394092,5.00082596 L14.6078079,5.01001303 L14.6078079,5.01001303 Z M14.5656833,1.00407414 C18.997505,1.49704566 22.4984001,4.99673602 22.9969291,9.43449821 C23.0274513,9.71357713 22.8270223,9.9661741 22.548253,9.99673019 C22.2684662,10.0283048 22.0171669,9.82765318 21.9856273,9.54857426 C21.5400033,5.5844314 18.4124964,2.45548822 14.4527512,2.01548058 C14.1739819,1.9849245 13.9725354,1.73232752 14.0030576,1.45324861 C14.031545,1.19657749 14.2452003,1.00611122 14.4964997,1 L14.5656833,1.00305561 L14.5656833,1.00407414 Z M6.78899356,2 L3.63633059,2 C2.89509217,2 2.18904925,2.31192207 1.68991316,2.85805182 C1.19184361,3.40418158 0.944408623,4.13448376 1.01053349,4.87010883 C1.36568801,8.20969763 2.50154256,11.4098264 4.32530903,14.2203187 C5.98163027,16.8210887 8.19361369,19.0290285 10.8023463,20.6844511 C13.6019878,22.496367 16.7919793,23.6290805 20.1131541,23.9889087 C20.8629247,24.0570419 21.5966974,23.8089946 22.1448939,23.3075773 C22.6920238,22.8072245 23.0023841,22.0982139 22.9991845,21.3562013 L22.9991845,18.2071724 C23.0322469,16.883899 22.0563719,15.7341521 20.7296085,15.5478505 C19.7547999,15.4190363 18.801322,15.1816349 17.8841062,14.8399045 L17.7390581,14.7909338 C16.8133099,14.5034971 15.7979733,14.7462215 15.1025957,15.4328758 L14.0541966,16.4782938 L13.8003624,16.3228651 C11.7174291,15.018754 9.95658794,13.2611318 8.64902204,11.1820062 L8.49437518,10.9265069 L9.53957468,9.88428265 C10.2296196,9.18804705 10.4727885,8.17456648 10.1848254,7.24944609 L10.1346985,7.10466315 C9.79340884,6.18912398 9.55557263,5.23845366 9.42758902,4.26968547 C9.24201278,2.95599322 8.11362394,1.98722503 6.78899356,2.00106458 L6.78899356,2 Z M3.58147357,3 L6.76495246,3 C7.55948008,2.99257163 8.23590224,3.57330049 8.34649189,4.35760588 C8.48607107,5.40763223 8.7437557,6.44480111 9.11739842,7.44125468 C9.33535667,8.01984062 9.19577749,8.67021409 8.76200836,9.10843937 L7.41775353,10.4499016 C7.24703746,10.620263 7.21160582,10.8838411 7.33185865,11.0927749 C8.88762962,13.8249863 11.153107,16.0857573 13.8899325,17.6382962 C14.100375,17.7572278 14.3634281,17.7218698 14.5341441,17.5515083 L15.8805463,16.2079032 C16.3175365,15.7771781 16.9692639,15.6378889 17.5479806,15.8543229 C18.5475823,16.2282609 19.5858366,16.4864816 20.6434173,16.6257708 C21.4347238,16.7361307 22.0198827,17.4250766 21.9994826,18.2275967 L21.9994826,21.4119623 C22.00163,21.8587593 21.8148087,22.2841271 21.4873344,22.5841346 C21.1587865,22.8841421 20.7185753,23.0341459 20.2740693,22.9934306 C17.1066957,22.6505648 14.0552802,21.5662519 11.3742863,19.8315655 C8.87689276,18.2479544 6.76280509,16.1382586 5.17911829,13.6492676 C3.43115753,10.9577715 2.34458734,7.8976947 2.00637626,4.71332909 C1.96664988,4.27938964 2.11374485,3.84223581 2.41437692,3.51437044 C2.71393531,3.18757653 3.13696758,3 3.58147357,3 L3.58147357,3 Z"></path></g></g></svg>
+                </div>
+                <div class="icon-inlineText">
+                  <p>{% if is_arabic %}اتصال{% else %}Call{% endif %}</p>
+                  {{ block.settings.contact }}
+                </div>
+              </div>
+            </a>
+            
+            <a href="https://wa.me/{{ block.settings.contact | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}" class="contact-phone" target="_blank">
+              <div class="icon-inline-box-call">
+                <div class="icon-inline">
+                  <!-- WhatsApp SVG -->
+                  <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" viewBox="0 0 16 16">
+      <g transform="scale(0.80) translate(1.6,1.6)">
+        <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.430.050-.197-.100-.836-.308-1.592-.985-.590-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.100-.114.133-.198.198-.330.065-.134.034-.248-.015-.347-.050-.099-.445-1.076-.612-1.470-.160-.389-.323-.335-.445-.340-.114-.007-.247-.007-.380-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.710 1.916.810 2.049c.098.133 1.394 2.132 3.383 2.992.470.205.840.326 1.129.418.475.152.904.129 1.246.080.380-.058 1.171-.480 1.338-.943.164-.464.164-.860.114-.943-.049-.084-.182-.133-.380-.232"></path>
+        </g>
+      </svg>
+                </div>
+                <div class="icon-inlineText">
+                  <p>{% if is_arabic %}واتساب{% else %}Whatsapp{% endif %}</p>
+                  {{ block.settings.contact }}
+                </div>
+              </div>
+            </a>
+            </div>
+          </div>
+        </div>
+      </div>
+  {% elsif request.design_mode %}
+    <p class="no-results">{% if is_arabic %}لم يتم ربط أي فرع بهذه الصفحة. اختر «Store page» من إعدادات بلوك الفرع.{% else %}No store is linked to this page. Select “Store page” in the store block settings.{% endif %}</p>
+  {% endif %}
+</div>
+
+    <div id="no-results" class="no-results" hidden>{% if is_arabic %}لم يتم العثور على فروع. جرّب تعديل البحث أو التصفية.{% else %}No stores found. Try adjusting your search or filters.{% endif %}</div>
+  </main>
+</div>
+
+{% comment %}Independent Arabic hours updater: add the companion JS file to Assets.{% endcomment %}
+{% if is_arabic %}
+  <script src="{{ 'store-locator-live-hours-ar.js' | asset_url }}" defer></script>
+{% endif %}
+<script>
+(function () {
+  const rootId = 'shopify-section-{{ section.id }}';
+  const isArabic = {{ is_arabic | json }} || /^\/ar(?:\/|$)/i.test(window.location.pathname) || /^ar(?:-|$)/i.test(document.documentElement.lang || '');
+  const dayKeys = ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+  const abbreviations = {
+    'Africa/Johannesburg': 'SAST',
+    'Asia/Riyadh': 'AST',
+    'Asia/Karachi': 'PKT',
+    'Asia/Dubai': 'GST'
+  };
+
+  // Supports English and translated Arabic clock strings, including Arabic-Indic digits.
+  function normalizeTime(value) {
+    return String(value == null ? '' : value)
+      .trim()
+      .replace(/[\u0660-\u0669]/g, digit => String(digit.charCodeAt(0) - 0x0660))
+      .replace(/[\u06F0-\u06F9]/g, digit => String(digit.charCodeAt(0) - 0x06F0))
+      .replace(/[\u064B-\u065F\u0670\u200E\u200F\u061C]/g, '')
+      .replace(/\u00A0/g, ' ')
+      .replace(/قبل الظهر|صباحا?|صباح/g, 'AM')
+      .replace(/بعد الظهر|مساء/g, 'PM')
+      .replace(/A\.?\s*M\.?/ig, 'AM')
+      .replace(/P\.?\s*M\.?/ig, 'PM');
+  }
+
+  function parseMinutes(value) {
+    const raw = normalizeTime(value);
+    const match = raw.match(/^(\d{1,2})\s*[:：]\s*(\d{1,2})\s*(AM|PM|ص|م)\.?$/i) ||
+                  raw.match(/^(\d{1,2})\s*[:：]\s*(\d{1,2})$/);
+    if (!match) return null;
+    let hour = Number(match[1]);
+    const minute = Number(match[2]);
+    const period = (match[3] || '').toUpperCase();
+    if (minute > 59) return null;
+    if (period) {
+      if (hour < 1 || hour > 12) return null;
+      hour = hour % 12 + (period === 'PM' || period === 'م' ? 12 : 0);
+    } else if (hour > 23) {
+      return null;
+    }
+    return hour * 60 + minute;
+  }
+
+  function formatDisplayTime(value) {
+    if (!isArabic) return String(value || '').trim();
+    const totalMinutes = parseMinutes(value);
+    if (totalMinutes === null) return String(value || '').trim();
+    const hour24 = Math.floor(totalMinutes / 60);
+    const hour12 = hour24 % 12 || 12;
+    const minutes = totalMinutes % 60;
+    const readable = `${String(hour12).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+    const arabicDigits = readable.replace(/\d/g, digit => '٠١٢٣٤٥٦٧٨٩'[Number(digit)]);
+    return `${arabicDigits} ${hour24 >= 12 ? 'م' : 'ص'}`;
+  }
+
+  function validHours(times, key) {
+    const raw = times && times[key];
+    if (!raw || !raw.includes('|')) return null;
+    const [opening, closing] = raw.split('|').map(item => item.trim());
+    const start = parseMinutes(opening);
+    const end = parseMinutes(closing);
+    if (start === null || end === null) return null;
+    return { opening, closing, start, end, overnight: end <= start };
+  }
+
+  function currentStoreClock(timeZone) {
+    // en-US is intentional; weekday indices must never change with the site locale.
+    const format = new Intl.DateTimeFormat('en-US', {
+      timeZone, weekday: 'long', hour: '2-digit', minute: '2-digit',
+      hourCycle: 'h23', timeZoneName: 'short'
+    });
+    const fields = Object.fromEntries(format.formatToParts(new Date()).map(p => [p.type, p.value]));
+    return {
+      dayIndex: dayKeys.indexOf(fields.weekday.toLowerCase()),
+      minute: Number(fields.hour) * 60 + Number(fields.minute),
+      timeZoneLabel: fields.timeZoneName || ''
+    };
+  }
+
+  function updateStatus(section) {
+    const status = section.querySelector('.store-hero__card .store-status');
+    if (!status || status.dataset.renovation === '1') return;
+    const card = section.querySelector('.store-card');
+    const source = status.dataset.storeFound === 'true' ? status : card;
+    const arabic = isArabic;
+
+    function setStatus(message, statusClass) {
+      // Important: only write changed content. Avoids loops when translation
+      // apps modify hero text or when a MutationObserver calls this again.
+      if (status.textContent.trim() !== message) status.textContent = message;
+      status.classList.toggle('open', statusClass === 'open');
+      status.classList.toggle('closed', statusClass === 'closed');
+    }
+
+    if (!source) {
+      setStatus(arabic ? 'ساعات العمل غير متوفرة' : 'Hours not available', 'closed');
+      return;
+    }
+    let times = {};
+    try { times = JSON.parse(source.dataset.times || '{}'); }
+    catch (error) { times = {}; }
+
+    const tz = source.dataset.timezone || 'Asia/Riyadh';
+    let clock;
+    try { clock = currentStoreClock(tz); }
+    catch (error) { clock = currentStoreClock('Asia/Riyadh'); }
+    const index = Math.max(clock.dayIndex, 0);
+    const label = source.dataset.timezoneAbbreviation || abbreviations[tz] || clock.timeZoneLabel;
+    const suffix = label ? ' ' + label : '';
+    const today = validHours(times, dayKeys[index]);
+    const yesterday = validHours(times, dayKeys[(index + 6) % 7]);
+    let closing = null;
+
+    if (today && (today.overnight
+      ? clock.minute >= today.start
+      : clock.minute >= today.start && clock.minute < today.end)) {
+      closing = today.closing;
+    } else if (yesterday && yesterday.overnight && clock.minute < yesterday.end) {
+      closing = yesterday.closing;
+    }
+
+    if (closing) {
+      const time = formatDisplayTime(closing);
+      setStatus(arabic
+        ? `مفتوح - يغلق الساعة ${time}${suffix}`
+        : `Open - Closes at ${time}${suffix}`, 'open');
+      return;
+    }
+
+    let nextOpening = null;
+    if (today && clock.minute < today.start) nextOpening = today.opening;
+    if (!nextOpening) {
+      for (let offset = 1; offset <= 7; offset++) {
+        const next = validHours(times, dayKeys[(index + offset) % 7]);
+        if (next) { nextOpening = next.opening; break; }
+      }
+    }
+
+    if (nextOpening) {
+      const time = formatDisplayTime(nextOpening);
+      setStatus(arabic
+        ? `مغلق - يفتح الساعة ${time}${suffix}`
+        : `Closed - Opens at ${time}${suffix}`, 'closed');
+    } else {
+      setStatus(arabic ? 'ساعات العمل غير متوفرة' : 'Hours not available', 'closed');
+    }
+  }
+
+  function localizeHoursTable(section) {
+    if (!isArabic) return;
+    section.querySelectorAll('.store-hours-time').forEach(cell => {
+      const opening = cell.dataset.opening || '';
+      const closing = cell.dataset.closing || '';
+      const label = cell.querySelector('span');
+      if (!label || parseMinutes(opening) === null || parseMinutes(closing) === null) return;
+      label.textContent = `${formatDisplayTime(opening)} - ${formatDisplayTime(closing)}`;
+    });
+  }
+
+  function initHeroVideo(section) {
+    const hero = section.querySelector('.store-hero');
+    const video = section.querySelector('.store-hero__video');
+    if (!hero || !video) return;
+
+    const mobile = window.matchMedia('(max-width: 767px)');
+    const playButton = section.querySelector('.store-hero__play-button');
+    let activeSize = mobile.matches;
+
+    function play() {
+      video.muted = true;
+      video.defaultMuted = true;
+      const attempt = video.play();
+      if (attempt && typeof attempt.then === 'function') {
+        attempt.then(() => {
+          if (playButton) playButton.hidden = true;
+        }).catch(() => {
+          // Some browser/OS settings require a gesture to start a background video.
+          if (playButton) playButton.hidden = false;
+        });
+      }
+    }
+
+    function onScreenSizeChanged() {
+      const isMobile = mobile.matches;
+      if (activeSize !== isMobile) {
+        activeSize = isMobile;
+        // Ask the browser to re-evaluate the <source media> rules.
+        video.load();
+      }
+      const poster = isMobile ? video.dataset.mobilePoster : video.dataset.desktopPoster;
+      if (poster) video.poster = poster;
+      play();
+    }
+
+    video.addEventListener('playing', () => {
+      if (playButton) playButton.hidden = true;
+    });
+    video.addEventListener('error', () => {
+      if (playButton) playButton.hidden = false;
+    });
+    if (playButton) playButton.addEventListener('click', play);
+    if (mobile.addEventListener) mobile.addEventListener('change', onScreenSizeChanged);
+    else if (mobile.addListener) mobile.addListener(onScreenSizeChanged);
+
+    onScreenSizeChanged();
+  }
+
+  function initFilters(section) {
+    const search = section.querySelector('.store-search');
+    const stores = Array.from(section.querySelectorAll('.store-card'));
+    const results = section.querySelector('.no-results');
+    const badges = section.querySelector('.region-counts');
+    const clear = section.querySelector('.clear-filters');
+    const checkboxes = Array.from(section.querySelectorAll('input[name="region"]'));
+    const toggle = section.querySelector('.accordion-toggle');
+    const content = section.querySelector('.accordion-content');
+
+    function filter() {
+      const query = (search ? search.value : '').trim().toLowerCase();
+      const selected = checkboxes.filter(c => c.checked).map(c => c.value);
+      const visible = [];
+      stores.forEach(store => {
+        const region = store.dataset.region || '';
+        const searchable = [store.dataset.name, region, store.dataset.city, store.querySelector('.store-card-left')?.textContent || ''].join(' ').toLowerCase();
+        const show = (!selected.length || selected.includes(region)) && (!query || searchable.includes(query));
+        store.hidden = !show;
+        if (show) visible.push(store);
+      });
+      if (results) results.hidden = visible.length > 0;
+      if (badges) {
+        badges.replaceChildren();
+        const counts = {};
+        visible.forEach(store => { const region = store.dataset.region || ''; if (region) counts[region] = (counts[region] || 0) + 1; });
+        Object.entries(counts).forEach(([region, count]) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'region-badge';
+          button.textContent = `${region.replace(/-/g, ' ').replace(/\b\w/g, letter => letter.toUpperCase())} (${count})`;
+          button.addEventListener('click', () => {
+            checkboxes.forEach(c => { c.checked = c.value === region; });
+            filter();
+          });
+          badges.appendChild(button);
+        });
+      }
+    }
+    if (search) search.addEventListener('input', filter);
+    checkboxes.forEach(c => c.addEventListener('change', filter));
+    if (clear) clear.addEventListener('click', () => {
+      if (search) search.value = '';
+      checkboxes.forEach(c => { c.checked = false; });
+      filter();
+    });
+    if (toggle && content) toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      content.classList.toggle('collapsed', expanded);
+    });
+    filter();
+  }
+
+  function init() {
+    const section = document.getElementById(rootId);
+    if (!section) return;
+
+    // Live opening hours are the primary feature. Run them first.
+    updateStatus(section);
+    if (section.dataset.storeHeroInitialized === 'true') return;
+    section.dataset.storeHeroInitialized = 'true';
+
+    try { localizeHoursTable(section); } catch (error) { console.warn('Store hours table:', error); }
+    try { initFilters(section); } catch (error) { console.warn('Store filters:', error); }
+    try { initHeroVideo(section); } catch (error) { console.warn('Store hero video:', error); }
+
+    // Re-apply dynamic hours if a translation app replaces the hero text.
+    const heroCard = section.querySelector('.store-hero__card');
+    if (heroCard && typeof MutationObserver !== 'undefined') {
+      let updateQueued = false;
+      const observer = new MutationObserver(() => {
+        if (updateQueued) return;
+        updateQueued = true;
+        Promise.resolve().then(() => {
+          updateQueued = false;
+          if (section.isConnected) updateStatus(section);
+          else observer.disconnect();
+        });
+      });
+      observer.observe(heroCard, { childList: true, subtree: true, characterData: true });
+    }
+
+    const interval = setInterval(() => {
+      if (!section.isConnected) { clearInterval(interval); return; }
+      updateStatus(section);
+    }, 60000);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+  window.addEventListener('pageshow', init);
+  document.addEventListener('shopify:section:load', event => {
+    if (event.detail && event.detail.sectionId === '{{ section.id }}') init();
+  });
+})();
+</script>
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --store-hero-width: {{ section.settings.hero_max_width }}px;
+    --store-hero-desktop-height: {{ section.settings.hero_desktop_height }}px;
+    --store-hero-mobile-height: {{ section.settings.hero_mobile_height }}px;
+    --store-hero-position-desktop: {{ section.settings.desktop_media_position }};
+    --store-hero-position-mobile: {{ section.settings.mobile_media_position }};
+  }
+  #shopify-section-{{ section.id }} [hidden] { display: none !important; }
+  #shopify-section-{{ section.id }} .store-hero-shell {
+    width: min(var(--store-hero-width), calc(100% - 40px));
+    margin: 0 auto;
+  }
+  #shopify-section-{{ section.id }} .store-hero__breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 12px 0 8px;
+    font-family: 'Bembo', 'Times New Roman', serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: #111;
+  }
+  #shopify-section-{{ section.id }} .store-hero__breadcrumbs a {
+    color: inherit;
+    text-decoration: none;
+        text-transform: uppercase;
+  }
+  #shopify-section-{{ section.id }} .store-hero__breadcrumbs a:hover { text-decoration: underline; }
+  #shopify-section-{{ section.id }} .store-hero {
+    width: 100%;
+    height: var(--store-hero-desktop-height);
+    position: relative;
+    overflow: hidden;
+    background: #e7e5e3;
+    isolation: isolate;
+  }
+  #shopify-section-{{ section.id }} .store-hero__media,
+  #shopify-section-{{ section.id }} .store-hero__picture,
+  #shopify-section-{{ section.id }} .store-hero__poster,
+  #shopify-section-{{ section.id }} .store-hero__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+  }
+  #shopify-section-{{ section.id }} .store-hero__media { z-index: 0; }
+  #shopify-section-{{ section.id }} .store-hero__poster,
+  #shopify-section-{{ section.id }} .store-hero__video {
+    object-fit: cover;
+    object-position: var(--store-hero-position-desktop);
+  }
+  #shopify-section-{{ section.id }} .store-hero__video {
+    opacity: 1;
+    pointer-events: none;
+  }
+  #shopify-section-{{ section.id }} .store-hero__play-button {
+    position: absolute;
+    z-index: 3;
+    left: 14px;
+    bottom: 14px;
+    border: 1px solid #fff;
+    border-radius: 4px;
+    padding: 9px 13px;
+    background: rgba(0, 0, 0, .65);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+  }
+  #shopify-section-{{ section.id }} .store-hero__video-placeholder {
+    position: absolute;
+    z-index: 2;
+    left: 15px;
+    top: 15px;
+    max-width: 360px;
+    margin: 0;
+    padding: 12px;
+    background: rgba(255, 255, 255, .92);
+    font: 14px/1.35 Arial, sans-serif;
+  }
+  #shopify-section-{{ section.id }} .store-hero__card {
+    box-sizing: border-box;
+    position: absolute;
+    z-index: 1;
+    right: 40px;
+    bottom: 28px;
+    width: 327px;
+    max-width: calc(100% - 40px);
+    padding: 32px 20px 39px;
+    border-radius: 7px;
+    background: #fff;
+    color: #000;
+    text-align: center;
+    box-shadow: none;
+  }
+  #shopify-section-{{ section.id }} .store-hero__logo {
+    display: block;
+    width: auto;
+    height: 19px;
+    max-width: 160px;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+  #shopify-section-{{ section.id }} .store-hero__brand {
+    margin: 0;
+    font-family: 'BemboMTPro-Regular', 'Bembo', 'Times New Roman', serif;
+    font-size: 21px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -1.5px;
+  }
+  #shopify-section-{{ section.id }} h1.store-hero__title {
+    margin: 24px 0 11px;
+    padding: 0;
+    font-family: 'BemboMTPro-Regular', 'Bembo', 'Times New Roman', serif;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.14;
+    letter-spacing: normal;
+    text-align: center;
+    color: #050505;
+    text-transform: none;
+  }
+  #shopify-section-{{ section.id }} .store-status {
+    margin: 0;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: #111;
+  }
+  #shopify-section-{{ section.id }} .store-status.temporarily-closed { color: #b80000; }
+
+  /* Existing store information remains below the hero */
+  #shopify-section-{{ section.id }} .store-locator-container {
+    width: min(var(--store-hero-width), calc(100% - 40px));
+    display: flex;
+    gap: 30px;
+    margin: 40px auto 60px;
+  }
+  #shopify-section-{{ section.id }} .store-sidebar { flex: 0 0 20%; min-width: 0; }
+  #shopify-section-{{ section.id }} .store-main { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  #shopify-section-{{ section.id }} .accordion { border-bottom: 1px solid #e5e7eb; padding-bottom: 10px; }
+  #shopify-section-{{ section.id }} .accordion h3 { font-size: 14px; font-weight: 600; text-transform: uppercase; }
+  #shopify-section-{{ section.id }} .accordion-toggle {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; border: 0; background: #fff; text-align: left;
+    padding: 12px 0; cursor: pointer; font-size: 16px;
+  }
+  #shopify-section-{{ section.id }} .accordion-arrow { font-size: 12px; transition: transform .2s ease; }
+  #shopify-section-{{ section.id }} .accordion-toggle[aria-expanded="true"] .accordion-arrow { transform: rotate(90deg); }
+  #shopify-section-{{ section.id }} .accordion-content { max-height: 700px; overflow: hidden; transition: max-height .25s ease; }
+  #shopify-section-{{ section.id }} .accordion-content.collapsed { max-height: 0; }
+  #shopify-section-{{ section.id }} .region-checkboxes label { display: flex; align-items: center; gap: 8px; padding: 10px 0; font-size: 15px; }
+  #shopify-section-{{ section.id }} .region-checkboxes input { margin: 0; }
+  #shopify-section-{{ section.id }} .store-search-bar { display: flex; justify-content: center; width: 100%; }
+  #shopify-section-{{ section.id }} .store-search { width: 100%; max-width: 520px; padding: 13px 14px; border: 1px solid #ccc; border-radius: 4px; font-size: 15px; }
+  #shopify-section-{{ section.id }} .region-counts-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 0; border-bottom: 1px solid #dedede; }
+  #shopify-section-{{ section.id }} .region-counts { display: flex; gap: 8px; flex-wrap: wrap; }
+  #shopify-section-{{ section.id }} .region-badge, #shopify-section-{{ section.id }} .clear-filters {
+    padding: 7px 12px; border-radius: 16px; font-size: 13px; cursor: pointer;
+  }
+  #shopify-section-{{ section.id }} .region-badge { background: #f5f5f5; border: 1px solid #ccc; }
+  #shopify-section-{{ section.id }} .clear-filters { background: #111; color: #fff; border: 1px solid #111; }
+  #shopify-section-{{ section.id }} .store-list { display: flex; flex-direction: column; gap: 24px; }
+  #shopify-section-{{ section.id }} .store-card { padding: 0 0 30px; border-bottom: 1px solid #e5e7eb; }
+  #shopify-section-{{ section.id }} .store-card-main { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 30px; }
+  #shopify-section-{{ section.id }} .store_Box_Heading { font-family: 'BemboMTPro-Regular', Georgia, serif; font-size: 16px; margin: 0 0 12px; text-transform: uppercase; }
+  #shopify-section-{{ section.id }} .store-card-left p { margin: 0; }
+  #shopify-section-{{ section.id }} .store-hours-table { width: 100%; border-collapse: collapse; }
+  #shopify-section-{{ section.id }} .store-hours-table td { font-family: 'BemboMTPro-Regular', Georgia, serif; padding: 3px 6px; font-size: 15px; }
+  #shopify-section-{{ section.id }} .store-hours-table .store-hours-day { font-weight: 400; }
+  #shopify-section-{{ section.id }} .store-card-right_Inner { display: flex; flex-direction: column; gap: 22px; padding: 30px; background: #f2f2f2; }
+  #shopify-section-{{ section.id }} .icon-inline-box { display: flex; align-items: flex-start; margin-top: 12px; }
+  #shopify-section-{{ section.id }} .icon-inline { flex: 0 0 auto; }
+  #shopify-section-{{ section.id }} .icon-inline-box .icon-inlineText { flex: 1; min-width: 0; }
+  #shopify-section-{{ section.id }} .icon-inlineText { line-height: 1.5; overflow-wrap: anywhere; }
+  #shopify-section-{{ section.id }} .icon-inline-box-call { display: flex; align-items: center; gap: 12px; }
+  #shopify-section-{{ section.id }} .icon-inline-box-call p { margin: 0 0 4px; }
+  #shopify-section-{{ section.id }} .contact-phone { color: #000; text-decoration: none; }
+  #shopify-section-{{ section.id }} .contact-phone:hover { text-decoration: underline; }
+  #shopify-section-{{ section.id }} .no-results { text-align: center; padding: 30px; font-size: 15px; color: #555; }
+  /* RTL affects content direction only, not the established hero/card styling. */
+  #shopify-section-{{ section.id }} .store-locator-container[dir="rtl"] .store-search { text-align: right; }
+  #shopify-section-{{ section.id }} .store-locator-container[dir="rtl"] .store-hours-time { unicode-bidi: isolate; }
+  #shopify-section-{{ section.id }} .store-locator-container[dir="rtl"] .accordion-toggle { text-align: right; }
+
+  @media (max-width: 1023px) {
+    #shopify-section-{{ section.id }} .store-locator-container { flex-direction: column; margin-top: 28px; }
+    #shopify-section-{{ section.id }} .store-sidebar { flex-basis: auto; }
+    #shopify-section-{{ section.id }} .store-main { width: 100%; }
+    #shopify-section-{{ section.id }} .store-card-main { grid-template-columns: 1fr; gap: 24px; }
+    #shopify-section-{{ section.id }} .store-card-left { border-bottom: 1px dashed #d8d8d8; padding-bottom: 24px; }
+  }
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} .store-hero-shell,
+    #shopify-section-{{ section.id }} .store-locator-container { width: calc(100% - 40px); }
+    #shopify-section-{{ section.id }} .store-hero__breadcrumbs { padding: 20px 0 9px; font-size: 13px; }
+    #shopify-section-{{ section.id }} .store-hero { height: var(--store-hero-mobile-height); border-radius: 7px; }
+    #shopify-section-{{ section.id }} .store-hero__poster,
+    #shopify-section-{{ section.id }} .store-hero__video { object-position: var(--store-hero-position-mobile); }
+    #shopify-section-{{ section.id }} .store-hero__card {
+      width: 290px;
+      max-width: calc(100% - 28px);
+      left: 50%; right: auto; bottom: 13px;
+      transform: translateX(-50%);
+      padding: 18px 14px 19px;
+      border-radius: 6px;
+    }
+    #shopify-section-{{ section.id }} .store-hero__logo { height: 18px; }
+    #shopify-section-{{ section.id }} .store-hero__brand { font-size: 20px; }
+    #shopify-section-{{ section.id }} h1.store-hero__title { margin: 24px 0 10px; font-size: 26px; letter-spacing: normal; }
+    #shopify-section-{{ section.id }} .store-status { font-size: 16px; }
+    #shopify-section-{{ section.id }} .store-locator-container { margin-bottom: 36px; }
+    #shopify-section-{{ section.id }} .store-card-right_Inner { padding: 24px; }
+  }
+</style>

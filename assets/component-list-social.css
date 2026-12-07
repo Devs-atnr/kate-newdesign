@@ -1,0 +1,33 @@
+.list-social {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+@media only screen and (max-width: 749px) {
+  .list-social {
+    justify-content: center;
+  }
+}
+.footer__list-social {
+    padding-top: 8px;
+}
+.list-social__item .icon {
+  height: 25px;
+  width: 25px;
+}
+
+.list-social__link {
+  align-items: center;
+  display: flex;
+  padding: 1.1rem 0px;
+  color: rgb(var(--color-foreground));
+}
+
+.utility-bar .list-social__link {
+  padding: 0 0.8rem;
+  height: 3.8rem;
+}
+
+.list-social__link:hover .icon {
+  transform: scale(1.07);
+}

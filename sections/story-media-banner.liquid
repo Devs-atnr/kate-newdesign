@@ -1,0 +1,636 @@
+{%- liquid
+  assign heading_tag = section.settings.heading_tag | default: 'h2'
+  assign has_desktop_video = false
+  if section.settings.video_desktop != blank
+    assign has_desktop_video = true
+  endif
+  if section.settings.lazy_load
+    assign img_loading = 'lazy'
+  else
+    assign img_loading = 'eager'
+  endif
+-%}
+
+<section
+  id="StoryMediaBanner-{{ section.id }}"
+  class="story-media-banner{% if section.settings.scroll_pin %} story-media-banner--scroll-pin{% endif %}"
+  data-scroll-pin="{{ section.settings.scroll_pin }}"
+  data-desktop-pad="{{ section.settings.desktop_content_padding }}"
+  data-mobile-pad="{{ section.settings.mobile_content_padding }}"
+  {% if request.locale.iso_code == 'ar' %}dir="rtl"{% endif %}
+>
+  <div class="story-media-banner__media">
+    {%- comment -%} Desktop media {%- endcomment -%}
+    <div class="story-media-banner__media-desktop">
+      {%- if has_desktop_video -%}
+        {{
+          section.settings.video_desktop
+          | video_tag:
+            autoplay: section.settings.autoplay,
+            loop: section.settings.loop,
+            muted: true,
+            controls: false,
+            playsinline: true,
+            class: 'story-media-banner__video'
+        }}
+      {%- elsif section.settings.image_desktop != blank -%}
+        {{
+          section.settings.image_desktop
+          | image_url: width: 2400
+          | image_tag:
+            class: 'story-media-banner__image',
+            widths: '750, 1100, 1500, 1800, 2400',
+            sizes: '100vw',
+            alt: section.settings.heading,
+            loading: img_loading
+        }}
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'story-media-banner__placeholder' }}
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Mobile media {%- endcomment -%}
+    <div class="story-media-banner__media-mobile">
+      {%- if section.settings.video_mobile != blank -%}
+        {{
+          section.settings.video_mobile
+          | video_tag:
+            autoplay: section.settings.autoplay,
+            loop: section.settings.loop,
+            muted: true,
+            controls: false,
+            playsinline: true,
+            class: 'story-media-banner__video'
+        }}
+      {%- elsif has_desktop_video -%}
+        {{
+          section.settings.video_desktop
+          | video_tag:
+            autoplay: section.settings.autoplay,
+            loop: section.settings.loop,
+            muted: true,
+            controls: false,
+            playsinline: true,
+            class: 'story-media-banner__video'
+        }}
+      {%- elsif section.settings.image_mobile != blank -%}
+        {{
+          section.settings.image_mobile
+          | image_url: width: 1200
+          | image_tag:
+            class: 'story-media-banner__image',
+            widths: '375, 550, 750, 1100, 1200',
+            sizes: '100vw',
+            alt: section.settings.heading,
+            loading: img_loading
+        }}
+      {%- elsif section.settings.image_desktop != blank -%}
+        {{
+          section.settings.image_desktop
+          | image_url: width: 1200
+          | image_tag:
+            class: 'story-media-banner__image',
+            widths: '375, 550, 750, 1100, 1200',
+            sizes: '100vw',
+            alt: section.settings.heading,
+            loading: img_loading
+        }}
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'story-media-banner__placeholder' }}
+      {%- endif -%}
+    </div>
+
+    <div class="story-media-banner__overlay" aria-hidden="true"></div>
+
+    <div class="story-media-banner__content" data-story-banner-content>
+      {%- if section.settings.heading != blank -%}
+        <{{ heading_tag }} class="story-media-banner__heading">
+          {{ section.settings.heading | escape }}
+        </{{ heading_tag }}>
+      {%- endif -%}
+
+      {%- if section.settings.button_1_label != blank or section.settings.button_2_label != blank -%}
+        <div class="story-media-banner__links">
+          {%- if section.settings.button_1_label != blank -%}
+            <a
+              class="story-media-banner__link"
+              href="{% render 'localized-url', url: section.settings.button_1_link %}"
+              {% if section.settings.button_1_link == blank %}aria-disabled="true"{% endif %}
+            >
+              {{ section.settings.button_1_label | escape }}
+            </a>
+          {%- endif -%}
+          {%- if section.settings.button_2_label != blank -%}
+            <a
+              class="story-media-banner__link"
+              href="{% render 'localized-url', url: section.settings.button_2_link %}"
+              {% if section.settings.button_2_link == blank %}aria-disabled="true"{% endif %}
+            >
+              {{ section.settings.button_2_label | escape }}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% style %}
+  #StoryMediaBanner-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #111;
+  }
+
+  #StoryMediaBanner-{{ section.id }} .story-media-banner__media {
+    position: relative;
+    width: 100%;
+    min-height: {{ section.settings.mobile_min_height }}px;
+  }
+
+  #StoryMediaBanner-{{ section.id }} .story-media-banner__media-desktop {
+    display: none;
+  }
+
+  #StoryMediaBanner-{{ section.id }} .story-media-banner__media-mobile {
+    display: block;
+  }
+
+  #StoryMediaBanner-{{ section.id }} .story-media-banner__image,
+  #StoryMediaBanner-{{ section.id }} .story-media-banner__video,
+  #StoryMediaBanner-{{ section.id }} .story-media-banner__placeholder {
+    display: block;
+    width: 100%;
+    height: {{ section.settings.mobile_min_height }}px;
+    object-fit: cover;
+    object-position: {{ section.settings.mobile_focal_point }};
+  }
+
+  #StoryMediaBanner-{{ section.id }} .story-media-banner__placeholder {
+    background: #ddd;
+  }
+
+  #StoryMediaBanner-{{ section.id }} .story-media-banner__overlay {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 45%;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, {{ section.settings.overlay_opacity | divided_by: 100.0 }}) 0%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  #StoryMediaBanner-{{ section.id }} .story-media-banner__content {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.2rem;
+    padding: {{ section.settings.mobile_content_padding }}px 20px;
+    color: {{ section.settings.text_color }};
+    box-sizing: border-box;
+  }
+
+  #StoryMediaBanner-{{ section.id }} .story-media-banner__heading {
+    margin: 0;
+    color: {{ section.settings.text_color }};
+    font-family: HelveticaNeueLTPro-BdEx, Helvetica, Arial, sans-serif;
+    font-size: {{ section.settings.mobile_heading_size }}px;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+  }
+
+  #StoryMediaBanner-{{ section.id }} .story-media-banner__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.6rem 4rem;
+  }
+
+  #StoryMediaBanner-{{ section.id }} .story-media-banner__link {
+    color: {{ section.settings.text_color }};
+    font-family: HelveticaNeue53ExtendedNormal, Helvetica, Arial, sans-serif;
+    font-size: {{ section.settings.mobile_link_size }}px;
+    line-height: 1.3;
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 1px;
+    transition: opacity 0.2s ease;
+  }
+
+  #StoryMediaBanner-{{ section.id }} .story-media-banner__link:hover {
+    opacity: 0.8;
+  }
+
+  @media screen and (min-width: 750px) {
+    #StoryMediaBanner-{{ section.id }} .story-media-banner__media {
+      min-height: {{ section.settings.desktop_min_height }}px;
+    }
+
+    #StoryMediaBanner-{{ section.id }} .story-media-banner__media-desktop {
+      display: block;
+    }
+
+    #StoryMediaBanner-{{ section.id }} .story-media-banner__media-mobile {
+      display: none;
+    }
+
+    #StoryMediaBanner-{{ section.id }} .story-media-banner__image,
+    #StoryMediaBanner-{{ section.id }} .story-media-banner__video,
+    #StoryMediaBanner-{{ section.id }} .story-media-banner__placeholder {
+      height: {{ section.settings.desktop_min_height }}px;
+      object-position: {{ section.settings.desktop_focal_point }};
+    }
+
+    #StoryMediaBanner-{{ section.id }} .story-media-banner__content {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: {{ section.settings.desktop_content_padding }}px {{ section.settings.desktop_side_padding }}px;
+    }
+
+    #StoryMediaBanner-{{ section.id }} .story-media-banner__heading {
+      font-size: {{ section.settings.desktop_heading_size }}px;
+      max-width: 50%;
+    }
+
+    #StoryMediaBanner-{{ section.id }} .story-media-banner__links {
+      justify-content: flex-end;
+      gap: 4rem;
+      flex-shrink: 0;
+    }
+
+    #StoryMediaBanner-{{ section.id }} .story-media-banner__link {
+      font-size: {{ section.settings.desktop_link_size }}px;
+    }
+
+    /* Start centered; JS moves toward bottom while scrolling */
+    #StoryMediaBanner-{{ section.id }}.story-media-banner--scroll-pin .story-media-banner__content {
+      top: 50%;
+      bottom: auto;
+      transform: translateY(-50%);
+      padding-top: 0;
+      padding-bottom: 0;
+      will-change: top, transform;
+    }
+  }
+
+  /* Arabic (/ar): dir="rtl" on section flips row — heading right, links left.
+     Do NOT use row-reverse (that double-flips back to LTR). */
+  #StoryMediaBanner-{{ section.id }}[dir='rtl'] .story-media-banner__content {
+    align-items: flex-start;
+    text-align: right;
+  }
+
+  @media screen and (min-width: 750px) {
+    #StoryMediaBanner-{{ section.id }}[dir='rtl'] .story-media-banner__content {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    #StoryMediaBanner-{{ section.id }}[dir='rtl'] .story-media-banner__links {
+      justify-content: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #StoryMediaBanner-{{ section.id }}.story-media-banner--scroll-pin .story-media-banner__content {
+      top: auto !important;
+      bottom: 0 !important;
+      transform: none !important;
+    }
+  }
+{% endstyle %}
+
+<script>
+  (function () {
+    var section = document.getElementById('StoryMediaBanner-{{ section.id }}');
+    if (!section || section.getAttribute('data-scroll-pin') !== 'true') return;
+
+    var content = section.querySelector('[data-story-banner-content]');
+    var media = section.querySelector('.story-media-banner__media');
+    if (!content || !media) return;
+
+    var mq = window.matchMedia('(min-width: 750px)');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var desktopPad = parseInt(section.getAttribute('data-desktop-pad'), 10) || 40;
+    var ticking = false;
+
+    function clearPinStyles() {
+      content.style.top = '';
+      content.style.bottom = '';
+      content.style.transform = '';
+    }
+
+    function updatePin() {
+      if (!mq.matches || reduceMotion.matches) {
+        clearPinStyles();
+        return;
+      }
+
+      var sectionH = media.offsetHeight;
+      var contentH = content.offsetHeight;
+      if (!sectionH || !contentH) return;
+
+      var topCenter = Math.max((sectionH - contentH) / 2, 0);
+      var topBottom = Math.max(sectionH - contentH - desktopPad, 0);
+      var travel = Math.max(topBottom - topCenter, 1);
+
+      var rect = section.getBoundingClientRect();
+      var scrolled = Math.min(Math.max(-rect.top, 0), travel);
+      var progress = scrolled / travel;
+      var top = topCenter + (topBottom - topCenter) * progress;
+
+      content.style.top = top + 'px';
+      content.style.bottom = 'auto';
+      content.style.transform = 'none';
+    }
+
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        updatePin();
+        ticking = false;
+      });
+    }
+
+    function onResize() {
+      clearPinStyles();
+      updatePin();
+    }
+
+    updatePin();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize);
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', onResize);
+    } else if (typeof mq.addListener === 'function') {
+      mq.addListener(onResize);
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Story media banner",
+  "tag": "section",
+  "class": "section-story-media-banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Live Your Story"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading tag",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "p", "label": "Paragraph" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "text",
+      "id": "button_1_label",
+      "label": "Link 1 label",
+      "default": "Shop Bags"
+    },
+    {
+      "type": "url",
+      "id": "button_1_link",
+      "label": "Link 1 URL"
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "Link 2 label",
+      "default": "Shop New Arrivals"
+    },
+    {
+      "type": "url",
+      "id": "button_2_link",
+      "label": "Link 2 URL"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Bottom overlay strength",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 35
+    },
+    {
+      "type": "checkbox",
+      "id": "scroll_pin",
+      "label": "Scroll: center → bottom (desktop)",
+      "default": true,
+      "info": "Content starts vertically centered, then settles to the bottom as you scroll."
+    },
+    {
+      "type": "header",
+      "content": "Desktop media"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "Desktop image"
+    },
+    {
+      "type": "video",
+      "id": "video_desktop",
+      "label": "Desktop video",
+      "info": "If set, video is used instead of the desktop image."
+    },
+    {
+      "type": "range",
+      "id": "desktop_min_height",
+      "label": "Desktop height",
+      "min": 320,
+      "max": 900,
+      "step": 10,
+      "unit": "px",
+      "default": 560
+    },
+    {
+      "type": "select",
+      "id": "desktop_focal_point",
+      "label": "Desktop image/video focus",
+      "options": [
+        { "value": "center center", "label": "Center" },
+        { "value": "top center", "label": "Top" },
+        { "value": "bottom center", "label": "Bottom" },
+        { "value": "center left", "label": "Left" },
+        { "value": "center right", "label": "Right" }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "range",
+      "id": "desktop_heading_size",
+      "label": "Desktop heading size",
+      "min": 20,
+      "max": 64,
+      "step": 1,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "desktop_link_size",
+      "label": "Desktop link size",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "desktop_content_padding",
+      "label": "Desktop bottom padding",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "desktop_side_padding",
+      "label": "Desktop side padding",
+      "min": 16,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "header",
+      "content": "Mobile media"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile image",
+      "info": "Falls back to desktop image if empty."
+    },
+    {
+      "type": "video",
+      "id": "video_mobile",
+      "label": "Mobile video",
+      "info": "Falls back to desktop video if empty."
+    },
+    {
+      "type": "range",
+      "id": "mobile_min_height",
+      "label": "Mobile height",
+      "min": 320,
+      "max": 900,
+      "step": 10,
+      "unit": "px",
+      "default": 520
+    },
+    {
+      "type": "select",
+      "id": "mobile_focal_point",
+      "label": "Mobile image/video focus",
+      "options": [
+        { "value": "center center", "label": "Center" },
+        { "value": "top center", "label": "Top" },
+        { "value": "bottom center", "label": "Bottom" },
+        { "value": "center left", "label": "Left" },
+        { "value": "center right", "label": "Right" }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "label": "Mobile heading size",
+      "min": 18,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "mobile_link_size",
+      "label": "Mobile link size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "mobile_content_padding",
+      "label": "Mobile bottom padding",
+      "min": 12,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "header",
+      "content": "Video options"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "loop",
+      "label": "Loop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "lazy_load",
+      "label": "Lazy load images",
+      "default": true,
+      "info": "Turn off if this section is above the fold."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Story media banner",
+      "category": "Banners"
+    }
+  ]
+}
+{% endschema %}

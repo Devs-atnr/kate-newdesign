@@ -1,0 +1,41 @@
+{% comment %}
+  Delay heavy header scripts so they do not steal LCP bandwidth or inflate unused JS.
+  Hydrated after real user interaction by assets/load-after-page.js.
+{% endcomment %}
+{%- capture cfh -%}{{ content_for_header }}{%- endcapture -%}
+{%- liquid
+  # Klaviyo (if re-enabled in admin)
+  assign cfh = cfh | replace: 'src="https://static.klaviyo.com', 'type="text/tp-deferred" data-src="https://static.klaviyo.com'
+  assign cfh = cfh | replace: "src='https://static.klaviyo.com", "type='text/tp-deferred' data-src='https://static.klaviyo.com"
+  assign cfh = cfh | replace: '<script>!function(){if(!window.klaviyo)', '<script type="text/tp-deferred">!function(){if(!window.klaviyo)'
+
+  # Shopify Web Pixels Manager bootstrap
+  assign cfh = cfh | replace: '<script>(function(){var wpmLoader=function()', '<script type="text/tp-deferred">(function(){var wpmLoader=function()'
+  assign cfh = cfh | replace: 'src="/cdn/wpm/', 'type="text/tp-deferred" data-src="/cdn/wpm/'
+  assign cfh = cfh | replace: "src='/cdn/wpm/", "type='text/tp-deferred' data-src='/cdn/wpm/"
+
+  # App embeds / ScriptTags that dominate TBT + unused JS
+  assign cfh = cfh | replace: 'src="https://cdn.shopify.com/extensions/019f8ebc-59e9-7249-a913-367b6aec0e15/judgeme-648/assets/', 'type="text/tp-deferred" data-src="https://cdn.shopify.com/extensions/019f8ebc-59e9-7249-a913-367b6aec0e15/judgeme-648/assets/'
+  assign cfh = cfh | replace: 'src="https://cdn.shopify.com/extensions/019f5a81-f38f-77af-aa3e-5c9ea685f7eb/product-labels-and-badges-262/assets/', 'type="text/tp-deferred" data-src="https://cdn.shopify.com/extensions/019f5a81-f38f-77af-aa3e-5c9ea685f7eb/product-labels-and-badges-262/assets/'
+  # Insurance widget on *.pages.dev — neutralize (weak Norton Safe Web reputation). Re-enable only on a stable vendor domain.
+  assign cfh = cfh | replace: 'src="https://release.insurance-widget-prod.pages.dev/ins-theme-app.js', 'src="about:blank" data-blocked-insurance="1'
+  assign cfh = cfh | replace: "src='https://release.insurance-widget-prod.pages.dev/ins-theme-app.js", "src='about:blank' data-blocked-insurance='1"
+  assign cfh = cfh | replace: 'data-src="https://release.insurance-widget-prod.pages.dev/ins-theme-app.js', 'data-src="about:blank'
+  assign cfh = cfh | replace: 'src="https://app.kiwisizing.com', 'type="text/tp-deferred" data-src="https://app.kiwisizing.com'
+
+  # Neutralize ScriptTag urls array entries (Kiwi / Snapchat / insurance pages.dev)
+  assign cfh = cfh | replace: 'https:\/\/app.kiwisizing.com\/web\/js\/dist\/kiwiSizing\/plugin\/SizingPlugin.prod.js', 'about:blank'
+  assign cfh = cfh | replace: 'https://app.kiwisizing.com/web/js/dist/kiwiSizing/plugin/SizingPlugin.prod.js', 'about:blank'
+  assign cfh = cfh | replace: 'https:\/\/release.insurance-widget-prod.pages.dev\/ins-theme-app.js', 'about:blank'
+  assign cfh = cfh | replace: 'https://release.insurance-widget-prod.pages.dev/ins-theme-app.js', 'about:blank'
+  unless request.page_type == 'product'
+    assign cfh = cfh | replace: 'https:\/\/storefront.locationinventory.info\/main.bundle.js', 'about:blank'
+  endunless
+  assign cfh = cfh | replace: 'https:\/\/intg.snapchat.com\/shopify\/shopify-scevent-init.js', 'about:blank'
+
+  # Clean duplicate type attrs
+  assign cfh = cfh | replace: 'type="text/tp-deferred" type="text/javascript"', 'type="text/tp-deferred"'
+  assign cfh = cfh | replace: 'type="text/javascript" type="text/tp-deferred"', 'type="text/tp-deferred"'
+  assign cfh = cfh | replace: 'type="text/tp-deferred" type="text/tp-deferred"', 'type="text/tp-deferred"'
+-%}
+{{ cfh }}

@@ -1,0 +1,171 @@
+{%- style -%}
+  .collage-grid-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+
+  }
+
+  .collage-grid__wrapper {
+     display: flex;
+     gap: 8px;
+    /* display: grid;
+    grid-template-columns: repeat(2, 1fr); */
+  }
+
+  .collage-grid__item {
+    position: relative;
+    overflow: hidden;
+    display: block; /* Makes the entire area clickable */
+    transition: transform 0.3s ease;
+  }
+
+ .formobi  .collage-grid__image { aspect-ratio: unset;   }
+  .collage-grid__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    aspect-ratio: 1 / 1; /* Keeps images square like your reference */
+  }
+  .formobi {display:none;}
+
+  /* --- Mobile View (Vertical Stack) --- */
+  @media screen and (max-width: 767px) {
+  .fordesk  {display:none;}
+ .formobi {display: block;}
+  .collage-grid-{{ section.id }} {padding-left: 0px; padding-right: 0px;   }
+.grid-one .collage-grid__wrapper { flex-direction: column; gap: 10px;} 
+.grid-two .collage-grid__wrapper { flex-direction: column-reverse; gap: 10px; padding-top: 10px; }
+
+    
+  }
+
+
+{%- endstyle -%}
+
+<div class="collage-grid-{{ section.id }} {{ section.settings.custom_class }}">
+  <div class="collage-grid__wrapper">
+    {%- for block in section.blocks -%}
+<a href="{{ routes.root_url | append: block.settings.link | default: routes.root_url | replace: '//', '/' }}" class="collage-grid__item fordesk" {{ block.shopify_attributes }}>
+  {%- if block.settings.image != blank -%}
+    {{ block.settings.image | image_url: width: 1000 | image_tag: 
+      class: 'collage-grid__image', 
+      loading: 'lazy',
+      alt: block.settings.image.alt | escape 
+    }}
+  {%- else -%}
+    {{ 'image' | placeholder_svg_tag: 'collage-grid__image placeholder-svg' }}
+  {%- endif -%}
+</a>
+                      {% comment %} for mobile {% endcomment %}
+<a href="{{ routes.root_url | append: block.settings.link_mobi | default: routes.root_url | replace: '//', '/' }}" class="collage-grid__item formobi" {{ block.shopify_attributes }}>
+  {%- if block.settings.image_mobi != blank -%}
+    {{ block.settings.image_mobi | image_url: width: 1000 | image_tag: 
+      class: 'collage-grid__image', 
+      loading: 'lazy',
+      alt: block.settings.image_mobi.alt | escape 
+    }}
+  {%- else -%}
+    {{ 'image' | placeholder_svg_tag: 'collage-grid__image placeholder-svg' }}
+  {%- endif -%}
+</a>
+
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Image Collage Grid",
+  "max_blocks": 2,
+  "settings": [
+    {"type": "text",
+   "id": "custom_class",
+   "label": "Custom CSS Class (optional)" },
+    {
+      "type": "range",
+      "id": "container_width",
+      "min": 800,
+      "max": 1600,
+      "step": 100,
+      "unit": "px",
+      "label": "Section Width",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Gap Between Images",
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image_block",
+      "name": "Image Link",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Select Image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Image Link"
+        },
+
+           {
+          "type": "image_picker",
+          "id": "image_mobi",
+          "label": "Select Mobile Image"
+        },
+        {
+          "type": "url",
+          "id": "link_mobi",
+          "label": "Mobile Image Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image Collage Grid",
+      "blocks": [
+        { "type": "image_block" },
+        { "type": "image_block" },
+        { "type": "image_block" },
+        { "type": "image_block" }
+      ]
+    }
+  ]
+}
+{% endschema %}

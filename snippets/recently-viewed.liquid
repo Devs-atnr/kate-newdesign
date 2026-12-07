@@ -1,0 +1,142 @@
+<style>
+  @media only screen and (max-width: 576px) {
+    .js-recentPdpBlock {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--grid-desktop-horizontal-spacing);
+      row-gap: 16px;
+    }
+    .c-product img {
+      height: 230px;
+    }
+  }
+
+  @media only screen and (min-width: 750px) {
+    .js-recentPdpBlock {
+        display: flex;
+        justify-content: center;
+        column-gap: var(--grid-desktop-horizontal-spacing);
+    }
+    section#Recent {
+    flex: 0 0 25%;
+}
+  
+  }
+  h2.title.inline-richtext.h2.center_enter {
+      text-align: center;
+    }
+  .recently-title p {
+    border-top: 1px solid #d2d2d2;
+    text-align: center;
+    font-size: 24px;
+    font-family: HelveticaLTPro-Bold !important;
+    letter-spacing: 1px;
+    font-weight: 700;
+    line-height: 32px;
+    padding-top: 20px;
+  }
+
+  .c-product {
+    cursor: pointer;
+  }
+
+  .c-product img {
+    height: 280px;
+    width: 100%;
+    object-fit: contain !important;
+  }
+
+  .c-product h3.c-product__title {
+    padding-bottom: 10px;
+  }
+
+  .c-product h3.c-product__title a {
+    color: black;
+    text-decoration: none;
+    font-family: GaramondMTPro;
+    font-size: 16px;
+  }
+
+  a.c-product__url {
+    position: relative;
+  }
+</style>
+
+<section>
+  {% if product %}
+<script>
+  function setRecentlyViewedPdp() {
+    const pdpData = {
+      productTitle: "{{ product.title | escape }}",
+      productImg: "{{ product.featured_image | img_url: '400x' }}",
+      productUrl: "{{ product.url }}",
+      productHandle: "{{ product.handle }}"
+    };
+
+    if (!pdpData.productTitle || !pdpData.productImg || !pdpData.productUrl || !pdpData.productHandle) return;
+
+    const localData = localStorage.getItem('recently_viewed');
+    const maxItems = 4;
+
+    if (!localData) {
+      localStorage.setItem('recently_viewed', JSON.stringify([pdpData]));
+    } else {
+      let existing = JSON.parse(localData);
+
+      // Remove any previous entries with the same handle
+      existing = existing.filter(p => p.productHandle !== pdpData.productHandle);
+
+      existing.push(pdpData); // Add current product
+
+      // Keep only the latest 4
+      const trimmed = existing.slice(-maxItems);
+
+      localStorage.setItem('recently_viewed', JSON.stringify(trimmed));
+    }
+  }
+
+  setRecentlyViewedPdp();
+</script>
+{% endif %}
+
+
+  <div class="recently-title">
+    <p class="title inline-richtext h2 center_enter">Recently Viewed</p>
+  </div>
+
+  <div class="js-recentPdpBlock custom_page-width"></div>
+<script>
+  function getRecentPdp() {
+    const localData = localStorage.getItem('recently_viewed');
+    if (!localData) return;
+
+    const pdpData = JSON.parse(localData);
+    if (!Array.isArray(pdpData)) return;
+
+    // ✅ Optional: show only the last 4 viewed
+    const lastFour = pdpData.slice(-4);
+
+    const recentViewHtml = lastFour.map(item => `
+      <section id="Recent">
+        <div class="c-product">
+          <div class="c-product__img">
+            <a href="${item.productUrl}"><img loading="lazy" src="${item.productImg}" /></a>
+          </div>
+          <h3 class="c-product__title">
+            <a class="c-product__url" href="${item.productUrl}">
+              ${item.productTitle}
+            </a>
+          </h3>
+        </div>
+      </section>
+    `).join('');
+
+    document.querySelectorAll('.js-recentPdpBlock').forEach(el => {
+      el.innerHTML = recentViewHtml;
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', getRecentPdp);
+</script>
+
+</section>

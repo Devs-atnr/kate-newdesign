@@ -1,0 +1,409 @@
+{% comment %}
+  ============================================================
+  STAFF CUSTOMIZATION LANDING — sections/staff-customization-landing.liquid
+  
+  PURPOSE:
+    Internal staff-only version of the Coach Create customization page.
+    Identical product list and metafield filter as the customer page.
+    Uses ?pb=0&pc=2 as the staff mode URL parameter (placeholder — 
+    replace pc=2 with the correct value once confirmed by the other dev).
+
+  HOW TO USE:
+    1. Upload this file to: sections/staff-customization-landing.liquid
+    2. Create file: templates/page.staff-customization.json (see bottom of this file)
+    3. In Shopify Admin → Pages → Add page:
+       - Title: Staff Customization
+       - Template: page.staff-customization
+       - The URL handle will be: /pages/staff-customization
+    4. Share the URL /pages/staff-customization with staff only.
+       No public link to this page should exist on the storefront.
+  
+  STAFF PARAMETER:
+    Currently set to ?pb=0&pc=2
+    When the other dev confirms the correct value, find and replace:
+      &pc=2  →  &pc=CORRECT_VALUE
+  ============================================================
+{% endcomment %}
+
+<div role="main" id="maincontent-staff">
+
+  {% comment %} ── STAFF MODE BANNER ── {% endcomment %}
+  {% comment %} <div class="staff-banner">
+    <span class="staff-banner__icon">⚙</span>
+    STAFF MODE — Internal Use Only
+  </div> {% endcomment %}
+
+  {% comment %} ── HERO SECTION ── {% endcomment %}
+  <section class="staff-landing staff-landing--hero">
+    <div class="staff-landing__inner">
+      <h1 class="staff-title">Women's Bags — Staff</h1>
+      <p class="staff-subtitle">
+        Select a bag to begin the customization flow in staff mode.<br class="hidden-xs">
+        Orders will be processed through the POS system after customization.
+      </p>
+    </div>
+  </section>
+
+  {% comment %} ── PRODUCT GRID ── {% endcomment %}
+  <section class="staff-landing">
+    <div class="staff-landing__inner">
+      <ul class="staff-grid">
+
+        {% comment %}
+          Loop through the same collection as the customer page.
+          Same metafield filter: coach_creative_stock must be true.
+          Only difference: the product link uses ?pb=0&pc=2 (staff parameter).
+        {% endcomment %}
+
+        {% for product in collections['coach-create-customization'].products %}
+
+          {% if product.metafields.custom.coach_creative_stock == true or product.metafields.custom.coach_creative_stock == "True" %}
+
+            {% comment %} ── CUSTOM IMAGE MAPPING (same as customer page) ── {% endcomment %}
+            {% assign custom_image = '' %}
+            {% assign p_handle = product.handle | downcase %}
+
+            {% case p_handle %}
+
+              {% when 'test-brooklyn-shoulder-bag-39-not-for-sale' %}
+                {% assign custom_image = 'https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CZ2-BROOKLYNSHOULDERBAG39-SALPA-WHITE_c9e80afb-b90b-4478-8eee-23ff639e7b75.jpg?v=1763898231' %}
+
+              {% when 'chain-tabby-shoulder-bag-30-cy920' %}
+                {% assign custom_image = 'customizer-CC_Salpa_ChainTabby30_WHT.jpg' | asset_url %}
+
+              {% when 'chain-tabby-shoulder-bag-cy919' %}
+                {% assign custom_image = 'customizer-CC_Salpa_ChainTabby30_WHT.jpg' | asset_url %}
+
+              {% when 'essential-card-holder-wallet-cz111' %}
+                {% assign custom_image = 'customizer-CC_Salpa_EssentialCardHolderWallet_WHT.jpg' | asset_url %}
+
+              {% when 'essential-card-holder-wallet-in-signature-canvas-can48' %}
+                {% assign custom_image = 'customizer-CC_Salpa_EssentialCardHolderWallet_WHT.jpg' | asset_url %}
+
+              {% when 'juliet-shoulder-bag-cr981' or 'juliet-shoulder-bag-38-cy817' or 'juliet-shoulder-bag-38-in-signature-canvas-cam28' or 'cu201' or 'juliet-shoulder-bag' %}
+                {% assign custom_image = 'https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Salpa_JulietShoulder38_WHT_fcb45e3a-9ec7-43c2-81ac-f8185a9de161.jpg' %}
+
+              {% when 'gramercy-tote-cam00' %}
+                {% assign custom_image = 'https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Salpa_GramercyTote_WHT.jpg?v=1777476368' %}
+
+              {% when 'mila-crossbody-bag-with-signature-canvas-cao01' %}
+                {% assign custom_image = 'https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Salpa_EssentialCrossbody_WHT_429e3b9b-84dc-4315-9fd8-e35b61f99848.jpg?v=1777476307' %}
+
+              {% when 'soft-empire-carryall-bag-40-cw616' %}
+                {% assign custom_image = 'https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Salpa_Soft_Empire_Carryall_40.jpg' %}
+
+              {% when 'soft-empire-carryall-bag-48-cw617' %}
+                {% assign custom_image = 'customizer-CC_Salpa_SoftEmpireCarryall48_WHT.jpg' | asset_url %}
+
+              {% when 'evie-long-wallet-with-chain-cw586' %}
+                {% assign custom_image = 'customizer-CC_Salpa_Mila_Long_Flap_Wallet.jpg' | asset_url %}
+
+              {% when 'evie-long-wallet-with-chain-in-signature-canvas-cz482' %}
+                {% assign custom_image = 'customizer-CC_Salpa_EvieLongWalletChain_WHT.jpg' | asset_url %}
+
+              {% when 'brooklyn-shoulder-bag-28-cu068' %}
+                {% assign custom_image = 'https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Salpa_BrooklynShoulderBag28_2.jpg' %}
+
+              {% when 'brooklyn-shoulder-bag-28-in-loved-leather-cbh44' %}
+                {% assign custom_image = 'https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Salpa_BrooklynShoulderBag28_2.jpg' %}
+
+              {% when 'brooklyn-shoulder-bag-39-cu044' %}
+                {% assign custom_image = 'customizer-CC_Salpa_Brooklyn_Shoulder_Bag_39.jpg' | asset_url %}
+
+              {% when 'brooklyn-shoulder-bag-39-in-loved-leather-cbh42' %}
+                {% assign custom_image = 'customizer-CC_Salpa_Brooklyn_Shoulder_Bag_39.jpg' | asset_url %}
+
+              {% when 'bandit-card-case-ch825' %}
+                {% assign custom_image = 'customizer-CC_Salpa_Bandit_Card_Case_WHT.jpg' | asset_url %}
+
+              {% when 'cj842' %}
+                {% assign custom_image = 'customizer-CC_Salpa_Hobo_Crossbody.jpg' | asset_url %}
+
+              {% when 'tabby-shoulder-bag-26-ch857' %}
+                {% assign custom_image = 'customizer-CC_Salpa_Tabby_Shoulder_Bag26_WHT.jpg' | asset_url %}
+
+              {% when 'ch735' %}
+                {% assign custom_image = 'customizer-CC_Salpa_Tabby_Shoulder_Bag26_WHT.jpg' | asset_url %}
+
+              {% when 'tabby-shoulder-bag-26-cw631' %}
+                {% assign custom_image = 'customizer-CC_Salpa_Tabby_Shoulder_Bag26_WHT.jpg' | asset_url %}
+
+              {% when 'tabby-shoulder-bag-26-in-signature-canvas-ci032' %}
+                {% assign custom_image = 'customizer-CC_Salpa_Tabby_Shoulder_Bag26_WHT.jpg' | asset_url %}
+
+              {% when 'tabby-shoulder-bag-26-ccx04' %}
+                {% assign custom_image = 'customizer-CC_Salpa_Tabby_Shoulder_Bag26_WHT.jpg' | asset_url %}
+
+              {% when 'swing-zip-cm565' %}
+                {% assign custom_image = 'https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Salpa_Swing_Zip_WHT.jpg?v=1765097655' %}
+
+              {% when 'swing-zip-in-signature-canvas-cm580' %}
+                {% assign custom_image = 'customizer-CC_Salpa_Swing_Zip_WHT.jpg' | asset_url %}
+
+              {% when 'swing-zip-bag-cao34' %}
+                {% assign custom_image = 'customizer-CC_Salpa_Swing_Zip_WHT.jpg' | asset_url %}
+
+              {% when 'mila-small-flap-wallet-cao13' %}
+                {% assign custom_image = 'customizer-CC_Salpa_MilaSoftFlapWallet_WHT.jpg' | asset_url %}
+
+              {% when 'mila-small-flap-wallet-in-colorblock-cao14' %}
+                {% assign custom_image = 'customizer-CC_Salpa_MilaSoftFlapWallet_WHT.jpg' | asset_url %}
+
+              {% when 'mila-small-flap-wallet-in-signature-canvas-cat56' %}
+                {% assign custom_image = 'customizer-CC_Salpa_MilaSoftFlapWallet_WHT.jpg' | asset_url %}
+
+              {% when 'soft-empire-carryall-bag-28-cam05' %}
+                {% assign custom_image = 'customizer-CC_Salpa_SoftEmpireCarryall28.jpg' | asset_url %}
+
+              {% when 'soft-empire-carryall-bag-28-in-loved-leather-cbh46' %}
+                {% assign custom_image = 'customizer-CC_Salpa_SoftEmpireCarryall28.jpg' | asset_url %}
+
+              {% when 'curve-zip-bag-caf11' %}
+                {% assign custom_image = 'customizer-CC_Salpa_CurveZipBag_WHT.jpg' | asset_url %}
+
+              {% when 'swing-zip-bag-20-cam45' %}
+                {% assign custom_image = 'https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Salpa_Swing_Zip_WHT.jpg?v=1765097655' %}
+
+              {% when 'swing-zip-bag-20-can31' %}
+                {% assign custom_image = 'https://cdn.shopify.com/s/files/1/0360/3746/0012/files/CC_Salpa_Swing_Zip_WHT.jpg?v=1765097655' %}
+
+              {% when 'waverly-bag-ccc36' %}
+                {% assign custom_image = 'customizer-CC_Salpa_WaverlyBag_WHT.jpg' | asset_url %}
+
+              {% when 'bleecker-bucket-bag-ccc23' %}
+                {% assign custom_image = 'customizer-CC_Salpa_BleeckerBucketBag_WHT.jpg' | asset_url %}
+
+              {% when 'ridgewood-backpack-ccb81' %}
+                {% assign custom_image = 'customizer-CC_Salpa_Ridgewood_Backpack.jpg' | asset_url %}
+
+              {% else %}
+                {% comment %} Fallback: use Shopify product image if no custom image is mapped {% endcomment %}
+                {% assign custom_image = product.featured_image | img_url: '800x' %}
+
+            {% endcase %}
+
+            {% comment %}
+              STAFF LINK: uses ?pb=0&pc=2
+              When the other dev confirms the correct pc value, replace pc=2 here.
+            {% endcomment %}
+            <li class="staff-grid__item">
+              <a class="staff-start" href="{{ product.url }}?pb=0&pc=2">
+                <div class="staff-start__image">
+                  <img alt="{{ product.title | escape }}" src="{{ custom_image }}">
+                </div>
+                <div class="staff-start__name">
+                  <span>{{ product.title }}</span>
+                </div>
+              </a>
+            </li>
+
+          {% endif %}
+        {% endfor %}
+
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<style>
+  /* ── STAFF BANNER ── */
+  .staff-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #6C4C4C; /* MOA brand color */
+    color: #ffffff;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    padding: 10px 20px;
+    z-index: 9999;
+    text-transform: uppercase;
+  }
+
+  .staff-banner__icon {
+    margin-right: 8px;
+  }
+
+  /* ── HIDE DEFAULT PAGE TITLE ── */
+  h1.main-page-title.page-title.h0 {
+    display: none;
+  }
+
+  /* ── LAYOUT ── */
+  #maincontent-staff {
+    background-color: #ffffff;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    padding-top: 44px; /* offset for fixed banner */
+  }
+
+  .staff-landing {
+    padding: 80px 20px 60px;
+  }
+
+  .staff-landing--hero {
+    padding-top: 80px;
+    padding-bottom: 40px;
+  }
+
+  .staff-landing__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ── HERO TEXT ── */
+  .staff-title {
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0 0 20px;
+    letter-spacing: 0.04em;
+  }
+
+  .staff-subtitle {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+    color: #444444;
+  }
+
+  .hidden-xs {
+    display: inline;
+  }
+
+  /* ── PRODUCT GRID ── */
+  .staff-grid {
+    list-style: none;
+    padding: 0;
+    margin: 60px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 80px;
+    row-gap: 60px;
+  }
+
+  .staff-grid__item {
+    flex: 0 0 280px;
+    max-width: 280px;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* ── PRODUCT CARD ── */
+  .staff-start {
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    text-align: center;
+    outline: none;
+    width: 100%;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .staff-start__image {
+    width: 100%;
+    max-width: 100%;
+    /* Subtle left border to visually distinguish from customer page */
+    {% comment %} border-left: 3px solid #6C4C4C; {% endcomment %}
+  }
+
+  .staff-start__image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: none !important;
+  }
+
+  .staff-start__name {
+    margin-top: 18px;
+  }
+
+  .staff-start__name span {
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    display: inline-block;
+    color: #000000;
+  }
+
+  /* ── TABLET ── */
+  @media (max-width: 1024px) {
+    .staff-landing {
+      padding: 50px 15px 40px !important;
+    }
+
+    .staff-landing--hero {
+      padding-top: 70px !important;
+    }
+
+    .staff-title {
+      font-size: 28px !important;
+    }
+
+    .staff-subtitle {
+      font-size: 14px !important;
+      width: 80% !important;
+    }
+
+    .hidden-xs {
+      display: none !important;
+    }
+
+    .staff-grid {
+      column-gap: 16px !important;
+      row-gap: 40px !important;
+      padding: 0 16px !important;
+      margin-top: 40px !important;
+    }
+
+    .staff-grid__item {
+      flex: 0 0 calc(50% - 8px) !important;
+      max-width: calc(50% - 8px) !important;
+    }
+  }
+
+  /* ── SMALL MOBILE ── */
+  @media (max-width: 480px) {
+    .staff-grid {
+      column-gap: 12px !important;
+      padding: 0 12px !important;
+    }
+
+    .staff-grid__item {
+      flex: 0 0 calc(50% - 6px) !important;
+      max-width: calc(50% - 6px) !important;
+    }
+
+    .staff-start__name span {
+      font-size: 11px !important;
+      letter-spacing: 0.08em !important;
+    }
+  }
+</style>
+<script>
+  document.querySelectorAll('.staff-start').forEach(function(link) {
+    link.addEventListener('click', function() {
+      console.log('%c[STAFF MODE] Customization started', 'background:#6C4C4C;color:#fff;padding:4px 8px;border-radius:3px;font-weight:bold;');
+      console.log('Product URL:', this.href);
+      console.log('Mode parameter: pc=2 (Staff)');
+      console.log('Timestamp:', new Date().toLocaleString());
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Staff Custom Landing",
+  "settings": []
+}
+{% endschema %}

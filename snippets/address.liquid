@@ -1,0 +1,327 @@
+<div class="tab-content" id="address" style="display:none;">
+      <h2>Address Book</h2>
+      
+<div>
+<div class="main-address-box-bh">
+      
+{%- paginate customer.addresses by 5 -%}
+  <div class="customer addresses section-{{ section.id }}-padding" data-customer-addresses>
+
+<div id="AddAddress">
+<div class="address-box">
+{% unless customer.default_address %}
+  <p>There are no saved addresses associated with your account at this time.</p>
+{% endunless %}
+</div>
+<!-- Trigger Button -->
+<button id="open-address-modal" class="btn">
+  {{ 'customer.addresses.add_new' | t }}
+</button>
+
+<!-- Modal Structure -->
+<div id="address-modal" class="modal-overlayy hidden">
+  <div class="modal-content">
+    <button class="modal-close bhbutton" type="button" aria-label="Close modal">&times;</button>
+    <h2 id="AddressNewHeading">{{ 'customer.addresses.add_new' | t }}</h2>
+
+    {%- form 'customer_address', customer.new_address, aria-labelledBy: 'AddressNewHeading' -%}
+      <div class="field">
+        <input type="text" id="AddressFirstNameNew" name="address[first_name]" value="{{ form.first_name }}" autocomplete="given-name" placeholder="{{ 'customer.addresses.first_name' | t }}">
+        <label for="AddressFirstNameNew">{{ 'customer.addresses.first_name' | t }}</label>
+      </div>
+      <div class="field">
+        <input type="text" id="AddressLastNameNew" name="address[last_name]" value="{{ form.last_name }}" autocomplete="family-name" placeholder="{{ 'customer.addresses.last_name' | t }}">
+        <label for="AddressLastNameNew">{{ 'customer.addresses.last_name' | t }}</label>
+      </div>
+      <div class="field">
+        <input type="text" id="AddressCompanyNew" name="address[company]" value="{{ form.company }}" autocomplete="organization" placeholder="{{ 'customer.addresses.company' | t }}">
+        <label for="AddressCompanyNew">{{ 'customer.addresses.company' | t }}</label>
+      </div>
+      <div class="field">
+        <input type="text" id="AddressAddress1New" name="address[address1]" value="{{ form.address1 }}" autocomplete="address-line1" placeholder="{{ 'customer.addresses.address1' | t }}">
+        <label for="AddressAddress1New">{{ 'customer.addresses.address1' | t }}</label>
+      </div>
+      <div class="field">
+        <input type="text" id="AddressAddress2New" name="address[address2]" value="{{ form.address2 }}" autocomplete="address-line2" placeholder="{{ 'customer.addresses.address2' | t }}">
+        <label for="AddressAddress2New">{{ 'customer.addresses.address2' | t }}</label>
+      </div>
+      <div class="field">
+        <input type="text" id="AddressCityNew" name="address[city]" value="{{ form.city }}" autocomplete="address-level2" placeholder="{{ 'customer.addresses.city' | t }}">
+        <label for="AddressCityNew">{{ 'customer.addresses.city' | t }}</label>
+      </div>
+      <div>
+        <label for="AddressCountryNew">{{ 'customer.addresses.country' | t }}</label>
+        <div class="select">
+          <select id="AddressCountryNew" name="address[country]" data-default="{{ form.country }}" autocomplete="country">
+            {{ all_country_option_tags }}
+          </select>
+          <span class="svg-wrapper">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
+        </div>
+      </div>
+      <div id="AddressProvinceContainerNew" style="display: none">
+        <label for="AddressProvinceNew">{{ 'customer.addresses.province' | t }}</label>
+        <div class="select">
+          <select id="AddressProvinceNew" name="address[province]" data-default="{{ form.province }}" autocomplete="address-level1"></select>
+          <span class="svg-wrapper">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
+        </div>
+      </div>
+      <div class="field">
+        <input type="text" id="AddressZipNew" name="address[zip]" value="{{ form.zip }}" autocapitalize="characters" autocomplete="postal-code" placeholder="{{ 'customer.addresses.zip' | t }}">
+        <label for="AddressZipNew">{{ 'customer.addresses.zip' | t }}</label>
+      </div>
+      <div class="field">
+        <input type="tel" id="AddressPhoneNew" name="address[phone]" value="{{ form.phone }}" autocomplete="tel" placeholder="{{ 'customer.addresses.phone' | t }}">
+        <label for="AddressPhoneNew">{{ 'customer.addresses.phone' | t }}</label>
+      </div>
+      <div class="primary-class">
+        {{ form.set_as_default_checkbox }}
+        <label for="address_default_address_new">Make this my primary address</label>
+      </div>
+      <div class="addresses-bh">
+        <button type="submit" class="udate_addRess">{{ 'customer.addresses.add' | t }}</button>
+        <button type="button" class="modal-close close-btnn">{{ 'customer.addresses.cancel' | t }}</button>
+      </div>
+    {%- endform -%}
+  </div>
+</div>
+</div>
+
+
+    <ul role="list">
+      {%- for address in customer.addresses -%}
+        <li data-address>
+          {{ address | format_address }}
+<span>
+  Not eligible as primary address
+  <span class="tooltip-wrapper">
+    <svg width="20px" viewBox="0 0 16 16" id="icon-form-info-filled" xmlns="http://www.w3.org/2000/svg"><path fill="#575757" fill-rule="evenodd" d="M8 0a8 8 0 110 16A8 8 0 018 0zm-.292 6.707c-.237 0-.489.04-.754.12-.178.053-.36.113-.549.18l-.286.107L6 7.57c.086-.03.19-.063.31-.097s.238-.05.353-.05c.233 0 .391.037.474.111.082.075.124.207.124.396 0 .105-.014.221-.04.348l-.046.197-.054.207-.442 1.483c-.04.156-.068.296-.086.42a2.505 2.505 0 00-.027.363c0 .304.12.556.358.754.239.198.574.297 1.005.297.28 0 .526-.035.738-.104.17-.056.385-.131.647-.227l.204-.075.119-.457c-.061.027-.16.058-.296.093-.137.036-.26.054-.367.054-.23 0-.391-.036-.485-.107-.093-.071-.14-.205-.14-.401 0-.078.015-.193.043-.346.02-.101.04-.195.063-.282l.034-.124.442-1.478a2.17 2.17 0 00.089-.447c.016-.162.024-.276.024-.34a.948.948 0 00-.347-.76c-.232-.194-.562-.292-.989-.292zM8.694 4c-.291 0-.54.091-.749.274a.85.85 0 000 1.318c.208.182.458.272.749.272.29 0 .54-.09.746-.272a.84.84 0 00.31-.657.848.848 0 00-.31-.66A1.076 1.076 0 008.694 4z"></path></svg>
+    <span class="tooltip-text">Your primary address must be in a country we currently ship to.</span>
+  </span>
+</span>
+<button
+            type="button"
+            class="edit-bottom open-edit-modal"
+            id="EditFormButton_{{ address.id }}"
+            aria-label="{{ 'customer.addresses.edit_address' | t }} {{ forloop.index }}"
+            aria-controls="EditAddress_{{ address.id }}"
+            aria-expanded="false"
+            data-address-id="{{ address.id }}"
+          >
+  {{ 'customer.addresses.edit' | t }}
+</button>
+       <button
+            type="button"
+            class="edit-bottom"
+            aria-label="{{ 'customer.addresses.delete' | t }} {{ forloop.index }}"
+            data-target="{{ address.url }}"
+         data-edit-button
+            data-confirm-message="{{ 'customer.addresses.delete_confirm' | t }}"
+          >
+            Remove
+          </button>
+          <div id="EditAddress_{{ address.id }}">
+            <h2>{{ 'customer.addresses.edit_address' | t }}</h2>
+            {%- form 'customer_address', address -%}
+              <div class="field">
+                <input
+                  type="text"
+                  id="AddressFirstName_{{ form.id }}"
+                  name="address[first_name]"
+                  value="{{ form.first_name }}"
+                  autocomplete="given-name"
+                  placeholder="{{ 'customer.addresses.first_name' | t }}"
+                >
+                <label for="AddressFirstName_{{ form.id }}">{{ 'customer.addresses.first_name' | t }}</label>
+              </div>
+              <div class="field">
+                <input
+                  type="text"
+                  id="AddressLastName_{{ form.id }}"
+                  name="address[last_name]"
+                  value="{{ form.last_name }}"
+                  autocomplete="family-name"
+                  placeholder="{{ 'customer.addresses.last_name' | t }}"
+                >
+                <label for="AddressLastName_{{ form.id }}">{{ 'customer.addresses.last_name' | t }}</label>
+              </div>
+              <div class="field">
+                <input
+                  type="text"
+                  id="AddressCompany_{{ form.id }}"
+                  name="address[company]"
+                  value="{{ form.company }}"
+                  autocomplete="organization"
+                  placeholder="{{ 'customer.addresses.company' | t }}"
+                >
+                <label for="AddressCompany_{{ form.id }}">{{ 'customer.addresses.company' | t }}</label>
+              </div>
+              <div class="field">
+                <input
+                  type="text"
+                  id="AddressAddress1_{{ form.id }}"
+                  name="address[address1]"
+                  value="{{ form.address1 }}"
+                  autocomplete="address-line1"
+                  placeholder="{{ 'customer.addresses.address1' | t }}"
+                >
+                <label for="AddressAddress1_{{ form.id }}">{{ 'customer.addresses.address1' | t }}</label>
+              </div>
+              <div class="field">
+                <input
+                  type="text"
+                  id="AddressAddress2_{{ form.id }}"
+                  name="address[address2]"
+                  value="{{ form.address2 }}"
+                  autocomplete="address-line2"
+                  placeholder="{{ 'customer.addresses.address2' | t }}"
+                >
+                <label for="AddressAddress2_{{ form.id }}">{{ 'customer.addresses.address2' | t }}</label>
+              </div>
+              <div class="field">
+                <input
+                  type="text"
+                  id="AddressCity_{{ form.id }}"
+                  name="address[city]"
+                  value="{{ form.city }}"
+                  autocomplete="address-level2"
+                  placeholder="{{ 'customer.addresses.city' | t }}"
+                >
+                <label for="AddressCity_{{ form.id }}">{{ 'customer.addresses.city' | t }}</label>
+              </div>
+              <div>
+                <label for="AddressCountry_{{ form.id }}">
+                  {{ 'customer.addresses.country' | t }}
+                </label>
+                <div class="select">
+                  <select
+                    id="AddressCountry_{{ form.id }}"
+                    name="address[country]"
+                    data-address-country-select
+                    data-default="{{ form.country }}"
+                    data-form-id="{{ form.id }}"
+                    autocomplete="country"
+                  >
+                    {{ all_country_option_tags }}
+                  </select>
+                  <span class="svg-wrapper">
+                    {{- 'icon-caret.svg' | inline_asset_content -}}
+                  </span>
+                </div>
+              </div>
+              <div id="AddressProvinceContainer_{{ form.id }}" style="display:none;">
+                <label for="AddressProvince_{{ form.id }}">
+                  {{ 'customer.addresses.province' | t }}
+                </label>
+                <div class="select">
+                  <select
+                    id="AddressProvince_{{ form.id }}"
+                    name="address[province]"
+                    data-default="{{ form.province }}"
+                    autocomplete="address-level1"
+                  ></select>
+                  <span class="svg-wrapper">
+                    {{- 'icon-caret.svg' | inline_asset_content -}}
+                  </span>
+                </div>
+              </div>
+              <div class="field">
+                <input
+                  type="text"
+                  id="AddressZip_{{ form.id }}"
+                  name="address[zip]"
+                  value="{{ form.zip }}"
+                  autocapitalize="characters"
+                  autocomplete="postal-code"
+                  placeholder="{{ 'customer.addresses.zip' | t }}"
+                >
+                <label for="AddressZip_{{ form.id }}">{{ 'customer.addresses.zip' | t }}</label>
+              </div>
+              <div class="field">
+                <input
+                  type="tel"
+                  id="AddressPhone_{{ form.id }}"
+                  name="address[phone]"
+                  value="{{ form.phone }}"
+                  autocomplete="tel"
+                  placeholder="{{ 'customer.addresses.phone' | t }}"
+                >
+                <label for="AddressPhone_{{ form.id }}">{{ 'customer.addresses.phone' | t }}</label>
+              </div>
+              <div class="primary-cla">
+                {{ form.set_as_default_checkbox }}
+                <label for="address_default_address_{{ form.id }}">
+                  Make this my primary address
+                </label>
+              </div>
+              <div>
+                <button class="udate_addRess">{{ 'customer.addresses.update' | t }}</button>
+                <button type="reset" class="close-btnn">{{ 'customer.addresses.cancel' | t }}</button>
+              </div>
+            {%- endform -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if paginate.pages > 1 -%}
+      {%- if paginate.parts.size > 0 -%}
+        <nav class="pagination" role="navigation" aria-label="{{ 'general.pagination.label' | t }}">
+          <ul role="list">
+            {%- if paginate.previous -%}
+              <li>
+                <a href="{{ paginate.previous.url }}" aria-label="{{ 'general.pagination.previous' | t }}">
+                  <span class="svg-wrapper">
+                    {{- 'icon-caret.svg' | inline_asset_content -}}
+                  </span>
+                </a>
+              </li>
+            {%- endif -%}
+
+            {%- for part in paginate.parts -%}
+              <li>
+                {%- if part.is_link -%}
+                  <a href="{{ part.url }}" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">
+                    {{- part.title -}}
+                  </a>
+                {%- else -%}
+                  {%- if part.title == paginate.current_page -%}
+                    <span aria-current="page" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">
+                      {{- part.title -}}
+                    </span>
+                  {%- else -%}
+                    <span>{{ part.title }}</span>
+                  {%- endif -%}
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+
+            {%- if paginate.next -%}
+              <li>
+                <a href="{{ paginate.next.url }}" aria-label="{{ 'general.pagination.next' | t }}">
+                  <span class="svg-wrapper">
+                    {{- 'icon-caret.svg' | inline_asset_content -}}
+                  </span>
+                </a>
+              </li>
+            {%- endif -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+{%- endpaginate -%}
+
+<script>
+  window.addEventListener('load', () => {
+    typeof CustomerAddresses !== 'undefined' && new CustomerAddresses();
+  });
+</script>
+    </div>
+  </div>
+     <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #ddd;">
+        <p style="color: #949494; font-size: 12px; font-size: 14px; letter-spacing: .0125rem;">
+          Your information will be collected and handled in accordance with our 
+          <a href="/pages/privacy-policy" style="color: #000; text-decoration: underline; font-family: 'HelveticaLTPro-Roman'; font-family: Helvetica; font-size: 12px;">Privacy Policy</a>.
+        </p>
+      </div>
+    </div>

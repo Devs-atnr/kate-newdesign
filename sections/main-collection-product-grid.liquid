@@ -1,0 +1,828 @@
+{{ 'template-collection.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{% if section.settings.image_shape == 'blob' %}
+  {{ 'mask-blobs.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
+
+{%- if section.settings.quick_add == 'standard' -%}
+  {% render 'script-after-load', src: 'quick-add.js' %}
+  {% render 'script-after-load', src: 'product-form.js' %}
+{%- endif -%}
+
+{%- style -%}
+  .pagination__list{
+  display: none;
+}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+    li.inserted_rows {
+    width: calc(50% - var(--grid-desktop-horizontal-spacing) * 3 / 4);
+    max-width: calc(100% - var(--grid-desktop-horizontal-spacing) * 3 / 4);
+}
+  }
+  
+  .Promotional-banner {
+    display: flex;
+    background: #fff;
+    align-items: center;
+    text-align: center;
+}
+  .insertedText {
+    flex: 0 0 50%;
+    max-width: 50%;
+}
+  .insertedText a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    color: #000;
+    font-family: 'HelveticaNeueLTPro-BdEx';
+}
+{%- endstyle -%}
+
+<div class="section-{{ section.id }}-padding gradients color-{{ section.settings.color_scheme }}">
+  {% comment %} <div class="collection-hero__inner page-width {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %} hide-on-desktop">
+       <div class="collection-hero__text-wrapper">
+      <h2 class="collection-hero__title">
+        {{- collection.title | escape -}}
+      </h2>
+<span id="ProductCountDesktop">
+                {%- if collection.results_count -%}
+                  {{
+                    'templates.search.results_with_count'
+                    | t: terms: collection.terms, count: collection.results_count
+                  }}
+                {%- elsif collection.products_count == collection.all_products_count -%}
+                  {{ 'products.facets.product_count_simple' | t: count: collection.products_count }}
+                {%- else -%}
+                  {{
+                    'products.facets.product_count'
+                    | t: product_count: collection.products_count, count: collection.all_products_count
+                  }}
+                {%- endif -%}
+              </span>
+      {%- if section.settings.show_collection_description -%}
+        <div class="collection-hero__description rte">{{ collection.description }}</div>
+      {%- endif -%}
+    </div>
+  </div> {% endcomment %}
+   <div class="collection-hero__inner page-width {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+       <div class="collection-hero__text-wrapper">
+      <h1 class="collection-hero__title">
+        {{- collection.title | escape -}}
+      </h1>
+      {%- if section.settings.show_collection_description -%}
+        <div class="collection-hero__description rte">{{ collection.description }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+  {%- paginate collection.products by section.settings.products_per_page -%}
+    {% comment %} Sort is the first tabbable element when filter type is vertical {% endcomment %}
+    {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' -%}
+      <facet-filters-form class="facets facets-vertical-sort page-width small-hide">
+        <form class="facets-vertical-form" id="FacetSortForm">
+          <div class="facet-filters sorting caption">
+            <div class="facet-filters__field">
+              <div class="facet-filters__label caption-large text-body">
+                <label for="SortBy">{{ 'products.facets.sort_by_label' | t }}</label>
+              </div>
+              <div class="select">
+                {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+                <select
+                  name="sort_by"
+                  class="facet-filters__sort select__select caption-large"
+                  id="SortBy"
+                  aria-describedby="a11y-refresh-page-message"
+                >
+                  {%- for option in collection.sort_options -%}
+                    <option
+                      value="{{ option.value | escape }}"
+                      {% if option.value == sort_by %}
+                        selected="selected"
+                      {% endif %}
+                    >
+                      {{ option.name | escape }}
+                    </option>
+                  {%- endfor -%}
+                </select>
+                <span class="svg-wrapper">
+                  {{- 'icon-caret.svg' | inline_asset_content -}}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-count-vertical light" role="status">
+            <h2 class="product-count__text text-body">
+              <span id="ProductCountDesktop">
+                {%- if collection.results_count -%}
+                  {{
+                    'templates.search.results_with_count'
+                    | t: terms: collection.terms, count: collection.results_count
+                  }}
+                {%- elsif collection.products_count == collection.all_products_count -%}
+                  {{ 'products.facets.product_count_simple' | t: count: collection.products_count }}
+                {%- else -%}
+                  {{
+                    'products.facets.product_count'
+                    | t: product_count: collection.products_count, count: collection.all_products_count
+                  }}
+                {%- endif -%}
+              </span>
+            </h2>
+            {%- render 'loading-spinner' -%}
+          </div>
+        </form>
+      </facet-filters-form>
+    {%- endif -%}
+
+    <div class="{% if section.settings.filter_type == 'vertical' %} facets-vertical page-width{% endif %}">
+      {{ 'component-facets.css' | asset_url | stylesheet_tag }}
+      {% render 'script-after-load', src: 'facets.js' %}
+      {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+        <aside
+          aria-labelledby="verticalTitle"
+          class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
+          id="main-collection-filters"
+          data-id="{{ section.id }}"
+        >
+          {% render 'facets',
+            results: collection,
+            enable_filtering: section.settings.enable_filtering,
+            enable_sorting: section.settings.enable_sorting,
+            filter_type: section.settings.filter_type,
+            paginate: paginate
+          %}
+        </aside>
+      {%- endif -%}
+
+      <div
+        class="product-grid-container{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+        id="ProductGridContainer"
+        {% if settings.animations_reveal_on_scroll %}
+          data-cascade
+        {% endif %}
+      >
+        {%- comment -%}
+          Active color filters: exclude products only when the filtered color
+          exists on the product but every matching variant is sold out.
+          If Shopify returned the product and we can't map the filter label to an
+          option name (e.g. family filter "Red" → "Poppy"), keep it and let JS refine.
+        {%- endcomment -%}
+        {%- assign active_color_names = '' -%}
+        {%- for filter in collection.filters -%}
+          {%- assign filter_label_down = filter.label | downcase -%}
+          {%- if filter_label_down contains 'color' or filter_label_down contains 'colour' or filter_label_down contains 'لون' -%}
+            {%- for value in filter.active_values -%}
+              {%- assign active_color_names = active_color_names | append: value.label | downcase | append: '||' -%}
+              {%- if value.value != blank -%}
+                {%- assign active_color_names = active_color_names | append: value.value | downcase | append: '||' -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- assign active_color_names_array = active_color_names | split: '||' -%}
+        {%- assign has_active_color_filter = false -%}
+        {%- for active_color in active_color_names_array -%}
+          {%- if active_color != blank -%}
+            {%- assign has_active_color_filter = true -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if has_active_color_filter -%}
+          {%- assign color_synonym_extra = '' -%}
+          {%- for active_color in active_color_names_array -%}
+            {%- if active_color == blank -%}{%- continue -%}{%- endif -%}
+            {%- if active_color == 'blue' or active_color == 'ازرق' or active_color == 'أزرق' -%}
+              {%- assign color_synonym_extra = color_synonym_extra | append: 'navy||denim||indigo||teal||cobalt||sapphire||ocean||midnight||chambray||كحلي||' -%}
+            {%- elsif active_color == 'red' or active_color == 'احمر' or active_color == 'أحمر' -%}
+              {%- assign color_synonym_extra = color_synonym_extra | append: 'burgundy||crimson||maroon||wine||cherry||ruby||poppy||scarlet||brick||merlot||عنابي||' -%}
+            {%- elsif active_color == 'brown' or active_color == 'بني' -%}
+              {%- assign color_synonym_extra = color_synonym_extra | append: 'tan||cognac||saddle||taupe||camel||chocolate||oak||rust||cinnamon||mahogany||espresso||walnut||جملي||' -%}
+            {%- elsif active_color == 'green' or active_color == 'اخضر' or active_color == 'أخضر' -%}
+              {%- assign color_synonym_extra = color_synonym_extra | append: 'olive||emerald||mint||sage||forest||pistachio||زيتي||فستقي||' -%}
+            {%- elsif active_color == 'black' or active_color == 'اسود' or active_color == 'أسود' -%}
+              {%- assign color_synonym_extra = color_synonym_extra | append: 'charcoal||obsidian||onyx||ebony||' -%}
+            {%- elsif active_color == 'white' or active_color == 'ابيض' or active_color == 'أبيض' -%}
+              {%- assign color_synonym_extra = color_synonym_extra | append: 'ivory||bone||chalk||cream||off-white||cloud||' -%}
+            {%- elsif active_color == 'grey' or active_color == 'gray' or active_color == 'رمادي' -%}
+              {%- assign color_synonym_extra = color_synonym_extra | append: 'silver||slate||ash||smoke||stone||' -%}
+            {%- elsif active_color == 'pink' or active_color == 'وردي' -%}
+              {%- assign color_synonym_extra = color_synonym_extra | append: 'blush||rose||fuchsia||magenta||coral||' -%}
+            {%- elsif active_color == 'beige' or active_color == 'بيج' -%}
+              {%- assign color_synonym_extra = color_synonym_extra | append: 'nude||sand||soul||vanilla||mushroom||khaki||oat||رملي||كريمي||' -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if color_synonym_extra != blank -%}
+            {%- assign active_color_names = active_color_names | append: color_synonym_extra -%}
+            {%- assign active_color_names_array = active_color_names | split: '||' -%}
+          {%- endif -%}
+        {%- endif -%}
+
+        {%- assign available_products_on_page = 0 -%}
+        {%- for product in collection.products -%}
+          {%- unless product.available -%}
+            {%- continue -%}
+          {%- endunless -%}
+          {%- if has_active_color_filter -%}
+            {%- assign color_option_index = -1 -%}
+            {%- for option in product.options_with_values -%}
+              {%- assign opt_name_down = option.name | downcase -%}
+              {%- if opt_name_down contains 'color' or opt_name_down contains 'colour' or opt_name_down contains 'لون' -%}
+                {%- assign color_option_index = forloop.index0 -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if color_option_index >= 0 -%}
+              {%- assign color_exists_on_product = false -%}
+              {%- assign color_filter_matched = false -%}
+              {%- for variant in product.variants -%}
+                {%- assign v_color = variant.options[color_option_index] | downcase -%}
+                {%- assign name_matches = false -%}
+                {%- for active_color in active_color_names_array -%}
+                  {%- if active_color == blank -%}{%- continue -%}{%- endif -%}
+                  {%- if active_color == v_color or v_color contains active_color or active_color contains v_color -%}
+                    {%- assign name_matches = true -%}
+                    {%- break -%}
+                  {%- endif -%}
+                {%- endfor -%}
+                {%- if name_matches -%}
+                  {%- assign color_exists_on_product = true -%}
+                  {%- if variant.available -%}
+                    {%- assign color_filter_matched = true -%}
+                    {%- break -%}
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if color_exists_on_product and color_filter_matched == false -%}
+                {%- continue -%}
+              {%- endif -%}
+            {%- endif -%}
+          {%- endif -%}
+          {%- assign available_products_on_page = available_products_on_page | plus: 1 -%}
+        {%- endfor -%}
+
+        {%- comment -%}
+          Empty only when Shopify returned nothing, or every product on this page was
+          skipped for sold-out filtered colors and there is no next page.
+        {%- endcomment -%}
+        {%- assign show_collection_empty = false -%}
+        {%- if collection.products.size == 0 -%}
+          {%- assign show_collection_empty = true -%}
+        {%- elsif available_products_on_page == 0 and paginate.next == blank -%}
+          {%- assign show_collection_empty = true -%}
+        {%- endif -%}
+
+        {%- if show_collection_empty -%}
+          <div class="collection collection--empty page-width" id="product-grid" data-id="{{ section.id }}">
+            <div class="loading-overlay gradients"></div>
+            <div class="title-wrapper center">
+              <h2 class="title title--primary">
+                {{ 'sections.collection_template.empty' | t -}}
+                <br>
+                {{
+                  'sections.collection_template.use_fewer_filters_html'
+                  | t: link: collection.url, class: 'underlined-link link'
+                }}
+              </h2>
+            </div>
+          </div>
+        {%- else -%}
+          <div
+            class="collection{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
+          >
+            <div class="loading-overlay gradients"></div>
+{% assign rendered_colors = '' %}
+{% assign all_variants_html = '' %}
+{% assign round_0 = '' %}
+{% assign round_1 = '' %}
+{% assign round_2 = '' %}
+{% assign round_3 = '' %}
+{% assign round_4 = '' %}
+{% assign round_5 = '' %}
+{% assign round_6 = '' %}
+{% assign round_7 = '' %}
+{% assign round_8 = '' %}
+{% assign round_9 = '' %}
+{% assign round_10 = '' %}
+{% assign round_11 = '' %}
+{% assign round_12 = '' %}
+{% assign round_13 = '' %}
+{% assign round_14 = '' %}
+{% assign round_15 = '' %}
+{% assign round_16 = '' %}
+{% assign round_17 = '' %}
+{% assign round_18 = '' %}
+{% assign round_19 = '' %}
+{% assign round_overflow = '' %}
+
+{% if settings.enable_exploded_variants %}
+  {% for product in collection.products %}
+    {% unless product.available %}
+      {% continue %}
+    {% endunless %}
+    {% assign color_option_index = 0 %}
+    {% assign current_round = 0 %}
+
+    {% for option in product.options_with_values %}
+      {% assign option_name_down = option.name | downcase %}
+      {% if option_name_down contains 'color' or option_name_down contains 'لون' or option_name_down contains 'colour' %}
+        {% assign color_option_index = forloop.index0 %}
+      {% endif %}
+    {% endfor %}
+
+    {% for variant in product.variants %}
+      {% unless variant.available %}
+        {% continue %}
+      {% endunless %}
+      {% if settings.filter_sale_variants_only and collection.handle contains 'sale' %}
+        {% unless variant.compare_at_price > variant.price %}
+          {% continue %}
+        {% endunless %}
+      {% endif %}
+
+      {% assign color_value = variant.options[color_option_index] %}
+      {% if has_active_color_filter %}
+        {% assign color_filter_matched = false %}
+        {% assign v_color = color_value | downcase %}
+        {% for active_color in active_color_names_array %}
+          {% if active_color == blank %}{% continue %}{% endif %}
+          {% if active_color == v_color or v_color contains active_color or active_color contains v_color %}
+            {% assign color_filter_matched = true %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
+        {% unless color_filter_matched %}
+          {% continue %}
+        {% endunless %}
+      {% endif %}
+      {% assign color_key = product.id | append: '-' | append: color_value | handle %}
+
+      {% unless rendered_colors contains color_key %}
+        {% assign rendered_colors = rendered_colors | append: color_key | append: ',' %}
+
+        {% capture variant_html %}
+<li
+  class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+  {% if settings.animations_reveal_on_scroll %}
+    data-cascade
+    style="--animation-order: {{ forloop.index }};"
+  {% endif %}
+  data-product-handle="{{ product.handle }}"
+  data-variant-id="{{ variant.id }}"
+  data-color="{{ color_value | downcase | replace: '/', '-' | replace: ' ', '-' }}"
+  data-b4b-color="{{ variant.options[color_option_index] }}"
+>
+  {% render 'new-card-product',
+    card_product: product,
+    media_aspect_ratio: section.settings.image_ratio,
+    image_shape: section.settings.image_shape,
+    show_secondary_image: section.settings.show_secondary_image,
+    show_vendor: section.settings.show_vendor,
+    show_rating: section.settings.show_rating,
+    lazy_load: false,
+    skip_styles: false,
+    quick_add: section.settings.quick_add,
+    section_id: section.id,
+    override_variant: variant
+  %}
+</li>
+        {% endcapture %}
+
+        {% if settings.enable_variant_shuffling %}
+          {% case current_round %}
+            {% when 0 %}{% assign round_0 = round_0 | append: variant_html %}
+            {% when 1 %}{% assign round_1 = round_1 | append: variant_html %}
+            {% when 2 %}{% assign round_2 = round_2 | append: variant_html %}
+            {% when 3 %}{% assign round_3 = round_3 | append: variant_html %}
+            {% when 4 %}{% assign round_4 = round_4 | append: variant_html %}
+            {% when 5 %}{% assign round_5 = round_5 | append: variant_html %}
+            {% when 6 %}{% assign round_6 = round_6 | append: variant_html %}
+            {% when 7 %}{% assign round_7 = round_7 | append: variant_html %}
+            {% when 8 %}{% assign round_8 = round_8 | append: variant_html %}
+            {% when 9 %}{% assign round_9 = round_9 | append: variant_html %}
+            {% when 10 %}{% assign round_10 = round_10 | append: variant_html %}
+            {% when 11 %}{% assign round_11 = round_11 | append: variant_html %}
+            {% when 12 %}{% assign round_12 = round_12 | append: variant_html %}
+            {% when 13 %}{% assign round_13 = round_13 | append: variant_html %}
+            {% when 14 %}{% assign round_14 = round_14 | append: variant_html %}
+            {% when 15 %}{% assign round_15 = round_15 | append: variant_html %}
+            {% when 16 %}{% assign round_16 = round_16 | append: variant_html %}
+            {% when 17 %}{% assign round_17 = round_17 | append: variant_html %}
+            {% when 18 %}{% assign round_18 = round_18 | append: variant_html %}
+            {% when 19 %}{% assign round_19 = round_19 | append: variant_html %}
+            {% else %}{% assign round_overflow = round_overflow | append: variant_html %}
+          {% endcase %}
+        {% else %}
+          {% assign all_variants_html = all_variants_html | append: variant_html %}
+        {% endif %}
+
+        {% assign current_round = current_round | plus: 1 %}
+      {% endunless %}
+    {% endfor %}
+  {% endfor %}
+
+  <ul
+    id="product-grid"
+    data-id="{{ section.id }}"
+    data-section-id="{{ section.id }}"
+    class="
+      grid product-grid grid--{{ section.settings.columns_mobile }}-col-tablet-down
+      grid--{{ section.settings.columns_desktop }}-col-desktop
+      {% if section.settings.quick_add == 'bulk' %} collection-quick-add-bulk{% endif %}
+    "
+  >
+    {% if settings.enable_variant_shuffling %}
+      {{ round_0 }}{{ round_1 }}{{ round_2 }}{{ round_3 }}{{ round_4 }}
+      {{ round_5 }}{{ round_6 }}{{ round_7 }}{{ round_8 }}{{ round_9 }}
+      {{ round_10 }}{{ round_11 }}{{ round_12 }}{{ round_13 }}{{ round_14 }}
+      {{ round_15 }}{{ round_16 }}{{ round_17 }}{{ round_18 }}{{ round_19 }}
+      {{ round_overflow }}
+    {% else %}
+      {{ all_variants_html }}
+    {% endif %}
+  </ul>
+
+{% else %}
+  {%- comment -%} Standard non-exploded fallback layout {%- endcomment -%}
+  {%- assign current_sort = collection.sort_by | default: collection.default_sort_by -%}
+
+  <ul
+    id="product-grid"
+    data-id="{{ section.id }}"
+    data-section-id="{{ section.id }}"
+    class="
+      grid product-grid grid--{{ section.settings.columns_mobile }}-col-tablet-down
+      grid--{{ section.settings.columns_desktop }}-col-desktop
+      {% if section.settings.quick_add == 'bulk' %} collection-quick-add-bulk{% endif %}
+    "
+  >
+    {% for product in collection.products %}
+      {% unless product.available %}
+        {% continue %}
+      {% endunless %}
+      {%- liquid
+        assign sale_collection_mode = false
+        if settings.filter_sale_variants_only
+          assign sale_handle_check = collection.handle | downcase
+          if sale_handle_check contains 'sale'
+            assign sale_collection_mode = true
+          endif
+        endif
+        assign target_variant = product.selected_or_first_available_variant
+        assign has_sale_stock = true
+        if sale_collection_mode
+          assign target_variant = blank
+          assign has_sale_stock = false
+          for variant in product.variants
+            if variant.available and variant.compare_at_price > variant.price
+              assign has_sale_stock = true
+              assign target_variant = variant
+              break
+            endif
+          endfor
+        endif
+      -%}
+      {%- unless has_sale_stock -%}
+        {%- continue -%}
+      {%- endunless -%}
+      {%- assign color_option_index = -1 -%}
+      {%- for option in product.options_with_values -%}
+        {%- assign opt_name_down = option.name | downcase -%}
+        {%- if opt_name_down contains 'color' or opt_name_down contains 'colour' or opt_name_down contains 'لون' -%}
+          {%- assign color_option_index = forloop.index0 -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- assign color_filter_matched = false -%}
+      {%- assign color_exists_on_product = false -%}
+      {%- if has_active_color_filter and color_option_index >= 0 -%}
+        {%- for variant in product.variants -%}
+          {%- if sale_collection_mode -%}
+            {%- unless variant.compare_at_price > variant.price -%}{%- continue -%}{%- endunless -%}
+          {%- endif -%}
+          {%- assign v_color = variant.options[color_option_index] | downcase -%}
+          {%- assign name_matches = false -%}
+          {%- for active_color in active_color_names_array -%}
+            {%- if active_color == blank -%}{%- continue -%}{%- endif -%}
+            {%- if active_color == v_color or v_color contains active_color or active_color contains v_color -%}
+              {%- assign name_matches = true -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if name_matches -%}
+            {%- assign color_exists_on_product = true -%}
+            {%- if variant.available -%}
+              {%- assign target_variant = variant -%}
+              {%- assign color_filter_matched = true -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- comment -%} Only skip when filtered color exists but is entirely sold out {%- endcomment -%}
+        {%- if color_exists_on_product and color_filter_matched == false -%}
+          {% continue %}
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- comment -%}
+        Price sort: show the available variant that matches the sort key
+        so card prices follow the high-to-low / low-to-high sequence.
+      {%- endcomment -%}
+      {%- if current_sort == 'price-descending' or current_sort == 'price-ascending' -%}
+        {%- assign price_sort_variant = blank -%}
+        {%- for variant in product.variants -%}
+          {%- unless variant.available -%}{%- continue -%}{%- endunless -%}
+          {%- if sale_collection_mode -%}
+            {%- unless variant.compare_at_price > variant.price -%}{%- continue -%}{%- endunless -%}
+          {%- endif -%}
+          {%- if has_active_color_filter and color_option_index >= 0 -%}
+            {%- assign v_color = variant.options[color_option_index] | downcase -%}
+            {%- assign color_ok = false -%}
+            {%- for active_color in active_color_names_array -%}
+              {%- if active_color == blank -%}{%- continue -%}{%- endif -%}
+              {%- if active_color == v_color or v_color contains active_color or active_color contains v_color -%}
+                {%- assign color_ok = true -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {%- unless color_ok -%}{%- continue -%}{%- endunless -%}
+          {%- endif -%}
+          {%- if price_sort_variant == blank -%}
+            {%- assign price_sort_variant = variant -%}
+          {%- elsif current_sort == 'price-descending' and variant.price > price_sort_variant.price -%}
+            {%- assign price_sort_variant = variant -%}
+          {%- elsif current_sort == 'price-ascending' and variant.price < price_sort_variant.price -%}
+            {%- assign price_sort_variant = variant -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if price_sort_variant != blank -%}
+          {%- assign target_variant = price_sort_variant -%}
+        {%- endif -%}
+      {%- endif -%}
+
+      <li
+        class="grid__item"
+        data-product-handle="{{ product.handle }}"
+        data-variant-id="{{ target_variant.id }}"
+        data-sort-price="{{ target_variant.price }}"
+      >
+        {% render 'new-card-product',
+          card_product: product,
+          media_aspect_ratio: section.settings.image_ratio,
+          image_shape: section.settings.image_shape,
+          show_secondary_image: section.settings.show_secondary_image,
+          show_vendor: section.settings.show_vendor,
+          show_rating: section.settings.show_rating,
+          lazy_load: false,
+          skip_styles: false,
+          quick_add: section.settings.quick_add,
+          section_id: section.id,
+          override_variant: target_variant,
+          sale_variants_only_force: sale_collection_mode
+        %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
+<!-- Infinite Scroll Loader -->
+{% render 'infinite-scroll',
+      next_page: paginate.next.url,
+      page_size: paginate.pages,
+      end_text: "You reached the end...",
+      section_id: section.id
+    %}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endpaginate -%}
+  {% if section.settings.image_shape == 'arch' %}
+    {{ 'mask-arch.svg' | inline_asset_content }}
+  {%- endif -%}
+</div>
+
+  {% schema %}
+{
+  "name": "t:sections.main-collection-product-grid.name",
+  "class": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 4,
+      "max": 36,
+      "step": 4,
+      "default": 16,
+      "label": "t:sections.main-collection-product-grid.settings.products_per_page.label"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 4,
+      "label": "t:sections.main-collection-product-grid.settings.columns_desktop.label"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "default": "2",
+      "label": "t:sections.main-collection-product-grid.settings.columns_mobile.label",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:sections.main-collection-product-grid.settings.columns_mobile.options__1.label"
+        },
+        {
+          "value": "2",
+          "label": "t:sections.main-collection-product-grid.settings.columns_mobile.options__2.label"
+        }
+      ]
+    },    
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "info": "t:sections.all.colors.has_cards_info",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-collection-product-grid.settings.header__3.content"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:sections.main-collection-product-grid.settings.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.main-collection-product-grid.settings.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.main-collection-product-grid.settings.image_ratio.options__3.label"
+        }
+      ],
+      "default": "adapt",
+      "label": "t:sections.main-collection-product-grid.settings.image_ratio.label"
+    },
+    {
+      "type": "select",
+      "id": "image_shape",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:sections.all.image_shape.options__1.label"
+        },
+        {
+          "value": "arch",
+          "label": "t:sections.all.image_shape.options__2.label"
+        },
+        {
+          "value": "blob",
+          "label": "t:sections.all.image_shape.options__3.label"
+        },
+        {
+          "value": "chevronleft",
+          "label": "t:sections.all.image_shape.options__4.label"
+        },
+        {
+          "value": "chevronright",
+          "label": "t:sections.all.image_shape.options__5.label"
+        },
+        {
+          "value": "diamond",
+          "label": "t:sections.all.image_shape.options__6.label"
+        },
+        {
+          "value": "parallelogram",
+          "label": "t:sections.all.image_shape.options__7.label"
+        },
+        {
+          "value": "round",
+          "label": "t:sections.all.image_shape.options__8.label"
+        }
+      ],
+      "default": "default",
+      "label": "t:sections.all.image_shape.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "default": false,
+      "label": "t:sections.main-collection-product-grid.settings.show_secondary_image.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "default": false,
+      "label": "t:sections.main-collection-product-grid.settings.show_vendor.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "default": false,
+      "label": "t:sections.main-collection-product-grid.settings.show_rating.label",
+      "info": "t:sections.main-collection-product-grid.settings.show_rating.info"
+    },
+    {
+      "type": "select",
+      "id": "quick_add",
+      "default": "none",
+      "label": "t:sections.main-collection-product-grid.settings.quick_add.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.main-collection-product-grid.settings.quick_add.options.option_1"
+        },
+        {
+          "value": "standard",
+          "label": "t:sections.main-collection-product-grid.settings.quick_add.options.option_2"
+        },
+        {
+          "value": "bulk",
+          "label": "t:sections.main-collection-product-grid.settings.quick_add.options.option_3"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-collection-product-grid.settings.header__1.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "default": true,
+      "label": "t:sections.main-collection-product-grid.settings.enable_filtering.label",
+      "info": "t:sections.main-collection-product-grid.settings.enable_filtering.info"
+    },
+    {
+      "type": "select",
+      "id": "filter_type",
+      "options": [
+        {
+          "value": "horizontal",
+          "label": "t:sections.main-collection-product-grid.settings.filter_type.options__1.label"
+        },
+        {
+          "value": "vertical",
+          "label": "t:sections.main-collection-product-grid.settings.filter_type.options__2.label"
+        },
+        {
+          "value": "drawer",
+          "label": "t:sections.main-collection-product-grid.settings.filter_type.options__3.label"
+        }
+      ],
+      "default": "horizontal",
+      "label": "t:sections.main-collection-product-grid.settings.filter_type.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "default": true,
+      "label": "t:sections.main-collection-product-grid.settings.enable_sorting.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

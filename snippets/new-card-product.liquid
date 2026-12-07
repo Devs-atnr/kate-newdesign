@@ -1,0 +1,469 @@
+{% comment %}
+Product Card with Swiper Slider, Variant Image Filtering, Color + Sizes Swatches 
+{% endcomment %}
+{% assign current_variant = override_variant | default: card_product.selected_or_first_available_variant %}
+{%- liquid
+  assign sale_variants_only = false
+  if sale_variants_only_force
+    assign sale_variants_only = true
+  elsif settings.filter_sale_variants_only and collection != blank
+    assign sale_handle_check = collection.handle | downcase
+    if sale_handle_check contains 'sale'
+      assign sale_variants_only = true
+    endif
+  endif
+-%}
+{%- assign color_option_index = 0 -%}
+{%- for option in card_product.options_with_values -%}
+  {%- assign normalized_option = option.name | downcase -%} {%- if normalized_option contains 'color' or normalized_option contains 'لون' -%}
+    {%- assign color_option_index = forloop.index0 -%}
+  {%- endif -%}
+{%- endfor -%}
+{% assign has_size_option = false %}
+{% for option in card_product.options_with_values %}
+  {% assign size_opt_name = option.name | downcase %}
+  {% if size_opt_name == 'size' or size_opt_name contains 'size' or size_opt_name contains 'مقاس' %}
+    {% assign has_size_option = true %}
+  {% endif %}
+{% endfor %}
+<div class="card-product-wrapper" data-product-handle="{{ card_product.handle }}" data-options-count="{{ card_product.options_with_values.size }}"{% if sale_variants_only %} data-sale-variants-only="true"{% endif %}>
+{%- if template.name == 'collection' -%}
+
+{%- liquid
+  assign has_available_sale = false
+  for variant in card_product.variants
+    if variant.available and variant.compare_at_price > variant.price
+      assign has_available_sale = true
+      break
+    endif
+  endfor
+-%}
+<div class="card__badge {{ settings.badge_position }}">
+  {%- assign current_path = request.path | downcase -%}
+
+  {%- if card_product.available == false -%}
+    <span
+      id="Badge-{{ section_id }}-{{ card_product.id }}"
+      class="badge badge--bottom-left color-{{ settings.sold_out_badge_color_scheme }}"
+    >
+      {{- 'products.product.sold_out' | t -}}
+    </span>
+    {%- elsif card_product.tags contains 'new' or card_product.tags contains 'newarrival' or card_product.tags contains 'New' or card_product.tags contains 'Newarrival' -%}
+    <span
+      id="Badge-{{ section_id }}-{{ card_product.id }}"
+      class="badge badge--bottom-left color-accent-1"
+    >
+      New Arrival
+    </span>
+  {%- elsif has_available_sale -%}
+    {%- unless current_path contains 'outlet' -%}
+      <span
+        id="Badge-{{ section_id }}-{{ card_product.id }}"
+        class="badge badge--bottom-left color-{{ settings.sale_badge_color_scheme }}"
+      >
+        {{- 'products.product.on_sale' | t -}}
+      </span>
+    {%- endunless -%}
+
+  {%- elsif card_product.tags contains 'BestSellers' -%}
+    <span
+      id="Badge-{{ section_id }}-{{ card_product.id }}"
+      class="badge badge--bottom-left color-accent-2"
+    >
+      Best Seller
+    </span>
+
+
+  {%- endif -%}
+</div>
+
+
+{%- endif -%}
+
+ <div class="product-media-slider swiper" dir="ltr">
+              {%- if settings.enable-wishlist -%}
+<button
+  class="wishlist_button"
+  data-title="{{ card_product.title | escape }}"
+  data-handle="{{ card_product.handle }}"
+  data-img="{{ current_variant.featured_media | image_url: width: 300 }}"
+  data-url="{{ card_product.url }}"
+  onclick="toggleWishlist(this)"
+  aria-label="Add to Wishlist"
+>
+  <svg width="30px" height="30px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" fill="none" width="24" height="24"/>
+      <g>
+        <path d="M16.5 4.5c2.206 0 4 1.794 4 4 0 4.67-5.543 8.94-8.5 11.023C9.043 17.44 3.5 13.17 3.5 8.5c0-2.206 1.794-4 4-4 1.298 0 2.522.638 3.273 1.706L12 7.953l1.227-1.746c.75-1.07 1.975-1.707 3.273-1.707m0-1.5c-1.862 0-3.505.928-4.5 2.344C11.005 3.928 9.362 3 7.5 3 4.462 3 2 5.462 2 8.5c0 5.72 6.5 10.438 10 12.85 3.5-2.412 10-7.13 10-12.85C22 5.462 19.538 3 16.5 3z"/>
+      </g>
+    </svg>
+  </button>
+{%- endif -%}
+   {%- assign current_group = '' -%}
+   {%- assign first_color_handle = '' -%}
+   {%- for option in card_product.options_with_values -%}
+     {%- assign normalized_option = option.name | downcase -%}
+     {%- if normalized_option contains 'color' or normalized_option contains 'لون' -%}
+       {%- if option.values.size > 0 -%}
+         {%- assign first_color_handle = option.values.first | handle -%}
+       {%- endif -%}
+       {%- break -%}
+     {%- endif -%}
+   {%- endfor -%}
+    <div class="swiper-wrapper">
+      {%- if card_product.media.size == 0 and card_product.featured_media -%}
+        {%- assign fallback_media = card_product.featured_media -%}
+        <div class="swiper-slide product-media-item" data-image-group="{{ first_color_handle | default: 'default' }}">
+          <a href="{{ card_product.url }}">
+            <div class="main-product-media media-ratio">
+              {%- assign img_alt = card_product.title | escape -%}
+              {{
+                fallback_media
+                | image_url: width: 600
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '300,600,900',
+                  sizes: '(min-width: 768px) 600px, 100vw',
+                  alt: img_alt
+              }}
+            </div>
+          </a>
+        </div>
+      {%- endif -%}
+      {%- for media in card_product.media -%}
+        {%- assign media_color = '' -%}
+        {%- for variant in card_product.variants -%}
+          {%- if variant.featured_media and variant.featured_media.id == media.id -%}
+            {%- assign media_color = variant.options[color_option_index] | handle -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- unless media_color != '' -%}
+          {%- assign image_name = media.src | split: '/' | last | downcase -%}
+          {%- for option in card_product.options_with_values -%}
+            {%- assign normalized_option = option.name | downcase -%} {%- if normalized_option contains 'color' or normalized_option contains 'لون' -%}
+              {%- for value in option.values -%}
+                {%- assign color_handle = value | handle -%}
+                {%- if image_name contains color_handle -%}
+                  {%- assign media_color = color_handle -%}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endunless -%}
+        {%- if media_color != '' -%}
+          {%- assign current_group = media_color -%}
+        {%- elsif current_group == blank -%}
+          {%- assign current_group = first_color_handle | default: 'default' -%}
+        {%- endif -%}
+<div class="swiper-slide product-media-item" data-image-group="{{ current_group | default: 'default' }}">
+  <a href="{{ card_product.url }}">
+    <div class="main-product-media media-ratio">
+      {%- if media.media_type == 'video' -%}
+        {{ media | media_tag: 
+          image_size: '600x', 
+          autoplay: true, 
+          loop: true, 
+          muted: true, 
+          playsinline: true, 
+          preload: 'metadata', 
+          controls: false 
+        }}
+      {%- else -%}
+        {%- assign img_alt = card_product.title | escape -%}
+        {{ media | image_url: width: 600 | image_tag: 
+          loading: 'lazy', 
+          widths: '300,600,900', 
+          sizes: '(min-width: 768px) 600px, 100vw',
+          alt: img_alt
+        }}
+      {%- endif -%}
+    </div>
+  </a>
+</div>
+
+      {%- endfor -%}
+    </div>
+
+    <div class="swiper-button-prev main_pro_slide"></div>
+    <div class="swiper-button-next main_pro_slide"></div>
+    <div class="swiper-pagination hide-on-desktop"></div>
+    {% if has_size_option %}
+    <div class="product-modal" id="modal-{{ card_product.id }}" hidden>
+  <div class="modal-overlay">&nbsp;</div>
+  <div class="modal-content">
+    <button class="modal-close close-modal" aria-label="Close">&times;</button>
+    <h3 class="hide-on-mob">Choose size</h3>
+  <div class="modal_TitleBox hide-on-desktop">
+    <h3>Select a size</h3>
+  <p>Please select a size</p>
+  </div>
+    
+<div class="card-product-sizes size-list" hidden>
+  <div class="size-options"></div>
+</div>
+        {% assign product_form_id = 'quick-add-' | append: section_id | append: card_product.id %}
+
+    {% if quick_add == 'standard' %}
+      <div class="cart_button_wrapper hide-on-desktop">
+        <product-form data-section-id="{{ section.id }}">
+          {%- form 'product',
+              card_product,
+              id: product_form_id,
+              class: 'form',
+              novalidate: 'novalidate',
+              data-type: 'add-to-cart-form'
+          -%}
+<input type="hidden" name="id" value="{{ current_variant.id }}" class="product-variant-id">
+
+            <button
+              id="{{ product_form_id }}-submit"
+              type="submit"
+              name="add"
+              class="quick-add__submit button button--full-width button--secondary modal_Btn"
+              aria-live="polite"
+            >
+              <span>{{ 'products.product.add_to_cart' | t }}</span>
+              {%- render 'loading-spinner' -%}
+            </button>
+          {%- endform -%}
+        </product-form>
+      </div>
+    {% endif %}
+  </div>
+</div>
+ {% endif %}
+ <div class="hide-on-mob view_on_hover btn_into_Cart">
+{% if has_size_option %}
+                <button
+              type="submit"
+              class="open-modal-button commercial_btn button"
+  data-modal-id="modal-{{ card_product.id }}"
+            >
+              <span>{{ 'products.product.add_to_cart' | t }}</span>
+              {% render 'icon-cart-bag' %}
+              {%- render 'loading-spinner' -%} </button>
+{% endif %}
+    {% assign product_form_id = 'quick-add-' | append: section_id | append: card_product.id %}
+
+    {% if quick_add == 'standard' %}
+      <div class="cart_button_wrapper" {% if has_size_option %}hidden{% endif %}>
+        <product-form data-section-id="{{ section.id }}">
+          {%- form 'product',
+              card_product,
+              id: product_form_id,
+              class: 'form',
+              novalidate: 'novalidate',
+              data-type: 'add-to-cart-form'
+          -%}
+            <input
+              type="hidden"
+              name="id"
+              value="{{ card_product.variants.first.id }}"
+              class="product-variant-id"
+            >
+            <button
+              id="{{ product_form_id }}-submit"
+              type="submit"
+              name="add"
+              class="quick-add__submit button button--full-width button--secondary commercial_btn"
+              aria-live="polite"
+            >
+              <span>{{ 'products.product.add_to_cart' | t }}</span>
+              {% render 'icon-cart-bag' %}
+              {%- render 'loading-spinner' -%}
+            </button>
+          {%- endform -%}
+        </product-form>
+      </div>
+    {% endif %}
+    </div>
+  </div>
+
+  <div class="card-product-info">
+    <h3 class="card__heading h5">
+      <a href="{{ card_product.url }}?variant={{ current_variant.id }}">{{ card_product.title }}</a>
+    </h3>
+
+    <!-- Color Swatches -->
+    <div class="card-product-swatches">
+      <div class="swiper-button-prev swatch-button-prev hide-on-mob">&nbsp;</div>
+      <div class="swatch-slider swiper" data-swatch-count="{{ card_product.options_with_values[0].values | size }}">
+        <div class="swiper-wrapper">
+          {% assign shown_colors = '' %}
+          {% assign active_color_value = current_variant.options[color_option_index] %}
+          {% assign is_first_active_set = false %}
+          {% for variant in card_product.variants %}
+            {% unless variant.available %}{% continue %}{% endunless %}
+            {% if sale_variants_only %}
+              {% unless variant.compare_at_price > variant.price %}{% continue %}{% endunless %}
+            {% endif %}
+            {% assign color_value = variant.options[color_option_index] %}
+            {% assign swatch_image_url = variant.featured_media | image_url: width: 533 %}
+            {% if variant.metafields.custom.style_color != blank %}
+              {% assign swatch_image_url = variant.metafields.custom.style_color | file_url %}
+            {% endif %}
+
+            {% unless shown_colors contains color_value %}
+              {% assign is_active_swatch = false %}
+              {% assign swatch_variant_id = variant.id %}
+              {% assign swatch_variant_price = variant.price %}
+              {% assign swatch_variant_compare = variant.compare_at_price | default: 0 %}
+              {% if color_value == active_color_value %}
+                {% assign is_active_swatch = true %}
+                {% assign is_first_active_set = true %}
+                {% assign swatch_variant_id = current_variant.id %}
+                {% assign swatch_variant_price = current_variant.price %}
+                {% assign swatch_variant_compare = current_variant.compare_at_price | default: 0 %}
+              {% endif %}
+              <div class="swiper-slide">
+             <button
+  type="button"
+  class="swatch-button js-variant-swatch {% if is_active_swatch %}active{% endif %}"
+  data-image-group="{{ color_value | handle }}"
+  data-variant-id="{{ swatch_variant_id }}"
+  data-variant-price="{{ swatch_variant_price }}"
+  data-variant-compare-price="{{ swatch_variant_compare }}"
+  data-available="true"
+  aria-label="{{ color_value }}"
+  translate="no"
+  aria-pressed="{% if is_active_swatch %}true{% else %}false{% endif %}"
+>
+  <img src="{{ swatch_image_url }}" alt="{{ color_value }}" width="30" height="30">
+</button>
+
+              </div>
+
+              {% assign shown_colors = shown_colors | append: color_value | append: ',' %}
+            {% endunless %}
+          {% endfor %}
+        </div>
+      </div>
+      <div class="swiper-button-next swatch-button-next hide-on-mob">&nbsp;</div>
+    </div>
+<div class="card-product-price" data-price-container>
+<div class="price__container">
+  <div class="price__regular">
+    <span class="price-item price-item--regular">{{ current_variant.price | money }}</span>
+    {% if current_variant.compare_at_price > current_variant.price %}
+      <span class="price-item price-item--sale">{{ current_variant.compare_at_price | money }}</span>
+    {% endif %}
+  </div>
+</div>
+</div>
+<div class="hide-on-desktop">
+{% if has_size_option %}
+                <button
+              type="submit"
+              class="open-modal-button commercial_btn button"
+  data-modal-id="modal-{{ card_product.id }}"
+            >
+              <span>{{ 'products.product.add_to_cart' | t }}</span>
+              {% render 'icon-cart-bag' %}
+              {%- render 'loading-spinner' -%} </button>
+{% endif %}
+    {% assign product_form_id = 'quick-add-' | append: section_id | append: card_product.id %}
+
+    {% if quick_add == 'standard' %}
+      <div class="cart_button_wrapper" {% if has_size_option %}hidden{% endif %}>
+        <product-form data-section-id="{{ section.id }}">
+          {%- form 'product',
+              card_product,
+              id: product_form_id,
+              class: 'form',
+              novalidate: 'novalidate',
+              data-type: 'add-to-cart-form'
+          -%}
+         <input type="hidden" name="id" value="{{ current_variant.id }}" class="product-variant-id">
+
+            <button
+              id="{{ product_form_id }}-submit"
+              type="submit"
+              name="add"
+              class="quick-add__submit button button--full-width button--secondary commercial_btn"
+              aria-live="polite"
+            >
+              <span>{{ 'products.product.add_to_cart' | t }}</span>
+              {% render 'icon-cart-bag' %}
+              {%- render 'loading-spinner' -%}
+            </button>
+          {%- endform -%}
+        </product-form>
+      </div>
+    {% endif %}
+    </div>
+  </div>
+  <script type="application/json" class="variant-availability-json">
+  {
+    {%- assign color_option_index = 0 -%}
+    {%- for option in card_product.options_with_values -%}
+      {%- assign normalized_option = option.name | downcase -%} {%- if normalized_option contains 'color' or normalized_option contains 'لون' -%}
+        {%- assign color_option_index = forloop.index0 -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- for option in card_product.options_with_values -%}
+      {%- assign normalized_option = option.name | downcase -%} {%- if normalized_option contains 'color' or normalized_option contains 'لون' -%}
+        {%- for value in option.values -%}
+          {%- assign color_handle = value | handle -%}
+          {%- assign is_available = false -%}
+          {%- for variant in card_product.variants -%}
+            {%- assign variant_color_handle = variant.options[color_option_index] | handle -%}
+            {%- if variant_color_handle == color_handle and variant.available -%}
+              {%- if sale_variants_only -%}
+                {%- if variant.compare_at_price > variant.price -%}
+                  {%- assign is_available = true -%}
+                  {%- break -%}
+                {%- endif -%}
+              {%- else -%}
+                {%- assign is_available = true -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+          "{{ color_handle }}": {{ is_available | json }}{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endfor -%}
+  }
+</script>
+<script type="application/json" class="variant-options-json">
+  [
+    {%- assign color_index = 0 -%}
+    {%- assign size_index = 1 -%}
+    {%- for option in card_product.options_with_values -%}
+      {%- assign normalized_option = option.name | downcase -%}
+      {%- if normalized_option contains 'color' or normalized_option contains 'لون' -%}
+        {%- assign color_index = forloop.index0 -%}
+      {%- elsif normalized_option == 'size' or normalized_option contains 'size' or normalized_option contains 'مقاس' -%}
+        {%- assign size_index = forloop.index0 -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+{%- assign vo_sep = false -%}
+{%- for variant in card_product.variants -%}
+      {%- liquid
+        assign vo_include = true
+        if sale_variants_only
+          assign vo_include = false
+          if variant.available and variant.compare_at_price > variant.price
+            assign vo_include = true
+          endif
+        endif
+      -%}
+      {%- if vo_include -%}
+      {%- if vo_sep -%},{%- endif -%}
+      {
+        "id": {{ variant.id }},
+        "available": {{ variant.available | json }},
+        "price": {{ variant.price }},
+        "compare_at_price": {{ variant.compare_at_price | default: 0 }},
+        "color": "{{ variant.options[color_index] | handle }}",
+        "size": "{{ variant.options[size_index] | escape }}"
+      }
+      {%- assign vo_sep = true -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+  ]
+</script>
+
+</div>

@@ -1,0 +1,44 @@
+<style>
+  /* Style for product display can be added based on your design requirements */
+  @media only screen and (min-width: 750px) {
+      .js-wishlistBlock {
+          display: grid;
+          grid-template-columns: 1fr 1fr 1fr 1fr;
+          column-gap: var(--grid-desktop-horizontal-spacing);
+      }
+  }
+
+  .c-product {
+      cursor: pointer;
+      margin-bottom: 20px;
+        position: relative;
+  }
+  .c-product {
+    text-align: center;
+}
+
+  .c-product img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 5px;
+      transition: all .5s ease;
+  }
+
+  .c-product img:hover {
+      transform: scale(1.03);
+  }
+
+  .c-product h3.c-product__title {
+      margin-top: 10px;
+      position: relative;
+  }
+</style>
+<div class="account-main">
+<div class="recently-title">
+  <h1 class="title inline-richtext h2 scroll-trigger animate--slide-in"><b>{% if request.locale.iso_code == 'ar' %}قائمة الأمنيات{% else %}My Wishlist{% endif %}</b></h1>
+</div>
+<div class="js-wishlistBlock" data-wishlist-locale="{% if request.locale.iso_code == 'ar' %}ar{% else %}en{% endif %}">
+  <!-- Wishlist items will be displayed here -->
+</div>
+</div>

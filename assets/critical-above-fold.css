@@ -1,0 +1,35 @@
+/* Minimal above-the-fold CSS — do NOT reserve height on the header group */
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:62.5%;scroll-behavior:auto}
+body{
+  margin:0;
+  font-family:HelveticaLTW05-Roman,Helvetica,Arial,sans-serif;
+  font-size:1.5rem;
+  line-height:1.5;
+  color:#000;
+  background:#fff;
+  -webkit-font-smoothing:antialiased;
+}
+img,video{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.header-wrapper,.section-header{background:#fff}
+.header{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem}
+.header__heading-logo{max-height:28px;width:auto}
+.tabby-banner,.banner-image-wrapper,.banner-bg{width:100%}
+.banner-bg{object-fit:contain}
+.banner-content{
+  position:absolute;left:0;right:0;top:50%;
+  text-align:center;color:#fff;padding:0 20px;z-index:2;
+}
+.banner-heading{font-family:HelveticaNeueLTPro-BdEx,Helvetica,sans-serif;font-size:2.25rem;margin:5px 0;line-height:1.2;color:#fff}
+.ramadan-banner__container{
+  width:100%;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;
+}
+/* Only below-fold MainContent sections — never header-group (caused collection white gap) */
+#MainContent > .shopify-section:nth-child(n+4){
+  content-visibility:auto;
+  contain-intrinsic-size:1px 800px;
+}
+@media (max-width:749px){
+  .banner-heading{font-size:1.6rem}
+}

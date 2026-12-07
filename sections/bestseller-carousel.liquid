@@ -1,0 +1,53 @@
+{% schema %}
+{
+  "name": "Bestseller Carousel",
+  "tag": "section",
+  "class": "bestseller-carousel-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Others also bought"
+    },
+    {
+      "type": "number",
+      "id": "products_to_show",
+      "label": "Number of products to show",
+      "default": 8
+    }
+  ]
+}
+{% endschema %}
+
+<div class="bestseller-carousel-wrapper page-width">
+  <h2 class="h3">{{ section.settings.title }}</h2>
+  <div class="bestseller-carousel" style="display: flex; gap: 20px; overflow-x: auto;">
+    {% assign bestseller_products = collections.all.products | where: "tags", "bestseller" | slice: 0, section.settings.products_to_show %}
+    {% for product in bestseller_products %}
+      <div class="product-card" style="min-width: 250px;">
+        <a href="{{ product.url }}" style="text-decoration: none;">
+          <div style="border: 1px solid #eee; padding: 16px; text-align: center;">
+            {% if product.featured_image %}
+              <img src="{{ product.featured_image | image_url: width: 300 }}" alt="{{ product.title }}" style="width: 100%;" />
+            {% endif %}
+            <div style="margin: 10px 0; font-weight: bold;">{{ product.title }}</div>
+            <div style="margin-bottom: 5px;">
+              {% if product.compare_at_price > product.price %}
+                <span style="color: green;">{{ product.price | money }}</span>
+                <span style="text-decoration: line-through; color: #999;">{{ product.compare_at_price | money }}</span>
+                <span style="color: green;">
+                  ({{ 100 | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round }}% off)
+                </span>
+              {% else %}
+                <span>{{ product.price | money }}</span>
+              {% endif %}
+            </div>
+            <button type="button" class="button">Add to Bag</button>
+          </div>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+  

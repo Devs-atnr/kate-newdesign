@@ -1,0 +1,422 @@
+{%- liquid
+  assign is_arabic = false
+  if request.locale.iso_code == 'ar' or request.path contains '/ar/'
+    assign is_arabic = true
+  endif
+-%}
+
+<section
+  id="MediaStoryCards-{{ section.id }}"
+  class="media-story-cards{% if is_arabic %} media-story-cards--ar{% endif %}"
+  {% if is_arabic %}dir="rtl"{% endif %}
+>
+  <div class="media-story-cards__track" data-story-track>
+    {%- for block in section.blocks -%}
+      <article class="media-story-cards__card" {{ block.shopify_attributes }}>
+        <div class="media-story-cards__media">
+          {%- if block.settings.video != blank -%}
+            {{
+              block.settings.video
+              | video_tag:
+                autoplay: true,
+                loop: true,
+                muted: true,
+                controls: false,
+                playsinline: true,
+                class: 'media-story-cards__asset',
+                image_size: '1100x'
+            }}
+            <button type="button" class="media-story-cards__pause" data-story-pause aria-label="Pause video">
+              <span></span><span></span>
+            </button>
+          {%- elsif block.settings.image != blank -%}
+            {{
+              block.settings.image
+              | image_url: width: 1400
+              | image_tag:
+                class: 'media-story-cards__asset',
+                widths: '400, 600, 800, 1100, 1400',
+                sizes: '(min-width: 750px) 33vw, 100vw',
+                loading: 'lazy',
+                alt: block.settings.link_label
+            }}
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'media-story-cards__asset media-story-cards__placeholder' }}
+          {%- endif -%}
+        </div>
+        <div class="media-story-cards__copy">
+          {%- if block.settings.text != blank -%}
+            <div class="media-story-cards__text">{{ block.settings.text }}</div>
+          {%- endif -%}
+          {%- if block.settings.link_label != blank -%}
+            {%- capture card_href -%}{% render 'localized-url', url: block.settings.link %}{%- endcapture -%}
+            <a class="media-story-cards__link" href="{{ card_href | strip }}">{{ block.settings.link_label | escape }}</a>
+          {%- endif -%}
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+  {%- if section.blocks.size > 1 -%}
+    <div class="media-story-cards__dots" data-story-dots>
+      {%- for block in section.blocks -%}
+        <button
+          type="button"
+          class="media-story-cards__dot{% if forloop.first %} is-active{% endif %}"
+          data-story-dot
+          data-index="{{ forloop.index0 }}"
+          aria-label="Show story {{ forloop.index }}"
+        ></button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{% style %}
+  #shopify-section-{{ section.id }} {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  #MediaStoryCards-{{ section.id }} {
+    width: 100%;
+    margin: 0;
+    padding: {{ section.settings.gap_mobile }}px;
+    padding-top: 0px;
+    background: {{ section.settings.background }};
+    color: {{ section.settings.text_color }};
+  }
+
+  #MediaStoryCards-{{ section.id }} .media-story-cards__track {
+    display: flex;
+    gap: {{ section.settings.gap_mobile }}px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  #MediaStoryCards-{{ section.id }} .media-story-cards__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  #MediaStoryCards-{{ section.id }} .media-story-cards__card {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  #MediaStoryCards-{{ section.id }} .media-story-cards__media {
+    position: relative;
+    width: 100%;
+    height: auto;
+    background: transparent;
+  }
+
+  #MediaStoryCards-{{ section.id }} .media-story-cards__asset,
+  #MediaStoryCards-{{ section.id }} .media-story-cards__placeholder {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  #MediaStoryCards-{{ section.id }} .media-story-cards__pause {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  #MediaStoryCards-{{ section.id }} .media-story-cards__pause span {
+    display: block;
+    width: 3px;
+    height: 14px;
+    background: #fff;
+  }
+
+  #MediaStoryCards-{{ section.id }} .media-story-cards__pause.is-paused span:first-child {
+    width: 0;
+    height: 0;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    border-left: 11px solid #fff;
+    background: transparent;
+  }
+
+  #MediaStoryCards-{{ section.id }} .media-story-cards__pause.is-paused span:last-child {
+    display: none;
+  }
+
+  #MediaStoryCards-{{ section.id }} .media-story-cards__copy {
+    padding: 16px 0 0;
+  }
+
+  #MediaStoryCards-{{ section.id }} .media-story-cards__text {
+    margin: 0 0 14px;
+    font-family: HelveticaNeue53ExtendedNormal, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  #MediaStoryCards-{{ section.id }} .media-story-cards__text p {
+    margin: 0;
+  }
+
+  #MediaStoryCards-{{ section.id }} .media-story-cards__link {
+    display: inline-block;
+    color: inherit;
+    font-family: HelveticaNeue53ExtendedNormal, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  #MediaStoryCards-{{ section.id }} .media-story-cards__dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: {{ section.settings.gap_mobile }}px 0 0;
+  }
+
+  #MediaStoryCards-{{ section.id }} .media-story-cards__dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: #d5d5d5;
+    cursor: pointer;
+  }
+
+  #MediaStoryCards-{{ section.id }} .media-story-cards__dot.is-active {
+    width: 22px;
+    background: #2a2a2a;
+  }
+
+  #MediaStoryCards-{{ section.id }}.media-story-cards--ar .media-story-cards__text,
+  #MediaStoryCards-{{ section.id }}.media-story-cards--ar .media-story-cards__link {
+    font-family: 'Noto Kufi Arabic', sans-serif;
+  }
+
+  @media screen and (min-width: 750px) {
+    #MediaStoryCards-{{ section.id }} {
+      padding: {{ section.settings.gap_desktop }}px;
+              padding-top: 0px;
+    }
+
+    #MediaStoryCards-{{ section.id }} .media-story-cards__track {
+      display: grid;
+      grid-template-columns: repeat({{ section.settings.columns_desktop }}, minmax(0, 1fr));
+      align-items: start;
+      gap: {{ section.settings.gap_desktop }}px;
+      overflow: visible;
+      scroll-snap-type: none;
+    }
+
+    #MediaStoryCards-{{ section.id }} .media-story-cards__card {
+      flex: initial;
+      width: auto;
+    }
+
+    #MediaStoryCards-{{ section.id }} .media-story-cards__dots {
+      display: none;
+    }
+
+    #MediaStoryCards-{{ section.id }} .media-story-cards__text,
+    #MediaStoryCards-{{ section.id }} .media-story-cards__link {
+      font-size: 15px;
+    }
+  }
+{% endstyle %}
+
+<script>
+  (function () {
+    var root = document.getElementById('MediaStoryCards-{{ section.id }}');
+    if (!root) return;
+    var track = root.querySelector('[data-story-track]');
+    var dots = Array.prototype.slice.call(root.querySelectorAll('[data-story-dot]'));
+    var cards = track ? Array.prototype.slice.call(track.querySelectorAll('.media-story-cards__card')) : [];
+    var desktop = window.matchMedia('(min-width: 750px)');
+
+    function activeIndex() {
+      if (!cards.length) return 0;
+      var left = Math.abs(track.scrollLeft);
+      var closest = 0;
+      var best = Infinity;
+      cards.forEach(function (card, index) {
+        var distance = Math.abs(card.offsetLeft - track.offsetLeft - left);
+        if (distance < best) {
+          best = distance;
+          closest = index;
+        }
+      });
+      return closest;
+    }
+
+    function setActive(index) {
+      dots.forEach(function (dot, dotIndex) {
+        var on = dotIndex === index;
+        dot.classList.toggle('is-active', on);
+        if (on) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+    }
+
+    function update() {
+      if (desktop.matches) return;
+      setActive(activeIndex());
+    }
+
+    if (track) track.addEventListener('scroll', update, { passive: true });
+    dots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        var card = cards[Number(dot.getAttribute('data-index'))];
+        if (!card || !track) return;
+        track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+      });
+    });
+    root.querySelectorAll('[data-story-pause]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var video = button.parentElement.querySelector('video');
+        if (!video) return;
+        if (video.paused) {
+          video.play();
+          button.classList.remove('is-paused');
+          button.setAttribute('aria-label', 'Pause video');
+        } else {
+          video.pause();
+          button.classList.add('is-paused');
+          button.setAttribute('aria-label', 'Play video');
+        }
+      });
+    });
+    window.addEventListener('resize', update);
+    update();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Media story cards",
+  "tag": "section",
+  "class": "section-media-story-cards",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Desktop columns",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "gap_desktop",
+      "label": "Desktop space",
+      "info": "Same space between cards and around the section",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "gap_mobile",
+      "label": "Mobile space",
+      "info": "Same space between cards and around the section",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#000000"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Media story cards",
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "text": "<p>Head to the Courage Frequency experience to discover your Courage Sign and personalized playlist.</p>",
+            "link_label": "Discover on Spotify"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "text": "<p>Experience the campaign in person as we take the season around the world with live music, Song Sessions and more ways to connect.</p>",
+            "link_label": "Follow the Tabby Tour"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "text": "<p>Make the moment your own with concert ticket charms that add a personal touch to any bag.</p>",
+            "link_label": "Shop Charms"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

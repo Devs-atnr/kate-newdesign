@@ -1,0 +1,170 @@
+{%- liquid
+  assign next_url = next_page | default: ''
+  assign scroll_section_id = section_id | default: section.id
+-%}
+{%- if next_url != blank -%}
+<infinite-scroll
+  data-next="{{ next_url | escape }}"
+  data-page-size="{{ page_size }}"
+  data-end-text="{{ end_text | escape }}"
+  data-section-id="{{ scroll_section_id }}"
+  aria-hidden="true"
+>
+  <div class="infinite-scroll__status" hidden style="text-align:center;margin:20px 0;">Loading more products…</div>
+</infinite-scroll>
+
+<script>
+  class InfiniteScroll extends HTMLElement {
+    constructor() {
+      super();
+      this.page = 1;
+      this.isLoading = false;
+      this.observer = null;
+      this.initGrid();
+      if (this.gridContainer && this.dataset.next) {
+        this.init();
+      }
+    }
+
+    initGrid() {
+      const gridOptions = ['#product-grid', '#main-collection-product-grid', '.ProductListWrapper', '.product-list'];
+      for (const gridName of gridOptions) {
+        const grid = document.querySelector(gridName);
+        if (grid) {
+          this.gridName = gridName;
+          this.gridContainer = grid;
+          break;
+        }
+      }
+    }
+
+    init() {
+      this.observer = new IntersectionObserver(this.revealItem.bind(this), {
+        root: null,
+        rootMargin: '400px 0px',
+        threshold: 0,
+      });
+      this.observer.observe(this);
+    }
+
+    showStatus(show) {
+      const status = this.querySelector('.infinite-scroll__status');
+      if (status) status.hidden = !show;
+    }
+
+    buildPageUrl(pageNum) {
+      let raw = this.dataset.next || '';
+      // Absolute or root-relative next URL from Shopify paginate
+      let href = raw;
+      try {
+        if (raw.startsWith('http')) {
+          href = raw;
+        } else if (raw.startsWith('/')) {
+          href = `${window.location.origin}${raw}`;
+        } else {
+          href = `${window.Shopify?.routes?.root || '/'}${raw}`.replace(/\/{2,}/g, '/').replace(':/', '://');
+        }
+        const url = new URL(href, window.location.origin);
+        url.searchParams.set('page', String(pageNum));
+        if (this.dataset.sectionId) {
+          url.searchParams.set('section_id', this.dataset.sectionId);
+        }
+        return url.href;
+      } catch (err) {
+        console.error('InfiniteScroll URL error', err);
+        return null;
+      }
+    }
+
+    fetchNextPage(pageNum) {
+      if (this.isLoading) return;
+      if (pageNum > Number(this.dataset.pageSize || 1)) return;
+
+      const requestUrl = this.buildPageUrl(pageNum);
+      if (!requestUrl) return;
+
+      this.isLoading = true;
+      this.showStatus(true);
+
+      fetch(requestUrl, {
+        method: 'GET',
+        headers: { Accept: 'text/html' },
+        credentials: 'same-origin',
+      })
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.text();
+        })
+        .then((html) => {
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          // Section Rendering API returns the section root; fall back to full-page grid
+          const sourceGrid =
+            doc.querySelector(this.gridName) ||
+            doc.getElementById('product-grid') ||
+            doc.querySelector('#main-collection-product-grid');
+
+          if (!sourceGrid) return;
+
+          const newItems = sourceGrid.querySelectorAll(':scope > li.grid__item, :scope > .grid__item');
+          const fragment = document.createDocumentFragment();
+
+          if (newItems.length) {
+            newItems.forEach((item) => fragment.appendChild(item));
+          } else if (!sourceGrid.classList.contains('collection--empty')) {
+            // Fallback: append product nodes only. Never pull in the
+            // "No products found" empty state from a later page.
+            Array.from(sourceGrid.children).forEach((child) => {
+              if (child.tagName === 'INFINITE-SCROLL') return;
+              if (child.id === 'infinite-scroll-loader') return;
+              if (child.classList.contains('title-wrapper')) return;
+              if (child.classList.contains('loading-overlay')) return;
+              fragment.appendChild(child);
+            });
+          }
+
+          const beforeCount = this.gridContainer.querySelectorAll('.card-product-wrapper').length;
+          this.gridContainer.appendChild(fragment);
+
+          // Only initialize newly added cards (avoids re-binding the whole grid)
+          if (typeof reInitAll === 'function') {
+            reInitAll({ onlyNew: true });
+          }
+        })
+        .catch((err) => {
+          console.error('InfiniteScroll fetch error:', err);
+          this.page = Math.max(1, this.page - 1);
+        })
+        .finally(() => {
+          this.isLoading = false;
+          this.showStatus(false);
+
+          if (this.page >= Number(this.dataset.pageSize || 1)) {
+            this.innerHTML = `<p class="infinite-scroll__end">${this.dataset.endText || ''}</p>`;
+            if (this.observer) this.observer.disconnect();
+          }
+        });
+    }
+
+    revealItem(entries, observer) {
+      const [entry] = entries;
+      if (!entry?.isIntersecting) return;
+      if (this.isLoading) return;
+      if (this.page >= Number(this.dataset.pageSize || 1)) {
+        observer.unobserve(entry.target);
+        return;
+      }
+
+      this.page += 1;
+      this.fetchNextPage(this.page);
+
+      if (this.page >= Number(this.dataset.pageSize || 1)) {
+        observer.unobserve(entry.target);
+      }
+    }
+  }
+
+  if (!customElements.get('infinite-scroll')) {
+    customElements.define('infinite-scroll', InfiniteScroll);
+  }
+</script>
+{%- endif -%}

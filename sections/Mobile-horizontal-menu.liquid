@@ -1,0 +1,88 @@
+{% schema %}
+{
+  "name": "Mobile Horizontal Menu",
+  "tag": "section",
+  "class": "section",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "menu_item",
+      "name": "Menu Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Menu Link"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Mobile Horizontal Menu",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+
+<div class="scrollable-horizontal-menu">
+  <ul>
+    {% for block in section.blocks %}
+      <li><a href="{{ block.settings.link }}">{{ block.settings.label }}</a></li>
+    {% endfor %}
+  </ul>
+</div>
+
+<style>
+/* Hide on desktop */
+.scrollable-horizontal-menu {
+  display: none;
+}
+
+@media screen and (max-width: 767px) {
+  .scrollable-horizontal-menu {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 0;
+
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+  }
+
+  .scrollable-horizontal-menu::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
+
+  .scrollable-horizontal-menu ul {
+    display: inline-flex;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .scrollable-horizontal-menu ul li {
+    margin-right: 2px;
+  }
+
+.scrollable-horizontal-menu ul li a {
+        text-decoration: none;
+        color: #000;
+        font-weight: 500;
+        padding: 8px 14px;
+        display: inline-block;
+        white-space: nowrap;
+        font-size: 14px;
+    }
+
+}
+</style>

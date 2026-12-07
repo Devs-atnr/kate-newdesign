@@ -1,0 +1,39 @@
+{% comment %}
+  Add this file to theme Sections as coach-create-test.liquid.
+  Requires snippets/coach-customizer.liquid and both coach-customizer assets.
+{% endcomment %}
+<section
+  id="CoachCreateTest-{{ section.id }}"
+  data-coach-fullscreen="{{ section.settings.fullscreen }}"
+  style="max-width:{{ section.settings.max_width }}px;margin:0 auto;padding:24px 16px;--coach-inline-height:{{ section.settings.height }}px;">
+  {% if section.settings.heading != blank %}
+    <h2>{{ section.settings.heading | escape }}</h2>
+  {% endif %}
+  {% if section.settings.engine_url != blank %}
+    {% render 'coach-customizer',
+      engine_url: section.settings.engine_url,
+      picker: true,
+      inline: true
+    %}
+  {% elsif request.design_mode %}
+    <p>Coach Create Test: enter the engine’s public HTTPS URL. The bags load automatically from /get-products.</p>
+  {% else %}
+    <p>The customizer is being set up. Please check back soon.</p>
+  {% endif %}
+</section>
+{% schema %}
+{
+  "name": "Coach Create Test",
+  "tag": "section",
+  "class": "coach-create-test-section",
+  "enabled_on": { "templates": ["page"] },
+  "settings": [
+    { "type": "checkbox", "id": "fullscreen", "label": "Full-screen customizer", "default": true, "info": "Fill the browser window and cover the theme header and footer. Turn off to use the width and height settings below." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Create your Coach bag" },
+    { "type": "text", "id": "engine_url", "label": "Engine HTTPS URL", "info": "Paste the full HTTPS engine or ngrok URL. Products load from your backend automatically." },
+    { "type": "range", "id": "height", "label": "Customizer height", "min": 700, "max": 1500, "step": 50, "unit": "px", "default": 1000 },
+    { "type": "range", "id": "max_width", "label": "Maximum width", "min": 1000, "max": 1800, "step": 100, "unit": "px", "default": 1600 }
+  ],
+  "presets": [{ "name": "Coach Create Test" }]
+}
+{% endschema %}

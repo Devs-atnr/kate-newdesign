@@ -1,0 +1,24 @@
+{% comment %}
+  Strip leading colour code when ≤3 chars: Im/Walnut/Black → Walnut/Black
+  Expects: raw_color. Outputs cleaned string.
+{% endcomment %}
+{%- liquid
+  assign clean_color = raw_color | strip
+  if clean_color contains '/'
+    assign color_parts = clean_color | split: '/'
+    assign first_seg = color_parts | first | strip
+    if first_seg.size > 0 and first_seg.size <= 3 and color_parts.size > 1
+      assign clean_color = ''
+      for part in color_parts
+        unless forloop.first
+          if clean_color != blank
+            assign clean_color = clean_color | append: '/'
+          endif
+          assign clean_color = clean_color | append: part
+        endunless
+      endfor
+      assign clean_color = clean_color | strip
+    endif
+  endif
+-%}
+{{- clean_color -}}

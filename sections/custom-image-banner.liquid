@@ -1,0 +1,146 @@
+{% schema %}
+{
+  "name": "Custom Image Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "desktop_banner",
+      "label": "Desktop Banner Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_banner",
+      "label": "Mobile Banner Image"
+    },
+    {
+      "type": "textarea",
+      "id": "banner_heading",
+      "label": "Para",
+      "default": "Your Banner Text Here"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text Alignment",
+      "options": [
+        { "value": "start", "label": "start" },
+        { "value": "center", "label": "Center" },
+        { "value": "end", "label": "end" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "label": "Heading Font Size",
+      "min": 16,
+      "max": 60,
+      "step": 2,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_weight",
+      "label": "Heading Font Weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "600", "label": "Semi-Bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Banner Link",
+      "default": "/collections/all"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Image Banner",
+      "category": "Image"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  .banner-section a {
+    display: block;
+    position: relative;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .banner-section img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .banner-contentogi {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: {{ section.settings.text_alignment }};
+    color: {{ section.settings.text_color }} !important;
+    z-index: 2;
+    pointer-events: none; /* Prevents blocking the link */
+  }
+
+  .banner-contentogi p {
+    color: {{ section.settings.text_color }} !important;
+    font-size: {{ section.settings.heading_font_size }}px;
+    font-weight: {{ section.settings.heading_font_weight }};
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    .desktop-banner {
+      display: none !important;
+    }
+
+    .mobile-banner {
+      display: block !important;
+    }
+  }
+
+  @media (min-width: 769px) {
+    .mobile-banner {
+      display: none !important;
+    }
+
+    .desktop-banner {
+      display: block !important;
+    }
+  }
+</style>
+
+<div class="banner-section">
+  {% if section.settings.cta_link != blank %}
+    <a href="{{ section.settings.cta_link }}">
+      <img 
+        src="{{ section.settings.desktop_banner | img_url: 'master' }}" 
+        alt="Banner Image" 
+        class="desktop-banner">
+      <img 
+        src="{{ section.settings.mobile_banner | img_url: 'master' }}" 
+        alt="Mobile Banner Image" 
+        class="mobile-banner">
+
+      <div class="banner-content">
+        <p>{{ section.settings.banner_heading }}</p>
+      </div>
+    </a>
+  {% endif %}
+</div>

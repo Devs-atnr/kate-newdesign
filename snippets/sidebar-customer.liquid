@@ -1,0 +1,46 @@
+  <aside class="account-sidebar account-menu myaccount-new-menu hide-on-mob">
+    <ul class="account-menu-list">
+    <li class="sidebar-section">
+      <h4>My Account</h4>
+      <button class="tab-link" data-tab="dashboard">My Account Dashboard</button>
+    </li>
+    <li class="sidebar-section">
+      <h4>My Orders</h4>
+      <button class="tab-link" data-tab="orders">Order Summary</button>
+    </li>
+    <li class="sidebar-section">
+      <h4>My Profile</h4>
+      <button class="tab-link" data-tab="profile">My Profile</button>
+      <button class="tab-link" data-tab="address">My Address Book</button>
+      <button class="tab-link" data-tab="password">Change Password</button>
+    </li>
+       <li class="sidebar-section">
+      <h4>My Preferences</h4>
+         <button class="tab-link">
+      <a href="{% render 'wishlist-url' %}">Saved for Later</a></button>
+      <button class="tab-link" data-tab="preferences">Communication Preferences</button>
+    </li>
+   </ul>
+  <a class="signout-btn" href="{{ routes.account_logout_url }}">
+      {{ 'customer.log_out' | t }}
+    </a>
+  </aside>
+<details class="accordion-section hide-on-desktop my-account-accordion">
+  <summary class="accordion-summary">
+    <span class="mobile-breadcrumb">My Account</span>
+    <span class="caret-icon">▼</span>
+  </summary>
+  <div class="sidebar_cus_content">
+    <button class="tab-link" data-tab="dashboard">My Account Dashboard</button>
+    <button class="tab-link" data-tab="orders">Order Summary</button>
+    <button class="tab-link" data-tab="profile">My Profile</button>
+    <button class="tab-link" data-tab="address">My Address Book</button>
+    <button class="tab-link last-child" data-tab="password">Change Password</button>
+    <a class="signout-btn" href="{{ routes.account_logout_url }}">
+      {{ 'customer.log_out' | t }}
+    </a>
+  </div>
+</details>
+
+
+

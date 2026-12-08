@@ -1,0 +1,228 @@
+<div
+  class="ks-sale"
+  id="KSSale-{{ section.id }}"
+  data-ks-sale
+  data-autoplay="{{ section.settings.autoplay }}"
+  data-speed="{{ section.settings.duration | times: 1000 }}"
+  style="--ks-sale-h: {{ section.settings.height }}px; --ks-sale-h-m: {{ section.settings.height_mobile }}px; --ks-sale-eyebrow: {{ section.settings.eyebrow_size }}px; --ks-sale-eyebrow-m: {{ section.settings.eyebrow_size_mobile }}px; --ks-sale-heading: {{ section.settings.heading_size }}px; --ks-sale-heading-m: {{ section.settings.heading_size_mobile }}px;"
+>
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign desktop_url = block.settings.image_url | strip
+      assign mobile_url = block.settings.mobile_url | strip
+      if desktop_url == blank and block.settings.image != blank
+        assign desktop_src = block.settings.image | image_url: width: 2400
+      else
+        assign desktop_src = desktop_url
+      endif
+      if mobile_url == blank and block.settings.mobile_image != blank
+        assign mobile_src = block.settings.mobile_image | image_url: width: 1200
+      else
+        assign mobile_src = mobile_url
+      endif
+    -%}
+    <div class="ks-sale__slide{% if forloop.first %} is-active{% endif %}" data-ks-sale-slide {{ block.shopify_attributes }}>
+      <div class="ks-sale__media">
+        {%- if desktop_src != blank -%}
+          <picture>
+            {%- if mobile_src != blank -%}
+              <source media="(max-width: 749px)" srcset="{{ mobile_src }}">
+            {%- endif -%}
+            <img
+              src="{{ desktop_src }}"
+              alt="{{ block.settings.heading | escape }}"
+              {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
+              width="2400"
+              height="1400"
+            >
+          </picture>
+        {%- else -%}
+          <div class="ks-sale__empty">Add a desktop image</div>
+        {%- endif -%}
+        <span class="ks-sale__overlay" style="background: {{ block.settings.overlay_color }}; opacity: {{ block.settings.overlay_opacity | divided_by: 100.0 }};"></span>
+      </div>
+      <div class="ks-sale__content" style="color: {{ block.settings.text_color }}; text-align: {{ block.settings.align }};">
+        {%- if block.settings.eyebrow != blank -%}
+          <p class="ks-sale__eyebrow">{{ block.settings.eyebrow }}</p>
+        {%- endif -%}
+        {%- if block.settings.heading != blank -%}
+          {%- if forloop.first -%}
+            <h1 class="ks-sale__heading">{{ block.settings.heading | newline_to_br }}</h1>
+          {%- else -%}
+            <h2 class="ks-sale__heading">{{ block.settings.heading | newline_to_br }}</h2>
+          {%- endif -%}
+        {%- endif -%}
+        {%- if block.settings.button_label != blank -%}
+          <a class="ks-sale__btn" href="{{ block.settings.button_link | default: routes.all_products_collection_url }}" style="background: {{ block.settings.button_bg }}; color: {{ block.settings.button_color }};">
+            {{ block.settings.button_label }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endfor -%}
+  {%- if section.settings.show_arrows and section.blocks.size > 1 -%}
+    <button class="ks-sale__arrow ks-sale__arrow--prev" type="button" data-ks-sale-prev aria-label="Previous slide">&#8249;</button>
+    <button class="ks-sale__arrow ks-sale__arrow--next" type="button" data-ks-sale-next aria-label="Next slide">&#8250;</button>
+  {%- endif -%}
+</div>
+
+<style>
+  #shopify-section-{{ section.id }} { width: 100%; max-width: none; }
+  {%- if section.settings.show_desktop == false -%}
+    @media (min-width: 750px) { #shopify-section-{{ section.id }} { display: none !important; } }
+  {%- endif -%}
+  {%- if section.settings.show_mobile == false -%}
+    @media (max-width: 749px) { #shopify-section-{{ section.id }} { display: none !important; } }
+  {%- endif -%}
+  #KSSale-{{ section.id }} { position: relative; min-height: var(--ks-sale-h, 640px); background: #6e2433; overflow: hidden; }
+  #KSSale-{{ section.id }} .ks-sale__slide { display: none; position: relative; min-height: inherit; }
+  #KSSale-{{ section.id }} .ks-sale__slide.is-active { display: block; }
+  #KSSale-{{ section.id }} .ks-sale__media,
+  #KSSale-{{ section.id }} .ks-sale__media picture,
+  #KSSale-{{ section.id }} .ks-sale__media img,
+  #KSSale-{{ section.id }} .ks-sale__empty { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #KSSale-{{ section.id }} .ks-sale__media img { object-fit: cover; object-position: center; }
+  #KSSale-{{ section.id }} .ks-sale__empty { display: grid; place-items: center; color: #fff; letter-spacing: 0.08em; text-transform: uppercase; font-size: 12px; }
+  #KSSale-{{ section.id }} .ks-sale__overlay { position: absolute; inset: 0; pointer-events: none; }
+  #KSSale-{{ section.id }} .ks-sale__content {
+    position: relative;
+    z-index: 1;
+    min-height: var(--ks-sale-h, 640px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 48px 24px;
+    box-sizing: border-box;
+  }
+  #KSSale-{{ section.id }} .ks-sale__eyebrow {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: var(--ks-sale-eyebrow, 28px);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+  #KSSale-{{ section.id }} .ks-sale__heading {
+    margin: 0;
+    max-width: 16ch;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: var(--ks-sale-heading, 58px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  #KSSale-{{ section.id }} .ks-sale__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  #KSSale-{{ section.id }} .ks-sale__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+  }
+  #KSSale-{{ section.id }} .ks-sale__arrow--prev { left: 8px; }
+  #KSSale-{{ section.id }} .ks-sale__arrow--next { right: 8px; }
+  @media (max-width: 749px) {
+    #KSSale-{{ section.id }},
+    #KSSale-{{ section.id }} .ks-sale__content { min-height: var(--ks-sale-h-m, 560px); }
+    #KSSale-{{ section.id }} .ks-sale__content { padding: 32px 20px; gap: 10px; }
+    #KSSale-{{ section.id }} .ks-sale__eyebrow { font-size: var(--ks-sale-eyebrow-m, 22px); }
+    #KSSale-{{ section.id }} .ks-sale__heading { font-size: var(--ks-sale-heading-m, 36px); max-width: 12ch; }
+    #KSSale-{{ section.id }} .ks-sale__btn { min-height: 42px; padding: 10px 18px; }
+  }
+</style>
+
+<script>
+  (function () {
+    var root = document.getElementById('KSSale-{{ section.id }}');
+    if (!root) return;
+    var slides = root.querySelectorAll('[data-ks-sale-slide]');
+    if (slides.length < 2) return;
+    var index = 0;
+    function show(next) {
+      index = (next + slides.length) % slides.length;
+      slides.forEach(function (slide, i) { slide.classList.toggle('is-active', i === index); });
+    }
+    var prev = root.querySelector('[data-ks-sale-prev]');
+    var next = root.querySelector('[data-ks-sale-next]');
+    if (prev) prev.addEventListener('click', function () { show(index - 1); });
+    if (next) next.addEventListener('click', function () { show(index + 1); });
+    if (root.getAttribute('data-autoplay') === 'true') {
+      setInterval(function () { show(index + 1); }, parseInt(root.getAttribute('data-speed') || '6000', 10));
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Promotional hero",
+  "tag": "section",
+  "class": "ks-sale-section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "checkbox", "id": "show_desktop", "label": "Show on desktop", "default": true },
+    { "type": "checkbox", "id": "show_mobile", "label": "Show on mobile", "default": true },
+    { "type": "checkbox", "id": "autoplay", "label": "Autoplay", "default": false },
+    { "type": "range", "id": "duration", "min": 3, "max": 12, "step": 1, "unit": "s", "label": "Slide duration", "default": 6 },
+    { "type": "checkbox", "id": "show_arrows", "label": "Show arrows when there is more than one slide", "default": false },
+    { "type": "range", "id": "height", "min": 360, "max": 980, "step": 20, "unit": "px", "label": "Height desktop", "default": 640 },
+    { "type": "range", "id": "height_mobile", "min": 320, "max": 900, "step": 20, "unit": "px", "label": "Height mobile", "default": 620 },
+    { "type": "range", "id": "eyebrow_size", "min": 16, "max": 48, "step": 1, "unit": "px", "label": "Eyebrow size desktop", "default": 28 },
+    { "type": "range", "id": "eyebrow_size_mobile", "min": 14, "max": 36, "step": 1, "unit": "px", "label": "Eyebrow size mobile", "default": 22 },
+    { "type": "range", "id": "heading_size", "min": 28, "max": 92, "step": 1, "unit": "px", "label": "Heading size desktop", "default": 58 },
+    { "type": "range", "id": "heading_size_mobile", "min": 24, "max": 56, "step": 1, "unit": "px", "label": "Heading size mobile", "default": 36 }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Desktop image" },
+        { "type": "text", "id": "image_url", "label": "Desktop image URL", "info": "Used when filled. Otherwise the uploaded image is used." },
+        { "type": "image_picker", "id": "mobile_image", "label": "Mobile image" },
+        { "type": "text", "id": "mobile_url", "label": "Mobile image URL" },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "End of Season Sale" },
+        { "type": "textarea", "id": "heading", "label": "Heading", "default": "Extra 40% off sale styles" },
+        { "type": "text", "id": "button_label", "label": "Button", "default": "Shop sale" },
+        { "type": "url", "id": "button_link", "label": "Button link" },
+        { "type": "color", "id": "text_color", "label": "Text", "default": "#ffffff" },
+        { "type": "color", "id": "button_bg", "label": "Button background", "default": "#ffffff" },
+        { "type": "color", "id": "button_color", "label": "Button text", "default": "#111111" },
+        { "type": "select", "id": "align", "label": "Text alignment", "default": "center", "options": [
+          { "value": "left", "label": "Left" },
+          { "value": "center", "label": "Center" },
+          { "value": "right", "label": "Right" }
+        ]},
+        { "type": "color", "id": "overlay_color", "label": "Overlay", "default": "#000000" },
+        { "type": "range", "id": "overlay_opacity", "min": 0, "max": 70, "step": 1, "unit": "%", "label": "Overlay opacity", "default": 0 }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promotional hero",
+      "blocks": [{ "type": "slide" }]
+    }
+  ]
+}
+{% endschema %}

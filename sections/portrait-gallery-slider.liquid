@@ -1,198 +1,462 @@
-{% comment %}
-  Portrait Gallery Slider - Desktop Grid / Mobile Slider
-  Supports: RTL, Auto-slide, Touch Drag
-{% endcomment %}
+{% liquid
+  assign is_rtl = false
+  assign locale_code = request.locale.iso_code | split: '-' | first
+  assign locale_prefix = request.path | split: '/' | slice: 1, 1 | first
 
-<style>
-  /* Section Container */
-  .pgs-section-wrapper {
-    padding: 40px 5rem;
-    margin: 0 auto;
-    overflow: hidden; /* Hide scrollbar overflow */
-  }
+  if locale_code == 'ar' or locale_prefix == 'ar'
+    assign is_rtl = true
+  endif
+%}
 
-  /* Grid Layout (Desktop) */
-  .pgs-container {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 30px;
+{%- style -%}
+  #PGS-{{ section.id }} {
+    --desktop-columns: {{ section.settings.desktop_columns }};
+    --mobile-columns: {{ section.settings.mobile_columns }};
+    --desktop-gap: {{ section.settings.desktop_gap }}px;
+    --mobile-gap: {{ section.settings.mobile_gap }}px;
+    --image-ratio: {{ section.settings.image_ratio }};
+
     width: 100%;
+    background-color: {{ section.settings.background_color }};
+    box-sizing: border-box;
+    padding: {{ section.settings.padding_top }}px
+             {{ section.settings.desktop_padding }}px
+             {{ section.settings.padding_bottom }}px;
   }
 
-  /* Item Styling */
-  .pgs-item {
-    position: relative;
-    display: block; /* For anchor tag */
-    text-decoration: none;
-    border-radius: 0px;
-    overflow: hidden;
-    transition: transform 0.3s ease;
-  }
-  
-  .pgs-item:hover {
-    transform: translateY(-5px);
-  }
-
-  /* Image Aspect Ratio (Portrait) */
-  .pgs-image-wrapper {
-    position: relative;
+  #PGS-{{ section.id }} .pgs-inner {
     width: 100%;
-    padding-bottom: 122%; /* 2:3 Aspect Ratio (Portrait) */
-    background-color: #f4f4f4;
+    max-width: {{ section.settings.desktop_max_width }}px;
+    margin-inline: auto;
   }
 
-  .pgs-image-wrapper img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    {% comment %} height: 100%; {% endcomment %}
-    {% comment %} object-fit: cover; {% endcomment %}
-  }
-
-  /* Text Overlay (Optional - style as needed) */
-  .pgs-caption {
-    margin-top: 10px;
+  #PGS-{{ section.id }} .pgs-heading {
+    margin: 0 0 24px;
     text-align: center;
-    color: #333;
-    font-weight: 600;
+    font-size: {{ section.settings.heading_size }}px;
+    line-height: 1.3;
+    font-family: inherit;
   }
 
-  /* MOBILE & TABLET LAYOUT (Slider) 
-     Applied when screen is smaller than 1024px
-  */
+  #PGS-{{ section.id }} .pgs-track {
+    display: grid;
+    grid-template-columns: repeat(
+      var(--desktop-columns), minmax(0, 1fr)
+    );
+    gap: var(--desktop-gap);
+    width: 100%;
+  }
 
-   @media (max-width: 630px) {
-  .pgs-section-wrapper {padding: 30px 2rem 0; }
-   } 
-  @media (max-width: 1024px) {
-      .pgs-item:hover { transform: unset;}
+  #PGS-{{ section.id }} .pgs-item {
+    display: block;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+  }
 
-    .pgs-container {
+  #PGS-{{ section.id }} .pgs-media {
+    position: relative;
+    aspect-ratio: var(--image-ratio);
+    overflow: hidden;
+    background: #f5f5f5;
+  }
+
+  #PGS-{{ section.id }} .pgs-media img,
+  #PGS-{{ section.id }} .pgs-media svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #PGS-{{ section.id }} .pgs-media img {
+    transition: transform 0.45s ease;
+  }
+
+  #PGS-{{ section.id }} .pgs-caption {
+margin: 12px 0 0;
+    font-size: 11px;
+    font-weight: bold;
+    text-align: left;
+    text-transform: uppercase;
+    font-family: 'HelveticaNeueLTPro-Ex';
+    line-height: 16px;
+    border-bottom: 1px solid;
+    width: fit-content;
+    color: #000;
+    letter-spacing: 0.5px;
+  }
+
+
+  @media (hover: hover) and (min-width: 1025px) {
+    #PGS-{{ section.id }} a.pgs-item:hover img {
+      transform: scale(1.025);
+    }
+  }
+
+  @media screen and (max-width: 1024px) {
+    #PGS-{{ section.id }} {
+      padding: {{ section.settings.mobile_padding_top }}px
+               {{ section.settings.mobile_padding }}px
+               {{ section.settings.mobile_padding_bottom }}px;
+    }
+
+    #PGS-{{ section.id }} .pgs-inner {
+      max-width: none;
+    }
+
+    #PGS-{{ section.id }} .pgs-heading {
+      font-size: {{ section.settings.mobile_heading_size }}px;
+      margin-bottom: 18px;
+    }
+
+    #PGS-{{ section.id }} .pgs-track {
       display: flex;
-      gap: 30px; 
-      overflow-x: auto; /* Allows scrolling */
-      scroll-behavior: smooth;
-      -webkit-overflow-scrolling: touch; /* Native smooth touch scroll */
+      gap: var(--mobile-gap);
+      overflow-x: auto;
       scroll-snap-type: x mandatory;
-      padding-bottom: 20px; /* Space for scrollbar if visible */
-      
-      /* Hide Scrollbar for cleaner look */
-      -ms-overflow-style: none;  /* IE and Edge */
-      scrollbar-width: none;  /* Firefox */
-    }
-    
-    .pgs-container::-webkit-scrollbar {
-      display: none; /* Chrome, Safari, Opera */
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
     }
 
-    .pgs-item {
-      /* Calculation: 
-         (100% width - 20px gap) divided by 2 items = approx 2 columns
-      */
-      min-width: calc(50% - 10px); 
-      flex-shrink: 0; /* Prevent shrinking */
+    #PGS-{{ section.id }} .pgs-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    #PGS-{{ section.id }} .pgs-item {
+      flex: 0 0 calc(
+        (100% - (var(--mobile-columns) - 1) * var(--mobile-gap))
+        / var(--mobile-columns)
+      );
       scroll-snap-align: start;
     }
+
+    #PGS-{{ section.id }} .pgs-caption {
+      font-size: {{ section.settings.mobile_caption_size }}px;
+      margin-top: 8px;
+    }
+
   }
-</style>
 
-<div class="pgs-section-wrapper" data-section-id="{{ section.id }}">
+  @media (prefers-reduced-motion: reduce) {
+    #PGS-{{ section.id }} .pgs-track {
+      scroll-behavior: auto;
+    }
+
+    #PGS-{{ section.id }} .pgs-media img {
+      transition: none;
+    }
+  }
+{%- endstyle -%}
+
+<portrait-gallery
+  id="PGS-{{ section.id }}"
+  class="pgs-section"
+  dir="{% if is_rtl %}rtl{% else %}ltr{% endif %}"
+  data-autoplay="{{ section.settings.autoplay }}"
+  data-speed="{{ section.settings.autoplay_speed | times: 1000 }}"
+  style="display: block;"
+>
+  <div class="pgs-inner">
   {% if section.settings.heading != blank %}
-    <h2 style="text-align: center; margin-bottom: 30px;">{{ section.settings.heading }}</h2>
+    <h2 class="pgs-heading">
+      {{ section.settings.heading | escape }}
+    </h2>
   {% endif %}
 
-  <div class="pgs-container" id="pgs-slider-{{ section.id }}">
+  <div
+    class="pgs-track"
+    role="region"
+    aria-label="{{ section.settings.heading | default: 'Portrait gallery' | escape }}"
+    tabindex="0"
+  >
     {% for block in section.blocks %}
-      <a href="{{ routes.root_url | append: block.settings.link | default: routes.root_url | replace: '//', '/' }}" class="pgs-item" {{ block.shopify_attributes }}>
-  <div class="pgs-image-wrapper">
-    {% if block.settings.image != blank %}
-      <img 
-        src="{{ block.settings.image | image_url: width: 600 }}" 
-        alt="{{ block.settings.image.alt | escape }}"
-        loading="lazy"
-        width="600"
-        height="900"
-      >
-    {% else %}
-      {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
-    {% endif %}
-  </div>
-  {% if block.settings.title != blank %}
-    <div class="pgs-caption">{{ block.settings.title }}</div>
-  {% endif %}
-</a>
+
+      {% liquid
+        assign card_link = block.settings.link
+        assign card_image = block.settings.image
+        assign image_alt = card_image.alt | default: block.settings.title
+
+        if is_rtl and card_link != blank
+          assign first_character = card_link | slice: 0, 1
+          assign first_two = card_link | slice: 0, 2
+          assign first_four = card_link | slice: 0, 4
+
+          if first_character == '/' and first_two != '//'
+            unless card_link == '/ar' or first_four == '/ar/'
+              assign card_link = card_link | prepend: '/ar'
+            endunless
+          endif
+        endif
+
+        assign desktop_size = 100 | divided_by: section.settings.desktop_columns
+        assign mobile_size = 100.0 | divided_by: section.settings.mobile_columns
+
+        capture image_sizes
+          echo '(max-width: 1024px) '
+          echo mobile_size
+          echo 'vw, '
+          echo desktop_size
+          echo 'vw'
+        endcapture
+
+        assign loading_type = 'lazy'
+
+        if section.index == 1 and forloop.index <= section.settings.desktop_columns
+          assign loading_type = 'eager'
+        endif
+      %}
+
+      {% if card_link != blank %}
+        <a
+          href="{{ card_link | escape }}"
+          class="pgs-item"
+          {{ block.shopify_attributes }}
+        >
+      {% else %}
+        <div
+          class="pgs-item"
+          {{ block.shopify_attributes }}
+        >
+      {% endif %}
+
+        <div class="pgs-media">
+          {% if card_image != blank %}
+            {{
+              card_image
+              | image_url: width: 1600
+              | image_tag:
+                widths: '240, 320, 400, 480, 600, 750, 900, 1200, 1600',
+                sizes: image_sizes,
+                loading: loading_type,
+                alt: image_alt,
+                decoding: 'async'
+            }}
+          {% else %}
+            {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+          {% endif %}
+        </div>
+
+        {% if block.settings.title != blank %}
+          <div class="pgs-caption">
+            {{ block.settings.title | escape }}
+          </div>
+        {% endif %}
+
+      {% if card_link != blank %}
+        </a>
+      {% else %}
+        </div>
+      {% endif %}
 
     {% endfor %}
   </div>
-</div>
+
+  </div>
+</portrait-gallery>
 
 <script>
-document.addEventListener("DOMContentLoaded", function() {
-  const container = document.getElementById('pgs-slider-{{ section.id }}');
-  const isMobile = window.matchMedia("(max-width: 1024px)");
-  let autoSlideInterval;
+  if (!customElements.get('portrait-gallery')) {
+    customElements.define(
+      'portrait-gallery',
+      class extends HTMLElement {
+        connectedCallback() {
+          if (this.initialized) return;
 
-  // Check if RTL is active (Langify usually adds dir="rtl" to html)
-  const isRTL = document.documentElement.getAttribute('dir') === 'rtl';
+          this.track = this.querySelector('.pgs-track');
+          this.items = Array.from(
+            this.querySelectorAll('.pgs-item')
+          );
 
-  function startAutoSlide() {
-    // Only run slider logic on mobile/tablet
-    if (!isMobile.matches) return;
+          if (!this.track || this.items.length < 2) return;
 
-    autoSlideInterval = setInterval(() => {
-      // Calculate width of one item + gap
-      const itemWidth = container.querySelector('.pgs-item').offsetWidth + 20; 
-      
-      // Determine max scroll
-      const maxScroll = container.scrollWidth - container.clientWidth;
-      
-      // Current position (RTL safe math)
-      let currentScroll = Math.abs(container.scrollLeft);
-      
-      // Logic for RTL vs LTR scrolling
-      if (isRTL) {
-        // In RTL, scrollLeft is usually negative or 0 depending on browser.
-        // We want to move "left" visually, which means decreasing X.
-        if (currentScroll >= maxScroll - 10) {
-           container.scrollTo({ left: 0, behavior: 'smooth' }); // Reset to start
-        } else {
-           container.scrollBy({ left: -itemWidth, behavior: 'smooth' });
+          this.initialized = true;
+          this.timer = null;
+          this.autoplay = this.dataset.autoplay === 'true';
+          this.speed = Number(this.dataset.speed) || 3000;
+          this.mobile = window.matchMedia('(max-width: 1024px)');
+          this.reducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+          );
+
+          this.visible = false;
+          this.interacting = false;
+          this.hovered = false;
+          this.focused = false;
+          this.paused = false;
+
+          this.controller = new AbortController();
+          const signal = this.controller.signal;
+
+          const refresh = () => this.refresh();
+
+          this.mobile.addEventListener('change', refresh, { signal });
+          this.reducedMotion.addEventListener('change', refresh, { signal });
+
+          document.addEventListener(
+            'visibilitychange', refresh, { signal }
+          );
+
+          this.track.addEventListener('pointerdown', () => {
+            this.interacting = true;
+            this.stop();
+          }, { signal, passive: true });
+
+          const endInteraction = () => {
+            this.interacting = false;
+            this.refresh();
+          };
+
+          window.addEventListener(
+            'pointerup', endInteraction, { signal, passive: true }
+          );
+
+          window.addEventListener(
+            'pointercancel', endInteraction, { signal, passive: true }
+          );
+
+          this.track.addEventListener('pointerenter', (event) => {
+            if (event.pointerType === 'mouse') {
+              this.hovered = true;
+              this.stop();
+            }
+          }, { signal });
+
+          this.track.addEventListener('pointerleave', () => {
+            this.hovered = false;
+            this.refresh();
+          }, { signal });
+
+          this.track.addEventListener('focusin', () => {
+            this.focused = true;
+            this.stop();
+          }, { signal });
+
+          this.track.addEventListener('focusout', (event) => {
+            this.focused = this.track.contains(event.relatedTarget);
+            this.refresh();
+          }, { signal });
+
+
+          this.addEventListener('shopify:block:select', (event) => {
+            const item = event.target.closest('.pgs-item');
+
+            this.paused = true;
+            this.refresh();
+
+            if (item && this.mobile.matches) {
+              this.scrollToItem(item);
+            }
+          }, { signal });
+
+          this.observer = new IntersectionObserver((entries) => {
+            this.visible = entries[0].isIntersecting;
+            this.refresh();
+          }, { threshold: 0.15 });
+
+          this.observer.observe(this);
+
+          this.resizeObserver = new ResizeObserver(refresh);
+          this.resizeObserver.observe(this.track);
+
+          this.refresh();
         }
-      } else {
-        // LTR Logic
-        if (currentScroll >= maxScroll - 10) {
-           container.scrollTo({ left: 0, behavior: 'smooth' }); // Reset to start
-        } else {
-           container.scrollBy({ left: itemWidth, behavior: 'smooth' });
+
+        hasOverflow() {
+          return this.track.scrollWidth >
+            this.track.clientWidth + 2;
+        }
+
+        refresh() {
+          this.stop();
+
+          const enabled =
+            this.autoplay &&
+            this.mobile.matches &&
+            !this.reducedMotion.matches &&
+            this.hasOverflow();
+
+
+          if (
+            !enabled ||
+            !this.visible ||
+            this.paused ||
+            this.interacting ||
+            this.hovered ||
+            this.focused ||
+            document.hidden
+          ) return;
+
+          this.timer = window.setInterval(
+            () => this.next(),
+            this.speed
+          );
+        }
+
+        scrollToItem(item) {
+          const rtl =
+            getComputedStyle(this.track).direction === 'rtl';
+
+          const trackRect = this.track.getBoundingClientRect();
+          const itemRect = item.getBoundingClientRect();
+
+          const distance = rtl
+            ? itemRect.right - trackRect.right
+            : itemRect.left - trackRect.left;
+
+          this.track.scrollBy({
+            left: distance,
+            behavior: this.reducedMotion.matches ? 'instant' : 'smooth'
+          });
+        }
+
+        next() {
+          if (!this.hasOverflow()) return;
+
+          const rtl =
+            getComputedStyle(this.track).direction === 'rtl';
+
+          const trackRect = this.track.getBoundingClientRect();
+          const lastRect =
+            this.items[this.items.length - 1].getBoundingClientRect();
+
+          const atEnd = rtl
+            ? lastRect.left >= trackRect.left - 3
+            : lastRect.right <= trackRect.right + 3;
+
+          if (atEnd) {
+            this.scrollToItem(this.items[0]);
+            return;
+          }
+
+          const nextItem = this.items.find((item) => {
+            const rect = item.getBoundingClientRect();
+
+            return rtl
+              ? trackRect.right - rect.right > 4
+              : rect.left - trackRect.left > 4;
+          });
+
+          if (nextItem) this.scrollToItem(nextItem);
+        }
+
+        stop() {
+          window.clearInterval(this.timer);
+          this.timer = null;
+        }
+
+        disconnectedCallback() {
+          this.stop();
+          this.controller?.abort();
+          this.observer?.disconnect();
+          this.resizeObserver?.disconnect();
+          this.initialized = false;
         }
       }
-      
-    }, 3000); // 3 Seconds
+    );
   }
-
-  function stopAutoSlide() {
-    clearInterval(autoSlideInterval);
-  }
-
-  // Initialize
-  if (isMobile.matches) {
-    startAutoSlide();
-
-    // Stop auto-slide if user interacts (touch/drag)
-    container.addEventListener('touchstart', stopAutoSlide);
-    container.addEventListener('touchmove', stopAutoSlide);
-    
-    // Optional: Restart after interaction ends (uncomment if desired)
-    // container.addEventListener('touchend', startAutoSlide);
-  }
-
-  // Handle Resize events to turn on/off slider logic
-  window.addEventListener('resize', () => {
-    stopAutoSlide();
-    if (isMobile.matches) startAutoSlide();
-  });
-});
 </script>
 
 {% schema %}
@@ -200,10 +464,251 @@ document.addEventListener("DOMContentLoaded", function() {
   "name": "Portrait Gallery Slider",
   "settings": [
     {
+      "type": "header",
+      "content": "Section appearance"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
       "type": "text",
       "id": "heading",
-      "label": "Section Heading",
+      "label": "Section heading",
       "default": "Shop The Look"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Desktop heading size",
+      "min": 16,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "label": "Mobile heading size",
+      "min": 14,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 22
+    },
+    {
+      "type": "header",
+      "content": "Desktop layout"
+    },
+    {
+      "type": "range",
+      "id": "desktop_max_width",
+      "label": "Section maximum width",
+      "min": 1000,
+      "max": 2000,
+      "step": 20,
+      "unit": "px",
+      "default": 2000
+    },
+    {
+      "type": "range",
+      "id": "desktop_columns",
+      "label": "Columns",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "desktop_gap",
+      "label": "Card spacing",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding",
+      "label": "Horizontal padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Mobile slider"
+    },
+    {
+      "type": "select",
+      "id": "mobile_columns",
+      "label": "Visible cards",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 card"
+        },
+        {
+          "value": "1.2",
+          "label": "1.2 cards"
+        },
+        {
+          "value": "1.5",
+          "label": "1.5 cards"
+        },
+        {
+          "value": "2",
+          "label": "2 cards"
+        },
+        {
+          "value": "2.2",
+          "label": "2.2 cards"
+        },
+        {
+          "value": "3",
+          "label": "3 cards"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "mobile_gap",
+      "label": "Card spacing",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding",
+      "label": "Horizontal padding",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Enable autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Autoplay interval",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 3
+    },
+    {
+      "type": "header",
+      "content": "Image and caption"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image aspect ratio",
+      "options": [
+        {
+          "value": "1 / 1",
+          "label": "Square"
+        },
+        {
+          "value": "4 / 5",
+          "label": "Portrait (4:5)"
+        },
+        {
+          "value": "3 / 4",
+          "label": "Portrait (3:4)"
+        },
+        {
+          "value": "2 / 3",
+          "label": "Tall portrait (2:3)"
+        }
+      ],
+      "default": "4 / 5"
+    },
+    {
+      "type": "range",
+      "id": "caption_size",
+      "label": "Desktop caption size",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "mobile_caption_size",
+      "label": "Mobile caption size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Desktop top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Desktop bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Mobile top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Mobile bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 24
     }
   ],
   "blocks": [
@@ -215,17 +720,17 @@ document.addEventListener("DOMContentLoaded", function() {
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Portrait Image"
+          "label": "Portrait image"
         },
         {
           "type": "text",
           "id": "title",
-          "label": "Caption (Optional)"
+          "label": "Caption (optional)"
         },
         {
           "type": "url",
           "id": "link",
-          "label": "Image Link"
+          "label": "Image link"
         }
       ]
     }
@@ -234,10 +739,18 @@ document.addEventListener("DOMContentLoaded", function() {
     {
       "name": "Portrait Gallery Slider",
       "blocks": [
-        {"type": "image"},
-        {"type": "image"},
-        {"type": "image"},
-        {"type": "image"}
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        }
       ]
     }
   ]

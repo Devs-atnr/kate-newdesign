@@ -1,96 +1,490 @@
+
+{%- liquid
+  assign desktop_columns = section.settings.columns_desktop | plus: 0
+  assign mobile_columns = section.settings.columns_mobile | plus: 0
+
+  assign desktop_width = 100 | divided_by: desktop_columns
+  assign mobile_width = 100 | divided_by: mobile_columns
+-%}
+
 {%- style -%}
-  .collage-grid-{{ section.id }} {
+  #CollageGrid-{{ section.id }} {
+    --desktop-columns: {{ desktop_columns }};
+    --mobile-columns: {{ mobile_columns }};
+    --desktop-gap: {{ section.settings.gap }}px;
+    --mobile-gap: {{ section.settings.gap_mobile }}px;
+
+    width: 100%;
     padding-top: {{ section.settings.padding_top }}px;
     padding-bottom: {{ section.settings.padding_bottom }}px;
-
+    box-sizing: border-box;
   }
 
-  .collage-grid__wrapper {
-     display: flex;
-     gap: 8px;
-    /* display: grid;
-    grid-template-columns: repeat(2, 1fr); */
-  }
-
-  .collage-grid__item {
-    position: relative;
-    overflow: hidden;
-    display: block; /* Makes the entire area clickable */
-    transition: transform 0.3s ease;
-  }
-
- .formobi  .collage-grid__image { aspect-ratio: unset;   }
-  .collage-grid__image {
+  #CollageGrid-{{ section.id }} .collage-grid__container {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    margin-inline: auto;
+    box-sizing: border-box;
+
+    {% unless section.settings.full_width %}
+      max-width: {{ section.settings.container_width }}px;
+    {% endunless %}
+
+    padding-inline: {{ section.settings.side_padding }}px;
+  }
+
+  #CollageGrid-{{ section.id }} .collage-grid__wrapper {
+    display: grid;
+    grid-template-columns: repeat(
+      var(--desktop-columns), minmax(0, 1fr)
+    );
+    gap: var(--desktop-gap);
+    align-items: start;
+  }
+
+  #CollageGrid-{{ section.id }} .collage-grid__item {
+    position: relative;
+    min-width: 0;
+    width: 100%;
+    overflow: hidden;
+    border-radius: {{ section.settings.border_radius }}px;
+  }
+
+  #CollageGrid-{{ section.id }} .collage-grid__media {
     display: block;
-    aspect-ratio: 1 / 1; /* Keeps images square like your reference */
+    width: 100%;
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
   }
-  .formobi {display:none;}
 
-  /* --- Mobile View (Vertical Stack) --- */
+  #CollageGrid-{{ section.id }} .collage-grid__image {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    {% if section.settings.desktop_ratio != 'adapt' %}
+      aspect-ratio: {{ section.settings.desktop_ratio }};
+      object-fit: cover;
+    {% endif %}
+  }
+
+  #CollageGrid-{{ section.id }} .collage-grid__mobile {
+    display: none;
+  }
+
+  #CollageGrid-{{ section.id }} .placeholder-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    background: #f5f5f5;
+  }
+
+  #CollageGrid-{{ section.id }} a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+  }
+
+  {% if section.settings.enable_hover %}
+    @media (hover: hover) and (pointer: fine) {
+      #CollageGrid-{{ section.id }} .collage-grid__image {
+        transition: transform 0.35s ease;
+      }
+
+      #CollageGrid-{{ section.id }} a:hover .collage-grid__image {
+        transform: scale(1.025);
+      }
+    }
+  {% endif %}
+
   @media screen and (max-width: 767px) {
-  .fordesk  {display:none;}
- .formobi {display: block;}
-  .collage-grid-{{ section.id }} {padding-left: 0px; padding-right: 0px;   }
-.grid-one .collage-grid__wrapper { flex-direction: column; gap: 10px;} 
-.grid-two .collage-grid__wrapper { flex-direction: column-reverse; gap: 10px; padding-top: 10px; }
+    #CollageGrid-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
 
-    
+    #CollageGrid-{{ section.id }} .collage-grid__container {
+      padding-inline: {{ section.settings.side_padding_mobile }}px;
+    }
+
+    #CollageGrid-{{ section.id }} .collage-grid__wrapper {
+      grid-template-columns: repeat(
+        var(--mobile-columns), minmax(0, 1fr)
+      );
+      gap: var(--mobile-gap);
+    }
+
+    #CollageGrid-{{ section.id }} .collage-grid__desktop {
+      display: none;
+    }
+
+    #CollageGrid-{{ section.id }} .collage-grid__mobile {
+      display: block;
+    }
+
+    #CollageGrid-{{ section.id }} .collage-grid__image {
+      width: 100%;
+      height: auto;
+      aspect-ratio: auto;
+      object-fit: contain;
+    }
+
+    {% if section.settings.reverse_mobile %}
+      #CollageGrid-{{ section.id }} .collage-grid__item {
+        order: calc(-1 * var(--item-index));
+      }
+    {% endif %}
   }
 
-
+  @media (prefers-reduced-motion: reduce) {
+    #CollageGrid-{{ section.id }} .collage-grid__image {
+      transition: none;
+      transform: none;
+    }
+  }
 {%- endstyle -%}
 
-<div class="collage-grid-{{ section.id }} {{ section.settings.custom_class }}">
-  <div class="collage-grid__wrapper">
-    {%- for block in section.blocks -%}
-<a href="{{ routes.root_url | append: block.settings.link | default: routes.root_url | replace: '//', '/' }}" class="collage-grid__item fordesk" {{ block.shopify_attributes }}>
-  {%- if block.settings.image != blank -%}
-    {{ block.settings.image | image_url: width: 1000 | image_tag: 
-      class: 'collage-grid__image', 
-      loading: 'lazy',
-      alt: block.settings.image.alt | escape 
-    }}
-  {%- else -%}
-    {{ 'image' | placeholder_svg_tag: 'collage-grid__image placeholder-svg' }}
-  {%- endif -%}
-</a>
-                      {% comment %} for mobile {% endcomment %}
-<a href="{{ routes.root_url | append: block.settings.link_mobi | default: routes.root_url | replace: '//', '/' }}" class="collage-grid__item formobi" {{ block.shopify_attributes }}>
-  {%- if block.settings.image_mobi != blank -%}
-    {{ block.settings.image_mobi | image_url: width: 1000 | image_tag: 
-      class: 'collage-grid__image', 
-      loading: 'lazy',
-      alt: block.settings.image_mobi.alt | escape 
-    }}
-  {%- else -%}
-    {{ 'image' | placeholder_svg_tag: 'collage-grid__image placeholder-svg' }}
-  {%- endif -%}
-</a>
+{%- capture image_sizes -%}
+  (max-width: 767px) {{ mobile_width }}vw,
+  {% if section.settings.full_width %}
+    {{ desktop_width }}vw
+  {% else %}
+    (min-width: {{ section.settings.container_width }}px)
+    {{ section.settings.container_width | divided_by: desktop_columns }}px,
+    {{ desktop_width }}vw
+  {% endif %}
+{%- endcapture -%}
 
-    {%- endfor -%}
+<section
+  id="CollageGrid-{{ section.id }}"
+  class="collage-grid-{{ section.id }} {{ section.settings.custom_class | escape }}"
+  {% if request.locale.iso_code == 'ar' %}
+    dir="rtl"
+  {% endif %}
+>
+  <div class="collage-grid__container">
+    <div class="collage-grid__wrapper">
+
+      {%- for block in section.blocks -%}
+
+        {%- liquid
+          assign desktop_image = block.settings.image | default: block.settings.image_mobi
+          assign mobile_image = block.settings.image_mobi | default: desktop_image
+
+          assign desktop_link = block.settings.link
+          assign mobile_link = block.settings.link_mobi | default: desktop_link
+
+          assign image_alt = desktop_image.alt | default: 'Collage image'
+          assign mobile_alt = mobile_image.alt | default: image_alt
+
+          assign loading_type = 'lazy'
+          assign fetch_priority = 'auto'
+
+          if section.settings.prioritize_images and forloop.first
+            assign loading_type = 'eager'
+            assign fetch_priority = 'high'
+          endif
+        -%}
+
+        <div
+          class="collage-grid__item"
+          style="--item-index: {{ forloop.index }};"
+          {{ block.shopify_attributes }}
+        >
+
+          {%- if desktop_link == mobile_link -%}
+
+            {%- if desktop_link != blank -%}
+              <a
+                href="{{ desktop_link }}"
+                class="collage-grid__media"
+                aria-label="{{ image_alt | escape }}"
+              >
+            {%- else -%}
+              <div class="collage-grid__media">
+            {%- endif -%}
+
+              {%- if desktop_image != blank -%}
+                <picture>
+
+                  {%- if mobile_image != blank -%}
+                    <source
+                      media="(max-width: 767px)"
+                      srcset="
+                        {{ mobile_image | image_url: width: 375 }} 375w,
+                        {{ mobile_image | image_url: width: 550 }} 550w,
+                        {{ mobile_image | image_url: width: 750 }} 750w,
+                        {{ mobile_image | image_url: width: 1000 }} 1000w,
+                        {{ mobile_image | image_url: width: 1500 }} 1500w
+                      "
+                      sizes="{{ mobile_width }}vw"
+                      width="{{ mobile_image.width }}"
+                      height="{{ mobile_image.height }}"
+                    >
+                  {%- endif -%}
+
+                  {{
+                    desktop_image
+                    | image_url: width: 2400
+                    | image_tag:
+                      class: 'collage-grid__image',
+                      widths: '375, 550, 750, 1000, 1200, 1500, 1800, 2400',
+                      sizes: image_sizes,
+                      loading: loading_type,
+                      fetchpriority: fetch_priority,
+                      alt: image_alt
+                  }}
+
+                </picture>
+              {%- else -%}
+                {{
+                  'image'
+                  | placeholder_svg_tag: 'placeholder-svg'
+                }}
+              {%- endif -%}
+
+            {%- if desktop_link != blank -%}
+              </a>
+            {%- else -%}
+              </div>
+            {%- endif -%}
+
+          {%- else -%}
+
+            <!-- Desktop image with separate link -->
+            <div class="collage-grid__desktop">
+
+              {%- if desktop_link != blank -%}
+                <a
+                  href="{{ desktop_link }}"
+                  class="collage-grid__media"
+                  aria-label="{{ image_alt | escape }}"
+                >
+              {%- else -%}
+                <div class="collage-grid__media">
+              {%- endif -%}
+
+                {%- if desktop_image != blank -%}
+                  <picture>
+                    <source
+                      media="(max-width: 767px)"
+                      srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                    >
+
+                    {{
+                      desktop_image
+                      | image_url: width: 2400
+                      | image_tag:
+                        class: 'collage-grid__image',
+                        widths: '550, 750, 1000, 1200, 1500, 1800, 2400',
+                        sizes: image_sizes,
+                        loading: loading_type,
+                        fetchpriority: fetch_priority,
+                        alt: image_alt
+                    }}
+                  </picture>
+                {%- else -%}
+                  {{
+                    'image'
+                    | placeholder_svg_tag: 'placeholder-svg'
+                  }}
+                {%- endif -%}
+
+              {%- if desktop_link != blank -%}
+                </a>
+              {%- else -%}
+                </div>
+              {%- endif -%}
+
+            </div>
+
+            <!-- Mobile image with separate link -->
+            <div class="collage-grid__mobile">
+
+              {%- if mobile_link != blank -%}
+                <a
+                  href="{{ mobile_link }}"
+                  class="collage-grid__media"
+                  aria-label="{{ mobile_alt | escape }}"
+                >
+              {%- else -%}
+                <div class="collage-grid__media">
+              {%- endif -%}
+
+                {%- if mobile_image != blank -%}
+                  <picture>
+                    <source
+                      media="(min-width: 768px)"
+                      srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                    >
+
+                    {{
+                      mobile_image
+                      | image_url: width: 1500
+                      | image_tag:
+                        class: 'collage-grid__image',
+                        widths: '375, 550, 750, 1000, 1200, 1500',
+                        sizes: image_sizes,
+                        loading: loading_type,
+                        fetchpriority: fetch_priority,
+                        alt: mobile_alt
+                    }}
+                  </picture>
+                {%- else -%}
+                  {{
+                    'image'
+                    | placeholder_svg_tag: 'placeholder-svg'
+                  }}
+                {%- endif -%}
+
+              {%- if mobile_link != blank -%}
+                </a>
+              {%- else -%}
+                </div>
+              {%- endif -%}
+
+            </div>
+
+          {%- endif -%}
+
+        </div>
+
+      {%- endfor -%}
+
+    </div>
   </div>
-</div>
+</section>
 
 {% schema %}
 {
   "name": "Image Collage Grid",
-  "max_blocks": 2,
+  "class": "image-collage-grid-section",
+  "max_blocks": 12,
   "settings": [
-    {"type": "text",
-   "id": "custom_class",
-   "label": "Custom CSS Class (optional)" },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Enable full width",
+      "default": true
+    },
     {
       "type": "range",
       "id": "container_width",
       "min": 800,
-      "max": 1600,
+      "max": 2000,
       "step": 100,
       "unit": "px",
-      "label": "Section Width",
+      "label": "Section width",
       "default": 1200
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Columns on desktop",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 column"
+        },
+        {
+          "value": "2",
+          "label": "2 columns"
+        },
+        {
+          "value": "3",
+          "label": "3 columns"
+        },
+        {
+          "value": "4",
+          "label": "4 columns"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns on mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 column"
+        },
+        {
+          "value": "2",
+          "label": "2 columns"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "checkbox",
+      "id": "reverse_mobile",
+      "label": "Reverse image order on mobile",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Image Settings"
+    },
+    {
+      "type": "select",
+      "id": "desktop_ratio",
+      "label": "Desktop image ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "Adapt to image"
+        },
+        {
+          "value": "1 / 1",
+          "label": "Square"
+        },
+        {
+          "value": "4 / 5",
+          "label": "Portrait"
+        },
+        {
+          "value": "4 / 3",
+          "label": "Landscape"
+        },
+        {
+          "value": "16 / 9",
+          "label": "Wide"
+        }
+      ],
+      "default": "1 / 1"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Image corner radius",
+      "default": 0
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_hover",
+      "label": "Enable subtle image hover effect",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "prioritize_images",
+      "label": "Prioritize first image loading",
+      "info": "Enable only when this section appears near the top of the page.",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Desktop Spacing"
     },
     {
       "type": "range",
@@ -99,12 +493,18 @@
       "max": 50,
       "step": 2,
       "unit": "px",
-      "label": "Gap Between Images",
-      "default": 10
+      "label": "Gap between images",
+      "default": 8
     },
     {
-      "type": "header",
-      "content": "Spacing"
+      "type": "range",
+      "id": "side_padding",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Left and right padding",
+      "default": 0
     },
     {
       "type": "range",
@@ -113,7 +513,7 @@
       "max": 100,
       "step": 5,
       "unit": "px",
-      "label": "Padding Top",
+      "label": "Padding top",
       "default": 40
     },
     {
@@ -123,8 +523,61 @@
       "max": 100,
       "step": 5,
       "unit": "px",
-      "label": "Padding Bottom",
+      "label": "Padding bottom",
       "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Mobile Spacing"
+    },
+    {
+      "type": "range",
+      "id": "gap_mobile",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Gap between images",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "side_padding_mobile",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Left and right padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Advanced Settings"
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom CSS class (optional)"
     }
   ],
   "blocks": [
@@ -133,25 +586,34 @@
       "name": "Image Link",
       "settings": [
         {
+          "type": "header",
+          "content": "Desktop"
+        },
+        {
           "type": "image_picker",
           "id": "image",
-          "label": "Select Image"
+          "label": "Desktop image"
         },
         {
           "type": "url",
           "id": "link",
-          "label": "Image Link"
+          "label": "Desktop image link"
         },
-
-           {
+        {
+          "type": "header",
+          "content": "Mobile"
+        },
+        {
           "type": "image_picker",
           "id": "image_mobi",
-          "label": "Select Mobile Image"
+          "label": "Mobile image",
+          "info": "Uses the desktop image if left empty."
         },
         {
           "type": "url",
           "id": "link_mobi",
-          "label": "Mobile Image Link"
+          "label": "Mobile image link",
+          "info": "Uses the desktop link if left empty."
         }
       ]
     }
@@ -160,10 +622,12 @@
     {
       "name": "Image Collage Grid",
       "blocks": [
-        { "type": "image_block" },
-        { "type": "image_block" },
-        { "type": "image_block" },
-        { "type": "image_block" }
+        {
+          "type": "image_block"
+        },
+        {
+          "type": "image_block"
+        }
       ]
     }
   ]

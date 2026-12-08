@@ -1,6 +1,7 @@
 
 {%- liquid
   assign adapt_to_image = section.settings.adapt_to_image
+  assign sale_img = section.settings.image_desktop | default: section.settings.image_tablet | default: section.settings.image_mobile
 -%}
 
 {%- style -%}
@@ -42,7 +43,7 @@
   #shopify-section-{{ section.id }} .ramadan-banner__buttons {
     display: flex;
     flex-direction: row;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 22px;
@@ -51,20 +52,20 @@
 
   #shopify-section-{{ section.id }} .ramadan-banner__button {
 font-family: 'HelveticaNeueLTPro-BdEx';
-    font-size: 14px;
+    font-size: {{ section.settings.desktop_button_size }}px;
     font-weight: 700;
-    color: #000000;
+    color: {{ section.settings.button_text_color }};
     text-decoration-thickness: 1px;
     text-underline-offset: 2px;
-    white-space: nowrap;
+    white-space: normal;
     display: inline-block;
     margin: 0;
     border: 0;
-    background: transparent;
+    background: {% if section.settings.use_button_bg %}{{ section.settings.button_bg_color }}{% else %}transparent{% endif %};
     transition: opacity 0.2s ease;
     border-bottom: 1px solid;
     padding: 0px;
-    line-height: 14px;
+    line-height: 1.3;
   }
 
   #shopify-section-{{ section.id }} .ramadan-banner__button:hover {
@@ -135,7 +136,7 @@ font-family: 'HelveticaNeueLTPro-BdEx';
     #shopify-section-{{ section.id }} .ramadan-banner__buttons {
       display: flex;
       flex-direction: row;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       justify-content: center;
       align-items: center;
       gap: clamp(6px, 5vw, 24px);
@@ -143,10 +144,10 @@ font-family: 'HelveticaNeueLTPro-BdEx';
     }
 
     #shopify-section-{{ section.id }} .ramadan-banner__button {
-      font-size: min({{ section.settings.mobile_button_size }}px, 2.75vw);
+      font-size: {{ section.settings.mobile_button_size }}px;
       line-height: 1.3;
       letter-spacing: 0;
-      white-space: nowrap;
+      white-space: normal;
     }
 
     #shopify-section-{{ section.id }} .ramadan-banner__cta-text {
@@ -162,9 +163,74 @@ font-family: 'HelveticaNeueLTPro-BdEx';
       {% endunless %}
     }
   }
+
+  #shopify-section-{{ section.id }} .ramadan-banner__container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #shopify-section-{{ section.id }} .ramadan-banner__content {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    padding: {{ section.settings.content_padding }}px 12px;
+    background: {{ section.settings.content_bg }};
+  }
+  #shopify-section-{{ section.id }} .ramadan-banner__media {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  #shopify-section-{{ section.id }} .ramadan-banner__button {
+    overflow-wrap: anywhere;
+  }
+  #shopify-section-{{ section.id }} .ramadan-banner--has-image .ramadan-banner__content {
+    grid-row: {% if section.settings.desktop_placement == 'below' %}2{% else %}1{% endif %};
+    z-index: 1;
+    align-self: stretch;
+    background: {{ section.settings.content_bg }};
+    {% if section.settings.desktop_placement == 'overlay' %}
+      {% assign overlay_alpha = section.settings.overlay_opacity | divided_by: 100.0 %}
+      background: {{ section.settings.content_bg | color_modify: 'alpha', overlay_alpha }};
+      justify-content: {{ section.settings.content_vertical_position }};
+      pointer-events: none;
+    {% else %}
+      justify-content: center;
+      pointer-events: auto;
+    {% endif %}
+  }
+  #shopify-section-{{ section.id }} .ramadan-banner--has-image .ramadan-banner__media {
+    grid-row: {% if section.settings.desktop_placement == 'above' %}2{% else %}1{% endif %};
+  }
+  #shopify-section-{{ section.id }} .ramadan-banner--has-image .ramadan-banner__content a { pointer-events: auto; }
+
+ @media screen and (max-width: 767px) {
+  #shopify-section-{{ section.id }} .ramadan-banner__content { padding: {{ section.settings.mobile_content_padding }}px 8px; background: {{ section.settings.mobile_content_bg }}; }
+  #shopify-section-{{ section.id }} .ramadan-banner__heading { color: {{ section.settings.mobile_text_color }}; }
+  #shopify-section-{{ section.id }} .ramadan-banner__button { color: {{ section.settings.mobile_button_text_color }}; }
+  #shopify-section-{{ section.id }} .ramadan-banner__cta-text { color: {{ section.settings.mobile_cta_text_color }}; }
+  #shopify-section-{{ section.id }} .ramadan-banner--has-image .ramadan-banner__content {
+    grid-row: {% if section.settings.mobile_placement == 'below' %}2{% else %}1{% endif %};
+    z-index: 1;
+    align-self: stretch;
+    background: {{ section.settings.mobile_content_bg }};
+    {% if section.settings.mobile_placement == 'overlay' %}
+      {% assign mobile_overlay_alpha = section.settings.mobile_overlay_opacity | divided_by: 100.0 %}
+      background: {{ section.settings.mobile_content_bg | color_modify: 'alpha', mobile_overlay_alpha }};
+      justify-content: {{ section.settings.mobile_content_vertical_position }};
+      pointer-events: none;
+    {% else %}
+      justify-content: center;
+      pointer-events: auto;
+    {% endif %}
+  }
+  #shopify-section-{{ section.id }} .ramadan-banner--has-image .ramadan-banner__media {
+    grid-row: {% if section.settings.mobile_placement == 'above' %}2{% else %}1{% endif %};
+  }
+  #shopify-section-{{ section.id }} .ramadan-banner--has-image .ramadan-banner__content a { pointer-events: auto; }
+ }
+
 {%- endstyle -%}
 
-<div class="ramadan-banner__container">
+<div class="ramadan-banner__container{% if sale_img != blank %} ramadan-banner--has-image{% endif %}">
 
   <div class="ramadan-banner__content">
 
@@ -239,9 +305,7 @@ font-family: 'HelveticaNeueLTPro-BdEx';
           >
         {% endif %}
 
-        {% assign sale_img = section.settings.image_desktop
-          | default: section.settings.image_tablet
-          | default: section.settings.image_mobile %}
+        
 
         <img
           class="ramadan-banner__img"
@@ -406,6 +470,98 @@ font-family: 'HelveticaNeueLTPro-BdEx';
       ]
     },
     {
+      "type": "select",
+      "id": "desktop_placement",
+      "label": "Desktop content placement",
+      "default": "above",
+      "options": [
+        {
+          "value": "above",
+          "label": "Above image"
+        },
+        {
+          "value": "overlay",
+          "label": "On image"
+        },
+        {
+          "value": "below",
+          "label": "Below image"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_placement",
+      "label": "Mobile content placement",
+      "default": "above",
+      "options": [
+        {
+          "value": "above",
+          "label": "Above image"
+        },
+        {
+          "value": "overlay",
+          "label": "On image"
+        },
+        {
+          "value": "below",
+          "label": "Below image"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "content_bg",
+      "label": "Desktop content background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "mobile_content_bg",
+      "label": "Mobile content background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Desktop overlay background opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mobile_overlay_opacity",
+      "label": "Mobile overlay background opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "content_padding",
+      "label": "Desktop content vertical padding",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "mobile_content_padding",
+      "label": "Mobile content vertical padding",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
       "type": "header",
       "content": "Heading"
     },
@@ -419,6 +575,12 @@ font-family: 'HelveticaNeueLTPro-BdEx';
       "type": "color",
       "id": "text_color",
       "label": "Heading Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "mobile_text_color",
+      "label": "Mobile heading color",
       "default": "#000000"
     },
     {
@@ -468,6 +630,11 @@ font-family: 'HelveticaNeueLTPro-BdEx';
       "label": "Button 2 Link"
     },
     {
+      "type": "text",
+      "id": "button_text_3",
+      "label": "Button 3 Text"
+    },
+    {
       "type": "url",
       "id": "button_link_3",
       "label": "Button 3 Link"
@@ -499,9 +666,21 @@ font-family: 'HelveticaNeueLTPro-BdEx';
       "default": "#ffffff"
     },
     {
+      "type": "checkbox",
+      "id": "use_button_bg",
+      "label": "Use CTA background color",
+      "default": false
+    },
+    {
       "type": "color",
       "id": "button_text_color",
       "label": "Button Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "mobile_button_text_color",
+      "label": "Mobile CTA color",
       "default": "#000000"
     },
     {
@@ -518,6 +697,12 @@ font-family: 'HelveticaNeueLTPro-BdEx';
       "type": "color",
       "id": "cta_text_color",
       "label": "Bottom Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "mobile_cta_text_color",
+      "label": "Mobile bottom text color",
       "default": "#000000"
     },
     {

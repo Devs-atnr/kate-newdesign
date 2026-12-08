@@ -16,7 +16,6 @@
       "blocks": {
         "header_Myc6UK": {
           "type": "header",
-          "disabled": true,
           "settings": {
             "message": "To ensure you celebrate your Eid with Coach, place your orders online by 14th March (25th Ramadan) to receive your shipment before EID."
           }
@@ -32,7 +31,6 @@
         "header_Myc6UK",
         "header_yeXDqr"
       ],
-      "disabled": true,
       "settings": {
         "show_announcement_bar": true,
         "autoplay": true,

@@ -49,7 +49,7 @@
           </localization-form>
         {%- endif -%}
         {%- if section.settings.stores_label != blank -%}
-          <a class="ks-header__util" href="{{ section.settings.stores_link | default: routes.root_url }}">{{ section.settings.stores_label }}</a>
+          <a class="ks-header__util ks-header__stores" href="{{ section.settings.stores_link | default: routes.root_url }}">{% render 'ks-icon', icon: 'store' %}<span>{{ section.settings.stores_label }}</span></a>
         {%- endif -%}
       </div>
 
@@ -67,7 +67,24 @@
 
       <div class="ks-header__right">
         {%- if section.settings.show_search -%}
-          <button class="ks-icon-btn" type="button" data-ks-open-search aria-label="Search" aria-controls="KSSearch-{{ section.id }}">
+          <form class="ks-search-form" action="{{ routes.search_url }}" method="get" role="search">
+            <label class="visually-hidden" for="KSSearchInput-{{ section.id }}">Search</label>
+            <input
+              id="KSSearchInput-{{ section.id }}"
+              type="search"
+              name="q"
+              data-ks-search-input
+              placeholder="{{ section.settings.search_placeholder | default: 'Search' }}"
+              data-placeholder="{{ section.settings.search_placeholder | default: 'Search' | escape }}"
+              data-placeholder-active="{{ section.settings.search_placeholder_active | default: 'What can we help you find?' | escape }}"
+              autocomplete="off"
+              enterkeyhint="search"
+            >
+            <input type="hidden" name="type" value="product">
+            <button class="ks-search-form__clear" type="button" data-ks-search-clear hidden aria-label="Clear search">{% render 'ks-icon', icon: 'close' %}</button>
+            <button class="ks-search-form__go" type="submit" aria-label="Search">{% render 'ks-icon', icon: 'search' %}</button>
+          </form>
+          <button class="ks-icon-btn ks-search-form__open" type="button" data-ks-open-search aria-label="Search" aria-controls="KSSearch-{{ section.id }}">
             {% render 'ks-icon', icon: 'search' %}
           </button>
         {%- endif -%}
@@ -91,6 +108,10 @@
 
   <nav class="ks-nav" data-ks-nav aria-label="Primary">
     <ul class="ks-nav__list">
+      {%- if section.settings.menu != blank -%}
+        {% render 'ks-header-nav', part: 'links' %}
+      {%- endif -%}
+      {%- if section.settings.menu == blank -%}
       {%- for block in section.blocks -%}
         {%- if block.type == 'item' and block.settings.label != blank -%}
           {%- liquid
@@ -119,9 +140,14 @@
           </li>
         {%- endif -%}
       {%- endfor -%}
+      {%- endif -%}
     </ul>
 
     <div class="ks-mega" data-ks-mega>
+      {%- if section.settings.menu != blank -%}
+        {% render 'ks-header-nav', part: 'panels' %}
+      {%- endif -%}
+      {%- if section.settings.menu == blank -%}
       {%- for block in section.blocks -%}
         {%- if block.type == 'item' and block.settings.label != blank -%}
           {%- liquid
@@ -228,25 +254,64 @@
           {%- endif -%}
         {%- endif -%}
       {%- endfor -%}
+      {%- endif -%}
     </div>
   </nav>
-</div>
 
-<div class="ks-search" id="KSSearch-{{ section.id }}" data-ks-search>
-  <div class="ks-search__backdrop" data-ks-close></div>
-  <div class="ks-search__panel" role="dialog" aria-modal="true" aria-label="Search">
-    <div class="ks-search__head">
-      <strong>Search</strong>
-      <button class="ks-icon-btn" type="button" data-ks-close aria-label="Close search">{% render 'ks-icon', icon: 'close' %}</button>
+  {%- if section.settings.show_search -%}
+    {%- liquid
+      assign search_collection = section.settings.search_collection
+      if search_collection == blank
+        assign search_collection = collections.all
+      endif
+      assign popular_lines = section.settings.popular_searches | newline_to_br | split: '<br />'
+    -%}
+    <div class="ks-search" id="KSSearch-{{ section.id }}" data-ks-search data-search-url="{{ routes.search_url }}" data-results-label="{{ section.settings.search_results_heading | default: 'Top products' | escape }}">
+      <div class="ks-search__backdrop" data-ks-close></div>
+      <div class="ks-search__panel" role="region" aria-label="Search">
+        <form class="ks-search__mobile-form" action="{{ routes.search_url }}" method="get" role="search">
+          <label class="visually-hidden" for="KSSearchMobile-{{ section.id }}">Search</label>
+          <input id="KSSearchMobile-{{ section.id }}" type="search" name="q" data-ks-search-input placeholder="{{ section.settings.search_placeholder_active | default: 'What can we help you find?' }}" autocomplete="off">
+          <input type="hidden" name="type" value="product">
+          <button class="ks-icon-btn" type="button" data-ks-close aria-label="Close search">{% render 'ks-icon', icon: 'close' %}</button>
+        </form>
+        <div class="ks-search__before" data-ks-search-before>
+          <div>
+            <p class="ks-search__label">{{ section.settings.search_empty_heading | default: 'Best selling products' }}</p>
+            <div class="ks-search__products">
+              {%- if search_collection != blank -%}
+                {%- for product in search_collection.products limit: 2 -%}
+                  <a class="ks-search__card" href="{{ product.url }}">
+                    <span class="ks-search__thumb">
+                      {%- if product.featured_image -%}
+                        {{ product.featured_image | image_url: width: 480 | image_tag: alt: product.title, loading: 'lazy' }}
+                      {%- endif -%}
+                    </span>
+                    <strong>{{ product.title }}</strong>
+                    <em>{{ product.price | money }}</em>
+                  </a>
+                {%- endfor -%}
+              {%- endif -%}
+            </div>
+          </div>
+          {%- if section.settings.popular_searches != blank -%}
+            <div>
+              <p class="ks-search__label">{{ section.settings.search_popular_heading | default: 'Popular searches' }}</p>
+              <ul class="ks-search__popular">
+                {%- for line in popular_lines -%}
+                  {%- assign term = line | strip -%}
+                  {%- if term != blank -%}
+                    <li><button type="button" data-ks-popular="{{ term | escape }}">{{ term }}</button></li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="ks-search__after" data-ks-suggest hidden></div>
+      </div>
     </div>
-    <form action="{{ routes.search_url }}" method="get" role="search">
-      <label class="visually-hidden" for="KSSearchInput-{{ section.id }}">Search</label>
-      <input id="KSSearchInput-{{ section.id }}" type="search" name="q" data-ks-search-input placeholder="{{ section.settings.search_placeholder }}" autocomplete="off">
-      <input type="hidden" name="type" value="product">
-      <button class="ks-btn" type="submit">Search</button>
-    </form>
-    <div class="ks-suggest" data-ks-suggest aria-live="polite"></div>
-  </div>
+  {%- endif -%}
 </div>
 
 <div class="ks-drawer" id="KSDrawer-{{ section.id }}" data-ks-drawer>
@@ -271,6 +336,9 @@
           </form>
         {%- endif -%}
         <ul class="ks-drawer__list">
+          {%- if section.settings.menu != blank -%}
+            {% render 'ks-header-nav', part: 'drawer-links' %}
+          {%- else -%}
           {%- for block in section.blocks -%}
             {%- if block.type == 'item' and block.settings.label != blank -%}
               {%- liquid
@@ -299,6 +367,7 @@
               </li>
             {%- endif -%}
           {%- endfor -%}
+          {%- endif -%}
         </ul>
         <div class="ks-drawer__utils">
           {%- if section.settings.show_account and shop.customer_accounts_enabled -%}
@@ -313,6 +382,9 @@
         </div>
       </div>
 
+      {%- if section.settings.menu != blank -%}
+        {% render 'ks-header-nav', part: 'drawer-views' %}
+      {%- else -%}
       {%- for block in section.blocks -%}
         {%- if block.type == 'item' and block.settings.label != blank -%}
           {%- liquid
@@ -434,6 +506,7 @@
           </div>
         {%- endif -%}
       {%- endfor -%}
+      {%- endif -%}
     </div>
   </div>
 </div>
@@ -477,7 +550,8 @@
   "enabled_on": { "groups": ["header"] },
   "max_blocks": 40,
   "settings": [
-    { "type": "paragraph", "content": "Add a menu item for each top link. Assign a Shopify navigation menu for mega-menu columns, or add column and promo blocks. Match the Parent label to the menu item label." },
+    { "type": "link_list", "id": "menu", "label": "Main menu", "default": "main-menu", "info": "Each top-level link becomes a header item. Its child links build that item's mega menu." },
+    { "type": "paragraph", "content": "Promo image blocks stay available. Set Parent menu label to the top-level menu item name, for example Bags. If Main menu is empty, menu item blocks are used instead." },
     { "type": "checkbox", "id": "show_desktop", "label": "Show on desktop", "default": true },
     { "type": "checkbox", "id": "show_mobile", "label": "Show on mobile", "default": true },
     { "type": "image_picker", "id": "logo", "label": "Logo image" },
@@ -501,6 +575,12 @@
     { "type": "url", "id": "stores_link", "label": "Stores link" },
     { "type": "checkbox", "id": "show_search", "label": "Show search", "default": true },
     { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "Search" },
+    { "type": "text", "id": "search_placeholder_active", "label": "Search placeholder while typing", "default": "What can we help you find?" },
+    { "type": "collection", "id": "search_collection", "label": "Search suggestions collection", "info": "Shown before a search is typed. Uses the all-products collection when empty." },
+    { "type": "text", "id": "search_empty_heading", "label": "Suggestions heading", "default": "Best selling products" },
+    { "type": "text", "id": "search_results_heading", "label": "Results heading", "default": "Top products" },
+    { "type": "text", "id": "search_popular_heading", "label": "Popular searches heading", "default": "Popular searches" },
+    { "type": "textarea", "id": "popular_searches", "label": "Popular searches", "default": "Handbags\nWallets\nShoes\nNew arrivals", "info": "One search term per line. Shown before the customer types." },
     { "type": "checkbox", "id": "show_wishlist", "label": "Show wishlist", "default": true },
     { "type": "checkbox", "id": "show_account", "label": "Show account", "default": true }
   ],

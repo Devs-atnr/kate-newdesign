@@ -32,12 +32,19 @@
       },
       "block_order": ["n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8", "n9", "c1", "c2", "c3", "p1", "p2"],
       "settings": {
+        "menu": "main-menu",
         "logo_text": "kate spade",
         "logo_sub": "NEW YORK",
         "sticky": true,
         "show_search": true,
         "show_wishlist": true,
-        "show_account": true
+        "show_account": true,
+        "search_placeholder": "Search",
+        "search_placeholder_active": "What can we help you find?",
+        "search_empty_heading": "Best selling products",
+        "search_results_heading": "Top products",
+        "search_popular_heading": "Popular searches",
+        "popular_searches": "Handbags\nWallets\nShoes\nNew arrivals"
       }
     }
   },

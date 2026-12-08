@@ -1,0 +1,203 @@
+{%- comment -%}
+  Dynamic header navigation from section.settings.menu.
+  part: links | panels | drawer-links | drawer-views
+{%- endcomment -%}
+{%- if part == 'links' -%}
+  {%- for link in section.settings.menu.links -%}
+    {%- liquid
+      assign key = link.handle
+      assign title_key = link.title | handleize
+      assign has_panel = false
+      if link.links.size > 0
+        assign has_panel = true
+      endif
+      for extra in section.blocks
+        if extra.type == 'promo'
+          assign extra_key = extra.settings.parent | handleize
+          if extra_key == key or extra_key == title_key
+            assign has_panel = true
+          endif
+        endif
+      endfor
+      assign sale = false
+      assign title_down = link.title | downcase
+      if title_down == 'sale'
+        assign sale = true
+      endif
+    -%}
+    <li>
+      <a
+        href="{{ link.url }}"
+        data-ks-key="{{ key }}"
+        class="{% if sale %}is-sale{% endif %}{% if link.current %} is-active{% endif %}"
+        {% if has_panel %}aria-haspopup="true" aria-expanded="false" aria-controls="KSMega-{{ section.id }}-{{ key }}"{% endif %}
+      >{{ link.title }}</a>
+    </li>
+  {%- endfor -%}
+{%- elsif part == 'panels' -%}
+  {%- for link in section.settings.menu.links -%}
+    {%- liquid
+      assign key = link.handle
+      assign title_key = link.title | handleize
+      assign promo_count = 0
+      assign nested = false
+      for child in link.links
+        if child.links.size > 0
+          assign nested = true
+        endif
+      endfor
+      for extra in section.blocks
+        if extra.type == 'promo'
+          assign extra_key = extra.settings.parent | handleize
+          if extra_key == key or extra_key == title_key
+            if extra.settings.image != blank or extra.settings.image_url != blank
+              assign promo_count = promo_count | plus: 1
+            endif
+          endif
+        endif
+      endfor
+    -%}
+    {%- if link.links.size > 0 or promo_count > 0 -%}
+      <div class="ks-mega__panel{% if promo_count > 0 %} has-promos{% endif %}" id="KSMega-{{ section.id }}-{{ key }}" data-ks-panel="{{ key }}" role="region" aria-label="{{ link.title | escape }}">
+        <div class="ks-mega__cols">
+          {%- if nested -%}
+            {%- assign loose = false -%}
+            {%- for child in link.links -%}
+              {%- if child.links.size == 0 -%}
+                {%- assign loose = true -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if loose -%}
+              <div class="ks-mega__col">
+                {%- for child in link.links -%}
+                  {%- if child.links.size == 0 -%}
+                    <a href="{{ child.url }}" class="{% if child.current %}is-active{% endif %}">{{ child.title }}</a>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+            {%- for child in link.links -%}
+              {%- if child.links.size > 0 -%}
+                <div class="ks-mega__col">
+                  <a class="is-lead{% if child.current %} is-active{% endif %}" href="{{ child.url }}">{{ child.title }}</a>
+                  {%- for grand in child.links -%}
+                    <a href="{{ grand.url }}" class="{% if grand.current %}is-active{% endif %}">{{ grand.title }}</a>
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- elsif link.links.size > 0 -%}
+            <div class="ks-mega__col">
+              {%- for child in link.links -%}
+                <a href="{{ child.url }}" class="{% if child.current %}is-active{% endif %}">{{ child.title }}</a>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+        {%- if promo_count > 0 -%}
+          <div class="ks-mega__promos">
+            {%- for extra in section.blocks -%}
+              {%- if extra.type == 'promo' -%}
+                {%- assign extra_key = extra.settings.parent | handleize -%}
+                {%- if extra_key == key or extra_key == title_key -%}
+                  {%- if extra.settings.image != blank or extra.settings.image_url != blank -%}
+                    <a class="ks-mega__promo" href="{{ extra.settings.link | default: link.url }}" {{ extra.shopify_attributes }}>
+                      {% render 'ks-image',
+                        image: extra.settings.image,
+                        image_url: extra.settings.image_url,
+                        mobile_image: extra.settings.mobile_image,
+                        mobile_url: extra.settings.mobile_url,
+                        alt: extra.settings.heading,
+                        focal: extra.settings.focal,
+                        fit: 'cover',
+                        media_height: 520,
+                        overlay_color: extra.settings.overlay_color,
+                        overlay_opacity: extra.settings.overlay_opacity,
+                        loading: 'lazy'
+                      %}
+                      {%- if extra.settings.heading != blank or extra.settings.text != blank or extra.settings.button_label != blank -%}
+                        <span class="ks-mega__promo-copy">
+                          {%- if extra.settings.heading != blank -%}<strong>{{ extra.settings.heading }}</strong>{%- endif -%}
+                          {%- if extra.settings.text != blank -%}<span>{{ extra.settings.text }}</span>{%- endif -%}
+                          {%- if extra.settings.button_label != blank -%}<em>{{ extra.settings.button_label }}</em>{%- endif -%}
+                        </span>
+                      {%- endif -%}
+                    </a>
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+{%- elsif part == 'drawer-links' -%}
+  {%- for link in section.settings.menu.links -%}
+    {%- liquid
+      assign key = link.handle
+      assign title_key = link.title | handleize
+      assign has_panel = false
+      if link.links.size > 0
+        assign has_panel = true
+      endif
+      for extra in section.blocks
+        if extra.type == 'promo'
+          assign extra_key = extra.settings.parent | handleize
+          if extra_key == key or extra_key == title_key
+            assign has_panel = true
+          endif
+        endif
+      endfor
+      assign sale = false
+      assign title_down = link.title | downcase
+      if title_down == 'sale'
+        assign sale = true
+      endif
+    -%}
+    <li class="ks-drawer__row">
+      <a href="{{ link.url }}" class="{% if sale %}is-sale{% endif %}">{{ link.title }}</a>
+      {%- if has_panel -%}
+        <button type="button" data-ks-forward="{{ key }}" data-ks-title="{{ link.title | escape }}" aria-label="Open {{ link.title | escape }}">
+          {% render 'ks-icon', icon: 'chevron' %}
+        </button>
+      {%- endif -%}
+    </li>
+  {%- endfor -%}
+{%- elsif part == 'drawer-views' -%}
+  {%- for link in section.settings.menu.links -%}
+    {%- liquid
+      assign key = link.handle
+      assign title_key = link.title | handleize
+    -%}
+    {%- if link.links.size > 0 -%}
+      <div class="ks-drawer__view" data-ks-view="{{ key }}" data-ks-title="{{ link.title | escape }}" hidden>
+        <ul class="ks-drawer__list">
+          <li class="ks-drawer__row"><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {%- for child in link.links -%}
+            <li class="ks-drawer__row">
+              <a href="{{ child.url }}">{{ child.title }}</a>
+              {%- if child.links.size > 0 -%}
+                <button type="button" data-ks-forward="{{ key }}--{{ child.handle }}" data-ks-title="{{ child.title | escape }}" aria-label="Open {{ child.title | escape }}">
+                  {% render 'ks-icon', icon: 'chevron' %}
+                </button>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+      {%- for child in link.links -%}
+        {%- if child.links.size > 0 -%}
+          <div class="ks-drawer__view" data-ks-view="{{ key }}--{{ child.handle }}" data-ks-title="{{ child.title | escape }}" hidden>
+            <ul class="ks-drawer__list">
+              <li class="ks-drawer__row"><a href="{{ child.url }}">{{ child.title }}</a></li>
+              {%- for grand in child.links -%}
+                <li class="ks-drawer__row"><a href="{{ grand.url }}">{{ grand.title }}</a></li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

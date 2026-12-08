@@ -75,7 +75,17 @@
   function closeLayers() {
     qsa('.ks-drawer, .ks-search, .ks-cart').forEach(function (el) { el.classList.remove('is-open'); });
     qsa('[data-ks-open-drawer]').forEach(function (btn) { btn.setAttribute('aria-expanded', 'false'); });
+    if (header) header.classList.remove('is-searching');
     lock(false);
+  }
+  function openSearch() {
+    var el = qs('[data-ks-search]');
+    if (!el) return;
+    qsa('.ks-drawer, .ks-cart').forEach(function (node) { node.classList.remove('is-open'); });
+    if (mega) mega.classList.remove('is-open');
+    el.classList.add('is-open');
+    if (header) header.classList.add('is-searching');
+    lock(true);
   }
 
   var drawer = qs('[data-ks-drawer]');
@@ -111,9 +121,25 @@
     }
     if (event.target.closest('[data-ks-open-search]')) {
       event.preventDefault();
-      openLayer('[data-ks-search]');
-      var input = qs('[data-ks-search-input]');
-      if (input) input.focus();
+      openSearch();
+      var mobileInput = qs('.ks-search__mobile-form [data-ks-search-input]');
+      if (mobileInput && window.matchMedia('(max-width: 989px)').matches) mobileInput.focus();
+    }
+    if (event.target.closest('[data-ks-popular]')) {
+      event.preventDefault();
+      var term = event.target.closest('[data-ks-popular]').getAttribute('data-ks-popular') || '';
+      qsa('[data-ks-search-input]').forEach(function (field) { field.value = term; });
+      var desktop = qs('.ks-search-form [data-ks-search-input]');
+      runSearch(desktop || qs('[data-ks-search-input]'));
+    }
+    if (event.target.closest('[data-ks-search-clear]')) {
+      event.preventDefault();
+      qsa('[data-ks-search-input]').forEach(function (field) { field.value = ''; });
+      var cleared = qs('.ks-search-form [data-ks-search-input]') || qs('[data-ks-search-input]');
+      if (cleared) {
+        cleared.focus();
+        runSearch(cleared);
+      }
     }
     if (event.target.closest('[data-ks-open-cart]')) {
       var native = document.querySelector('cart-drawer');
@@ -158,6 +184,10 @@
         link.setAttribute('aria-expanded', 'false');
       });
       if (!panel) { mega.classList.remove('is-open'); return; }
+      var searchLayer = qs('[data-ks-search]');
+      if (searchLayer) searchLayer.classList.remove('is-open');
+      if (header) header.classList.remove('is-searching');
+      if (!qs('.ks-drawer.is-open, .ks-cart.is-open')) lock(false);
       if (!nav.contains(mega)) {
         var rect = nav.getBoundingClientRect();
         mega.style.top = (rect.bottom + window.scrollY) + 'px';
@@ -247,30 +277,116 @@
     if (window.matchMedia('(min-width: 750px)').matches && typeof native.open === 'function') native.open();
   }
 
+  function productImage(product) {
+    if (!product) return '';
+    if (typeof product.image === 'string') return product.image;
+    if (product.image && product.image.src) return product.image.src;
+    if (product.featured_image && product.featured_image.url) return product.featured_image.url;
+    if (typeof product.featured_image === 'string') return product.featured_image;
+    return '';
+  }
+
+  function formatPrice(value) {
+    if (value == null || value === '') return '';
+    if (typeof value === 'string' && /[^0-9.,]/.test(value)) return value;
+    var num = parseFloat(value);
+    if (isNaN(num)) return '';
+    return money(Math.round(num * 100));
+  }
+
+  function paintSearch(term, products, count) {
+    var box = qs('[data-ks-suggest]');
+    var before = qs('[data-ks-search-before]');
+    var layer = qs('[data-ks-search]');
+    if (!box) return;
+    if (!term || term.length < 2) {
+      box.innerHTML = '';
+      box.setAttribute('hidden', '');
+      if (before) before.removeAttribute('hidden');
+      return;
+    }
+    if (before) before.setAttribute('hidden', '');
+    box.removeAttribute('hidden');
+    var label = (layer && layer.getAttribute('data-results-label')) || 'Top products';
+    var searchBase = (layer && layer.getAttribute('data-search-url')) || (root + 'search');
+    var viewUrl = searchBase + (searchBase.indexOf('?') === -1 ? '?' : '&') + 'q=' + encodeURIComponent(term) + '&type=product';
+    var countText = count ? ' (' + count + ')' : '';
+    var cards = products.map(function (product) {
+      var image = productImage(product);
+      var img = image ? '<span class="ks-search__thumb"><img src="' + esc(image) + '" alt=""></span>' : '<span class="ks-search__thumb"></span>';
+      return '<a class="ks-search__card" href="' + esc(product.url) + '">' + img + '<strong>' + esc(product.title) + '</strong><em>' + esc(formatPrice(product.price)) + '</em></a>';
+    }).join('');
+    if (!products.length) {
+      box.innerHTML = '<div class="ks-search__layout"><p class="ks-empty">No products found.</p></div>';
+      return;
+    }
+    box.innerHTML = '<div class="ks-search__layout"><div><div class="ks-search__headrow"><p class="ks-search__label">' + esc(label) + '</p><a href="' + esc(viewUrl) + '" data-ks-view-all>View all' + countText + '</a></div><div class="ks-search__products">' + cards + '</div></div></div>';
+  }
+
   var searchTimer;
-  document.addEventListener('input', function (event) {
-    var input = event.target.closest('[data-ks-search-input]');
+  function runSearch(input) {
     if (!input) return;
+    var term = input.value.trim();
+    qsa('[data-ks-search-input]').forEach(function (field) {
+      if (field !== input) field.value = input.value;
+    });
+    var clearBtn = qs('[data-ks-search-clear]');
+    if (clearBtn) {
+      if (term) clearBtn.removeAttribute('hidden');
+      else clearBtn.setAttribute('hidden', '');
+    }
+    openSearch();
     clearTimeout(searchTimer);
+    if (term.length < 2) {
+      paintSearch('', [], 0);
+      return;
+    }
     searchTimer = setTimeout(function () {
-      var box = qs('[data-ks-suggest]');
-      if (!box) return;
-      var term = input.value.trim();
-      if (term.length < 2) { box.innerHTML = ''; return; }
-      var url = root + 'search/suggest.json?q=' + encodeURIComponent(term) + '&resources[type]=product&resources[limit]=6&resources[options][unavailable_products]=last';
+      var predictive = (window.routes && window.routes.predictive_search_url) || (root + 'search/suggest');
+      var url = predictive + (predictive.indexOf('?') === -1 ? '?' : '&') + 'q=' + encodeURIComponent(term) + '&resources[type]=product&resources[limit]=4&resources[options][unavailable_products]=last&resources[options][fields]=title,product_type,variants.title,vendor';
+      if (url.indexOf('.json') === -1 && url.indexOf('/suggest') !== -1) url = url.replace('/suggest', '/suggest.json');
       fetch(url, { credentials: 'same-origin' })
         .then(function (res) { return res.json(); })
         .then(function (data) {
           var products = (((data || {}).resources || {}).results || {}).products || [];
-          if (!products.length) { box.innerHTML = '<p class="ks-empty">No products found.</p>'; return; }
-          box.innerHTML = products.map(function (product) {
-            var image = product.image || product.featured_image || '';
-            var img = image ? '<img src="' + esc(image) + '" alt="">' : '<span></span>';
-            return '<a href="' + esc(product.url) + '">' + img + '<span>' + esc(product.title) + '</span></a>';
-          }).join('');
+          paintSearch(term, products, 0);
+          var layer = qs('[data-ks-search]');
+          var searchBase = (layer && layer.getAttribute('data-search-url')) || (root + 'search');
+          return fetch(searchBase + '?q=' + encodeURIComponent(term) + '&type=product&section_id=main', { credentials: 'same-origin' })
+            .then(function (res) { return res.text(); })
+            .then(function (html) {
+              var parsed = new DOMParser().parseFromString(html, 'text/html');
+              var node = parsed.querySelector('#ProductCountDesktop, #ProductCount');
+              var match = node && node.textContent.match(/(\d[\d,]*)/);
+              if (!match) return;
+              var link = qs('[data-ks-view-all]');
+              if (link) link.textContent = 'View all (' + match[1].replace(/,/g, '') + ')';
+            })
+            .catch(function () {});
         })
-        .catch(function () { box.innerHTML = ''; });
+        .catch(function () { paintSearch(term, [], 0); });
     }, 220);
+  }
+
+  document.addEventListener('input', function (event) {
+    var input = event.target.closest('[data-ks-search-input]');
+    if (!input) return;
+    runSearch(input);
+  });
+  document.addEventListener('focusin', function (event) {
+    var input = event.target.closest('.ks-search-form [data-ks-search-input]');
+    if (!input) return;
+    var active = input.getAttribute('data-placeholder-active');
+    if (active) input.setAttribute('placeholder', active);
+    openSearch();
+    if (input.value.trim().length < 2) paintSearch('', [], 0);
+    else runSearch(input);
+  });
+  document.addEventListener('focusout', function (event) {
+    var input = event.target.closest('.ks-search-form [data-ks-search-input]');
+    if (!input) return;
+    var idle = input.getAttribute('data-placeholder');
+    if (idle && !input.value) input.setAttribute('placeholder', idle);
   });
 
   document.addEventListener('click', function (event) {

@@ -110,6 +110,20 @@
       }}
     {%- endif -%}
   </a>
+  {%- if settings.enable-wishlist -%}
+    <button
+      class="wishlist_button ks-card__wish"
+      type="button"
+      data-title="{{ product.title | escape }}"
+      data-handle="{{ product.handle }}"
+      data-img="{{ product.featured_image | image_url: width: 300 }}"
+      data-url="{{ product.url }}"
+      onclick="toggleWishlist(this)"
+      aria-label="Add to Wishlist"
+    >
+      {% render 'ks-icon', icon: 'heart' %}
+    </button>
+  {%- endif -%}
   <div class="ks-card__info">
     {%- if show_title -%}
       <h3 class="ks-card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>

@@ -1,1 +1,901 @@
-{"sections":{"summer_sale_banner_QrxFYW":{"type":"summer-sale-banner","name":"Summer Sale Banner","settings":{"image_desktop":"shopify:\/\/shop_images\/Desktop_Ramadan_Kareem.jpg","image_tablet":"shopify:\/\/shop_images\/Mobile_Ramadan_Kareem.jpg","image_mobile":"shopify:\/\/shop_images\/Mobile_Ramadan_Kareem.jpg","adapt_to_image":true,"desktop_height":220,"mobile_height":130,"padding_top":0,"padding_bottom":0,"padding_top_mobile":0,"padding_bottom_mobile":0,"content_vertical_position":"center","mobile_content_vertical_position":"center","desktop_placement":"overlay","mobile_placement":"overlay","content_bg":"#ffffff","mobile_content_bg":"#ffffff","overlay_opacity":0,"mobile_overlay_opacity":0,"content_padding":8,"mobile_content_padding":20,"heading":"Ramadan Kareem","text_color":"#ffffff","mobile_text_color":"#ffffff","desktop_heading_size":36,"mobile_heading_size":24,"button_text":"Shop Now","button_link":"shopify:\/\/collections\/ramadan-specials","button_text_2":"","button_link_2":"","button_text_3":"","button_link_3":"","desktop_button_size":16,"mobile_button_size":12,"button_bg_color":"#ffffff","use_button_bg":false,"button_text_color":"#ffffff","mobile_button_text_color":"#ffffff","cta_bottom_text":"","cta_text_color":"#ffffff","mobile_cta_text_color":"#000000","cta_text_size":13,"mobile_cta_text_size":12}},"optimized_video_banner_RfT3Me":{"type":"optimized-video-banner","name":"Optimized Video Banner","settings":{"content_section":false,"content_position":"over","video_heading":"","video_heading_tag":"h1","video_description_P":"","heading_font_size1":1.6,"description_font_size":1.6,"heading_color":"#ffffff","description_color":"#ffffff","heading_alignment":"center","mobile_heading_font_size1":2.4,"mobile_description_font_size":1.4,"mobile_heading_color":"#ffffff","video_file":"shopify:\/\/files\/videos\/SP26_CE_MiddleEast_Elyanna_GR1V_15s_EnglishVO_16x9_CLEAN.mp4","video_file_mob":"shopify:\/\/files\/videos\/SP26_CE_MiddleEast_Elyanna_GR1V_15s_EnglishVO_1x1_CLEAN (1).mp4","autoplay":true,"loop":true,"muted":true,"button1_text":"Learn More","button1_link":"","button1_bg_color":"#ff6600","button1_text_color":"#ffffff","button2_text":"Shop Now","button2_link":"","button2_bg_color":"#0099ff","button2_text_color":"#ffffff","section_bg_color":"#000000","padding_top":0,"padding_bottom":0,"mobile_padding_top":0,"mobile_padding_bottom":0,"mobile_content_position":"same","mobile_description_color":"#ffffff","show_controls":false,"show_native_controls":false,"banner_link":"","banner_link_label":""}},"rich_text_NaBGNm":{"type":"rich-text","blocks":{"heading_PKDnhV":{"type":"heading","settings":{"heading":"Express your many sides.","heading_size":"h1"}},"text_Bqizmg":{"type":"text","settings":{"text":"<p>Embrace all that you are with boundary-breaking musician Elyanna.<\/p>","body_text_size":"text-base"}},"button_tbmwWj":{"type":"button","settings":{"button_label":"Discover The Campaign","button_link":"\/collections\/tabby","button_style_secondary":true,"button_label_2":"","button_link_2":"","button_style_secondary_2":false,"button_width":"200px","button_width_mobile":"200px","button_padding":"12px 24px 8px 24px","button_padding_mobile":"12px 24px 8px 24px","button_radius":"","button_radius_mobile":"","button_font_size":"","button_font_size_mobile":"","button_color":"","button_bg":"","button_bg_hover":"","button_color_hover":""}}},"block_order":["heading_PKDnhV","text_Bqizmg","button_tbmwWj"],"custom_css":[],"name":"t:sections.rich-text.presets.name","settings":{"custom_class":"","desktop_content_position":"center","content_alignment":"center","color_scheme":"color-scheme-1","full_width":true,"padding_top":40,"padding_bottom":52,"text_color":""}},"image_collage_grid_GFEMHY":{"type":"image-collage-grid","blocks":{"image_block_DXJ8Ky":{"type":"image_block","settings":{"image":"shopify:\/\/shop_images\/Rectangle_1134258145_ba71bc36-5563-48fe-852b-b2a028caeb62.jpg","link":"\/products\/tabby-shoulder-bag-26-ch857","image_mobi":"shopify:\/\/shop_images\/Rectangle_1134258145_ba71bc36-5563-48fe-852b-b2a028caeb62.jpg","link_mobi":"\/products\/tabby-shoulder-bag-26-ch857"}},"image_block_ixf3ta":{"type":"image_block","settings":{"image":"shopify:\/\/shop_images\/Rectangle_1134258146_d5f775de-1ff7-42c8-b82a-1988627734bc.jpg","link":"\/products\/brooklyn-shoulder-bag-28-cu068","image_mobi":"shopify:\/\/shop_images\/Rectangle_1134258146_d5f775de-1ff7-42c8-b82a-1988627734bc.jpg","link_mobi":"\/products\/brooklyn-shoulder-bag-28-cu068"}}},"block_order":["image_block_DXJ8Ky","image_block_ixf3ta"],"name":"Image Collage Grid","settings":{"full_width":true,"container_width":1800,"columns_desktop":"2","columns_mobile":"1","reverse_mobile":false,"desktop_ratio":"1 \/ 1","border_radius":0,"enable_hover":false,"prioritize_images":false,"gap":4,"side_padding":0,"padding_top":0,"padding_bottom":0,"gap_mobile":4,"side_padding_mobile":0,"padding_top_mobile":0,"padding_bottom_mobile":0,"custom_class":""}},"rich_text_JBdP7K":{"type":"rich-text","blocks":{"heading_nqwfVK":{"type":"heading","settings":{"heading":"Explore every version of you.","heading_size":"h1"}},"button_UaeTaG":{"type":"button","settings":{"button_label":"Shop Bags","button_link":"\/collections\/women-fp-shoulder-bags","button_style_secondary":true,"button_label_2":"","button_link_2":"","button_style_secondary_2":false,"button_width":"200px","button_width_mobile":"200px","button_padding":"12px 24px 8px 24px","button_padding_mobile":"12px 24px 8px 24px","button_radius":"","button_radius_mobile":"","button_font_size":"","button_font_size_mobile":"","button_color":"","button_bg":"","button_bg_hover":"","button_color_hover":""}}},"block_order":["heading_nqwfVK","button_UaeTaG"],"custom_css":[],"name":"t:sections.rich-text.presets.name","settings":{"custom_class":"","desktop_content_position":"center","content_alignment":"center","color_scheme":"color-scheme-1","full_width":true,"padding_top":40,"padding_bottom":52,"text_color":""}},"portrait_gallery_slider_jkPy9q":{"type":"portrait-gallery-slider","blocks":{"image_GecTCA":{"type":"image","settings":{"image":"shopify:\/\/shop_images\/cfq99_b4ms_a0.jpg","title":"","link":"\/products\/soft-tabby-shoulder-bag-20-in-crystal-signature-jacquard-cfq99"}},"image_TrCE7E":{"type":"image","settings":{"image":"shopify:\/\/shop_images\/cft38_b4zkx_a0.jpg","title":"","link":"\/products\/plaza-bag-with-crystal-signature-cft38"}},"image_XCP33e":{"type":"image","settings":{"image":"shopify:\/\/shop_images\/cft04_b4ced_a0.jpg","title":"","link":"\/products\/essential-card-case-with-crystal-signature-cft04"}},"image_WTW6Gd":{"type":"image","settings":{"image":"shopify:\/\/shop_images\/cdz34_b4ms_a0.jpg","title":"","link":"\/products\/crystal-signature-soft-tabby-shoulder-bag-26-cdz34"}}},"block_order":["image_GecTCA","image_TrCE7E","image_XCP33e","image_WTW6Gd"],"name":"Portrait Gallery Slider","settings":{"background_color":"#ffffff","heading":"","heading_size":16,"mobile_heading_size":14,"desktop_max_width":2000,"desktop_columns":4,"desktop_gap":6,"desktop_padding":10,"mobile_columns":"2","mobile_gap":5,"mobile_padding":10,"autoplay":true,"autoplay_speed":3,"image_ratio":"1 \/ 1","caption_size":10,"mobile_caption_size":10,"padding_top":0,"padding_bottom":0,"mobile_padding_top":0,"mobile_padding_bottom":0}},"rich_text_X4Acen":{"type":"rich-text","blocks":{"heading_QhCnWm":{"type":"heading","settings":{"heading":"Styles for all your expressions.","heading_size":"h1"}},"button_7GGQdh":{"type":"button","settings":{"button_label":"Shop All","button_link":"\/collections\/women_fp_bags","button_style_secondary":true,"button_label_2":"","button_link_2":"","button_style_secondary_2":false,"button_width":"200px","button_width_mobile":"200px","button_padding":"12px 24px 8px 24px","button_padding_mobile":"12px 24px 8px 24px","button_radius":"","button_radius_mobile":"","button_font_size":"","button_font_size_mobile":"","button_color":"","button_bg":"","button_bg_hover":"","button_color_hover":""}}},"block_order":["heading_QhCnWm","button_7GGQdh"],"custom_css":[],"name":"t:sections.rich-text.presets.name","settings":{"custom_class":"","desktop_content_position":"center","content_alignment":"center","color_scheme":"color-scheme-1","full_width":true,"padding_top":40,"padding_bottom":52,"text_color":""}},"portrait_gallery_slider_Dcm4xy":{"type":"portrait-gallery-slider","blocks":{"image_3iGTKR":{"type":"image","settings":{"image":"shopify:\/\/shop_images\/Media_Asset_70329d9f-fcc2-4f5c-bdf9-32423189ddc6.png","title":"","link":"\/products\/soft-tabby-shoulder-bag-20-in-crystal-signature-jacquard-cfq99"}},"image_eHkBd7":{"type":"image","settings":{"image":"shopify:\/\/shop_images\/Card.png","title":"","link":"\/products\/plaza-bag-with-crystal-signature-cft38"}},"image_wmxqdr":{"type":"image","settings":{"image":"shopify:\/\/shop_images\/Card_1_e64ed462-15d4-4a28-bb0b-635fa165f720.png","title":"","link":"\/products\/essential-card-case-with-crystal-signature-cft04"}},"image_9Y7xXk":{"type":"image","settings":{"image":"shopify:\/\/shop_images\/Card_2.png","title":"","link":"\/products\/crystal-signature-soft-tabby-shoulder-bag-26-cdz34"}}},"block_order":["image_3iGTKR","image_eHkBd7","image_wmxqdr","image_9Y7xXk"],"name":"Portrait Gallery Slider","settings":{"background_color":"#ffffff","heading":"","heading_size":16,"mobile_heading_size":14,"desktop_max_width":2000,"desktop_columns":4,"desktop_gap":6,"desktop_padding":10,"mobile_columns":"2","mobile_gap":5,"mobile_padding":10,"autoplay":true,"autoplay_speed":3,"image_ratio":"3 \/ 4","caption_size":10,"mobile_caption_size":10,"padding_top":0,"padding_bottom":0,"mobile_padding_top":0,"mobile_padding_bottom":0}},"rich_text_j7CNqA":{"type":"rich-text","blocks":{"heading_Fni7pp":{"type":"heading","settings":{"heading":"Our greatest Ramadan gifts have arrived.","heading_size":"h1"}},"button_hg4txd":{"type":"button","settings":{"button_label":"Shop Gifts","button_link":"\/collections\/ramadan-specials","button_style_secondary":true,"button_label_2":"","button_link_2":"","button_style_secondary_2":false,"button_width":"200px","button_width_mobile":"200px","button_padding":"12px 24px 8px 24px","button_padding_mobile":"12px 24px 8px 24px","button_radius":"","button_radius_mobile":"","button_font_size":"","button_font_size_mobile":"","button_color":"","button_bg":"","button_bg_hover":"","button_color_hover":""}}},"block_order":["heading_Fni7pp","button_hg4txd"],"custom_css":[],"name":"t:sections.rich-text.presets.name","settings":{"custom_class":"","desktop_content_position":"center","content_alignment":"center","color_scheme":"color-scheme-1","full_width":true,"padding_top":40,"padding_bottom":52,"text_color":""}},"coach_services_Kkh9Ln":{"type":"coach-services","blocks":{"service_wVFpBb":{"type":"service","settings":{"icon":"shopify:\/\/shop_images\/i6.png","title":"Let's text","description":"Be the first to hear when you sign-up to SMS messaging.","link_text":"Contact Us","link_text_two":"Learn More","link_url":"shopify:\/\/pages\/contact-us","link_urltwo":""}},"service_tCJ6Aq":{"type":"service","settings":{"icon":"shopify:\/\/shop_images\/New_Project_21.png","title":"Buy Now, Pay Later","description":"Pay in 4 interest-free installments with Tabby or Tamara.\n18+, T&Cs apply. Credit subject to approval.","link_text":"More About Tabby","link_text_two":"More About Tamara","link_url":"shopify:\/\/pages\/tabby","link_urltwo":"shopify:\/\/pages\/tamara"}},"service_FmPWPU":{"type":"service","settings":{"icon":"shopify:\/\/shop_images\/i8.png","title":"Expert Advice","description":"Questions? Ask away. We're happy to help.","link_text":"Contact Us","link_text_two":"Learn More","link_url":"shopify:\/\/pages\/contact-us","link_urltwo":""}},"service_cfbbw7":{"type":"service","settings":{"icon":"shopify:\/\/shop_images\/i9.png","title":"Free Shipping","description":"On orders over  SAR 500.","link_text":"About Shipping","link_text_two":"About Returns","link_url":"shopify:\/\/pages\/shipping","link_urltwo":"shopify:\/\/pages\/exchange-return-policy"}},"service_mmMNae":{"type":"service","disabled":true,"settings":{"icon":"shopify:\/\/shop_images\/i1.png","title":"Warranty & Repairs","description":"We offer a one-year warranty on all products.","link_text":"Our Services","link_text_two":"Learn More","link_url":"","link_urltwo":""}},"service_a9wbMW":{"type":"service","settings":{"icon":"shopify:\/\/shop_images\/i2.png","title":"Product Care","description":"Trust your bag to our care. It's free at Coach stores.","link_text":"Explore Coach Care","link_text_two":"Learn More","link_url":"shopify:\/\/pages\/coach-care","link_urltwo":""}},"service_DjcrWX":{"type":"service","settings":{"icon":"shopify:\/\/shop_images\/i3.png","title":"Phone Orders","description":"Give us a call to place your Coach order.","link_text":"Contact Us","link_text_two":"Learn More","link_url":"shopify:\/\/pages\/contact-us","link_urltwo":""}},"service_e3F3hX":{"type":"service","settings":{"icon":"shopify:\/\/shop_images\/i5.png","title":"WhatsApp","description":"Questions? Ask us via WhatsApp.","link_text":"Say Hello","link_text_two":"Learn More","link_url":"https:\/\/api.whatsapp.com\/send\/?phone=966501995607&text&app_absent=0","link_urltwo":""}},"service_6MmCXy":{"type":"service","settings":{"icon":"shopify:\/\/shop_images\/icon-customize_1.webp","title":"Coach Create Customization","description":"Our craftsmen can embellish, rivet, or digitally print your designs.","link_text":"Explore","link_text_two":"Learn More","link_url":"shopify:\/\/pages\/customize-bags","link_urltwo":""}}},"block_order":["service_wVFpBb","service_tCJ6Aq","service_FmPWPU","service_cfbbw7","service_mmMNae","service_a9wbMW","service_DjcrWX","service_e3F3hX","service_6MmCXy"],"custom_css":[],"name":"Coach Services Accordion","settings":{"title":"Coach at your service."}}},"order":["summer_sale_banner_QrxFYW","optimized_video_banner_RfT3Me","rich_text_NaBGNm","image_collage_grid_GFEMHY","rich_text_JBdP7K","portrait_gallery_slider_jkPy9q","rich_text_X4Acen","portrait_gallery_slider_Dcm4xy","rich_text_j7CNqA","coach_services_Kkh9Ln"]}
+{
+  "sections": {
+    "summer_sale_banner_QrxFYW": {
+      "type": "summer-sale-banner",
+      "name": "Summer Sale Banner",
+      "settings": {
+        "image_desktop": "shopify://shop_images/Desktop_Ramadan_Kareem.jpg",
+        "image_tablet": "shopify://shop_images/Mobile_Ramadan_Kareem.jpg",
+        "image_mobile": "shopify://shop_images/Mobile_Ramadan_Kareem.jpg",
+        "adapt_to_image": true,
+        "desktop_height": 220,
+        "mobile_height": 130,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "content_vertical_position": "center",
+        "mobile_content_vertical_position": "center",
+        "desktop_placement": "overlay",
+        "mobile_placement": "overlay",
+        "content_bg": "#ffffff",
+        "mobile_content_bg": "#ffffff",
+        "overlay_opacity": 0,
+        "mobile_overlay_opacity": 0,
+        "content_padding": 8,
+        "mobile_content_padding": 20,
+        "heading": "Ramadan Kareem",
+        "text_color": "#ffffff",
+        "mobile_text_color": "#ffffff",
+        "desktop_heading_size": 36,
+        "mobile_heading_size": 24,
+        "button_text": "Shop Now",
+        "button_link": "shopify://collections/ramadan-specials",
+        "button_text_2": "",
+        "button_link_2": "",
+        "button_text_3": "",
+        "button_link_3": "",
+        "desktop_button_size": 16,
+        "mobile_button_size": 12,
+        "button_bg_color": "#ffffff",
+        "use_button_bg": false,
+        "button_text_color": "#ffffff",
+        "mobile_button_text_color": "#ffffff",
+        "cta_bottom_text": "",
+        "cta_text_color": "#ffffff",
+        "mobile_cta_text_color": "#000000",
+        "cta_text_size": 13,
+        "mobile_cta_text_size": 12
+      },
+      "disabled": true
+    },
+    "optimized_video_banner_RfT3Me": {
+      "type": "optimized-video-banner",
+      "name": "Optimized Video Banner",
+      "settings": {
+        "content_section": false,
+        "content_position": "over",
+        "video_heading": "",
+        "video_heading_tag": "h1",
+        "video_description_P": "",
+        "heading_font_size1": 1.6,
+        "description_font_size": 1.6,
+        "heading_color": "#ffffff",
+        "description_color": "#ffffff",
+        "heading_alignment": "center",
+        "mobile_heading_font_size1": 2.4,
+        "mobile_description_font_size": 1.4,
+        "mobile_heading_color": "#ffffff",
+        "video_file": "shopify://files/videos/SP26_CE_MiddleEast_Elyanna_GR1V_15s_EnglishVO_16x9_CLEAN.mp4",
+        "video_file_mob": "shopify://files/videos/SP26_CE_MiddleEast_Elyanna_GR1V_15s_EnglishVO_1x1_CLEAN (1).mp4",
+        "autoplay": true,
+        "loop": true,
+        "muted": true,
+        "button1_text": "Learn More",
+        "button1_link": "",
+        "button1_bg_color": "#ff6600",
+        "button1_text_color": "#ffffff",
+        "button2_text": "Shop Now",
+        "button2_link": "",
+        "button2_bg_color": "#0099ff",
+        "button2_text_color": "#ffffff",
+        "section_bg_color": "#000000",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0,
+        "mobile_content_position": "same",
+        "mobile_description_color": "#ffffff",
+        "show_controls": false,
+        "show_native_controls": false,
+        "banner_link": "",
+        "banner_link_label": ""
+      },
+      "disabled": true
+    },
+    "rich_text_NaBGNm": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_PKDnhV": {
+          "type": "heading",
+          "settings": {
+            "heading": "Express your many sides.",
+            "heading_size": "h1"
+          }
+        },
+        "text_Bqizmg": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Embrace all that you are with boundary-breaking musician Elyanna.</p>",
+            "body_text_size": "text-base"
+          }
+        },
+        "button_tbmwWj": {
+          "type": "button",
+          "settings": {
+            "button_label": "Discover The Campaign",
+            "button_link": "/collections/tabby",
+            "button_style_secondary": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false,
+            "button_width": "200px",
+            "button_width_mobile": "200px",
+            "button_padding": "12px 24px 8px 24px",
+            "button_padding_mobile": "12px 24px 8px 24px",
+            "button_radius": "",
+            "button_radius_mobile": "",
+            "button_font_size": "",
+            "button_font_size_mobile": "",
+            "button_color": "",
+            "button_bg": "",
+            "button_bg_hover": "",
+            "button_color_hover": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_PKDnhV",
+        "text_Bqizmg",
+        "button_tbmwWj"
+      ],
+      "custom_css": [],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "custom_class": "",
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "color-scheme-1",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52,
+        "text_color": ""
+      },
+      "disabled": true
+    },
+    "image_collage_grid_GFEMHY": {
+      "type": "image-collage-grid",
+      "blocks": {
+        "image_block_DXJ8Ky": {
+          "type": "image_block",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_1134258145_ba71bc36-5563-48fe-852b-b2a028caeb62.jpg",
+            "link": "/products/tabby-shoulder-bag-26-ch857",
+            "image_mobi": "shopify://shop_images/Rectangle_1134258145_ba71bc36-5563-48fe-852b-b2a028caeb62.jpg",
+            "link_mobi": "/products/tabby-shoulder-bag-26-ch857"
+          }
+        },
+        "image_block_ixf3ta": {
+          "type": "image_block",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_1134258146_d5f775de-1ff7-42c8-b82a-1988627734bc.jpg",
+            "link": "/products/brooklyn-shoulder-bag-28-cu068",
+            "image_mobi": "shopify://shop_images/Rectangle_1134258146_d5f775de-1ff7-42c8-b82a-1988627734bc.jpg",
+            "link_mobi": "/products/brooklyn-shoulder-bag-28-cu068"
+          }
+        }
+      },
+      "block_order": [
+        "image_block_DXJ8Ky",
+        "image_block_ixf3ta"
+      ],
+      "name": "Image Collage Grid",
+      "settings": {
+        "full_width": true,
+        "container_width": 1800,
+        "columns_desktop": "2",
+        "columns_mobile": "1",
+        "reverse_mobile": false,
+        "desktop_ratio": "1 / 1",
+        "border_radius": 0,
+        "enable_hover": false,
+        "prioritize_images": false,
+        "gap": 4,
+        "side_padding": 0,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "gap_mobile": 4,
+        "side_padding_mobile": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "custom_class": ""
+      },
+      "disabled": true
+    },
+    "rich_text_JBdP7K": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_nqwfVK": {
+          "type": "heading",
+          "settings": {
+            "heading": "Explore every version of you.",
+            "heading_size": "h1"
+          }
+        },
+        "button_UaeTaG": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop Bags",
+            "button_link": "/collections/women-fp-shoulder-bags",
+            "button_style_secondary": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false,
+            "button_width": "200px",
+            "button_width_mobile": "200px",
+            "button_padding": "12px 24px 8px 24px",
+            "button_padding_mobile": "12px 24px 8px 24px",
+            "button_radius": "",
+            "button_radius_mobile": "",
+            "button_font_size": "",
+            "button_font_size_mobile": "",
+            "button_color": "",
+            "button_bg": "",
+            "button_bg_hover": "",
+            "button_color_hover": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_nqwfVK",
+        "button_UaeTaG"
+      ],
+      "custom_css": [],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "custom_class": "",
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "color-scheme-1",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52,
+        "text_color": ""
+      },
+      "disabled": true
+    },
+    "portrait_gallery_slider_jkPy9q": {
+      "type": "portrait-gallery-slider",
+      "blocks": {
+        "image_GecTCA": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/cfq99_b4ms_a0.jpg",
+            "title": "",
+            "link": "/products/soft-tabby-shoulder-bag-20-in-crystal-signature-jacquard-cfq99"
+          }
+        },
+        "image_TrCE7E": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/cft38_b4zkx_a0.jpg",
+            "title": "",
+            "link": "/products/plaza-bag-with-crystal-signature-cft38"
+          }
+        },
+        "image_XCP33e": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/cft04_b4ced_a0.jpg",
+            "title": "",
+            "link": "/products/essential-card-case-with-crystal-signature-cft04"
+          }
+        },
+        "image_WTW6Gd": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/cdz34_b4ms_a0.jpg",
+            "title": "",
+            "link": "/products/crystal-signature-soft-tabby-shoulder-bag-26-cdz34"
+          }
+        }
+      },
+      "block_order": [
+        "image_GecTCA",
+        "image_TrCE7E",
+        "image_XCP33e",
+        "image_WTW6Gd"
+      ],
+      "name": "Portrait Gallery Slider",
+      "settings": {
+        "background_color": "#ffffff",
+        "heading": "",
+        "heading_size": 16,
+        "mobile_heading_size": 14,
+        "desktop_max_width": 2000,
+        "desktop_columns": 4,
+        "desktop_gap": 6,
+        "desktop_padding": 10,
+        "mobile_columns": "2",
+        "mobile_gap": 5,
+        "mobile_padding": 10,
+        "autoplay": true,
+        "autoplay_speed": 3,
+        "image_ratio": "1 / 1",
+        "caption_size": 10,
+        "mobile_caption_size": 10,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0
+      },
+      "disabled": true
+    },
+    "rich_text_X4Acen": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_QhCnWm": {
+          "type": "heading",
+          "settings": {
+            "heading": "Styles for all your expressions.",
+            "heading_size": "h1"
+          }
+        },
+        "button_7GGQdh": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop All",
+            "button_link": "/collections/women_fp_bags",
+            "button_style_secondary": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false,
+            "button_width": "200px",
+            "button_width_mobile": "200px",
+            "button_padding": "12px 24px 8px 24px",
+            "button_padding_mobile": "12px 24px 8px 24px",
+            "button_radius": "",
+            "button_radius_mobile": "",
+            "button_font_size": "",
+            "button_font_size_mobile": "",
+            "button_color": "",
+            "button_bg": "",
+            "button_bg_hover": "",
+            "button_color_hover": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_QhCnWm",
+        "button_7GGQdh"
+      ],
+      "custom_css": [],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "custom_class": "",
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "color-scheme-1",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52,
+        "text_color": ""
+      },
+      "disabled": true
+    },
+    "portrait_gallery_slider_Dcm4xy": {
+      "type": "portrait-gallery-slider",
+      "blocks": {
+        "image_3iGTKR": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Media_Asset_70329d9f-fcc2-4f5c-bdf9-32423189ddc6.png",
+            "title": "",
+            "link": "/products/soft-tabby-shoulder-bag-20-in-crystal-signature-jacquard-cfq99"
+          }
+        },
+        "image_eHkBd7": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Card.png",
+            "title": "",
+            "link": "/products/plaza-bag-with-crystal-signature-cft38"
+          }
+        },
+        "image_wmxqdr": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Card_1_e64ed462-15d4-4a28-bb0b-635fa165f720.png",
+            "title": "",
+            "link": "/products/essential-card-case-with-crystal-signature-cft04"
+          }
+        },
+        "image_9Y7xXk": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Card_2.png",
+            "title": "",
+            "link": "/products/crystal-signature-soft-tabby-shoulder-bag-26-cdz34"
+          }
+        }
+      },
+      "block_order": [
+        "image_3iGTKR",
+        "image_eHkBd7",
+        "image_wmxqdr",
+        "image_9Y7xXk"
+      ],
+      "name": "Portrait Gallery Slider",
+      "settings": {
+        "background_color": "#ffffff",
+        "heading": "",
+        "heading_size": 16,
+        "mobile_heading_size": 14,
+        "desktop_max_width": 2000,
+        "desktop_columns": 4,
+        "desktop_gap": 6,
+        "desktop_padding": 10,
+        "mobile_columns": "2",
+        "mobile_gap": 5,
+        "mobile_padding": 10,
+        "autoplay": true,
+        "autoplay_speed": 3,
+        "image_ratio": "3 / 4",
+        "caption_size": 10,
+        "mobile_caption_size": 10,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0
+      },
+      "disabled": true
+    },
+    "rich_text_j7CNqA": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_Fni7pp": {
+          "type": "heading",
+          "settings": {
+            "heading": "Our greatest Ramadan gifts have arrived.",
+            "heading_size": "h1"
+          }
+        },
+        "button_hg4txd": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop Gifts",
+            "button_link": "/collections/ramadan-specials",
+            "button_style_secondary": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false,
+            "button_width": "200px",
+            "button_width_mobile": "200px",
+            "button_padding": "12px 24px 8px 24px",
+            "button_padding_mobile": "12px 24px 8px 24px",
+            "button_radius": "",
+            "button_radius_mobile": "",
+            "button_font_size": "",
+            "button_font_size_mobile": "",
+            "button_color": "",
+            "button_bg": "",
+            "button_bg_hover": "",
+            "button_color_hover": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_Fni7pp",
+        "button_hg4txd"
+      ],
+      "custom_css": [],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "custom_class": "",
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "color-scheme-1",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52,
+        "text_color": ""
+      },
+      "disabled": true
+    },
+    "coach_services_Kkh9Ln": {
+      "type": "coach-services",
+      "blocks": {
+        "service_wVFpBb": {
+          "type": "service",
+          "settings": {
+            "icon": "shopify://shop_images/i6.png",
+            "title": "Let's text",
+            "description": "Be the first to hear when you sign-up to SMS messaging.",
+            "link_text": "Contact Us",
+            "link_text_two": "Learn More",
+            "link_url": "shopify://pages/contact-us",
+            "link_urltwo": ""
+          }
+        },
+        "service_tCJ6Aq": {
+          "type": "service",
+          "settings": {
+            "icon": "shopify://shop_images/New_Project_21.png",
+            "title": "Buy Now, Pay Later",
+            "description": "Pay in 4 interest-free installments with Tabby or Tamara.\n18+, T&Cs apply. Credit subject to approval.",
+            "link_text": "More About Tabby",
+            "link_text_two": "More About Tamara",
+            "link_url": "shopify://pages/tabby",
+            "link_urltwo": "shopify://pages/tamara"
+          }
+        },
+        "service_FmPWPU": {
+          "type": "service",
+          "settings": {
+            "icon": "shopify://shop_images/i8.png",
+            "title": "Expert Advice",
+            "description": "Questions? Ask away. We're happy to help.",
+            "link_text": "Contact Us",
+            "link_text_two": "Learn More",
+            "link_url": "shopify://pages/contact-us",
+            "link_urltwo": ""
+          }
+        },
+        "service_cfbbw7": {
+          "type": "service",
+          "settings": {
+            "icon": "shopify://shop_images/i9.png",
+            "title": "Free Shipping",
+            "description": "On orders over  SAR 500.",
+            "link_text": "About Shipping",
+            "link_text_two": "About Returns",
+            "link_url": "shopify://pages/shipping",
+            "link_urltwo": "shopify://pages/exchange-return-policy"
+          }
+        },
+        "service_mmMNae": {
+          "type": "service",
+          "disabled": true,
+          "settings": {
+            "icon": "shopify://shop_images/i1.png",
+            "title": "Warranty & Repairs",
+            "description": "We offer a one-year warranty on all products.",
+            "link_text": "Our Services",
+            "link_text_two": "Learn More",
+            "link_url": "",
+            "link_urltwo": ""
+          }
+        },
+        "service_a9wbMW": {
+          "type": "service",
+          "settings": {
+            "icon": "shopify://shop_images/i2.png",
+            "title": "Product Care",
+            "description": "Trust your bag to our care. It's free at Coach stores.",
+            "link_text": "Explore Coach Care",
+            "link_text_two": "Learn More",
+            "link_url": "shopify://pages/coach-care",
+            "link_urltwo": ""
+          }
+        },
+        "service_DjcrWX": {
+          "type": "service",
+          "settings": {
+            "icon": "shopify://shop_images/i3.png",
+            "title": "Phone Orders",
+            "description": "Give us a call to place your Coach order.",
+            "link_text": "Contact Us",
+            "link_text_two": "Learn More",
+            "link_url": "shopify://pages/contact-us",
+            "link_urltwo": ""
+          }
+        },
+        "service_e3F3hX": {
+          "type": "service",
+          "settings": {
+            "icon": "shopify://shop_images/i5.png",
+            "title": "WhatsApp",
+            "description": "Questions? Ask us via WhatsApp.",
+            "link_text": "Say Hello",
+            "link_text_two": "Learn More",
+            "link_url": "https://api.whatsapp.com/send/?phone=966501995607&text&app_absent=0",
+            "link_urltwo": ""
+          }
+        },
+        "service_6MmCXy": {
+          "type": "service",
+          "settings": {
+            "icon": "shopify://shop_images/icon-customize_1.webp",
+            "title": "Coach Create Customization",
+            "description": "Our craftsmen can embellish, rivet, or digitally print your designs.",
+            "link_text": "Explore",
+            "link_text_two": "Learn More",
+            "link_url": "shopify://pages/customize-bags",
+            "link_urltwo": ""
+          }
+        }
+      },
+      "block_order": [
+        "service_wVFpBb",
+        "service_tCJ6Aq",
+        "service_FmPWPU",
+        "service_cfbbw7",
+        "service_mmMNae",
+        "service_a9wbMW",
+        "service_DjcrWX",
+        "service_e3F3hX",
+        "service_6MmCXy"
+      ],
+      "custom_css": [],
+      "name": "Coach Services Accordion",
+      "settings": {
+        "title": "Coach at your service."
+      },
+      "disabled": true
+    },
+    "ks_hero": {
+      "type": "ks-hero",
+      "blocks": {
+        "slide1": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Desktop_Ramadan_Kareem.jpg",
+            "mobile_image": "shopify://shop_images/Mobile_Ramadan_Kareem.jpg",
+            "eyebrow": "New",
+            "heading": "The season, in color",
+            "button_label": "Shop new",
+            "button_link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "slide1"
+      ],
+      "settings": {}
+    },
+    "ks_split_text": {
+      "type": "ks-image-text",
+      "settings": {
+        "heading": "Day to evening",
+        "text": "<p>One carry, every hour.</p>",
+        "button_label": "Shop the edit",
+        "image": "shopify://shop_images/Desktop_Ramadan_Kareem.jpg",
+        "mobile_image": "shopify://shop_images/Mobile_Ramadan_Kareem.jpg"
+      }
+    },
+    "ks_split": {
+      "type": "ks-two-column",
+      "blocks": {
+        "a": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Desktop_Ramadan_Kareem.jpg",
+            "heading": "Handbags",
+            "button_label": "Shop now"
+          }
+        },
+        "b": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Mobile_Ramadan_Kareem.jpg",
+            "heading": "Wallets",
+            "button_label": "Shop now"
+          }
+        }
+      },
+      "block_order": [
+        "a",
+        "b"
+      ],
+      "settings": {
+        "heading": "The edit"
+      }
+    },
+    "ks_category": {
+      "type": "ks-category-tiles",
+      "blocks": {
+        "c1": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/Desktop_Ramadan_Kareem.jpg",
+            "label": "Bags"
+          }
+        },
+        "c2": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/Desktop_Ramadan_Kareem.jpg",
+            "label": "Wallets"
+          }
+        },
+        "c3": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/Desktop_Ramadan_Kareem.jpg",
+            "label": "Shoes"
+          }
+        },
+        "c4": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/Desktop_Ramadan_Kareem.jpg",
+            "label": "Jewelry"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {
+        "heading": "Shop by category"
+      }
+    },
+    "ks_featured": {
+      "type": "ks-featured-collection",
+      "settings": {
+        "heading": "Featured",
+        "layout": "carousel",
+        "products_to_show": 8
+      }
+    },
+    "ks_trending": {
+      "type": "ks-trending",
+      "settings": {
+        "heading": "Trending now",
+        "layout": "carousel",
+        "products_to_show": 8
+      }
+    },
+    "ks_best": {
+      "type": "ks-bestsellers",
+      "settings": {
+        "heading": "Best sellers",
+        "layout": "grid",
+        "products_to_show": 8
+      }
+    },
+    "ks_new": {
+      "type": "ks-new-arrivals",
+      "settings": {
+        "heading": "New arrivals",
+        "layout": "carousel",
+        "products_to_show": 8,
+        "new_days": 30
+      }
+    },
+    "ks_grid": {
+      "type": "ks-product-grid",
+      "settings": {
+        "heading": "Shop the look",
+        "layout": "grid",
+        "products_to_show": 8
+      }
+    },
+    "ks_full": {
+      "type": "ks-full-banner",
+      "settings": {
+        "image": "shopify://shop_images/Desktop_Ramadan_Kareem.jpg",
+        "mobile_image": "shopify://shop_images/Mobile_Ramadan_Kareem.jpg",
+        "heading": "Extra savings",
+        "button_label": "Shop sale"
+      }
+    },
+    "ks_video": {
+      "type": "optimized-video-banner",
+      "settings": {}
+    },
+    "ks_gifts": {
+      "type": "ks-gifts",
+      "settings": {
+        "heading": "Gifts",
+        "layout": "carousel",
+        "products_to_show": 8
+      }
+    },
+    "ks_services": {
+      "type": "ks-services",
+      "blocks": {
+        "s1": {
+          "type": "item",
+          "settings": {
+            "icon_name": "truck",
+            "label": "Complimentary shipping"
+          }
+        },
+        "s2": {
+          "type": "item",
+          "settings": {
+            "icon_name": "returns",
+            "label": "Easy returns"
+          }
+        },
+        "s3": {
+          "type": "item",
+          "settings": {
+            "icon_name": "gift",
+            "label": "Gift services"
+          }
+        },
+        "s4": {
+          "type": "item",
+          "settings": {
+            "icon_name": "store",
+            "label": "Find a store"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {}
+    },
+    "ks_news": {
+      "type": "ks-newsletter",
+      "settings": {
+        "heading": "Join the list",
+        "button_label": "Sign up"
+      }
+    },
+    "ks_social": {
+      "type": "ks-social",
+      "blocks": {
+        "p1": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Desktop_Ramadan_Kareem.jpg"
+          }
+        },
+        "p2": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Desktop_Ramadan_Kareem.jpg"
+          }
+        },
+        "p3": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Desktop_Ramadan_Kareem.jpg"
+          }
+        },
+        "p4": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Mobile_Ramadan_Kareem.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {
+        "heading": "Follow along"
+      }
+    }
+  },
+  "order": [
+    "ks_hero",
+    "ks_split_text",
+    "ks_split",
+    "ks_category",
+    "ks_featured",
+    "ks_trending",
+    "ks_best",
+    "ks_new",
+    "ks_grid",
+    "ks_full",
+    "ks_video",
+    "ks_gifts",
+    "ks_services",
+    "ks_news",
+    "ks_social",
+    "summer_sale_banner_QrxFYW",
+    "optimized_video_banner_RfT3Me",
+    "rich_text_NaBGNm",
+    "image_collage_grid_GFEMHY",
+    "rich_text_JBdP7K",
+    "portrait_gallery_slider_jkPy9q",
+    "rich_text_X4Acen",
+    "portrait_gallery_slider_Dcm4xy",
+    "rich_text_j7CNqA",
+    "coach_services_Kkh9Ln"
+  ]
+}

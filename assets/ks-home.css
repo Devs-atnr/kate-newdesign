@@ -258,8 +258,9 @@ html[dir="rtl"] .ks-split.is-reverse > * { direction: rtl; }
 .ks-products__grid.is-carousel { grid-auto-flow: column; grid-auto-columns: calc((100% - (var(--ks-gap) * (var(--ks-cols) - 1))) / var(--ks-cols)); grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 8px; }
 .ks-products__grid.is-carousel::-webkit-scrollbar { display: none; }
 .ks-products .ks-arrow { color: #111; background: #fff; border-radius: 50%; box-shadow: 0 2px 10px rgba(0,0,0,0.12); }
-.ks-card { background: var(--ks-card-bg, transparent); scroll-snap-align: start; text-align: center; }
+.ks-card { position: relative; background: var(--ks-card-bg, transparent); scroll-snap-align: start; text-align: center; }
 .ks-card__media { position: relative; display: block; background: #f6f6f6; aspect-ratio: var(--ks-card-ratio, 4 / 5); overflow: hidden; }
+.ks-card__wish { position: absolute; top: 8px; inset-inline-end: 8px; z-index: 2; width: 36px; height: 36px; border: 0; background: transparent; color: #111; cursor: pointer; }
 .ks-card__img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s ease; }
 .ks-card__img--hover { position: absolute; inset: 0; opacity: 0; }
 .ks-card__media:hover .ks-card__img--hover { opacity: 1; }

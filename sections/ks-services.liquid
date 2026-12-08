@@ -1,14 +1,22 @@
-<section class="ks-services" style="--ks-service-bg: {{ section.settings.bg }}; --ks-service-cols: {{ section.blocks.size }}; color: {{ section.settings.color }};" {{ section.shopify_attributes }}>
+<style>{% render 'ks-type', section: section %}</style>
+<section class="ks-section ks-services" style="--ks-service-bg: {{ section.settings.bg_color | default: section.settings.bg }}; --ks-service-cols: {{ section.blocks.size }}; color: {{ section.settings.color }};" {{ section.shopify_attributes }}>
   <div class="ks-services__row">
     {%- for block in section.blocks -%}
       {%- if block.settings.link != blank -%}
-        <a class="ks-services__item" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
+        <a class="ks-services__item" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>
       {%- else -%}
         <div class="ks-services__item" {{ block.shopify_attributes }}>
-          <div>
-            <strong style="display:block; text-decoration: underline; text-underline-offset: 4px;">{{ block.settings.label }}</strong>
-            {%- if block.settings.text != blank -%}<span style="display:block; text-decoration: none; letter-spacing: 0; text-transform: none; font-size: 12px; margin-top: 4px;">{{ block.settings.text }}</span>{%- endif -%}
-          </div>
+      {%- endif -%}
+        {%- if block.settings.icon != blank -%}
+          {{ block.settings.icon | image_url: width: 80 | image_tag: alt: '', loading: 'lazy' }}
+        {%- elsif block.settings.icon_name != blank and block.settings.icon_name != 'none' -%}
+          {% render 'ks-icon', icon: block.settings.icon_name %}
+        {%- endif -%}
+        <strong>{{ block.settings.label }}</strong>
+        {%- if block.settings.text != blank -%}<span>{{ block.settings.text }}</span>{%- endif -%}
+      {%- if block.settings.link != blank -%}
+        </a>
+      {%- else -%}
         </div>
       {%- endif -%}
     {%- endfor -%}
@@ -16,34 +24,49 @@
 </section>
 {% schema %}
 {
-  "name": "KS service blocks",
+  "name": "KS service benefits",
   "tag": "section",
   "class": "ks-home",
   "max_blocks": 6,
   "settings": [
-    { "type": "color", "id": "bg", "label": "Background", "default": "#6e1730" },
-    { "type": "color", "id": "color", "label": "Text", "default": "#ffffff" }
+    { "type": "color", "id": "bg", "label": "Background", "default": "#111111" },
+    { "type": "color", "id": "bg_color", "label": "Background override", "default": "#111111" },
+    { "type": "color", "id": "color", "label": "Text", "default": "#ffffff" },
+    { "type": "range", "id": "pad_top", "min": 0, "max": 80, "step": 4, "unit": "px", "label": "Padding top", "default": 0 },
+    { "type": "range", "id": "pad_bottom", "min": 0, "max": 80, "step": 4, "unit": "px", "label": "Padding bottom", "default": 0 },
+    { "type": "range", "id": "pad_top_m", "min": 0, "max": 40, "step": 4, "unit": "px", "label": "Padding top mobile", "default": 0 },
+    { "type": "range", "id": "pad_bottom_m", "min": 0, "max": 40, "step": 4, "unit": "px", "label": "Padding bottom mobile", "default": 0 },
+    { "type": "checkbox", "id": "show_desktop", "label": "Show on desktop", "default": true },
+    { "type": "checkbox", "id": "show_mobile", "label": "Show on mobile", "default": true }
   ],
   "blocks": [
     {
       "type": "item",
-      "name": "Service",
+      "name": "Benefit",
       "settings": [
-        { "type": "text", "id": "label", "label": "Label", "default": "Shop new arrivals" },
-        { "type": "text", "id": "text", "label": "Supporting text" },
+        { "type": "select", "id": "icon_name", "label": "Icon", "default": "truck", "options": [
+          { "value": "none", "label": "None" },
+          { "value": "truck", "label": "Shipping" },
+          { "value": "returns", "label": "Returns" },
+          { "value": "gift", "label": "Gift" },
+          { "value": "store", "label": "Store" },
+          { "value": "chat", "label": "Chat" }
+        ]},
+        { "type": "image_picker", "id": "icon", "label": "Custom icon" },
+        { "type": "text", "id": "label", "label": "Heading", "default": "Free shipping" },
+        { "type": "text", "id": "text", "label": "Description" },
         { "type": "url", "id": "link", "label": "Link" }
       ]
     }
   ],
   "presets": [
     {
-      "name": "KS service blocks",
+      "name": "KS service benefits",
       "blocks": [
-        { "type": "item", "settings": { "label": "Try it" } },
-        { "type": "item", "settings": { "label": "Shop new arrivals" } },
-        { "type": "item", "settings": { "label": "See details" } },
-        { "type": "item", "settings": { "label": "In-store pickup" } },
-        { "type": "item", "settings": { "label": "Contact us" } }
+        { "type": "item", "settings": { "icon_name": "truck", "label": "Free shipping", "text": "On qualifying orders" } },
+        { "type": "item", "settings": { "icon_name": "returns", "label": "Easy returns", "text": "Within the return window" } },
+        { "type": "item", "settings": { "icon_name": "gift", "label": "Gift services", "text": "Wrap and a note" } },
+        { "type": "item", "settings": { "icon_name": "store", "label": "Store pickup", "text": "Find a store" } }
       ]
     }
   ]

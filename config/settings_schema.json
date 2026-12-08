@@ -1673,8 +1673,45 @@
       { "type": "font_picker", "id": "ks_font_body", "label": "Body font", "default": "assistant_n4" },
       { "type": "font_picker", "id": "ks_font_button", "label": "Button font", "default": "assistant_n4" },
       { "type": "font_picker", "id": "ks_font_nav", "label": "Navigation font", "default": "assistant_n4" },
-      { "type": "text", "id": "ks_heading_font_asset", "label": "Uploaded heading font file", "info": "Asset filename, for example MyFont.woff2. Upload it in the theme assets, then enter the file name here." },
+      { "type": "font_picker", "id": "ks_font_product", "label": "Product title font", "default": "assistant_n4" },
+      { "type": "font_picker", "id": "ks_font_price", "label": "Product price font", "default": "assistant_n4" },
+      { "type": "text", "id": "ks_heading_font_asset", "label": "Uploaded heading font file", "info": "Asset filename in the theme assets, for example MyFont.woff2. Tajawal, Noto Kufi Arabic, and Reem Kufi are already available." },
       { "type": "text", "id": "ks_body_font_asset", "label": "Uploaded body font file", "info": "Asset filename, for example MyFont.woff2." },
+      { "type": "header", "content": "Desktop sizes" },
+      { "type": "range", "id": "ks_heading_size", "min": 24, "max": 72, "step": 1, "unit": "px", "label": "Heading size", "default": 42 },
+      { "type": "range", "id": "ks_body_size", "min": 12, "max": 22, "step": 1, "unit": "px", "label": "Body size", "default": 15 },
+      { "type": "range", "id": "ks_nav_size", "min": 10, "max": 18, "step": 1, "unit": "px", "label": "Navigation size", "default": 12 },
+      { "type": "range", "id": "ks_button_size", "min": 10, "max": 18, "step": 1, "unit": "px", "label": "Button size", "default": 12 },
+      { "type": "range", "id": "ks_product_size", "min": 12, "max": 22, "step": 1, "unit": "px", "label": "Product title size", "default": 14 },
+      { "type": "range", "id": "ks_price_size", "min": 12, "max": 22, "step": 1, "unit": "px", "label": "Product price size", "default": 14 },
+      { "type": "header", "content": "Mobile sizes" },
+      { "type": "range", "id": "ks_heading_size_mobile", "min": 20, "max": 48, "step": 1, "unit": "px", "label": "Heading size", "default": 30 },
+      { "type": "range", "id": "ks_body_size_mobile", "min": 12, "max": 20, "step": 1, "unit": "px", "label": "Body size", "default": 14 },
+      { "type": "range", "id": "ks_nav_size_mobile", "min": 11, "max": 18, "step": 1, "unit": "px", "label": "Navigation size", "default": 13 },
+      { "type": "range", "id": "ks_button_size_mobile", "min": 11, "max": 18, "step": 1, "unit": "px", "label": "Button size", "default": 12 },
+      { "type": "range", "id": "ks_product_size_mobile", "min": 12, "max": 20, "step": 1, "unit": "px", "label": "Product title size", "default": 13 },
+      { "type": "range", "id": "ks_price_size_mobile", "min": 12, "max": 20, "step": 1, "unit": "px", "label": "Product price size", "default": 13 },
+      { "type": "header", "content": "Weight, line height, spacing" },
+      { "type": "select", "id": "ks_heading_weight", "label": "Heading weight", "default": "400", "options": [
+        { "value": "300", "label": "Light" }, { "value": "400", "label": "Regular" }, { "value": "500", "label": "Medium" }, { "value": "700", "label": "Bold" }
+      ]},
+      { "type": "select", "id": "ks_body_weight", "label": "Body weight", "default": "400", "options": [
+        { "value": "300", "label": "Light" }, { "value": "400", "label": "Regular" }, { "value": "500", "label": "Medium" }, { "value": "700", "label": "Bold" }
+      ]},
+      { "type": "select", "id": "ks_button_weight", "label": "Button weight", "default": "500", "options": [
+        { "value": "400", "label": "Regular" }, { "value": "500", "label": "Medium" }, { "value": "700", "label": "Bold" }
+      ]},
+      { "type": "select", "id": "ks_product_weight", "label": "Product title weight", "default": "400", "options": [
+        { "value": "400", "label": "Regular" }, { "value": "500", "label": "Medium" }, { "value": "700", "label": "Bold" }
+      ]},
+      { "type": "select", "id": "ks_heading_line", "label": "Heading line height", "default": "1.15", "options": [
+        { "value": "1", "label": "1" }, { "value": "1.15", "label": "1.15" }, { "value": "1.3", "label": "1.3" }, { "value": "1.5", "label": "1.5" }
+      ]},
+      { "type": "select", "id": "ks_body_line", "label": "Body line height", "default": "1.5", "options": [
+        { "value": "1.3", "label": "1.3" }, { "value": "1.5", "label": "1.5" }, { "value": "1.7", "label": "1.7" }
+      ]},
+      { "type": "range", "id": "ks_heading_spacing", "min": 0, "max": 8, "step": 1, "unit": "px", "label": "Heading letter spacing", "default": 0 },
+      { "type": "range", "id": "ks_nav_spacing", "min": 0, "max": 6, "step": 1, "unit": "px", "label": "Navigation letter spacing", "default": 2 },
       { "type": "header", "content": "Colors" },
       { "type": "color", "id": "ks_color_text", "label": "Text", "default": "#1a1a1a" },
       { "type": "color", "id": "ks_color_background", "label": "Background", "default": "#ffffff" },

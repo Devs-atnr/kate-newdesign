@@ -1,45 +1,107 @@
-<footer class="ks-footer" style="background: {{ section.settings.bg }}; color: {{ section.settings.color }};" {{ section.shopify_attributes }}>
+<style>
+  #shopify-section-{{ section.id }} {
+    background: {{ section.settings.bg }};
+    color: {{ section.settings.color }};
+    --ks-footer-heading: {{ section.settings.heading_size }}px;
+    --ks-footer-link: {{ section.settings.link_size }}px;
+    --ks-footer-pad: {{ section.settings.pad_top }}px;
+    --ks-footer-pad-b: {{ section.settings.pad_bottom }}px;
+  }
+  @media (max-width: 749px) {
+    #shopify-section-{{ section.id }} {
+      --ks-footer-heading: {{ section.settings.heading_size_m }}px;
+      --ks-footer-link: {{ section.settings.link_size_m }}px;
+      --ks-footer-pad: {{ section.settings.pad_top_m }}px;
+      --ks-footer-pad-b: {{ section.settings.pad_bottom_m }}px;
+    }
+  }
+  {%- if section.settings.show_desktop == false -%}
+    @media (min-width: 990px) { #shopify-section-{{ section.id }} { display: none !important; } }
+  {%- endif -%}
+  {%- if section.settings.show_mobile == false -%}
+    @media (max-width: 989px) { #shopify-section-{{ section.id }} { display: none !important; } }
+  {%- endif -%}
+</style>
+<footer class="ks-footer" style="--ks-link: {{ section.settings.link_color }}; --ks-heading: {{ section.settings.heading_color }};">
   <div class="ks-wrap">
     <div class="ks-footer__grid">
       {%- for block in section.blocks -%}
-        <div class="ks-footer__col" {{ block.shopify_attributes }}>
-          {%- if block.settings.heading != blank -%}<h3>{{ block.settings.heading }}</h3>{%- endif -%}
-          {%- if block.type == 'menu' and block.settings.menu != blank -%}
-            {%- for link in block.settings.menu.links -%}
-              <a href="{{ link.url }}">{{ link.title }}</a>
-            {%- endfor -%}
-          {%- endif -%}
-          {%- if block.settings.link_1_label != blank -%}<a href="{{ block.settings.link_1_url }}">{{ block.settings.link_1_label }}</a>{%- endif -%}
-          {%- if block.settings.link_2_label != blank -%}<a href="{{ block.settings.link_2_url }}">{{ block.settings.link_2_label }}</a>{%- endif -%}
-          {%- if block.settings.link_3_label != blank -%}<a href="{{ block.settings.link_3_url }}">{{ block.settings.link_3_label }}</a>{%- endif -%}
-          {%- if block.settings.link_4_label != blank -%}<a href="{{ block.settings.link_4_url }}">{{ block.settings.link_4_label }}</a>{%- endif -%}
-          {%- if block.settings.link_5_label != blank -%}<a href="{{ block.settings.link_5_url }}">{{ block.settings.link_5_label }}</a>{%- endif -%}
-          {%- if block.settings.link_6_label != blank -%}<a href="{{ block.settings.link_6_url }}">{{ block.settings.link_6_label }}</a>{%- endif -%}
-        </div>
+        {%- if block.type == 'column' -%}
+          <details class="ks-footer__col" {{ block.shopify_attributes }} {% if section.settings.open_first and forloop.first %}open{% endif %}>
+            <summary>
+              <span>{{ block.settings.heading }}</span>
+              {% render 'ks-icon', icon: 'chevron' %}
+            </summary>
+            <div class="ks-footer__links">
+              {%- if block.settings.menu != blank -%}
+                {%- for link in block.settings.menu.links -%}
+                  <a href="{{ link.url }}">{{ link.title }}</a>
+                {%- endfor -%}
+              {%- endif -%}
+              {%- for i in (1..8) -%}
+                {%- assign label_id = 'link_' | append: i | append: '_label' -%}
+                {%- assign url_id = 'link_' | append: i | append: '_url' -%}
+                {%- if block.settings[label_id] != blank -%}
+                  <a href="{{ block.settings[url_id] | default: routes.root_url }}">{{ block.settings[label_id] }}</a>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </details>
+        {%- endif -%}
       {%- endfor -%}
+
       {%- if section.settings.show_signup -%}
-        <div class="ks-footer__col">
-          {% form 'customer' %}
+        <div class="ks-footer__signup">
+          {%- if section.settings.newsletter_heading != blank -%}
+            <h2>{{ section.settings.newsletter_heading }}</h2>
+          {%- endif -%}
+          {%- if section.settings.newsletter_text != blank -%}
+            <p>{{ section.settings.newsletter_text }}</p>
+          {%- endif -%}
+          {% form 'customer', class: 'ks-news__form' %}
             <input type="hidden" name="contact[tags]" value="newsletter">
             <label class="visually-hidden" for="KSFooterMail-{{ section.id }}">Email</label>
-            <div class="ks-news__form" style="margin:0">
-              <input id="KSFooterMail-{{ section.id }}" type="email" name="contact[email]" required placeholder="{{ section.settings.placeholder }}">
-              <button class="ks-btn" type="submit">{{ section.settings.button_label }}</button>
-            </div>
+            <input id="KSFooterMail-{{ section.id }}" type="email" name="contact[email]" required autocomplete="email" placeholder="{{ section.settings.placeholder }}">
+            <button class="ks-btn" type="submit">{{ section.settings.button_label }}</button>
+            {%- if form.posted_successfully? -%}<p class="ks-news__note">{{ section.settings.success }}</p>{%- endif -%}
+            {%- if form.errors -%}<div class="ks-news__note">{{ form.errors | default_errors }}</div>{%- endif -%}
           {% endform %}
           {%- if section.settings.note != blank -%}<p class="ks-news__note">{{ section.settings.note }}</p>{%- endif -%}
           <div class="ks-footer__social">
-            {%- if section.settings.instagram != blank -%}<a href="{{ section.settings.instagram }}" aria-label="Instagram">IG</a>{%- endif -%}
-            {%- if section.settings.facebook != blank -%}<a href="{{ section.settings.facebook }}" aria-label="Facebook">FB</a>{%- endif -%}
-            {%- if section.settings.pinterest != blank -%}<a href="{{ section.settings.pinterest }}" aria-label="Pinterest">PI</a>{%- endif -%}
-            {%- if section.settings.youtube != blank -%}<a href="{{ section.settings.youtube }}" aria-label="YouTube">YT</a>{%- endif -%}
-            {%- if section.settings.tiktok != blank -%}<a href="{{ section.settings.tiktok }}" aria-label="TikTok">TT</a>{%- endif -%}
+            {%- liquid
+              assign ig = section.settings.instagram | default: settings.social_instagram_link
+              assign fb = section.settings.facebook | default: settings.social_facebook_link
+              assign pi = section.settings.pinterest | default: settings.social_pinterest_link
+              assign yt = section.settings.youtube | default: settings.social_youtube_link
+              assign tt = section.settings.tiktok | default: settings.social_tiktok_link
+              assign tw = section.settings.twitter | default: settings.social_twitter_link
+            -%}
+            {%- if ig != blank -%}<a href="{{ ig }}" aria-label="Instagram">{% render 'ks-icon', icon: 'instagram' %}</a>{%- endif -%}
+            {%- if fb != blank -%}<a href="{{ fb }}" aria-label="Facebook">{% render 'ks-icon', icon: 'facebook' %}</a>{%- endif -%}
+            {%- if pi != blank -%}<a href="{{ pi }}" aria-label="Pinterest">{% render 'ks-icon', icon: 'pinterest' %}</a>{%- endif -%}
+            {%- if yt != blank -%}<a href="{{ yt }}" aria-label="YouTube">{% render 'ks-icon', icon: 'youtube' %}</a>{%- endif -%}
+            {%- if tt != blank -%}<a href="{{ tt }}" aria-label="TikTok">{% render 'ks-icon', icon: 'tiktok' %}</a>{%- endif -%}
+            {%- if tw != blank -%}<a href="{{ tw }}" aria-label="X">{% render 'ks-icon', icon: 'x' %}</a>{%- endif -%}
           </div>
         </div>
       {%- endif -%}
     </div>
+
     <div class="ks-footer__base">
-      <p>{{ section.settings.copyright | default: shop.name }} © {{ 'now' | date: '%Y' }}</p>
+      <p>
+        {%- if section.settings.copyright != blank -%}
+          {{ section.settings.copyright }}
+        {%- else -%}
+          © {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.
+        {%- endif -%}
+      </p>
+      <nav class="ks-footer__legal" aria-label="Policies">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'legal' and block.settings.label != blank -%}
+            <a href="{{ block.settings.link | default: routes.root_url }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      </nav>
       {%- if section.settings.show_payments -%}
         <ul class="ks-pay">
           {%- for type in shop.enabled_payment_types -%}
@@ -50,46 +112,80 @@
     </div>
   </div>
 </footer>
+
 {% schema %}
 {
   "name": "KS footer",
   "tag": "section",
-  "class": "ks-home",
-  "max_blocks": 4,
+  "class": "ks-home ks-footer-section",
+  "enabled_on": { "groups": ["footer"] },
+  "max_blocks": 16,
   "settings": [
+    { "type": "checkbox", "id": "show_desktop", "label": "Show on desktop", "default": true },
+    { "type": "checkbox", "id": "show_mobile", "label": "Show on mobile", "default": true },
     { "type": "color", "id": "bg", "label": "Background", "default": "#ffffff" },
     { "type": "color", "id": "color", "label": "Text", "default": "#1a1a1a" },
+    { "type": "color", "id": "heading_color", "label": "Heading color", "default": "#111111" },
+    { "type": "color", "id": "link_color", "label": "Link color", "default": "#444444" },
+    { "type": "range", "id": "heading_size", "min": 11, "max": 22, "step": 1, "unit": "px", "label": "Heading size desktop", "default": 12 },
+    { "type": "range", "id": "heading_size_m", "min": 12, "max": 22, "step": 1, "unit": "px", "label": "Heading size mobile", "default": 14 },
+    { "type": "range", "id": "link_size", "min": 12, "max": 18, "step": 1, "unit": "px", "label": "Link size desktop", "default": 13 },
+    { "type": "range", "id": "link_size_m", "min": 13, "max": 18, "step": 1, "unit": "px", "label": "Link size mobile", "default": 15 },
+    { "type": "range", "id": "pad_top", "min": 16, "max": 120, "step": 4, "unit": "px", "label": "Padding top", "default": 48 },
+    { "type": "range", "id": "pad_bottom", "min": 12, "max": 80, "step": 4, "unit": "px", "label": "Padding bottom", "default": 24 },
+    { "type": "range", "id": "pad_top_m", "min": 8, "max": 80, "step": 4, "unit": "px", "label": "Padding top mobile", "default": 12 },
+    { "type": "range", "id": "pad_bottom_m", "min": 12, "max": 80, "step": 4, "unit": "px", "label": "Padding bottom mobile", "default": 24 },
+    { "type": "checkbox", "id": "open_first", "label": "Open the first column on mobile", "default": false },
+    { "type": "header", "content": "Newsletter" },
     { "type": "checkbox", "id": "show_signup", "label": "Show email signup", "default": true },
+    { "type": "text", "id": "newsletter_heading", "label": "Heading", "default": "Enjoy 15% off your first order" },
+    { "type": "textarea", "id": "newsletter_text", "label": "Description", "default": "Sign up for first looks, new color, and stories from the house." },
     { "type": "text", "id": "placeholder", "label": "Email placeholder", "default": "Enter Email" },
     { "type": "text", "id": "button_label", "label": "Button", "default": "Sign up" },
+    { "type": "text", "id": "success", "label": "Success message", "default": "Thanks for signing up." },
     { "type": "textarea", "id": "note", "label": "Consent note", "default": "You are signing up to receive email. You can withdraw your consent at any time." },
-    { "type": "text", "id": "copyright", "label": "Copyright name" },
-    { "type": "checkbox", "id": "show_payments", "label": "Show payment icons", "default": true },
-    { "type": "url", "id": "instagram", "label": "Instagram" },
-    { "type": "url", "id": "facebook", "label": "Facebook" },
-    { "type": "url", "id": "pinterest", "label": "Pinterest" },
-    { "type": "url", "id": "youtube", "label": "YouTube" },
-    { "type": "url", "id": "tiktok", "label": "TikTok" }
+    { "type": "header", "content": "Social" },
+    { "type": "text", "id": "instagram", "label": "Instagram URL", "info": "Leave blank to use the theme social setting." },
+    { "type": "text", "id": "facebook", "label": "Facebook URL" },
+    { "type": "text", "id": "pinterest", "label": "Pinterest URL" },
+    { "type": "text", "id": "youtube", "label": "YouTube URL" },
+    { "type": "text", "id": "tiktok", "label": "TikTok URL" },
+    { "type": "text", "id": "twitter", "label": "X URL" },
+    { "type": "header", "content": "Legal" },
+    { "type": "text", "id": "copyright", "label": "Copyright text" },
+    { "type": "checkbox", "id": "show_payments", "label": "Show payment icons", "default": true }
   ],
   "blocks": [
     {
-      "type": "menu",
+      "type": "column",
       "name": "Link column",
       "settings": [
         { "type": "text", "id": "heading", "label": "Heading", "default": "Customer care" },
         { "type": "link_list", "id": "menu", "label": "Menu" },
         { "type": "text", "id": "link_1_label", "label": "Link 1", "default": "Contact us" },
         { "type": "url", "id": "link_1_url", "label": "Link 1 URL" },
-        { "type": "text", "id": "link_2_label", "label": "Link 2", "default": "Shipping and delivery" },
+        { "type": "text", "id": "link_2_label", "label": "Link 2" },
         { "type": "url", "id": "link_2_url", "label": "Link 2 URL" },
-        { "type": "text", "id": "link_3_label", "label": "Link 3", "default": "Returns and exchanges" },
+        { "type": "text", "id": "link_3_label", "label": "Link 3" },
         { "type": "url", "id": "link_3_url", "label": "Link 3 URL" },
-        { "type": "text", "id": "link_4_label", "label": "Link 4", "default": "Order status" },
+        { "type": "text", "id": "link_4_label", "label": "Link 4" },
         { "type": "url", "id": "link_4_url", "label": "Link 4 URL" },
         { "type": "text", "id": "link_5_label", "label": "Link 5" },
         { "type": "url", "id": "link_5_url", "label": "Link 5 URL" },
         { "type": "text", "id": "link_6_label", "label": "Link 6" },
-        { "type": "url", "id": "link_6_url", "label": "Link 6 URL" }
+        { "type": "url", "id": "link_6_url", "label": "Link 6 URL" },
+        { "type": "text", "id": "link_7_label", "label": "Link 7" },
+        { "type": "url", "id": "link_7_url", "label": "Link 7 URL" },
+        { "type": "text", "id": "link_8_label", "label": "Link 8" },
+        { "type": "url", "id": "link_8_url", "label": "Link 8 URL" }
+      ]
+    },
+    {
+      "type": "legal",
+      "name": "Legal link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Privacy policy" },
+        { "type": "url", "id": "link", "label": "Link" }
       ]
     }
   ],
@@ -97,10 +193,13 @@
     {
       "name": "KS footer",
       "blocks": [
-        { "type": "menu", "settings": { "heading": "My account", "link_1_label": "Sign in", "link_2_label": "Create account", "link_3_label": "Order status" } },
-        { "type": "menu", "settings": { "heading": "Customer care", "link_1_label": "Contact us", "link_2_label": "Shipping and delivery", "link_3_label": "Returns and exchanges" } },
-        { "type": "menu", "settings": { "heading": "Services", "link_1_label": "Store locator", "link_2_label": "Pick up in store", "link_3_label": "Gift services" } },
-        { "type": "menu", "settings": { "heading": "About us", "link_1_label": "Who we are", "link_2_label": "Careers", "link_3_label": "Social impact" } }
+        { "type": "column", "settings": { "heading": "My account", "link_1_label": "Sign in", "link_2_label": "Create account", "link_3_label": "Order status" } },
+        { "type": "column", "settings": { "heading": "Customer care", "link_1_label": "Contact us", "link_2_label": "Shipping and delivery", "link_3_label": "Returns and exchanges" } },
+        { "type": "column", "settings": { "heading": "Services", "link_1_label": "Store locator", "link_2_label": "Pick up in store", "link_3_label": "Gift services" } },
+        { "type": "column", "settings": { "heading": "About us", "link_1_label": "Who we are", "link_2_label": "Careers", "link_3_label": "Social impact" } },
+        { "type": "legal", "settings": { "label": "Privacy policy" } },
+        { "type": "legal", "settings": { "label": "Terms of use" } },
+        { "type": "legal", "settings": { "label": "Accessibility" } }
       ]
     }
   ]

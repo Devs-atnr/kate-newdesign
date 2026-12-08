@@ -1,212 +1,5 @@
 {
   "sections": {
-    "announcement": {
-      "type": "ks-announcement",
-      "blocks": {
-        "msg1": {
-          "type": "message",
-          "settings": {
-            "message": "Enjoy 15% off your first order when you sign up"
-          }
-        },
-        "msg2": {
-          "type": "message",
-          "settings": {
-            "message": "Order in time for holiday delivery"
-          }
-        },
-        "msg3": {
-          "type": "message",
-          "settings": {
-            "message": "Extra savings on sale styles for a limited time"
-          }
-        }
-      },
-      "block_order": [
-        "msg1",
-        "msg2",
-        "msg3"
-      ],
-      "settings": {}
-    },
-    "header": {
-      "type": "ks-header",
-      "settings": {}
-    },
-    "nav": {
-      "type": "ks-desktop-nav",
-      "blocks": {
-        "n1": {
-          "type": "link",
-          "settings": {
-            "label": "New"
-          }
-        },
-        "n2": {
-          "type": "link",
-          "settings": {
-            "label": "Bags"
-          }
-        },
-        "n3": {
-          "type": "link",
-          "settings": {
-            "label": "Wallets"
-          }
-        },
-        "n4": {
-          "type": "link",
-          "settings": {
-            "label": "Jewelry"
-          }
-        },
-        "n5": {
-          "type": "link",
-          "settings": {
-            "label": "Shoes"
-          }
-        },
-        "n6": {
-          "type": "link",
-          "settings": {
-            "label": "Clothing"
-          }
-        },
-        "n7": {
-          "type": "link",
-          "settings": {
-            "label": "Accessories"
-          }
-        },
-        "n8": {
-          "type": "link",
-          "settings": {
-            "label": "Gifts"
-          }
-        },
-        "n9": {
-          "type": "link",
-          "settings": {
-            "label": "Sale",
-            "highlight": true
-          }
-        }
-      },
-      "block_order": [
-        "n1",
-        "n2",
-        "n3",
-        "n4",
-        "n5",
-        "n6",
-        "n7",
-        "n8",
-        "n9"
-      ],
-      "settings": {}
-    },
-    "mega": {
-      "type": "ks-mega-menu",
-      "blocks": {
-        "bags": {
-          "type": "panel",
-          "settings": {
-            "parent": "Bags",
-            "heading": "Shop bags",
-            "link_1_label": "Shop all",
-            "link_2_label": "Crossbody",
-            "link_3_label": "Shoulder bags",
-            "link_4_label": "Totes"
-          }
-        },
-        "gifts": {
-          "type": "panel",
-          "settings": {
-            "parent": "Gifts",
-            "heading": "Shop gifts",
-            "link_1_label": "Shop all gifts",
-            "link_2_label": "Under $100",
-            "link_3_label": "Stocking stuffers"
-          }
-        }
-      },
-      "block_order": [
-        "bags",
-        "gifts"
-      ],
-      "settings": {}
-    },
-    "mobile": {
-      "type": "ks-mobile-nav",
-      "blocks": {
-        "m1": {
-          "type": "link",
-          "settings": {
-            "label": "New"
-          }
-        },
-        "m2": {
-          "type": "link",
-          "settings": {
-            "label": "Bags"
-          }
-        },
-        "m3": {
-          "type": "link",
-          "settings": {
-            "label": "Wallets"
-          }
-        },
-        "m4": {
-          "type": "link",
-          "settings": {
-            "label": "Jewelry"
-          }
-        },
-        "m5": {
-          "type": "link",
-          "settings": {
-            "label": "Shoes"
-          }
-        },
-        "m6": {
-          "type": "link",
-          "settings": {
-            "label": "Clothing"
-          }
-        },
-        "m7": {
-          "type": "link",
-          "settings": {
-            "label": "Accessories"
-          }
-        },
-        "m8": {
-          "type": "link",
-          "settings": {
-            "label": "Gifts"
-          }
-        },
-        "m9": {
-          "type": "link",
-          "settings": {
-            "label": "Sale"
-          }
-        }
-      },
-      "block_order": [
-        "m1",
-        "m2",
-        "m3",
-        "m4",
-        "m5",
-        "m6",
-        "m7",
-        "m8",
-        "m9"
-      ],
-      "settings": {}
-    },
     "summer_sale_banner_QrxFYW": {
       "type": "summer-sale-banner",
       "name": "Summer Sale Banner",
@@ -253,7 +46,8 @@
         "mobile_cta_text_color": "#000000",
         "cta_text_size": 13,
         "mobile_cta_text_size": 12
-      }
+      },
+      "disabled": true
     },
     "optimized_video_banner_RfT3Me": {
       "type": "optimized-video-banner",
@@ -294,7 +88,8 @@
         "show_native_controls": false,
         "banner_link": "",
         "banner_link_label": ""
-      }
+      },
+      "disabled": true
     },
     "rich_text_NaBGNm": {
       "type": "rich-text",
@@ -353,7 +148,8 @@
         "padding_top": 40,
         "padding_bottom": 52,
         "text_color": ""
-      }
+      },
+      "disabled": true
     },
     "image_collage_grid_GFEMHY": {
       "type": "image-collage-grid",
@@ -401,7 +197,8 @@
         "padding_top_mobile": 0,
         "padding_bottom_mobile": 0,
         "custom_class": ""
-      }
+      },
+      "disabled": true
     },
     "rich_text_JBdP7K": {
       "type": "rich-text",
@@ -452,7 +249,8 @@
         "padding_top": 40,
         "padding_bottom": 52,
         "text_color": ""
-      }
+      },
+      "disabled": true
     },
     "portrait_gallery_slider_jkPy9q": {
       "type": "portrait-gallery-slider",
@@ -518,7 +316,8 @@
         "padding_bottom": 0,
         "mobile_padding_top": 0,
         "mobile_padding_bottom": 0
-      }
+      },
+      "disabled": true
     },
     "rich_text_X4Acen": {
       "type": "rich-text",
@@ -569,7 +368,8 @@
         "padding_top": 40,
         "padding_bottom": 52,
         "text_color": ""
-      }
+      },
+      "disabled": true
     },
     "portrait_gallery_slider_Dcm4xy": {
       "type": "portrait-gallery-slider",
@@ -635,7 +435,8 @@
         "padding_bottom": 0,
         "mobile_padding_top": 0,
         "mobile_padding_bottom": 0
-      }
+      },
+      "disabled": true
     },
     "rich_text_j7CNqA": {
       "type": "rich-text",
@@ -686,7 +487,8 @@
         "padding_top": 40,
         "padding_bottom": 52,
         "text_color": ""
-      }
+      },
+      "disabled": true
     },
     "coach_services_Kkh9Ln": {
       "type": "coach-services",
@@ -816,67 +618,430 @@
       "name": "Coach Services Accordion",
       "settings": {
         "title": "Coach at your service."
-      }
+      },
+      "disabled": true
     },
     "newsletter": {
       "type": "ks-newsletter",
       "settings": {}
     },
-    "footer": {
-      "type": "ks-footer",
+    "ks_hero": {
+      "type": "ks-hero",
+      "settings": {},
       "blocks": {
-        "f1": {
-          "type": "menu",
+        "b1": {
+          "type": "slide",
           "settings": {
-            "heading": "My account",
-            "link_1_label": "Sign in",
-            "link_2_label": "Create account",
-            "link_3_label": "Order status"
+            "eyebrow": "New",
+            "heading": "Color, in every carry",
+            "text": "A new season of bags, shoes, and ready-to-give color.",
+            "button_label": "Shop new",
+            "position": "center",
+            "image": "shopify://shop_images/Desktop_Ramadan_Kareem.jpg",
+            "mobile_image": "shopify://shop_images/Mobile_Ramadan_Kareem.jpg"
           }
         },
-        "f2": {
-          "type": "menu",
+        "b2": {
+          "type": "slide",
           "settings": {
-            "heading": "Customer care",
-            "link_1_label": "Contact us",
-            "link_2_label": "Shipping and delivery",
-            "link_3_label": "Returns and exchanges"
-          }
-        },
-        "f3": {
-          "type": "menu",
-          "settings": {
-            "heading": "Services",
-            "link_1_label": "Store locator",
-            "link_2_label": "Pick up in store",
-            "link_3_label": "Gift services"
-          }
-        },
-        "f4": {
-          "type": "menu",
-          "settings": {
-            "heading": "About us",
-            "link_1_label": "Who we are",
-            "link_2_label": "Careers",
-            "link_3_label": "Social impact"
+            "eyebrow": "Gifts",
+            "heading": "The gift edit",
+            "text": "Little luxuries, ready to wrap.",
+            "button_label": "Shop gifts",
+            "position": "bottom",
+            "image": "shopify://shop_images/Rectangle_1134258145_ba71bc36-5563-48fe-852b-b2a028caeb62.jpg",
+            "mobile_image": "shopify://shop_images/Rectangle_1134258146_d5f775de-1ff7-42c8-b82a-1988627734bc.jpg"
           }
         }
       },
       "block_order": [
-        "f1",
-        "f2",
-        "f3",
-        "f4"
-      ],
-      "settings": {}
+        "b1",
+        "b2"
+      ]
+    },
+    "ks_banners": {
+      "type": "ks-promo-grid",
+      "settings": {
+        "columns": 2,
+        "full_width": true
+      },
+      "blocks": {
+        "b1": {
+          "type": "card",
+          "settings": {
+            "heading": "For festive plans",
+            "button_label": "Shop handbags",
+            "image": "shopify://shop_images/Rectangle_1134258145_ba71bc36-5563-48fe-852b-b2a028caeb62.jpg"
+          }
+        },
+        "b2": {
+          "type": "card",
+          "settings": {
+            "heading": "Unwrap delight",
+            "button_label": "Shop gifts",
+            "image": "shopify://shop_images/Rectangle_1134258146_d5f775de-1ff7-42c8-b82a-1988627734bc.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2"
+      ]
+    },
+    "ks_featured": {
+      "type": "ks-featured-collection",
+      "settings": {
+        "heading": "The edit",
+        "layout": "grid",
+        "products_to_show": 8,
+        "button_label": "Shop all"
+      }
+    },
+    "ks_trending": {
+      "type": "ks-trending",
+      "settings": {
+        "heading": "Trending now",
+        "layout": "carousel",
+        "products_to_show": 8
+      }
+    },
+    "ks_new": {
+      "type": "ks-new-arrivals",
+      "settings": {
+        "heading": "New arrivals",
+        "layout": "grid",
+        "products_to_show": 8,
+        "button_label": "Shop new"
+      }
+    },
+    "ks_carousel": {
+      "type": "ks-product-carousel",
+      "settings": {
+        "heading": "Just in",
+        "layout": "carousel",
+        "products_to_show": 10
+      }
+    },
+    "ks_split": {
+      "type": "ks-image-text",
+      "settings": {
+        "heading": "For festive plans",
+        "text": "<p>Day to evening, in one carry.</p>",
+        "button_label": "Shop the story",
+        "image": "shopify://shop_images/Rectangle_1134258146_d5f775de-1ff7-42c8-b82a-1988627734bc.jpg"
+      }
+    },
+    "ks_two": {
+      "type": "ks-two-column",
+      "settings": {
+        "columns": 2,
+        "full_width": true
+      },
+      "blocks": {
+        "b1": {
+          "type": "card",
+          "settings": {
+            "heading": "Handbags",
+            "button_label": "Shop handbags",
+            "image": "shopify://shop_images/cfq99_b4ms_a0.jpg"
+          }
+        },
+        "b2": {
+          "type": "card",
+          "settings": {
+            "heading": "Wallets",
+            "button_label": "Shop wallets",
+            "image": "shopify://shop_images/cft38_b4zkx_a0.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2"
+      ]
+    },
+    "ks_three": {
+      "type": "ks-three-column",
+      "settings": {
+        "columns": 3,
+        "full_width": true
+      },
+      "blocks": {
+        "b1": {
+          "type": "card",
+          "settings": {
+            "heading": "Shoes",
+            "button_label": "Shop shoes",
+            "image": "shopify://shop_images/cft04_b4ced_a0.jpg"
+          }
+        },
+        "b2": {
+          "type": "card",
+          "settings": {
+            "heading": "Jewelry",
+            "button_label": "Shop jewelry",
+            "image": "shopify://shop_images/cdz34_b4ms_a0.jpg"
+          }
+        },
+        "b3": {
+          "type": "card",
+          "settings": {
+            "heading": "Accessories",
+            "button_label": "Shop accessories",
+            "image": "shopify://shop_images/Media_Asset_70329d9f-fcc2-4f5c-bdf9-32423189ddc6.png"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "ks_category": {
+      "type": "ks-category-tiles",
+      "settings": {
+        "heading": "Shop by category",
+        "layout": "grid",
+        "columns": 4
+      },
+      "blocks": {
+        "b1": {
+          "type": "tile",
+          "settings": {
+            "label": "Shop handbags",
+            "image": "shopify://shop_images/cfq99_b4ms_a0.jpg"
+          }
+        },
+        "b2": {
+          "type": "tile",
+          "settings": {
+            "label": "Shop wallets",
+            "image": "shopify://shop_images/cft38_b4zkx_a0.jpg"
+          }
+        },
+        "b3": {
+          "type": "tile",
+          "settings": {
+            "label": "Shop shoes",
+            "image": "shopify://shop_images/cft04_b4ced_a0.jpg"
+          }
+        },
+        "b4": {
+          "type": "tile",
+          "settings": {
+            "label": "Shop gifts",
+            "image": "shopify://shop_images/cdz34_b4ms_a0.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "ks_occasion": {
+      "type": "ks-occasion",
+      "settings": {},
+      "blocks": {
+        "b1": {
+          "type": "occasion",
+          "settings": {
+            "label": "Everyday",
+            "image": "shopify://shop_images/Card.png"
+          }
+        },
+        "b2": {
+          "type": "occasion",
+          "settings": {
+            "label": "Work",
+            "image": "shopify://shop_images/Card_1_e64ed462-15d4-4a28-bb0b-635fa165f720.png"
+          }
+        },
+        "b3": {
+          "type": "occasion",
+          "settings": {
+            "label": "Evening",
+            "image": "shopify://shop_images/Card_2.png"
+          }
+        },
+        "b4": {
+          "type": "occasion",
+          "settings": {
+            "label": "Wedding",
+            "image": "shopify://shop_images/Media_Asset_70329d9f-fcc2-4f5c-bdf9-32423189ddc6.png"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "ks_editorial": {
+      "type": "ks-editorial",
+      "settings": {
+        "heading": "The story"
+      },
+      "blocks": {
+        "b1": {
+          "type": "story",
+          "settings": {
+            "heading": "A life in color",
+            "width": "full",
+            "button_label": "Explore",
+            "image": "shopify://shop_images/Rectangle_1134258145_ba71bc36-5563-48fe-852b-b2a028caeb62.jpg"
+          }
+        },
+        "b2": {
+          "type": "story",
+          "settings": {
+            "heading": "Day to evening",
+            "button_label": "Shop the look",
+            "image": "shopify://shop_images/cfq99_b4ms_a0.jpg"
+          }
+        },
+        "b3": {
+          "type": "story",
+          "settings": {
+            "heading": "The gift edit",
+            "button_label": "Shop gifts",
+            "image": "shopify://shop_images/cft38_b4zkx_a0.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "ks_text": {
+      "type": "ks-text-banner",
+      "settings": {
+        "heading": "Color, in every carry",
+        "text": "A new season of bags, shoes, and gifts, ready when you are.",
+        "button_label": "Shop now"
+      }
+    },
+    "ks_services": {
+      "type": "ks-services",
+      "settings": {},
+      "blocks": {
+        "b1": {
+          "type": "item",
+          "settings": {
+            "icon_name": "truck",
+            "label": "Free shipping",
+            "text": "On qualifying orders"
+          }
+        },
+        "b2": {
+          "type": "item",
+          "settings": {
+            "icon_name": "returns",
+            "label": "Easy returns",
+            "text": "Within the return window"
+          }
+        },
+        "b3": {
+          "type": "item",
+          "settings": {
+            "icon_name": "gift",
+            "label": "Gift services",
+            "text": "Wrap and a note"
+          }
+        },
+        "b4": {
+          "type": "item",
+          "settings": {
+            "icon_name": "store",
+            "label": "Store pickup",
+            "text": "Find a store"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "ks_social": {
+      "type": "ks-social",
+      "settings": {
+        "heading": "Follow along"
+      },
+      "blocks": {
+        "b1": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/cfq99_b4ms_a0.jpg"
+          }
+        },
+        "b2": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/cft38_b4zkx_a0.jpg"
+          }
+        },
+        "b3": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/cft04_b4ced_a0.jpg"
+          }
+        },
+        "b4": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/cdz34_b4ms_a0.jpg"
+          }
+        },
+        "b5": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Card.png"
+          }
+        },
+        "b6": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Card_2.png"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ]
     }
   },
   "order": [
-    "announcement",
-    "header",
-    "nav",
-    "mega",
-    "mobile",
+    "ks_hero",
+    "ks_banners",
+    "ks_featured",
+    "ks_trending",
+    "ks_new",
+    "ks_carousel",
+    "ks_split",
+    "ks_two",
+    "ks_three",
+    "ks_category",
+    "ks_occasion",
+    "ks_editorial",
+    "ks_text",
+    "ks_services",
+    "newsletter",
+    "ks_social",
     "summer_sale_banner_QrxFYW",
     "optimized_video_banner_RfT3Me",
     "rich_text_NaBGNm",
@@ -886,8 +1051,6 @@
     "rich_text_X4Acen",
     "portrait_gallery_slider_Dcm4xy",
     "rich_text_j7CNqA",
-    "coach_services_Kkh9Ln",
-    "newsletter",
-    "footer"
+    "coach_services_Kkh9Ln"
   ]
 }

@@ -20,7 +20,10 @@
   "name": "KS desktop navigation",
   "tag": "section",
   "class": "ks-home",
+  "disabled_on": { "templates": ["*"] },
   "settings": [
+    { "type": "checkbox", "id": "show_desktop", "label": "Show on desktop", "default": true },
+    { "type": "checkbox", "id": "show_mobile", "label": "Show on mobile", "default": true },
     { "type": "link_list", "id": "menu", "label": "Menu", "info": "Leave empty to use the link blocks below." },
     { "type": "text", "id": "sale_label", "label": "Sale item title", "default": "Sale", "info": "This menu item uses the sale color." },
     { "type": "checkbox", "id": "sticky", "label": "Stick below header", "default": true },

@@ -1,25 +1,54 @@
 {%- liquid
   assign current = product.selected_or_first_available_variant
   assign show_title = section.settings.show_title
+  if show_title == nil
+    assign show_title = true
+  endif
   assign show_price = section.settings.show_price
-  assign show_badges = section.settings.show_badges
+  if show_price == nil
+    assign show_price = true
+  endif
+  assign show_badges = true
+  if section.settings.show_badges == false
+    assign show_badges = false
+  endif
   assign show_swatches = section.settings.show_swatches
+  if show_swatches == nil
+    assign show_swatches = true
+  endif
   assign show_quick = section.settings.show_quick_add
+  if show_quick == nil
+    assign show_quick = true
+  endif
   assign ratio = section.settings.image_ratio | default: '4 / 5'
   assign on_sale = false
-  if current.compare_at_price > current.price
+  if current.compare_at_price > current.price and current.available
     assign on_sale = true
     assign saved = current.compare_at_price | minus: current.price
     assign pct = saved | times: 100.0 | divided_by: current.compare_at_price | round
   endif
   assign is_new = false
   assign new_tag = section.settings.new_tag | default: 'new' | downcase
+  assign best_tag = section.settings.bestseller_tag | default: 'bestseller' | downcase
+  assign is_best = false
   for tag in product.tags
     assign tag_down = tag | downcase
     if tag_down == new_tag
       assign is_new = true
     endif
+    if tag_down == best_tag or tag_down == 'best-seller' or tag_down == 'best seller'
+      assign is_best = true
+    endif
   endfor
+  if is_new == false and section.settings.new_days > 0
+    assign now_s = 'now' | date: '%s' | plus: 0
+    assign created = product.created_at | date: '%s' | plus: 0
+    assign age = now_s | minus: created
+    assign window = section.settings.new_days | times: 86400
+    if age < window
+      assign is_new = true
+    endif
+  endif
   assign label = ''
   assign label_prefix = section.settings.label_prefix | default: 'label:' | downcase
   for tag in product.tags
@@ -33,11 +62,21 @@
   <a class="ks-card__media" href="{{ product.url }}">
     {%- if show_badges -%}
       <div class="ks-card__badges">
+        {%- if product.available == false and section.settings.soldout_badge_text != blank -%}
+          <span class="ks-badge ks-badge--sold">{{ section.settings.soldout_badge_text }}</span>
+        {%- elsif product.available == false and section.settings.soldout_badge_text == nil -%}
+          <span class="ks-badge ks-badge--sold">Sold out</span>
+        {%- endif -%}
         {%- if on_sale and section.settings.sale_badge_text != blank -%}
           <span class="ks-badge ks-badge--sale">{{ section.settings.sale_badge_text }}</span>
         {%- endif -%}
         {%- if is_new and section.settings.new_badge_text != blank -%}
           <span class="ks-badge">{{ section.settings.new_badge_text }}</span>
+        {%- endif -%}
+        {%- if is_best and section.settings.bestseller_badge_text != blank -%}
+          <span class="ks-badge">{{ section.settings.bestseller_badge_text }}</span>
+        {%- elsif is_best and section.settings.bestseller_badge_text == nil -%}
+          <span class="ks-badge">Best seller</span>
         {%- endif -%}
         {%- if label != blank -%}
           <span class="ks-badge">{{ label }}</span>
@@ -94,14 +133,47 @@
         {%- if option_name contains 'color' or option_name contains 'colour' -%}
           <ul class="ks-swatches">
             {%- for value in option.values limit: 6 -%}
+              {%- liquid
+                assign sw = value | downcase
+                assign bg = '#d8d8d8'
+                if sw contains 'black' or sw contains 'noir'
+                  assign bg = '#111111'
+                elsif sw contains 'white' or sw contains 'ivory' or sw contains 'cream'
+                  assign bg = '#f7f4ef'
+                elsif sw contains 'red' or sw contains 'cherry'
+                  assign bg = '#9d1c3a'
+                elsif sw contains 'pink' or sw contains 'blush'
+                  assign bg = '#e7b7c6'
+                elsif sw contains 'blue' or sw contains 'navy'
+                  assign bg = '#1d3d6e'
+                elsif sw contains 'green'
+                  assign bg = '#2f6b4f'
+                elsif sw contains 'yellow' or sw contains 'gold'
+                  assign bg = '#d6b25e'
+                elsif sw contains 'brown' or sw contains 'tan' or sw contains 'camel'
+                  assign bg = '#8a6243'
+                elsif sw contains 'orange'
+                  assign bg = '#e07a3d'
+                elsif sw contains 'purple'
+                  assign bg = '#6d4c7d'
+                elsif sw contains 'grey' or sw contains 'gray' or sw contains 'silver'
+                  assign bg = '#b9b9b9'
+                endif
+                assign value_label = value.name | default: value
+                if value.swatch != blank and value.swatch.color != blank
+                  assign bg = value.swatch.color
+                endif
+                assign variant_url = product.url
+                for variant in product.variants
+                  if variant.title contains value_label
+                    assign variant_url = variant.url
+                    break
+                  endif
+                endfor
+              -%}
               <li>
-                <a
-                  href="{{ product.url }}"
-                  class="ks-swatch"
-                  title="{{ value | escape }}"
-                  style="{% if value.swatch.color %}background: {{ value.swatch.color }};{% else %}background: {{ value | handleize }};{% endif %}"
-                >
-                  <span class="visually-hidden">{{ value }}</span>
+                <a class="ks-swatch" href="{{ variant_url }}" title="{{ value_label | escape }}" style="background: {{ bg }};">
+                  <span class="visually-hidden">{{ value_label }}</span>
                 </a>
               </li>
             {%- endfor -%}

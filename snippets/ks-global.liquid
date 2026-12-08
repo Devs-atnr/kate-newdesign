@@ -3,6 +3,8 @@
   assign body_font = settings.ks_font_body
   assign button_font = settings.ks_font_button
   assign nav_font = settings.ks_font_nav
+  assign product_font = settings.ks_font_product
+  assign price_font = settings.ks_font_price
 -%}
 <style>
 {%- if heading_font != blank -%}
@@ -16,6 +18,12 @@
 {%- endif -%}
 {%- if nav_font != blank -%}
   {{ nav_font | font_face: font_display: 'swap' }}
+{%- endif -%}
+{%- if product_font != blank -%}
+  {{ product_font | font_face: font_display: 'swap' }}
+{%- endif -%}
+{%- if price_font != blank -%}
+  {{ price_font | font_face: font_display: 'swap' }}
 {%- endif -%}
   {%- if settings.ks_heading_font_asset != blank -%}
   @font-face {
@@ -31,11 +39,22 @@
     font-display: swap;
   }
   {%- endif -%}
+  @font-face { font-family: "Tajawal"; src: url("{{ 'Tajawal-Regular.ttf' | asset_url }}") format("truetype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Tajawal"; src: url("{{ 'Tajawal-Medium.ttf' | asset_url }}") format("truetype"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Tajawal"; src: url("{{ 'Tajawal-Bold.ttf' | asset_url }}") format("truetype"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Tajawal"; src: url("{{ 'Tajawal-Light.ttf' | asset_url }}") format("truetype"); font-weight: 300; font-display: swap; }
+  @font-face { font-family: "Noto Kufi Arabic"; src: url("{{ 'NotoKufiArabic-Regular.ttf' | asset_url }}") format("truetype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Noto Kufi Arabic"; src: url("{{ 'NotoKufiArabic-Medium.ttf' | asset_url }}") format("truetype"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Noto Kufi Arabic"; src: url("{{ 'NotoKufiArabic-Bold.ttf' | asset_url }}") format("truetype"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Reem Kufi"; src: url("{{ 'ReemKufi-Regular.ttf' | asset_url }}") format("truetype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Reem Kufi"; src: url("{{ 'ReemKufi-Bold.ttf' | asset_url }}") format("truetype"); font-weight: 700; font-display: swap; }
   :root {
     --ks-font-heading: {% if settings.ks_heading_font_asset != blank %}"KS Uploaded Heading", {% endif %}{{ heading_font.family | default: 'Palatino Linotype' }}, {{ heading_font.fallback_families | default: 'Palatino, Georgia, serif' }};
     --ks-font-body: {% if settings.ks_body_font_asset != blank %}"KS Uploaded Body", {% endif %}{{ body_font.family | default: 'Helvetica Neue' }}, {{ body_font.fallback_families | default: 'Helvetica, Arial, sans-serif' }};
     --ks-font-button: {{ button_font.family | default: 'Helvetica Neue' }}, {{ button_font.fallback_families | default: 'Helvetica, Arial, sans-serif' }};
     --ks-font-nav: {{ nav_font.family | default: 'Helvetica Neue' }}, {{ nav_font.fallback_families | default: 'Helvetica, Arial, sans-serif' }};
+    --ks-font-product: {{ settings.ks_font_product.family | default: body_font.family | default: 'Helvetica Neue' }}, {{ settings.ks_font_product.fallback_families | default: 'Helvetica, Arial, sans-serif' }};
+    --ks-font-price: {{ settings.ks_font_price.family | default: body_font.family | default: 'Helvetica Neue' }}, {{ settings.ks_font_price.fallback_families | default: 'Helvetica, Arial, sans-serif' }};
     --ks-color-text: {{ settings.ks_color_text | default: '#1a1a1a' }};
     --ks-color-bg: {{ settings.ks_color_background | default: '#ffffff' }};
     --ks-color-button: {{ settings.ks_color_button | default: '#111111' }};
@@ -47,21 +66,21 @@
     --ks-space: {{ settings.ks_section_space | default: 48 }}px;
     --ks-space-m: {{ settings.ks_section_space_mobile | default: 28 }}px;
     --ks-h-font: var(--ks-font-heading);
-    --ks-h-size: 42px;
-    --ks-h-weight: 400;
+    --ks-h-size: {{ settings.ks_heading_size | default: 42 }}px;
+    --ks-h-weight: {{ settings.ks_heading_weight | default: 400 }};
     --ks-h-style: normal;
-    --ks-h-line: 1.15;
-    --ks-h-track: 0px;
+    --ks-h-line: {{ settings.ks_heading_line | default: '1.15' }};
+    --ks-h-track: {{ settings.ks_heading_spacing | default: 0 }}px;
     --ks-h-transform: none;
     --ks-h-align: center;
     --ks-h-color: var(--ks-color-text);
     --ks-h-decoration: none;
     --ks-h-max: 920px;
     --ks-t-font: var(--ks-font-body);
-    --ks-t-size: 15px;
-    --ks-t-weight: 400;
+    --ks-t-size: {{ settings.ks_body_size | default: 15 }}px;
+    --ks-t-weight: {{ settings.ks_body_weight | default: 400 }};
     --ks-t-style: normal;
-    --ks-t-line: 1.5;
+    --ks-t-line: {{ settings.ks_body_line | default: '1.5' }};
     --ks-t-track: 0px;
     --ks-t-transform: none;
     --ks-t-align: center;
@@ -69,8 +88,13 @@
     --ks-t-decoration: none;
     --ks-t-max: 640px;
     --ks-b-font: var(--ks-font-button);
-    --ks-b-size: 12px;
-    --ks-b-weight: 500;
+    --ks-b-size: {{ settings.ks_button_size | default: 12 }}px;
+    --ks-b-weight: {{ settings.ks_button_weight | default: 500 }};
+    --ks-nav-size: {{ settings.ks_nav_size | default: 12 }}px;
+    --ks-nav-track: {{ settings.ks_nav_spacing | default: 2 }}px;
+    --ks-product-size: {{ settings.ks_product_size | default: 14 }}px;
+    --ks-product-weight: {{ settings.ks_product_weight | default: 400 }};
+    --ks-price-size: {{ settings.ks_price_size | default: 14 }}px;
     --ks-b-style: normal;
     --ks-b-line: 1;
     --ks-b-track: 1px;
@@ -81,5 +105,15 @@
     --ks-b-radius: 999px;
     --ks-pad-top: var(--ks-space);
     --ks-pad-bottom: var(--ks-space);
+  }
+  @media (max-width: 749px) {
+    :root {
+      --ks-h-size: {{ settings.ks_heading_size_mobile | default: 30 }}px;
+      --ks-t-size: {{ settings.ks_body_size_mobile | default: 14 }}px;
+      --ks-nav-size: {{ settings.ks_nav_size_mobile | default: 13 }}px;
+      --ks-b-size: {{ settings.ks_button_size_mobile | default: 12 }}px;
+      --ks-product-size: {{ settings.ks_product_size_mobile | default: 13 }}px;
+      --ks-price-size: {{ settings.ks_price_size_mobile | default: 13 }}px;
+    }
   }
 </style>

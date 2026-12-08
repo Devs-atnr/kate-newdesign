@@ -26,11 +26,13 @@
 </section>
 {% schema %}
 {
-  "name": "KS category tiles",
+  "name": "KS shop by category",
   "tag": "section",
   "class": "ks-home",
   "max_blocks": 8,
   "settings": [
+    { "type": "checkbox", "id": "show_desktop", "label": "Show on desktop", "default": true },
+    { "type": "checkbox", "id": "show_mobile", "label": "Show on mobile", "default": true },
     { "type": "text", "id": "heading", "label": "Heading" },
     { "type": "select", "id": "layout", "label": "Layout", "default": "mosaic", "options": [
       { "value": "mosaic", "label": "Large tile and grid" },
@@ -81,7 +83,7 @@
   ],
   "presets": [
     {
-      "name": "KS category tiles",
+      "name": "KS shop by category",
       "blocks": [
         { "type": "tile", "settings": { "label": "Shop wallets" } },
         { "type": "tile", "settings": { "label": "Shop handbags" } },

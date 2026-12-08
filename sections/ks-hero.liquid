@@ -35,7 +35,9 @@
       <div class="ks-hero__content is-{{ block.settings.position }}">
         <div class="ks-hero__box" style="color: {{ block.settings.text_color }};">
           {%- if block.settings.eyebrow != blank -%}<p class="ks-eyebrow">{{ block.settings.eyebrow }}</p>{%- endif -%}
-          {%- if block.settings.heading != blank -%}<h2 class="ks-heading">{{ block.settings.heading }}</h2>{%- endif -%}
+          {%- if block.settings.heading != blank -%}
+            {%- if forloop.first -%}<h1 class="ks-heading">{{ block.settings.heading }}</h1>{%- else -%}<h2 class="ks-heading">{{ block.settings.heading }}</h2>{%- endif -%}
+          {%- endif -%}
           {%- if block.settings.text != blank -%}<div class="ks-text">{{ block.settings.text }}</div>{%- endif -%}
           {%- if block.settings.button_label != blank -%}
             <p><a class="ks-btn ks-btn--light" href="{{ block.settings.button_link | default: '#' }}">{{ block.settings.button_label }}</a></p>
@@ -63,6 +65,8 @@
   "class": "ks-home",
   "max_blocks": 8,
   "settings": [
+    { "type": "checkbox", "id": "show_desktop", "label": "Show on desktop", "default": true },
+    { "type": "checkbox", "id": "show_mobile", "label": "Show on mobile", "default": true },
     { "type": "checkbox", "id": "autoplay", "label": "Autoplay", "default": true },
     { "type": "range", "id": "duration", "min": 3, "max": 12, "step": 1, "unit": "s", "label": "Slide duration", "default": 6 },
     { "type": "checkbox", "id": "show_arrows", "label": "Arrows", "default": true },

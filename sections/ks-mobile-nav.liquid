@@ -23,7 +23,10 @@
   "name": "KS mobile navigation",
   "tag": "section",
   "class": "ks-home",
+  "disabled_on": { "templates": ["*"] },
   "settings": [
+    { "type": "checkbox", "id": "show_desktop", "label": "Show on desktop", "default": true },
+    { "type": "checkbox", "id": "show_mobile", "label": "Show on mobile", "default": true },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Menu" },
     { "type": "link_list", "id": "menu", "label": "Menu", "info": "Leave empty to use the link blocks." }
   ],

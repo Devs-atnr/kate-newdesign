@@ -1,0 +1,89 @@
+<style>{% render 'ks-type', section: section %}</style>
+<section class="ks-section" {{ section.shopify_attributes }}>
+  <div class="{% if section.settings.full_width %}ks-full{% else %}ks-wrap{% endif %}">
+    {%- if section.settings.heading != blank or section.settings.subheading != blank or section.settings.text != blank -%}
+      <header class="ks-section__head">
+        {%- if section.settings.heading != blank -%}<h2 class="ks-heading">{{ section.settings.heading }}</h2>{%- endif -%}
+        {%- if section.settings.subheading != blank -%}<p class="ks-subheading">{{ section.settings.subheading }}</p>{%- endif -%}
+        {%- if section.settings.text != blank -%}<div class="ks-text">{{ section.settings.text }}</div>{%- endif -%}
+      </header>
+    {%- endif -%}
+    <div class="ks-tiles is-grid is-round" style="--ks-tile-cols: {{ section.settings.columns }};">
+      {%- for block in section.blocks -%}
+        <a class="ks-tile" href="{{ block.settings.link | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
+          {% render 'ks-image',
+            image: block.settings.image,
+            image_url: block.settings.image_url,
+            mobile_image: block.settings.mobile_image,
+            mobile_url: block.settings.mobile_url,
+            alt: block.settings.label,
+            focal: block.settings.focal,
+            fit: 'cover',
+            overlay_color: block.settings.overlay_color,
+            overlay_opacity: block.settings.overlay_opacity,
+            loading: 'lazy'
+          %}
+          {%- if block.settings.label != blank -%}<span class="ks-tile__label">{{ block.settings.label }}</span>{%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "KS shop by occasion",
+  "tag": "section",
+  "class": "ks-home",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by occasion" },
+    { "type": "text", "id": "subheading", "label": "Subheading" },
+    { "type": "textarea", "id": "text", "label": "Description" },
+    { "type": "range", "id": "columns", "min": 2, "max": 6, "step": 1, "label": "Columns desktop", "default": 4 },
+    { "type": "checkbox", "id": "full_width", "label": "Full width", "default": false },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "heading_color", "label": "Heading color", "default": "#1a1a1a" },
+    { "type": "range", "id": "heading_size", "min": 18, "max": 64, "step": 1, "unit": "px", "label": "Heading size desktop", "default": 36 },
+    { "type": "range", "id": "heading_size_m", "min": 18, "max": 40, "step": 1, "unit": "px", "label": "Heading size mobile", "default": 28 },
+    { "type": "select", "id": "heading_align", "label": "Alignment", "default": "center", "options": [
+      { "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }
+    ]},
+    { "type": "range", "id": "pad_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding top", "default": 36 },
+    { "type": "range", "id": "pad_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding bottom", "default": 36 },
+    { "type": "range", "id": "pad_top_m", "min": 0, "max": 80, "step": 4, "unit": "px", "label": "Padding top mobile", "default": 24 },
+    { "type": "range", "id": "pad_bottom_m", "min": 0, "max": 80, "step": 4, "unit": "px", "label": "Padding bottom mobile", "default": 24 },
+    { "type": "checkbox", "id": "show_desktop", "label": "Show on desktop", "default": true },
+    { "type": "checkbox", "id": "show_mobile", "label": "Show on mobile", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "occasion",
+      "name": "Occasion",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Everyday" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "image_picker", "id": "image", "label": "Desktop image" },
+        { "type": "text", "id": "image_url", "label": "Desktop image URL" },
+        { "type": "image_picker", "id": "mobile_image", "label": "Mobile image" },
+        { "type": "text", "id": "mobile_url", "label": "Mobile image URL" },
+        { "type": "select", "id": "focal", "label": "Image position", "default": "center", "options": [
+          { "value": "center", "label": "Center" }, { "value": "top", "label": "Top" }, { "value": "bottom", "label": "Bottom" }
+        ]},
+        { "type": "color", "id": "overlay_color", "label": "Overlay", "default": "#000000" },
+        { "type": "range", "id": "overlay_opacity", "min": 0, "max": 80, "step": 1, "unit": "%", "label": "Overlay opacity", "default": 0 }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KS shop by occasion",
+      "blocks": [
+        { "type": "occasion", "settings": { "label": "Everyday" } },
+        { "type": "occasion", "settings": { "label": "Work" } },
+        { "type": "occasion", "settings": { "label": "Evening" } },
+        { "type": "occasion", "settings": { "label": "Wedding" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

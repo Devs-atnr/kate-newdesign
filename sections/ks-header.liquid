@@ -1,99 +1,449 @@
-<style>{% render 'ks-type', section: section %}</style>
-<header
-  class="ks-header{% if section.settings.sticky %} is-sticky{% endif %}{% if section.settings.transparent %} is-transparent{% endif %}"
+{%- capture wishlist_href -%}{%- render 'wishlist-url' -%}{%- endcapture -%}
+{%- assign wishlist_href = wishlist_href | strip -%}
+<style>
+  #shopify-section-{{ section.id }} {
+    --ks-logo-w: {{ section.settings.logo_width }}px;
+    --ks-logo-w-m: {{ section.settings.logo_width_mobile }}px;
+    --ks-header-pad: {{ section.settings.padding_x }}px;
+    --ks-nav-size: {{ section.settings.nav_size }}px;
+    --ks-nav-track: {{ section.settings.nav_spacing }}px;
+  }
+  {%- if section.settings.show_desktop == false -%}
+    @media (min-width: 990px) { #shopify-section-{{ section.id }} { display: none !important; } }
+  {%- endif -%}
+  {%- if section.settings.show_mobile == false -%}
+    @media (max-width: 989px) { #shopify-section-{{ section.id }} { display: none !important; } }
+  {%- endif -%}
+</style>
+
+<div
+  class="ks-shell{% if section.settings.sticky %} is-sticky{% endif %}{% if section.settings.transparent %} is-transparent{% endif %}"
   data-ks-header
-  style="--ks-logo-w: {{ section.settings.logo_width }}px; --ks-logo-w-m: {{ section.settings.logo_width_mobile }}px; background: {{ section.settings.bg }}; color: {{ section.settings.color }};"
+  style="background: {{ section.settings.bg }}; color: {{ section.settings.color }};"
 >
-  <div class="ks-header__bar">
-    <div class="ks-header__left">
-      <button class="ks-icon-btn ks-header__menu" type="button" data-ks-open-drawer aria-label="Open menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-      {%- if section.settings.locale_label != blank -%}
-        {%- liquid
-          assign locale_href = section.settings.locale_link
-          if locale_href == blank
-            for language in localization.available_languages
-              if language.iso_code == 'en'
-                assign locale_href = language.root_url
+  <header class="ks-header">
+    <div class="ks-header__bar">
+      <div class="ks-header__left">
+        <button class="ks-icon-btn ks-header__menu" type="button" data-ks-open-drawer aria-label="Open menu" aria-controls="KSDrawer-{{ section.id }}" aria-expanded="false">
+          {% render 'ks-icon', icon: 'menu' %}
+        </button>
+        {%- if section.settings.show_locale and localization.available_languages.size > 1 -%}
+          <nav class="ks-header__locales" aria-label="Language">
+            {%- for language in localization.available_languages -%}
+              <a
+                href="{{ language.root_url }}{% if request.query_string != blank %}?{{ request.query_string }}{% endif %}"
+                hreflang="{{ language.iso_code }}"
+                lang="{{ language.iso_code }}"
+                {% if language.iso_code == localization.language.iso_code %}aria-current="true"{% endif %}
+              >{{ language.iso_code | upcase }}</a>
+            {%- endfor -%}
+          </nav>
+        {%- elsif section.settings.locale_label != blank -%}
+          <a class="ks-header__util" href="{{ section.settings.locale_link | default: routes.root_url }}">{{ section.settings.locale_label }}</a>
+        {%- endif -%}
+        {%- if section.settings.show_country and localization.available_countries.size > 1 -%}
+          <localization-form class="ks-header__locale">
+            {%- form 'localization', id: 'KSCountryForm', class: 'localization-form' -%}
+              {% render 'country-localization', localPosition: 'KSHeaderCountry' %}
+            {%- endform -%}
+          </localization-form>
+        {%- endif -%}
+        {%- if section.settings.stores_label != blank -%}
+          <a class="ks-header__util" href="{{ section.settings.stores_link | default: routes.root_url }}">{{ section.settings.stores_label }}</a>
+        {%- endif -%}
+      </div>
+
+      <a class="ks-header__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+        {%- if section.settings.logo != blank -%}
+          {{ section.settings.logo | image_url: width: 480 | image_tag: alt: shop.name, loading: 'eager', widths: '120, 180, 240, 360, 480' }}
+        {%- else -%}
+          {%- if section.settings.show_mark -%}
+            <svg class="ks-header__mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c1.7 2.6 2.7 4 2.7 5.8a2.7 2.7 0 1 1-5.4 0C9.3 6.2 10.3 4.8 12 2.2zm0 7.6c2.2 0 5.6 1.2 5.6 4 0 2.4-2.4 5-5.6 6.9-3.2-1.9-5.6-4.5-5.6-6.9 0-2.8 3.4-4 5.6-4z"/></svg>
+          {%- endif -%}
+          <span class="ks-header__word">{{ section.settings.logo_text | default: shop.name }}</span>
+          {%- if section.settings.logo_sub != blank -%}<span class="ks-header__sub">{{ section.settings.logo_sub }}</span>{%- endif -%}
+        {%- endif -%}
+      </a>
+
+      <div class="ks-header__right">
+        {%- if section.settings.show_search -%}
+          <button class="ks-icon-btn" type="button" data-ks-open-search aria-label="Search" aria-controls="KSSearch-{{ section.id }}">
+            {% render 'ks-icon', icon: 'search' %}
+          </button>
+        {%- endif -%}
+        {%- if section.settings.show_wishlist -%}
+          <a class="ks-icon-btn" href="{{ wishlist_href }}" aria-label="Wishlist">
+            {% render 'ks-icon', icon: 'heart' %}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.show_account and shop.customer_accounts_enabled -%}
+          <a class="ks-icon-btn" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" aria-label="{% if customer %}Account{% else %}Sign in{% endif %}">
+            {% render 'ks-icon', icon: 'account' %}
+          </a>
+        {%- endif -%}
+        <a id="cart-icon-bubble" class="ks-icon-btn ks-icon-btn--bag" href="{{ routes.cart_url }}" data-ks-open-cart aria-label="Bag, {{ cart.item_count }} items">
+          {% render 'ks-icon', icon: 'bag' %}
+          <span class="cart-count-bubble"><span aria-hidden="true" data-ks-count>{{ cart.item_count }}</span></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="ks-nav" data-ks-nav aria-label="Primary">
+    <ul class="ks-nav__list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'item' and block.settings.label != blank -%}
+          {%- liquid
+            assign key = block.settings.label | handleize
+            assign href = block.settings.link | default: routes.all_products_collection_url
+            assign has_panel = false
+            if block.settings.menu != blank
+              assign has_panel = true
+            endif
+            for extra in section.blocks
+              if extra.type == 'column' or extra.type == 'promo'
+                assign extra_key = extra.settings.parent | handleize
+                if extra_key == key
+                  assign has_panel = true
+                endif
               endif
             endfor
-          endif
-          if locale_href == blank
-            assign locale_href = routes.root_url
-          endif
-          if request.query_string != blank
-            assign locale_href = locale_href | append: '?' | append: request.query_string
-          endif
-        -%}
-        <a class="ks-header__util" href="{{ locale_href }}">{{ section.settings.locale_label }}</a>
-      {%- endif -%}
-      {%- if section.settings.stores_label != blank -%}
-        <a class="ks-header__util" href="{{ section.settings.stores_link | default: '/pages/store-locator' }}">{{ section.settings.stores_label }}</a>
-      {%- endif -%}
-    </div>
-    <a class="ks-header__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }}">
-      {%- if section.settings.logo != blank -%}
-        {{ section.settings.logo | image_url: width: 400 | image_tag: alt: shop.name, loading: 'eager' }}
-      {%- else -%}
-        {%- if section.settings.show_mark -%}
-          <svg class="ks-header__mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c2 3 3 4.2 3 6.2a3 3 0 1 1-6 0C9 6.2 10 5 12 2zm0 8.2c2.4 0 6 1.4 6 4.4 0 2.6-2.6 5.4-6 7.4-3.4-2-6-4.8-6-7.4 0-3 3.6-4.4 6-4.4z"/></svg>
+          -%}
+          <li {{ block.shopify_attributes }}>
+            <a
+              href="{{ href }}"
+              data-ks-key="{{ key }}"
+              class="{% if block.settings.highlight %}is-sale{% endif %}"
+              {% if has_panel %}aria-haspopup="true" aria-expanded="false" aria-controls="KSMega-{{ section.id }}-{{ key }}"{% endif %}
+            >{{ block.settings.label }}</a>
+          </li>
         {%- endif -%}
-        <span class="ks-header__word">{{ section.settings.logo_text | default: shop.name }}</span>
-        {%- if section.settings.logo_sub != blank -%}<span class="ks-header__sub">{{ section.settings.logo_sub }}</span>{%- endif -%}
-      {%- endif -%}
-    </a>
-    <div class="ks-header__right">
-      {%- if section.settings.show_search -%}
-        <form class="ks-search-field" action="{{ routes.search_url }}" method="get" role="search">
-          <label class="visually-hidden" for="KSSearch-{{ section.id }}">Search</label>
-          <input id="KSSearch-{{ section.id }}" type="search" name="q" placeholder="{{ section.settings.search_placeholder }}">
-          <button class="ks-icon-btn" type="submit" aria-label="Search">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg>
-          </button>
-        </form>
-        <button class="ks-icon-btn ks-header__search-mobile" type="button" data-ks-open-search aria-label="Search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg>
-        </button>
-      {%- endif -%}
-      {%- if section.settings.show_wishlist -%}
-        <a class="ks-icon-btn" href="{{ section.settings.wishlist_link | default: '/pages/wishlist' }}" aria-label="Wishlist">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 4.6-7 9-7 9z"/></svg>
-        </a>
-      {%- endif -%}
-      {%- if section.settings.show_account -%}
-        <a class="ks-icon-btn" href="{{ routes.account_url }}" aria-label="Account">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="3"/><path d="M5 19c1.5-3 4-4.5 7-4.5S17.5 16 19 19"/></svg>
-        </a>
-      {%- endif -%}
-      <button class="ks-icon-btn" type="button" data-ks-open-cart aria-label="Bag">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>
-        <span class="ks-cart-count" data-ks-count>{{ cart.item_count }}</span>
-      </button>
-    </div>
-  </div>
-</header>
+      {%- endfor -%}
+    </ul>
 
-<div class="ks-search" data-ks-search>
+    <div class="ks-mega" data-ks-mega>
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'item' and block.settings.label != blank -%}
+          {%- liquid
+            assign key = block.settings.label | handleize
+            assign menu_has_children = false
+            if block.settings.menu != blank
+              for link in block.settings.menu.links
+                if link.links.size > 0
+                  assign menu_has_children = true
+                endif
+              endfor
+            endif
+            assign promo_count = 0
+            assign column_count = 0
+            for extra in section.blocks
+              assign extra_key = extra.settings.parent | handleize
+              if extra_key == key and extra.type == 'promo'
+                assign promo_count = promo_count | plus: 1
+              endif
+              if extra_key == key and extra.type == 'column'
+                assign column_count = column_count | plus: 1
+              endif
+            endfor
+          -%}
+          {%- if block.settings.menu != blank or promo_count > 0 or column_count > 0 -%}
+            <div class="ks-mega__panel{% if promo_count > 0 %} has-promos{% endif %}" id="KSMega-{{ section.id }}-{{ key }}" data-ks-panel="{{ key }}" role="region" aria-label="{{ block.settings.label | escape }}">
+              <div class="ks-mega__cols">
+                {%- if block.settings.menu != blank -%}
+                  {%- if menu_has_children -%}
+                    {%- for link in block.settings.menu.links -%}
+                      <div class="ks-mega__col">
+                        <a class="ks-mega__heading{% if link.active or link.child_active %} is-active{% endif %}" href="{{ link.url }}">{{ link.title }}</a>
+                        {%- for child in link.links -%}
+                          <a href="{{ child.url }}" class="{% if child.active %}is-active{% endif %}">{{ child.title }}</a>
+                          {%- for grand in child.links -%}
+                            <a class="is-nested{% if grand.active %} is-active{% endif %}" href="{{ grand.url }}">{{ grand.title }}</a>
+                          {%- endfor -%}
+                        {%- endfor -%}
+                      </div>
+                    {%- endfor -%}
+                  {%- else -%}
+                    <div class="ks-mega__col">
+                      <p class="ks-mega__heading">{{ block.settings.label }}</p>
+                      {%- for link in block.settings.menu.links -%}
+                        <a href="{{ link.url }}" class="{% if link.active %}is-active{% endif %}">{{ link.title }}</a>
+                      {%- endfor -%}
+                    </div>
+                  {%- endif -%}
+                {%- endif -%}
+                {%- for extra in section.blocks -%}
+                  {%- if extra.type == 'column' -%}
+                    {%- assign extra_key = extra.settings.parent | handleize -%}
+                    {%- if extra_key == key -%}
+                      <div class="ks-mega__col" {{ extra.shopify_attributes }}>
+                        {%- if extra.settings.heading != blank -%}
+                          <a class="ks-mega__heading" href="{{ extra.settings.heading_link | default: routes.all_products_collection_url }}">{{ extra.settings.heading }}</a>
+                        {%- endif -%}
+                        {%- for i in (1..6) -%}
+                          {%- assign label_id = 'link_' | append: i | append: '_label' -%}
+                          {%- assign url_id = 'link_' | append: i | append: '_url' -%}
+                          {%- if extra.settings[label_id] != blank -%}
+                            <a href="{{ extra.settings[url_id] | default: routes.all_products_collection_url }}">{{ extra.settings[label_id] }}</a>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      </div>
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+              {%- if promo_count > 0 -%}
+                <div class="ks-mega__promos">
+                  {%- for extra in section.blocks -%}
+                    {%- if extra.type == 'promo' -%}
+                      {%- assign extra_key = extra.settings.parent | handleize -%}
+                      {%- if extra_key == key -%}
+                        <a class="ks-mega__promo" href="{{ extra.settings.link | default: routes.all_products_collection_url }}" {{ extra.shopify_attributes }}>
+                          {% render 'ks-image',
+                            image: extra.settings.image,
+                            image_url: extra.settings.image_url,
+                            mobile_image: extra.settings.mobile_image,
+                            mobile_url: extra.settings.mobile_url,
+                            alt: extra.settings.heading,
+                            focal: extra.settings.focal,
+                            fit: 'cover',
+                            media_height: extra.settings.media_height,
+                            overlay_color: extra.settings.overlay_color,
+                            overlay_opacity: extra.settings.overlay_opacity,
+                            loading: 'lazy'
+                          %}
+                          {%- if extra.settings.heading != blank or extra.settings.text != blank or extra.settings.button_label != blank -%}
+                            <span class="ks-mega__promo-copy">
+                              {%- if extra.settings.heading != blank -%}<strong>{{ extra.settings.heading }}</strong>{%- endif -%}
+                              {%- if extra.settings.text != blank -%}<span>{{ extra.settings.text }}</span>{%- endif -%}
+                              {%- if extra.settings.button_label != blank -%}<em>{{ extra.settings.button_label }}</em>{%- endif -%}
+                            </span>
+                          {%- endif -%}
+                        </a>
+                      {%- endif -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </nav>
+</div>
+
+<div class="ks-search" id="KSSearch-{{ section.id }}" data-ks-search>
   <div class="ks-search__backdrop" data-ks-close></div>
-  <div class="ks-search__panel" role="dialog" aria-label="Search">
+  <div class="ks-search__panel" role="dialog" aria-modal="true" aria-label="Search">
     <div class="ks-search__head">
       <strong>Search</strong>
-      <button class="ks-icon-btn" type="button" data-ks-close aria-label="Close">×</button>
+      <button class="ks-icon-btn" type="button" data-ks-close aria-label="Close search">{% render 'ks-icon', icon: 'close' %}</button>
     </div>
     <form action="{{ routes.search_url }}" method="get" role="search">
-      <input type="search" name="q" placeholder="{{ section.settings.search_placeholder }}">
+      <label class="visually-hidden" for="KSSearchInput-{{ section.id }}">Search</label>
+      <input id="KSSearchInput-{{ section.id }}" type="search" name="q" data-ks-search-input placeholder="{{ section.settings.search_placeholder }}" autocomplete="off">
+      <input type="hidden" name="type" value="product">
       <button class="ks-btn" type="submit">Search</button>
     </form>
+    <div class="ks-suggest" data-ks-suggest aria-live="polite"></div>
+  </div>
+</div>
+
+<div class="ks-drawer" id="KSDrawer-{{ section.id }}" data-ks-drawer>
+  <div class="ks-drawer__backdrop" data-ks-close></div>
+  <div class="ks-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="ks-drawer__head">
+      <button class="ks-drawer__back" type="button" data-ks-back hidden>
+        {% render 'ks-icon', icon: 'back' %}
+        <span>Back</span>
+      </button>
+      <strong data-ks-drawer-title>Menu</strong>
+      <button class="ks-icon-btn" type="button" data-ks-close aria-label="Close menu">{% render 'ks-icon', icon: 'close' %}</button>
+    </div>
+    <div class="ks-drawer__scroller">
+      <div class="ks-drawer__view is-current" data-ks-view="root" data-ks-title="Menu">
+        {%- if section.settings.show_search -%}
+          <form class="ks-drawer__search" action="{{ routes.search_url }}" method="get" role="search">
+            <label class="visually-hidden" for="KSDrawerSearch-{{ section.id }}">Search</label>
+            <input id="KSDrawerSearch-{{ section.id }}" type="search" name="q" placeholder="{{ section.settings.search_placeholder }}">
+            <input type="hidden" name="type" value="product">
+            <button class="ks-icon-btn" type="submit" aria-label="Search">{% render 'ks-icon', icon: 'search' %}</button>
+          </form>
+        {%- endif -%}
+        <ul class="ks-drawer__list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'item' and block.settings.label != blank -%}
+              {%- liquid
+                assign key = block.settings.label | handleize
+                assign href = block.settings.link | default: routes.all_products_collection_url
+                assign has_panel = false
+                if block.settings.menu != blank
+                  assign has_panel = true
+                endif
+                for extra in section.blocks
+                  if extra.type == 'column' or extra.type == 'promo'
+                    assign extra_key = extra.settings.parent | handleize
+                    if extra_key == key
+                      assign has_panel = true
+                    endif
+                  endif
+                endfor
+              -%}
+              <li class="ks-drawer__row">
+                <a href="{{ href }}" class="{% if block.settings.highlight %}is-sale{% endif %}">{{ block.settings.label }}</a>
+                {%- if has_panel -%}
+                  <button type="button" data-ks-forward="{{ key }}" data-ks-title="{{ block.settings.label | escape }}" aria-label="Open {{ block.settings.label | escape }}">
+                    {% render 'ks-icon', icon: 'chevron' %}
+                  </button>
+                {%- endif -%}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+        <div class="ks-drawer__utils">
+          {%- if section.settings.show_account and shop.customer_accounts_enabled -%}
+            <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">{% if customer %}Account{% else %}Sign in{% endif %}</a>
+          {%- endif -%}
+          {%- if section.settings.show_wishlist -%}
+            <a href="{{ wishlist_href }}">Wishlist</a>
+          {%- endif -%}
+          {%- if section.settings.stores_label != blank -%}
+            <a href="{{ section.settings.stores_link | default: routes.root_url }}">{{ section.settings.stores_label }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'item' and block.settings.label != blank -%}
+          {%- liquid
+            assign key = block.settings.label | handleize
+            assign menu_has_children = false
+            if block.settings.menu != blank
+              for link in block.settings.menu.links
+                if link.links.size > 0
+                  assign menu_has_children = true
+                endif
+              endfor
+            endif
+          -%}
+          <div class="ks-drawer__view" data-ks-view="{{ key }}" data-ks-title="{{ block.settings.label | escape }}" hidden>
+            <ul class="ks-drawer__list">
+              <li class="ks-drawer__row"><a href="{{ block.settings.link | default: routes.all_products_collection_url }}">Shop all {{ block.settings.label }}</a></li>
+              {%- if block.settings.menu != blank -%}
+                {%- for link in block.settings.menu.links -%}
+                  <li class="ks-drawer__row">
+                    <a href="{{ link.url }}">{{ link.title }}</a>
+                    {%- if link.links.size > 0 -%}
+                      <button type="button" data-ks-forward="{{ key }}--{{ link.handle }}" data-ks-title="{{ link.title | escape }}" aria-label="Open {{ link.title | escape }}">
+                        {% render 'ks-icon', icon: 'chevron' %}
+                      </button>
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              {%- endif -%}
+              {%- for extra in section.blocks -%}
+                {%- if extra.type == 'column' -%}
+                  {%- assign extra_key = extra.settings.parent | handleize -%}
+                  {%- if extra_key == key and extra.settings.heading != blank -%}
+                    <li class="ks-drawer__row">
+                      <a href="{{ extra.settings.heading_link | default: routes.all_products_collection_url }}">{{ extra.settings.heading }}</a>
+                      <button type="button" data-ks-forward="col-{{ extra.id }}" data-ks-title="{{ extra.settings.heading | escape }}" aria-label="Open {{ extra.settings.heading | escape }}">
+                        {% render 'ks-icon', icon: 'chevron' %}
+                      </button>
+                    </li>
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+            <div class="ks-drawer__promos">
+              {%- for extra in section.blocks -%}
+                {%- if extra.type == 'promo' -%}
+                  {%- assign extra_key = extra.settings.parent | handleize -%}
+                  {%- if extra_key == key -%}
+                    <a class="ks-mega__promo" href="{{ extra.settings.link | default: routes.all_products_collection_url }}">
+                      {% render 'ks-image',
+                        image: extra.settings.image,
+                        image_url: extra.settings.image_url,
+                        mobile_image: extra.settings.mobile_image,
+                        mobile_url: extra.settings.mobile_url,
+                        alt: extra.settings.heading,
+                        focal: 'center',
+                        fit: 'cover',
+                        media_height: 180,
+                        loading: 'lazy'
+                      %}
+                      {%- if extra.settings.heading != blank -%}<span class="ks-mega__promo-copy"><strong>{{ extra.settings.heading }}</strong></span>{%- endif -%}
+                    </a>
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
+
+          {%- if block.settings.menu != blank -%}
+            {%- for link in block.settings.menu.links -%}
+              {%- if link.links.size > 0 -%}
+                <div class="ks-drawer__view" data-ks-view="{{ key }}--{{ link.handle }}" data-ks-title="{{ link.title | escape }}" hidden>
+                  <ul class="ks-drawer__list">
+                    <li class="ks-drawer__row"><a href="{{ link.url }}">Shop all</a></li>
+                    {%- for child in link.links -%}
+                      <li class="ks-drawer__row">
+                        <a href="{{ child.url }}">{{ child.title }}</a>
+                        {%- if child.links.size > 0 -%}
+                          <button type="button" data-ks-forward="{{ key }}--{{ link.handle }}--{{ child.handle }}" data-ks-title="{{ child.title | escape }}" aria-label="Open {{ child.title | escape }}">
+                            {% render 'ks-icon', icon: 'chevron' %}
+                          </button>
+                        {%- endif -%}
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                </div>
+                {%- for child in link.links -%}
+                  {%- if child.links.size > 0 -%}
+                    <div class="ks-drawer__view" data-ks-view="{{ key }}--{{ link.handle }}--{{ child.handle }}" data-ks-title="{{ child.title | escape }}" hidden>
+                      <ul class="ks-drawer__list">
+                        <li class="ks-drawer__row"><a href="{{ child.url }}">Shop all</a></li>
+                        {%- for grand in child.links -%}
+                          <li class="ks-drawer__row"><a href="{{ grand.url }}">{{ grand.title }}</a></li>
+                        {%- endfor -%}
+                      </ul>
+                    </div>
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- for extra in section.blocks -%}
+        {%- if extra.type == 'column' -%}
+          <div class="ks-drawer__view" data-ks-view="col-{{ extra.id }}" data-ks-title="{{ extra.settings.heading | escape }}" hidden>
+            <ul class="ks-drawer__list">
+              {%- if extra.settings.heading != blank -%}
+                <li class="ks-drawer__row"><a href="{{ extra.settings.heading_link | default: routes.all_products_collection_url }}">Shop all</a></li>
+              {%- endif -%}
+              {%- for i in (1..6) -%}
+                {%- assign label_id = 'link_' | append: i | append: '_label' -%}
+                {%- assign url_id = 'link_' | append: i | append: '_url' -%}
+                {%- if extra.settings[label_id] != blank -%}
+                  <li class="ks-drawer__row"><a href="{{ extra.settings[url_id] | default: routes.all_products_collection_url }}">{{ extra.settings[label_id] }}</a></li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
   </div>
 </div>
 
 <div class="ks-cart" data-ks-cart>
   <div class="ks-cart__backdrop" data-ks-close></div>
-  <div class="ks-cart__panel" role="dialog" aria-label="Bag">
+  <div class="ks-cart__panel" role="dialog" aria-modal="true" aria-label="Bag">
     <div class="ks-cart__head">
       <strong>Your bag</strong>
-      <button class="ks-icon-btn" type="button" data-ks-close aria-label="Close">×</button>
+      <button class="ks-icon-btn" type="button" data-ks-close aria-label="Close bag">{% render 'ks-icon', icon: 'close' %}</button>
     </div>
     <ul class="ks-cart__items" data-ks-cart-items>
       {%- if cart.item_count == 0 -%}
@@ -113,7 +463,7 @@
     </ul>
     <p class="ks-cart__sub"><span>Subtotal</span><span data-ks-subtotal>{{ cart.total_price | money }}</span></p>
     <a class="ks-btn" href="{{ routes.cart_url }}">View bag</a>
-    <form class="ks-cart__checkout" action="{{ routes.cart_url }}" method="post" style="margin-top:8px">
+    <form class="ks-cart__checkout" action="{{ routes.cart_url }}" method="post">
       <button class="ks-btn" type="submit" name="checkout">Checkout</button>
     </form>
   </div>
@@ -124,27 +474,106 @@
   "name": "KS header",
   "tag": "section",
   "class": "ks-home",
+  "enabled_on": { "groups": ["header"] },
+  "max_blocks": 40,
   "settings": [
+    { "type": "paragraph", "content": "Add a menu item for each top link. Assign a Shopify navigation menu for mega-menu columns, or add column and promo blocks. Match the Parent label to the menu item label." },
+    { "type": "checkbox", "id": "show_desktop", "label": "Show on desktop", "default": true },
+    { "type": "checkbox", "id": "show_mobile", "label": "Show on mobile", "default": true },
     { "type": "image_picker", "id": "logo", "label": "Logo image" },
     { "type": "text", "id": "logo_text", "label": "Text logo", "default": "kate spade" },
     { "type": "text", "id": "logo_sub", "label": "Logo subline", "default": "NEW YORK" },
     { "type": "checkbox", "id": "show_mark", "label": "Show text-logo mark", "default": true },
-    { "type": "range", "id": "logo_width", "min": 60, "max": 280, "step": 4, "unit": "px", "label": "Logo width desktop", "default": 148 },
-    { "type": "range", "id": "logo_width_mobile", "min": 60, "max": 220, "step": 4, "unit": "px", "label": "Logo width mobile", "default": 120 },
+    { "type": "range", "id": "logo_width", "min": 80, "max": 280, "step": 4, "unit": "px", "label": "Logo width desktop", "default": 168 },
+    { "type": "range", "id": "logo_width_mobile", "min": 80, "max": 220, "step": 4, "unit": "px", "label": "Logo width mobile", "default": 128 },
     { "type": "checkbox", "id": "sticky", "label": "Sticky header", "default": true },
     { "type": "checkbox", "id": "transparent", "label": "Transparent until scroll", "default": false },
     { "type": "color", "id": "bg", "label": "Background", "default": "#ffffff" },
     { "type": "color", "id": "color", "label": "Text", "default": "#111111" },
-    { "type": "text", "id": "locale_label", "label": "Locale label", "default": "US" },
+    { "type": "range", "id": "padding_x", "min": 8, "max": 48, "step": 2, "unit": "px", "label": "Side padding", "default": 28 },
+    { "type": "range", "id": "nav_size", "min": 10, "max": 18, "step": 1, "unit": "px", "label": "Navigation size", "default": 12 },
+    { "type": "range", "id": "nav_spacing", "min": 0, "max": 6, "step": 1, "unit": "px", "label": "Navigation letter spacing", "default": 2 },
+    { "type": "checkbox", "id": "show_locale", "label": "Show language switcher", "default": true },
+    { "type": "checkbox", "id": "show_country", "label": "Show country selector", "default": true },
+    { "type": "text", "id": "locale_label", "label": "Locale label", "default": "US", "info": "Used when the store has one language." },
     { "type": "url", "id": "locale_link", "label": "Locale link" },
     { "type": "text", "id": "stores_label", "label": "Stores label", "default": "Stores" },
     { "type": "url", "id": "stores_link", "label": "Stores link" },
     { "type": "checkbox", "id": "show_search", "label": "Show search", "default": true },
     { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "Search" },
     { "type": "checkbox", "id": "show_wishlist", "label": "Show wishlist", "default": true },
-    { "type": "url", "id": "wishlist_link", "label": "Wishlist link" },
     { "type": "checkbox", "id": "show_account", "label": "Show account", "default": true }
   ],
-  "presets": [{ "name": "KS header" }]
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Menu item",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Handbags" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "link_list", "id": "menu", "label": "Mega menu", "info": "Top links become columns. Their child links become the column links." },
+        { "type": "checkbox", "id": "highlight", "label": "Highlight as sale", "default": false }
+      ]
+    },
+    {
+      "type": "column",
+      "name": "Mega column",
+      "settings": [
+        { "type": "text", "id": "parent", "label": "Parent menu label", "default": "Handbags", "info": "Must match a menu item label." },
+        { "type": "text", "id": "heading", "label": "Column heading", "default": "Shop handbags" },
+        { "type": "url", "id": "heading_link", "label": "Heading link" },
+        { "type": "text", "id": "link_1_label", "label": "Link 1", "default": "Shop all" },
+        { "type": "url", "id": "link_1_url", "label": "Link 1 URL" },
+        { "type": "text", "id": "link_2_label", "label": "Link 2" },
+        { "type": "url", "id": "link_2_url", "label": "Link 2 URL" },
+        { "type": "text", "id": "link_3_label", "label": "Link 3" },
+        { "type": "url", "id": "link_3_url", "label": "Link 3 URL" },
+        { "type": "text", "id": "link_4_label", "label": "Link 4" },
+        { "type": "url", "id": "link_4_url", "label": "Link 4 URL" },
+        { "type": "text", "id": "link_5_label", "label": "Link 5" },
+        { "type": "url", "id": "link_5_url", "label": "Link 5 URL" },
+        { "type": "text", "id": "link_6_label", "label": "Link 6" },
+        { "type": "url", "id": "link_6_url", "label": "Link 6 URL" }
+      ]
+    },
+    {
+      "type": "promo",
+      "name": "Promo image",
+      "settings": [
+        { "type": "text", "id": "parent", "label": "Parent menu label", "default": "Handbags" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_url", "label": "Image URL", "info": "Used when filled. Otherwise the uploaded image is used." },
+        { "type": "image_picker", "id": "mobile_image", "label": "Mobile image" },
+        { "type": "text", "id": "mobile_url", "label": "Mobile image URL" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "New handbags" },
+        { "type": "text", "id": "text", "label": "Description" },
+        { "type": "text", "id": "button_label", "label": "Button", "default": "Shop now" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "select", "id": "focal", "label": "Image position", "default": "center", "options": [
+          { "value": "center", "label": "Center" },
+          { "value": "top", "label": "Top" },
+          { "value": "bottom", "label": "Bottom" }
+        ]},
+        { "type": "range", "id": "media_height", "min": 120, "max": 520, "step": 10, "unit": "px", "label": "Image height", "default": 280 },
+        { "type": "color", "id": "overlay_color", "label": "Overlay", "default": "#000000" },
+        { "type": "range", "id": "overlay_opacity", "min": 0, "max": 80, "step": 1, "unit": "%", "label": "Overlay opacity", "default": 0 }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KS header",
+      "blocks": [
+        { "type": "item", "settings": { "label": "New" } },
+        { "type": "item", "settings": { "label": "Handbags" } },
+        { "type": "item", "settings": { "label": "Wallets" } },
+        { "type": "item", "settings": { "label": "Shoes" } },
+        { "type": "item", "settings": { "label": "Clothing" } },
+        { "type": "item", "settings": { "label": "Accessories" } },
+        { "type": "item", "settings": { "label": "Gifts" } },
+        { "type": "item", "settings": { "label": "Sale", "highlight": true } }
+      ]
+    }
+  ]
 }
 {% endschema %}

@@ -1,10 +1,10 @@
 {%- if section.settings.show_bar -%}
   <div
-    class="ks-announce"
+    class="ks-announce{% if section.settings.show_desktop == false %} ks-hide-d{% endif %}{% if section.settings.show_mobile == false %} ks-hide-m{% endif %}"
     data-ks-announce
     data-autoplay="{{ section.settings.autoplay }}"
     data-speed="{{ section.settings.delay | times: 1000 }}"
-    style="background: {{ section.settings.bg }}; color: {{ section.settings.color }};"
+    style="background: {{ section.settings.bg }}; color: {{ section.settings.color }}; --ks-announce-size: {{ section.settings.font_size | default: 11 }}px;"
   >
     <div class="ks-announce__track">
       {%- for block in section.blocks -%}
@@ -29,14 +29,18 @@
   "name": "KS announcement bar",
   "tag": "section",
   "class": "ks-home",
+  "enabled_on": { "groups": ["header"] },
   "max_blocks": 8,
   "settings": [
     { "type": "checkbox", "id": "show_bar", "label": "Show announcement bar", "default": true },
+    { "type": "checkbox", "id": "show_desktop", "label": "Show on desktop", "default": true },
+    { "type": "checkbox", "id": "show_mobile", "label": "Show on mobile", "default": true },
     { "type": "checkbox", "id": "autoplay", "label": "Autoplay", "default": true },
     { "type": "range", "id": "delay", "min": 2, "max": 12, "step": 1, "unit": "s", "label": "Slide duration", "default": 5 },
     { "type": "checkbox", "id": "show_arrows", "label": "Show arrows", "default": true },
     { "type": "color", "id": "bg", "label": "Background", "default": "#111111" },
-    { "type": "color", "id": "color", "label": "Text", "default": "#ffffff" }
+    { "type": "color", "id": "color", "label": "Text", "default": "#ffffff" },
+    { "type": "range", "id": "font_size", "min": 10, "max": 18, "step": 1, "unit": "px", "label": "Font size", "default": 11 }
   ],
   "blocks": [
     {

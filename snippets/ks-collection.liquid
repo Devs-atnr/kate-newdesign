@@ -15,6 +15,7 @@
       <header class="ks-section__head">
         {%- if section.settings.eyebrow != blank -%}<p class="ks-eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
         {%- if section.settings.heading != blank -%}<h2 class="ks-heading">{{ section.settings.heading }}</h2>{%- endif -%}
+        {%- if section.settings.subheading != blank -%}<p class="ks-subheading">{{ section.settings.subheading }}</p>{%- endif -%}
         {%- if section.settings.text != blank -%}<div class="ks-text rte">{{ section.settings.text }}</div>{%- endif -%}
       </header>
     {%- endif -%}
@@ -25,7 +26,7 @@
         {%- endif -%}
         <div class="ks-products__grid {% if layout == 'carousel' %}is-carousel{% endif %}" data-ks-track>
           {%- for product in collection.products limit: limit -%}
-            {% render 'ks-product-card', product: product, section: section %}
+            {% render 'ks-product-card', product: product %}
           {%- endfor -%}
         </div>
         {%- if layout == 'carousel' and section.settings.show_arrows -%}

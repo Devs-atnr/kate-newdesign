@@ -9,13 +9,54 @@
  */
 {
   "sections": {
+    "ks_sale_hero": {
+      "type": "ks-sale-hero",
+      "blocks": {
+        "slide1": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/hero-desktop-12-3-26-2x.webp",
+            "image_url": "",
+            "mobile_url": "",
+            "eyebrow": "End of Season Sale",
+            "heading": "Extra 40% off sale styles",
+            "button_label": "Shop sale",
+            "button_link": "shopify://collections/ramadan-specials",
+            "text_color": "#ffffff",
+            "button_bg": "#ffffff",
+            "button_color": "#111111",
+            "align": "center",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "slide1"
+      ],
+      "settings": {
+        "show_desktop": true,
+        "show_mobile": true,
+        "autoplay": false,
+        "duration": 6,
+        "overlay_header": true,
+        "show_arrows": false,
+        "height": 680,
+        "height_mobile": 640,
+        "eyebrow_size": 28,
+        "eyebrow_size_mobile": 22,
+        "heading_size": 58,
+        "heading_size_mobile": 40
+      }
+    },
     "summer_sale_banner_QrxFYW": {
       "type": "summer-sale-banner",
+      "disabled": true,
       "name": "Summer Sale Banner",
       "settings": {
         "image_desktop": "shopify://shop_images/hero-desktop-12-3-26-2x.webp",
         "adapt_to_image": true,
-        "desktop_height": 220,
+        "desktop_height": 530,
         "mobile_height": 130,
         "padding_top": 0,
         "padding_bottom": 0,
@@ -623,39 +664,6 @@
         "pad_bottom": 24,
         "pad_top_m": 32,
         "pad_bottom_m": 16
-      }
-    },
-    "ks_sale_hero": {
-      "type": "ks-sale-hero",
-      "blocks": {
-        "slide1": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/Desktop_Ramadan_Kareem.jpg",
-            "mobile_image": "shopify://shop_images/Mobile_Ramadan_Kareem.jpg",
-            "eyebrow": "End of Season Sale",
-            "heading": "Extra 40% off sale styles",
-            "button_label": "Shop sale",
-            "button_link": "shopify://collections/ramadan-specials",
-            "text_color": "#ffffff",
-            "button_bg": "#ffffff",
-            "button_color": "#111111",
-            "align": "center",
-            "overlay_opacity": 0
-          }
-        }
-      },
-      "block_order": [
-        "slide1"
-      ],
-      "settings": {
-        "height": 680,
-        "height_mobile": 640,
-        "eyebrow_size": 28,
-        "eyebrow_size_mobile": 22,
-        "heading_size": 58,
-        "heading_size_mobile": 40,
-        "overlay_header": true
       }
     }
   },

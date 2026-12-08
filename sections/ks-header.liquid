@@ -10,7 +10,23 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
       {%- if section.settings.locale_label != blank -%}
-        <a class="ks-header__util" href="{{ section.settings.locale_link | default: '#' }}">{{ section.settings.locale_label }}</a>
+        {%- liquid
+          assign locale_href = section.settings.locale_link
+          if locale_href == blank
+            for language in localization.available_languages
+              if language.iso_code == 'en'
+                assign locale_href = language.root_url
+              endif
+            endfor
+          endif
+          if locale_href == blank
+            assign locale_href = routes.root_url
+          endif
+          if request.query_string != blank
+            assign locale_href = locale_href | append: '?' | append: request.query_string
+          endif
+        -%}
+        <a class="ks-header__util" href="{{ locale_href }}">{{ section.settings.locale_label }}</a>
       {%- endif -%}
       {%- if section.settings.stores_label != blank -%}
         <a class="ks-header__util" href="{{ section.settings.stores_link | default: '/pages/store-locator' }}">{{ section.settings.stores_label }}</a>

@@ -5,6 +5,24 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    {%- if template.name == 'index' and request.locale.iso_code != 'en' and request.design_mode == false -%}
+      {%- for language in localization.available_languages -%}
+        {%- if language.iso_code == 'en' -%}
+          <script>
+            (function () {
+              try {
+                if (sessionStorage.getItem('ks-open-en') === '1') return;
+                sessionStorage.setItem('ks-open-en', '1');
+              } catch (e) {}
+              var root = {{ language.root_url | json }};
+              var url = new URL(root, window.location.origin);
+              url.search = window.location.search;
+              if (url.pathname !== window.location.pathname) window.location.replace(url.href);
+            })();
+          </script>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
     <meta name="theme-color" content="">
 
     {%- comment -%} LCP hero preload only — no content-hiding overlay CSS {%- endcomment -%}

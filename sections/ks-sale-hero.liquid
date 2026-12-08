@@ -1,5 +1,11 @@
+{%- liquid
+  assign under_header = false
+  if section.settings.overlay_header and request.page_type == 'index' and section.index == 1
+    assign under_header = true
+  endif
+-%}
 <div
-  class="ks-sale"
+  class="ks-sale{% if under_header %} ks-sale--under{% endif %}"
   id="KSSale-{{ section.id }}"
   data-ks-sale
   data-autoplay="{{ section.settings.autoplay }}"
@@ -92,8 +98,8 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 14px;
-    padding: 48px 24px;
+    gap: 10px;
+    padding: 48px 40px;
     box-sizing: border-box;
   }
   #KSSale-{{ section.id }} .ks-sale__eyebrow {
@@ -105,12 +111,12 @@
   }
   #KSSale-{{ section.id }} .ks-sale__heading {
     margin: 0;
-    max-width: 16ch;
+    max-width: 100%;
     font-family: Georgia, "Times New Roman", serif;
     font-size: var(--ks-sale-heading, 58px);
-    font-weight: 500;
-    line-height: 1.05;
-    letter-spacing: 0.02em;
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: 0.035em;
     text-transform: uppercase;
   }
   #KSSale-{{ section.id }} .ks-sale__btn {
@@ -118,14 +124,32 @@
     align-items: center;
     justify-content: center;
     min-height: 44px;
-    margin-top: 8px;
-    padding: 10px 22px;
+    margin-top: 14px;
+    padding: 12px 26px;
     border-radius: 999px;
     text-decoration: none;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
+  }
+  @media (min-width: 990px) {
+    body:has(.ks-sale--under) .section-header .header-wrapper {
+      background: transparent !important;
+      border-bottom-color: transparent !important;
+      box-shadow: none !important;
+    }
+    body:has(.ks-sale--under) .section-header.scrolled-past-header .header-wrapper,
+    body:has(.ks-sale--under) .section-header.shopify-section-header-sticky .header-wrapper {
+      background: #fff !important;
+      border-bottom-color: rgba(0, 0, 0, 0.08) !important;
+    }
+    body:has(.ks-sale--under) .shopify-section:has(.ks-sale--under) {
+      margin-top: calc(-1 * var(--header-height, 140px));
+    }
+    #KSSale-{{ section.id }}.ks-sale--under .ks-sale__content {
+      padding-top: calc(var(--header-height, 140px) + 24px);
+    }
   }
   #KSSale-{{ section.id }} .ks-sale__arrow {
     position: absolute;
@@ -147,7 +171,7 @@
     #KSSale-{{ section.id }} .ks-sale__content { min-height: var(--ks-sale-h-m, 560px); }
     #KSSale-{{ section.id }} .ks-sale__content { padding: 32px 20px; gap: 10px; }
     #KSSale-{{ section.id }} .ks-sale__eyebrow { font-size: var(--ks-sale-eyebrow-m, 22px); }
-    #KSSale-{{ section.id }} .ks-sale__heading { font-size: var(--ks-sale-heading-m, 36px); max-width: 12ch; }
+    #KSSale-{{ section.id }} .ks-sale__heading { font-size: var(--ks-sale-heading-m, 40px); max-width: 14ch; line-height: 1.05; }
     #KSSale-{{ section.id }} .ks-sale__btn { min-height: 42px; padding: 10px 18px; }
   }
 </style>
@@ -184,6 +208,7 @@
     { "type": "checkbox", "id": "show_mobile", "label": "Show on mobile", "default": true },
     { "type": "checkbox", "id": "autoplay", "label": "Autoplay", "default": false },
     { "type": "range", "id": "duration", "min": 3, "max": 12, "step": 1, "unit": "s", "label": "Slide duration", "default": 6 },
+    { "type": "checkbox", "id": "overlay_header", "label": "Place behind the header on desktop", "info": "On the homepage, the header is transparent over the first banner and turns white after you scroll. Mobile keeps the solid header.", "default": true },
     { "type": "checkbox", "id": "show_arrows", "label": "Show arrows when there is more than one slide", "default": false },
     { "type": "range", "id": "height", "min": 360, "max": 980, "step": 20, "unit": "px", "label": "Height desktop", "default": 640 },
     { "type": "range", "id": "height_mobile", "min": 320, "max": 900, "step": 20, "unit": "px", "label": "Height mobile", "default": 620 },

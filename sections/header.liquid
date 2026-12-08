@@ -153,13 +153,23 @@ button.mega-menu__tab.active {
   flex: 0 0 250px;
   padding: 8px 0 24px;
 }
+.mega-menu[open] .mega-menu__content {
+  height: auto !important;
+  max-height: none;
+  overflow: visible;
+  padding-bottom: 28px;
+}
 .mega-menu__image-container {
   position: relative;
   width: min(460px, 46%);
-  height: 320px;
+  height: auto;
+  min-height: 0;
   margin-left: auto;
   overflow: hidden;
   flex: 0 0 460px;
+}
+.mega-menu__image-container:not(:has(.mega-menu__image.active img)):not(:has(.mega-menu__image.active video)) {
+  display: none;
 }
 
 .mega-menu__image {
@@ -174,8 +184,9 @@ button.mega-menu__tab.active {
 }
 
 .mega-menu__image.active {
+  position: relative;
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
   pointer-events: auto;
 }
 
@@ -229,20 +240,30 @@ button.mega-menu__tab.active {
     line-height: 1;
   }
   .desktop-search {
-    width: 168px;
+    width: 190px;
+  }
+  .desktop-search .field,
+  .desktop-search .field:before,
+  .desktop-search .field:after {
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    min-height: 0;
+    content: none;
   }
   .desktop-search .field {
-    border-bottom: 1px solid #111;
-    min-height: 0;
+    border-bottom: 1px solid #111 !important;
   }
   .desktop-search .search__input.field__input {
-    height: 30px;
+    height: 28px;
     min-height: 0;
-    padding: 0 26px 2px 0 !important;
+    padding: 0 22px 4px 0 !important;
     font-size: 13px;
     font-family: Helvetica, Arial, sans-serif;
-    background: transparent;
-    box-shadow: none;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
   }
   .desktop-search .search__button {
     position: absolute;

@@ -1,43 +1,68 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
+  "name": "t:sections.header.name",
   "type": "header",
-  "name": "Header",
   "sections": {
-    "announcement": {
-      "type": "ks-announcement",
+    "announcement-bar": {
+      "type": "announcement-bar",
       "blocks": {
-        "msg1": {
-          "type": "message",
+        "header_Myc6UK": {
+          "type": "header",
+          "disabled": true,
           "settings": {
-            "message": "Enjoy 15% off your first order when you sign up"
+            "message": "To ensure you celebrate your Eid with Coach, place your orders online by 14th March (25th Ramadan) to receive your shipment before EID."
           }
         },
-        "msg2": {
-          "type": "message",
+        "header_yeXDqr": {
+          "type": "header",
           "settings": {
-            "message": "Complimentary shipping on qualifying orders"
+            "message": "TO ENSURE YOU CELEBRATE YOUR EID WITH COACH, PLACE YOUR ORDERS ONLINE BY 21ST\nMAY 12PM NOON, TO RECEIVE YOUR SHIPMENT BEFORE EID."
           }
         }
       },
-      "block_order": ["msg1", "msg2"],
+      "block_order": [
+        "header_Myc6UK",
+        "header_yeXDqr"
+      ],
+      "disabled": true,
       "settings": {
-        "bg": "#111111",
-        "color": "#ffffff"
+        "show_announcement_bar": true,
+        "autoplay": true,
+        "delay": "5000",
+        "colorBackground": "#000000",
+        "colorText": "#ffffff"
       }
     },
     "header": {
-      "type": "ks-header",
+      "type": "header",
       "settings": {
+        "logo_position": "top-center",
         "menu": "main-menu-1",
-        "logo_text": "kate spade",
-        "logo_sub": "NEW YORK",
-        "sticky": true,
-        "show_search": true,
-        "show_wishlist": true,
-        "show_account": true,
-        "show_country": true,
-        "stores_label": "Stores"
+        "menu_type_desktop": "mega",
+        "sticky_header_type": "on-scroll-up",
+        "show_line_separator": true,
+        "color_scheme": "scheme-1",
+        "menu_color_scheme": "scheme-1",
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "enable_customer_avatar": true,
+        "mobile_logo_position": "center",
+        "margin_bottom": 0,
+        "padding_top": 20,
+        "padding_bottom": 0
       }
     }
   },
-  "order": ["announcement", "header"]
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
 }

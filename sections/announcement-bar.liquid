@@ -1,12 +1,35 @@
 {%- if section.blocks.size > 0 and section.settings.show_announcement_bar -%}
-<div class="pro-announcement-bar" data-announcement>
+<div
+  class="pro-announcement-bar"
+  id="AnnBar-{{ section.id }}"
+  style="
+    --ann-bg: {{ section.settings.colorBackground }};
+    --ann-text: {{ section.settings.colorText }};
+    --ann-font: {{ section.settings.font_family }};
+    --ann-size: {{ section.settings.font_size }}px;
+    --ann-size-m: {{ section.settings.font_size_mobile }}px;
+    --ann-weight: {{ section.settings.font_weight }};
+    --ann-spacing: {{ section.settings.letter_spacing | divided_by: 100.0 }}em;
+    --ann-arrow: {{ section.settings.arrow_color }};
+    --ann-arrow-size: {{ section.settings.arrow_size }}px;
+    --ann-height: {{ section.settings.bar_height }}px;
+    --ann-speed: {{ section.settings.transition_speed }}ms;
+    --ann-arrow-offset: {% if section.settings.arrow_position == 'inset' %}12px{% else %}0px{% endif %};
+  "
+>
   {%- if section.blocks.size > 1 -%}
     <button class="pro-ann-arrow pro-ann-arrow--prev" type="button" data-ann-prev aria-label="Previous announcement">&lt;</button>
   {%- endif -%}
-  <div class="pro-messages">
-    {%- for block in section.blocks -%}
-      <div class="pro-message{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}>{{ block.settings.message | newline_to_br | replace: '<br />', ' ' | strip }}</div>
-    {%- endfor -%}
+  <div class="pro-ann-viewport" data-ann-viewport>
+    <div class="pro-ann-track" data-ann-track>
+      {%- for block in section.blocks -%}
+        {%- if block.settings.link != blank -%}
+          <a class="pro-message" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>{{ block.settings.message | newline_to_br | replace: '<br />', ' ' | strip }}</a>
+        {%- else -%}
+          <div class="pro-message" {{ block.shopify_attributes }}>{{ block.settings.message | newline_to_br | replace: '<br />', ' ' | strip }}</div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
   </div>
   {%- if section.blocks.size > 1 -%}
     <button class="pro-ann-arrow pro-ann-arrow--next" type="button" data-ann-next aria-label="Next announcement">&gt;</button>
@@ -15,85 +38,127 @@
 
 <script>
   (function () {
-    var root = document.querySelector('#shopify-section-{{ section.id }} [data-announcement]');
-    if (!root) return;
-    var messages = root.querySelectorAll('.pro-message');
-    if (messages.length < 2) return;
+    var root = document.getElementById('AnnBar-{{ section.id }}');
+    if (!root || root.dataset.bound === 'true') return;
+    root.dataset.bound = 'true';
+    var track = root.querySelector('[data-ann-track]');
+    var viewport = root.querySelector('[data-ann-viewport]');
+    var slides = track ? track.children : [];
+    var count = slides.length;
+    if (!track || count < 2) return;
     var index = 0;
+    var timer = null;
+    var autoplay = {{ section.settings.autoplay | json }};
+    var interval = {{ section.settings.interval | times: 1000 }};
     function show(next) {
-      index = (next + messages.length) % messages.length;
-      messages.forEach(function (message, i) {
-        message.classList.toggle('is-active', i === index);
-      });
+      index = (next + count) % count;
+      var shift = document.documentElement.getAttribute('dir') === 'rtl' ? index * 100 : index * -100;
+      track.style.transform = 'translate3d(' + shift + '%, 0, 0)';
+    }
+    function stop() {
+      if (timer) window.clearInterval(timer);
+      timer = null;
+    }
+    function start() {
+      if (!autoplay) return;
+      stop();
+      timer = window.setInterval(function () { show(index + 1); }, interval);
     }
     var prev = root.querySelector('[data-ann-prev]');
     var next = root.querySelector('[data-ann-next]');
-    if (prev) prev.addEventListener('click', function () { show(index - 1); });
-    if (next) next.addEventListener('click', function () { show(index + 1); });
-    {%- if section.settings.autoplay -%}
-      setInterval(function () { show(index + 1); }, {{ section.settings.delay | default: 5000 | plus: 0 }});
-    {%- endif -%}
+    if (prev) prev.addEventListener('click', function () { show(index - 1); start(); });
+    if (next) next.addEventListener('click', function () { show(index + 1); start(); });
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', start);
+    var startX = 0;
+    viewport.addEventListener('touchstart', function (event) {
+      startX = event.changedTouches[0].clientX;
+      stop();
+    }, { passive: true });
+    viewport.addEventListener('touchend', function (event) {
+      var delta = event.changedTouches[0].clientX - startX;
+      if (Math.abs(delta) > 40) show(delta < 0 ? index + 1 : index - 1);
+      start();
+    }, { passive: true });
+    show(0);
+    start();
   })();
 </script>
 
 <style>
-  #shopify-section-{{ section.id }} .pro-announcement-bar {
+  #shopify-section-{{ section.id }} { width: 100%; }
+  #AnnBar-{{ section.id }} {
     position: relative;
     display: flex;
     align-items: center;
-    min-height: 36px;
-    background: {{ section.settings.colorBackground }};
+    min-height: var(--ann-height);
+    background: var(--ann-bg);
     overflow: hidden;
   }
-
-  #shopify-section-{{ section.id }} .pro-messages {
+  #AnnBar-{{ section.id }} .pro-ann-viewport {
     width: 100%;
-    min-width: 0;
+    overflow: hidden;
   }
-
-  #shopify-section-{{ section.id }} .pro-message {
-    display: none;
+  #AnnBar-{{ section.id }} .pro-ann-track {
+    display: flex;
+    width: 100%;
+    transition: transform var(--ann-speed) ease;
+    will-change: transform;
+  }
+  #AnnBar-{{ section.id }} .pro-message {
+    flex: 0 0 100%;
+    min-width: 0;
     margin: 0;
-    padding: 8px 46px;
-    color: {{ section.settings.colorText }};
-    font-family: Helvetica, Arial, sans-serif;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    line-height: 1.2;
+    padding: 0 calc(var(--ann-arrow-size) + 24px);
+    color: var(--ann-text);
+    font-family: var(--ann-font);
+    font-size: var(--ann-size);
+    font-weight: var(--ann-weight);
+    letter-spacing: var(--ann-spacing);
+    line-height: var(--ann-height);
     text-align: center;
     text-transform: uppercase;
+    text-decoration: none;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    box-sizing: border-box;
   }
-
-  #shopify-section-{{ section.id }} .pro-message.is-active {
-    display: block;
-  }
-
-  #shopify-section-{{ section.id }} .pro-ann-arrow {
+  #AnnBar-{{ section.id }} .pro-ann-arrow {
     position: absolute;
     top: 0;
     bottom: 0;
     z-index: 2;
     display: grid;
     place-items: center;
-    width: 42px;
+    width: calc(var(--ann-arrow-size) + 20px);
     margin: 0;
     padding: 0;
     border: 0;
     background: transparent;
-    color: {{ section.settings.colorText }};
+    color: var(--ann-arrow);
     font-family: Helvetica, Arial, sans-serif;
-    font-size: 16px;
+    font-size: var(--ann-arrow-size);
     font-weight: 300;
     line-height: 1;
     cursor: pointer;
   }
-
-  #shopify-section-{{ section.id }} .pro-ann-arrow--prev { left: 0; }
-  #shopify-section-{{ section.id }} .pro-ann-arrow--next { right: 0; }
+  #AnnBar-{{ section.id }} .pro-ann-arrow--prev { left: var(--ann-arrow-offset); }
+  #AnnBar-{{ section.id }} .pro-ann-arrow--next { right: var(--ann-arrow-offset); }
+  {%- unless section.settings.arrows_desktop -%}
+    @media screen and (min-width: 750px) {
+      #AnnBar-{{ section.id }} .pro-ann-arrow { display: none; }
+    }
+  {%- endunless -%}
+  {%- unless section.settings.arrows_mobile -%}
+    @media screen and (max-width: 749px) {
+      #AnnBar-{{ section.id }} .pro-ann-arrow { display: none; }
+      #AnnBar-{{ section.id }} .pro-message { padding-left: 16px; padding-right: 16px; }
+    }
+  {%- endunless -%}
+  @media screen and (max-width: 749px) {
+    #AnnBar-{{ section.id }} .pro-message { font-size: var(--ann-size-m); }
+  }
 </style>
 {%- endif -%}
 
@@ -101,47 +166,47 @@
 {
   "name": "Announcement Bar",
   "settings": [
-    {
-      "type": "checkbox",
-      "id": "show_announcement_bar",
-      "label": "Show"
-    },
-    {
-      "type": "checkbox",
-      "id": "autoplay",
-      "label": "Autoplay"
-    },
-    {
-      "type": "text",
-      "id": "delay",
-      "label": "Delay between transitions (in ms)",
-      "default": "5000"
-    },
-    {
-      "type": "color",
-      "id": "colorBackground",
-      "label": "Background color",
-      "default": "#ffffff"
-    },
-    {
-      "type": "color",
-      "id": "colorText",
-      "label": "Text color",
-      "default": "#000"
-    }
+    { "type": "checkbox", "id": "show_announcement_bar", "label": "Show announcement bar", "default": true },
+    { "type": "checkbox", "id": "autoplay", "label": "Autoplay", "default": true },
+    { "type": "range", "id": "interval", "min": 2, "max": 12, "step": 1, "unit": "s", "label": "Autoplay interval", "default": 5 },
+    { "type": "range", "id": "transition_speed", "min": 0, "max": 1000, "step": 50, "unit": "ms", "label": "Slide transition speed", "default": 400 },
+    { "type": "color", "id": "colorBackground", "label": "Background color", "default": "#000000" },
+    { "type": "color", "id": "colorText", "label": "Text color", "default": "#ffffff" },
+    { "type": "color", "id": "arrow_color", "label": "Arrow color", "default": "#ffffff" },
+    { "type": "select", "id": "font_family", "label": "Font family", "default": "Helvetica, Arial, sans-serif", "options": [
+      { "value": "Helvetica, Arial, sans-serif", "label": "Helvetica" },
+      { "value": "HelveticaLTPro-Roman, Helvetica, Arial, sans-serif", "label": "Helvetica LT Pro" },
+      { "value": "Georgia, Times New Roman, serif", "label": "Georgia" },
+      { "value": "inherit", "label": "Theme body" }
+    ]},
+    { "type": "range", "id": "font_size", "min": 9, "max": 18, "step": 1, "unit": "px", "label": "Font size desktop", "default": 11 },
+    { "type": "range", "id": "font_size_mobile", "min": 8, "max": 16, "step": 1, "unit": "px", "label": "Font size mobile", "default": 10 },
+    { "type": "select", "id": "font_weight", "label": "Font weight", "default": "500", "options": [
+      { "value": "400", "label": "Regular" },
+      { "value": "500", "label": "Medium" },
+      { "value": "600", "label": "Semibold" },
+      { "value": "700", "label": "Bold" }
+    ]},
+    { "type": "range", "id": "letter_spacing", "min": 0, "max": 30, "step": 1, "label": "Letter spacing", "info": "12 equals 0.12em.", "default": 14 },
+    { "type": "range", "id": "arrow_size", "min": 12, "max": 28, "step": 1, "unit": "px", "label": "Arrow size", "default": 16 },
+    { "type": "select", "id": "arrow_position", "label": "Arrow position", "default": "edges", "options": [
+      { "value": "edges", "label": "Screen edges" },
+      { "value": "inset", "label": "Inset" }
+    ]},
+    { "type": "range", "id": "bar_height", "min": 28, "max": 64, "step": 1, "unit": "px", "label": "Bar height", "default": 36 },
+    { "type": "checkbox", "id": "arrows_desktop", "label": "Show arrows on desktop", "default": true },
+    { "type": "checkbox", "id": "arrows_mobile", "label": "Show arrows on mobile", "default": true }
   ],
   "blocks": [
     {
       "type": "header",
       "name": "Message",
       "settings": [
-        {
-          "id": "message",
-          "type": "textarea",
-          "label": "Message"
-        }
+        { "id": "message", "type": "textarea", "label": "Announcement text" },
+        { "id": "link", "type": "url", "label": "Announcement link" }
       ]
     }
-  ]
+  ],
+  "max_blocks": 12
 }
 {% endschema %}

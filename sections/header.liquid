@@ -323,29 +323,179 @@ transform: scale(1.03);
 
   .header--top-center .header__inline-menu > .list-menu--inline {
     justify-content: center;
-    gap: 22px;
+    gap: var(--nav-gap, 22px);
   }
 
   .header--top-center .header__inline-menu .header__menu-item,
-  .header--top-center .header__inline-menu summary.list-menu__item {
-    padding: 8px 0;
-    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    line-height: 1;
-  }
-
+  .header--top-center .header__inline-menu summary.list-menu__item,
   .header--top-center .header__inline-menu .header__menu-item span {
-    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
+    padding: 8px 0;
+    font-family: var(--nav-font, HelveticaLTPro-Roman, Helvetica, Arial, sans-serif);
+    font-size: var(--nav-size, 11px);
+    font-weight: var(--nav-weight, 500);
+    letter-spacing: var(--nav-spacing, 0.12em);
+    line-height: 1;
+    text-transform: var(--nav-transform, uppercase);
   }
 }
+
+.header__heading-logo-wrapper { position: relative; }
+.header__heading-logo--light {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  width: auto;
+  transform: translateX(-50%);
+}
+.header-wrapper.is-overlay.has-light-logo:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .header__heading-logo--light { display: block; }
+.header-wrapper.is-overlay.has-light-logo:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .header__heading-logo--dark { visibility: hidden; }
+.section-header.scrolled-past-header .header__heading-logo--light { display: none !important; }
+.section-header.scrolled-past-header .header__heading-logo--dark { visibility: visible !important; }
 </style>
 
+{%- liquid
+  assign header_position = section.settings.header_position | default: 'overlay'
+  assign header_overlay = false
+  if header_position == 'overlay'
+    if request.page_type == 'index' and section.settings.transparent_home
+      assign header_overlay = true
+    endif
+    assign extra_templates = section.settings.transparent_templates | downcase | replace: ' ', '' | split: ','
+    for extra_template in extra_templates
+      if extra_template != blank and extra_template == request.page_type
+        assign header_overlay = true
+      endif
+    endfor
+  endif
+  if request.page_type == 'collection' and section.settings.solid_collection
+    assign header_overlay = false
+  endif
+  if request.page_type == 'product' and section.settings.solid_product
+    assign header_overlay = false
+  endif
+  if request.page_type != 'index' and request.page_type != 'collection' and request.page_type != 'product' and section.settings.solid_other
+    assign header_overlay = false
+  endif
+-%}
 {%- style -%}
+  #shopify-section-{{ section.id }} .header-wrapper {
+    --nav-font: {{ section.settings.nav_font }};
+    --nav-size: {{ section.settings.nav_size }}px;
+    --nav-size-m: {{ section.settings.nav_size_mobile }}px;
+    --nav-weight: {{ section.settings.nav_weight }};
+    --nav-spacing: {{ section.settings.nav_spacing | divided_by: 100.0 }}em;
+    --nav-transform: {{ section.settings.nav_transform }};
+    --nav-gap: {{ section.settings.nav_gap }}px;
+    --logo-w: {{ section.settings.logo_width_desktop }}px;
+    --logo-w-m: {{ section.settings.logo_width_mobile }}px;
+    --icon-size: {{ section.settings.icon_size }}px;
+    --utility-size: {{ section.settings.utility_size }}px;
+    --header-speed: {{ section.settings.header_transition }}ms;
+    --header-solid: {{ section.settings.hover_background }};
+    --header-scroll: {{ section.settings.scroll_background }};
+  }
+  #shopify-section-{{ section.id }},
+  .shopify-section-group-header-group {
+    z-index: {{ section.settings.header_z }};
+  }
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} .header__heading-logo {
+      width: var(--logo-w);
+      max-width: var(--logo-w);
+      height: auto;
+    }
+    #shopify-section-{{ section.id }} .header__icon .icon,
+    #shopify-section-{{ section.id }} .header__icon svg {
+      width: var(--icon-size);
+      height: var(--icon-size);
+    }
+    #shopify-section-{{ section.id }} .store_Locat_Txt,
+    #shopify-section-{{ section.id }} .store_Locat_Txt a {
+      font-size: var(--utility-size);
+    }
+    {%- if section.settings.header_min_height > 0 -%}
+      #shopify-section-{{ section.id }} .header { min-height: {{ section.settings.header_min_height }}px; }
+    {%- endif -%}
+    {%- if section.settings.header_width > 0 -%}
+      #shopify-section-{{ section.id }} .header.page-width { max-width: {{ section.settings.header_width }}px; }
+    {%- endif -%}
+  }
+  @media screen and (max-width: 989px) {
+    #shopify-section-{{ section.id }} .header__heading-logo {
+      width: var(--logo-w-m);
+      max-width: var(--logo-w-m);
+    }
+    #shopify-section-{{ section.id }} .menu-drawer__menu-item {
+      font-family: var(--nav-font);
+      font-size: var(--nav-size-m);
+      font-weight: var(--nav-weight);
+      letter-spacing: var(--nav-spacing);
+      text-transform: var(--nav-transform);
+    }
+    {%- if section.settings.header_min_height_mobile > 0 -%}
+      #shopify-section-{{ section.id }} .header { min-height: {{ section.settings.header_min_height_mobile }}px; }
+    {%- endif -%}
+  }
+  {%- if header_overlay -%}
+    #shopify-section-{{ section.id }} .header-wrapper.is-overlay {
+      background: transparent !important;
+      border-bottom-color: transparent !important;
+      box-shadow: none !important;
+      transition: background-color var(--header-speed) ease, border-color var(--header-speed) ease, box-shadow var(--header-speed) ease;
+    }
+    #shopify-section-{{ section.id }} .header-wrapper.is-overlay:hover,
+    #shopify-section-{{ section.id }} .header-wrapper.is-overlay:focus-within,
+    #shopify-section-{{ section.id }} .header-wrapper.is-overlay:has(details[open]),
+    #shopify-section-{{ section.id }} .header-wrapper.is-overlay:has(.mega-menu[open]),
+    .section-header.scrolled-past-header#shopify-section-{{ section.id }} .header-wrapper.is-overlay {
+      background: var(--header-solid) !important;
+      border-bottom-color: rgba(0, 0, 0, 0.08) !important;
+      box-shadow: 0 5px 4px -3px rgb(0 0 0 / 10%) !important;
+    }
+    .section-header.scrolled-past-header#shopify-section-{{ section.id }} .header-wrapper.is-overlay {
+      background: var(--header-scroll) !important;
+    }
+    @media screen and (min-width: 990px) {
+      #MainContent > .shopify-section:first-child {
+        margin-top: calc(-1 * var(--header-height, 148px));
+      }
+      #MainContent > .shopify-section:first-child .ks-sale__content {
+        padding-top: calc(var(--header-height, 148px) + 24px);
+      }
+    }
+    {%- if section.settings.mobile_header == 'transparent' -%}
+      @media screen and (max-width: 989px) {
+        #MainContent > .shopify-section:first-child {
+          margin-top: calc(-1 * var(--header-height, 72px));
+        }
+      }
+    {%- else -%}
+      @media screen and (max-width: 989px) {
+        #shopify-section-{{ section.id }} .header-wrapper.is-overlay,
+        #shopify-section-{{ section.id }} .header-wrapper.is-overlay:hover {
+          background: var(--header-solid) !important;
+          border-bottom-color: rgba(0, 0, 0, 0.08) !important;
+          box-shadow: 0 5px 4px -3px rgb(0 0 0 / 10%) !important;
+        }
+        #shopify-section-{{ section.id }} .header__heading-logo--light { display: none !important; }
+        #shopify-section-{{ section.id }} .header__heading-logo--dark { visibility: visible !important; }
+      }
+    {%- endif -%}
+    {%- if section.settings.light_text -%}
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .header__menu-item,
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .header__menu-item span,
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .header__icon,
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .store_Locat_Txt a,
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .h2 {
+        color: {{ section.settings.transparent_text }} !important;
+      }
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .location_locator path {
+        fill: {{ section.settings.transparent_text }};
+      }
+    {%- endif -%}
+  {%- endif -%}
   .section-header {
     position: sticky; /* This is for fixing a Safari z-index issue. PR #2147 */
     margin-bottom: {{ section.settings.margin_bottom | times: 0.75 | round: 0 }}px;
@@ -375,7 +525,7 @@ transform: scale(1.03);
   endfor
 -%}
 
-<{% if section.settings.sticky_header_type != 'none' %}sticky-header data-sticky-type="{{ section.settings.sticky_header_type }}"{% else %}div{% endif %} class="header-wrapper color-{{ section.settings.color_scheme }} {% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %}">
+<{% if section.settings.sticky_header_type != 'none' %}sticky-header data-sticky-type="{{ section.settings.sticky_header_type }}"{% else %}div{% endif %} class="header-wrapper color-{{ section.settings.color_scheme }} {% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %}{% if header_overlay %} is-overlay{% endif %}{% if section.settings.logo_light != blank %} has-light-logo{% endif %}">
   {%- liquid
     assign social_links = false
     assign localization_forms = false
@@ -460,7 +610,7 @@ transform: scale(1.03);
                 {% capture sizes %}(max-width: {{ settings.logo_width | times: 2 }}px) 50vw, {{ settings.logo_width }}px{% endcapture %}
                 {% capture widths %}{{ settings.logo_width }}, {{ settings.logo_width | times: 1.5 | round }}, {{ settings.logo_width | times: 2 }}{% endcapture %}
                 {{ settings.logo | image_url: width: 600 | image_tag:
-                  class: 'header__heading-logo motion-reduce',
+                  class: 'header__heading-logo header__heading-logo--dark motion-reduce',
                   widths: widths,
                   height: logo_height,
                   width: settings.logo_width,
@@ -470,6 +620,15 @@ transform: scale(1.03);
                   loading: 'eager',
                   fetchpriority: 'low'
                 }}
+                {%- if section.settings.logo_light != blank -%}
+                  {{ section.settings.logo_light | image_url: width: 600 | image_tag:
+                    class: 'header__heading-logo header__heading-logo--light',
+                    height: logo_height,
+                    width: settings.logo_width,
+                    alt: logo_alt,
+                    loading: 'eager'
+                  }}
+                {%- endif -%}
               </div>
             {%- else -%}
               <span class="h2">{{ shop.name }}</span>
@@ -747,7 +906,7 @@ transform: scale(1.03);
                 {% capture sizes %}(min-width: 750px) {{ settings.logo_width }}px, 50vw{% endcapture %}
                 {% capture widths %}{{ settings.logo_width }}, {{ settings.logo_width | times: 1.5 | round }}, {{ settings.logo_width | times: 2 }}{% endcapture %}
                 {{ settings.logo | image_url: width: 600 | image_tag:
-                  class: 'header__heading-logo',
+                  class: 'header__heading-logo header__heading-logo--dark',
                   widths: widths,
                   height: logo_height,
                   width: settings.logo_width,
@@ -755,6 +914,14 @@ transform: scale(1.03);
                   sizes: sizes,
                   preload: true
                 }}
+                {%- if section.settings.logo_light != blank -%}
+                  {{ section.settings.logo_light | image_url: width: 600 | image_tag:
+                    class: 'header__heading-logo header__heading-logo--light',
+                    height: logo_height,
+                    width: settings.logo_width,
+                    alt: logo_alt
+                  }}
+                {%- endif -%}
               </div>
             {%- else -%}
               <span class="h2">{{ shop.name }}</span>
@@ -1670,6 +1837,264 @@ document.addEventListener("DOMContentLoaded", function () {
       ],
       "default": "center",
       "label": "t:sections.header.settings.mobile_logo_position.label"
+    },
+    {
+      "type": "header",
+      "content": "Header position"
+    },
+    {
+      "type": "select",
+      "id": "header_position",
+      "label": "Header position",
+      "default": "overlay",
+      "options": [
+        { "value": "overlay", "label": "Overlay hero" },
+        { "value": "above", "label": "Above hero" },
+        { "value": "below_announcement", "label": "Below announcement" },
+        { "value": "normal", "label": "Normal flow" }
+      ],
+      "info": "Overlay places the header on top of the first homepage section. The other options keep the header in normal flow under the announcement bar."
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_home",
+      "label": "Transparent header on homepage",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "transparent_templates",
+      "label": "Also transparent on these templates",
+      "info": "Comma-separated page types, such as page, blog. Collection and product stay solid when those options below are on."
+    },
+    {
+      "type": "checkbox",
+      "id": "solid_collection",
+      "label": "Solid header on collection pages",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "solid_product",
+      "label": "Solid header on product pages",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "solid_other",
+      "label": "Solid header on other pages",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "mobile_header",
+      "label": "Mobile header",
+      "default": "solid",
+      "options": [
+        { "value": "solid", "label": "Solid" },
+        { "value": "transparent", "label": "Transparent over the hero" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "hover_background",
+      "label": "Header background on hover",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "scroll_background",
+      "label": "Header background on scroll",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "header_transition",
+      "min": 0,
+      "max": 800,
+      "step": 50,
+      "unit": "ms",
+      "label": "Header transition speed",
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "header_z",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "label": "Header stack order",
+      "default": 6
+    },
+    {
+      "type": "header",
+      "content": "Header type"
+    },
+    {
+      "type": "select",
+      "id": "nav_font",
+      "label": "Navigation font",
+      "default": "HelveticaLTPro-Roman, Helvetica, Arial, sans-serif",
+      "options": [
+        { "value": "HelveticaLTPro-Roman, Helvetica, Arial, sans-serif", "label": "Helvetica LT Pro" },
+        { "value": "Helvetica, Arial, sans-serif", "label": "Helvetica" },
+        { "value": "Georgia, Times New Roman, serif", "label": "Georgia" },
+        { "value": "inherit", "label": "Theme body" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "nav_size",
+      "min": 9,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Navigation size desktop",
+      "default": 11
+    },
+    {
+      "type": "range",
+      "id": "nav_size_mobile",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Navigation size mobile",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "nav_weight",
+      "label": "Navigation weight",
+      "default": "500",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "nav_spacing",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "label": "Navigation letter spacing",
+      "info": "12 equals 0.12em.",
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "nav_transform",
+      "label": "Navigation text style",
+      "default": "uppercase",
+      "options": [
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "capitalize", "label": "Capitalize" },
+        { "value": "none", "label": "As written" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "nav_gap",
+      "min": 8,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "label": "Navigation gap",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "utility_size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Utility text size",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "min": 14,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "label": "Icon size",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "logo_width_desktop",
+      "min": 60,
+      "max": 260,
+      "step": 5,
+      "unit": "px",
+      "label": "Logo width desktop",
+      "default": 120
+    },
+    {
+      "type": "range",
+      "id": "logo_width_mobile",
+      "min": 50,
+      "max": 180,
+      "step": 5,
+      "unit": "px",
+      "label": "Logo width mobile",
+      "default": 90
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_light",
+      "label": "Light logo",
+      "info": "Shown while the header is transparent. The theme logo is used on the white header."
+    },
+    {
+      "type": "checkbox",
+      "id": "light_text",
+      "label": "Light text and icons while transparent",
+      "default": false,
+      "info": "Leave off to match the reference, which keeps dark type on the transparent header."
+    },
+    {
+      "type": "color",
+      "id": "transparent_text",
+      "label": "Transparent header text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "header_min_height",
+      "min": 0,
+      "max": 220,
+      "step": 4,
+      "unit": "px",
+      "label": "Desktop header minimum height",
+      "info": "0 keeps the header at its natural height.",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "header_min_height_mobile",
+      "min": 0,
+      "max": 140,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile header minimum height",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "header_width",
+      "min": 0,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "label": "Header content width",
+      "info": "0 uses the theme page width.",
+      "default": 0
     },
     {
       "type": "header",

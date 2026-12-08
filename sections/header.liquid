@@ -72,7 +72,7 @@
 }
 
 .mega-menu__tab {
-  padding: 10px;
+  padding: 8px 0;
   border: none;
   width: 100%;
   {% if request.locale.iso_code == 'en' %}
@@ -80,17 +80,22 @@
   {% endif %}
   cursor: pointer;
   background: #fff;
-  font-size: 20px;
-  font-family: GaramondMTPro;
+  font-size: 13px;
+  font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
   transition: background-color 0.3s ease;
   text-transform: capitalize;
 }
 
   .mega-menu__nested-item a {
-    font-family: GaramondMTPro;
-    font-size: 16px;
+    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-size: 13px;
     color: #000;
     font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
 }
 .header__menu-item.list-menu__item.link {
     font-size: 12px;
@@ -322,14 +327,17 @@ transform: scale(1.03);
   }
 
   .header--top-center .header__inline-menu > .list-menu--inline {
+    display: flex;
+    align-items: center;
     justify-content: center;
+    width: 100%;
     gap: var(--nav-gap, 22px);
   }
 
   .header--top-center .header__inline-menu .header__menu-item,
   .header--top-center .header__inline-menu summary.list-menu__item,
   .header--top-center .header__inline-menu .header__menu-item span {
-    padding: 8px 0;
+    padding: 8px 0 !important;
     font-family: var(--nav-font, HelveticaLTPro-Roman, Helvetica, Arial, sans-serif);
     font-size: var(--nav-size, 11px);
     font-weight: var(--nav-weight, 500);
@@ -800,6 +808,14 @@ transform: scale(1.03);
 
                          
 <div class="mega-menu__image-container">
+  <div class="mega-menu__image mega-menu__image--sale active" data-mega-sale>
+    {%- if section.settings.mega_sale_image != blank -%}
+      {%- assign sale_alt = section.settings.mega_sale_image.alt | default: 'Sale' -%}
+      <a href="{{ section.settings.mega_sale_link | default: link.url }}">
+        {{ section.settings.mega_sale_image | image_url: width: 800 | image_tag: alt: sale_alt, loading: 'lazy' }}
+      </a>
+    {%- endif -%}
+  </div>
 {% comment %}
   Child preview images
 {% endcomment %}
@@ -813,8 +829,14 @@ transform: scale(1.03);
     {%- assign collection = collections[collection_handle] -%}
   {%- endif -%}
   <div class="mega-menu__image" id="image-{{ child_image_id }}">
-    {%- if collection and collection.image != blank -%}
-      {{ collection.image | image_url: width: 500 | image_tag: alt: childlink.title }}
+    {%- assign preview_product = blank -%}
+    {%- if collection != blank -%}
+      {%- assign preview_product = collection.products.first -%}
+    {%- endif -%}
+    {%- if preview_product and preview_product.featured_image -%}
+      <a href="{{ preview_product.url }}">{{ preview_product.featured_image | image_url: width: 700 | image_tag: alt: preview_product.title, loading: 'lazy' }}</a>
+    {%- elsif collection and collection.image != blank -%}
+      {{ collection.image | image_url: width: 700 | image_tag: alt: childlink.title, loading: 'lazy' }}
     {%- else -%}
       {%- assign matching_meta = menu_metaitems | where: "sub_link_url.value", childlink.url | first -%}
       {%- if matching_meta -%}
@@ -859,8 +881,14 @@ transform: scale(1.03);
         {%- assign collection = collections[collection_handle] -%}
       {%- endif -%}
       <div class="mega-menu__image" id="image-{{ image_id }}">
-        {%- if collection and collection.image != blank -%}
-          {{ collection.image | image_url: width: 500 | image_tag: alt: collection.title }}
+        {%- assign preview_product = blank -%}
+        {%- if collection != blank -%}
+          {%- assign preview_product = collection.products.first -%}
+        {%- endif -%}
+        {%- if preview_product and preview_product.featured_image -%}
+          <a href="{{ preview_product.url }}">{{ preview_product.featured_image | image_url: width: 700 | image_tag: alt: preview_product.title, loading: 'lazy' }}</a>
+        {%- elsif collection and collection.image != blank -%}
+          {{ collection.image | image_url: width: 700 | image_tag: alt: collection.title, loading: 'lazy' }}
         {%- else -%}
           {%- assign matching_meta = menu_metaitems | where: "sub_link_url.value", grandchildlink.url | first -%}
           {%- if matching_meta -%}
@@ -2064,6 +2092,17 @@ document.addEventListener("DOMContentLoaded", function () {
       "unit": "px",
       "label": "Logo width mobile",
       "default": 90
+    },
+    {
+      "type": "image_picker",
+      "id": "mega_sale_image",
+      "label": "Mega menu sale banner",
+      "info": "Shown on the right when a menu first opens. Hovering a category replaces it with that collection's first product."
+    },
+    {
+      "type": "url",
+      "id": "mega_sale_link",
+      "label": "Mega menu sale banner link"
     },
     {
       "type": "image_picker",

@@ -112,12 +112,25 @@ class StickyHeader extends HTMLElement {
 customElements.define("sticky-header", StickyHeader);
 
 // Hover Mega menu opening function
+function closeHeaderSearch() {
+    document.querySelectorAll("predictive-search").forEach((search) => {
+        search.removeAttribute("beforeopen");
+        const input = search.querySelector('input[type="search"]');
+        if (input) input.blur();
+        if (typeof search.close === "function") search.close(true);
+    });
+    document.querySelectorAll("[data-before-open]").forEach((panel) => panel.setAttribute("hidden", ""));
+}
+
 function bindMegaMenuHover(item) {
     let timeout;
 
     item.addEventListener("mouseenter", () => {
         clearTimeout(timeout);
+        closeHeaderSearch();
         item.setAttribute("open", true);
+        item.querySelectorAll(".mega-menu__image").forEach((img) => img.classList.remove("active"));
+        item.querySelectorAll("[data-mega-sale]").forEach((img) => img.classList.add("active"));
     });
 
     item.addEventListener("mouseleave", () => {
@@ -127,6 +140,10 @@ function bindMegaMenuHover(item) {
     });
 }
 
+document.querySelectorAll(".header__inline-menu").forEach((nav) => {
+  nav.addEventListener("mouseenter", closeHeaderSearch);
+});
+
 document.querySelectorAll("details.mega-menu").forEach((menu) => {
   bindMegaMenuHover(menu);
 
@@ -134,22 +151,22 @@ document.querySelectorAll("details.mega-menu").forEach((menu) => {
   const panels = menu.querySelectorAll(".mega-menu__tab-panel");
   const allImages = menu.querySelectorAll(".mega-menu__image");
 
-  // Set the first tab as active by default when menu is hovered
+  const showSaleBanner = () => {
+    allImages.forEach((img) => img.classList.remove("active"));
+    menu.querySelectorAll("[data-mega-sale]").forEach((img) => img.classList.add("active"));
+  };
+
+  // Sale banner is the default image when the menu opens.
   const activateFirstTab = () => {
     const firstTab = tabs[0];
+    if (!firstTab) return;
     const firstPanel = menu.querySelector(`.mega-menu__tab-panel[data-tab-id="${firstTab.getAttribute("data-tab")}"]`);
-    
-    // Activate the first tab and its associated panel
+
     tabs.forEach((tab) => tab.classList.remove("active"));
     panels.forEach((panel) => panel.classList.remove("active"));
     firstTab.classList.add("active");
     if (firstPanel) firstPanel.classList.add("active");
-
-    // Show the image related to the first tab
-    const imageId = `image-${firstTab.getAttribute("data-tab").replace("coach", "child-")}`;
-    const firstImage = menu.querySelector(`#${imageId}`);
-    allImages.forEach((img) => img.classList.remove("active"));
-    if (firstImage) firstImage.classList.add("active");
+    showSaleBanner();
   };
 
   // Call the function to set the first tab active by default

@@ -349,13 +349,13 @@ predictive-search[beforeopen="true"] .whenBeforeOpen {
 }
 @media screen and (min-width: 750px) {
   predictive-search[beforeopen=true] .whenBeforeOpen,
-  predictive-search[beforeopen=true] .whenBeforeOpen .under_search_R {
-    background: #fff;
-    height: auto;
-  }
-  .frequentsearch[open] .predictive-search {
-    height: auto;
-    background: #fff;
+  predictive-search[beforeopen=true] .whenBeforeOpen .under_search_R,
+  .frequentsearch[open] .predictive-search,
+  predictive-search[open] .predictive-search {
+    background: #fff !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
     box-shadow: 0 18px 28px rgba(0,0,0,0.08);
   }
 }

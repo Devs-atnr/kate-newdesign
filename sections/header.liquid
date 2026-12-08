@@ -80,22 +80,22 @@
   {% endif %}
   cursor: pointer;
   background: #fff;
-  font-size: 13px;
+  font-size: 14px;
   font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
   transition: background-color 0.3s ease;
   text-transform: capitalize;
 }
 
   .mega-menu__nested-item a {
     font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
-    font-size: 13px;
+    font-size: 14px;
     color: #000;
     font-weight: 400;
-    letter-spacing: 0.02em;
-    line-height: 1.4;
+    letter-spacing: 0.01em;
+    line-height: 1.7;
 }
 .header__menu-item.list-menu__item.link {
     font-size: 12px;
@@ -135,12 +135,31 @@ button.mega-menu__tab.active {
 }
 
 /* Image Preview */
+.mega-menu__container {
+  width: min(1120px, 94%);
+  align-items: flex-start;
+  padding-top: 8px;
+}
+.mega-menu__tabs {
+  flex: 0 0 230px;
+  padding: 8px 0 24px;
+}
+.mega-menu__nested {
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+}
+.mega-menu__nested-list {
+  flex: 0 0 250px;
+  padding: 8px 0 24px;
+}
 .mega-menu__image-container {
   position: relative;
-  width: 450px;
-  height: 450px;
+  width: min(460px, 46%);
+  height: 320px;
+  margin-left: auto;
   overflow: hidden;
-  flex: 0 0 50%;
+  flex: 0 0 460px;
 }
 
 .mega-menu__image {
@@ -148,20 +167,112 @@ button.mega-menu__tab.active {
   top: 0;
   left: 0;
   width: 100%;
+  height: 100%;
   opacity: 0;
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity 0.25s ease;
   pointer-events: none;
 }
 
 .mega-menu__image.active {
   opacity: 1;
   transform: translateY(0);
+  pointer-events: auto;
 }
 
-.mega-menu__image img {
+.mega-menu__image img,
+.mega-menu__image video {
   width: 100%;
-  height: auto;
+  height: 320px;
   object-fit: cover;
+  display: block;
+}
+.mega-menu__content::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -16px;
+  height: 16px;
+}
+@media screen and (min-width: 990px) {
+  .header_Left_data {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+  }
+  .header_Left_data .header-flag {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    order: -1;
+  }
+  .header_Left_data .header-flag img {
+    width: 20px;
+    height: 14px;
+    margin: 0 !important;
+    object-fit: cover;
+    display: block;
+  }
+  .Locator_container {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .location_locator {
+    width: 16px;
+    height: 16px;
+  }
+  .store_Locat_Txt {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1;
+  }
+  .desktop-search {
+    width: 168px;
+  }
+  .desktop-search .field {
+    border-bottom: 1px solid #111;
+    min-height: 0;
+  }
+  .desktop-search .search__input.field__input {
+    height: 30px;
+    min-height: 0;
+    padding: 0 26px 2px 0 !important;
+    font-size: 13px;
+    font-family: Helvetica, Arial, sans-serif;
+    background: transparent;
+    box-shadow: none;
+  }
+  .desktop-search .search__button {
+    position: absolute;
+    right: 0;
+    top: 2px;
+    width: 22px;
+    height: 22px;
+    transform: none;
+  }
+  .desktop-search .search__button .svg-wrapper {
+    transform: none;
+    padding: 0;
+    width: 16px;
+    height: 16px;
+  }
+  .header__heading-logo-wrapper {
+    display: flex;
+    justify-content: center;
+  }
+  .header__heading-logo {
+    width: auto;
+    max-width: var(--logo-w, 150px);
+    height: auto;
+    max-height: 54px;
+    margin: 0 auto;
+  }
+  .header__icons {
+    align-items: center;
+    gap: 14px;
+  }
 }
 
 .mega-menu__image .title {
@@ -602,6 +713,14 @@ transform: scale(1.03);
   </div>
 {% endcomment %}
     <div class="header_Left_data hide-on-mob">
+    <div class="header-flag">
+    {% if request.locale.iso_code == 'en' %}
+      <img alt="Country flag" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/imageye___-_imgi_1_default_1.png?v=1785236952">
+    {% else %}
+      <img alt="Country flag" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/imageye___-_imgi_1_default.png?v=1785236952">
+    {% endif %}
+    <span class="ly-custom-1000"></span>
+    </div>
     <div class="free-shipping-text">         
 <div class="Locator_container">
   <div class="ad_Thelocate">
@@ -613,17 +732,6 @@ transform: scale(1.03);
     <div class="store_Locat_data"><p class="store_Locat_Txt"><a class="links" href="/pages/store-locator">Stores</a></p></div></div>
 
                                     </div>
-
-                                  
-    {% if request.locale.iso_code == 'en' %}
-                                    <img style="margin-inline-end: -15px; display: block; width: 20px; height: auto; object-fit: cover; flex-shrink: 0;" alt="Arabic-flag-icon" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/imageye___-_imgi_1_default_1.png?v=1785236952 ">
-                                    {% else %}
-                                      <img style="margin-inline-end: -15px; display: block; width: 20px; height: auto; object-fit: cover; flex-shrink: 0;" alt="English-flag-icon" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/imageye___-_imgi_1_default.png?v=1785236952 ">
-                                      {% endif %}
-                                      
-    <span class="ly-custom-1000"></span>
-  
-
       </div>
     {%- if section.settings.logo_position != 'middle-center' -%}
       <span class="ly-custom-0"></span>
@@ -1048,8 +1156,8 @@ padding: 0;
           type="search"
           name="q"
           value="{{ search.terms | escape }}"
-          placeholder="What can we help you find?"
-          data-placeholder="What can we help you find?"
+          placeholder="Search"
+          data-placeholder="Search"
           {%- if settings.predictive_search_enabled -%}
             role="combobox"
             aria-expanded="false"
@@ -1209,8 +1317,8 @@ padding: 0;
   type="search"
   name="q"
   value="{{ search.terms | escape }}"
-  placeholder="What can we help you find?"
-  data-placeholder="What can we help you find?"
+  placeholder="Search"
+  data-placeholder="Search"
   {%- if settings.predictive_search_enabled -%}
     role="combobox"
     aria-expanded="false"

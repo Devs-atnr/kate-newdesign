@@ -128,15 +128,18 @@ function bindMegaMenuHover(item) {
     item.addEventListener("mouseenter", () => {
         clearTimeout(timeout);
         closeHeaderSearch();
+        const wasOpen = item.hasAttribute("open");
         item.setAttribute("open", true);
-        item.querySelectorAll(".mega-menu__image").forEach((img) => img.classList.remove("active"));
-        item.querySelectorAll("[data-mega-sale]").forEach((img) => img.classList.add("active"));
+        if (!wasOpen) {
+            item.querySelectorAll(".mega-menu__image").forEach((img) => img.classList.remove("active"));
+            item.querySelectorAll("[data-mega-sale]").forEach((img) => img.classList.add("active"));
+        }
     });
 
     item.addEventListener("mouseleave", () => {
         timeout = setTimeout(() => {
             item.removeAttribute("open");
-        }, 200);
+        }, 280);
     });
 }
 
@@ -186,8 +189,10 @@ document.querySelectorAll("details.mega-menu").forEach((menu) => {
       // Show child preview image
       const imageId = `image-${targetPanelId.replace("coach", "child-")}`;
       const imageToShow = menu.querySelector(`#${imageId}`);
+      const hasPreview = imageToShow && imageToShow.querySelector("img, video");
       allImages.forEach((img) => img.classList.remove("active"));
-      if (imageToShow) imageToShow.classList.add("active");
+      if (hasPreview) imageToShow.classList.add("active");
+      else menu.querySelectorAll("[data-mega-sale]").forEach((img) => img.classList.add("active"));
     };
 
     tab.addEventListener("mouseenter", activateTab);
@@ -206,12 +211,10 @@ document.querySelectorAll("details.mega-menu").forEach((menu) => {
     const targetImage = menu.querySelector(`#${imageId}`);
 
     const activateImage = () => {
+      const hasPreview = targetImage && targetImage.querySelector("img, video");
       allImages.forEach((img) => img.classList.remove("active"));
-      if (targetImage) {
-        targetImage.classList.add("active");
-      } else {
-        console.warn("No image found for:", imageId);
-      }
+      if (hasPreview) targetImage.classList.add("active");
+      else menu.querySelectorAll("[data-mega-sale]").forEach((img) => img.classList.add("active"));
     };
 
     item.addEventListener("mouseenter", activateImage);

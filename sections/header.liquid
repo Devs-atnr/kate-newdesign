@@ -171,6 +171,23 @@ button.mega-menu__tab.active {
 .mega-menu__image-container:not(:has(.mega-menu__image.active img)):not(:has(.mega-menu__image.active video)) {
   display: none;
 }
+.mega-menu__stage {
+  position: relative;
+  width: 420px;
+  min-height: 260px;
+  margin-left: auto;
+  flex: 0 0 420px;
+  overflow: hidden;
+}
+.mega-menu__stage:not(:has(img)):not(:has(video)) { display: none; }
+.mega-menu__tab-panel .mega-menu__image-container { display: none; }
+.mega-menu__stage .mega-menu__image {
+  position: absolute;
+  inset: 0;
+}
+.mega-menu__stage .mega-menu__image.active {
+  position: relative;
+}
 
 .mega-menu__image {
   position: absolute;
@@ -240,7 +257,7 @@ button.mega-menu__tab.active {
     line-height: 1;
   }
   .desktop-search {
-    width: 190px;
+    width: auto;
   }
   .desktop-search .field,
   .desktop-search .field:before,
@@ -252,9 +269,11 @@ button.mega-menu__tab.active {
     content: none;
   }
   .desktop-search .field {
+    width: fit-content;
     border-bottom: 1px solid #111 !important;
   }
-  .desktop-search .search__input.field__input {
+  .desktop-search form.search .field input.search__input.field__input {
+    width: 10rem !important;
     height: 28px;
     min-height: 0;
     padding: 0 22px 4px 0 !important;
@@ -264,6 +283,10 @@ button.mega-menu__tab.active {
     border: 0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
+    transition: width 0.45s ease !important;
+  }
+  .desktop-search form.search .field:focus-within input.search__input.field__input {
+    width: 20rem !important;
   }
   .desktop-search .search__button {
     position: absolute;
@@ -1042,6 +1065,17 @@ transform: scale(1.03);
                         </div>
                       {%- endunless -%}
                     {%- endfor -%}
+                  </div>
+                  <div class="mega-menu__stage" data-mega-stage>
+                    <div class="mega-menu__image mega-menu__image--sale active" data-mega-sale>
+                      {%- if section.settings.mega_sale_image != blank -%}
+                        {%- assign sale_alt = section.settings.mega_sale_image.alt | default: 'Sale' -%}
+                        <a href="{{ section.settings.mega_sale_link | default: link.url }}">
+                          {{ section.settings.mega_sale_image | image_url: width: 900 | image_tag: alt: sale_alt, loading: 'lazy' }}
+                        </a>
+                      {%- endif -%}
+                    </div>
+                    <div class="mega-menu__image" data-mega-product></div>
                   </div>
                 </div>
               </div>

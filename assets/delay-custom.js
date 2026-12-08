@@ -154,9 +154,32 @@ document.querySelectorAll("details.mega-menu").forEach((menu) => {
   const panels = menu.querySelectorAll(".mega-menu__tab-panel");
   const allImages = menu.querySelectorAll(".mega-menu__image");
 
+  const stage = menu.querySelector("[data-mega-stage]");
+  const productSlot = stage && stage.querySelector("[data-mega-product]");
+
   const showSaleBanner = () => {
     allImages.forEach((img) => img.classList.remove("active"));
+    if (productSlot) {
+      productSlot.classList.remove("active");
+      productSlot.innerHTML = "";
+    }
     menu.querySelectorAll("[data-mega-sale]").forEach((img) => img.classList.add("active"));
+  };
+
+  const showProduct = (source) => {
+    const picture = source && source.querySelector("img, video");
+    if (!picture || !productSlot) {
+      showSaleBanner();
+      return;
+    }
+    const link = source.querySelector("a");
+    productSlot.innerHTML = "";
+    const wrap = document.createElement(link ? "a" : "div");
+    if (link) wrap.href = link.href;
+    wrap.appendChild(picture.cloneNode(true));
+    productSlot.appendChild(wrap);
+    allImages.forEach((img) => img.classList.remove("active"));
+    productSlot.classList.add("active");
   };
 
   // Sale banner is the default image when the menu opens.
@@ -188,11 +211,7 @@ document.querySelectorAll("details.mega-menu").forEach((menu) => {
 
       // Show child preview image
       const imageId = `image-${targetPanelId.replace("coach", "child-")}`;
-      const imageToShow = menu.querySelector(`#${imageId}`);
-      const hasPreview = imageToShow && imageToShow.querySelector("img, video");
-      allImages.forEach((img) => img.classList.remove("active"));
-      if (hasPreview) imageToShow.classList.add("active");
-      else menu.querySelectorAll("[data-mega-sale]").forEach((img) => img.classList.add("active"));
+      showProduct(menu.querySelector(`#${CSS.escape(imageId)}`));
     };
 
     tab.addEventListener("mouseenter", activateTab);
@@ -211,10 +230,7 @@ document.querySelectorAll("details.mega-menu").forEach((menu) => {
     const targetImage = menu.querySelector(`#${imageId}`);
 
     const activateImage = () => {
-      const hasPreview = targetImage && targetImage.querySelector("img, video");
-      allImages.forEach((img) => img.classList.remove("active"));
-      if (hasPreview) targetImage.classList.add("active");
-      else menu.querySelectorAll("[data-mega-sale]").forEach((img) => img.classList.add("active"));
+      showProduct(targetImage);
     };
 
     item.addEventListener("mouseenter", activateImage);

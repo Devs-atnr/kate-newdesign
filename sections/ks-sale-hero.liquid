@@ -1,5 +1,5 @@
 <div
-  class="ks-sale"
+  class="ks-sale{% if section.settings.height_mode == 'auto' %} is-auto{% endif %}"
   id="KSSale-{{ section.id }}"
   data-ks-sale
   data-autoplay="{{ section.settings.autoplay }}"
@@ -32,8 +32,7 @@
               src="{{ desktop_src }}"
               alt="{{ block.settings.heading | escape }}"
               {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
-              width="2400"
-              height="1400"
+              {% if section.settings.height_mode != 'auto' %}width="2400" height="1400"{% elsif block.settings.image != blank and desktop_url == blank %}width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}"{% endif %}
             >
           </picture>
         {%- else -%}
@@ -150,6 +149,28 @@
     #KSSale-{{ section.id }} .ks-sale__heading { font-size: var(--ks-sale-heading-m, 40px); max-width: 14ch; line-height: 1.05; }
     #KSSale-{{ section.id }} .ks-sale__btn { min-height: 42px; padding: 10px 18px; }
   }
+  #KSSale-{{ section.id }}.is-auto,
+  #KSSale-{{ section.id }}.is-auto .ks-sale__slide,
+  #KSSale-{{ section.id }}.is-auto .ks-sale__content { min-height: 0; height: auto; }
+  #KSSale-{{ section.id }}.is-auto .ks-sale__media,
+  #KSSale-{{ section.id }}.is-auto .ks-sale__media picture,
+  #KSSale-{{ section.id }}.is-auto .ks-sale__media img {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  #KSSale-{{ section.id }}.is-auto .ks-sale__overlay,
+  #KSSale-{{ section.id }}.is-auto .ks-sale__content {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+  @media (max-width: 749px) {
+    #KSSale-{{ section.id }}.is-auto,
+    #KSSale-{{ section.id }}.is-auto .ks-sale__content { min-height: 0; }
+  }
 </style>
 
 <script>
@@ -186,8 +207,12 @@
     { "type": "range", "id": "duration", "min": 3, "max": 12, "step": 1, "unit": "s", "label": "Slide duration", "default": 6 },
     { "type": "checkbox", "id": "overlay_header", "label": "Legacy overlay flag", "info": "Header position and the transparent state are controlled in the Header section.", "default": true },
     { "type": "checkbox", "id": "show_arrows", "label": "Show arrows when there is more than one slide", "default": false },
-    { "type": "range", "id": "height", "min": 360, "max": 980, "step": 20, "unit": "px", "label": "Height desktop", "default": 640 },
-    { "type": "range", "id": "height_mobile", "min": 320, "max": 900, "step": 20, "unit": "px", "label": "Height mobile", "default": 620 },
+    { "type": "select", "id": "height_mode", "label": "Banner height", "default": "auto", "options": [
+      { "value": "auto", "label": "Auto, match the image" },
+      { "value": "manual", "label": "Manual" }
+    ]},
+    { "type": "range", "id": "height", "min": 360, "max": 980, "step": 20, "unit": "px", "label": "Manual height desktop", "info": "Used when Banner height is Manual.", "default": 640 },
+    { "type": "range", "id": "height_mobile", "min": 320, "max": 900, "step": 20, "unit": "px", "label": "Manual height mobile", "info": "Used when Banner height is Manual.", "default": 620 },
     { "type": "range", "id": "eyebrow_size", "min": 16, "max": 48, "step": 1, "unit": "px", "label": "Eyebrow size desktop", "default": 28 },
     { "type": "range", "id": "eyebrow_size_mobile", "min": 14, "max": 36, "step": 1, "unit": "px", "label": "Eyebrow size mobile", "default": 22 },
     { "type": "range", "id": "heading_size", "min": 28, "max": 92, "step": 1, "unit": "px", "label": "Heading size desktop", "default": 58 },

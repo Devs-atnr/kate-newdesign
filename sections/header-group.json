@@ -55,7 +55,13 @@
         "mobile_logo_position": "center",
         "margin_bottom": 0,
         "padding_top": 20,
-        "padding_bottom": 0
+        "padding_bottom": 0,
+        "header_position": "overlay",
+        "transparent_home": true,
+        "light_text": true,
+        "transparent_text": "#ffffff",
+        "hover_background": "#ffffff",
+        "scroll_background": "#ffffff"
       }
     }
   },

@@ -46,7 +46,8 @@
         "eyebrow_size": 28,
         "eyebrow_size_mobile": 22,
         "heading_size": 58,
-        "heading_size_mobile": 40
+        "heading_size_mobile": 40,
+        "height_mode": "auto"
       }
     },
     "summer_sale_banner_QrxFYW": {

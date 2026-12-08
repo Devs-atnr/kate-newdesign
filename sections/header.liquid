@@ -491,8 +491,28 @@ transform: scale(1.03);
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .h2 {
         color: {{ section.settings.transparent_text }} !important;
       }
-      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .location_locator path {
-        fill: {{ section.settings.transparent_text }};
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) svg path,
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) svg g,
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) svg circle,
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) svg line,
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) svg polyline,
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) svg rect {
+        fill: {{ section.settings.transparent_text }} !important;
+        stroke: {{ section.settings.transparent_text }} !important;
+      }
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .search__input,
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .search__input::placeholder,
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .field__label {
+        color: {{ section.settings.transparent_text }} !important;
+        -webkit-text-fill-color: {{ section.settings.transparent_text }};
+        opacity: 1;
+      }
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .desktop-search .field__input,
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .desktop-search .field {
+        background: transparent !important;
+        border-color: transparent !important;
+        box-shadow: none !important;
+        border-bottom: 1px solid {{ section.settings.transparent_text }} !important;
       }
     {%- endif -%}
   {%- endif -%}
@@ -2055,8 +2075,8 @@ document.addEventListener("DOMContentLoaded", function () {
       "type": "checkbox",
       "id": "light_text",
       "label": "Light text and icons while transparent",
-      "default": false,
-      "info": "Leave off to match the reference, which keeps dark type on the transparent header."
+      "default": true,
+      "info": "White type and icons before hover. They turn dark when the header background is white."
     },
     {
       "type": "color",

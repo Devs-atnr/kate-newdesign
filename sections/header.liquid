@@ -315,6 +315,34 @@ transform: scale(1.03);
     padding-bottom: 48px;
   }
 }
+
+@media screen and (min-width: 990px) {
+  .header--top-center .header__inline-menu {
+    margin-top: 2px;
+  }
+
+  .header--top-center .header__inline-menu > .list-menu--inline {
+    justify-content: center;
+    gap: 22px;
+  }
+
+  .header--top-center .header__inline-menu .header__menu-item,
+  .header--top-center .header__inline-menu summary.list-menu__item {
+    padding: 8px 0;
+    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    line-height: 1;
+  }
+
+  .header--top-center .header__inline-menu .header__menu-item span {
+    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+  }
+}
 </style>
 
 {%- style -%}

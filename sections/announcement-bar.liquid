@@ -1,78 +1,99 @@
 {%- if section.blocks.size > 0 and section.settings.show_announcement_bar -%}
-<div class="pro-announcement-bar slick-container">
+<div class="pro-announcement-bar" data-announcement>
+  {%- if section.blocks.size > 1 -%}
+    <button class="pro-ann-arrow pro-ann-arrow--prev" type="button" data-ann-prev aria-label="Previous announcement">&lt;</button>
+  {%- endif -%}
   <div class="pro-messages">
     {%- for block in section.blocks -%}
-    <div class="pro-message">{{ block.settings.message }}</div>
+      <div class="pro-message{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}>{{ block.settings.message | newline_to_br | replace: '<br />', ' ' | strip }}</div>
     {%- endfor -%}
   </div>
+  {%- if section.blocks.size > 1 -%}
+    <button class="pro-ann-arrow pro-ann-arrow--next" type="button" data-ann-next aria-label="Next announcement">&gt;</button>
+  {%- endif -%}
 </div>
 
-<!-- code by websensepro.com -->
 <script>
-  $(document).ready(function () {
-    $('.slick-container .pro-messages').slick({
-      {% if section.settings.autoplay %}
-      autoplay: true,
-      autoplaySpeed: {{ section.settings.delay }},
-      {% endif %}
-      infinite: true,
-      prevArrow: '<button type="button" class="slick-prev pro-swiper-button">&lt;</button>',
-      nextArrow: '<button type="button" class="slick-next pro-swiper-button">&gt;</button>'
-    });
-  });
+  (function () {
+    var root = document.querySelector('#shopify-section-{{ section.id }} [data-announcement]');
+    if (!root) return;
+    var messages = root.querySelectorAll('.pro-message');
+    if (messages.length < 2) return;
+    var index = 0;
+    function show(next) {
+      index = (next + messages.length) % messages.length;
+      messages.forEach(function (message, i) {
+        message.classList.toggle('is-active', i === index);
+      });
+    }
+    var prev = root.querySelector('[data-ann-prev]');
+    var next = root.querySelector('[data-ann-next]');
+    if (prev) prev.addEventListener('click', function () { show(index - 1); });
+    if (next) next.addEventListener('click', function () { show(index + 1); });
+    {%- if section.settings.autoplay -%}
+      setInterval(function () { show(index + 1); }, {{ section.settings.delay | default: 5000 | plus: 0 }});
+    {%- endif -%}
+  })();
 </script>
 
 <style>
-  .pro-announcement-bar {
-    background: {{ section.settings.colorBackground }};
+  #shopify-section-{{ section.id }} .pro-announcement-bar {
     position: relative;
-    overflow: hidden;
+    display: flex;
+    align-items: center;
     min-height: 36px;
+    background: {{ section.settings.colorBackground }};
+    overflow: hidden;
   }
 
-  .pro-announcement-bar .pro-message {
-    text-align: center;
-    color: {{ section.settings.colorText }};
-    padding: 9px 52px;
+  #shopify-section-{{ section.id }} .pro-messages {
+    width: 100%;
+    min-width: 0;
+  }
+
+  #shopify-section-{{ section.id }} .pro-message {
+    display: none;
     margin: 0;
+    padding: 8px 46px;
+    color: {{ section.settings.colorText }};
+    font-family: Helvetica, Arial, sans-serif;
     font-size: 11px;
     font-weight: 500;
-    letter-spacing: 0.16em;
-    line-height: 1.3;
+    letter-spacing: 0.14em;
+    line-height: 1.2;
+    text-align: center;
     text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  .pro-announcement-bar .pro-messages .slick-arrow,
-  .pro-announcement-bar .pro-swiper-button {
-    display: grid !important;
-    place-items: center;
+  #shopify-section-{{ section.id }} .pro-message.is-active {
+    display: block;
+  }
+
+  #shopify-section-{{ section.id }} .pro-ann-arrow {
     position: absolute;
     top: 0;
     bottom: 0;
-    width: 44px;
-    height: auto;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 42px;
     margin: 0;
     padding: 0;
-    transform: none;
-    font-size: 18px;
+    border: 0;
+    background: transparent;
+    color: {{ section.settings.colorText }};
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 16px;
     font-weight: 300;
     line-height: 1;
-    color: {{ section.settings.colorText }};
-    background: transparent;
-    border: 0;
     cursor: pointer;
-    z-index: 2;
   }
 
-  .pro-announcement-bar .slick-prev { left: 0; }
-  .pro-announcement-bar .slick-next { right: 0; }
-  .pro-announcement-bar .slick-prev:before,
-  .pro-announcement-bar .slick-next:before { display: none; }
-
-  {%- if section.blocks.size < 2 %}
-  .pro-announcement-bar .pro-swiper-button,
-  .pro-announcement-bar .slick-arrow { display: none !important; }
-  {%- endif -%}
+  #shopify-section-{{ section.id }} .pro-ann-arrow--prev { left: 0; }
+  #shopify-section-{{ section.id }} .pro-ann-arrow--next { right: 0; }
 </style>
 {%- endif -%}
 

@@ -134,15 +134,18 @@
     text-transform: uppercase;
   }
   @media (min-width: 990px) {
+    body:has(.ks-sale--under) .section-header {
+      position: relative;
+      z-index: 5;
+    }
     body:has(.ks-sale--under) .section-header .header-wrapper {
+      background: #fff !important;
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    body:has(.ks-sale--under) .section-header:not(.scrolled-past-header):hover .header-wrapper {
       background: transparent !important;
       border-bottom-color: transparent !important;
       box-shadow: none !important;
-    }
-    body:has(.ks-sale--under) .section-header.scrolled-past-header .header-wrapper,
-    body:has(.ks-sale--under) .section-header.shopify-section-header-sticky .header-wrapper {
-      background: #fff !important;
-      border-bottom-color: rgba(0, 0, 0, 0.08) !important;
     }
     body:has(.ks-sale--under) .shopify-section:has(.ks-sale--under) {
       margin-top: calc(-1 * var(--header-height, 140px));
@@ -208,7 +211,7 @@
     { "type": "checkbox", "id": "show_mobile", "label": "Show on mobile", "default": true },
     { "type": "checkbox", "id": "autoplay", "label": "Autoplay", "default": false },
     { "type": "range", "id": "duration", "min": 3, "max": 12, "step": 1, "unit": "s", "label": "Slide duration", "default": 6 },
-    { "type": "checkbox", "id": "overlay_header", "label": "Place behind the header on desktop", "info": "On the homepage, the header is transparent over the first banner and turns white after you scroll. Mobile keeps the solid header.", "default": true },
+    { "type": "checkbox", "id": "overlay_header", "label": "Place behind the header on desktop", "info": "On the homepage the header stays white. Hovering it makes the background transparent so the banner shows through. Mobile keeps the solid header.", "default": true },
     { "type": "checkbox", "id": "show_arrows", "label": "Show arrows when there is more than one slide", "default": false },
     { "type": "range", "id": "height", "min": 360, "max": 980, "step": 20, "unit": "px", "label": "Height desktop", "default": 640 },
     { "type": "range", "id": "height_mobile", "min": 320, "max": 900, "step": 20, "unit": "px", "label": "Height mobile", "default": 620 },

@@ -272,8 +272,6 @@
         "mobile_heading_font_size1": 2.4,
         "mobile_description_font_size": 1.4,
         "mobile_heading_color": "#ffffff",
-        "video_file": "shopify://files/videos/SP26_CE_MiddleEast_Elyanna_GR1V_15s_EnglishVO_16x9_CLEAN.mp4",
-        "video_file_mob": "shopify://files/videos/SP26_CE_MiddleEast_Elyanna_GR1V_15s_EnglishVO_1x1_CLEAN (1).mp4",
         "autoplay": true,
         "loop": true,
         "muted": true,

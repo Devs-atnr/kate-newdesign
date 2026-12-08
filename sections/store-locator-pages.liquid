@@ -262,6 +262,31 @@
           "info": "Optional; overrides automatic time zone label"
         },
         {
+          "type": "select",
+          "id": "store_status",
+          "label": "Store status",
+          "info": "Live updates from today's opening hours. A notice stays on the page until you switch it back to Live.",
+          "options": [
+            { "value": "live", "label": "Live (based on store hours)" },
+            { "value": "renovation", "label": "Temporarily closed for renovation" },
+            { "value": "custom", "label": "Custom message" }
+          ],
+          "default": "live"
+        },
+        {
+          "type": "text",
+          "id": "status_message",
+          "label": "Custom status (English)",
+          "info": "Shown when Store status is Custom message.",
+          "visible_if": "{{ block.settings.store_status == 'custom' }}"
+        },
+        {
+          "type": "text",
+          "id": "status_message_ar",
+          "label": "Custom status (Arabic)",
+          "visible_if": "{{ block.settings.store_status == 'custom' }}"
+        },
+        {
           "type": "text",
           "id": "region",
           "label": "Region"
@@ -656,14 +681,26 @@
     assign crumb_title = section.settings.breadcrumb_override
   endif
 
-  assign show_renovation_notice = false
-  if page.handle == 'mall-of-arabia'
-    assign show_renovation_notice = true
-  endif
+  assign status_locked = false
+  assign status_notice = ''
   if matched_store != blank
-    assign notice_phone = matched_store.settings.contact | remove: '+' | remove: '-' | remove: ' ' | remove: '(' | remove: ')'
-    if notice_phone contains '966593018774' or matched_store.settings.address contains 'Mall of Arabia' or matched_store.settings.store_name contains 'ARABIA'
-      assign show_renovation_notice = true
+    assign status_mode = matched_store.settings.store_status | default: 'live'
+    if status_mode == 'renovation'
+      assign status_locked = true
+      if is_arabic
+        assign status_notice = 'مغلق مؤقتاً للتجديد'
+      else
+        assign status_notice = 'Temporarily closed for renovation'
+      endif
+    elsif status_mode == 'custom'
+      if is_arabic
+        assign status_notice = matched_store.settings.status_message_ar | default: matched_store.settings.status_message
+      else
+        assign status_notice = matched_store.settings.status_message
+      endif
+      if status_notice != blank
+        assign status_locked = true
+      endif
     endif
   endif
 
@@ -752,15 +789,16 @@
         <div class="store-hero__brand">{{ section.settings.brand_text }}</div>
       {% endif %}
       <h1 class="store-hero__title">{{ hero_heading }}</h1>
-      <div class="store-status{% if show_renovation_notice %} temporarily-closed{% endif %}"
+      <div class="store-status{% if status_locked %} temporarily-closed{% endif %}"
            role="status" aria-live="polite"
            data-times="{{ times_json | strip_newlines | escape }}"
            data-timezone="{{ matched_store.settings.timezone | default: 'Asia/Riyadh' | escape }}"
            data-timezone-abbreviation="{{ matched_store.settings.timezone_abbreviation | escape }}"
            data-store-found="{% if matched_store != blank %}true{% else %}false{% endif %}"
-           {% if show_renovation_notice %}data-renovation="1"{% endif %}>
-        {% if show_renovation_notice %}
-          {% if is_arabic %}مغلق مؤقتاً للتجديد{% else %}Temporarily closed for renovation{% endif %}
+           data-status-mode="{{ status_mode | default: 'live' }}"
+           {% if status_locked %}data-status-locked="1"{% endif %}>
+        {% if status_locked %}
+          {{ status_notice }}
         {% elsif server_status_available %}
           {% if server_status_open %}
             {% if is_arabic %}مفتوح - يغلق الساعة{% else %}Open - Closes at{% endif %}
@@ -823,7 +861,8 @@
      data-times='{{ times_json | strip_newlines | escape }}'
      data-timezone="{{ block.settings.timezone }}"
       data-timezone-abbreviation="{{ block.settings.timezone_abbreviation | escape }}"
-     {% if show_renovation_notice %}data-renovation="1"{% endif %}>
+     data-status-mode="{{ status_mode | default: 'live' }}"
+     {% if status_locked %}data-status-locked="1"{% endif %}>
         <div class="store-card-main">
           <div class="store-card-left">
             <h4 class="store_Box_Heading">{% if is_arabic %}العنوان{% else %}Address{% endif %}</h4>
@@ -1001,7 +1040,7 @@
 
   function updateStatus(section) {
     const status = section.querySelector('.store-hero__card .store-status');
-    if (!status || status.dataset.renovation === '1') return;
+    if (!status || status.dataset.statusLocked === '1') return;
     const card = section.querySelector('.store-card');
     const source = status.dataset.storeFound === 'true' ? status : card;
     const arabic = isArabic;

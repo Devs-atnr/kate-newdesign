@@ -325,7 +325,14 @@
 {% assign round_19 = '' %}
 {% assign round_overflow = '' %}
 
-{% if settings.enable_exploded_variants %}
+{%- liquid
+  assign exploded_request_url = request.path | append: '?' | append: request.query_string | downcase
+  assign show_exploded_variants = false
+  if settings.enable_exploded_variants and exploded_request_url contains 'sale'
+    assign show_exploded_variants = true
+  endif
+-%}
+{% if show_exploded_variants %}
   {% for product in collection.products %}
     {% unless product.available %}
       {% continue %}

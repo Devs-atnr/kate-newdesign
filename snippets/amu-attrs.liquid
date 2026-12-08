@@ -1,11 +1,19 @@
 {% comment %}
-  AMU Measurement — cart attribute persistence  (v2)
-  File: snippets/amu-attrs.liquid   Include in theme.liquid just before </body>:  {% render 'amu-attrs' %}
+  AMU Measurement — cart attribute persistence  (v3)
+  File: snippets/amu-attrs.liquid   Include in theme.liquid JUST BEFORE </body>:  {% render 'amu-attrs' %}
   Purpose: capture click IDs + GA client id on landing, store first-party, write them into cart
            attributes so they arrive on the orders/paid webhook (note_attributes) and the server
            can join the purchase to the originating session and ad click.
   v2: compares against the live cart (/cart.js) instead of a per-session cache, so a new cart
       (second order in a session, cleared cart) always gets the attributes again.
+  v3: closes the gap where a fast or "Buy it now" / express checkout skipped the /cart step:
+      (a) flush() writes the attributes with navigator.sendBeacon the moment a checkout / buy-now /
+          accelerated-checkout button is pressed, and again on pagehide — survives navigation;
+      (b) the post-add re-sync now fires immediately instead of on a 300ms delay;
+      (c) pre-stages the attributes on first load even with an empty cart.
+  Note: a wallet button (Apple/Google/Shop Pay express) that bypasses the cart entirely still can't
+        receive cart attributes — those purchases are attributed by the browser pixel's own click IDs
+        on the purchase event, which fire regardless of checkout type.
   One value to change per store: none.
 {% endcomment %}
 <script>
@@ -51,15 +59,56 @@
   }
   if (document.readyState === "complete") setTimeout(sync, 500); else window.addEventListener("load", function () { setTimeout(sync, 500); });
 
-  // 4. re-sync after cart changes (fetch AND XMLHttpRequest — themes use both)
+  // 3b. last-ditch write that survives navigation — used on checkout/buy-now clicks and pagehide.
+  var lastFlush = 0;
+  function flush(force) {
+    try {
+      var now = Date.now();
+      if (!force && now - lastFlush < 800) return;   // throttle
+      lastFlush = now;
+      var want = attrs();
+      if (!Object.keys(want).length) return;
+      var body = JSON.stringify({ attributes: want });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon("/cart/update.js", new Blob([body], { type: "application/json" }));
+      } else {
+        fetch("/cart/update.js", { method: "POST", credentials: "same-origin", keepalive: true,
+          headers: { "Content-Type": "application/json" }, body: body });
+      }
+    } catch (e) {}
+  }
+
+  // 4. re-sync after cart changes (fetch AND XMLHttpRequest — themes use both). Fire immediately.
   var CART_RE = /\/cart\/(add|change|clear|update)(\.js)?(\?|$)/;
   var of = window.fetch; window.fetch = function (u) { var r = of.apply(this, arguments);
     var url = typeof u === "string" ? u : (u && u.url) || "";
-    if (CART_RE.test(url) && !/attributes/.test(String(arguments[1] && arguments[1].body))) r.then(function () { setTimeout(sync, 300); });
+    if (CART_RE.test(url) && !/attributes/.test(String(arguments[1] && arguments[1].body))) r.then(function () { sync(); });
     return r; };
   var oo = XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open = function (m, u) {
-    if (CART_RE.test(String(u))) this.addEventListener("loadend", function () { setTimeout(sync, 300); });
+    if (CART_RE.test(String(u))) this.addEventListener("loadend", function () { sync(); });
     return oo.apply(this, arguments); };
-  document.addEventListener("submit", function (e) { var f = e.target; if (f && /\/cart\/add/.test(f.action || "")) setTimeout(sync, 1500); }, true);
+  document.addEventListener("submit", function (e) { var f = e.target; if (f && /\/cart\/add/.test(f.action || "")) sync(); }, true);
+
+  // 5. flush before any checkout / buy-now / accelerated-checkout navigation (capture phase, so we
+  //    run before the theme's own handler). Covers the fast-checkout race and standard "Buy it now".
+  var BUY_RE = /(buy-?it-?now|buy-?now|dynamic-checkout|shopify-payment-button|additional-checkout|cart__checkout|checkout__button|__checkout)/i;
+  function isBuy(el) {
+    for (var n = el; n && n !== document; n = n.parentNode) {
+      if (n.nodeType !== 1) continue;
+      if (n.tagName === "FORM" && /\/checkout/.test(n.action || "")) return true;
+      var nm = (n.getAttribute && n.getAttribute("name")) || "";
+      if (nm === "checkout" || nm === "add" && /checkout/i.test(n.value || "")) return true;
+      var href = (n.getAttribute && n.getAttribute("href")) || "";
+      if (/\/checkout(\b|\/|$)/.test(href)) return true;
+      var sig = (n.id || "") + " " + (typeof n.className === "string" ? n.className : "");
+      if (BUY_RE.test(sig)) return true;
+    }
+    return false;
+  }
+  ["pointerdown", "touchstart", "click"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { try { if (isBuy(e.target)) flush(); } catch (x) {} }, true);
+  });
+  window.addEventListener("pagehide", function () { flush(true); });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") flush(true); });
 })();
 </script>

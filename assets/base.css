@@ -25,5 +25,11 @@ a.spectrum {
     font-size: 20px;
     font-family: 'HelveticaLTPro-Bold';
 }
+summary#HeaderMenu-sale span {
+   color: red;
+}
+summary#HeaderDrawer-sale {
+   color: red;
+}
 
     

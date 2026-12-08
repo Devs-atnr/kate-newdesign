@@ -95,7 +95,7 @@
   }
 
   function renderStatus(status) {
-    if (status.getAttribute('data-renovation') === '1') return;
+    if (status.getAttribute('data-status-locked') === '1' || status.getAttribute('data-renovation') === '1') return;
     if (status.getAttribute('data-store-found') !== 'true') return;
 
     var times;

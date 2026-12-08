@@ -1,0 +1,36 @@
+{%- comment -%}
+  Outputs JSON for a variant video metafield value:
+  {"poster":"...","sources":[{"url":"...","mimeType":"..."}]}
+
+  Accepts:
+  - media: {Object|String}
+{%- endcomment -%}
+{%- liquid
+  assign video_media = media
+
+  if video_media.sources == blank and video_media.url == blank and video_media.media_type != 'video'
+    if video_media.first.sources != blank or video_media.first.url != blank or video_media.first.media_type == 'video'
+      assign video_media = video_media.first
+    endif
+  endif
+
+  assign poster = ''
+  if video_media.preview_image != blank
+    assign poster = video_media.preview_image | image_url: width: 1600
+  endif
+-%}
+{%- capture sources_json -%}
+  {%- if video_media.sources != blank -%}
+    {%- for source in video_media.sources -%}
+      {"url":{{ source.url | json }},"mimeType":{{ source.mime_type | json }}}{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  {%- elsif video_media.url != blank -%}
+    {"url":{{ video_media.url | json }},"mimeType":{{ video_media.mime_type | json }}}
+  {%- else -%}
+    {%- assign media_url = video_media | append: '' -%}
+    {%- if media_url contains '://' -%}
+      {"url":{{ media_url | json }},"mimeType":"video/mp4"}
+    {%- endif -%}
+  {%- endif -%}
+{%- endcapture -%}
+{"poster":{{ poster | json }},"sources":[{{ sources_json | strip }}]}

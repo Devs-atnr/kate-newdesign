@@ -1,0 +1,781 @@
+
+{% liquid
+  assign is_arabic = false
+  assign locale_code = request.locale.iso_code | split: '-' | first
+
+  if locale_code == 'ar'
+    assign is_arabic = true
+  endif
+
+  assign desktop_image = section.settings.desktop_image
+  assign mobile_image = section.settings.mobile_image
+  assign heading = section.settings.heading
+  assign description = section.settings.description
+  assign button_label = section.settings.button_label
+  assign button_link = section.settings.button_link
+
+  if is_arabic
+
+    if section.settings.desktop_image_ar != blank
+      assign desktop_image = section.settings.desktop_image_ar
+    endif
+
+    if section.settings.mobile_image_ar != blank
+      assign mobile_image = section.settings.mobile_image_ar
+    elsif section.settings.desktop_image_ar != blank
+      assign mobile_image = section.settings.desktop_image_ar
+    endif
+
+    if section.settings.heading_ar != blank
+      assign heading = section.settings.heading_ar
+    endif
+
+    if section.settings.description_ar != blank
+      assign description = section.settings.description_ar
+    endif
+
+    if section.settings.button_label_ar != blank
+      assign button_label = section.settings.button_label_ar
+    endif
+
+    if section.settings.button_link_ar != blank
+      assign button_link = section.settings.button_link_ar
+    endif
+
+    assign first_character = button_link | slice: 0, 1
+    assign first_two = button_link | slice: 0, 2
+    assign first_four = button_link | slice: 0, 4
+
+    if button_link == '/'
+      assign button_link = '/ar'
+    elsif first_character == '/' and first_two != '//' and first_four != '/ar/' and button_link != '/ar'
+      assign button_link = button_link | prepend: '/ar'
+    endif
+
+  endif
+
+  assign desktop_image = desktop_image | default: mobile_image
+  assign mobile_image = mobile_image | default: desktop_image
+  assign image_alt = desktop_image.alt | default: heading
+
+  assign image_loading = 'lazy'
+
+  if section.index == 1
+    assign image_loading = 'eager'
+  endif
+%}
+
+<section
+  id="GiftGuide-{{ section.id }}"
+  class="custom-gift-guide"
+  {% if is_arabic %}
+    dir="rtl"
+    lang="ar"
+  {% else %}
+    dir="ltr"
+  {% endif %}
+>
+
+  <div class="gift-guide__grid">
+
+    <!-- Image -->
+
+    <div class="gift-guide__media">
+
+      {% if desktop_image != blank %}
+
+        <picture>
+
+          {% if mobile_image != blank %}
+            <source
+              media="(max-width: 749px)"
+              srcset="
+                {{ mobile_image | image_url: width: 375 }} 375w,
+                {{ mobile_image | image_url: width: 550 }} 550w,
+                {{ mobile_image | image_url: width: 750 }} 750w,
+                {{ mobile_image | image_url: width: 1000 }} 1000w,
+                {{ mobile_image | image_url: width: 1500 }} 1500w
+              "
+              sizes="100vw"
+            >
+          {% endif %}
+
+          {{
+            desktop_image
+            | image_url: width: 2000
+            | image_tag:
+              widths: '375, 550, 750, 1000, 1200, 1500, 1800, 2000',
+              sizes: '(min-width: 750px) 50vw, 100vw',
+              loading: image_loading,
+              class: 'gift-guide__image',
+              alt: image_alt
+          }}
+
+        </picture>
+
+      {% else %}
+
+        {{
+          'lifestyle-1'
+          | placeholder_svg_tag: 'gift-guide__placeholder'
+        }}
+
+      {% endif %}
+
+    </div>
+
+    <!-- Text content -->
+
+    <div class="gift-guide__content">
+
+      <div class="gift-guide__content-inner">
+
+        {% if heading != blank %}
+          <h2 class="gift-guide__heading">
+            {{ heading | escape | newline_to_br }}
+          </h2>
+        {% endif %}
+
+        {% if description != blank %}
+          <div class="gift-guide__description">
+            {{ description }}
+          </div>
+        {% endif %}
+
+        {% if button_label != blank and button_link != blank %}
+          <a
+            href="{{ button_link | escape }}"
+            class="gift-guide__button"
+          >
+            {{ button_label | escape }}
+          </a>
+        {% endif %}
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+{% style %}
+
+/* Inherit Arabic font from the storefront */
+
+#GiftGuide-{{ section.id }}[lang="ar"] .gift-guide__content,
+#GiftGuide-{{ section.id }}[lang="ar"] .gift-guide__content-inner,
+#GiftGuide-{{ section.id }}[lang="ar"] .gift-guide__heading,
+#GiftGuide-{{ section.id }}[lang="ar"] .gift-guide__description,
+#GiftGuide-{{ section.id }}[lang="ar"] .gift-guide__description *,
+#GiftGuide-{{ section.id }}[lang="ar"] .gift-guide__button {
+  font-family: inherit !important;
+}
+
+  #GiftGuide-{{ section.id }} {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    padding-inline: {{ section.settings.desktop_side_padding }}px;
+    background-color: {{ section.settings.section_background }};
+    box-sizing: border-box;
+  }
+
+  #GiftGuide-{{ section.id }} *,
+  #GiftGuide-{{ section.id }} *::before,
+  #GiftGuide-{{ section.id }} *::after {
+    box-sizing: border-box;
+  }
+
+  /* Desktop layout */
+
+  #GiftGuide-{{ section.id }} .gift-guide__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    width: 100%;
+    gap: 0;
+  }
+
+  /* Image */
+
+  #GiftGuide-{{ section.id }} .gift-guide__media {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    background-color: #f5f2ed;
+    aspect-ratio: 100 / {{ section.settings.desktop_image_ratio }};
+  }
+
+  #GiftGuide-{{ section.id }} .gift-guide__media picture {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  #GiftGuide-{{ section.id }} .gift-guide__image,
+  #GiftGuide-{{ section.id }} .gift-guide__placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Content */
+
+  #GiftGuide-{{ section.id }} .gift-guide__content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: {{ section.settings.desktop_content_padding }}px;
+    background-color: {{ section.settings.content_background }};
+    text-align: center;
+  }
+
+  #GiftGuide-{{ section.id }} .gift-guide__content-inner {
+    width: 100%;
+    max-width: {{ section.settings.content_max_width }}px;
+    margin: 0 auto;
+  }
+
+  /* Heading */
+
+  #GiftGuide-{{ section.id }} .gift-guide__heading {
+padding: 0;
+    text-transform: none;
+    font-family: 'HelveticaNeue53ExtendedNormal', Arial, sans-serif;
+    font-size: clamp(12px, 1.65vw, 30px);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: #000;
+    margin: 0 0 clamp(2px, .5vw, 10px);
+  }
+
+  /* Description */
+
+  #GiftGuide-{{ section.id }} .gift-guide__description {
+    margin: 0;
+    padding: 0;
+    font-family: 'HelveticaNeue53ExtendedNormal';
+    font-size: {{ section.settings.desktop_description_size }}px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: {{ section.settings.text_color }};
+  }
+
+  #GiftGuide-{{ section.id }} .gift-guide__description p {
+    margin: 0 0 8px;
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  #GiftGuide-{{ section.id }} .gift-guide__description p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Underlined CTA */
+
+  #GiftGuide-{{ section.id }} .gift-guide__button {
+display: inline-block;
+    margin-top: 20px;
+    background: transparent;
+    border-radius: 0;
+    text-transform: none;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    font-weight: 400;
+    font-family: 'HelveticaNeue53ExtendedNormal', Arial, sans-serif;
+    font-size: clamp(9px, .85vw, 14px);
+    line-height: 1.35;
+    color: #000 !important;
+    text-decoration: none;
+    border: 0;
+    border-bottom: 1px solid #000;
+    padding: 0 0 0px;
+  }
+
+  #GiftGuide-{{ section.id }} .gift-guide__button:hover {
+    opacity: 0.65;
+  }
+
+  #GiftGuide-{{ section.id }} .gift-guide__button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 5px;
+  }
+
+  /* Arabic RTL */
+
+  #GiftGuide-{{ section.id }}[dir="rtl"] .gift-guide__grid {
+    direction: rtl;
+  }
+
+  #GiftGuide-{{ section.id }}[dir="rtl"] .gift-guide__content {
+    direction: rtl;
+    text-align: center;
+  }
+
+  #GiftGuide-{{ section.id }}[dir="rtl"] .gift-guide__heading {
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+
+  #GiftGuide-{{ section.id }}[dir="rtl"] .gift-guide__description {
+    letter-spacing: 0;
+    line-height: 1.6;
+  }
+
+  #GiftGuide-{{ section.id }}[dir="rtl"] .gift-guide__button {
+    letter-spacing: 0;
+  }
+
+  /* Mobile layout */
+
+  @media screen and (max-width: 749px) {
+
+    #GiftGuide-{{ section.id }} {
+      padding-top: {{ section.settings.mobile_padding_top }}px;
+      padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+      padding-inline: {{ section.settings.mobile_side_padding }}px;
+    }
+
+    #GiftGuide-{{ section.id }} .gift-guide__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    /* Content first on mobile */
+
+    #GiftGuide-{{ section.id }} .gift-guide__content {
+      grid-column: 1;
+      grid-row: 1;
+      padding: {{ section.settings.mobile_content_padding }}px
+        {{ section.settings.mobile_content_side_padding }}px;
+    }
+
+    #GiftGuide-{{ section.id }} .gift-guide__content-inner {
+      max-width: 100%;
+    }
+
+    /* Image below content */
+
+    #GiftGuide-{{ section.id }} .gift-guide__media {
+      grid-column: 1;
+      grid-row: 2;
+      aspect-ratio: 100 / {{ section.settings.mobile_image_ratio }};
+    }
+
+    #GiftGuide-{{ section.id }} .gift-guide__heading {
+      font-size: {{ section.settings.mobile_heading_size }}px;
+      margin-bottom: {{ section.settings.mobile_heading_spacing }}px;
+    }
+
+    #GiftGuide-{{ section.id }} .gift-guide__description {
+      font-size: {{ section.settings.mobile_description_size }}px;
+      line-height: 1.5;
+    }
+
+    #GiftGuide-{{ section.id }} .gift-guide__button {
+      font-size: {{ section.settings.mobile_button_size }}px;
+      margin-top: {{ section.settings.mobile_button_spacing }}px;
+    }
+
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #GiftGuide-{{ section.id }} .gift-guide__button {
+      transition: none;
+    }
+  }
+
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Custom Gift Guide",
+  "tag": "section",
+  "class": "section-custom-gift-guide",
+  "settings": [
+    {
+      "type": "header",
+      "content": "English content"
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile image"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Make the moment\neven more beautiful."
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>You can include a gift message for free with your order and also purchase a beautiful bow-topped gift box per item at checkout.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "CTA label",
+      "default": "Explore Our Gift Guide"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "CTA link"
+    },
+    {
+      "type": "header",
+      "content": "Arabic content"
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image_ar",
+      "label": "Arabic desktop image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image_ar",
+      "label": "Arabic mobile image"
+    },
+    {
+      "type": "textarea",
+      "id": "heading_ar",
+      "label": "Arabic heading",
+      "default": "اجعل اللحظة\nأكثر جمالاً."
+    },
+    {
+      "type": "richtext",
+      "id": "description_ar",
+      "label": "Arabic description",
+      "default": "<p>يمكنك إضافة رسالة إهداء مجانية مع طلبك، كما يمكنك شراء صندوق هدايا أنيق مزين بشريط لكل قطعة عند إتمام عملية الشراء.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label_ar",
+      "label": "Arabic CTA label",
+      "default": "اكتشف دليل الهدايا"
+    },
+    {
+      "type": "url",
+      "id": "button_link_ar",
+      "label": "Arabic CTA link",
+      "info": "If empty, the English internal link will be localized with /ar."
+    },
+    {
+      "type": "header",
+      "content": "Image settings"
+    },
+    {
+      "type": "range",
+      "id": "desktop_image_ratio",
+      "label": "Desktop image height ratio",
+      "min": 50,
+      "max": 150,
+      "step": 1,
+      "unit": "%",
+      "default": 82
+    },
+    {
+      "type": "range",
+      "id": "mobile_image_ratio",
+      "label": "Mobile image height ratio",
+      "min": 50,
+      "max": 150,
+      "step": 1,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "section_background",
+      "label": "Section background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "content_background",
+      "label": "Content background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "CTA color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Desktop typography"
+    },
+    {
+      "type": "range",
+      "id": "desktop_heading_size",
+      "label": "Heading font size",
+      "min": 16,
+      "max": 64,
+      "step": 1,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading font weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "range",
+      "id": "desktop_description_size",
+      "label": "Description font size",
+      "min": 10,
+      "max": 26,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "desktop_button_size",
+      "label": "CTA font size",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "label": "Maximum content width",
+      "min": 200,
+      "max": 700,
+      "step": 10,
+      "unit": "px",
+      "default": 380
+    },
+    {
+      "type": "range",
+      "id": "heading_spacing",
+      "label": "Space after heading",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "button_spacing",
+      "label": "Space before CTA",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Mobile typography"
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "label": "Heading font size",
+      "min": 16,
+      "max": 42,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "mobile_description_size",
+      "label": "Description font size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "mobile_button_size",
+      "label": "CTA font size",
+      "min": 10,
+      "max": 26,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_spacing",
+      "label": "Space after heading",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "mobile_button_spacing",
+      "label": "Space before CTA",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "header",
+      "content": "Desktop spacing"
+    },
+    {
+      "type": "range",
+      "id": "desktop_side_padding",
+      "label": "Section horizontal padding",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "desktop_content_padding",
+      "label": "Content padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Section top padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Section bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile spacing"
+    },
+    {
+      "type": "range",
+      "id": "mobile_side_padding",
+      "label": "Section horizontal padding",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "mobile_content_padding",
+      "label": "Content vertical padding",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "mobile_content_side_padding",
+      "label": "Content horizontal padding",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Section top padding",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Section bottom padding",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Gift Guide"
+    }
+  ]
+}
+{% endschema %}

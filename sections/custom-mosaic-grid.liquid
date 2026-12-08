@@ -1,0 +1,808 @@
+
+{% liquid
+  assign is_arabic = false
+
+  if request.locale.iso_code == 'ar'
+    assign is_arabic = true
+  endif
+
+  assign heading = section.settings.heading
+
+  if is_arabic and section.settings.heading_ar != blank
+    assign heading = section.settings.heading_ar
+  endif
+%}
+
+<section
+  id="MosaicGrid-{{ section.id }}"
+  class="custom-mosaic-grid"
+  {% if is_arabic %}dir="rtl"{% endif %}
+>
+  {% if heading != blank %}
+    <div class="mosaic-heading">
+      <h2>{{ heading | escape }}</h2>
+    </div>
+  {% endif %}
+
+  <div class="mosaic-grid">
+
+    {% for block in section.blocks %}
+
+      {% liquid
+        assign desktop_image = block.settings.desktop_image
+        assign mobile_image = block.settings.mobile_image
+        assign card_title = block.settings.title
+        assign mobile_title = block.settings.mobile_title
+        assign card_link = block.settings.link
+
+        if is_arabic
+          if block.settings.desktop_image_ar != blank
+            assign desktop_image = block.settings.desktop_image_ar
+          endif
+
+          if block.settings.mobile_image_ar != blank
+            assign mobile_image = block.settings.mobile_image_ar
+          elsif block.settings.desktop_image_ar != blank
+            assign mobile_image = block.settings.desktop_image_ar
+          endif
+
+          if block.settings.title_ar != blank
+            assign card_title = block.settings.title_ar
+          endif
+
+          assign mobile_title = block.settings.mobile_title_ar
+
+          if block.settings.link_ar != blank
+            assign card_link = block.settings.link_ar
+          endif
+
+          assign first_character = card_link | slice: 0, 1
+          assign first_two = card_link | slice: 0, 2
+          assign first_four = card_link | slice: 0, 4
+
+          if first_character == '/' and first_two != '//' and first_four != '/ar/' and card_link != '/ar'
+            assign card_link = card_link | prepend: '/ar'
+          endif
+        endif
+
+        assign desktop_image = desktop_image | default: mobile_image
+        assign mobile_image = mobile_image | default: desktop_image
+        assign mobile_title = mobile_title | default: card_title
+        assign image_alt = desktop_image.alt | default: card_title
+
+        assign image_loading = 'lazy'
+
+        if section.index == 1 and forloop.index <= 3
+          assign image_loading = 'eager'
+        endif
+      %}
+
+      <div
+        class="mosaic-card mosaic-card--{{ forloop.index }}"
+        {{ block.shopify_attributes }}
+      >
+
+        {% if card_link != blank %}
+          <a
+            href="{{ card_link }}"
+            class="mosaic-card__link"
+            aria-label="{{ card_title | default: mobile_title | default: 'Shop collection' | escape }}"
+          >
+        {% else %}
+          <div class="mosaic-card__link">
+        {% endif %}
+
+          <div class="mosaic-card__media">
+
+            {% if desktop_image != blank %}
+
+              <picture>
+
+                {% if mobile_image != blank %}
+                  <source
+                    media="(max-width: 749px)"
+                    srcset="
+                      {{ mobile_image | image_url: width: 375 }} 375w,
+                      {{ mobile_image | image_url: width: 550 }} 550w,
+                      {{ mobile_image | image_url: width: 750 }} 750w,
+                      {{ mobile_image | image_url: width: 1100 }} 1100w,
+                      {{ mobile_image | image_url: width: 1500 }} 1500w
+                    "
+                    sizes="{% if forloop.index == 7 %}100vw{% else %}50vw{% endif %}"
+                  >
+                {% endif %}
+
+                {{
+                  desktop_image
+                  | image_url: width: 1800
+                  | image_tag:
+                    widths: '375, 550, 750, 1000, 1200, 1500, 1800',
+                    sizes: '(min-width: 750px) 33.33vw, 50vw',
+                    loading: image_loading,
+                    class: 'mosaic-card__image',
+                    alt: image_alt
+                }}
+
+              </picture>
+
+            {% else %}
+
+              {{
+                'collection-1'
+                | placeholder_svg_tag: 'mosaic-card__placeholder'
+              }}
+
+            {% endif %}
+
+          </div>
+
+          {% if card_title != blank or mobile_title != blank %}
+            <div class="mosaic-card__content">
+
+              <span class="mosaic-card__title mosaic-title--desktop">
+                {{ card_title | escape }}
+              </span>
+
+              <span class="mosaic-card__title mosaic-title--mobile">
+                {{ mobile_title | escape }}
+              </span>
+
+            </div>
+          {% endif %}
+
+        {% if card_link != blank %}
+          </a>
+        {% else %}
+          </div>
+        {% endif %}
+
+      </div>
+
+    {% endfor %}
+
+  </div>
+</section>
+
+{% style %}
+
+  #MosaicGrid-{{ section.id }} {
+    --grid-gap: {{ section.settings.desktop_gap }}px;
+    --mobile-gap: {{ section.settings.mobile_gap }}px;
+    --desktop-label-size: {{ section.settings.desktop_label_size }}px;
+    --mobile-label-size: {{ section.settings.mobile_label_size }}px;
+    --desktop-label-bottom: {{ section.settings.desktop_label_bottom }}px;
+    --mobile-label-bottom: {{ section.settings.mobile_label_bottom }}px;
+
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    padding-left: {{ section.settings.desktop_side_padding }}px;
+    padding-right: {{ section.settings.desktop_side_padding }}px;
+    background: {{ section.settings.background_color }};
+    box-sizing: border-box;
+  }
+
+  #MosaicGrid-{{ section.id }} *,
+  #MosaicGrid-{{ section.id }} *::before,
+  #MosaicGrid-{{ section.id }} *::after {
+    box-sizing: border-box;
+  }
+
+  /* Section heading */
+
+  #MosaicGrid-{{ section.id }} .mosaic-heading {
+    text-align: center;
+    padding: {{ section.settings.heading_spacing }}px 15px;
+  }
+
+  #MosaicGrid-{{ section.id }} .mosaic-heading h2 {
+    margin: 0;
+    color: #000000;
+    font-family: 'HelveticaNeue53ExtendedNormal', Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* Desktop grid */
+
+  #MosaicGrid-{{ section.id }} .mosaic-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    gap: var(--grid-gap);
+    aspect-ratio: 1.3;
+    width: 100%;
+    direction: ltr;
+  }
+
+  /* Card 1: Women's */
+
+  #MosaicGrid-{{ section.id }} .mosaic-card--1 {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  /* Card 2: Wallets & Wristlets */
+
+  #MosaicGrid-{{ section.id }} .mosaic-card--2 {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  /* Card 3: Shoes */
+
+  #MosaicGrid-{{ section.id }} .mosaic-card--3 {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+
+  /* Card 4: Gifts */
+
+  #MosaicGrid-{{ section.id }} .mosaic-card--4 {
+    grid-column: 1;
+    grid-row: 3 / 5;
+  }
+
+  /* Card 5: New Arrivals */
+
+  #MosaicGrid-{{ section.id }} .mosaic-card--5 {
+    grid-column: 2;
+    grid-row: 2 / 4;
+  }
+
+  /* Card 6: Men's */
+
+  #MosaicGrid-{{ section.id }} .mosaic-card--6 {
+    grid-column: 2;
+    grid-row: 4;
+  }
+
+  /* Card 7: Shoulder Bags */
+
+  #MosaicGrid-{{ section.id }} .mosaic-card--7 {
+    grid-column: 3;
+    grid-row: 3 / 5;
+  }
+
+  /* Card styling */
+
+  #MosaicGrid-{{ section.id }} .mosaic-card {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: #f5f2ed;
+  }
+
+  #MosaicGrid-{{ section.id }} .mosaic-card__link {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+    overflow: hidden;
+  }
+
+  #MosaicGrid-{{ section.id }} .mosaic-card__media,
+  #MosaicGrid-{{ section.id }} .mosaic-card__media picture {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  #MosaicGrid-{{ section.id }} .mosaic-card__image,
+  #MosaicGrid-{{ section.id }} .mosaic-card__placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  #MosaicGrid-{{ section.id }} .mosaic-card__image {
+    transition: transform 0.6s ease;
+  }
+
+  /* Card labels */
+
+  #MosaicGrid-{{ section.id }} .mosaic-card__content {
+    position: absolute;
+    z-index: 2;
+    bottom: var(--desktop-label-bottom);
+    left: 0;
+    right: 0;
+    padding: 0 10px;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  #MosaicGrid-{{ section.id }} .mosaic-card__title {
+    display: inline-block;
+    font-weight: 400;
+    font-family: 'HelveticaNeue53ExtendedNormal', Arial, sans-serif;
+    font-size: clamp(9px, .85vw, 14px);
+    line-height: 1.35;
+    color: #000 !important;
+    text-decoration: none;
+    border: 0;
+    border-bottom: 1px solid #000;
+    padding: 0 0 0px;
+    margin: 0;
+    width: auto;
+  }
+
+  #MosaicGrid-{{ section.id }} .mosaic-title--mobile {
+    display: none;
+  }
+
+  #MosaicGrid-{{ section.id }} .mosaic-card__link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+  }
+
+  {% if section.settings.enable_hover %}
+    @media (hover: hover) and (pointer: fine) {
+      #MosaicGrid-{{ section.id }} a.mosaic-card__link:hover .mosaic-card__image {
+        transform: scale(1.035);
+      }
+    }
+  {% endif %}
+
+  /* Arabic support */
+
+  #MosaicGrid-{{ section.id }}[dir="rtl"] .mosaic-card__content {
+    direction: rtl;
+  }
+
+  #MosaicGrid-{{ section.id }}[dir="rtl"] .mosaic-heading h2 {
+    letter-spacing: 0;
+  }
+
+  /* Mobile grid */
+
+  @media screen and (max-width: 749px) {
+
+    #MosaicGrid-{{ section.id }} {
+      padding-left: {{ section.settings.mobile_side_padding }}px;
+      padding-right: {{ section.settings.mobile_side_padding }}px;
+      padding-top: {{ section.settings.mobile_padding_top }}px;
+      padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+    }
+
+    #MosaicGrid-{{ section.id }} .mosaic-heading h2 {
+      font-size: {{ section.settings.mobile_heading_size }}px;
+      letter-spacing: 1.5px;
+    }
+
+    #MosaicGrid-{{ section.id }} .mosaic-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(4, minmax(0, 1fr));
+      gap: var(--mobile-gap);
+      aspect-ratio: 1 / 2.96;
+    }
+
+    /* Row 1: Women's + New Arrivals */
+
+    #MosaicGrid-{{ section.id }} .mosaic-card--1 {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    #MosaicGrid-{{ section.id }} .mosaic-card--5 {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    /* Row 2: Wallets + Shoes */
+
+    #MosaicGrid-{{ section.id }} .mosaic-card--2 {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    #MosaicGrid-{{ section.id }} .mosaic-card--3 {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    /* Row 3: Full-width Shoulder Bags */
+
+    #MosaicGrid-{{ section.id }} .mosaic-card--7 {
+      grid-column: 1 / 3;
+      grid-row: 3;
+    }
+
+    /* Row 4: Men's + Gifts */
+
+    #MosaicGrid-{{ section.id }} .mosaic-card--6 {
+      grid-column: 1;
+      grid-row: 4;
+    }
+
+    #MosaicGrid-{{ section.id }} .mosaic-card--4 {
+      grid-column: 2;
+      grid-row: 4;
+    }
+
+    #MosaicGrid-{{ section.id }} .mosaic-card__content {
+      bottom: var(--mobile-label-bottom);
+      padding: 0 6px;
+    }
+
+    #MosaicGrid-{{ section.id }} .mosaic-card__title {
+      font-size: var(--mobile-label-size);
+      text-underline-offset: 3px;
+    }
+
+    #MosaicGrid-{{ section.id }} .mosaic-title--desktop {
+      display: none;
+    }
+
+    #MosaicGrid-{{ section.id }} .mosaic-title--mobile {
+      display: inline-block;
+    }
+
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #MosaicGrid-{{ section.id }} .mosaic-card__image {
+      transition: none;
+    }
+
+    #MosaicGrid-{{ section.id }} .mosaic-card__link:hover .mosaic-card__image {
+      transform: none;
+    }
+  }
+
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Custom Mosaic Grid",
+  "tag": "section",
+  "class": "section-mosaic-grid",
+  "max_blocks": 7,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "English heading",
+      "default": "Cross off your list"
+    },
+    {
+      "type": "text",
+      "id": "heading_ar",
+      "label": "Arabic heading",
+      "default": "أكمل قائمة هداياك"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Desktop heading size",
+      "min": 8,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "label": "Mobile heading size",
+      "min": 8,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "heading_spacing",
+      "label": "Heading vertical spacing",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Grid settings"
+    },
+    {
+      "type": "range",
+      "id": "desktop_gap",
+      "label": "Desktop card gap",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "mobile_gap",
+      "label": "Mobile card gap",
+      "min": 0,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_hover",
+      "label": "Enable image hover effect",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Card label settings"
+    },
+    {
+      "type": "color",
+      "id": "label_color",
+      "label": "Card label color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "desktop_label_size",
+      "label": "Desktop label font size",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "mobile_label_size",
+      "label": "Mobile label font size",
+      "min": 8,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "desktop_label_bottom",
+      "label": "Desktop label bottom spacing",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "mobile_label_bottom",
+      "label": "Mobile label bottom spacing",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Desktop section spacing"
+    },
+    {
+      "type": "range",
+      "id": "desktop_side_padding",
+      "label": "Horizontal padding",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile section spacing"
+    },
+    {
+      "type": "range",
+      "id": "mobile_side_padding",
+      "label": "Horizontal padding",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mosaic_card",
+      "name": "Mosaic card",
+      "settings": [
+        {
+          "type": "header",
+          "content": "English content"
+        },
+        {
+          "type": "image_picker",
+          "id": "desktop_image",
+          "label": "Desktop image"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card label",
+          "default": "Shop Now"
+        },
+        {
+          "type": "text",
+          "id": "mobile_title",
+          "label": "Mobile card label",
+          "info": "Optional. Uses the desktop label when empty."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Card link"
+        },
+        {
+          "type": "header",
+          "content": "Arabic content"
+        },
+        {
+          "type": "image_picker",
+          "id": "desktop_image_ar",
+          "label": "Arabic desktop image"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image_ar",
+          "label": "Arabic mobile image"
+        },
+        {
+          "type": "text",
+          "id": "title_ar",
+          "label": "Arabic card label"
+        },
+        {
+          "type": "text",
+          "id": "mobile_title_ar",
+          "label": "Arabic mobile card label"
+        },
+        {
+          "type": "url",
+          "id": "link_ar",
+          "label": "Arabic card link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Mosaic Grid",
+      "blocks": [
+        {
+          "type": "mosaic_card",
+          "settings": {
+            "title": "Shop Women's",
+            "title_ar": "تسوق للنساء"
+          }
+        },
+        {
+          "type": "mosaic_card",
+          "settings": {
+            "title": "Shop Wallets & Wristlets",
+            "title_ar": "تسوق المحافظ"
+          }
+        },
+        {
+          "type": "mosaic_card",
+          "settings": {
+            "title": "Shop Shoes",
+            "title_ar": "تسوق الأحذية"
+          }
+        },
+        {
+          "type": "mosaic_card",
+          "settings": {
+            "title": "Shop Gifts",
+            "mobile_title": "Shop Stocking Stuffers",
+            "title_ar": "تسوق الهدايا",
+            "mobile_title_ar": "تسوق الهدايا الصغيرة"
+          }
+        },
+        {
+          "type": "mosaic_card",
+          "settings": {
+            "title": "Shop New Arrivals",
+            "title_ar": "تسوق أحدث المنتجات"
+          }
+        },
+        {
+          "type": "mosaic_card",
+          "settings": {
+            "title": "Shop Men's",
+            "title_ar": "تسوق للرجال"
+          }
+        },
+        {
+          "type": "mosaic_card",
+          "settings": {
+            "title": "Shop Shoulder Bags",
+            "title_ar": "تسوق حقائب الكتف"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

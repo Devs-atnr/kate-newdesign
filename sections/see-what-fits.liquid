@@ -1,0 +1,753 @@
+{%- liquid
+  assign heading = section.settings.heading | default: 'See What Fits' | strip
+  if heading == blank
+    assign heading = 'See What Fits'
+  endif
+  if request.locale.iso_code == 'ar'
+    assign heading = 'مساحة لكل ما تحتاجينه'
+  endif
+  assign heading_first = heading | split: ' ' | first
+  assign heading_rest = heading | remove_first: heading_first | strip
+
+  assign color_index = 0
+  for option in product.options_with_values
+    assign option_handle = option.name | strip | handleize
+    if option_handle == 'color' or option_handle == 'colour' or option_handle == 'اللون' or option_handle == 'arabic-2' or option.name == 'اللون'
+      assign color_index = option.position
+    endif
+  endfor
+
+  assign selected_variant = product.selected_or_first_available_variant
+  assign selected_color = ''
+  case color_index
+    when 1
+      assign selected_color = selected_variant.option1
+    when 2
+      assign selected_color = selected_variant.option2
+    when 3
+      assign selected_color = selected_variant.option3
+  endcase
+
+  assign product_description = product.metafields.custom.what_fits_description.value | default: ''
+  assign has_content = false
+  assign has_any_video = false
+  assign initial_variant = selected_variant
+  assign selected_has_video = false
+
+  assign selected_media = selected_variant.metafields.custom.what_fits_video.value
+  if selected_media.sources != blank or selected_media.url != blank or selected_media.media_type == 'video' or selected_media.first.sources != blank or selected_media.first.url != blank or selected_media.first.media_type == 'video'
+    assign selected_has_video = true
+    assign has_any_video = true
+  else
+    assign selected_media_url = selected_media | append: ''
+    if selected_media_url contains '://'
+      assign selected_has_video = true
+      assign has_any_video = true
+    endif
+  endif
+
+  unless selected_has_video
+    for variant in product.variants
+      assign variant_color = ''
+      case color_index
+        when 1
+          assign variant_color = variant.option1
+        when 2
+          assign variant_color = variant.option2
+        when 3
+          assign variant_color = variant.option3
+      endcase
+
+      assign variant_media = variant.metafields.custom.what_fits_video.value
+      assign variant_has_video = false
+      if variant_media.sources != blank or variant_media.url != blank or variant_media.media_type == 'video' or variant_media.first.sources != blank or variant_media.first.url != blank or variant_media.first.media_type == 'video'
+        assign variant_has_video = true
+      else
+        assign variant_media_url = variant_media | append: ''
+        if variant_media_url contains '://'
+          assign variant_has_video = true
+        endif
+      endif
+
+      if variant_has_video
+        assign has_any_video = true
+        if selected_color != blank and variant_color == selected_color
+          assign initial_variant = variant
+          assign selected_has_video = true
+          break
+        endif
+      endif
+    endfor
+  endunless
+
+  unless selected_has_video
+    for variant in product.variants
+      assign variant_media = variant.metafields.custom.what_fits_video.value
+      assign variant_has_video = false
+      if variant_media.sources != blank or variant_media.url != blank or variant_media.media_type == 'video' or variant_media.first.sources != blank or variant_media.first.url != blank or variant_media.first.media_type == 'video'
+        assign variant_has_video = true
+      else
+        assign variant_media_url = variant_media | append: ''
+        if variant_media_url contains '://'
+          assign variant_has_video = true
+        endif
+      endif
+      if variant_has_video
+        assign initial_variant = variant
+        assign has_any_video = true
+        break
+      endif
+    endfor
+  endunless
+
+  assign initial_media = initial_variant.metafields.custom.what_fits_video.value
+  assign initial_description = selected_variant.metafields.custom.what_fits_description.value | default: ''
+  if initial_description == blank
+    assign initial_description = initial_variant.metafields.custom.what_fits_description.value | default: ''
+  endif
+  if initial_description == blank
+    assign initial_description = product_description
+  endif
+
+  assign has_variant_description = false
+  if product_description == blank
+    for variant in product.variants
+      if variant.metafields.custom.what_fits_description.value != blank
+        assign has_variant_description = true
+        break
+      endif
+    endfor
+  endif
+
+  if initial_description != blank or has_any_video or product_description != blank or has_variant_description
+    assign has_content = true
+  endif
+-%}
+
+{%- if has_content or request.design_mode -%}
+  {%- capture variants_json -%}
+    {%- for variant in product.variants -%}
+      {%- liquid
+        assign variant_color = ''
+        case color_index
+          when 1
+            assign variant_color = variant.option1
+          when 2
+            assign variant_color = variant.option2
+          when 3
+            assign variant_color = variant.option3
+        endcase
+
+        assign variant_description = variant.metafields.custom.what_fits_description.value | default: ''
+        if variant_description == blank
+          assign variant_description = product_description
+        endif
+      -%}
+      {%- capture media_json -%}
+        {%- render 'what-fits-media-json', media: variant.metafields.custom.what_fits_video.value -%}
+      {%- endcapture -%}
+      {"id":{{ variant.id }},"color":{{ variant_color | json }},"description":{{ variant_description | json }},"media":{{ media_json | strip }}}{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+
+  <div
+    id="SeeWhatFits-{{ section.id }}"
+    class="see-what-fits{% unless has_any_video %} see-what-fits--no-video{% endunless %}{% if request.locale.iso_code == 'ar' %} see-what-fits--ar{% endif %}"
+    role="region"
+    aria-labelledby="SeeWhatFitsTitle-{{ section.id }}"
+    data-initial-variant="{{ selected_variant.id }}"
+  >
+    {%- if has_content -%}
+      <details class="see-what-fits__details" id="SeeWhatFitsDetails-{{ section.id }}">
+        <summary class="see-what-fits__summary">
+          <span class="see-what-fits__summary-label">{{ heading | escape }}</span>
+          <svg class="see-what-fits__chevron" viewBox="0 0 12 8" aria-hidden="true" focusable="false">
+            <path d="M1 1.25 6 6.25 11 1.25" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </summary>
+
+        <div class="see-what-fits__panel">
+          <div class="see-what-fits__media{% unless has_any_video %} see-what-fits__media--empty{% endunless %}" dir="ltr">
+            {%- if has_any_video -%}
+              {% render 'pdp-video-media',
+                media: initial_media,
+                class: 'see-what-fits__video',
+                autoplay: false,
+                loop: true,
+                image_size: '1600x'
+              %}
+              <button class="see-what-fits__control" type="button" aria-label="Pause video">
+                <svg class="see-what-fits__icon see-what-fits__icon--pause" viewBox="0 0 12 14" aria-hidden="true" focusable="false">
+                  <rect x="1" y="0" width="3.2" height="14" rx="0.4"></rect>
+                  <rect x="7.8" y="0" width="3.2" height="14" rx="0.4"></rect>
+                </svg>
+                <svg class="see-what-fits__icon see-what-fits__icon--play" viewBox="0 0 12 14" aria-hidden="true" focusable="false">
+                  <path d="M1.2 0.8v12.4L11 7 1.2 0.8z"></path>
+                </svg>
+              </button>
+            {%- endif -%}
+          </div>
+
+          <div class="see-what-fits__copy">
+            <h2 class="see-what-fits__title" id="SeeWhatFitsTitle-{{ section.id }}">
+              <span class="see-what-fits__mark">{{ heading_first | escape }}</span>{% if heading_rest != blank %} {{ heading_rest | escape }}{% endif %}
+            </h2>
+            <p class="see-what-fits__description"{% if initial_description == blank %} hidden{% endif %}>{{ initial_description | escape }}</p>
+          </div>
+        </div>
+      </details>
+      <script>
+        (function () {
+          var details = document.getElementById('SeeWhatFitsDetails-{{ section.id }}');
+          if (details && window.matchMedia('(min-width: 750px)').matches) details.open = true;
+        })();
+      </script>
+
+      <script type="application/json" id="SeeWhatFitsData-{{ section.id }}">
+        {
+          "initialId": {{ selected_variant.id | json }},
+          "variants": [{{ variants_json | strip }}]
+        }
+      </script>
+
+      <script>
+        (function () {
+          var root = document.getElementById('SeeWhatFits-{{ section.id }}');
+          var dataNode = document.getElementById('SeeWhatFitsData-{{ section.id }}');
+          if (!root) return;
+
+          var data = { variants: [] };
+          if (dataNode) {
+            try {
+              data = JSON.parse(dataNode.textContent);
+            } catch (error) {
+              data = { variants: [] };
+            }
+          }
+          if (!data || !data.variants) data = { variants: [] };
+
+          var details = root.querySelector('.see-what-fits__details');
+          var video = root.querySelector('.see-what-fits__video');
+          var descriptionEl = root.querySelector('.see-what-fits__description');
+          var control = root.querySelector('.see-what-fits__control');
+          var variants = data.variants || [];
+          var byId = {};
+          var desktopQuery = window.matchMedia('(min-width: 750px)');
+          var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+          variants.forEach(function (entry) {
+            byId[String(entry.id)] = entry;
+          });
+
+          function isDesktop() {
+            return desktopQuery.matches;
+          }
+
+          function shouldPlay() {
+            if (motionQuery.matches) return false;
+            if (isDesktop()) return true;
+            return !!(details && details.open);
+          }
+
+          function sourcesOf(entry) {
+            return entry && entry.media && entry.media.sources ? entry.media.sources : [];
+          }
+
+          function normalizeUrl(url) {
+            if (!url) return '';
+            try {
+              var parsed = new URL(url, window.location.href);
+              return parsed.origin + parsed.pathname;
+            } catch (error) {
+              return url;
+            }
+          }
+
+          function resolve(variantId, allowFirstFallback) {
+            var selected = byId[String(variantId)] || null;
+            if (!selected) {
+              if (!allowFirstFallback) return null;
+              for (var i = 0; i < variants.length; i += 1) {
+                if (sourcesOf(variants[i]).length || (variants[i].description && variants[i].description.length)) {
+                  return variants[i];
+                }
+              }
+              return null;
+            }
+
+            var sources = sourcesOf(selected).slice();
+            var poster = (selected.media && selected.media.poster) || '';
+            var description = selected.description || '';
+
+            if (selected.color && (!sources.length || !description)) {
+              for (var c = 0; c < variants.length; c += 1) {
+                var sibling = variants[c];
+                if (sibling.color !== selected.color) continue;
+                if (!sources.length && sourcesOf(sibling).length) {
+                  sources = sibling.media.sources.slice();
+                  poster = poster || (sibling.media && sibling.media.poster) || '';
+                }
+                if (!description && sibling.description) description = sibling.description;
+                if (sources.length && description) break;
+              }
+            }
+
+            if (!sources.length && allowFirstFallback) {
+              for (var f = 0; f < variants.length; f += 1) {
+                if (sourcesOf(variants[f]).length) {
+                  sources = variants[f].media.sources.slice();
+                  poster = poster || (variants[f].media && variants[f].media.poster) || '';
+                  if (!description) description = variants[f].description || '';
+                  break;
+                }
+              }
+            }
+
+            return {
+              id: selected.id,
+              color: selected.color,
+              description: description,
+              media: { poster: poster, sources: sources }
+            };
+          }
+
+          function sourceKey(sources) {
+            return (sources || []).map(function (source) { return normalizeUrl(source.url); }).join('|');
+          }
+
+          function syncControl() {
+            if (!video || !control) return;
+            var paused = video.paused;
+            root.classList.toggle('is-paused', paused);
+            control.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
+          }
+
+          function playVideo() {
+            if (!video || !shouldPlay()) return;
+            video.setAttribute('dir', 'ltr');
+            video.muted = true;
+            video.defaultMuted = true;
+            video.playsInline = true;
+            video.setAttribute('playsinline', '');
+            video.setAttribute('webkit-playsinline', '');
+            var pending = video.play();
+            if (pending && typeof pending.catch === 'function') pending.catch(function () {});
+          }
+
+          function applySources(entry) {
+            if (!video) return;
+            var sources = sourcesOf(entry);
+            var nextKey = sourceKey(sources);
+            if (!sources.length) {
+              video.pause();
+              syncControl();
+              return;
+            }
+            var currentKey = video.dataset.sourceKey || '';
+            if (currentKey && currentKey === nextKey) {
+              playVideo();
+              return;
+            }
+
+            video.pause();
+            video.dataset.sourceKey = nextKey;
+            while (video.firstChild) video.removeChild(video.firstChild);
+            sources.forEach(function (source) {
+              var element = document.createElement('source');
+              element.src = source.url;
+              if (source.mimeType) element.type = source.mimeType;
+              video.appendChild(element);
+            });
+            if (entry.media && entry.media.poster) video.poster = entry.media.poster;
+            video.load();
+            playVideo();
+          }
+
+          function keepVisible() {
+            root.hidden = false;
+            if (video) playVideo();
+          }
+
+          function applyVariant(variantId, allowFirstFallback) {
+            var entry = resolve(variantId, allowFirstFallback);
+            if (!entry) {
+              keepVisible();
+              return;
+            }
+            var sources = sourcesOf(entry);
+            var description = entry && entry.description ? entry.description : '';
+            var hasVideo = sources.length > 0;
+            var hasText = description.length > 0;
+
+            if (!hasVideo && !hasText) {
+              if (video || (descriptionEl && descriptionEl.textContent.trim())) {
+                keepVisible();
+                return;
+              }
+              root.hidden = true;
+              if (video) video.pause();
+              return;
+            }
+
+            root.hidden = false;
+            root.classList.toggle('see-what-fits--no-video', !hasVideo);
+            if (descriptionEl) {
+              descriptionEl.textContent = description;
+              descriptionEl.hidden = !hasText;
+            }
+            if (hasVideo) applySources(entry);
+            else if (video) video.pause();
+            syncControl();
+          }
+
+          function currentVariantId() {
+            var input = document.querySelector('form[id^="product-form"] input[name="id"]');
+            if (input && input.value) return input.value;
+            return root.getAttribute('data-initial-variant');
+          }
+
+          if (video) {
+            var existing = Array.prototype.map.call(video.querySelectorAll('source'), function (source) {
+              return normalizeUrl(source.getAttribute('src') || source.src || '');
+            }).join('|');
+            if (existing) video.dataset.sourceKey = existing;
+            video.addEventListener('play', syncControl);
+            video.addEventListener('pause', syncControl);
+            syncControl();
+            if (shouldPlay()) playVideo();
+          }
+
+          if (control && video) {
+            control.addEventListener('click', function () {
+              if (video.paused) {
+                var pending = video.play();
+                if (pending && typeof pending.catch === 'function') pending.catch(function () {});
+              } else {
+                video.pause();
+              }
+            });
+          }
+
+          if (details) {
+            details.addEventListener('toggle', function () {
+              if (!video) return;
+              if (details.open && !isDesktop()) playVideo();
+              if (!details.open && !isDesktop()) video.pause();
+              syncControl();
+            });
+          }
+
+          function onVariantChange(event) {
+            var variant = event && event.data && event.data.variant;
+            if (!variant || !variant.id) return;
+            if (!byId[String(variant.id)]) return;
+            applyVariant(variant.id, false);
+          }
+
+          var variantBound = false;
+          function bindVariantChange() {
+            if (variantBound) return true;
+            if (typeof subscribe !== 'function' || typeof PUB_SUB_EVENTS === 'undefined') return false;
+            subscribe(PUB_SUB_EVENTS.variantChange, onVariantChange);
+            variantBound = true;
+            return true;
+          }
+
+          if (!bindVariantChange()) {
+            document.addEventListener('theme:scripts:loaded', bindVariantChange);
+            window.addEventListener('load', bindVariantChange);
+          }
+
+          document.addEventListener('change', function (event) {
+            var target = event.target;
+            if (!target || target.name !== 'id' || !target.value) return;
+            if (!target.form || String(target.form.id || '').indexOf('product-form') !== 0) return;
+            if (!byId[String(target.value)]) return;
+            applyVariant(target.value, false);
+          });
+
+          applyVariant(currentVariantId(), true);
+        })();
+      </script>
+    {%- elsif request.design_mode -%}
+      <p class="see-what-fits__empty">
+        See What Fits is hidden until a variant has {{ 'custom.what_fits_video' }} or {{ 'custom.what_fits_description' }}.
+        Add the video and multi-line description on each color variant. The first video plays on page load.
+      </p>
+    {%- endif -%}
+  </div>
+
+  <style>
+    .shopify-section.see-what-fits-section {
+      background: #f0f0f0;
+      margin: 0;
+      padding: 0;
+    }
+
+    #SeeWhatFits-{{ section.id }} {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      background: #f0f0f0;
+      color: #111;
+    }
+
+    #SeeWhatFits-{{ section.id }}[hidden] {
+      display: none;
+    }
+
+    #SeeWhatFits-{{ section.id }}.see-what-fits--ar .see-what-fits__title,
+    #SeeWhatFits-{{ section.id }}.see-what-fits--ar .see-what-fits__summary,
+    #SeeWhatFits-{{ section.id }}.see-what-fits--ar .see-what-fits__summary-label,
+    #SeeWhatFits-{{ section.id }}.see-what-fits--ar .see-what-fits__description {
+      font-family: 'Noto Kufi Arabic', sans-serif !important;
+      letter-spacing: 0;
+    }
+
+    #SeeWhatFits-{{ section.id }} .see-what-fits__summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 16px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+      list-style: none;
+      cursor: pointer;
+      font-family: HelveticaLTPro-Roman, Helvetica Neue, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: #111;
+    }
+
+    #SeeWhatFits-{{ section.id }} .see-what-fits__summary::-webkit-details-marker {
+      display: none;
+    }
+
+    #SeeWhatFits-{{ section.id }} .see-what-fits__summary::marker {
+      content: '';
+    }
+
+    #SeeWhatFits-{{ section.id }} .see-what-fits__chevron {
+      width: 12px;
+      height: 8px;
+      flex: 0 0 auto;
+      transition: transform 0.2s ease;
+    }
+
+    #SeeWhatFits-{{ section.id }} .see-what-fits__details[open] .see-what-fits__chevron {
+      transform: rotate(180deg);
+    }
+
+    #SeeWhatFits-{{ section.id }} .see-what-fits__panel {
+      display: none;
+    }
+
+    #SeeWhatFits-{{ section.id }} .see-what-fits__details[open] .see-what-fits__panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0;
+    }
+
+    #SeeWhatFits-{{ section.id }} .see-what-fits__copy {
+      order: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+      padding: 20px 16px 16px;
+    }
+
+    #SeeWhatFits-{{ section.id }} .see-what-fits__media {
+      order: 2;
+      position: relative;
+      width: 100%;
+      background: #f0f0f0;
+      direction: ltr;
+    }
+
+    #SeeWhatFits-{{ section.id }} .see-what-fits__video {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: none;
+      aspect-ratio: auto;
+      object-fit: contain;
+      background: transparent;
+      direction: ltr;
+    }
+
+    #SeeWhatFits-{{ section.id }} .see-what-fits__title {
+      margin: 0 0 10px;
+      font-family: HelveticaLTPro-Bold, Helvetica, Arial, sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0;
+      text-align: center;
+      color: #111;
+    }
+
+    #SeeWhatFits-{{ section.id }} .see-what-fits__mark {
+      background: none;
+      padding: 0;
+    }
+
+    #SeeWhatFits-{{ section.id }} .see-what-fits__description {
+      margin: 0 auto;
+      max-width: 34rem;
+      font-family: HelveticaLTW05-Roman, HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      text-align: center;
+      color: #222;
+      white-space: pre-line;
+    }
+
+    #SeeWhatFits-{{ section.id }} .see-what-fits__description[hidden] {
+      display: none;
+    }
+
+    #SeeWhatFits-{{ section.id }} .see-what-fits__control {
+      position: absolute;
+      z-index: 1;
+      inset-inline-end: 12px;
+      inset-block-end: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #fff;
+      color: #111;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+    }
+
+    #SeeWhatFits-{{ section.id }} .see-what-fits__icon {
+      width: 10px;
+      height: 12px;
+      fill: currentColor;
+    }
+
+    #SeeWhatFits-{{ section.id }} .see-what-fits__icon--play {
+      display: none;
+    }
+
+    #SeeWhatFits-{{ section.id }}.is-paused .see-what-fits__icon--pause {
+      display: none;
+    }
+
+    #SeeWhatFits-{{ section.id }}.is-paused .see-what-fits__icon--play {
+      display: block;
+    }
+
+    #SeeWhatFits-{{ section.id }} .see-what-fits__empty {
+      margin: 0;
+      padding: 24px 16px;
+      text-align: center;
+      background: #f6f6f6;
+      color: #333;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    #SeeWhatFits-{{ section.id }}.see-what-fits--no-video .see-what-fits__media {
+      display: none;
+    }
+
+    @media screen and (min-width: 750px) {
+      .shopify-section.see-what-fits-section {
+        background: transparent;
+        box-sizing: border-box;
+        width: calc(100% - 72px);
+        max-width: calc(100% - 72px);
+        margin-top: 26px;
+        margin-inline: 36px;
+        border-top: 1px solid rgba(0, 0, 0, 0.12);
+        padding-top: 32px;
+      }
+
+      #SeeWhatFits-{{ section.id }} .see-what-fits__summary {
+        display: none;
+      }
+
+      #SeeWhatFits-{{ section.id }} {
+        padding: 0;
+      }
+
+      #SeeWhatFits-{{ section.id }} .see-what-fits__panel,
+      #SeeWhatFits-{{ section.id }} .see-what-fits__details:not([open]) > .see-what-fits__panel {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.3fr);
+        align-items: center;
+        padding: 0;
+      }
+
+      #SeeWhatFits-{{ section.id }} .see-what-fits__media {
+        order: 0;
+        min-height: 100%;
+      }
+
+      #SeeWhatFits-{{ section.id }} .see-what-fits__copy {
+        order: 0;
+        align-items: center;
+        text-align: center;
+        padding: 24px;
+      }
+
+      #SeeWhatFits-{{ section.id }} .see-what-fits__title {
+        font-size: 26px;
+        line-height: 1.2;
+        margin-bottom: 12px;
+        font-family: 'HelveticaNeueLTPro-BdEx';
+      }
+
+      #SeeWhatFits-{{ section.id }} .see-what-fits__description {
+        max-width: 36rem;
+        font-size: 15px;
+      }
+
+      #SeeWhatFits-{{ section.id }}.see-what-fits--no-video .see-what-fits__panel,
+      #SeeWhatFits-{{ section.id }}.see-what-fits--no-video .see-what-fits__details:not([open]) > .see-what-fits__panel {
+        grid-template-columns: minmax(0, 720px);
+      }
+    }
+
+  </style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "See What Fits",
+  "tag": "section",
+  "class": "see-what-fits-section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shows the variant video and description for the selected color. On desktop this is a split layout. On mobile it is an accordion. Uses custom.what_fits_video and custom.what_fits_description on each variant. The first available video plays when the page loads."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "See What Fits"
+    }
+  ],
+  "presets": [
+    {
+      "name": "See What Fits"
+    }
+  ]
+}
+{% endschema %}

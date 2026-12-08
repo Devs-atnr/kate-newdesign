@@ -50,6 +50,7 @@
       "type": "store",
       "name": "Store",
       "settings": [
+        { "type": "text", "id": "heading", "label": "Store Name" },
         {
   "type": "select",
   "id": "timezone",
@@ -65,8 +66,32 @@
   ],
   "default": "Asia/Riyadh"
 },
+        {
+          "type": "select",
+          "id": "store_status",
+          "label": "Store status",
+          "info": "Live updates from today's opening hours. A notice stays on the card until you switch it back to Live.",
+          "options": [
+            { "value": "live", "label": "Live (based on store hours)" },
+            { "value": "renovation", "label": "Temporarily closed for renovation" },
+            { "value": "custom", "label": "Custom message" }
+          ],
+          "default": "live"
+        },
+        {
+          "type": "text",
+          "id": "status_message",
+          "label": "Custom status (English)",
+          "info": "Shown when Store status is Custom message.",
+          "visible_if": "{{ block.settings.store_status == 'custom' }}"
+        },
+        {
+          "type": "text",
+          "id": "status_message_ar",
+          "label": "Custom status (Arabic)",
+          "visible_if": "{{ block.settings.store_status == 'custom' }}"
+        },
         { "type": "text", "id": "region", "label": "Region" },
-        { "type": "text", "id": "store_name", "label": "Store Name" },
         { "type": "url", "id": "store_url", "label": "Store URL" },
         { "type": "textarea", "id": "address", "label": "Address" },
         { "type": "text", "id": "google_map_url", "label": "Google Maps link", "info": "The address links to this Google store page." },
@@ -168,28 +193,50 @@
           {%- endunless -%}
         {%- endfor -%}
         {%- assign times_json = times_json | append: '}' -%}
-        {%- assign store_phone = block.settings.contact | remove: '+' | remove: '-' | remove: ' ' | remove: '(' | remove: ')' -%}
-        {%- assign is_renovation = false -%}
-        {%- if store_phone contains '966593018774' or block.settings.store_url contains 'mall-of-arabia' or block.settings.store_name contains 'ARABIA' or block.settings.address contains 'Mall of Arabia' -%}
-          {%- assign is_renovation = true -%}
-        {%- endif -%}
+        {%- liquid
+          assign status_mode = block.settings.store_status | default: 'live'
+          assign status_locked = false
+          assign status_text = ''
+          assign is_arabic_store = false
+          if request.locale.iso_code == 'ar' or request.path contains '/ar/'
+            assign is_arabic_store = true
+          endif
+          if status_mode == 'renovation'
+            assign status_locked = true
+            if is_arabic_store
+              assign status_text = 'مغلق مؤقتاً للتجديد'
+            else
+              assign status_text = 'Temporarily closed for renovation'
+            endif
+          elsif status_mode == 'custom'
+            if is_arabic_store
+              assign status_text = block.settings.status_message_ar | default: block.settings.status_message
+            else
+              assign status_text = block.settings.status_message
+            endif
+            if status_text != blank
+              assign status_locked = true
+            endif
+          endif
+        -%}
 
         <div class="store-card" 
      data-region="{{ block.settings.region | handle }}" 
-     data-name="{{ block.settings.store_name | handle }}"
+     data-name="{{ block.settings.heading | handle }}"
      data-times='{{ times_json }}'
      data-timezone="{{ block.settings.timezone }}"
-     {% if is_renovation %}data-renovation="1"{% endif %}>
+     data-status-mode="{{ status_mode }}"
+     {% if status_locked %}data-status-locked="1"{% endif %}>
           <div class="store-card-main">
             <div class="store-card-left">
-              <h3>{{ block.settings.store_name }}</h3>
+              <h3>{{ block.settings.heading }}</h3>
             <a href="{{ block.settings.store_url }}" class="explore-shop-btn">
     Explore this Shop
   </a>
               <p>{{ block.settings.region }}</p>
 
               <!-- Open/Closed badge (JS will update) -->
-              <div class="store-status{% if is_renovation %} temporarily-closed{% endif %}" {% if is_renovation %}data-renovation="1"{% endif %} aria-live="polite">{% if is_renovation %}{% if request.locale.iso_code == 'ar' or request.path contains '/ar/' %}مغلق مؤقتاً للتجديد{% else %}Temporarily closed for renovation{% endif %}{% else %}Checking...{% endif %}</div>
+              <div class="store-status{% if status_locked %} temporarily-closed{% endif %}" {% if status_locked %}data-status-locked="1"{% endif %} aria-live="polite">{% if status_locked %}{{ status_text }}{% else %}Checking...{% endif %}</div>
 
               <div class="icon-inline-box">
                 <div class="icon-inline">
@@ -504,14 +551,7 @@ function updateStoreStatuses() {
   storeCards.forEach(card => {
     const statusEl = card.querySelector('.store-status');
 
-    if (card.dataset.renovation === '1' || (statusEl && statusEl.dataset.renovation === '1') || card.dataset.name === 'mall-of-arabia') {
-      if (statusEl) {
-        statusEl.classList.add('temporarily-closed');
-        statusEl.classList.remove('open', 'closed');
-        if (!statusEl.textContent.trim() || statusEl.textContent.trim() === 'Checking...') {
-          statusEl.textContent = "{% if request.locale.iso_code == 'ar' or request.path contains '/ar/' %}مغلق مؤقتاً للتجديد{% else %}Temporarily closed for renovation{% endif %}";
-        }
-      }
+    if (card.dataset.statusLocked === '1' || (statusEl && statusEl.dataset.statusLocked === '1')) {
       return;
     }
 
@@ -640,7 +680,14 @@ a.breadcrumb-link {
 .store-card-right .day {
   font-size: 1.4rem;
 }
-
+.store-status.closed {
+    color: #fff;
+    font-size: 10px !important;
+    padding: 2px 8px !important;
+    margin: 0px !important;
+    background: #d40000;
+    border-radius: 0px;
+}
 .accordion h3,
 .accordion-toggle,
 .region-checkboxes label,

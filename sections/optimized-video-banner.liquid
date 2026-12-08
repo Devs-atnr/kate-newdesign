@@ -125,7 +125,16 @@
  #ovb-{{ section.id }} .ovb-heading { font-size:{{ section.settings.mobile_heading_font_size1 }}rem; color:{{ section.settings.mobile_heading_color }}; }
  #ovb-{{ section.id }} .ovb-description, #ovb-{{ section.id }} .ovb-description p { font-size:{{ section.settings.mobile_description_font_size }}rem; color:{{ section.settings.mobile_description_color }}; }
 }
+{% if desktop == blank %}
+#ovb-{{ section.id }} { background:#f6f6f6; min-height:0; }
+#ovb-{{ section.id }} .ovb-media { aspect-ratio:auto; min-height:140px; display:flex; align-items:center; justify-content:center; background:#f6f6f6; }
+#ovb-{{ section.id }} .ovb-empty { margin:0; color:#666; font-size:14px; }
+@media(max-width:767px) {
+  #ovb-{{ section.id }} .ovb-media { aspect-ratio:auto; min-height:120px; }
+}
+{% endif %}
 {% endstyle %}
+{% if desktop != blank or request.design_mode %}
 <div id="ovb-{{ section.id }}" data-desktop="{{ section.settings.content_position }}" data-mobile="{{ mobile_position }}" {% if request.locale.iso_code == 'ar' %}dir="rtl"{% endif %}>
   {% if desktop != blank %}
     <div class="ovb-media">
@@ -147,10 +156,11 @@
       {% endif %}
     </div>
   {% elsif request.design_mode %}
-    <div class="ovb-media">{{ 'lifestyle-1' | placeholder_svg_tag }}</div>
+    <div class="ovb-media"><p class="ovb-empty">Add a video in this section’s settings.</p></div>
   {% endif %}
   {{ banner_content }}
 </div>
+{% endif %}
 {% if desktop != blank %}
 <script>
 (() => {

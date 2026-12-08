@@ -4,6 +4,7 @@
   assign button_font = settings.ks_font_button
   assign nav_font = settings.ks_font_nav
 -%}
+<style>
 {%- if heading_font != blank -%}
   {{ heading_font | font_face: font_display: 'swap' }}
 {%- endif -%}
@@ -16,7 +17,6 @@
 {%- if nav_font != blank -%}
   {{ nav_font | font_face: font_display: 'swap' }}
 {%- endif -%}
-<style>
   {%- if settings.ks_heading_font_asset != blank -%}
   @font-face {
     font-family: "KS Uploaded Heading";

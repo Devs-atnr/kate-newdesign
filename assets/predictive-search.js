@@ -102,11 +102,28 @@ this.input.form.addEventListener('reset', () => {
   }
 
   renderRecentSearches() {
+    const header = document.querySelector('sticky-header, .header-wrapper, .header');
+    if (header && this.beforeOpenContainer) {
+      this.beforeOpenContainer.style.top = header.getBoundingClientRect().bottom + 'px';
+    }
+    if (this.beforeOpenContainer) this.beforeOpenContainer.removeAttribute('hidden');
+    this.beforeOpenContainer?.querySelectorAll('[data-popular-term]').forEach((btn) => {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', (event) => {
+        const term = event.currentTarget.getAttribute('data-popular-term');
+        this.input.value = term;
+        this.removeAttribute('beforeopen');
+        this.beforeOpenContainer?.setAttribute('hidden', true);
+        this.searchTerm = term;
+        this.getSearchResults(term);
+      });
+    });
+
     const recent = JSON.parse(localStorage.getItem('recentSearches')) || [];
 
     if (!recent.length || !this.recentSearchesContainer || !this.beforeOpenContainer) {
       this.recentSearchesContainer?.setAttribute('hidden', true);
-      this.beforeOpenContainer?.setAttribute('hidden', true);
       return;
     }
 

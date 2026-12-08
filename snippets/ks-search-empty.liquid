@@ -1,0 +1,40 @@
+{%- liquid
+  assign best = section.settings.search_collection
+  if best == blank
+    assign best = collections.all
+  endif
+  assign popular_heading = section.settings.search_popular_heading | default: 'Popular searches'
+  assign products_heading = section.settings.search_products_heading | default: 'Best selling products'
+  assign popular_lines = section.settings.popular_searches | default: "Handbags|Wallets|Shoes|New arrivals" | newline_to_br | split: '<br />'
+-%}
+<div class="ks-search-empty">
+  <div class="ks-search-empty__products">
+    <p class="ks-search-empty__label">{{ products_heading }}</p>
+    <div class="ks-search-empty__grid">
+      {%- if best != blank -%}
+        {%- for product in best.products limit: 2 -%}
+          <a class="ks-search-card" href="{{ product.url }}">
+            <span class="ks-search-card__media">
+              {%- if product.featured_image -%}
+                {{ product.featured_image | image_url: width: 600 | image_tag: alt: product.title, loading: 'lazy' }}
+              {%- endif -%}
+            </span>
+            <span class="ks-search-card__title">{{ product.title }}</span>
+            <span class="ks-search-card__price">{{ product.price | money }}</span>
+          </a>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+  <div class="ks-search-empty__popular">
+    <p class="ks-search-empty__label">{{ popular_heading }}</p>
+    <ul class="ks-search-empty__list">
+      {%- for line in popular_lines -%}
+        {%- assign term = line | strip -%}
+        {%- if term != blank -%}
+          <li><button type="button" data-popular-term="{{ term | escape }}">{{ term }}</button></li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>

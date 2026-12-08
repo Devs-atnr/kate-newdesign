@@ -805,7 +805,7 @@ padding: 0;
           type="search"
           name="q"
           value="{{ search.terms | escape }}"
-          placeholder="{{ 'general.search.search' | t }}"
+          placeholder="What can we help you find?"
           data-placeholder="What can we help you find?"
           {%- if settings.predictive_search_enabled -%}
             role="combobox"
@@ -841,21 +841,11 @@ padding: 0;
       {%- if settings.predictive_search_enabled -%}
         <div class="whenBeforeOpen" data-before-open hidden>
           <div class="under_search_R">
-        <div class="afterOpen page-width">
-          <div class="recent_ViedBox">
-          {% render 'recently-viewed' %}
-</div>
-        <div class="recent_SearchesBox">
-          <p id="predictive-recent-searches" class="predictive-search__heading text-body caption-with-letter-spacing">
-            Recent Searches
-          </p>
-          <ul class="recent-searches" data-recent-searches hidden>
-            <!-- JS will populate this -->
-          </ul>
+            <div class="afterOpen page-width">
+              {% render 'ks-search-empty' %}
+            </div>
           </div>
         </div>
-          </div>
-</div>
         <div class="predictive-search predictive-search--header" tabindex="-1" data-predictive-search>
           <!-- Predictive search results will render here -->
         </div>
@@ -976,7 +966,7 @@ padding: 0;
   type="search"
   name="q"
   value="{{ search.terms | escape }}"
-  placeholder="{{ 'general.search.search' | t }}"
+  placeholder="What can we help you find?"
   data-placeholder="What can we help you find?"
   {%- if settings.predictive_search_enabled -%}
     role="combobox"
@@ -1023,20 +1013,10 @@ padding: 0;
         </form>
          {%- if settings.predictive_search_enabled -%}
         <div class="whenBeforeOpen" data-before-open hidden>
-        <div class="afterOpen page-width">
-          <div class="recent_ViedBox">
-          {% render 'recently-viewed' %}
-</div>
-        <div class="recent_SearchesBox">
-          <p id="predictive-recent-searches" class="predictive-search__heading text-body caption-with-letter-spacing">
-            Recent Searches
-          </p>
-          <ul class="recent-searches" data-recent-searches hidden>
-            <!-- JS will populate this -->
-          </ul>
+          <div class="afterOpen page-width">
+            {% render 'ks-search-empty' %}
           </div>
-        </div>
-</div>          
+        </div>          
           </predictive-search>
         {%- else -%}
           </search-form>
@@ -1516,6 +1496,31 @@ document.addEventListener("DOMContentLoaded", function () {
       "id": "menu",
       "default": "main-menu",
       "label": "t:sections.header.settings.menu.label"
+    },
+    {
+      "type": "collection",
+      "id": "search_collection",
+      "label": "Search suggestions collection",
+      "info": "Shown before a search is typed. Uses all products when empty."
+    },
+    {
+      "type": "text",
+      "id": "search_products_heading",
+      "label": "Search suggestions heading",
+      "default": "Best selling products"
+    },
+    {
+      "type": "text",
+      "id": "search_popular_heading",
+      "label": "Popular searches heading",
+      "default": "Popular searches"
+    },
+    {
+      "type": "textarea",
+      "id": "popular_searches",
+      "label": "Popular searches",
+      "default": "Handbags\nWallets\nShoes\nNew arrivals",
+      "info": "One search term per line."
     },
     {
       "type": "select",

@@ -1,0 +1,51 @@
+<section class="ks-services" style="--ks-service-bg: {{ section.settings.bg }}; --ks-service-cols: {{ section.blocks.size }}; color: {{ section.settings.color }};" {{ section.shopify_attributes }}>
+  <div class="ks-services__row">
+    {%- for block in section.blocks -%}
+      {%- if block.settings.link != blank -%}
+        <a class="ks-services__item" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
+      {%- else -%}
+        <div class="ks-services__item" {{ block.shopify_attributes }}>
+          <div>
+            <strong style="display:block; text-decoration: underline; text-underline-offset: 4px;">{{ block.settings.label }}</strong>
+            {%- if block.settings.text != blank -%}<span style="display:block; text-decoration: none; letter-spacing: 0; text-transform: none; font-size: 12px; margin-top: 4px;">{{ block.settings.text }}</span>{%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "KS service blocks",
+  "tag": "section",
+  "class": "ks-home",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "color", "id": "bg", "label": "Background", "default": "#6e1730" },
+    { "type": "color", "id": "color", "label": "Text", "default": "#ffffff" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Service",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Shop new arrivals" },
+        { "type": "text", "id": "text", "label": "Supporting text" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KS service blocks",
+      "blocks": [
+        { "type": "item", "settings": { "label": "Try it" } },
+        { "type": "item", "settings": { "label": "Shop new arrivals" } },
+        { "type": "item", "settings": { "label": "See details" } },
+        { "type": "item", "settings": { "label": "In-store pickup" } },
+        { "type": "item", "settings": { "label": "Contact us" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

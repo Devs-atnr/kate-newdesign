@@ -1,0 +1,62 @@
+{%- if section.settings.show_bar -%}
+  <div
+    class="ks-announce"
+    data-ks-announce
+    data-autoplay="{{ section.settings.autoplay }}"
+    data-speed="{{ section.settings.delay | times: 1000 }}"
+    style="background: {{ section.settings.bg }}; color: {{ section.settings.color }};"
+  >
+    <div class="ks-announce__track">
+      {%- for block in section.blocks -%}
+        <div class="ks-announce__slide{% if forloop.first %} is-active{% endif %}" data-ks-slide {{ block.shopify_attributes }}>
+          {%- if block.settings.link != blank -%}
+            <a href="{{ block.settings.link }}">{{ block.settings.message }}</a>
+          {%- else -%}
+            <span>{{ block.settings.message }}</span>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.show_arrows and section.blocks.size > 1 -%}
+      <button class="ks-announce__arrow ks-announce__arrow--prev" type="button" data-ks-prev aria-label="Previous announcement">&#8249;</button>
+      <button class="ks-announce__arrow ks-announce__arrow--next" type="button" data-ks-next aria-label="Next announcement">&#8250;</button>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "KS announcement bar",
+  "tag": "section",
+  "class": "ks-home",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "checkbox", "id": "show_bar", "label": "Show announcement bar", "default": true },
+    { "type": "checkbox", "id": "autoplay", "label": "Autoplay", "default": true },
+    { "type": "range", "id": "delay", "min": 2, "max": 12, "step": 1, "unit": "s", "label": "Slide duration", "default": 5 },
+    { "type": "checkbox", "id": "show_arrows", "label": "Show arrows", "default": true },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#111111" },
+    { "type": "color", "id": "color", "label": "Text", "default": "#ffffff" }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        { "type": "text", "id": "message", "label": "Message", "default": "Enjoy 15% off your first order when you sign up" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KS announcement bar",
+      "blocks": [
+        { "type": "message", "settings": { "message": "Enjoy 15% off your first order when you sign up" } },
+        { "type": "message", "settings": { "message": "Order in time for holiday delivery" } },
+        { "type": "message", "settings": { "message": "Extra savings on sale styles for a limited time" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

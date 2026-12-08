@@ -1,0 +1,128 @@
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign show_title = section.settings.show_title
+  assign show_price = section.settings.show_price
+  assign show_badges = section.settings.show_badges
+  assign show_swatches = section.settings.show_swatches
+  assign show_quick = section.settings.show_quick_add
+  assign ratio = section.settings.image_ratio | default: '4 / 5'
+  assign on_sale = false
+  if current.compare_at_price > current.price
+    assign on_sale = true
+    assign saved = current.compare_at_price | minus: current.price
+    assign pct = saved | times: 100.0 | divided_by: current.compare_at_price | round
+  endif
+  assign is_new = false
+  assign new_tag = section.settings.new_tag | default: 'new' | downcase
+  for tag in product.tags
+    assign tag_down = tag | downcase
+    if tag_down == new_tag
+      assign is_new = true
+    endif
+  endfor
+  assign label = ''
+  assign label_prefix = section.settings.label_prefix | default: 'label:' | downcase
+  for tag in product.tags
+    assign tag_down = tag | downcase
+    if tag_down contains label_prefix
+      assign label = tag | split: ':' | last | strip
+    endif
+  endfor
+-%}
+<article class="ks-card" style="--ks-card-ratio: {{ ratio }};">
+  <a class="ks-card__media" href="{{ product.url }}">
+    {%- if show_badges -%}
+      <div class="ks-card__badges">
+        {%- if on_sale and section.settings.sale_badge_text != blank -%}
+          <span class="ks-badge ks-badge--sale">{{ section.settings.sale_badge_text }}</span>
+        {%- endif -%}
+        {%- if is_new and section.settings.new_badge_text != blank -%}
+          <span class="ks-badge">{{ section.settings.new_badge_text }}</span>
+        {%- endif -%}
+        {%- if label != blank -%}
+          <span class="ks-badge">{{ label }}</span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    {%- if product.featured_image -%}
+      {{
+        product.featured_image
+        | image_url: width: 900
+        | image_tag:
+          class: 'ks-card__img',
+          loading: 'lazy',
+          alt: product.featured_image.alt | default: product.title,
+          widths: '240, 360, 540, 720, 900',
+          sizes: '(min-width: 990px) 22vw, 46vw'
+      }}
+    {%- else -%}
+      <span class="ks-media__empty"><span>{{ product.title }}</span></span>
+    {%- endif -%}
+    {%- if section.settings.show_hover and product.images.size > 1 -%}
+      {{
+        product.images[1]
+        | image_url: width: 900
+        | image_tag:
+          class: 'ks-card__img ks-card__img--hover',
+          loading: 'lazy',
+          alt: product.images[1].alt | default: product.title,
+          widths: '240, 360, 540, 720, 900',
+          sizes: '(min-width: 990px) 22vw, 46vw'
+      }}
+    {%- endif -%}
+  </a>
+  <div class="ks-card__info">
+    {%- if show_title -%}
+      <h3 class="ks-card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    {%- endif -%}
+    {%- if show_price -%}
+      <p class="ks-card__price">
+        {%- if on_sale -%}
+          <span class="ks-card__sale">{{ current.price | money }}</span>
+          <s>{{ current.compare_at_price | money }}</s>
+          {%- if section.settings.show_percent -%}
+            <span class="ks-card__pct">({{ pct }}%)</span>
+          {%- endif -%}
+        {%- else -%}
+          <span>{{ current.price | money }}</span>
+        {%- endif -%}
+      </p>
+    {%- endif -%}
+    {%- if show_swatches -%}
+      {%- for option in product.options_with_values -%}
+        {%- assign option_name = option.name | downcase -%}
+        {%- if option_name contains 'color' or option_name contains 'colour' -%}
+          <ul class="ks-swatches">
+            {%- for value in option.values limit: 6 -%}
+              <li>
+                <a
+                  href="{{ product.url }}"
+                  class="ks-swatch"
+                  title="{{ value | escape }}"
+                  style="{% if value.swatch.color %}background: {{ value.swatch.color }};{% else %}background: {{ value | handleize }};{% endif %}"
+                >
+                  <span class="visually-hidden">{{ value }}</span>
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+    {%- if show_quick -%}
+      {%- if product.has_only_default_variant or section.settings.quick_add_first -%}
+        <button
+          class="ks-card__add"
+          type="button"
+          data-ks-add="{{ current.id }}"
+          {% unless current.available %}disabled{% endunless %}
+        >
+          {%- if current.available -%}{{ section.settings.quick_add_label | default: 'Add to Bag' }}{%- else -%}Sold out{%- endif -%}
+        </button>
+      {%- else -%}
+        <a class="ks-card__add" href="{{ product.url }}">{{ section.settings.choose_label | default: 'Choose options' }}</a>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</article>

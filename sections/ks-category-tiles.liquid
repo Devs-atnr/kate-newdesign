@@ -1,0 +1,95 @@
+<style>{% render 'ks-type', section: section %}</style>
+<section class="ks-section" {{ section.shopify_attributes }}>
+  <div class="{% if section.settings.full_width %}ks-full{% else %}ks-wrap{% endif %}">
+    {%- if section.settings.heading != blank -%}<h2 class="ks-heading">{{ section.settings.heading }}</h2>{%- endif -%}
+    <div class="ks-tiles is-{{ section.settings.layout }}" style="--ks-tile-cols: {{ section.settings.columns }}; --ks-tile-ratio: {{ section.settings.ratio }};">
+      {%- for block in section.blocks -%}
+        <a class="ks-tile" href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>
+          {% render 'ks-image',
+            image: block.settings.image,
+            image_url: block.settings.image_url,
+            mobile_image: block.settings.mobile_image,
+            mobile_url: block.settings.mobile_url,
+            alt: block.settings.label,
+            focal: block.settings.focal,
+            fit: block.settings.fit,
+            radius: block.settings.radius,
+            media_height: block.settings.media_height,
+            overlay_color: block.settings.overlay_color,
+            overlay_opacity: block.settings.overlay_opacity
+          %}
+          {%- if block.settings.label != blank -%}<span class="ks-tile__label">{{ block.settings.label }}</span>{%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "KS category tiles",
+  "tag": "section",
+  "class": "ks-home",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "select", "id": "layout", "label": "Layout", "default": "mosaic", "options": [
+      { "value": "mosaic", "label": "Large tile and grid" },
+      { "value": "grid", "label": "Equal grid" }
+    ]},
+    { "type": "range", "id": "columns", "min": 2, "max": 5, "step": 1, "label": "Columns", "default": 4 },
+    { "type": "select", "id": "ratio", "label": "Aspect ratio", "default": "1 / 1", "options": [
+      { "value": "1 / 1", "label": "Square" },
+      { "value": "4 / 5", "label": "Portrait" },
+      { "value": "3 / 4", "label": "Tall" },
+      { "value": "16 / 9", "label": "Wide" }
+    ]},
+    { "type": "checkbox", "id": "full_width", "label": "Full width", "default": false },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#ffffff" },
+    { "type": "range", "id": "heading_size", "min": 16, "max": 64, "step": 1, "unit": "px", "label": "Heading size", "default": 32 },
+    { "type": "range", "id": "heading_size_m", "min": 16, "max": 40, "step": 1, "unit": "px", "label": "Heading size mobile", "default": 26 },
+    { "type": "select", "id": "heading_align", "label": "Alignment", "default": "center", "options": [
+      { "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }
+    ]},
+    { "type": "range", "id": "pad_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding top", "default": 28 },
+    { "type": "range", "id": "pad_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding bottom", "default": 28 },
+    { "type": "range", "id": "pad_top_m", "min": 0, "max": 80, "step": 4, "unit": "px", "label": "Padding top mobile", "default": 20 },
+    { "type": "range", "id": "pad_bottom_m", "min": 0, "max": 80, "step": 4, "unit": "px", "label": "Padding bottom mobile", "default": 20 }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Shop wallets" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "image_picker", "id": "image", "label": "Desktop image" },
+        { "type": "text", "id": "image_url", "label": "Desktop image URL", "info": "Used when filled. Otherwise the uploaded image is used." },
+        { "type": "image_picker", "id": "mobile_image", "label": "Mobile image" },
+        { "type": "text", "id": "mobile_url", "label": "Mobile image URL" },
+        { "type": "select", "id": "focal", "label": "Focal point", "default": "center", "options": [
+          { "value": "center", "label": "Center" }, { "value": "top", "label": "Top" }, { "value": "bottom", "label": "Bottom" }
+        ]},
+        { "type": "select", "id": "fit", "label": "Fit", "default": "cover", "options": [
+          { "value": "cover", "label": "Cover" }, { "value": "contain", "label": "Contain" }
+        ]},
+        { "type": "range", "id": "media_height", "min": 0, "max": 900, "step": 10, "unit": "px", "label": "Image height", "default": 0 },
+        { "type": "range", "id": "radius", "min": 0, "max": 40, "step": 1, "unit": "px", "label": "Corner radius", "default": 0 },
+        { "type": "color", "id": "overlay_color", "label": "Overlay", "default": "#000000" },
+        { "type": "range", "id": "overlay_opacity", "min": 0, "max": 80, "step": 1, "unit": "%", "label": "Overlay opacity", "default": 0 }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KS category tiles",
+      "blocks": [
+        { "type": "tile", "settings": { "label": "Shop wallets" } },
+        { "type": "tile", "settings": { "label": "Shop handbags" } },
+        { "type": "tile", "settings": { "label": "Shop stocking stuffers" } },
+        { "type": "tile", "settings": { "label": "Shop gifts under $100" } },
+        { "type": "tile", "settings": { "label": "Shop shoes" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

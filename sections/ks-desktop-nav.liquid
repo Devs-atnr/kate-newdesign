@@ -1,0 +1,58 @@
+<nav class="ks-nav{% if section.settings.sticky %} is-sticky{% endif %}" data-ks-nav style="background: {{ section.settings.bg }}; color: {{ section.settings.color }};" aria-label="Primary">
+  <ul class="ks-nav__list">
+    {%- if section.settings.menu != blank -%}
+      {%- for link in section.settings.menu.links -%}
+        <li>
+          <a href="{{ link.url }}" data-ks-key="{{ link.title | handleize }}" {% if link.title == section.settings.sale_label %}data-sale="true"{% endif %}>{{ link.title }}</a>
+        </li>
+      {%- endfor -%}
+    {%- else -%}
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          <a href="{{ block.settings.link | default: '#' }}" data-ks-key="{{ block.settings.label | handleize }}" {% if block.settings.highlight %}data-sale="true"{% endif %}>{{ block.settings.label }}</a>
+        </li>
+      {%- endfor -%}
+    {%- endif -%}
+  </ul>
+</nav>
+{% schema %}
+{
+  "name": "KS desktop navigation",
+  "tag": "section",
+  "class": "ks-home",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "info": "Leave empty to use the link blocks below." },
+    { "type": "text", "id": "sale_label", "label": "Sale item title", "default": "Sale", "info": "This menu item uses the sale color." },
+    { "type": "checkbox", "id": "sticky", "label": "Stick below header", "default": true },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "color", "label": "Text", "default": "#111111" }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Bags" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "checkbox", "id": "highlight", "label": "Use sale color", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KS desktop navigation",
+      "blocks": [
+        { "type": "link", "settings": { "label": "New" } },
+        { "type": "link", "settings": { "label": "Bags" } },
+        { "type": "link", "settings": { "label": "Wallets" } },
+        { "type": "link", "settings": { "label": "Jewelry" } },
+        { "type": "link", "settings": { "label": "Shoes" } },
+        { "type": "link", "settings": { "label": "Clothing" } },
+        { "type": "link", "settings": { "label": "Accessories" } },
+        { "type": "link", "settings": { "label": "Gifts" } },
+        { "type": "link", "settings": { "label": "Sale", "highlight": true } }
+      ]
+    }
+  ]
+}
+{% endschema %}

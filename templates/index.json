@@ -1,0 +1,133 @@
+{
+  "sections": {
+    "announcement": {
+      "type": "ks-announcement",
+      "blocks": {
+        "msg1": { "type": "message", "settings": { "message": "Enjoy 15% off your first order when you sign up" } },
+        "msg2": { "type": "message", "settings": { "message": "Order in time for holiday delivery" } },
+        "msg3": { "type": "message", "settings": { "message": "Extra savings on sale styles for a limited time" } }
+      },
+      "block_order": ["msg1", "msg2", "msg3"],
+      "settings": {}
+    },
+    "header": { "type": "ks-header", "settings": {} },
+    "nav": {
+      "type": "ks-desktop-nav",
+      "blocks": {
+        "n1": { "type": "link", "settings": { "label": "New" } },
+        "n2": { "type": "link", "settings": { "label": "Bags" } },
+        "n3": { "type": "link", "settings": { "label": "Wallets" } },
+        "n4": { "type": "link", "settings": { "label": "Jewelry" } },
+        "n5": { "type": "link", "settings": { "label": "Shoes" } },
+        "n6": { "type": "link", "settings": { "label": "Clothing" } },
+        "n7": { "type": "link", "settings": { "label": "Accessories" } },
+        "n8": { "type": "link", "settings": { "label": "Gifts" } },
+        "n9": { "type": "link", "settings": { "label": "Sale", "highlight": true } }
+      },
+      "block_order": ["n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8", "n9"],
+      "settings": {}
+    },
+    "mega": {
+      "type": "ks-mega-menu",
+      "blocks": {
+        "bags": { "type": "panel", "settings": { "parent": "Bags", "heading": "Shop bags", "link_1_label": "Shop all", "link_2_label": "Crossbody", "link_3_label": "Shoulder bags", "link_4_label": "Totes" } },
+        "gifts": { "type": "panel", "settings": { "parent": "Gifts", "heading": "Shop gifts", "link_1_label": "Shop all gifts", "link_2_label": "Under $100", "link_3_label": "Stocking stuffers" } }
+      },
+      "block_order": ["bags", "gifts"],
+      "settings": {}
+    },
+    "mobile": {
+      "type": "ks-mobile-nav",
+      "blocks": {
+        "m1": { "type": "link", "settings": { "label": "New" } },
+        "m2": { "type": "link", "settings": { "label": "Bags" } },
+        "m3": { "type": "link", "settings": { "label": "Wallets" } },
+        "m4": { "type": "link", "settings": { "label": "Jewelry" } },
+        "m5": { "type": "link", "settings": { "label": "Shoes" } },
+        "m6": { "type": "link", "settings": { "label": "Clothing" } },
+        "m7": { "type": "link", "settings": { "label": "Accessories" } },
+        "m8": { "type": "link", "settings": { "label": "Gifts" } },
+        "m9": { "type": "link", "settings": { "label": "Sale" } }
+      },
+      "block_order": ["m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8", "m9"],
+      "settings": {}
+    },
+    "hero": {
+      "type": "ks-hero",
+      "blocks": {
+        "slide1": { "type": "slide", "settings": { "eyebrow": "End of season", "heading": "Extra savings on sale styles", "button_label": "Shop sale" } },
+        "slide2": { "type": "slide", "settings": { "eyebrow": "New arrivals", "heading": "Color, in every carry", "button_label": "Shop new" } }
+      },
+      "block_order": ["slide1", "slide2"],
+      "settings": {}
+    },
+    "promo": { "type": "ks-promo-banner", "settings": { "heading": "Order in time for holiday delivery" } },
+    "trending": { "type": "ks-featured-collection", "settings": { "heading": "Trending now.", "collection": "all", "layout": "carousel" } },
+    "editorial": {
+      "type": "ks-promo-grid",
+      "blocks": {
+        "c1": { "type": "card", "settings": { "heading": "For festive plans", "button_label": "Shop handbags" } },
+        "c2": { "type": "card", "settings": { "heading": "Unwrap delight", "button_label": "Shop gifts" } }
+      },
+      "block_order": ["c1", "c2"],
+      "settings": {}
+    },
+    "tiles": {
+      "type": "ks-category-tiles",
+      "blocks": {
+        "t1": { "type": "tile", "settings": { "label": "Shop wallets" } },
+        "t2": { "type": "tile", "settings": { "label": "Shop handbags" } },
+        "t3": { "type": "tile", "settings": { "label": "Shop stocking stuffers" } },
+        "t4": { "type": "tile", "settings": { "label": "Shop gifts under $100" } },
+        "t5": { "type": "tile", "settings": { "label": "Shop shoes" } }
+      },
+      "block_order": ["t1", "t2", "t3", "t4", "t5"],
+      "settings": { "layout": "mosaic" }
+    },
+    "story": { "type": "ks-image-text", "settings": { "heading": "A story in color", "button_label": "Shop the edit" } },
+    "banner": { "type": "ks-full-banner", "settings": { "heading": "Shop new arrivals", "button_label": "Shop now" } },
+    "arrivals": { "type": "ks-new-arrivals", "settings": { "heading": "New arrivals", "collection": "new", "layout": "grid", "products_to_show": 8 } },
+    "services": {
+      "type": "ks-services",
+      "blocks": {
+        "s1": { "type": "item", "settings": { "label": "Try it" } },
+        "s2": { "type": "item", "settings": { "label": "Shop new arrivals" } },
+        "s3": { "type": "item", "settings": { "label": "See details" } },
+        "s4": { "type": "item", "settings": { "label": "In-store pickup" } },
+        "s5": { "type": "item", "settings": { "label": "Contact us" } }
+      },
+      "block_order": ["s1", "s2", "s3", "s4", "s5"],
+      "settings": {}
+    },
+    "newsletter": { "type": "ks-newsletter", "settings": {} },
+    "footer": {
+      "type": "ks-footer",
+      "blocks": {
+        "f1": { "type": "menu", "settings": { "heading": "My account", "link_1_label": "Sign in", "link_2_label": "Create account", "link_3_label": "Order status" } },
+        "f2": { "type": "menu", "settings": { "heading": "Customer care", "link_1_label": "Contact us", "link_2_label": "Shipping and delivery", "link_3_label": "Returns and exchanges" } },
+        "f3": { "type": "menu", "settings": { "heading": "Services", "link_1_label": "Store locator", "link_2_label": "Pick up in store", "link_3_label": "Gift services" } },
+        "f4": { "type": "menu", "settings": { "heading": "About us", "link_1_label": "Who we are", "link_2_label": "Careers", "link_3_label": "Social impact" } }
+      },
+      "block_order": ["f1", "f2", "f3", "f4"],
+      "settings": {}
+    }
+  },
+  "order": [
+    "announcement",
+    "header",
+    "nav",
+    "mega",
+    "mobile",
+    "hero",
+    "promo",
+    "trending",
+    "editorial",
+    "tiles",
+    "story",
+    "banner",
+    "arrivals",
+    "services",
+    "newsletter",
+    "footer"
+  ]
+}

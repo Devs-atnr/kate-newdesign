@@ -1,0 +1,108 @@
+<footer class="ks-footer" style="background: {{ section.settings.bg }}; color: {{ section.settings.color }};" {{ section.shopify_attributes }}>
+  <div class="ks-wrap">
+    <div class="ks-footer__grid">
+      {%- for block in section.blocks -%}
+        <div class="ks-footer__col" {{ block.shopify_attributes }}>
+          {%- if block.settings.heading != blank -%}<h3>{{ block.settings.heading }}</h3>{%- endif -%}
+          {%- if block.type == 'menu' and block.settings.menu != blank -%}
+            {%- for link in block.settings.menu.links -%}
+              <a href="{{ link.url }}">{{ link.title }}</a>
+            {%- endfor -%}
+          {%- endif -%}
+          {%- if block.settings.link_1_label != blank -%}<a href="{{ block.settings.link_1_url }}">{{ block.settings.link_1_label }}</a>{%- endif -%}
+          {%- if block.settings.link_2_label != blank -%}<a href="{{ block.settings.link_2_url }}">{{ block.settings.link_2_label }}</a>{%- endif -%}
+          {%- if block.settings.link_3_label != blank -%}<a href="{{ block.settings.link_3_url }}">{{ block.settings.link_3_label }}</a>{%- endif -%}
+          {%- if block.settings.link_4_label != blank -%}<a href="{{ block.settings.link_4_url }}">{{ block.settings.link_4_label }}</a>{%- endif -%}
+          {%- if block.settings.link_5_label != blank -%}<a href="{{ block.settings.link_5_url }}">{{ block.settings.link_5_label }}</a>{%- endif -%}
+          {%- if block.settings.link_6_label != blank -%}<a href="{{ block.settings.link_6_url }}">{{ block.settings.link_6_label }}</a>{%- endif -%}
+        </div>
+      {%- endfor -%}
+      {%- if section.settings.show_signup -%}
+        <div class="ks-footer__col">
+          {% form 'customer' %}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <label class="visually-hidden" for="KSFooterMail-{{ section.id }}">Email</label>
+            <div class="ks-news__form" style="margin:0">
+              <input id="KSFooterMail-{{ section.id }}" type="email" name="contact[email]" required placeholder="{{ section.settings.placeholder }}">
+              <button class="ks-btn" type="submit">{{ section.settings.button_label }}</button>
+            </div>
+          {% endform %}
+          {%- if section.settings.note != blank -%}<p class="ks-news__note">{{ section.settings.note }}</p>{%- endif -%}
+          <div class="ks-footer__social">
+            {%- if section.settings.instagram != blank -%}<a href="{{ section.settings.instagram }}" aria-label="Instagram">IG</a>{%- endif -%}
+            {%- if section.settings.facebook != blank -%}<a href="{{ section.settings.facebook }}" aria-label="Facebook">FB</a>{%- endif -%}
+            {%- if section.settings.pinterest != blank -%}<a href="{{ section.settings.pinterest }}" aria-label="Pinterest">PI</a>{%- endif -%}
+            {%- if section.settings.youtube != blank -%}<a href="{{ section.settings.youtube }}" aria-label="YouTube">YT</a>{%- endif -%}
+            {%- if section.settings.tiktok != blank -%}<a href="{{ section.settings.tiktok }}" aria-label="TikTok">TT</a>{%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+    <div class="ks-footer__base">
+      <p>{{ section.settings.copyright | default: shop.name }} © {{ 'now' | date: '%Y' }}</p>
+      {%- if section.settings.show_payments -%}
+        <ul class="ks-pay">
+          {%- for type in shop.enabled_payment_types -%}
+            <li>{{ type | payment_type_svg_tag }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "KS footer",
+  "tag": "section",
+  "class": "ks-home",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "color", "id": "bg", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "color", "label": "Text", "default": "#1a1a1a" },
+    { "type": "checkbox", "id": "show_signup", "label": "Show email signup", "default": true },
+    { "type": "text", "id": "placeholder", "label": "Email placeholder", "default": "Enter Email" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Sign up" },
+    { "type": "textarea", "id": "note", "label": "Consent note", "default": "You are signing up to receive email. You can withdraw your consent at any time." },
+    { "type": "text", "id": "copyright", "label": "Copyright name" },
+    { "type": "checkbox", "id": "show_payments", "label": "Show payment icons", "default": true },
+    { "type": "url", "id": "instagram", "label": "Instagram" },
+    { "type": "url", "id": "facebook", "label": "Facebook" },
+    { "type": "url", "id": "pinterest", "label": "Pinterest" },
+    { "type": "url", "id": "youtube", "label": "YouTube" },
+    { "type": "url", "id": "tiktok", "label": "TikTok" }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Link column",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Customer care" },
+        { "type": "link_list", "id": "menu", "label": "Menu" },
+        { "type": "text", "id": "link_1_label", "label": "Link 1", "default": "Contact us" },
+        { "type": "url", "id": "link_1_url", "label": "Link 1 URL" },
+        { "type": "text", "id": "link_2_label", "label": "Link 2", "default": "Shipping and delivery" },
+        { "type": "url", "id": "link_2_url", "label": "Link 2 URL" },
+        { "type": "text", "id": "link_3_label", "label": "Link 3", "default": "Returns and exchanges" },
+        { "type": "url", "id": "link_3_url", "label": "Link 3 URL" },
+        { "type": "text", "id": "link_4_label", "label": "Link 4", "default": "Order status" },
+        { "type": "url", "id": "link_4_url", "label": "Link 4 URL" },
+        { "type": "text", "id": "link_5_label", "label": "Link 5" },
+        { "type": "url", "id": "link_5_url", "label": "Link 5 URL" },
+        { "type": "text", "id": "link_6_label", "label": "Link 6" },
+        { "type": "url", "id": "link_6_url", "label": "Link 6 URL" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KS footer",
+      "blocks": [
+        { "type": "menu", "settings": { "heading": "My account", "link_1_label": "Sign in", "link_2_label": "Create account", "link_3_label": "Order status" } },
+        { "type": "menu", "settings": { "heading": "Customer care", "link_1_label": "Contact us", "link_2_label": "Shipping and delivery", "link_3_label": "Returns and exchanges" } },
+        { "type": "menu", "settings": { "heading": "Services", "link_1_label": "Store locator", "link_2_label": "Pick up in store", "link_3_label": "Gift services" } },
+        { "type": "menu", "settings": { "heading": "About us", "link_1_label": "Who we are", "link_2_label": "Careers", "link_3_label": "Social impact" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

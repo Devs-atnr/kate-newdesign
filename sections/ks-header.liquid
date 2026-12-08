@@ -1,0 +1,134 @@
+<style>{% render 'ks-type', section: section %}</style>
+<header
+  class="ks-header{% if section.settings.sticky %} is-sticky{% endif %}{% if section.settings.transparent %} is-transparent{% endif %}"
+  data-ks-header
+  style="--ks-logo-w: {{ section.settings.logo_width }}px; --ks-logo-w-m: {{ section.settings.logo_width_mobile }}px; background: {{ section.settings.bg }}; color: {{ section.settings.color }};"
+>
+  <div class="ks-header__bar">
+    <div class="ks-header__left">
+      <button class="ks-icon-btn ks-header__menu" type="button" data-ks-open-drawer aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      {%- if section.settings.locale_label != blank -%}
+        <a class="ks-header__util" href="{{ section.settings.locale_link | default: '#' }}">{{ section.settings.locale_label }}</a>
+      {%- endif -%}
+      {%- if section.settings.stores_label != blank -%}
+        <a class="ks-header__util" href="{{ section.settings.stores_link | default: '/pages/store-locator' }}">{{ section.settings.stores_label }}</a>
+      {%- endif -%}
+    </div>
+    <a class="ks-header__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }}">
+      {%- if section.settings.logo != blank -%}
+        {{ section.settings.logo | image_url: width: 400 | image_tag: alt: shop.name, loading: 'eager' }}
+      {%- else -%}
+        {%- if section.settings.show_mark -%}
+          <svg class="ks-header__mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c2 3 3 4.2 3 6.2a3 3 0 1 1-6 0C9 6.2 10 5 12 2zm0 8.2c2.4 0 6 1.4 6 4.4 0 2.6-2.6 5.4-6 7.4-3.4-2-6-4.8-6-7.4 0-3 3.6-4.4 6-4.4z"/></svg>
+        {%- endif -%}
+        <span class="ks-header__word">{{ section.settings.logo_text | default: shop.name }}</span>
+        {%- if section.settings.logo_sub != blank -%}<span class="ks-header__sub">{{ section.settings.logo_sub }}</span>{%- endif -%}
+      {%- endif -%}
+    </a>
+    <div class="ks-header__right">
+      {%- if section.settings.show_search -%}
+        <form class="ks-search-field" action="{{ routes.search_url }}" method="get" role="search">
+          <label class="visually-hidden" for="KSSearch-{{ section.id }}">Search</label>
+          <input id="KSSearch-{{ section.id }}" type="search" name="q" placeholder="{{ section.settings.search_placeholder }}">
+          <button class="ks-icon-btn" type="submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg>
+          </button>
+        </form>
+        <button class="ks-icon-btn ks-header__search-mobile" type="button" data-ks-open-search aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg>
+        </button>
+      {%- endif -%}
+      {%- if section.settings.show_wishlist -%}
+        <a class="ks-icon-btn" href="{{ section.settings.wishlist_link | default: '/pages/wishlist' }}" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 4.6-7 9-7 9z"/></svg>
+        </a>
+      {%- endif -%}
+      {%- if section.settings.show_account -%}
+        <a class="ks-icon-btn" href="{{ routes.account_url }}" aria-label="Account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="3"/><path d="M5 19c1.5-3 4-4.5 7-4.5S17.5 16 19 19"/></svg>
+        </a>
+      {%- endif -%}
+      <button class="ks-icon-btn" type="button" data-ks-open-cart aria-label="Bag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>
+        <span class="ks-cart-count" data-ks-count>{{ cart.item_count }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="ks-search" data-ks-search>
+  <div class="ks-search__backdrop" data-ks-close></div>
+  <div class="ks-search__panel" role="dialog" aria-label="Search">
+    <div class="ks-search__head">
+      <strong>Search</strong>
+      <button class="ks-icon-btn" type="button" data-ks-close aria-label="Close">×</button>
+    </div>
+    <form action="{{ routes.search_url }}" method="get" role="search">
+      <input type="search" name="q" placeholder="{{ section.settings.search_placeholder }}">
+      <button class="ks-btn" type="submit">Search</button>
+    </form>
+  </div>
+</div>
+
+<div class="ks-cart" data-ks-cart>
+  <div class="ks-cart__backdrop" data-ks-close></div>
+  <div class="ks-cart__panel" role="dialog" aria-label="Bag">
+    <div class="ks-cart__head">
+      <strong>Your bag</strong>
+      <button class="ks-icon-btn" type="button" data-ks-close aria-label="Close">×</button>
+    </div>
+    <ul class="ks-cart__items" data-ks-cart-items>
+      {%- if cart.item_count == 0 -%}
+        <li class="ks-empty">Your bag is empty.</li>
+      {%- else -%}
+        {%- for item in cart.items -%}
+          <li class="ks-cart__item">
+            {%- if item.image -%}{{ item.image | image_url: width: 160 | image_tag: alt: item.title, loading: 'lazy' }}{%- endif -%}
+            <div>
+              <a href="{{ item.url }}">{{ item.product.title }}</a>
+              <div>{{ item.quantity }} × {{ item.price | money }}</div>
+            </div>
+            <div>{{ item.final_line_price | money }}</div>
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+    <p class="ks-cart__sub"><span>Subtotal</span><span data-ks-subtotal>{{ cart.total_price | money }}</span></p>
+    <a class="ks-btn" href="{{ routes.cart_url }}">View bag</a>
+    <form class="ks-cart__checkout" action="{{ routes.cart_url }}" method="post" style="margin-top:8px">
+      <button class="ks-btn" type="submit" name="checkout">Checkout</button>
+    </form>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "KS header",
+  "tag": "section",
+  "class": "ks-home",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo image" },
+    { "type": "text", "id": "logo_text", "label": "Text logo", "default": "kate spade" },
+    { "type": "text", "id": "logo_sub", "label": "Logo subline", "default": "NEW YORK" },
+    { "type": "checkbox", "id": "show_mark", "label": "Show text-logo mark", "default": true },
+    { "type": "range", "id": "logo_width", "min": 60, "max": 280, "step": 4, "unit": "px", "label": "Logo width desktop", "default": 148 },
+    { "type": "range", "id": "logo_width_mobile", "min": 60, "max": 220, "step": 4, "unit": "px", "label": "Logo width mobile", "default": 120 },
+    { "type": "checkbox", "id": "sticky", "label": "Sticky header", "default": true },
+    { "type": "checkbox", "id": "transparent", "label": "Transparent until scroll", "default": false },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "color", "label": "Text", "default": "#111111" },
+    { "type": "text", "id": "locale_label", "label": "Locale label", "default": "US" },
+    { "type": "url", "id": "locale_link", "label": "Locale link" },
+    { "type": "text", "id": "stores_label", "label": "Stores label", "default": "Stores" },
+    { "type": "url", "id": "stores_link", "label": "Stores link" },
+    { "type": "checkbox", "id": "show_search", "label": "Show search", "default": true },
+    { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "Search" },
+    { "type": "checkbox", "id": "show_wishlist", "label": "Show wishlist", "default": true },
+    { "type": "url", "id": "wishlist_link", "label": "Wishlist link" },
+    { "type": "checkbox", "id": "show_account", "label": "Show account", "default": true }
+  ],
+  "presets": [{ "name": "KS header" }]
+}
+{% endschema %}

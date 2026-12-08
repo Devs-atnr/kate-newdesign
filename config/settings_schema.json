@@ -1664,5 +1664,29 @@
         "default": "scheme-1"
       }
     ]
+  },
+  {
+    "name": "Homepage design",
+    "settings": [
+      { "type": "header", "content": "Fonts" },
+      { "type": "font_picker", "id": "ks_font_heading", "label": "Heading font", "default": "libre_baskerville_n4" },
+      { "type": "font_picker", "id": "ks_font_body", "label": "Body font", "default": "assistant_n4" },
+      { "type": "font_picker", "id": "ks_font_button", "label": "Button font", "default": "assistant_n4" },
+      { "type": "font_picker", "id": "ks_font_nav", "label": "Navigation font", "default": "assistant_n4" },
+      { "type": "text", "id": "ks_heading_font_asset", "label": "Uploaded heading font file", "info": "Asset filename, for example MyFont.woff2. Upload it in the theme assets, then enter the file name here." },
+      { "type": "text", "id": "ks_body_font_asset", "label": "Uploaded body font file", "info": "Asset filename, for example MyFont.woff2." },
+      { "type": "header", "content": "Colors" },
+      { "type": "color", "id": "ks_color_text", "label": "Text", "default": "#1a1a1a" },
+      { "type": "color", "id": "ks_color_background", "label": "Background", "default": "#ffffff" },
+      { "type": "color", "id": "ks_color_button", "label": "Button background", "default": "#111111" },
+      { "type": "color", "id": "ks_color_button_text", "label": "Button text", "default": "#ffffff" },
+      { "type": "color", "id": "ks_color_border", "label": "Borders", "default": "#e5e5e5" },
+      { "type": "color", "id": "ks_color_sale", "label": "Sale", "default": "#9d1c3a" },
+      { "type": "header", "content": "Layout" },
+      { "type": "range", "id": "ks_page_width", "min": 1000, "max": 1800, "step": 20, "unit": "px", "label": "Page width", "default": 1440 },
+      { "type": "range", "id": "ks_section_space", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Section spacing desktop", "default": 48 },
+      { "type": "range", "id": "ks_section_space_mobile", "min": 0, "max": 80, "step": 4, "unit": "px", "label": "Section spacing mobile", "default": 28 },
+      { "type": "range", "id": "ks_radius", "min": 0, "max": 40, "step": 1, "unit": "px", "label": "Global corner radius", "default": 0 }
+    ]
   }
 ]

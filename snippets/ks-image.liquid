@@ -1,0 +1,71 @@
+{%- comment -%}
+  Image with Shopify upload or external URL, plus a separate mobile image.
+  URL wins when it is filled. Otherwise the uploaded image is used.
+{%- endcomment -%}
+{%- liquid
+  assign fit = fit | default: 'cover'
+  assign focal = focal | default: 'center'
+  assign radius = radius | default: 0
+  assign loading = loading | default: 'lazy'
+  assign alt_text = alt | default: ''
+  assign overlay_opacity = overlay_opacity | default: 0
+  assign desktop_url = image_url | strip
+  assign mobile_url_value = mobile_url | strip
+  if desktop_url == blank and image != blank
+    assign desktop_src = image | image_url: width: 2000
+    assign desktop_w = image.width
+    assign desktop_h = image.height
+  else
+    assign desktop_src = desktop_url
+  endif
+  if mobile_url_value == blank and mobile_image != blank
+    assign mobile_src = mobile_image | image_url: width: 1200
+  else
+    assign mobile_src = mobile_url_value
+  endif
+-%}
+<div
+  class="ks-media {{ class }}"
+  style="--ks-fit: {{ fit }}; --ks-pos: {{ focal }}; --ks-radius: {{ radius }}px; --ks-media-w: {% if media_width != blank and media_width > 0 %}{{ media_width }}px{% else %}100%{% endif %}; --ks-media-h: {% if media_height != blank and media_height > 0 %}{{ media_height }}px{% else %}auto{% endif %};"
+>
+  {%- if link != blank -%}
+    <a class="ks-media__link" href="{{ link }}">
+  {%- endif -%}
+  {%- if desktop_src != blank -%}
+    <picture>
+      {%- if mobile_src != blank -%}
+        <source media="(max-width: 749px)" srcset="{{ mobile_src }}">
+      {%- endif -%}
+      {%- if desktop_url == blank and image != blank -%}
+        {{
+          image
+          | image_url: width: 2000
+          | image_tag:
+            class: 'ks-media__img',
+            loading: loading,
+            alt: alt_text,
+            widths: '400, 600, 800, 1200, 1600, 2000',
+            sizes: sizes | default: '100vw'
+        }}
+      {%- else -%}
+        <img
+          class="ks-media__img"
+          src="{{ desktop_src }}"
+          alt="{{ alt_text | escape }}"
+          loading="{{ loading }}"
+          {% if desktop_w %}width="{{ desktop_w }}" height="{{ desktop_h }}"{% endif %}
+        >
+      {%- endif -%}
+    </picture>
+  {%- else -%}
+    <div class="ks-media__empty" role="img" aria-label="{{ alt_text | escape }}">
+      <span>Add an image</span>
+    </div>
+  {%- endif -%}
+  {%- if overlay_opacity > 0 -%}
+    <span class="ks-media__overlay" style="background: {{ overlay_color | default: '#000000' }}; opacity: {{ overlay_opacity | divided_by: 100.0 }};"></span>
+  {%- endif -%}
+  {%- if link != blank -%}
+    </a>
+  {%- endif -%}
+</div>

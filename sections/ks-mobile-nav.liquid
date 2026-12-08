@@ -1,0 +1,57 @@
+<div class="ks-drawer" data-ks-drawer>
+  <div class="ks-drawer__backdrop" data-ks-close></div>
+  <div class="ks-drawer__panel" role="dialog" aria-label="Menu">
+    <div class="ks-drawer__head">
+      <strong>{{ section.settings.heading }}</strong>
+      <button class="ks-icon-btn" type="button" data-ks-close aria-label="Close menu">×</button>
+    </div>
+    <ul class="ks-drawer__list">
+      {%- if section.settings.menu != blank -%}
+        {%- for link in section.settings.menu.links -%}
+          <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}><a href="{{ block.settings.link | default: '#' }}">{{ block.settings.label }}</a></li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "KS mobile navigation",
+  "tag": "section",
+  "class": "ks-home",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Menu" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "info": "Leave empty to use the link blocks." }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "New" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KS mobile navigation",
+      "blocks": [
+        { "type": "link", "settings": { "label": "New" } },
+        { "type": "link", "settings": { "label": "Bags" } },
+        { "type": "link", "settings": { "label": "Wallets" } },
+        { "type": "link", "settings": { "label": "Jewelry" } },
+        { "type": "link", "settings": { "label": "Shoes" } },
+        { "type": "link", "settings": { "label": "Clothing" } },
+        { "type": "link", "settings": { "label": "Accessories" } },
+        { "type": "link", "settings": { "label": "Gifts" } },
+        { "type": "link", "settings": { "label": "Sale" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

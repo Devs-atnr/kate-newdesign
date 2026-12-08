@@ -1,0 +1,44 @@
+{%- liquid
+  assign collection = section.settings.collection
+  assign limit = section.settings.products_to_show | default: 8
+  assign layout = section.settings.layout | default: 'carousel'
+  assign cols = section.settings.columns_desktop | default: 4
+  assign cols_m = section.settings.columns_mobile | default: 2
+-%}
+<section
+  class="ks-section ks-products"
+  style="--ks-cols: {{ cols }}; --ks-cols-m: {{ cols_m }}; --ks-gap: {{ section.settings.card_gap | default: 18 }}px; --ks-card-bg: {{ section.settings.card_bg | default: 'transparent' }};"
+  {{ section.shopify_attributes }}
+>
+  <div class="{% if section.settings.full_width %}ks-full{% else %}ks-wrap{% endif %}">
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank or section.settings.text != blank -%}
+      <header class="ks-section__head">
+        {%- if section.settings.eyebrow != blank -%}<p class="ks-eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        {%- if section.settings.heading != blank -%}<h2 class="ks-heading">{{ section.settings.heading }}</h2>{%- endif -%}
+        {%- if section.settings.text != blank -%}<div class="ks-text rte">{{ section.settings.text }}</div>{%- endif -%}
+      </header>
+    {%- endif -%}
+    {%- if collection != blank and collection.products_count > 0 -%}
+      <div class="ks-products__frame {% if layout == 'carousel' %}is-carousel{% endif %}" data-ks-carousel>
+        {%- if layout == 'carousel' and section.settings.show_arrows -%}
+          <button class="ks-arrow ks-arrow--prev" type="button" data-ks-prev aria-label="Previous products">&#8249;</button>
+        {%- endif -%}
+        <div class="ks-products__grid {% if layout == 'carousel' %}is-carousel{% endif %}" data-ks-track>
+          {%- for product in collection.products limit: limit -%}
+            {% render 'ks-product-card', product: product, section: section %}
+          {%- endfor -%}
+        </div>
+        {%- if layout == 'carousel' and section.settings.show_arrows -%}
+          <button class="ks-arrow ks-arrow--next" type="button" data-ks-next aria-label="Next products">&#8250;</button>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.button_label != blank -%}
+        <p class="ks-section__cta">
+          <a class="ks-btn" href="{{ section.settings.button_link | default: collection.url }}">{{ section.settings.button_label }}</a>
+        </p>
+      {%- endif -%}
+    {%- else -%}
+      <p class="ks-empty">{{ section.settings.empty_text | default: 'Choose a collection in the theme editor to show products.' }}</p>
+    {%- endif -%}
+  </div>
+</section>

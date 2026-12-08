@@ -1,0 +1,63 @@
+{%- comment -%}
+  Writes section typography and spacing variables.
+  Missing settings fall through to the global homepage variables.
+{%- endcomment -%}
+#shopify-section-{{ section.id }} {
+  {%- if section.settings.bg_color != blank -%}--ks-bg: {{ section.settings.bg_color }};{%- endif -%}
+  {%- if section.settings.pad_top != blank -%}--ks-pad-top: {{ section.settings.pad_top }}px;{%- endif -%}
+  {%- if section.settings.pad_bottom != blank -%}--ks-pad-bottom: {{ section.settings.pad_bottom }}px;{%- endif -%}
+  {%- if section.settings.heading_size != blank -%}--ks-h-size: {{ section.settings.heading_size }}px;{%- endif -%}
+  {%- if section.settings.heading_weight != blank -%}--ks-h-weight: {{ section.settings.heading_weight }};{%- endif -%}
+  {%- if section.settings.heading_style != blank -%}--ks-h-style: {{ section.settings.heading_style }};{%- endif -%}
+  {%- if section.settings.heading_line != blank -%}--ks-h-line: {{ section.settings.heading_line | divided_by: 10.0 }};{%- endif -%}
+  {%- if section.settings.heading_track != blank -%}--ks-h-track: {{ section.settings.heading_track }}px;{%- endif -%}
+  {%- if section.settings.heading_transform != blank -%}--ks-h-transform: {{ section.settings.heading_transform }};{%- endif -%}
+  {%- if section.settings.heading_align != blank -%}--ks-h-align: {{ section.settings.heading_align }};{%- endif -%}
+  {%- if section.settings.heading_color != blank -%}--ks-h-color: {{ section.settings.heading_color }};{%- endif -%}
+  {%- if section.settings.heading_decoration != blank -%}--ks-h-decoration: {{ section.settings.heading_decoration }};{%- endif -%}
+  {%- if section.settings.heading_max != blank -%}--ks-h-max: {{ section.settings.heading_max }}px;{%- endif -%}
+  {%- if section.settings.heading_font == 'custom' and section.settings.heading_custom != blank -%}
+    --ks-h-font: {{ section.settings.heading_custom }};
+  {%- elsif section.settings.heading_font != blank and section.settings.heading_font != 'inherit' -%}
+    --ks-h-font: {{ section.settings.heading_font }};
+  {%- endif -%}
+  {%- if section.settings.text_size != blank -%}--ks-t-size: {{ section.settings.text_size }}px;{%- endif -%}
+  {%- if section.settings.text_weight != blank -%}--ks-t-weight: {{ section.settings.text_weight }};{%- endif -%}
+  {%- if section.settings.text_style != blank -%}--ks-t-style: {{ section.settings.text_style }};{%- endif -%}
+  {%- if section.settings.text_line != blank -%}--ks-t-line: {{ section.settings.text_line | divided_by: 10.0 }};{%- endif -%}
+  {%- if section.settings.text_track != blank -%}--ks-t-track: {{ section.settings.text_track }}px;{%- endif -%}
+  {%- if section.settings.text_transform != blank -%}--ks-t-transform: {{ section.settings.text_transform }};{%- endif -%}
+  {%- if section.settings.text_align != blank -%}--ks-t-align: {{ section.settings.text_align }};{%- endif -%}
+  {%- if section.settings.text_color != blank -%}--ks-t-color: {{ section.settings.text_color }};{%- endif -%}
+  {%- if section.settings.text_decoration != blank -%}--ks-t-decoration: {{ section.settings.text_decoration }};{%- endif -%}
+  {%- if section.settings.text_max != blank -%}--ks-t-max: {{ section.settings.text_max }}px;{%- endif -%}
+  {%- if section.settings.text_font == 'custom' and section.settings.text_custom != blank -%}
+    --ks-t-font: {{ section.settings.text_custom }};
+  {%- elsif section.settings.text_font != blank and section.settings.text_font != 'inherit' -%}
+    --ks-t-font: {{ section.settings.text_font }};
+  {%- endif -%}
+  {%- if section.settings.btn_size != blank -%}--ks-b-size: {{ section.settings.btn_size }}px;{%- endif -%}
+  {%- if section.settings.btn_weight != blank -%}--ks-b-weight: {{ section.settings.btn_weight }};{%- endif -%}
+  {%- if section.settings.btn_style != blank -%}--ks-b-style: {{ section.settings.btn_style }};{%- endif -%}
+  {%- if section.settings.btn_line != blank -%}--ks-b-line: {{ section.settings.btn_line | divided_by: 10.0 }};{%- endif -%}
+  {%- if section.settings.btn_track != blank -%}--ks-b-track: {{ section.settings.btn_track }}px;{%- endif -%}
+  {%- if section.settings.btn_transform != blank -%}--ks-b-transform: {{ section.settings.btn_transform }};{%- endif -%}
+  {%- if section.settings.btn_color != blank -%}--ks-b-color: {{ section.settings.btn_color }};{%- endif -%}
+  {%- if section.settings.btn_bg != blank -%}--ks-b-bg: {{ section.settings.btn_bg }};{%- endif -%}
+  {%- if section.settings.btn_decoration != blank -%}--ks-b-decoration: {{ section.settings.btn_decoration }};{%- endif -%}
+  {%- if section.settings.btn_radius != blank -%}--ks-b-radius: {{ section.settings.btn_radius }}px;{%- endif -%}
+  {%- if section.settings.btn_font == 'custom' and section.settings.btn_custom != blank -%}
+    --ks-b-font: {{ section.settings.btn_custom }};
+  {%- elsif section.settings.btn_font != blank and section.settings.btn_font != 'inherit' -%}
+    --ks-b-font: {{ section.settings.btn_font }};
+  {%- endif -%}
+}
+@media (max-width: 749px) {
+  #shopify-section-{{ section.id }} {
+    {%- if section.settings.pad_top_m != blank -%}--ks-pad-top: {{ section.settings.pad_top_m }}px;{%- endif -%}
+    {%- if section.settings.pad_bottom_m != blank -%}--ks-pad-bottom: {{ section.settings.pad_bottom_m }}px;{%- endif -%}
+    {%- if section.settings.heading_size_m != blank -%}--ks-h-size: {{ section.settings.heading_size_m }}px;{%- endif -%}
+    {%- if section.settings.text_size_m != blank -%}--ks-t-size: {{ section.settings.text_size_m }}px;{%- endif -%}
+    {%- if section.settings.btn_size_m != blank -%}--ks-b-size: {{ section.settings.btn_size_m }}px;{%- endif -%}
+  }
+}

@@ -65,8 +65,17 @@
         "right_text": "For delivery by 12/25",
         "background": "#6c1e34",
         "text_color": "#ffffff",
+        "homepage_only": true,
+        "side_font": "HelveticaLTPro-Roman, HelveticaLTW05-Roman, Helvetica, Arial, sans-serif",
+        "main_font": "GaramondMTPro, GaramondMTProRegular, Times New Roman, Times, serif",
         "side_size": 12,
         "main_size": 32,
+        "side_size_mobile": 10,
+        "main_size_mobile": 18,
+        "side_spacing": 12,
+        "main_spacing": 10,
+        "content_gap": 36,
+        "content_gap_mobile": 4,
         "padding": 22
       }
     },

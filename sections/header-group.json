@@ -97,6 +97,7 @@
         "icon_size": 22,
         "logo_width_desktop": 120,
         "logo_width_mobile": 90,
+        "mega_sale_image": "shopify://shop_images/DEC2026_Flyout_EOSS-en.webp",
         "mega_sale_link": "",
         "light_text": true,
         "transparent_text": "#ffffff",

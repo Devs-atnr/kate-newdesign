@@ -17,6 +17,7 @@
           "settings": {
             "image": "shopify://shop_images/hero-desktop-12-3-26-2x.webp",
             "image_url": "",
+            "mobile_image": "shopify://shop_images/hero-mobile-12-3-26-2x.webp",
             "mobile_url": "",
             "eyebrow": "End of Season Sale",
             "heading": "Extra 40% off sale styles",
@@ -41,13 +42,13 @@
         "duration": 6,
         "overlay_header": true,
         "show_arrows": false,
+        "height_mode": "auto",
         "height": 680,
         "height_mobile": 640,
         "eyebrow_size": 28,
         "eyebrow_size_mobile": 22,
         "heading_size": 58,
-        "heading_size_mobile": 40,
-        "height_mode": "auto"
+        "heading_size_mobile": 40
       }
     },
     "summer_sale_banner_QrxFYW": {

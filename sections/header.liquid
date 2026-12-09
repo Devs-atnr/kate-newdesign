@@ -218,11 +218,12 @@ button.mega-menu__tab.active {
 }
 .mega-menu__stage {
   position: relative;
-  width: 420px;
-  min-height: 260px;
+  width: min(480px, 42%);
+  min-height: 0;
   margin-left: auto;
-  flex: 0 0 420px;
-  overflow: hidden;
+  flex: 0 0 min(480px, 42%);
+  overflow: visible;
+  background: #fff;
 }
 .mega-menu__stage:not(:has(img)):not(:has(video)) { display: none; }
 .mega-menu__tab-panel .mega-menu__image-container { display: none; }
@@ -255,8 +256,11 @@ button.mega-menu__tab.active {
 .mega-menu__image img,
 .mega-menu__image video {
   width: 100%;
-  height: 320px;
-  object-fit: cover;
+  height: auto;
+  max-height: 520px;
+  object-fit: contain;
+  object-position: center;
+  background: #fff;
   display: block;
 }
 .mega-menu__content::before {
@@ -417,7 +421,7 @@ button.mega-menu__tab.active {
     align-self: center;
     align-items: center;
     min-height: 44px;
-    gap: 16px;
+    gap: var(--icon-gap, 18px);
   }
   .header__icons .desktop-search,
   .header__icons .wish-list-icon-header,
@@ -666,6 +670,7 @@ transform: scale(1.03);
     --logo-w: {{ section.settings.logo_width_desktop }}px;
     --logo-w-m: {{ section.settings.logo_width_mobile }}px;
     --icon-size: {{ section.settings.icon_size }}px;
+    --icon-gap: {{ section.settings.icon_gap | default: 18 }}px;
     --utility-size: {{ section.settings.utility_size }}px;
     --header-speed: {{ section.settings.header_transition }}ms;
     --header-solid: {{ section.settings.hover_background }};
@@ -696,6 +701,14 @@ transform: scale(1.03);
     {%- if section.settings.header_width > 0 -%}
       #shopify-section-{{ section.id }} .header.page-width { max-width: {{ section.settings.header_width }}px; }
     {%- endif -%}
+    {%- if section.settings.mega_menu_width > 0 -%}
+      #shopify-section-{{ section.id }} .mega-menu__container { max-width: {{ section.settings.mega_menu_width }}px; }
+    {%- elsif section.settings.header_width > 0 -%}
+      #shopify-section-{{ section.id }} .mega-menu__container { max-width: {{ section.settings.header_width }}px; }
+    {%- endif -%}
+    #shopify-section-{{ section.id }} .header__icons {
+      gap: var(--icon-gap);
+    }
   }
   @media screen and (max-width: 989px) {
     #shopify-section-{{ section.id }} .header__heading-logo {
@@ -2457,6 +2470,16 @@ document.addEventListener("DOMContentLoaded", function () {
     },
     {
       "type": "range",
+      "id": "icon_gap",
+      "min": 4,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "label": "Space between icons",
+      "default": 18
+    },
+    {
+      "type": "range",
       "id": "logo_width_desktop",
       "min": 60,
       "max": 260,
@@ -2530,11 +2553,22 @@ document.addEventListener("DOMContentLoaded", function () {
       "type": "range",
       "id": "header_width",
       "min": 0,
-      "max": 1600,
+      "max": 1800,
       "step": 20,
       "unit": "px",
-      "label": "Header content width",
-      "info": "0 uses the theme page width.",
+      "label": "Menu width",
+      "info": "Width of the header row. 0 uses the theme page width.",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mega_menu_width",
+      "min": 0,
+      "max": 1800,
+      "step": 20,
+      "unit": "px",
+      "label": "Mega menu width",
+      "info": "Width of the open menu panel. 0 matches the menu width.",
       "default": 0
     },
     {

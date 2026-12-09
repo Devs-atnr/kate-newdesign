@@ -329,20 +329,45 @@ button.mega-menu__tab.active {
     width: 10px;
     height: 6px;
   }
-  .ks-loc.is-open .ks-loc__chevron {
+  .ks-loc:hover .ks-loc__chevron,
+  .ks-loc:focus-within .ks-loc__chevron {
     transform: rotate(180deg);
   }
   .ks-loc__panel {
+    display: none;
     position: absolute;
-    top: calc(100% + 10px);
+    top: calc(100% + 8px);
     left: 0;
     z-index: 50;
     width: 268px;
-    padding: 12px 0 6px;
+    max-height: 124px;
+    overflow: hidden;
+    padding: 12px 0 8px;
     background: #fff;
     border: 1px solid #ececec;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
     color: #111;
+  }
+  .ks-loc__panel::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -12px;
+    height: 12px;
+  }
+  .ks-loc:hover .ks-loc__panel,
+  .ks-loc:focus-within .ks-loc__panel {
+    display: block;
+  }
+  .ks-loc__panel .ks-loc__row {
+    display: none;
+  }
+  .ks-loc:hover .ks-loc__panel .ks-loc__row[data-loc="us"],
+  .ks-loc:hover .ks-loc__panel .ks-loc__row[data-loc="sa"],
+  .ks-loc:focus-within .ks-loc__panel .ks-loc__row[data-loc="us"],
+  .ks-loc:focus-within .ks-loc__panel .ks-loc__row[data-loc="sa"] {
+    display: flex;
   }
   .ks-loc__title {
     margin: 0;
@@ -1097,9 +1122,9 @@ transform: scale(1.03);
           <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
         </svg>
       </button>
-      <div class="ks-loc__panel" id="KsLocationPanel" data-ks-loc-panel hidden>
+      <div class="ks-loc__panel" id="KsLocationPanel" data-ks-loc-panel>
         <p class="ks-loc__title">Change location</p>
-        <div class="ks-loc__row{% if localization.country.iso_code == 'US' %} is-active{% endif %}">
+        <div class="ks-loc__row{% if localization.country.iso_code == 'US' %} is-active{% endif %}" data-loc="us">
           <img class="ks-loc__flag" alt="" width="18" height="12" src="https://flagcdn.com/w40/us.png">
           <span class="ks-loc__name">United States ($USD)</span>
           <div class="ks-loc__langs">
@@ -1110,7 +1135,7 @@ transform: scale(1.03);
             {%- endform -%}
           </div>
         </div>
-        <div class="ks-loc__row{% if localization.country.iso_code == 'SA' %} is-active{% endif %}">
+        <div class="ks-loc__row{% if localization.country.iso_code == 'SA' %} is-active{% endif %}" data-loc="sa">
           <img class="ks-loc__flag" alt="" width="18" height="12" src="https://flagcdn.com/w40/sa.png">
           <span class="ks-loc__name">Saudi Arabia ($SAR)</span>
           <div class="ks-loc__langs">
@@ -2263,57 +2288,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 });
-</script>
-<script>
-(function () {
-  if (window.__ksLocBound) return;
-  window.__ksLocBound = true;
-
-  function bind(root) {
-    if (root.dataset.ksBound) return;
-    root.dataset.ksBound = '1';
-    var btn = root.querySelector('[data-ks-loc-toggle]');
-    var panel = root.querySelector('[data-ks-loc-panel]');
-    if (!btn || !panel) return;
-    var timer;
-
-    function open() {
-      clearTimeout(timer);
-      root.classList.add('is-open');
-      btn.setAttribute('aria-expanded', 'true');
-      panel.hidden = false;
-    }
-
-    function close() {
-      clearTimeout(timer);
-      timer = setTimeout(function () {
-        root.classList.remove('is-open');
-        btn.setAttribute('aria-expanded', 'false');
-        panel.hidden = true;
-      }, 160);
-    }
-
-    root.addEventListener('mouseenter', open);
-    root.addEventListener('mouseleave', close);
-    root.addEventListener('focusin', open);
-    root.addEventListener('focusout', function (event) {
-      if (!root.contains(event.relatedTarget)) close();
-    });
-  }
-
-  document.querySelectorAll('[data-ks-loc]').forEach(bind);
-
-  document.addEventListener('keydown', function (event) {
-    if (event.key !== 'Escape') return;
-    document.querySelectorAll('[data-ks-loc].is-open').forEach(function (root) {
-      var btn = root.querySelector('[data-ks-loc-toggle]');
-      var panel = root.querySelector('[data-ks-loc-panel]');
-      root.classList.remove('is-open');
-      if (btn) btn.setAttribute('aria-expanded', 'false');
-      if (panel) panel.hidden = true;
-    });
-  });
-})();
 </script>
 <script>
 (function () {

@@ -137,9 +137,11 @@ button.mega-menu__tab.active {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  width: min(1360px, calc(100% - 72px));
+  width: 100%;
+  max-width: 1344px;
   margin: 0 auto;
-  padding: 28px 0 8px;
+  padding: 28px 1rem 8px;
+  box-sizing: border-box;
   gap: 40px;
 }
 .mega-menu__tabs {
@@ -1015,10 +1017,33 @@ transform: scale(1.03);
         {%- assign child_collection_empty = false -%}
       {%- endif -%}
                       {%- unless child_collection_empty -%}
+                        {%- liquid
+                          assign tab_image = blank
+                          assign tab_image_link = childlink.url
+                          assign tab_image_alt = childlink.title
+                          if child_collection != blank
+                            if child_collection.image != blank
+                              assign tab_image = child_collection.image
+                            else
+                              for product in child_collection.products limit: 8
+                                if tab_image == blank and product.featured_image != blank
+                                  assign tab_image = product.featured_image
+                                  assign tab_image_link = product.url
+                                  assign tab_image_alt = product.title
+                                endif
+                              endfor
+                            endif
+                          endif
+                        -%}
                         <button 
                           class="mega-menu__tab{% if childlink.current %} active{% endif %}" 
                           data-tab="{{ link.handle }}-coach{{ childlink.handle }}"
                           data-url="{{ childlink.url }}"
+                          {% if tab_image != blank %}
+                            data-preview-src="{{ tab_image | image_url: width: 900 }}"
+                            data-preview-href="{{ tab_image_link }}"
+                            data-preview-alt="{{ tab_image_alt | escape }}"
+                          {% endif %}
                         >
                           {{ childlink.title | escape }}
                         </button>
@@ -1069,10 +1094,33 @@ transform: scale(1.03);
 
                                   {%- unless grand_collection_empty -%}
                                     {%- assign data_id = link.handle | append: '-' | append: childlink.handle | append: '-' | append: grandchildlink.handle -%}
+                                    {%- liquid
+                                      assign item_image = blank
+                                      assign item_image_link = grandchildlink.url
+                                      assign item_image_alt = grandchildlink.title
+                                      if grand_collection != blank
+                                        if grand_collection.image != blank
+                                          assign item_image = grand_collection.image
+                                        else
+                                          for product in grand_collection.products limit: 8
+                                            if item_image == blank and product.featured_image != blank
+                                              assign item_image = product.featured_image
+                                              assign item_image_link = product.url
+                                              assign item_image_alt = product.title
+                                            endif
+                                          endfor
+                                        endif
+                                      endif
+                                    -%}
                                     <li 
                                       class="mega-menu__nested-item"
                                       data-image="{{ data_id }}"
                                       data-url="{{ grandchildlink.url }}"
+                                      {% if item_image != blank %}
+                                        data-preview-src="{{ item_image | image_url: width: 900 }}"
+                                        data-preview-href="{{ item_image_link }}"
+                                        data-preview-alt="{{ item_image_alt | escape }}"
+                                      {% endif %}
                                     >
                                       <a href="{{ grandchildlink.url }}">
                                         {{ grandchildlink.title | escape }}
@@ -1105,14 +1153,23 @@ transform: scale(1.03);
     {%- assign collection = collections[collection_handle] -%}
   {%- endif -%}
   <div class="mega-menu__image" id="image-{{ child_image_id }}">
-    {%- assign preview_product = blank -%}
-    {%- if collection != blank -%}
-      {%- assign preview_product = collection.products.first -%}
+    {%- assign preview_image = blank -%}
+    {%- assign preview_link = childlink.url -%}
+    {%- assign preview_alt = childlink.title -%}
+    {%- if collection != blank and collection.image != blank -%}
+      {%- assign preview_image = collection.image -%}
+      {%- assign preview_link = collection.url -%}
+    {%- elsif collection != blank -%}
+      {%- for product in collection.products limit: 8 -%}
+        {%- if preview_image == blank and product.featured_image != blank -%}
+          {%- assign preview_image = product.featured_image -%}
+          {%- assign preview_link = product.url -%}
+          {%- assign preview_alt = product.title -%}
+        {%- endif -%}
+      {%- endfor -%}
     {%- endif -%}
-    {%- if preview_product and preview_product.featured_image -%}
-      <a href="{{ preview_product.url }}">{{ preview_product.featured_image | image_url: width: 700 | image_tag: alt: preview_product.title, loading: 'lazy' }}</a>
-    {%- elsif collection and collection.image != blank -%}
-      {{ collection.image | image_url: width: 700 | image_tag: alt: childlink.title, loading: 'lazy' }}
+    {%- if preview_image != blank -%}
+      <a href="{{ preview_link }}">{{ preview_image | image_url: width: 900 | image_tag: alt: preview_alt, loading: 'lazy' }}</a>
     {%- else -%}
       {%- assign matching_meta = menu_metaitems | where: "sub_link_url.value", childlink.url | first -%}
       {%- if matching_meta -%}
@@ -1157,14 +1214,23 @@ transform: scale(1.03);
         {%- assign collection = collections[collection_handle] -%}
       {%- endif -%}
       <div class="mega-menu__image" id="image-{{ image_id }}">
-        {%- assign preview_product = blank -%}
-        {%- if collection != blank -%}
-          {%- assign preview_product = collection.products.first -%}
+        {%- assign preview_image = blank -%}
+        {%- assign preview_link = grandchildlink.url -%}
+        {%- assign preview_alt = grandchildlink.title -%}
+        {%- if collection != blank and collection.image != blank -%}
+          {%- assign preview_image = collection.image -%}
+          {%- assign preview_link = collection.url -%}
+        {%- elsif collection != blank -%}
+          {%- for product in collection.products limit: 8 -%}
+            {%- if preview_image == blank and product.featured_image != blank -%}
+              {%- assign preview_image = product.featured_image -%}
+              {%- assign preview_link = product.url -%}
+              {%- assign preview_alt = product.title -%}
+            {%- endif -%}
+          {%- endfor -%}
         {%- endif -%}
-        {%- if preview_product and preview_product.featured_image -%}
-          <a href="{{ preview_product.url }}">{{ preview_product.featured_image | image_url: width: 700 | image_tag: alt: preview_product.title, loading: 'lazy' }}</a>
-        {%- elsif collection and collection.image != blank -%}
-          {{ collection.image | image_url: width: 700 | image_tag: alt: collection.title, loading: 'lazy' }}
+        {%- if preview_image != blank -%}
+          <a href="{{ preview_link }}">{{ preview_image | image_url: width: 900 | image_tag: alt: preview_alt, loading: 'lazy' }}</a>
         {%- else -%}
           {%- assign matching_meta = menu_metaitems | where: "sub_link_url.value", grandchildlink.url | first -%}
           {%- if matching_meta -%}

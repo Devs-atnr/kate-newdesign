@@ -166,6 +166,24 @@ document.querySelectorAll("details.mega-menu").forEach((menu) => {
     menu.querySelectorAll("[data-mega-sale]").forEach((img) => img.classList.add("active"));
   };
 
+  const showFromPreview = (el) => {
+    const src = el && el.getAttribute("data-preview-src");
+    if (!src || !productSlot) return false;
+    const href = el.getAttribute("data-preview-href");
+    const alt = el.getAttribute("data-preview-alt") || "";
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = alt;
+    productSlot.innerHTML = "";
+    const wrap = document.createElement(href ? "a" : "div");
+    if (href) wrap.href = href;
+    wrap.appendChild(img);
+    productSlot.appendChild(wrap);
+    allImages.forEach((image) => image.classList.remove("active"));
+    productSlot.classList.add("active");
+    return true;
+  };
+
   const showProduct = (source) => {
     const picture = source && source.querySelector("img, video");
     if (!picture || !productSlot) {
@@ -209,7 +227,7 @@ document.querySelectorAll("details.mega-menu").forEach((menu) => {
       tab.classList.add("active");
       if (targetPanel) targetPanel.classList.add("active");
 
-      // Show child preview image
+      if (showFromPreview(tab)) return;
       const imageId = `image-${targetPanelId.replace("coach", "child-")}`;
       showProduct(menu.querySelector(`#${CSS.escape(imageId)}`));
     };
@@ -230,6 +248,7 @@ document.querySelectorAll("details.mega-menu").forEach((menu) => {
     const targetImage = menu.querySelector(`#${imageId}`);
 
     const activateImage = () => {
+      if (showFromPreview(item)) return;
       showProduct(targetImage);
     };
 

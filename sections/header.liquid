@@ -140,7 +140,7 @@ button.mega-menu__tab.active {
   width: 100%;
   max-width: 1344px;
   margin: 0 auto;
-  padding: 28px 1rem 8px;
+  padding: 28px 40px 8px;
   box-sizing: border-box;
   gap: 40px;
 }
@@ -698,16 +698,43 @@ transform: scale(1.03);
     {%- if section.settings.header_min_height > 0 -%}
       #shopify-section-{{ section.id }} .header { min-height: {{ section.settings.header_min_height }}px; }
     {%- endif -%}
-    {%- if section.settings.header_width > 0 -%}
-      #shopify-section-{{ section.id }} .header.page-width { max-width: {{ section.settings.header_width }}px; }
-    {%- endif -%}
-    {%- if section.settings.mega_menu_width > 0 -%}
-      #shopify-section-{{ section.id }} .mega-menu__container { max-width: {{ section.settings.mega_menu_width }}px; }
-    {%- elsif section.settings.header_width > 0 -%}
-      #shopify-section-{{ section.id }} .mega-menu__container { max-width: {{ section.settings.header_width }}px; }
-    {%- endif -%}
+    {%- liquid
+      assign side_box = section.settings.header_width
+      if section.settings.mega_menu_width > 0
+        assign side_box = section.settings.mega_menu_width
+      endif
+      if side_box == 0
+        assign side_box = 1344
+      endif
+    -%}
+    #shopify-section-{{ section.id }} .header.page-width,
+    #shopify-section-{{ section.id }} .mega-menu__container {
+      width: 100%;
+      max-width: {{ side_box }}px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 40px;
+      padding-right: 40px;
+      box-sizing: border-box;
+    }
+    #shopify-section-{{ section.id }} .mega-menu__content {
+      left: 0;
+      right: 0;
+      padding-left: 0;
+      padding-right: 0;
+    }
     #shopify-section-{{ section.id }} .header__icons {
       gap: var(--icon-gap);
+      padding-right: 0;
+      margin-right: 0;
+    }
+    #shopify-section-{{ section.id }} .header_Left_data {
+      margin-left: 0;
+      padding-left: 0;
+    }
+    #shopify-section-{{ section.id }} .mega-menu__stage,
+    #shopify-section-{{ section.id }} .mega-menu__image-container {
+      margin-right: 0;
     }
   }
   @media screen and (max-width: 989px) {

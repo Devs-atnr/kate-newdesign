@@ -95,6 +95,7 @@
         "nav_gap": 22,
         "utility_size": 12,
         "icon_size": 22,
+        "icon_gap": 18,
         "logo_width_desktop": 120,
         "logo_width_mobile": 90,
         "mega_sale_image": "shopify://shop_images/DEC2026_Flyout_EOSS-en.webp",
@@ -104,6 +105,9 @@
         "header_min_height": 0,
         "header_min_height_mobile": 0,
         "header_width": 0,
+        "mega_menu_width": 0,
+        "mega_image_width": 540,
+        "mega_image_height": 340,
         "margin_bottom": 0,
         "padding_top": 20,
         "padding_bottom": 0

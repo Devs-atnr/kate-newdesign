@@ -9,19 +9,6 @@
  */
 {
   "sections": {
-    "ks_shipping_bar": {
-      "type": "ks-shipping-bar",
-      "settings": {
-        "left_text": "Order by 12/17 at 12pm EST with",
-        "center_text": "Standard shipping",
-        "right_text": "For delivery by 12/25",
-        "background": "#6c1e34",
-        "text_color": "#ffffff",
-        "side_size": 12,
-        "main_size": 32,
-        "padding": 22
-      }
-    },
     "ks_sale_hero": {
       "type": "ks-sale-hero",
       "blocks": {
@@ -109,6 +96,19 @@
         "mobile_cta_text_color": "#000000",
         "cta_text_size": 13,
         "mobile_cta_text_size": 12
+      }
+    },
+    "ks_shipping_bar": {
+      "type": "ks-shipping-bar",
+      "settings": {
+        "left_text": "Order by 12/17 at 12pm EST with",
+        "center_text": "Standard shipping",
+        "right_text": "For delivery by 12/25",
+        "background": "#730B23",
+        "text_color": "#ffffff",
+        "side_size": 15,
+        "main_size": 45,
+        "padding": 40
       }
     },
     "optimized_video_banner_RfT3Me": {
@@ -683,9 +683,9 @@
     }
   },
   "order": [
-    "ks_shipping_bar",
     "ks_sale_hero",
     "summer_sale_banner_QrxFYW",
+    "ks_shipping_bar",
     "optimized_video_banner_RfT3Me",
     "rich_text_NaBGNm",
     "image_collage_grid_GFEMHY",

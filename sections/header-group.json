@@ -17,13 +17,15 @@
         "header_Myc6UK": {
           "type": "header",
           "settings": {
-            "message": "To ensure you celebrate your Eid with Coach, place your orders online by 14th March (25th Ramadan) to receive your shipment before EID."
+            "message": "To ensure you celebrate your Eid with Coach, place your orders online by 14th March (25th Ramadan) to receive your shipment before EID.",
+            "link": ""
           }
         },
         "header_yeXDqr": {
           "type": "header",
           "settings": {
-            "message": "TO ENSURE YOU CELEBRATE YOUR EID WITH COACH, PLACE YOUR ORDERS ONLINE BY 21ST\nMAY 12PM NOON, TO RECEIVE YOUR SHIPMENT BEFORE EID."
+            "message": "TO ENSURE YOU CELEBRATE YOUR EID WITH COACH, PLACE YOUR ORDERS ONLINE BY 21ST\nMAY 12PM NOON, TO RECEIVE YOUR SHIPMENT BEFORE EID.",
+            "link": ""
           }
         }
       },
@@ -35,9 +37,10 @@
         "show_announcement_bar": true,
         "autoplay": true,
         "interval": 5,
+        "transition_speed": 400,
         "colorBackground": "#000000",
+        "bar_height": 34,
         "colorText": "#ffffff",
-        "arrow_color": "#ffffff",
         "font_family": "Helvetica, Arial, sans-serif",
         "font_size": 10,
         "font_size_mobile": 9,
@@ -45,11 +48,11 @@
         "letter_spacing": 6,
         "text_align": "center",
         "text_transform": "uppercase",
-        "arrow_size": 26,
-        "arrow_stroke": 2,
-        "arrow_offset": 0,
-        "arrow_position": "edges",
-        "bar_height": 34,
+        "arrow_color": "#ffffff",
+        "arrow_size": 32,
+        "arrow_stroke": 3,
+        "arrow_offset": 68,
+        "arrow_position": "inset",
         "arrows_desktop": true,
         "arrows_mobile": true
       }
@@ -59,6 +62,10 @@
       "settings": {
         "logo_position": "top-center",
         "menu": "main-menu-1",
+        "search_collection": "",
+        "search_products_heading": "Best selling products",
+        "search_popular_heading": "Popular searches",
+        "popular_searches": "Handbags\nWallets\nShoes\nNew arrivals",
         "menu_type_desktop": "mega",
         "sticky_header_type": "on-scroll-up",
         "show_line_separator": true,
@@ -68,15 +75,37 @@
         "enable_language_selector": true,
         "enable_customer_avatar": true,
         "mobile_logo_position": "center",
-        "margin_bottom": 0,
-        "padding_top": 20,
-        "padding_bottom": 0,
         "header_position": "overlay",
         "transparent_home": true,
+        "transparent_templates": "",
+        "solid_collection": true,
+        "solid_product": true,
+        "solid_other": true,
+        "mobile_header": "solid",
+        "hover_background": "#ffffff",
+        "scroll_background": "#ffffff",
+        "header_transition": 200,
+        "header_z": 6,
+        "nav_font": "HelveticaLTPro-Roman, Helvetica, Arial, sans-serif",
+        "nav_size": 11,
+        "nav_size_mobile": 14,
+        "nav_weight": "500",
+        "nav_spacing": 12,
+        "nav_transform": "uppercase",
+        "nav_gap": 22,
+        "utility_size": 12,
+        "icon_size": 22,
+        "logo_width_desktop": 120,
+        "logo_width_mobile": 90,
+        "mega_sale_link": "",
         "light_text": true,
         "transparent_text": "#ffffff",
-        "hover_background": "#ffffff",
-        "scroll_background": "#ffffff"
+        "header_min_height": 0,
+        "header_min_height_mobile": 0,
+        "header_width": 0,
+        "margin_bottom": 0,
+        "padding_top": 20,
+        "padding_bottom": 0
       }
     }
   },

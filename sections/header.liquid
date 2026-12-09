@@ -296,17 +296,121 @@ button.mega-menu__tab.active {
     min-width: 0;
   }
   .header_Left_data .header-flag {
+    position: relative;
+    display: block;
+    order: -1;
+  }
+  .ks-loc__toggle {
     display: flex;
     align-items: center;
     gap: 6px;
-    order: -1;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #111;
+    font: inherit;
+    font-size: 13px;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    cursor: pointer;
   }
-  .header_Left_data .header-flag img {
-    width: 20px;
-    height: 14px;
+  .ks-loc__toggle:hover,
+  .ks-loc__lang:hover {
+    color: #111 !important;
+    background: transparent !important;
+  }
+  .ks-loc__code {
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+  .ks-loc__chevron {
+    display: block;
+    width: 10px;
+    height: 6px;
+  }
+  .ks-loc.is-open .ks-loc__chevron {
+    transform: rotate(180deg);
+  }
+  .ks-loc__panel {
+    position: absolute;
+    top: calc(100% + 16px);
+    left: 0;
+    z-index: 40;
+    width: max-content;
+    min-width: 320px;
+    padding: 14px 0 8px;
+    background: #fff;
+    border: 1px solid #e6e6e6;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    color: #111;
+  }
+  .ks-loc__title {
+    margin: 0;
+    padding: 0 16px 10px;
+    color: #767676;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .ks-loc__row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 8px 16px;
+  }
+  .ks-loc__row.is-active {
+    background: #f6f1e7;
+  }
+  .header_Left_data .header-flag img,
+  .ks-loc__flag {
+    width: 22px;
+    height: 15px;
     margin: 0 !important;
     object-fit: cover;
     display: block;
+    flex: 0 0 22px;
+  }
+  .ks-loc__name {
+    font-size: 14px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .ks-loc__langs {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+  }
+  .ks-loc__form {
+    display: flex;
+    align-items: center;
+    margin: 0;
+  }
+  .ks-loc__form + .ks-loc__form::before {
+    content: "";
+    width: 1px;
+    height: 14px;
+    margin: 0 10px;
+    background: #cfcfcf;
+  }
+  .ks-loc__lang {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #111;
+    font: inherit;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .ks-loc__lang.is-current {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .Locator_container {
     display: flex;
@@ -858,6 +962,7 @@ transform: scale(1.03);
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .header__menu-item span,
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .header__icon,
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .store_Locat_Txt a,
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .ks-loc__toggle,
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .h2 {
         color: {{ section.settings.transparent_text }} !important;
       }
@@ -972,13 +1077,56 @@ transform: scale(1.03);
   </div>
 {% endcomment %}
     <div class="header_Left_data hide-on-mob">
-    <div class="header-flag">
-    {% if request.locale.iso_code == 'en' %}
-      <img alt="Country flag" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/imageye___-_imgi_1_default_1.png?v=1785236952">
-    {% else %}
-      <img alt="Country flag" src="https://cdn.shopify.com/s/files/1/0360/3746/0012/files/imageye___-_imgi_1_default.png?v=1785236952">
-    {% endif %}
-    <span class="ly-custom-1000"></span>
+    <div class="header-flag ks-loc" data-ks-loc>
+      <button type="button" class="ks-loc__toggle" data-ks-loc-toggle aria-expanded="false" aria-controls="KsLocationPanel">
+        <img
+          class="ks-loc__flag"
+          alt=""
+          width="20"
+          height="14"
+          src="https://flagcdn.com/w40/{{ localization.country.iso_code | downcase }}.png"
+        >
+        <span class="ks-loc__code">{{ localization.country.iso_code }}</span>
+        <svg class="ks-loc__chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true" focusable="false">
+          <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+      <div class="ks-loc__panel" id="KsLocationPanel" data-ks-loc-panel hidden>
+        <p class="ks-loc__title">Change location</p>
+        {%- for country in localization.available_countries -%}
+          {%- liquid
+            if country.available_languages != blank
+              assign country_languages = country.available_languages
+            else
+              assign country_languages = localization.available_languages
+            endif
+          -%}
+          <div class="ks-loc__row{% if country.iso_code == localization.country.iso_code %} is-active{% endif %}">
+            <img
+              class="ks-loc__flag"
+              alt=""
+              width="22"
+              height="16"
+              src="https://flagcdn.com/w40/{{ country.iso_code | downcase }}.png"
+            >
+            <span class="ks-loc__name">{{ country.name }} (${{ country.currency.iso_code }})</span>
+            <div class="ks-loc__langs">
+              {%- for language in country_languages -%}
+                {%- form 'localization', class: 'ks-loc__form' -%}
+                  <input type="hidden" name="country_code" value="{{ country.iso_code }}">
+                  <input type="hidden" name="locale_code" value="{{ language.iso_code }}">
+                  <button
+                    type="submit"
+                    class="ks-loc__lang{% if country.iso_code == localization.country.iso_code and language.iso_code == localization.language.iso_code %} is-current{% endif %}"
+                  >
+                    {{ language.iso_code | upcase }}
+                  </button>
+                {%- endform -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
     </div>
     <div class="free-shipping-text">         
 <div class="Locator_container">
@@ -2115,6 +2263,43 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 });
+</script>
+<script>
+(function () {
+  if (window.__ksLocBound) return;
+  window.__ksLocBound = true;
+
+  function closeOthers(current) {
+    document.querySelectorAll('[data-ks-loc].is-open').forEach(function (root) {
+      if (root === current) return;
+      var btn = root.querySelector('[data-ks-loc-toggle]');
+      var panel = root.querySelector('[data-ks-loc-panel]');
+      root.classList.remove('is-open');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      if (panel) panel.hidden = true;
+    });
+  }
+
+  document.addEventListener('click', function (event) {
+    var toggle = event.target.closest('[data-ks-loc-toggle]');
+    if (toggle) {
+      var root = toggle.closest('[data-ks-loc]');
+      var panel = root && root.querySelector('[data-ks-loc-panel]');
+      if (!root || !panel) return;
+      var open = panel.hidden;
+      closeOthers(open ? root : null);
+      root.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.hidden = !open;
+      return;
+    }
+    if (!event.target.closest('[data-ks-loc]')) closeOthers(null);
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') closeOthers(null);
+  });
+})();
 </script>
 <script>
 (function () {

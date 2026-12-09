@@ -11,6 +11,19 @@
   "name": "t:sections.header.name",
   "type": "header",
   "sections": {
+    "ks-shipping-bar": {
+      "type": "ks-shipping-bar",
+      "settings": {
+        "left_text": "Order by 12/17 at 12pm EST with",
+        "center_text": "Standard shipping",
+        "right_text": "For delivery by 12/25",
+        "background": "#6c1e34",
+        "text_color": "#ffffff",
+        "side_size": 12,
+        "main_size": 32,
+        "padding": 22
+      }
+    },
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
@@ -55,28 +68,6 @@
         "arrow_position": "inset",
         "arrows_desktop": true,
         "arrows_mobile": true
-      }
-    },
-    "ks-shipping-bar": {
-      "type": "ks-shipping-bar",
-      "settings": {
-        "left_text": "Order by 12/17 at 12pm EST with",
-        "center_text": "Standard shipping",
-        "right_text": "For delivery by 12/25",
-        "background": "#6c1e34",
-        "text_color": "#ffffff",
-        "homepage_only": true,
-        "side_font": "HelveticaLTPro-Roman, HelveticaLTW05-Roman, Helvetica, Arial, sans-serif",
-        "main_font": "GaramondMTPro, GaramondMTProRegular, Times New Roman, Times, serif",
-        "side_size": 12,
-        "main_size": 32,
-        "side_size_mobile": 10,
-        "main_size_mobile": 18,
-        "side_spacing": 12,
-        "main_spacing": 10,
-        "content_gap": 36,
-        "content_gap_mobile": 4,
-        "padding": 22
       }
     },
     "header": {
@@ -137,8 +128,8 @@
     }
   },
   "order": [
-    "announcement-bar",
     "ks-shipping-bar",
+    "announcement-bar",
     "header"
   ]
 }

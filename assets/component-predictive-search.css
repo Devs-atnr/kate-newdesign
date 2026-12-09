@@ -448,11 +448,61 @@ ul#predictive-search-results-products-list {
   letter-spacing: 0;
   margin: 0;
 }
+.ks-ask {
+  grid-column: 1 / -1;
+  background: #fbf6ea;
+  border-radius: 12px;
+  padding: 16px;
+}
+.ks-ask__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.ks-ask__title {
+  margin: 0;
+  color: #e10600;
+  font-size: 16px;
+  font-weight: 500;
+}
+.ks-ask__sub {
+  margin: 2px 0 0;
+  color: #666;
+  font-size: 13px;
+}
+.ks-ask__chevron { margin-left: auto; }
+.ks-ask__chips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+.ks-ask__chips button,
+.ks-search-empty__list button {
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 999px;
+  min-height: 40px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  color: #111;
+}
 @media screen and (max-width: 749px) {
-  .ks-search-empty { grid-template-columns: 1fr; padding: 20px 16px 28px; }
+  .ks-search-empty { grid-template-columns: 1fr; padding: 8px 0 28px; gap: 22px; }
+  .ks-search-empty__list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ks-search-empty__list button { text-align: center; }
   ul#predictive-search-results-products-list,
-  .ks-search-empty__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  ul#predictive-search-results-products-list li { width: auto; }
+  .ks-search-empty__grid {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    grid-template-columns: none;
+  }
+  .ks-search-card,
+  ul#predictive-search-results-products-list li { width: 132px; flex: 0 0 132px; }
+  ul#predictive-search-results-products-list li { width: 132px; }
 }
 .recent_ViedBox h2.title.inline-richtext {
     font-size: 12px;

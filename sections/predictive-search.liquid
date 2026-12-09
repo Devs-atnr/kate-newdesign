@@ -119,12 +119,17 @@
       <div class="predictive-search__result-group moreproductive">
         {%- if predictive_search.resources.products.size > 0 -%}
           <div>
-            <h2
-              id="predictive-search-products"
-              class="predictive-search__heading text-body caption-with-letter-spacing"
-            >
-              {{- 'templates.search.products' | t -}}
-            </h2>
+            <div class="ks-search-head">
+              <h2
+                id="predictive-search-products"
+                class="predictive-search__heading text-body caption-with-letter-spacing"
+              >
+                Top products
+              </h2>
+              <a class="ks-search-viewall" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&options%5Bprefix%5D=last">
+                View all ({{ predictive_search.resources.products.size }})
+              </a>
+            </div>
             <ul
               id="predictive-search-results-products-list"
               class="predictive-search__results-list list-unstyled"
@@ -173,17 +178,18 @@
   {% endif %}
 {%- endif -%}
 
-                    <div class="predictive-search__item-content{% unless settings.predictive_search_show_vendor or settings.predictive_search_show_price %} predictive-search__item-content--centered{% endunless %}">
-                      {%- if settings.predictive_search_show_vendor -%}
-                        <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
-                        <div class="predictive-search__item-vendor caption-with-letter-spacing">
-                          {{ product.vendor }}
-                        </div>
-                      {%- endif -%}
+                    <div class="predictive-search__item-content">
                       <p class="predictive-search__item-heading h5">{{ product.title | escape }}</p>
-                      {%- if settings.predictive_search_show_price -%}
-                        {% render 'price', product: product, use_variant: true, show_badges: false %}
-                      {%- endif -%}
+                      <div class="ks-search-price">
+                        {%- if product.compare_at_price > product.price -%}
+                          <span class="ks-search-price__sale">{{ product.price | money }}</span>
+                          <s class="ks-search-price__compare">{{ product.compare_at_price | money }}</s>
+                          {%- assign ks_off = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round -%}
+                          <span class="ks-search-price__off">(Up to {{ ks_off }}%)</span>
+                        {%- else -%}
+                          <span class="ks-search-price__now">{{ product.price | money }}</span>
+                        {%- endif -%}
+                      </div>
                     </div>
                   </a>
                 </li>

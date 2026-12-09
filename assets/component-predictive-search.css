@@ -504,6 +504,99 @@ ul#predictive-search-results-products-list {
   ul#predictive-search-results-products-list li { width: 132px; flex: 0 0 132px; }
   ul#predictive-search-results-products-list li { width: 132px; }
 }
+@media screen and (min-width: 990px) {
+  .header,
+  .header .desktop-search,
+  .header predictive-search.frequentsearch,
+  .header .desktop-search .field {
+    position: static;
+  }
+  .header-wrapper { position: relative; }
+  .header predictive-search.frequentsearch[open] .predictive-search,
+  .header predictive-search.frequentsearch[loading] .predictive-search {
+    position: absolute;
+    left: 40px;
+    right: 40px;
+    top: 100%;
+    transform: none;
+    width: auto;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    background: #fff !important;
+    padding: 28px 36px 36px;
+    box-shadow: 0 18px 28px rgba(0, 0, 0, 0.08);
+    z-index: 40;
+  }
+  .header .ks-search-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 28px;
+  }
+  .header .ks-search-head .predictive-search__heading {
+    margin: 0;
+    padding: 0;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .header .ks-search-viewall {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    color: #111;
+  }
+  .header .predictive-search__search-for-button { display: none; }
+  .header ul#predictive-search-results-products-list {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+  }
+  .header ul#predictive-search-results-products-list li {
+    width: 180px;
+    flex: 0 0 180px;
+  }
+  .header .predictive-search__item--link-with-thumbnail {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    background: transparent;
+  }
+  .header .predictive-search__image {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    background: transparent;
+  }
+  .header .predictive-search__item-heading {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+  .header .ks-search-price {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: baseline;
+    margin-top: 4px;
+    font-size: 13px;
+  }
+  .header .ks-search-price__sale,
+  .header .ks-search-price__off { color: #1d7a32; }
+  .header .ks-search-price__compare {
+    color: #9a9a9a;
+    text-decoration: line-through;
+  }
+  .header .ks-search-price__off { flex-basis: 100%; font-size: 12px; }
+}
 .recent_ViedBox h2.title.inline-richtext {
     font-size: 12px;
     text-transform: uppercase;

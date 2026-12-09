@@ -1176,16 +1176,16 @@ transform: scale(1.03);
       background: var(--header-scroll) !important;
     }
     @media screen and (min-width: 990px) {
-      #MainContent > .shopify-section:first-child {
+      #MainContent > .shopify-section:first-child:not(:has(.ks-shipbar)) {
         margin-top: calc(-1 * var(--header-height, 148px));
       }
-      #MainContent > .shopify-section:first-child .ks-sale__content {
+      #MainContent > .shopify-section:first-child:not(:has(.ks-shipbar)) .ks-sale__content {
         padding-top: calc(var(--header-height, 148px) + 24px);
       }
     }
     {%- if section.settings.mobile_header == 'transparent' -%}
       @media screen and (max-width: 989px) {
-        #MainContent > .shopify-section:first-child {
+        #MainContent > .shopify-section:first-child:not(:has(.ks-shipbar)) {
           margin-top: calc(-1 * var(--header-height, 72px));
         }
       }

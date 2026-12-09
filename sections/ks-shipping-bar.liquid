@@ -1,3 +1,4 @@
+{%- if request.page_type == 'index' -%}
 <section class="ks-shipbar" {{ section.shopify_attributes }}>
   <p class="ks-shipbar__line">
     {%- if section.settings.left_text != blank -%}
@@ -11,8 +12,16 @@
     {%- endif -%}
   </p>
 </section>
+{%- endif -%}
 
 {% style %}
+  #shopify-section-{{ section.id }} {
+    position: relative;
+    z-index: 4;
+  }
+  {%- unless request.page_type == 'index' -%}
+    #shopify-section-{{ section.id }} { display: none; }
+  {%- endunless -%}
   #shopify-section-{{ section.id }} .ks-shipbar {
     background: {{ section.settings.background }};
     color: {{ section.settings.text_color }};
@@ -22,33 +31,45 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 14px 18px;
+    flex-wrap: nowrap;
+    gap: 36px;
     margin: 0;
     text-align: center;
   }
   #shopify-section-{{ section.id }} .ks-shipbar__side {
-    font-family: HelveticaLTW05-Roman, Helvetica, Arial, sans-serif;
+    font-family: HelveticaLTPro-Roman, HelveticaLTW05-Roman, Helvetica, Arial, sans-serif;
     font-size: {{ section.settings.side_size }}px;
     font-weight: 400;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     line-height: 1;
     text-transform: uppercase;
+    white-space: nowrap;
   }
   #shopify-section-{{ section.id }} .ks-shipbar__main {
-    font-family: GaramondMTPro, "Times New Roman", Times, serif;
+    font-family: GaramondMTPro, GaramondMTProRegular, "Times New Roman", Times, serif;
     font-size: {{ section.settings.main_size }}px;
     font-weight: 400;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.1em;
     line-height: 1;
     text-transform: uppercase;
+    white-space: nowrap;
   }
   @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .ks-shipbar {
+      padding: 12px 16px;
+    }
+    #shopify-section-{{ section.id }} .ks-shipbar__line {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 4px;
+    }
     #shopify-section-{{ section.id }} .ks-shipbar__side {
-      font-size: {{ section.settings.side_size | times: 0.85 | round }}px;
+      font-size: 10px;
+      letter-spacing: 0.1em;
     }
     #shopify-section-{{ section.id }} .ks-shipbar__main {
-      font-size: {{ section.settings.main_size | times: 0.72 | round }}px;
+      font-size: 18px;
+      letter-spacing: 0.06em;
     }
   }
 {% endstyle %}
@@ -57,6 +78,9 @@
 {
   "name": "Shipping message bar",
   "tag": "section",
+  "enabled_on": {
+    "groups": ["header"]
+  },
   "settings": [
     {
       "type": "text",

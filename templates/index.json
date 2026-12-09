@@ -77,9 +77,9 @@
         "overlay_color": "#8a8a8a",
         "heading_size": 42,
         "heading_size_mobile": 28,
-        "card_gap": 8,
-        "pad_y": 12,
-        "pad_x": 12
+        "card_gap": 0,
+        "pad_y": 36,
+        "pad_x": 0
       }
     },
     "summer_sale_banner_QrxFYW": {

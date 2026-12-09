@@ -218,21 +218,30 @@ button.mega-menu__tab.active {
 }
 .mega-menu__stage {
   position: relative;
-  width: min(480px, 42%);
-  min-height: 0;
+  width: var(--mega-image-w, 420px);
+  height: var(--mega-image-h, 420px);
+  min-height: var(--mega-image-h, 420px);
   margin-left: auto;
-  flex: 0 0 min(480px, 42%);
-  overflow: visible;
-  background: #fff;
+  flex: 0 0 var(--mega-image-w, 420px);
+  overflow: hidden;
+  background: #f4f4f4;
 }
 .mega-menu__stage:not(:has(img)):not(:has(video)) { display: none; }
 .mega-menu__tab-panel .mega-menu__image-container { display: none; }
-.mega-menu__stage .mega-menu__image {
+.mega-menu__stage .mega-menu__image,
+.mega-menu__stage .mega-menu__image.active {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
 }
-.mega-menu__stage .mega-menu__image.active {
-  position: relative;
+.mega-menu__stage .mega-menu__image a,
+.mega-menu__stage .mega-menu__image > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
 }
 
 .mega-menu__image {
@@ -253,14 +262,15 @@ button.mega-menu__tab.active {
   pointer-events: auto;
 }
 
-.mega-menu__image img,
-.mega-menu__image video {
+.mega-menu__stage .mega-menu__image img,
+.mega-menu__stage .mega-menu__image video {
   width: 100%;
-  height: auto;
-  max-height: 520px;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
   object-position: center;
-  background: #fff;
+  background: transparent;
   display: block;
 }
 .mega-menu__content::before {
@@ -671,6 +681,8 @@ transform: scale(1.03);
     --logo-w-m: {{ section.settings.logo_width_mobile }}px;
     --icon-size: {{ section.settings.icon_size }}px;
     --icon-gap: {{ section.settings.icon_gap | default: 18 }}px;
+    --mega-image-w: {{ section.settings.mega_image_width | default: 420 }}px;
+    --mega-image-h: {{ section.settings.mega_image_height | default: 420 }}px;
     --utility-size: {{ section.settings.utility_size }}px;
     --header-speed: {{ section.settings.header_transition }}ms;
     --header-solid: {{ section.settings.hover_background }};
@@ -727,6 +739,26 @@ transform: scale(1.03);
       gap: var(--icon-gap);
       padding-right: 0;
       margin-right: 0;
+    }
+    #shopify-section-{{ section.id }} .mega-menu__stage {
+      width: var(--mega-image-w);
+      height: var(--mega-image-h);
+      min-height: var(--mega-image-h);
+      flex-basis: var(--mega-image-w);
+    }
+    #shopify-section-{{ section.id }} .mega-menu__stage .mega-menu__image,
+    #shopify-section-{{ section.id }} .mega-menu__stage .mega-menu__image.active {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    #shopify-section-{{ section.id }} .mega-menu__stage img,
+    #shopify-section-{{ section.id }} .mega-menu__stage video {
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      object-fit: contain;
     }
     #shopify-section-{{ section.id }} .header_Left_data {
       margin-left: 0;
@@ -2597,6 +2629,27 @@ document.addEventListener("DOMContentLoaded", function () {
       "label": "Mega menu width",
       "info": "Width of the open menu panel. 0 matches the menu width.",
       "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mega_image_width",
+      "min": 280,
+      "max": 640,
+      "step": 10,
+      "unit": "px",
+      "label": "Mega menu image width",
+      "default": 420
+    },
+    {
+      "type": "range",
+      "id": "mega_image_height",
+      "min": 280,
+      "max": 640,
+      "step": 10,
+      "unit": "px",
+      "label": "Mega menu image height",
+      "info": "The product frame stays this height. The photo fits inside it and does not change the menu height.",
+      "default": 420
     },
     {
       "type": "header",

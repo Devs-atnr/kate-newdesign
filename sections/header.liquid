@@ -218,13 +218,13 @@ button.mega-menu__tab.active {
 }
 .mega-menu__stage {
   position: relative;
-  width: var(--mega-image-w, 420px);
-  height: var(--mega-image-h, 420px);
-  min-height: var(--mega-image-h, 420px);
+  width: var(--mega-image-w, 540px);
+  height: var(--mega-image-h, 340px);
+  min-height: var(--mega-image-h, 340px);
   margin-left: auto;
-  flex: 0 0 var(--mega-image-w, 420px);
+  flex: 0 0 var(--mega-image-w, 540px);
   overflow: hidden;
-  background: #f4f4f4;
+  background: transparent;
 }
 .mega-menu__stage:not(:has(img)):not(:has(video)) { display: none; }
 .mega-menu__tab-panel .mega-menu__image-container { display: none; }
@@ -269,9 +269,16 @@ button.mega-menu__tab.active {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  object-position: center;
+  object-position: center center;
   background: transparent;
   display: block;
+}
+.mega-menu__stage [data-mega-sale] img,
+.mega-menu__stage [data-mega-sale] video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
 }
 .mega-menu__content::before {
   content: "";
@@ -681,8 +688,8 @@ transform: scale(1.03);
     --logo-w-m: {{ section.settings.logo_width_mobile }}px;
     --icon-size: {{ section.settings.icon_size }}px;
     --icon-gap: {{ section.settings.icon_gap | default: 18 }}px;
-    --mega-image-w: {{ section.settings.mega_image_width | default: 420 }}px;
-    --mega-image-h: {{ section.settings.mega_image_height | default: 420 }}px;
+    --mega-image-w: {{ section.settings.mega_image_width | default: 540 }}px;
+    --mega-image-h: {{ section.settings.mega_image_height | default: 340 }}px;
     --utility-size: {{ section.settings.utility_size }}px;
     --header-speed: {{ section.settings.header_transition }}ms;
     --header-solid: {{ section.settings.hover_background }};
@@ -753,12 +760,22 @@ transform: scale(1.03);
       width: 100%;
       height: 100%;
     }
+    #shopify-section-{{ section.id }} .mega-menu__stage {
+      background: transparent;
+    }
     #shopify-section-{{ section.id }} .mega-menu__stage img,
     #shopify-section-{{ section.id }} .mega-menu__stage video {
       width: 100%;
       height: 100%;
       max-height: 100%;
       object-fit: contain;
+      object-position: center center;
+      background: transparent;
+    }
+    #shopify-section-{{ section.id }} .mega-menu__stage [data-mega-sale] img,
+    #shopify-section-{{ section.id }} .mega-menu__stage [data-mega-sale] video {
+      object-fit: cover;
+      object-position: center center;
     }
     #shopify-section-{{ section.id }} .header_Left_data {
       margin-left: 0;
@@ -2634,22 +2651,23 @@ document.addEventListener("DOMContentLoaded", function () {
       "type": "range",
       "id": "mega_image_width",
       "min": 280,
-      "max": 640,
+      "max": 800,
       "step": 10,
       "unit": "px",
       "label": "Mega menu image width",
-      "default": 420
+      "info": "Sale banner and product use this same width.",
+      "default": 540
     },
     {
       "type": "range",
       "id": "mega_image_height",
-      "min": 280,
+      "min": 200,
       "max": 640,
       "step": 10,
       "unit": "px",
       "label": "Mega menu image height",
-      "info": "The product frame stays this height. The photo fits inside it and does not change the menu height.",
-      "default": 420
+      "info": "Sale banner fills this height. The product stays centered inside the same frame.",
+      "default": 340
     },
     {
       "type": "header",

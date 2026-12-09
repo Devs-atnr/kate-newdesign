@@ -273,17 +273,16 @@
     justify-content: space-between;
     gap: var(--ks-joy-gap, 0px);
     width: 100%;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
+    overflow: hidden;
     scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
   }
   .ks-joy__track::-webkit-scrollbar { display: none; }
   .ks-joy__card {
     position: relative;
-    scroll-snap-align: start;
-    flex: 0 0 auto;
+    flex: 1 1 0;
+    width: 0;
     min-width: 0;
+    max-width: none;
     padding: 0 5px;
     box-sizing: border-box;
     background: transparent;
@@ -303,6 +302,11 @@
     object-position: center center;
     display: block;
     background: transparent;
+    mix-blend-mode: multiply;
+  }
+  .ks-joy__card:hover .ks-joy__img,
+  .ks-joy__card:focus-within .ks-joy__img {
+    mix-blend-mode: normal;
   }
   .ks-joy__panel--desktop {
     display: none;
@@ -588,41 +592,50 @@
       padding-right: var(--ks-joy-pad-x, 10px);
     }
     .ks-joy__track-wrap {
-      overflow-x: auto;
+      overflow: hidden;
       padding-left: var(--ks-joy-pad-x, 10px);
       padding-right: var(--ks-joy-pad-x, 10px);
     }
     .ks-joy__track {
+      display: flex;
       justify-content: space-between;
       gap: 0;
-      min-width: 1740px;
-      overflow: visible;
+      min-width: 0;
+      overflow: hidden;
     }
     .ks-joy__card {
-      flex: 0 0 290px;
-      width: 290px;
-      max-width: 290px;
-      height: 350px;
+      flex: 1 1 calc(100% / 6);
+      width: calc(100% / 6);
+      max-width: calc(100% / 6);
+      height: auto;
       padding: 0 5px;
     }
     .ks-joy__media {
       width: 100%;
-      height: 350px;
-      aspect-ratio: auto;
+      height: auto;
+      aspect-ratio: 280 / 350;
     }
     .ks-joy__panel--desktop,
     .ks-joy__sizebox {
       left: 5px;
       right: 5px;
       width: auto;
-      height: 350px;
+      height: auto;
+      bottom: 0;
+      top: 0;
     }
   }
   @media screen and (max-width: 989px) and (min-width: 750px) {
+    .ks-joy__track {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
     .ks-joy__card {
-      flex: 0 0 calc((100% - (3 * var(--ks-joy-gap, 10px))) / 4);
-      width: calc((100% - (3 * var(--ks-joy-gap, 10px))) / 4);
-      max-width: calc((100% - (3 * var(--ks-joy-gap, 10px))) / 4);
+      flex: 0 0 25%;
+      width: 25%;
+      max-width: 25%;
+      scroll-snap-align: start;
     }
   }
   @media screen and (max-width: 749px) {
@@ -642,15 +655,20 @@
     }
     .ks-joy__track-wrap {
       padding: 0 16px;
+      overflow-x: auto;
     }
     .ks-joy__track {
-      gap: 16px;
-      padding-right: 16px;
+      gap: 0;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
     }
     .ks-joy__card {
-      flex-basis: 78%;
+      flex: 0 0 78%;
       width: 78%;
       max-width: 78%;
+      scroll-snap-align: start;
     }
     .ks-joy__card:hover .ks-joy__panel--desktop,
     .ks-joy__card:focus-within .ks-joy__panel--desktop {

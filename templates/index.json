@@ -60,7 +60,7 @@
         "link_url": "",
         "collection": "sale-clothing-1",
         "products_to_show": 6,
-        "extra_percent": 40,
+        "extra_percent": 70,
         "promo_suffix": "With Extra 40% Off",
         "atc_label": "Add to Bag",
         "size_title": "Choose size",
@@ -77,9 +77,9 @@
         "overlay_color": "#8a8a8a",
         "heading_size": 42,
         "heading_size_mobile": 28,
-        "card_gap": 18,
-        "pad_y": 80,
-        "pad_x": 40
+        "card_gap": 8,
+        "pad_y": 12,
+        "pad_x": 12
       }
     },
     "summer_sale_banner_QrxFYW": {

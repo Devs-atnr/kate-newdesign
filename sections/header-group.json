@@ -11,19 +11,6 @@
   "name": "t:sections.header.name",
   "type": "header",
   "sections": {
-    "ks-shipping-bar": {
-      "type": "ks-shipping-bar",
-      "settings": {
-        "left_text": "Order by 12/17 at 12pm EST with",
-        "center_text": "Standard shipping",
-        "right_text": "For delivery by 12/25",
-        "background": "#6c1e34",
-        "text_color": "#ffffff",
-        "side_size": 12,
-        "main_size": 32,
-        "padding": 22
-      }
-    },
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
@@ -128,7 +115,6 @@
     }
   },
   "order": [
-    "ks-shipping-bar",
     "announcement-bar",
     "header"
   ]

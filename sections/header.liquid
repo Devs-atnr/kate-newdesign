@@ -258,6 +258,7 @@ button.mega-menu__tab.active {
   }
   .desktop-search {
     width: auto;
+    color: #111;
   }
   .desktop-search .field,
   .desktop-search .field:before,
@@ -265,42 +266,92 @@ button.mega-menu__tab.active {
     border: 0 !important;
     box-shadow: none !important;
     background: transparent !important;
-    min-height: 0;
-    content: none;
+    border-radius: 0 !important;
+    min-height: 0 !important;
+    outline: 0 !important;
+  }
+  .desktop-search .field:before,
+  .desktop-search .field:after {
+    display: none !important;
+    content: none !important;
   }
   .desktop-search .field {
-    width: fit-content;
-    border-bottom: 1px solid #111 !important;
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: max-content;
+    min-width: 108px;
+    min-height: 28px !important;
+    border-bottom: 1px solid currentColor !important;
+    transition: width 0.35s ease;
+  }
+  .desktop-search .field:focus-within {
+    width: 200px;
+  }
+  .desktop-search .field__label {
+    position: static !important;
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 18px 2px 0 !important;
+    overflow: visible !important;
+    clip: auto !important;
+    transform: none !important;
+    color: inherit !important;
+    font-family: Helvetica, Arial, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.01em;
+    line-height: 1.2 !important;
+    pointer-events: none;
+    opacity: 1 !important;
+  }
+  .desktop-search .field:focus-within .field__label,
+  .desktop-search .field:has(.search__input:not(:placeholder-shown)) .field__label {
+    display: none !important;
   }
   .desktop-search form.search .field input.search__input.field__input {
-    width: 10rem !important;
-    height: 28px;
-    min-height: 0;
-    padding: 0 22px 4px 0 !important;
-    font-size: 13px;
-    font-family: Helvetica, Arial, sans-serif;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 20px 2px 0 !important;
+    font-size: 13px !important;
+    font-family: Helvetica, Arial, sans-serif !important;
+    color: inherit !important;
     background: transparent !important;
     border: 0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
-    transition: width 0.45s ease !important;
+    -webkit-text-fill-color: currentColor;
   }
-  .desktop-search form.search .field:focus-within input.search__input.field__input {
-    width: 20rem !important;
+  .desktop-search .search__input::placeholder {
+    color: transparent;
+  }
+  .desktop-search .field:focus-within .search__input::placeholder {
+    color: inherit;
+    opacity: 0.7;
   }
   .desktop-search .search__button {
     position: absolute;
     right: 0;
-    top: 2px;
-    width: 22px;
-    height: 22px;
-    transform: none;
-  }
-  .desktop-search .search__button .svg-wrapper {
-    transform: none;
-    padding: 0;
+    top: 50%;
     width: 16px;
     height: 16px;
+    margin: 0;
+    padding: 0;
+    background: transparent !important;
+    transform: translateY(-50%) !important;
+  }
+  .desktop-search .search__button .svg-wrapper,
+  .desktop-search .search__button .svg-wrapper svg {
+    transform: none !important;
+    padding: 0 !important;
+    width: 15px;
+    height: 15px;
   }
   .header__heading-logo-wrapper {
     display: flex;
@@ -670,11 +721,19 @@ transform: scale(1.03);
         -webkit-text-fill-color: {{ section.settings.transparent_text }};
         opacity: 1;
       }
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .desktop-search {
+        color: {{ section.settings.transparent_text }} !important;
+      }
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .desktop-search .field__input,
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .desktop-search .field__label,
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .desktop-search .field {
         background: transparent !important;
         border-color: transparent !important;
         box-shadow: none !important;
+        color: {{ section.settings.transparent_text }} !important;
+        -webkit-text-fill-color: {{ section.settings.transparent_text }};
+      }
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .desktop-search .field {
         border-bottom: 1px solid {{ section.settings.transparent_text }} !important;
       }
     {%- endif -%}

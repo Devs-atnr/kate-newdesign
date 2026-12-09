@@ -34,9 +34,20 @@
       "settings": {
         "show_announcement_bar": true,
         "autoplay": true,
-        "delay": "5000",
+        "interval": 5,
         "colorBackground": "#000000",
-        "colorText": "#ffffff"
+        "colorText": "#ffffff",
+        "arrow_color": "#ffffff",
+        "font_family": "Helvetica, Arial, sans-serif",
+        "font_size": 10,
+        "font_size_mobile": 9,
+        "font_weight": "400",
+        "letter_spacing": 6,
+        "arrow_size": 26,
+        "arrow_position": "edges",
+        "bar_height": 34,
+        "arrows_desktop": true,
+        "arrows_mobile": true
       }
     },
     "header": {

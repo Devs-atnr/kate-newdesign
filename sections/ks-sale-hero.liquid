@@ -42,13 +42,13 @@
       </div>
       <div class="ks-sale__content" style="color: {{ block.settings.text_color }}; text-align: {{ block.settings.align }};">
         {%- if block.settings.eyebrow != blank -%}
-          <p class="ks-sale__eyebrow">{{ block.settings.eyebrow }}</p>
+          <p class="ks-sale__eyebrow" style="color: {{ block.settings.text_color }};">{{ block.settings.eyebrow }}</p>
         {%- endif -%}
         {%- if block.settings.heading != blank -%}
           {%- if forloop.first -%}
-            <h1 class="ks-sale__heading">{{ block.settings.heading | newline_to_br }}</h1>
+            <h1 class="ks-sale__heading" style="color: {{ block.settings.text_color }};">{{ block.settings.heading | newline_to_br }}</h1>
           {%- else -%}
-            <h2 class="ks-sale__heading">{{ block.settings.heading | newline_to_br }}</h2>
+            <h2 class="ks-sale__heading" style="color: {{ block.settings.text_color }};">{{ block.settings.heading | newline_to_br }}</h2>
           {%- endif -%}
         {%- endif -%}
         {%- if block.settings.button_label != blank -%}
@@ -97,6 +97,7 @@
   }
   #KSSale-{{ section.id }} .ks-sale__eyebrow {
     margin: 0;
+    color: #ffffff;
     font-family: Georgia, "Times New Roman", serif;
     font-size: var(--ks-sale-eyebrow, 28px);
     font-weight: 400;
@@ -105,6 +106,7 @@
   #KSSale-{{ section.id }} .ks-sale__heading {
     margin: 0;
     max-width: 100%;
+    color: #ffffff;
     font-family: Georgia, "Times New Roman", serif;
     font-size: var(--ks-sale-heading, 58px);
     font-weight: 400;

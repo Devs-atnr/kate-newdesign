@@ -105,13 +105,13 @@
                       <span class="ks-joy__compare">{{ compare | money_without_trailing_zeros }}</span>
                     {%- endif -%}
                   </div>
-                  {%- if extra > 0 -%}
-                    <p class="ks-joy__promo">
-                      <strong>{{ promo_cents | money_without_trailing_zeros }}</strong>
-                      <span>{{ promo_suffix }}</span>
-                    </p>
-                  {%- endif -%}
                 </div>
+                {%- if extra > 0 -%}
+                  <p class="ks-joy__promo">
+                    <strong>{{ promo_cents | money_without_trailing_zeros }}</strong>
+                    <span>{{ promo_suffix }}</span>
+                  </p>
+                {%- endif -%}
                 <div class="ks-joy__panel-bottom">
                   <button
                     type="button"
@@ -299,10 +299,9 @@
     height: 100%;
     max-width: 100%;
     object-fit: contain;
-    object-position: center bottom;
+    object-position: center center;
     display: block;
-    background: transparent;
-    mix-blend-mode: multiply;
+    background: #ffffff;
   }
   .ks-joy__panel--desktop {
     display: none;
@@ -319,23 +318,13 @@
   .ks-joy__card:focus-within .ks-joy__panel--desktop {
     display: flex;
   }
-  .ks-joy__card:hover .ks-joy__media,
-  .ks-joy__card:focus-within .ks-joy__media {
-    background: #ffffff;
-  }
-  .ks-joy__card:hover .ks-joy__img,
-  .ks-joy__card:focus-within .ks-joy__img {
-    mix-blend-mode: normal;
-  }
   .ks-joy__panel-top {
     flex: 0 0 auto;
-    padding: 16px 0 0;
-    background: #959595;
+    padding: 14px 12px 10px;
+    background: #8f8f8f;
   }
-  .ks-joy__panel-top .ks-joy__title,
-  .ks-joy__panel-top .ks-joy__prices {
-    padding-left: 14px;
-    padding-right: 14px;
+  .ks-joy__panel--desktop > .ks-joy__promo {
+    flex: 0 0 auto;
   }
   .ks-joy__panel-bottom {
     flex: 1 1 auto;
@@ -360,7 +349,7 @@
     font-size: 14px;
     font-weight: 400;
     letter-spacing: 0;
-    line-height: 1.3;
+    line-height: 1.25;
     color: inherit;
     text-decoration: none;
   }
@@ -370,8 +359,9 @@
     display: flex;
     align-items: baseline;
     justify-content: center;
-    gap: 10px;
-    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin: 0;
   }
   .ks-joy__price {
     font-family: HelveticaLTPro-Bold, HelveticaLTW05-Bold, Helvetica, Arial, sans-serif;
@@ -394,7 +384,7 @@
     margin: 0;
     padding: 8px 10px;
     background: var(--ks-joy-promo-bg, #5c1224);
-    color: var(--ks-joy-promo-text, #ffffff);
+    color: #ffffff;
     font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
     font-size: 12px;
     font-weight: 400;
@@ -405,24 +395,21 @@
   .ks-joy__promo strong {
     font-family: HelveticaLTPro-Bold, HelveticaLTW05-Bold, Helvetica, Arial, sans-serif;
     font-weight: 700;
-    color: #f7c9d2;
-    margin-right: 4px;
-  }
-  .ks-joy__panel--mobile .ks-joy__promo strong {
     color: #ffffff;
+    margin-right: 4px;
   }
   .ks-joy__atc {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-width: 168px;
-    min-height: 46px;
-    padding: 12px 26px;
-    border: 0;
+    min-width: 170px;
+    min-height: 44px;
+    padding: 11px 24px;
+    border: 1px solid #e4e4e4;
     border-radius: 999px;
     background: #ffffff;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
     color: #111111;
     font-family: HelveticaLTPro-Bold, HelveticaLTW05-Bold, Helvetica, Arial, sans-serif;
     font-size: 14px;

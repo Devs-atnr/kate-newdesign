@@ -1,0 +1,870 @@
+{%- liquid
+  assign collection = collections[section.settings.collection]
+  assign limit = section.settings.products_to_show | default: 8
+  assign extra = section.settings.extra_percent | default: 40
+  assign promo_suffix = section.settings.promo_suffix | default: 'With Extra 40% Off'
+  assign atc_label = section.settings.atc_label | default: 'Add to Bag'
+-%}
+
+<section
+  class="ks-joy"
+  id="KsJoy-{{ section.id }}"
+  data-ks-joy
+  data-section-id="{{ section.id }}"
+  style="
+    --ks-joy-bg: {{ section.settings.bg_color }};
+    --ks-joy-rule: {{ section.settings.rule_color }};
+    --ks-joy-heading: {{ section.settings.heading_color }};
+    --ks-joy-link: {{ section.settings.link_color }};
+    --ks-joy-title: {{ section.settings.title_color }};
+    --ks-joy-sale: {{ section.settings.sale_color }};
+    --ks-joy-compare: {{ section.settings.compare_color }};
+    --ks-joy-promo-bg: {{ section.settings.promo_bg }};
+    --ks-joy-promo-text: {{ section.settings.promo_text }};
+    --ks-joy-overlay: {{ section.settings.overlay_color }};
+    --ks-joy-pad-y: {{ section.settings.pad_y }}px;
+    --ks-joy-pad-x: {{ section.settings.pad_x }}px;
+    --ks-joy-gap: {{ section.settings.card_gap }}px;
+    --ks-joy-heading-size: {{ section.settings.heading_size }}px;
+    --ks-joy-heading-size-m: {{ section.settings.heading_size_mobile }}px;
+  "
+  {{ section.shopify_attributes }}
+>
+  <div class="ks-joy__inner">
+    <div class="ks-joy__head">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="ks-joy__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.link_label != blank -%}
+        <a class="ks-joy__link" href="{{ section.settings.link_url | default: collection.url | default: '#' }}">
+          {{ section.settings.link_label }}
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- if collection != blank and collection.products_count > 0 -%}
+      <div class="ks-joy__track-wrap">
+        <div class="ks-joy__track" data-ks-joy-track>
+          {%- for product in collection.products limit: limit -%}
+            {%- liquid
+              assign current = product.selected_or_first_available_variant
+              assign price = current.price
+              assign compare = current.compare_at_price
+              if compare == blank or compare <= price
+                assign compare = product.compare_at_price
+              endif
+              assign keep = 100 | minus: extra
+              assign promo_cents = price | times: keep | divided_by: 100
+              assign size_option_index = blank
+              for option in product.options_with_values
+                assign oname = option.name | downcase
+                if oname contains 'size'
+                  assign size_option_index = forloop.index0
+                  break
+                endif
+              endfor
+              assign needs_size = false
+              if size_option_index != blank
+                assign needs_size = true
+              elsif product.has_only_default_variant == false and product.variants.size > 1
+                assign needs_size = true
+              endif
+              assign image_alt = product.featured_media.alt | default: product.title | escape
+            -%}
+            <article
+              class="ks-joy__card"
+              data-ks-joy-card
+              data-product-url="{{ product.url }}"
+              data-needs-size="{{ needs_size }}"
+              data-variant-id="{{ current.id }}"
+              data-available="{{ current.available }}"
+            >
+              <a class="ks-joy__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+                {%- if product.featured_media -%}
+                  <img
+                    class="ks-joy__img"
+                    src="{{ product.featured_media | image_url: width: 640 }}"
+                    srcset="{{ product.featured_media | image_url: width: 320 }} 320w, {{ product.featured_media | image_url: width: 640 }} 640w, {{ product.featured_media | image_url: width: 900 }} 900w"
+                    sizes="(max-width: 749px) 78vw, 16vw"
+                    alt="{{ image_alt }}"
+                    loading="lazy"
+                    width="{{ product.featured_media.width }}"
+                    height="{{ product.featured_media.height }}"
+                  >
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'ks-joy__img' }}
+                {%- endif -%}
+              </a>
+
+              <div class="ks-joy__panel ks-joy__panel--desktop">
+                <a class="ks-joy__title" href="{{ product.url }}">{{ product.title }}</a>
+                <div class="ks-joy__prices">
+                  <span class="ks-joy__price">{{ price | money_without_trailing_zeros }}</span>
+                  {%- if compare != blank and compare > price -%}
+                    <span class="ks-joy__compare">{{ compare | money_without_trailing_zeros }}</span>
+                  {%- endif -%}
+                </div>
+                {%- if extra > 0 -%}
+                  <p class="ks-joy__promo">
+                    <strong>{{ promo_cents | money_without_trailing_zeros }}</strong>
+                    {{ promo_suffix }}
+                  </p>
+                {%- endif -%}
+                <button
+                  type="button"
+                  class="ks-joy__atc"
+                  data-ks-joy-atc
+                  {% unless current.available %}disabled{% endunless %}
+                >
+                  <span class="ks-joy__atc-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                      <path d="M6 8h12l-1 12H7L6 8z" stroke="currentColor" stroke-width="1.6"/>
+                      <path d="M9 8a3 3 0 0 1 6 0" stroke="currentColor" stroke-width="1.6"/>
+                      <path d="M12 11v6M9 14h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <span data-ks-joy-atc-label>{{ atc_label }}</span>
+                </button>
+              </div>
+
+              <div class="ks-joy__panel ks-joy__panel--mobile">
+                <a class="ks-joy__title" href="{{ product.url }}">{{ product.title }}</a>
+                <div class="ks-joy__prices">
+                  <span class="ks-joy__price">{{ price | money_without_trailing_zeros }}</span>
+                  {%- if compare != blank and compare > price -%}
+                    <span class="ks-joy__compare">{{ compare | money_without_trailing_zeros }}</span>
+                  {%- endif -%}
+                </div>
+                {%- if extra > 0 -%}
+                  <p class="ks-joy__promo">
+                    <strong>{{ promo_cents | money_without_trailing_zeros }}</strong>
+                    {{ promo_suffix }}
+                  </p>
+                {%- endif -%}
+                <button
+                  type="button"
+                  class="ks-joy__atc"
+                  data-ks-joy-atc
+                  {% unless current.available %}disabled{% endunless %}
+                >
+                  <span class="ks-joy__atc-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                      <path d="M6 8h12l-1 12H7L6 8z" stroke="currentColor" stroke-width="1.6"/>
+                      <path d="M9 8a3 3 0 0 1 6 0" stroke="currentColor" stroke-width="1.6"/>
+                      <path d="M12 11v6M9 14h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <span data-ks-joy-atc-label>{{ atc_label }}</span>
+                </button>
+              </div>
+
+              <script type="application/json" data-ks-joy-json>
+                {
+                  "id": {{ product.id | json }},
+                  "title": {{ product.title | json }},
+                  "url": {{ product.url | json }},
+                  "needsSize": {{ needs_size | json }},
+                  "sizeOptionIndex": {% if size_option_index == blank %}null{% else %}{{ size_option_index }}{% endif %},
+                  "options": [
+                    {%- for option in product.options_with_values -%}
+                      {
+                        "name": {{ option.name | json }},
+                        "values": [
+                          {%- for value in option.values -%}
+                            {{ value.name | default: value | json }}{% unless forloop.last %},{% endunless %}
+                          {%- endfor -%}
+                        ]
+                      }{% unless forloop.last %},{% endunless %}
+                    {%- endfor -%}
+                  ],
+                  "variants": [
+                    {%- for variant in product.variants -%}
+                      {
+                        "id": {{ variant.id }},
+                        "available": {{ variant.available | json }},
+                        "title": {{ variant.title | json }},
+                        "option1": {{ variant.option1 | json }},
+                        "option2": {{ variant.option2 | json }},
+                        "option3": {{ variant.option3 | json }}
+                      }{% unless forloop.last %},{% endunless %}
+                    {%- endfor -%}
+                  ]
+                }
+              </script>
+            </article>
+          {%- endfor -%}
+        </div>
+      </div>
+      <div class="ks-joy__dots" data-ks-joy-dots aria-hidden="true"></div>
+    {%- else -%}
+      <p class="ks-joy__empty">{{ section.settings.empty_text }}</p>
+    {%- endif -%}
+  </div>
+
+  <div class="ks-joy__modal" data-ks-joy-modal hidden>
+    <button type="button" class="ks-joy__modal-backdrop" data-ks-joy-close aria-label="Close"></button>
+    <div class="ks-joy__modal-panel" role="dialog" aria-modal="true" aria-labelledby="KsJoySizeTitle-{{ section.id }}">
+      <h3 class="ks-joy__modal-title" id="KsJoySizeTitle-{{ section.id }}">{{ section.settings.size_title | default: 'Choose size' }}</h3>
+      <div class="ks-joy__sizes" data-ks-joy-sizes></div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .ks-joy {
+    background: var(--ks-joy-bg, #f3f3f3);
+    color: #111;
+    border-top: 3px solid var(--ks-joy-rule, #6c1e34);
+  }
+  .ks-joy__inner {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: var(--ks-joy-pad-y, 36px) var(--ks-joy-pad-x, 40px) 28px;
+    box-sizing: border-box;
+  }
+  .ks-joy__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+  .ks-joy__heading {
+    margin: 0;
+    font-family: GaramondMTPro, GaramondMTProRegular, "Times New Roman", Times, serif;
+    font-size: var(--ks-joy-heading-size, 42px);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--ks-joy-heading, #1a1a1a);
+  }
+  .ks-joy__link {
+    flex: none;
+    font-family: HelveticaLTPro-Roman, HelveticaLTW05-Roman, Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    color: var(--ks-joy-link, #1a1a1a);
+  }
+  .ks-joy__track-wrap {
+    overflow: hidden;
+  }
+  .ks-joy__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (5 * var(--ks-joy-gap, 18px))) / 6);
+    gap: var(--ks-joy-gap, 18px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ks-joy__track::-webkit-scrollbar { display: none; }
+  .ks-joy__card {
+    position: relative;
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+  .ks-joy__media {
+    display: block;
+    aspect-ratio: 1 / 1.05;
+    background: transparent;
+    overflow: hidden;
+  }
+  .ks-joy__img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+  }
+  .ks-joy__panel--desktop {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 18px 14px 16px;
+    background: rgba(120, 120, 120, 0.84);
+    text-align: center;
+    color: #fff;
+  }
+  .ks-joy__card:hover .ks-joy__panel--desktop,
+  .ks-joy__card:focus-within .ks-joy__panel--desktop {
+    display: flex;
+  }
+  .ks-joy__panel--mobile {
+    display: none;
+    padding: 14px 8px 0;
+    text-align: center;
+  }
+  .ks-joy__title {
+    display: block;
+    margin: 0 0 8px;
+    font-family: HelveticaLTPro-Roman, HelveticaLTW05-Roman, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.25;
+    color: inherit;
+    text-decoration: none;
+  }
+  .ks-joy__panel--desktop .ks-joy__title { color: #fff; }
+  .ks-joy__panel--mobile .ks-joy__title { color: var(--ks-joy-title, #111); }
+  .ks-joy__prices {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .ks-joy__price {
+    font-family: HelveticaLTPro-Bold, HelveticaLTW05-Bold, Helvetica, Arial, sans-serif;
+    font-size: 18px;
+    color: var(--ks-joy-sale, #d02128);
+  }
+  .ks-joy__panel--desktop .ks-joy__price { color: #ff4d4f; }
+  .ks-joy__compare {
+    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    text-decoration: line-through;
+    color: var(--ks-joy-compare, #111);
+  }
+  .ks-joy__panel--desktop .ks-joy__compare { color: #fff; }
+  .ks-joy__promo {
+    width: 100%;
+    margin: 0 0 14px;
+    padding: 8px 10px;
+    background: var(--ks-joy-promo-bg, #6c1e34);
+    color: var(--ks-joy-promo-text, #fff);
+    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+  .ks-joy__promo strong {
+    font-family: HelveticaLTPro-Bold, Helvetica, Arial, sans-serif;
+    font-weight: 700;
+  }
+  .ks-joy__atc {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 168px;
+    min-height: 44px;
+    padding: 10px 22px;
+    border: 1px solid #cfcfcf;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #f7f7f7 0%, #e8e8e8 100%);
+    color: #111;
+    font-family: HelveticaLTPro-Bold, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+  }
+  .ks-joy__panel--desktop .ks-joy__atc {
+    margin-top: auto;
+    background: #fff;
+    border-color: #fff;
+  }
+  .ks-joy__atc:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .ks-joy__atc.is-loading {
+    opacity: 0.7;
+    pointer-events: none;
+  }
+  .ks-joy__atc-icon {
+    display: inline-flex;
+  }
+  .ks-joy__dots {
+    display: none;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .ks-joy__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 0;
+    padding: 0;
+    background: #c8c8c8;
+    cursor: pointer;
+  }
+  .ks-joy__dot.is-active { background: #6f6f6f; }
+  .ks-joy__empty {
+    margin: 0;
+    text-align: center;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 14px;
+  }
+  .ks-joy__modal[hidden] { display: none; }
+  .ks-joy__modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+  }
+  .ks-joy__modal-backdrop {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background: rgba(80, 80, 80, 0.55);
+    cursor: pointer;
+  }
+  .ks-joy__modal-panel {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 360px);
+    padding: 28px 24px 24px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  }
+  .ks-joy__modal-title {
+    margin: 0 0 18px;
+    text-align: center;
+    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .ks-joy__sizes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .ks-joy__size {
+    position: relative;
+    min-height: 48px;
+    border: 1px solid #cfcfcf;
+    border-radius: 10px;
+    background: #fff;
+    color: #111;
+    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .ks-joy__size.is-unavailable {
+    color: #c0c0c0;
+    border-color: #dedede;
+    cursor: not-allowed;
+  }
+  .ks-joy__size.is-unavailable::after {
+    content: "";
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    top: 50%;
+    height: 1px;
+    background: #cfcfcf;
+    transform: rotate(-28deg);
+  }
+  @media screen and (max-width: 1199px) {
+    .ks-joy__track {
+      grid-auto-columns: calc((100% - (3 * var(--ks-joy-gap, 18px))) / 4);
+    }
+  }
+  @media screen and (max-width: 749px) {
+    .ks-joy__inner {
+      padding: 28px 16px 24px;
+    }
+    .ks-joy__head {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .ks-joy__heading {
+      font-size: var(--ks-joy-heading-size-m, 28px);
+    }
+    .ks-joy__track {
+      grid-auto-columns: 78%;
+      gap: 16px;
+      padding-right: 16px;
+    }
+    .ks-joy__card:hover .ks-joy__panel--desktop,
+    .ks-joy__card:focus-within .ks-joy__panel--desktop {
+      display: none;
+    }
+    .ks-joy__panel--mobile {
+      display: block;
+    }
+    .ks-joy__dots {
+      display: flex;
+    }
+  }
+{% endstylesheet %}
+
+<script>
+  (function () {
+    var root = document.getElementById('KsJoy-{{ section.id }}');
+    if (!root || root.dataset.ksJoyBound === '1') return;
+    root.dataset.ksJoyBound = '1';
+
+    var track = root.querySelector('[data-ks-joy-track]');
+    var dotsWrap = root.querySelector('[data-ks-joy-dots]');
+    var modal = root.querySelector('[data-ks-joy-modal]');
+    var sizesWrap = root.querySelector('[data-ks-joy-sizes]');
+    var pendingCard = null;
+
+    function parseCard(card) {
+      var node = card.querySelector('[data-ks-joy-json]');
+      if (!node) return null;
+      try { return JSON.parse(node.textContent); } catch (e) { return null; }
+    }
+
+    function buildDots() {
+      if (!track || !dotsWrap) return;
+      var cards = track.querySelectorAll('[data-ks-joy-card]');
+      dotsWrap.innerHTML = '';
+      cards.forEach(function (_, index) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ks-joy__dot' + (index === 0 ? ' is-active' : '');
+        btn.setAttribute('aria-label', 'Go to product ' + (index + 1));
+        btn.addEventListener('click', function () {
+          cards[index].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+        });
+        dotsWrap.appendChild(btn);
+      });
+    }
+
+    function syncDots() {
+      if (!track || !dotsWrap) return;
+      var cards = Array.prototype.slice.call(track.querySelectorAll('[data-ks-joy-card]'));
+      var dots = dotsWrap.querySelectorAll('.ks-joy__dot');
+      if (!cards.length) return;
+      var left = track.scrollLeft;
+      var active = 0;
+      var best = Infinity;
+      cards.forEach(function (card, index) {
+        var dist = Math.abs(card.offsetLeft - left);
+        if (dist < best) {
+          best = dist;
+          active = index;
+        }
+      });
+      dots.forEach(function (dot, index) {
+        dot.classList.toggle('is-active', index === active);
+      });
+    }
+
+    function closeModal() {
+      if (!modal) return;
+      modal.hidden = true;
+      pendingCard = null;
+      document.documentElement.classList.remove('ks-joy-modal-open');
+    }
+
+    function openSizeModal(card, data) {
+      if (!modal || !sizesWrap || !data) return;
+      pendingCard = card;
+      sizesWrap.innerHTML = '';
+      var sizeIndex = data.sizeOptionIndex;
+      var values = [];
+
+      if (sizeIndex != null && data.options && data.options[sizeIndex]) {
+        values = (data.options[sizeIndex].values || []).map(function (value) {
+          var label = typeof value === 'string' ? value : (value && value.name) || String(value);
+          var match = (data.variants || []).find(function (variant) {
+            var key = 'option' + (sizeIndex + 1);
+            return variant[key] === label;
+          });
+          return {
+            label: label,
+            id: match ? match.id : null,
+            available: !!(match && match.available)
+          };
+        });
+      } else {
+        values = (data.variants || []).map(function (variant) {
+          return {
+            label: variant.title,
+            id: variant.id,
+            available: !!variant.available
+          };
+        });
+      }
+
+      values.forEach(function (value) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ks-joy__size' + (value.available ? '' : ' is-unavailable');
+        btn.textContent = value.label;
+        if (!value.available || !value.id) {
+          btn.disabled = true;
+        } else {
+          btn.addEventListener('click', function () {
+            closeModal();
+            addVariant(card, value.id);
+          });
+        }
+        sizesWrap.appendChild(btn);
+      });
+
+      modal.hidden = false;
+      document.documentElement.classList.add('ks-joy-modal-open');
+    }
+
+    function updateCartUI(response) {
+      var cart = document.querySelector('cart-notification') || document.querySelector('cart-drawer');
+      if (cart && typeof cart.renderContents === 'function') {
+        cart.renderContents(response);
+      }
+      if (typeof publish === 'function' && typeof PUB_SUB_EVENTS !== 'undefined') {
+        publish(PUB_SUB_EVENTS.cartUpdate, {
+          source: 'ks-joy-sale',
+          productVariantId: response.variant_id || response.id,
+          cartData: response
+        });
+      }
+      document.querySelectorAll('.cart-count-bubble, [data-cart-count]').forEach(function () {});
+    }
+
+    function addVariant(card, variantId) {
+      if (!variantId) return;
+      var buttons = card.querySelectorAll('[data-ks-joy-atc]');
+      buttons.forEach(function (btn) { btn.classList.add('is-loading'); btn.disabled = true; });
+
+      var cart = document.querySelector('cart-notification') || document.querySelector('cart-drawer');
+      var formData = new FormData();
+      formData.append('id', String(variantId));
+      formData.append('quantity', '1');
+      if (cart && typeof cart.getSectionsToRender === 'function') {
+        formData.append(
+          'sections',
+          cart.getSectionsToRender().map(function (section) { return section.id; }).join(',')
+        );
+        formData.append('sections_url', window.location.pathname);
+        if (typeof cart.setActiveElement === 'function') {
+          cart.setActiveElement(document.activeElement);
+        }
+      }
+
+      var addUrl = (window.routes && window.routes.cart_add_url) || '/cart/add';
+      fetch(addUrl, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/javascript',
+          'X-Requested-With': 'XMLHttpRequest'
+        },
+        credentials: 'same-origin',
+        body: formData
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (response) {
+          if (response.status) throw new Error(response.description || 'Unable to add');
+          updateCartUI(response);
+        })
+        .catch(function () {
+          window.location.href = (window.routes && window.routes.cart_url) || '/cart';
+        })
+        .finally(function () {
+          buttons.forEach(function (btn) {
+            btn.classList.remove('is-loading');
+            var available = card.getAttribute('data-available') !== 'false';
+            btn.disabled = !available;
+          });
+        });
+    }
+
+    root.addEventListener('click', function (event) {
+      var close = event.target.closest('[data-ks-joy-close]');
+      if (close) {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+
+      var atc = event.target.closest('[data-ks-joy-atc]');
+      if (!atc || !root.contains(atc)) return;
+      event.preventDefault();
+      var card = atc.closest('[data-ks-joy-card]');
+      if (!card) return;
+      var data = parseCard(card);
+      if (!data) return;
+      if (data.needsSize) {
+        openSizeModal(card, data);
+        return;
+      }
+      var first = (data.variants || []).find(function (variant) { return variant.available; });
+      addVariant(card, first ? first.id : card.getAttribute('data-variant-id'));
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && modal && !modal.hidden) closeModal();
+    });
+
+    if (track) {
+      buildDots();
+      track.addEventListener('scroll', function () {
+        window.requestAnimationFrame(syncDots);
+      }, { passive: true });
+      window.addEventListener('resize', function () {
+        buildDots();
+        syncDots();
+      });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Joy sale carousel",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Oh, joy: Extra 40% off"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "Shop the sale"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link URL"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 16,
+      "step": 1,
+      "label": "Products to show",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "extra_percent",
+      "min": 0,
+      "max": 70,
+      "step": 1,
+      "unit": "%",
+      "label": "Extra off percent",
+      "default": 40
+    },
+    {
+      "type": "text",
+      "id": "promo_suffix",
+      "label": "Promo text after price",
+      "default": "With Extra 40% Off"
+    },
+    {
+      "type": "text",
+      "id": "atc_label",
+      "label": "Add to bag label",
+      "default": "Add to Bag"
+    },
+    {
+      "type": "text",
+      "id": "size_title",
+      "label": "Size modal title",
+      "default": "Choose size"
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Empty message",
+      "default": "Choose a collection to show products."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#f3f3f3" },
+    { "type": "color", "id": "rule_color", "label": "Top rule", "default": "#6c1e34" },
+    { "type": "color", "id": "heading_color", "label": "Heading", "default": "#1a1a1a" },
+    { "type": "color", "id": "link_color", "label": "Link", "default": "#1a1a1a" },
+    { "type": "color", "id": "title_color", "label": "Product title", "default": "#111111" },
+    { "type": "color", "id": "sale_color", "label": "Sale price", "default": "#d02128" },
+    { "type": "color", "id": "compare_color", "label": "Compare price", "default": "#111111" },
+    { "type": "color", "id": "promo_bg", "label": "Promo bar", "default": "#6c1e34" },
+    { "type": "color", "id": "promo_text", "label": "Promo text", "default": "#ffffff" },
+    { "type": "color", "id": "overlay_color", "label": "Hover overlay", "default": "#8a8a8a" },
+    {
+      "type": "header",
+      "content": "Spacing and type"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 24,
+      "max": 64,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading size desktop",
+      "default": 42
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 18,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading size mobile",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "min": 8,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Product gap",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "pad_y",
+      "min": 12,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Vertical padding",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "pad_x",
+      "min": 12,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Side padding",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "Joy sale carousel"
+    }
+  ]
+}
+{% endschema %}

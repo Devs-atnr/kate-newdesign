@@ -111,6 +111,36 @@
         "padding": 32
       }
     },
+    "ks_joy_sale": {
+      "type": "ks-joy-sale",
+      "settings": {
+        "heading": "Oh, joy: Extra 40% off",
+        "link_label": "Shop the sale",
+        "link_url": "shopify://collections/ramadan-specials",
+        "collection": "ramadan-specials",
+        "products_to_show": 8,
+        "extra_percent": 40,
+        "promo_suffix": "With Extra 40% Off",
+        "atc_label": "Add to Bag",
+        "size_title": "Choose size",
+        "empty_text": "Choose a collection to show products.",
+        "bg_color": "#f3f3f3",
+        "rule_color": "#6c1e34",
+        "heading_color": "#1a1a1a",
+        "link_color": "#1a1a1a",
+        "title_color": "#111111",
+        "sale_color": "#d02128",
+        "compare_color": "#111111",
+        "promo_bg": "#6c1e34",
+        "promo_text": "#ffffff",
+        "overlay_color": "#8a8a8a",
+        "heading_size": 42,
+        "heading_size_mobile": 28,
+        "card_gap": 18,
+        "pad_y": 36,
+        "pad_x": 40
+      }
+    },
     "optimized_video_banner_RfT3Me": {
       "type": "optimized-video-banner",
       "name": "Optimized Video Banner",
@@ -686,6 +716,7 @@
     "ks_sale_hero",
     "summer_sale_banner_QrxFYW",
     "ks_shipping_bar",
+    "ks_joy_sale",
     "optimized_video_banner_RfT3Me",
     "rich_text_NaBGNm",
     "image_collage_grid_GFEMHY",

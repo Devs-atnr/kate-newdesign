@@ -9,6 +9,19 @@
  */
 {
   "sections": {
+    "ks_shipping_bar": {
+      "type": "ks-shipping-bar",
+      "settings": {
+        "left_text": "Order by 12/17 at 12pm EST with",
+        "center_text": "Standard shipping",
+        "right_text": "For delivery by 12/25",
+        "background": "#6c1e34",
+        "text_color": "#ffffff",
+        "side_size": 12,
+        "main_size": 32,
+        "padding": 22
+      }
+    },
     "ks_sale_hero": {
       "type": "ks-sale-hero",
       "blocks": {
@@ -670,6 +683,7 @@
     }
   },
   "order": [
+    "ks_shipping_bar",
     "ks_sale_hero",
     "summer_sale_banner_QrxFYW",
     "optimized_video_banner_RfT3Me",

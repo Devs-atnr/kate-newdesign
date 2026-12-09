@@ -1,0 +1,128 @@
+<section class="ks-shipbar" {{ section.shopify_attributes }}>
+  <p class="ks-shipbar__line">
+    {%- if section.settings.left_text != blank -%}
+      <span class="ks-shipbar__side">{{ section.settings.left_text }}</span>
+    {%- endif -%}
+    {%- if section.settings.center_text != blank -%}
+      <span class="ks-shipbar__main">{{ section.settings.center_text }}</span>
+    {%- endif -%}
+    {%- if section.settings.right_text != blank -%}
+      <span class="ks-shipbar__side">{{ section.settings.right_text }}</span>
+    {%- endif -%}
+  </p>
+</section>
+
+{% style %}
+  #shopify-section-{{ section.id }} .ks-shipbar {
+    background: {{ section.settings.background }};
+    color: {{ section.settings.text_color }};
+    padding: {{ section.settings.padding }}px 24px;
+  }
+  #shopify-section-{{ section.id }} .ks-shipbar__line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px 18px;
+    margin: 0;
+    text-align: center;
+  }
+  #shopify-section-{{ section.id }} .ks-shipbar__side {
+    font-family: HelveticaLTW05-Roman, Helvetica, Arial, sans-serif;
+    font-size: {{ section.settings.side_size }}px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  #shopify-section-{{ section.id }} .ks-shipbar__main {
+    font-family: GaramondMTPro, "Times New Roman", Times, serif;
+    font-size: {{ section.settings.main_size }}px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .ks-shipbar__side {
+      font-size: {{ section.settings.side_size | times: 0.85 | round }}px;
+    }
+    #shopify-section-{{ section.id }} .ks-shipbar__main {
+      font-size: {{ section.settings.main_size | times: 0.72 | round }}px;
+    }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Shipping message bar",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "left_text",
+      "label": "Left text",
+      "default": "Order by 12/17 at 12pm EST with"
+    },
+    {
+      "type": "text",
+      "id": "center_text",
+      "label": "Center text",
+      "default": "Standard shipping"
+    },
+    {
+      "type": "text",
+      "id": "right_text",
+      "label": "Right text",
+      "default": "For delivery by 12/25"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#6c1e34"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "side_size",
+      "min": 9,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Side font size",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "main_size",
+      "min": 18,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "label": "Center font size",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "min": 8,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Bar padding",
+      "default": 22
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shipping message bar"
+    }
+  ]
+}
+{% endschema %}

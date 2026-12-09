@@ -77,7 +77,7 @@
 .ks-announce__arrow--prev { inset-inline-start: 0; }
 .ks-announce__arrow--next { inset-inline-end: 0; }
 
-.shopify-section-group-header-group { position: sticky; top: 0; z-index: 40; background: #fff; }
+.shopify-section-group-header-group { position: sticky; top: 0; z-index: 40; background: transparent; }
 .ks-shell { position: relative; z-index: 50; background: #fff; color: #111; }
 .ks-shell.is-sticky { position: relative; top: auto; }
 .ks-shell.is-transparent { background: transparent; }

@@ -10,15 +10,18 @@
     --ann-size-m: {{ section.settings.font_size_mobile }}px;
     --ann-weight: {{ section.settings.font_weight }};
     --ann-spacing: {{ section.settings.letter_spacing | divided_by: 100.0 }}em;
+    --ann-align: {{ section.settings.text_align | default: 'center' }};
+    --ann-transform: {{ section.settings.text_transform | default: 'uppercase' }};
     --ann-arrow: {{ section.settings.arrow_color }};
     --ann-arrow-size: {{ section.settings.arrow_size }}px;
+    --ann-stroke: {{ section.settings.arrow_stroke | default: 2 }};
     --ann-height: {{ section.settings.bar_height }}px;
     --ann-speed: {{ section.settings.transition_speed }}ms;
-    --ann-arrow-offset: {% if section.settings.arrow_position == 'inset' %}12px{% else %}0px{% endif %};
+    --ann-arrow-offset: calc({{ section.settings.arrow_offset | default: 0 }}px + {% if section.settings.arrow_position == 'inset' %}12px{% else %}0px{% endif %});
   "
 >
   {%- if section.blocks.size > 1 -%}
-    <button class="pro-ann-arrow pro-ann-arrow--prev" type="button" data-ann-prev aria-label="Previous announcement"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="15 4 7 12 15 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="pro-ann-arrow pro-ann-arrow--prev" type="button" data-ann-prev aria-label="Previous announcement"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="15 4 7 12 15 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   {%- endif -%}
   <div class="pro-ann-viewport" data-ann-viewport>
     <div class="pro-ann-track" data-ann-track>
@@ -32,7 +35,7 @@
     </div>
   </div>
   {%- if section.blocks.size > 1 -%}
-    <button class="pro-ann-arrow pro-ann-arrow--next" type="button" data-ann-next aria-label="Next announcement"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="9 4 17 12 9 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="pro-ann-arrow pro-ann-arrow--next" type="button" data-ann-next aria-label="Next announcement"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="9 4 17 12 9 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   {%- endif -%}
 </div>
 
@@ -43,17 +46,26 @@
     root.dataset.bound = 'true';
     var track = root.querySelector('[data-ann-track]');
     var viewport = root.querySelector('[data-ann-viewport]');
-    var slides = track ? track.children : [];
+    var slides = track ? Array.prototype.slice.call(track.children) : [];
     var count = slides.length;
-    if (!track || count < 2) return;
+    if (!track || !viewport || count < 2) return;
     var index = 0;
     var timer = null;
     var autoplay = {{ section.settings.autoplay | json }};
-    var interval = {{ section.settings.interval | times: 1000 }};
+    var interval = {{ section.settings.interval | default: 5 | times: 1000 }};
+    function slideWidth() {
+      return viewport.getBoundingClientRect().width || root.clientWidth;
+    }
     function show(next) {
-      index = (next + count) % count;
-      var shift = document.documentElement.getAttribute('dir') === 'rtl' ? index * 100 : index * -100;
-      track.style.transform = 'translate3d(' + shift + '%, 0, 0)';
+      var width = slideWidth();
+      if (!width) return;
+      index = ((next % count) + count) % count;
+      slides.forEach(function (slide) {
+        slide.style.flex = '0 0 ' + width + 'px';
+        slide.style.width = width + 'px';
+      });
+      var direction = document.documentElement.getAttribute('dir') === 'rtl' ? 1 : -1;
+      track.style.transform = 'translate3d(' + (direction * index * width) + 'px, 0, 0)';
     }
     function stop() {
       if (timer) window.clearInterval(timer);
@@ -64,40 +76,57 @@
       stop();
       timer = window.setInterval(function () { show(index + 1); }, interval);
     }
-    var prev = root.querySelector('[data-ann-prev]');
-    var next = root.querySelector('[data-ann-next]');
-    if (prev) prev.addEventListener('click', function () { show(index - 1); start(); });
-    if (next) next.addEventListener('click', function () { show(index + 1); start(); });
+    root.addEventListener('click', function (event) {
+      var button = event.target.closest('[data-ann-prev], [data-ann-next]');
+      if (!button || !root.contains(button)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      show(button.hasAttribute('data-ann-prev') ? index - 1 : index + 1);
+      start();
+    });
     root.addEventListener('mouseenter', stop);
     root.addEventListener('mouseleave', start);
     var startX = 0;
-    viewport.addEventListener('touchstart', function (event) {
+    root.addEventListener('touchstart', function (event) {
       startX = event.changedTouches[0].clientX;
       stop();
     }, { passive: true });
-    viewport.addEventListener('touchend', function (event) {
+    root.addEventListener('touchend', function (event) {
       var delta = event.changedTouches[0].clientX - startX;
       if (Math.abs(delta) > 40) show(delta < 0 ? index + 1 : index - 1);
       start();
     }, { passive: true });
     show(0);
     start();
+    window.addEventListener('resize', function () { show(index); });
   })();
 </script>
 
 <style>
-  #shopify-section-{{ section.id }} { width: 100%; }
+  #shopify-section-{{ section.id }} {
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: {{ section.settings.colorBackground }} !important;
+    box-shadow: none !important;
+    position: relative;
+    z-index: 6;
+  }
   #AnnBar-{{ section.id }} {
     position: relative;
     display: flex;
     align-items: center;
     min-height: var(--ann-height);
     background: var(--ann-bg);
+    border: 0;
+    box-shadow: 0 2px 0 var(--ann-bg);
     overflow: hidden;
   }
   #AnnBar-{{ section.id }} .pro-ann-viewport {
     width: 100%;
     overflow: hidden;
+    pointer-events: none;
   }
   #AnnBar-{{ section.id }} .pro-ann-track {
     display: flex;
@@ -116,21 +145,23 @@
     font-weight: var(--ann-weight);
     letter-spacing: var(--ann-spacing);
     line-height: var(--ann-height);
-    text-align: center;
-    text-transform: uppercase;
+    text-align: var(--ann-align);
+    text-transform: var(--ann-transform);
     text-decoration: none;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     box-sizing: border-box;
+    pointer-events: auto;
   }
   #AnnBar-{{ section.id }} .pro-ann-arrow {
     position: absolute;
     top: 0;
     bottom: 0;
-    z-index: 2;
+    z-index: 5;
     display: grid;
     place-items: center;
+    pointer-events: auto;
     width: calc(var(--ann-arrow-size) + 28px);
     margin: 0;
     padding: 0;
@@ -143,6 +174,11 @@
     display: block;
     width: var(--ann-arrow-size);
     height: var(--ann-arrow-size);
+    stroke-width: var(--ann-stroke);
+  }
+  #AnnBar-{{ section.id }} .pro-ann-arrow polyline {
+    stroke-width: var(--ann-stroke);
+    pointer-events: none;
   }
   #AnnBar-{{ section.id }} .pro-ann-arrow--prev { left: var(--ann-arrow-offset); }
   #AnnBar-{{ section.id }} .pro-ann-arrow--next { right: var(--ann-arrow-offset); }
@@ -172,9 +208,11 @@
     { "type": "checkbox", "id": "autoplay", "label": "Autoplay", "default": true },
     { "type": "range", "id": "interval", "min": 2, "max": 12, "step": 1, "unit": "s", "label": "Autoplay interval", "default": 5 },
     { "type": "range", "id": "transition_speed", "min": 0, "max": 1000, "step": 50, "unit": "ms", "label": "Slide transition speed", "default": 400 },
+    { "type": "header", "content": "Bar" },
     { "type": "color", "id": "colorBackground", "label": "Background color", "default": "#000000" },
+    { "type": "range", "id": "bar_height", "min": 28, "max": 64, "step": 1, "unit": "px", "label": "Bar height", "default": 36 },
+    { "type": "header", "content": "Text" },
     { "type": "color", "id": "colorText", "label": "Text color", "default": "#ffffff" },
-    { "type": "color", "id": "arrow_color", "label": "Arrow color", "default": "#ffffff" },
     { "type": "select", "id": "font_family", "label": "Font family", "default": "Helvetica, Arial, sans-serif", "options": [
       { "value": "Helvetica, Arial, sans-serif", "label": "Helvetica" },
       { "value": "HelveticaLTPro-Roman, Helvetica, Arial, sans-serif", "label": "Helvetica LT Pro" },
@@ -190,12 +228,24 @@
       { "value": "700", "label": "Bold" }
     ]},
     { "type": "range", "id": "letter_spacing", "min": 0, "max": 30, "step": 1, "label": "Letter spacing", "info": "12 equals 0.12em.", "default": 6 },
+    { "type": "select", "id": "text_align", "label": "Text alignment", "default": "center", "options": [
+      { "value": "left", "label": "Left" },
+      { "value": "center", "label": "Center" },
+      { "value": "right", "label": "Right" }
+    ]},
+    { "type": "select", "id": "text_transform", "label": "Text style", "default": "uppercase", "options": [
+      { "value": "uppercase", "label": "Uppercase" },
+      { "value": "none", "label": "As written" }
+    ]},
+    { "type": "header", "content": "Arrows" },
+    { "type": "color", "id": "arrow_color", "label": "Arrow color", "default": "#ffffff" },
     { "type": "range", "id": "arrow_size", "min": 12, "max": 40, "step": 1, "unit": "px", "label": "Arrow size", "default": 26 },
+    { "type": "range", "id": "arrow_stroke", "min": 1, "max": 4, "step": 1, "label": "Arrow thickness", "default": 2 },
+    { "type": "range", "id": "arrow_offset", "min": 0, "max": 80, "step": 2, "unit": "px", "label": "Arrow distance from edge", "default": 0 },
     { "type": "select", "id": "arrow_position", "label": "Arrow position", "default": "edges", "options": [
       { "value": "edges", "label": "Screen edges" },
       { "value": "inset", "label": "Inset" }
     ]},
-    { "type": "range", "id": "bar_height", "min": 28, "max": 64, "step": 1, "unit": "px", "label": "Bar height", "default": 36 },
     { "type": "checkbox", "id": "arrows_desktop", "label": "Show arrows on desktop", "default": true },
     { "type": "checkbox", "id": "arrows_mobile", "label": "Show arrows on mobile", "default": true }
   ],

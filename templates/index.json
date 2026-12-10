@@ -515,7 +515,7 @@
     },
     "custom_slider": {
       "type": "custom-slider",
-      "name": "Custom slider",
+      "name": "Custom product carousel",
       "settings": {
         "show_desktop": true,
         "show_mobile": true,

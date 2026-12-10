@@ -98,13 +98,13 @@
     }
   {%- endif -%}
 
-  #MainContent #CustomCarousel-{{ section.id }} {
+  #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} {
     background: var(--ks-seen-bg);
     padding: var(--ks-seen-pad-y) var(--ks-seen-pad-x);
     box-sizing: border-box;
   }
 
-  #MainContent #CustomCarousel-{{ section.id }} .ks-seen__heading {
+  #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__heading {
     margin: 0 auto 28px;
     max-width: var(--ks-seen-max);
     color: var(--ks-seen-heading) !important;
@@ -118,13 +118,13 @@
     text-transform: none;
   }
 
-  #MainContent #CustomCarousel-{{ section.id }} .ks-seen__stage {
+  #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__stage {
     position: relative;
     max-width: var(--ks-seen-max);
     margin: 0 auto;
   }
 
-  #MainContent #CustomCarousel-{{ section.id }} .ks-seen__track {
+  #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__track {
     display: flex;
     gap: var(--ks-seen-gap);
     overflow-x: auto;
@@ -134,9 +134,9 @@
     -ms-overflow-style: none;
   }
 
-  #MainContent #CustomCarousel-{{ section.id }} .ks-seen__track::-webkit-scrollbar { display: none; }
+  #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__track::-webkit-scrollbar { display: none; }
 
-  #MainContent #CustomCarousel-{{ section.id }} .ks-seen__card {
+  #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__card {
     flex: 0 0 calc((100% - (var(--ks-seen-cols) - 1) * var(--ks-seen-gap)) / var(--ks-seen-cols));
     min-width: 0;
     scroll-snap-align: start;
@@ -146,7 +146,7 @@
     text-align: center;
   }
 
-  #MainContent #CustomCarousel-{{ section.id }} .ks-seen__media {
+  #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__media {
     display: block;
     width: 100%;
     aspect-ratio: 1 / 1;
@@ -159,7 +159,7 @@
     color: transparent;
   }
 
-  #MainContent #CustomCarousel-{{ section.id }} .ks-seen__title {
+  #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__title {
     margin: 12px 0 0;
     width: 100%;
     max-width: 100%;
@@ -174,7 +174,7 @@
     text-overflow: ellipsis;
   }
 
-  #MainContent #CustomCarousel-{{ section.id }} .ks-seen__title a {
+  #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__title a {
     display: block;
     overflow: hidden;
     color: inherit !important;
@@ -183,7 +183,7 @@
     text-overflow: ellipsis;
   }
 
-  #MainContent #CustomCarousel-{{ section.id }} .ks-seen__price {
+  #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__price {
     margin: 2px 0 0;
     color: var(--ks-seen-price) !important;
     font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif !important;
@@ -192,20 +192,20 @@
     line-height: var(--ks-seen-price-lh);
   }
 
-  #MainContent #CustomCarousel-{{ section.id }} .ks-seen__sale,
-  #MainContent #CustomCarousel-{{ section.id }} .ks-seen__pct {
+  #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__sale,
+  #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__pct {
     color: var(--ks-seen-sale) !important;
   }
 
-  #MainContent #CustomCarousel-{{ section.id }} .ks-seen__compare {
+  #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__compare {
     color: var(--ks-seen-compare) !important;
     text-decoration: line-through;
     margin-left: 4px;
   }
 
-  #MainContent #CustomCarousel-{{ section.id }} .ks-seen__pct { margin-left: 4px; }
+  #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__pct { margin-left: 4px; }
 
-  #MainContent #CustomCarousel-{{ section.id }} .ks-seen__atc {
+  #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__atc {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -226,12 +226,12 @@
     box-shadow: none;
   }
 
-  #MainContent #CustomCarousel-{{ section.id }} .ks-seen__atc:disabled {
+  #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__atc:disabled {
     opacity: 0.45;
     cursor: default;
   }
 
-  #MainContent #CustomCarousel-{{ section.id }} .ks-seen__nav {
+  #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__nav {
     position: absolute;
     z-index: 2;
     top: 0;
@@ -248,41 +248,41 @@
     transform: translateY(-50%);
   }
 
-  #MainContent #CustomCarousel-{{ section.id }} .ks-seen__nav--prev { left: -42px; }
-  #MainContent #CustomCarousel-{{ section.id }} .ks-seen__nav--next { right: -42px; }
+  #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__nav--prev { left: -42px; }
+  #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__nav--next { right: -42px; }
 
-  #MainContent #CustomCarousel-{{ section.id }} .ks-seen__nav[hidden] { display: none; }
+  #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__nav[hidden] { display: none; }
 
   @media screen and (max-width: 749px) {
-    #MainContent #CustomCarousel-{{ section.id }} {
+    #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} {
       padding: var(--ks-seen-pad-y-m) var(--ks-seen-pad-x-m);
     }
-    #MainContent #CustomCarousel-{{ section.id }} .ks-seen__heading {
+    #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__heading {
       margin-bottom: 18px;
       font-size: var(--ks-seen-heading-size-m);
       line-height: var(--ks-seen-heading-lh-m);
     }
-    #MainContent #CustomCarousel-{{ section.id }} .ks-seen__track { gap: var(--ks-seen-gap-m); }
-    #MainContent #CustomCarousel-{{ section.id }} .ks-seen__card {
+    #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__track { gap: var(--ks-seen-gap-m); }
+    #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__card {
       flex-basis: calc((100% - (var(--ks-seen-cols-m) - 1) * var(--ks-seen-gap-m)) / var(--ks-seen-cols-m));
     }
-    #MainContent #CustomCarousel-{{ section.id }} .ks-seen__title {
+    #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__title {
       margin-top: 8px;
       font-size: var(--ks-seen-title-size-m);
       line-height: var(--ks-seen-title-lh-m);
     }
-    #MainContent #CustomCarousel-{{ section.id }} .ks-seen__price {
+    #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__price {
       font-size: var(--ks-seen-price-size-m);
       line-height: var(--ks-seen-price-lh-m);
     }
-    #MainContent #CustomCarousel-{{ section.id }} .ks-seen__atc {
+    #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__atc {
       margin-top: 8px;
       min-height: 30px;
       padding: 5px 12px;
       font-size: var(--ks-seen-btn-size-m);
       line-height: var(--ks-seen-btn-lh-m);
     }
-    #MainContent #CustomCarousel-{{ section.id }} .ks-seen__nav { display: none !important; }
+    #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__nav { display: none !important; }
   }
 {% endstyle %}
 
@@ -362,7 +362,7 @@
 
 {% schema %}
 {
-  "name": "Custom slider",
+  "name": "Custom product carousel",
   "tag": "section",
   "class": "custom-slider-section",
   "settings": [
@@ -419,7 +419,7 @@
   ],
   "presets": [
     {
-      "name": "Custom slider",
+      "name": "Custom product carousel",
       "category": "Products"
     }
   ]

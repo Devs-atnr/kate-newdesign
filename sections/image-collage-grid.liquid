@@ -13,6 +13,14 @@
     --mobile-columns: {{ mobile_columns }};
     --desktop-gap: {{ section.settings.gap }}px;
     --mobile-gap: {{ section.settings.gap_mobile }}px;
+    --collage-heading-size: {{ section.settings.heading_size | default: 44 }}px;
+    --collage-heading-size-m: {{ section.settings.heading_size_mobile | default: 28 }}px;
+    --collage-heading-weight: {{ section.settings.heading_weight | default: 400 }};
+    --collage-btn-size: {{ section.settings.button_size | default: 12 }}px;
+    --collage-btn-size-m: {{ section.settings.button_size_mobile | default: 11 }}px;
+    --collage-btn-weight: {{ section.settings.button_weight | default: 400 }};
+    --collage-btn-weight-m: {{ section.settings.button_weight_mobile | default: 400 }};
+    --collage-caption: {{ section.settings.caption_color | default: '#ffffff' }};
 
     width: 100%;
     padding-top: {{ section.settings.padding_top }}px;
@@ -65,7 +73,50 @@
     {% if section.settings.desktop_ratio != 'adapt' %}
       aspect-ratio: {{ section.settings.desktop_ratio }};
       object-fit: cover;
+    {% else %}
+      aspect-ratio: auto;
+      object-fit: contain;
     {% endif %}
+  }
+
+  #CollageGrid-{{ section.id }} .collage-grid__caption {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 9%;
+    z-index: 2;
+    text-align: center;
+    color: var(--collage-caption, #ffffff);
+    pointer-events: none;
+  }
+
+  #CollageGrid-{{ section.id }} .collage-grid__heading {
+    margin: 0 0 12px;
+    font-family: GaramondMTPro, GaramondMTProRegular, "Times New Roman", Times, serif;
+    font-size: var(--collage-heading-size, 44px);
+    font-weight: var(--collage-heading-weight, 400);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  #CollageGrid-{{ section.id }} .collage-grid__button {
+    display: inline-block;
+    pointer-events: auto;
+    font-family: HelveticaLTPro-Roman, HelveticaLTW05-Roman, Helvetica, Arial, sans-serif;
+    font-size: var(--collage-btn-size, 12px);
+    font-weight: var(--collage-btn-weight, 400);
+    letter-spacing: 0.16em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
+    color: inherit;
+  }
+
+  #CollageGrid-{{ section.id }} .collage-grid__button--mobile {
+    display: none;
   }
 
   #CollageGrid-{{ section.id }} .collage-grid__mobile {
@@ -129,6 +180,27 @@
       object-fit: contain;
     }
 
+    #CollageGrid-{{ section.id }} .collage-grid__caption {
+      left: 16px;
+      right: 16px;
+      bottom: 8%;
+    }
+
+    #CollageGrid-{{ section.id }} .collage-grid__heading {
+      margin-bottom: 8px;
+      font-size: var(--collage-heading-size-m, 28px);
+    }
+
+    #CollageGrid-{{ section.id }} .collage-grid__button--desktop {
+      display: none;
+    }
+
+    #CollageGrid-{{ section.id }} .collage-grid__button--mobile {
+      display: inline-block;
+      font-size: var(--collage-btn-size-m, 11px);
+      font-weight: var(--collage-btn-weight-m, 400);
+    }
+
     {% if section.settings.reverse_mobile %}
       #CollageGrid-{{ section.id }} .collage-grid__item {
         order: calc(-1 * var(--item-index));
@@ -174,8 +246,13 @@
           assign desktop_link = block.settings.link
           assign mobile_link = block.settings.link_mobi | default: desktop_link
 
-          assign image_alt = desktop_image.alt | default: 'Collage image'
+          assign image_alt = desktop_image.alt | default: block.settings.heading | default: 'Collage image'
           assign mobile_alt = mobile_image.alt | default: image_alt
+          assign caption_heading = block.settings.heading
+          assign button_desktop = block.settings.button_label
+          assign button_mobile = block.settings.button_label_mobile | default: button_desktop
+          assign button_link_desktop = block.settings.button_link | default: desktop_link
+          assign button_link_mobile = block.settings.button_link_mobile | default: mobile_link | default: button_link_desktop
 
           assign loading_type = 'lazy'
           assign fetch_priority = 'auto'
@@ -347,6 +424,28 @@
 
           {%- endif -%}
 
+          {%- if caption_heading != blank or button_desktop != blank or button_mobile != blank -%}
+            <div class="collage-grid__caption">
+              {%- if caption_heading != blank -%}
+                <p class="collage-grid__heading">{{ caption_heading }}</p>
+              {%- endif -%}
+              {%- if button_desktop != blank -%}
+                {%- if button_link_desktop != blank -%}
+                  <a class="collage-grid__button collage-grid__button--desktop" href="{{ button_link_desktop }}">{{ button_desktop }}</a>
+                {%- else -%}
+                  <span class="collage-grid__button collage-grid__button--desktop">{{ button_desktop }}</span>
+                {%- endif -%}
+              {%- endif -%}
+              {%- if button_mobile != blank -%}
+                {%- if button_link_mobile != blank -%}
+                  <a class="collage-grid__button collage-grid__button--mobile" href="{{ button_link_mobile }}">{{ button_mobile }}</a>
+                {%- else -%}
+                  <span class="collage-grid__button collage-grid__button--mobile">{{ button_mobile }}</span>
+                {%- endif -%}
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
         </div>
 
       {%- endfor -%}
@@ -457,7 +556,7 @@
           "label": "Wide"
         }
       ],
-      "default": "1 / 1"
+      "default": "adapt"
     },
     {
       "type": "range",
@@ -572,6 +671,103 @@
     },
     {
       "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 20,
+      "max": 72,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading size desktop",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 16,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading size mobile",
+      "default": 28
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading font weight",
+      "default": "400",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "caption_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Desktop button"
+    },
+    {
+      "type": "range",
+      "id": "button_size",
+      "min": 9,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Button size",
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "button_weight",
+      "label": "Button font weight",
+      "default": "400",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Mobile button"
+    },
+    {
+      "type": "range",
+      "id": "button_size_mobile",
+      "min": 9,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Button size",
+      "default": 11
+    },
+    {
+      "type": "select",
+      "id": "button_weight_mobile",
+      "label": "Button font weight",
+      "default": "400",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" }
+      ]
+    },
+    {
+      "type": "header",
       "content": "Advanced Settings"
     },
     {
@@ -614,6 +810,38 @@
           "id": "link_mobi",
           "label": "Mobile image link",
           "info": "Uses the desktop link if left empty."
+        },
+        {
+          "type": "header",
+          "content": "Caption"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Desktop button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Desktop button link",
+          "info": "Uses the desktop image link if left empty."
+        },
+        {
+          "type": "text",
+          "id": "button_label_mobile",
+          "label": "Mobile button label",
+          "info": "Uses the desktop button label if left empty."
+        },
+        {
+          "type": "url",
+          "id": "button_link_mobile",
+          "label": "Mobile button link",
+          "info": "Uses the mobile image link, then the desktop button link, if left empty."
         }
       ]
     }

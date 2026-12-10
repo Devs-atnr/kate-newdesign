@@ -513,14 +513,14 @@
         "pad_bottom_m": 16
       }
     },
-    "ks_seen_these": {
-      "type": "ks-seen-these",
+    "custom_carousel": {
+      "type": "custom-carousel",
       "name": "Custom carousel",
       "settings": {
         "show_desktop": true,
         "show_mobile": true,
         "heading": "Have You Seen These...",
-        "collection": "fp_tech",
+        "collection": "sale-clothing-1",
         "products_to_show": 8,
         "button_label": "Add to Bag",
         "columns_desktop": 4,
@@ -564,12 +564,12 @@
   "order": [
     "ks_sale_hero",
     "ks_joy_sale_Q9N36j",
+    "custom_carousel",
     "summer_sale_banner_QrxFYW",
     "image_collage_grid_GFEMHY",
     "ks_shop_category_xWCGtT",
     "rich_text_JBdP7K",
     "ks_feature_benefits_bar",
-    "newsletter",
-    "ks_seen_these"
+    "newsletter"
   ]
 }

@@ -293,89 +293,10 @@
         "gap_mobile": 0,
         "padding_top": 0,
         "padding_bottom": 0,
-        "padding_x": 16,
+        "padding_x": 0,
         "padding_top_mobile": 0,
         "padding_bottom_mobile": 0,
         "padding_x_mobile": 12
-      }
-    },
-    "rich_text_JBdP7K": {
-      "type": "rich-text",
-      "blocks": {
-        "heading_nqwfVK": {
-          "type": "heading",
-          "settings": {
-            "heading": "Explore every version of you.",
-            "heading_size": "h1"
-          }
-        },
-        "button_UaeTaG": {
-          "type": "button",
-          "settings": {
-            "button_label": "Shop Bags",
-            "button_link": "/collections/women-fp-shoulder-bags",
-            "button_style_secondary": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false,
-            "button_width": "200px",
-            "button_width_mobile": "200px",
-            "button_padding": "12px 24px 8px 24px",
-            "button_padding_mobile": "12px 24px 8px 24px",
-            "button_radius": "",
-            "button_radius_mobile": "",
-            "button_font_size": "",
-            "button_font_size_mobile": "",
-            "button_color": "",
-            "button_bg": "",
-            "button_bg_hover": "",
-            "button_color_hover": ""
-          }
-        }
-      },
-      "block_order": [
-        "heading_nqwfVK",
-        "button_UaeTaG"
-      ],
-      "disabled": true,
-      "custom_css": [],
-      "name": "t:sections.rich-text.presets.name",
-      "settings": {
-        "custom_class": "",
-        "desktop_content_position": "center",
-        "content_alignment": "center",
-        "color_scheme": "color-scheme-1",
-        "full_width": true,
-        "padding_top": 40,
-        "padding_bottom": 52,
-        "text_color": ""
-      }
-    },
-    "newsletter": {
-      "type": "ks-newsletter",
-      "settings": {
-        "show_desktop": true,
-        "show_mobile": true,
-        "heading": "Enjoy 15% off your first order",
-        "text": "<p>Sign up for first looks, new color, and stories from the house.</p>",
-        "placeholder": "Enter Email",
-        "button_label": "Sign up",
-        "success": "Thanks for signing up.",
-        "note": "You are signing up to receive email. You can withdraw your consent at any time.",
-        "bg_color": "#ffffff",
-        "heading_size": 32,
-        "heading_size_m": 26,
-        "heading_align": "center",
-        "heading_color": "#1a1a1a",
-        "text_align": "center",
-        "text_color": "#444444",
-        "btn_bg": "#111111",
-        "btn_color": "#ffffff",
-        "btn_radius": 0,
-        "pad_top": 48,
-        "pad_bottom": 24,
-        "pad_top_m": 32,
-        "pad_bottom_m": 16
       }
     },
     "ks_feature_benefits": {
@@ -493,6 +414,85 @@
         "padding_x_mobile": 20,
         "divider_width": 1,
         "divider_inset": 38
+      }
+    },
+    "rich_text_JBdP7K": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_nqwfVK": {
+          "type": "heading",
+          "settings": {
+            "heading": "Explore every version of you.",
+            "heading_size": "h1"
+          }
+        },
+        "button_UaeTaG": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop Bags",
+            "button_link": "/collections/women-fp-shoulder-bags",
+            "button_style_secondary": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false,
+            "button_width": "200px",
+            "button_width_mobile": "200px",
+            "button_padding": "12px 24px 8px 24px",
+            "button_padding_mobile": "12px 24px 8px 24px",
+            "button_radius": "",
+            "button_radius_mobile": "",
+            "button_font_size": "",
+            "button_font_size_mobile": "",
+            "button_color": "",
+            "button_bg": "",
+            "button_bg_hover": "",
+            "button_color_hover": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_nqwfVK",
+        "button_UaeTaG"
+      ],
+      "disabled": true,
+      "custom_css": [],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "custom_class": "",
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "color-scheme-1",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52,
+        "text_color": ""
+      }
+    },
+    "newsletter": {
+      "type": "ks-newsletter",
+      "settings": {
+        "show_desktop": true,
+        "show_mobile": true,
+        "heading": "Enjoy 15% off your first order",
+        "text": "<p>Sign up for first looks, new color, and stories from the house.</p>",
+        "placeholder": "Enter Email",
+        "button_label": "Sign up",
+        "success": "Thanks for signing up.",
+        "note": "You are signing up to receive email. You can withdraw your consent at any time.",
+        "bg_color": "#ffffff",
+        "heading_size": 32,
+        "heading_size_m": 26,
+        "heading_align": "center",
+        "heading_color": "#1a1a1a",
+        "text_align": "center",
+        "text_color": "#444444",
+        "btn_bg": "#111111",
+        "btn_color": "#ffffff",
+        "btn_radius": 0,
+        "pad_top": 48,
+        "pad_bottom": 24,
+        "pad_top_m": 32,
+        "pad_bottom_m": 16
       }
     }
   },

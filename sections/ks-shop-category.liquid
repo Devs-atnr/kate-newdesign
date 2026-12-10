@@ -1,0 +1,386 @@
+{%- liquid
+  assign feature_image = section.settings.image
+  assign feature_mobile = section.settings.image_mobile | default: feature_image
+  assign feature_label = section.settings.label
+  assign feature_label_mobile = section.settings.label_mobile | default: feature_label
+  assign feature_link = section.settings.link
+  assign feature_link_mobile = section.settings.link_mobile | default: feature_link
+-%}
+
+{%- style -%}
+  #KsCat-{{ section.id }} {
+    --ks-cat-gap: {{ section.settings.gap }}px;
+    --ks-cat-gap-m: {{ section.settings.gap_mobile }}px;
+    --ks-cat-feature-size: {{ section.settings.feature_size }}px;
+    --ks-cat-feature-size-m: {{ section.settings.feature_size_mobile }}px;
+    --ks-cat-feature-weight: {{ section.settings.feature_weight }};
+    --ks-cat-feature-weight-m: {{ section.settings.feature_weight_mobile }};
+    --ks-cat-feature-color: {{ section.settings.feature_color }};
+    --ks-cat-feature-color-m: {{ section.settings.feature_color_mobile }};
+    --ks-cat-tile-size: {{ section.settings.tile_size }}px;
+    --ks-cat-tile-size-m: {{ section.settings.tile_size_mobile }}px;
+    --ks-cat-tile-weight: {{ section.settings.tile_weight }};
+    --ks-cat-tile-weight-m: {{ section.settings.tile_weight_mobile }};
+    --ks-cat-tile-color: {{ section.settings.tile_color }};
+    --ks-cat-tile-bg: {{ section.settings.tile_background }};
+    background: {{ section.settings.background }};
+    padding: {{ section.settings.padding_top }}px {{ section.settings.padding_x }}px {{ section.settings.padding_bottom }}px;
+    box-sizing: border-box;
+  }
+
+  #KsCat-{{ section.id }} .ks-cat__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--ks-cat-gap);
+    align-items: stretch;
+  }
+
+  #KsCat-{{ section.id }} .ks-cat__feature {
+    position: relative;
+    min-width: 0;
+    min-height: 100%;
+    background: var(--ks-cat-tile-bg);
+  }
+
+  #KsCat-{{ section.id }} .ks-cat__feature-media {
+    display: block;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #KsCat-{{ section.id }} .ks-cat__feature-media img,
+  #KsCat-{{ section.id }} .ks-cat__placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #KsCat-{{ section.id }} .ks-cat__placeholder {
+    background: #ececec;
+  }
+
+  #KsCat-{{ section.id }} .ks-cat__label {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
+  }
+
+  #KsCat-{{ section.id }} .ks-cat__feature-label {
+    font-size: var(--ks-cat-feature-size);
+    font-weight: var(--ks-cat-feature-weight);
+    color: var(--ks-cat-feature-color);
+    text-decoration: underline;
+  }
+
+  #KsCat-{{ section.id }} .ks-cat__feature-label--desktop {
+    position: absolute;
+    left: 22px;
+    bottom: 20px;
+    z-index: 2;
+  }
+
+  #KsCat-{{ section.id }} .ks-cat__feature-label--mobile {
+    display: none;
+  }
+
+  #KsCat-{{ section.id }} .ks-cat__tiles {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--ks-cat-gap);
+    min-width: 0;
+  }
+
+  #KsCat-{{ section.id }} .ks-cat__tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    background: var(--ks-cat-tile-bg);
+    color: var(--ks-cat-tile-color);
+    text-align: center;
+    text-decoration: none;
+  }
+
+  #KsCat-{{ section.id }} .ks-cat__tile-media {
+    display: block;
+    width: 100%;
+  }
+
+  #KsCat-{{ section.id }} .ks-cat__tile-media img,
+  #KsCat-{{ section.id }} .ks-cat__tile .ks-cat__placeholder {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    aspect-ratio: auto;
+  }
+
+  #KsCat-{{ section.id }} .ks-cat__tile .ks-cat__placeholder {
+    aspect-ratio: 1 / 1;
+    height: auto;
+  }
+
+  #KsCat-{{ section.id }} .ks-cat__tile-label {
+    display: inline-block;
+    margin: 4px 12px 18px;
+    font-size: var(--ks-cat-tile-size);
+    font-weight: var(--ks-cat-tile-weight);
+    color: var(--ks-cat-tile-color);
+  }
+
+  #KsCat-{{ section.id }} .ks-cat__tile-label--mobile {
+    display: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    #KsCat-{{ section.id }} {
+      padding: {{ section.settings.padding_top_mobile }}px {{ section.settings.padding_x_mobile }}px {{ section.settings.padding_bottom_mobile }}px;
+    }
+
+    #KsCat-{{ section.id }} .ks-cat__layout {
+      grid-template-columns: 1fr;
+      gap: var(--ks-cat-gap-m);
+    }
+
+    #KsCat-{{ section.id }} .ks-cat__feature-media {
+      height: auto;
+    }
+
+    #KsCat-{{ section.id }} .ks-cat__feature-media img,
+    #KsCat-{{ section.id }} .ks-cat__placeholder {
+      height: auto;
+      object-fit: contain;
+    }
+
+    #KsCat-{{ section.id }} .ks-cat__feature-label--desktop {
+      display: none;
+    }
+
+    #KsCat-{{ section.id }} .ks-cat__feature-label--mobile {
+      display: block;
+      position: static;
+      margin: 16px 16px 8px;
+      text-align: center;
+      font-size: var(--ks-cat-feature-size-m);
+      font-weight: var(--ks-cat-feature-weight-m);
+      color: var(--ks-cat-feature-color-m);
+    }
+
+    #KsCat-{{ section.id }} .ks-cat__tiles {
+      gap: var(--ks-cat-gap-m);
+    }
+
+    #KsCat-{{ section.id }} .ks-cat__tile-label--desktop {
+      display: none;
+    }
+
+    #KsCat-{{ section.id }} .ks-cat__tile-label--mobile {
+      display: inline-block;
+      margin-bottom: 16px;
+      font-size: var(--ks-cat-tile-size-m);
+      font-weight: var(--ks-cat-tile-weight-m);
+    }
+  }
+{%- endstyle -%}
+
+<section id="KsCat-{{ section.id }}" class="ks-cat" {{ section.shopify_attributes }}>
+  <div class="ks-cat__layout">
+    <div class="ks-cat__feature">
+      {%- if feature_link != blank -%}
+        <a class="ks-cat__feature-media" href="{{ feature_link }}">
+      {%- else -%}
+        <div class="ks-cat__feature-media">
+      {%- endif -%}
+        {%- if feature_image != blank or feature_mobile != blank -%}
+          <picture>
+            {%- if feature_mobile != blank -%}
+              <source
+                media="(max-width: 749px)"
+                srcset="{{ feature_mobile | image_url: width: 800 }} 800w, {{ feature_mobile | image_url: width: 1200 }} 1200w"
+                sizes="100vw"
+              >
+            {%- endif -%}
+            {%- if feature_image != blank -%}
+              {{ feature_image | image_url: width: 1600 | image_tag: class: 'ks-cat__img', widths: '600, 900, 1200, 1600', sizes: '(min-width: 750px) 50vw, 100vw', loading: 'lazy', alt: feature_label }}
+            {%- else -%}
+              {{ feature_mobile | image_url: width: 1200 | image_tag: class: 'ks-cat__img', widths: '600, 900, 1200', sizes: '100vw', loading: 'lazy', alt: feature_label_mobile }}
+            {%- endif -%}
+          </picture>
+        {%- else -%}
+          {{ 'collection-apparel-1' | placeholder_svg_tag: 'ks-cat__placeholder' }}
+        {%- endif -%}
+      {%- if feature_link != blank -%}
+        </a>
+      {%- else -%}
+        </div>
+      {%- endif -%}
+
+      {%- if feature_label != blank -%}
+        {%- if feature_link != blank -%}
+          <a class="ks-cat__label ks-cat__feature-label ks-cat__feature-label--desktop" href="{{ feature_link }}">{{ feature_label }}</a>
+        {%- else -%}
+          <span class="ks-cat__label ks-cat__feature-label ks-cat__feature-label--desktop">{{ feature_label }}</span>
+        {%- endif -%}
+      {%- endif -%}
+      {%- if feature_label_mobile != blank -%}
+        {%- if feature_link_mobile != blank -%}
+          <a class="ks-cat__label ks-cat__feature-label ks-cat__feature-label--mobile" href="{{ feature_link_mobile }}">{{ feature_label_mobile }}</a>
+        {%- else -%}
+          <span class="ks-cat__label ks-cat__feature-label ks-cat__feature-label--mobile">{{ feature_label_mobile }}</span>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+
+    <div class="ks-cat__tiles">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign tile_image = block.settings.image
+          assign tile_mobile = block.settings.image_mobile | default: tile_image
+          assign tile_label = block.settings.label
+          assign tile_label_mobile = block.settings.label_mobile | default: tile_label
+          assign tile_link = block.settings.link
+          assign tile_link_mobile = block.settings.link_mobile | default: tile_link
+        -%}
+        {%- if tile_link != blank -%}
+          <a class="ks-cat__tile" href="{{ tile_link }}" {{ block.shopify_attributes }}>
+        {%- else -%}
+          <div class="ks-cat__tile" {{ block.shopify_attributes }}>
+        {%- endif -%}
+          <span class="ks-cat__tile-media">
+            {%- if tile_image != blank or tile_mobile != blank -%}
+              <picture>
+                {%- if tile_mobile != blank -%}
+                  <source
+                    media="(max-width: 749px)"
+                    srcset="{{ tile_mobile | image_url: width: 600 }} 600w, {{ tile_mobile | image_url: width: 900 }} 900w"
+                    sizes="50vw"
+                  >
+                {%- endif -%}
+                {%- if tile_image != blank -%}
+                  {{ tile_image | image_url: width: 1000 | image_tag: widths: '300, 500, 700, 1000', sizes: '(min-width: 750px) 25vw, 50vw', loading: 'lazy', alt: '' }}
+                {%- else -%}
+                  {{ tile_mobile | image_url: width: 800 | image_tag: widths: '300, 500, 800', sizes: '50vw', loading: 'lazy', alt: '' }}
+                {%- endif -%}
+              </picture>
+            {%- else -%}
+              {{ 'product-apparel-1' | placeholder_svg_tag: 'ks-cat__placeholder' }}
+            {%- endif -%}
+          </span>
+          {%- if tile_label != blank -%}
+            <span class="ks-cat__label ks-cat__tile-label ks-cat__tile-label--desktop">{{ tile_label }}</span>
+          {%- endif -%}
+          {%- if tile_label_mobile != blank -%}
+            <span class="ks-cat__label ks-cat__tile-label ks-cat__tile-label--mobile">{{ tile_label_mobile }}</span>
+          {%- endif -%}
+        {%- if tile_link != blank -%}
+          </a>
+        {%- else -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop category grid",
+  "tag": "section",
+  "class": "ks-shop-category-section",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "header", "content": "Feature image" },
+    { "type": "image_picker", "id": "image", "label": "Desktop image" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image" },
+    { "type": "text", "id": "label", "label": "Desktop label", "default": "Shop wallets" },
+    { "type": "url", "id": "link", "label": "Desktop link" },
+    { "type": "text", "id": "label_mobile", "label": "Mobile label", "info": "Uses the desktop label if empty.", "default": "Shop wallets" },
+    { "type": "url", "id": "link_mobile", "label": "Mobile link", "info": "Uses the desktop link if empty." },
+    { "type": "header", "content": "Desktop feature label" },
+    { "type": "range", "id": "feature_size", "min": 9, "max": 20, "step": 1, "unit": "px", "label": "Size", "default": 12 },
+    { "type": "select", "id": "feature_weight", "label": "Font weight", "default": "400", "options": [
+      { "value": "300", "label": "Light" },
+      { "value": "400", "label": "Regular" },
+      { "value": "500", "label": "Medium" },
+      { "value": "600", "label": "Semibold" },
+      { "value": "700", "label": "Bold" }
+    ]},
+    { "type": "color", "id": "feature_color", "label": "Color", "default": "#ffffff" },
+    { "type": "header", "content": "Mobile feature label" },
+    { "type": "range", "id": "feature_size_mobile", "min": 9, "max": 20, "step": 1, "unit": "px", "label": "Size", "default": 13 },
+    { "type": "select", "id": "feature_weight_mobile", "label": "Font weight", "default": "400", "options": [
+      { "value": "300", "label": "Light" },
+      { "value": "400", "label": "Regular" },
+      { "value": "500", "label": "Medium" },
+      { "value": "600", "label": "Semibold" },
+      { "value": "700", "label": "Bold" }
+    ]},
+    { "type": "color", "id": "feature_color_mobile", "label": "Color", "default": "#1A202C" },
+    { "type": "header", "content": "Desktop tile label" },
+    { "type": "range", "id": "tile_size", "min": 9, "max": 20, "step": 1, "unit": "px", "label": "Size", "default": 12 },
+    { "type": "select", "id": "tile_weight", "label": "Font weight", "default": "400", "options": [
+      { "value": "300", "label": "Light" },
+      { "value": "400", "label": "Regular" },
+      { "value": "500", "label": "Medium" },
+      { "value": "600", "label": "Semibold" },
+      { "value": "700", "label": "Bold" }
+    ]},
+    { "type": "color", "id": "tile_color", "label": "Color", "default": "#1A202C" },
+    { "type": "header", "content": "Mobile tile label" },
+    { "type": "range", "id": "tile_size_mobile", "min": 9, "max": 20, "step": 1, "unit": "px", "label": "Size", "default": 11 },
+    { "type": "select", "id": "tile_weight_mobile", "label": "Font weight", "default": "400", "options": [
+      { "value": "300", "label": "Light" },
+      { "value": "400", "label": "Regular" },
+      { "value": "500", "label": "Medium" },
+      { "value": "600", "label": "Semibold" },
+      { "value": "700", "label": "Bold" }
+    ]},
+    { "type": "header", "content": "Layout" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "tile_background", "label": "Tile background", "default": "#f4f4f4" },
+    { "type": "range", "id": "gap", "min": 0, "max": 40, "step": 2, "unit": "px", "label": "Gap desktop", "default": 8 },
+    { "type": "range", "id": "gap_mobile", "min": 0, "max": 32, "step": 2, "unit": "px", "label": "Gap mobile", "default": 8 },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 80, "step": 2, "unit": "px", "label": "Top padding desktop", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 80, "step": 2, "unit": "px", "label": "Bottom padding desktop", "default": 0 },
+    { "type": "range", "id": "padding_x", "min": 0, "max": 60, "step": 2, "unit": "px", "label": "Side padding desktop", "default": 0 },
+    { "type": "range", "id": "padding_top_mobile", "min": 0, "max": 60, "step": 2, "unit": "px", "label": "Top padding mobile", "default": 0 },
+    { "type": "range", "id": "padding_bottom_mobile", "min": 0, "max": 60, "step": 2, "unit": "px", "label": "Bottom padding mobile", "default": 0 },
+    { "type": "range", "id": "padding_x_mobile", "min": 0, "max": 40, "step": 2, "unit": "px", "label": "Side padding mobile", "default": 0 }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Category",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Desktop image" },
+        { "type": "image_picker", "id": "image_mobile", "label": "Mobile image" },
+        { "type": "text", "id": "label", "label": "Desktop label", "default": "Shop handbags" },
+        { "type": "url", "id": "link", "label": "Desktop link" },
+        { "type": "text", "id": "label_mobile", "label": "Mobile label", "info": "Uses the desktop label if empty." },
+        { "type": "url", "id": "link_mobile", "label": "Mobile link", "info": "Uses the desktop link if empty." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop category grid",
+      "settings": {
+        "label": "Shop wallets",
+        "label_mobile": "Shop wallets"
+      },
+      "blocks": [
+        { "type": "tile", "settings": { "label": "Shop handbags" } },
+        { "type": "tile", "settings": { "label": "Shop stocking stuffers" } },
+        { "type": "tile", "settings": { "label": "Shop gifts under $100" } },
+        { "type": "tile", "settings": { "label": "Shop shoes" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

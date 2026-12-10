@@ -1,10 +1,24 @@
 {%- liquid
   assign feature_image = section.settings.image
   assign feature_mobile = section.settings.image_mobile | default: feature_image
+  assign feature_url = section.settings.image_url | strip
+  assign feature_mobile_url = section.settings.image_mobile_url | strip
   assign feature_label = section.settings.label
   assign feature_label_mobile = section.settings.label_mobile | default: feature_label
   assign feature_link = section.settings.link
   assign feature_link_mobile = section.settings.link_mobile | default: feature_link
+  if feature_url == blank and feature_image == blank
+    assign feature_url = 'https://cms.katespade.com/i/katespade/wallets-desktop-12-3-26-2x?w=1400&fmt=webp'
+  endif
+  if feature_mobile_url == blank and feature_mobile == blank
+    assign feature_mobile_url = 'https://cms.katespade.com/i/katespade/wallets-mobile-12-3-26-2x?w=900&fmt=webp'
+  endif
+  if feature_link == blank
+    assign feature_link = 'https://www.katespade.com/shop/wallets/view-all'
+  endif
+  if feature_link_mobile == blank
+    assign feature_link_mobile = feature_link
+  endif
 -%}
 
 {%- style -%}
@@ -15,13 +29,13 @@
     --ks-cat-feature-size-m: {{ section.settings.feature_size_mobile }}px;
     --ks-cat-feature-weight: {{ section.settings.feature_weight }};
     --ks-cat-feature-weight-m: {{ section.settings.feature_weight_mobile }};
-    --ks-cat-feature-color: {{ section.settings.feature_color }};
-    --ks-cat-feature-color-m: {{ section.settings.feature_color_mobile }};
+    --ks-cat-feature-color: {{ section.settings.feature_color | default: '#000000' }};
+    --ks-cat-feature-color-m: {{ section.settings.feature_color_mobile | default: '#000000' }};
     --ks-cat-tile-size: {{ section.settings.tile_size }}px;
     --ks-cat-tile-size-m: {{ section.settings.tile_size_mobile }}px;
     --ks-cat-tile-weight: {{ section.settings.tile_weight }};
     --ks-cat-tile-weight-m: {{ section.settings.tile_weight_mobile }};
-    --ks-cat-tile-color: {{ section.settings.tile_color }};
+    --ks-cat-tile-color: {{ section.settings.tile_color | default: '#000000' }};
     --ks-cat-tile-bg: {{ section.settings.tile_background }};
     background: {{ section.settings.background }};
     padding: {{ section.settings.padding_top }}px {{ section.settings.padding_x }}px {{ section.settings.padding_bottom }}px;
@@ -44,7 +58,7 @@
 
   #KsCat-{{ section.id }} .ks-cat__feature-media {
     display: block;
-    height: 100%;
+    height: auto;
     color: inherit;
     text-decoration: none;
   }
@@ -53,8 +67,8 @@
   #KsCat-{{ section.id }} .ks-cat__placeholder {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    object-fit: contain;
   }
 
   #KsCat-{{ section.id }} .ks-cat__placeholder {
@@ -74,7 +88,7 @@
   #KsCat-{{ section.id }} .ks-cat__feature-label {
     font-size: var(--ks-cat-feature-size);
     font-weight: var(--ks-cat-feature-weight);
-    color: var(--ks-cat-feature-color);
+    color: var(--ks-cat-feature-color, #000000) !important;
     text-decoration: underline;
   }
 
@@ -102,7 +116,7 @@
     align-items: center;
     min-width: 0;
     background: var(--ks-cat-tile-bg);
-    color: var(--ks-cat-tile-color);
+    color: var(--ks-cat-tile-color, #000000) !important;
     text-align: center;
     text-decoration: none;
   }
@@ -131,7 +145,7 @@
     margin: 4px 12px 18px;
     font-size: var(--ks-cat-tile-size);
     font-weight: var(--ks-cat-tile-weight);
-    color: var(--ks-cat-tile-color);
+    color: var(--ks-cat-tile-color, #000000) !important;
   }
 
   #KsCat-{{ section.id }} .ks-cat__tile-label--mobile {
@@ -169,7 +183,7 @@
       text-align: center;
       font-size: var(--ks-cat-feature-size-m);
       font-weight: var(--ks-cat-feature-weight-m);
-      color: var(--ks-cat-feature-color-m);
+      color: var(--ks-cat-feature-color-m, #000000) !important;
     }
 
     #KsCat-{{ section.id }} .ks-cat__tiles {
@@ -197,7 +211,14 @@
       {%- else -%}
         <div class="ks-cat__feature-media">
       {%- endif -%}
-        {%- if feature_image != blank or feature_mobile != blank -%}
+        {%- if feature_url != blank or feature_mobile_url != blank -%}
+          <picture>
+            {%- if feature_mobile_url != blank -%}
+              <source media="(max-width: 749px)" srcset="{{ feature_mobile_url }}">
+            {%- endif -%}
+            <img class="ks-cat__img" src="{{ feature_url | default: feature_mobile_url }}" alt="{{ feature_label | escape }}" loading="lazy">
+          </picture>
+        {%- elsif feature_image != blank or feature_mobile != blank -%}
           <picture>
             {%- if feature_mobile != blank -%}
               <source
@@ -242,10 +263,49 @@
         {%- liquid
           assign tile_image = block.settings.image
           assign tile_mobile = block.settings.image_mobile | default: tile_image
+          assign tile_url = block.settings.image_url | strip
+          assign tile_mobile_url = block.settings.image_mobile_url | strip
           assign tile_label = block.settings.label
           assign tile_label_mobile = block.settings.label_mobile | default: tile_label
           assign tile_link = block.settings.link
           assign tile_link_mobile = block.settings.link_mobile | default: tile_link
+          assign tile_key = tile_label | downcase
+          if tile_url == blank and tile_image == blank
+            if tile_key contains 'handbag'
+              assign tile_url = 'https://cms.katespade.com/i/katespade/handbags-desktop-12-3-26-2x?w=900&fmt=webp'
+            elsif tile_key contains 'stocking'
+              assign tile_url = 'https://cms.katespade.com/i/katespade/stocking-stuffers-desktop-12-3-26-2x?w=900&fmt=webp'
+            elsif tile_key contains 'gift' or tile_key contains '100'
+              assign tile_url = 'https://cms.katespade.com/i/katespade/gifts-under-100-desktop-12-3-26-2x?w=900&fmt=webp'
+            elsif tile_key contains 'shoe'
+              assign tile_url = 'https://cms.katespade.com/i/katespade/shoes-desktop-12-3-26-2x?w=900&fmt=webp'
+            endif
+          endif
+          if tile_mobile_url == blank and tile_mobile == blank
+            if tile_key contains 'handbag'
+              assign tile_mobile_url = 'https://cms.katespade.com/i/katespade/handbags-mobile-12-3-26-2x?w=700&fmt=webp'
+            elsif tile_key contains 'stocking'
+              assign tile_mobile_url = 'https://cms.katespade.com/i/katespade/stocking-stuffers-mobile-12-3-26-2x?w=700&fmt=webp'
+            elsif tile_key contains 'gift' or tile_key contains '100'
+              assign tile_mobile_url = 'https://cms.katespade.com/i/katespade/gifts-under-100-mobile-12-3-26-2x?w=700&fmt=webp'
+            elsif tile_key contains 'shoe'
+              assign tile_mobile_url = 'https://cms.katespade.com/i/katespade/shoes-mobile-12-3-26-2x?w=700&fmt=webp'
+            endif
+          endif
+          if tile_link == blank
+            if tile_key contains 'handbag'
+              assign tile_link = 'https://www.katespade.com/shop/handbags/view-all'
+            elsif tile_key contains 'stocking'
+              assign tile_link = 'https://www.katespade.com/shop/gifts/stocking-stuffers'
+            elsif tile_key contains 'gift' or tile_key contains '100'
+              assign tile_link = 'https://www.katespade.com/shop/gifts/100-under'
+            elsif tile_key contains 'shoe'
+              assign tile_link = 'https://www.katespade.com/shop/shoes/view-all'
+            endif
+          endif
+          if tile_link_mobile == blank
+            assign tile_link_mobile = tile_link
+          endif
         -%}
         {%- if tile_link != blank -%}
           <a class="ks-cat__tile" href="{{ tile_link }}" {{ block.shopify_attributes }}>
@@ -253,7 +313,14 @@
           <div class="ks-cat__tile" {{ block.shopify_attributes }}>
         {%- endif -%}
           <span class="ks-cat__tile-media">
-            {%- if tile_image != blank or tile_mobile != blank -%}
+            {%- if tile_url != blank or tile_mobile_url != blank -%}
+              <picture>
+                {%- if tile_mobile_url != blank -%}
+                  <source media="(max-width: 749px)" srcset="{{ tile_mobile_url }}">
+                {%- endif -%}
+                <img src="{{ tile_url | default: tile_mobile_url }}" alt="" loading="lazy">
+              </picture>
+            {%- elsif tile_image != blank or tile_mobile != blank -%}
               <picture>
                 {%- if tile_mobile != blank -%}
                   <source
@@ -297,7 +364,9 @@
   "settings": [
     { "type": "header", "content": "Feature image" },
     { "type": "image_picker", "id": "image", "label": "Desktop image" },
+    { "type": "text", "id": "image_url", "label": "Desktop image URL", "info": "Used when filled. Otherwise the uploaded image is used." },
     { "type": "image_picker", "id": "image_mobile", "label": "Mobile image" },
+    { "type": "text", "id": "image_mobile_url", "label": "Mobile image URL" },
     { "type": "text", "id": "label", "label": "Desktop label", "default": "Shop wallets" },
     { "type": "url", "id": "link", "label": "Desktop link" },
     { "type": "text", "id": "label_mobile", "label": "Mobile label", "info": "Uses the desktop label if empty.", "default": "Shop wallets" },
@@ -311,7 +380,7 @@
       { "value": "600", "label": "Semibold" },
       { "value": "700", "label": "Bold" }
     ]},
-    { "type": "color", "id": "feature_color", "label": "Color", "default": "#ffffff" },
+    { "type": "color", "id": "feature_color", "label": "Color", "default": "#000000" },
     { "type": "header", "content": "Mobile feature label" },
     { "type": "range", "id": "feature_size_mobile", "min": 9, "max": 20, "step": 1, "unit": "px", "label": "Size", "default": 13 },
     { "type": "select", "id": "feature_weight_mobile", "label": "Font weight", "default": "400", "options": [
@@ -321,7 +390,7 @@
       { "value": "600", "label": "Semibold" },
       { "value": "700", "label": "Bold" }
     ]},
-    { "type": "color", "id": "feature_color_mobile", "label": "Color", "default": "#1A202C" },
+    { "type": "color", "id": "feature_color_mobile", "label": "Color", "default": "#000000" },
     { "type": "header", "content": "Desktop tile label" },
     { "type": "range", "id": "tile_size", "min": 9, "max": 20, "step": 1, "unit": "px", "label": "Size", "default": 12 },
     { "type": "select", "id": "tile_weight", "label": "Font weight", "default": "400", "options": [
@@ -331,7 +400,7 @@
       { "value": "600", "label": "Semibold" },
       { "value": "700", "label": "Bold" }
     ]},
-    { "type": "color", "id": "tile_color", "label": "Color", "default": "#1A202C" },
+    { "type": "color", "id": "tile_color", "label": "Color", "default": "#000000" },
     { "type": "header", "content": "Mobile tile label" },
     { "type": "range", "id": "tile_size_mobile", "min": 9, "max": 20, "step": 1, "unit": "px", "label": "Size", "default": 11 },
     { "type": "select", "id": "tile_weight_mobile", "label": "Font weight", "default": "400", "options": [
@@ -359,7 +428,9 @@
       "name": "Category",
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Desktop image" },
+        { "type": "text", "id": "image_url", "label": "Desktop image URL", "info": "Used when filled. Otherwise the uploaded image is used." },
         { "type": "image_picker", "id": "image_mobile", "label": "Mobile image" },
+        { "type": "text", "id": "image_mobile_url", "label": "Mobile image URL" },
         { "type": "text", "id": "label", "label": "Desktop label", "default": "Shop handbags" },
         { "type": "url", "id": "link", "label": "Desktop link" },
         { "type": "text", "id": "label_mobile", "label": "Mobile label", "info": "Uses the desktop label if empty." },

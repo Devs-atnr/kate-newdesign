@@ -154,11 +154,11 @@
             "image": "shopify://shop_images/spotlight-1-desktop-12-3-26-2x.webp",
             "link": "",
             "link_mobi": "/products/tabby-shoulder-bag-26-ch857",
-            "heading": "",
-            "button_label": "",
-            "button_link": "",
-            "button_label_mobile": "",
-            "button_link_mobile": ""
+            "heading": "For festive plans",
+            "button_label": "Shop handbags",
+            "button_link": "https://www.katespade.com/shop/handbags/view-all",
+            "button_label_mobile": "Shop handbags",
+            "button_link_mobile": "https://www.katespade.com/shop/handbags/view-all"
           }
         },
         "image_block_ixf3ta": {
@@ -167,11 +167,11 @@
             "image": "shopify://shop_images/spotlight-2-desktop-12-3-26-2x.webp",
             "link": "/products/brooklyn-shoulder-bag-28-cu068",
             "link_mobi": "/products/brooklyn-shoulder-bag-28-cu068",
-            "heading": "",
-            "button_label": "",
-            "button_link": "",
-            "button_label_mobile": "",
-            "button_link_mobile": ""
+            "heading": "Unwrap delight",
+            "button_label": "Shop gifts",
+            "button_link": "https://www.katespade.com/shop/gifts/view-all",
+            "button_label_mobile": "Shop gifts",
+            "button_link_mobile": "https://www.katespade.com/shop/gifts/view-all"
           }
         }
       },
@@ -186,7 +186,7 @@
         "columns_desktop": "2",
         "columns_mobile": "1",
         "reverse_mobile": false,
-        "desktop_ratio": "1 / 1",
+        "desktop_ratio": "adapt",
         "border_radius": 0,
         "enable_hover": false,
         "prioritize_images": false,
@@ -201,7 +201,7 @@
         "heading_size": 44,
         "heading_size_mobile": 28,
         "heading_weight": "400",
-        "caption_color": "#1a202c",
+        "caption_color": "#ffffff",
         "button_size": 12,
         "button_weight": "400",
         "button_size_mobile": 11,
@@ -641,37 +641,45 @@
         "tile_FpRGgL": {
           "type": "tile",
           "settings": {
+            "image_url": "https://cms.katespade.com/i/katespade/handbags-desktop-12-3-26-2x?w=900&fmt=webp",
+            "image_mobile_url": "https://cms.katespade.com/i/katespade/handbags-mobile-12-3-26-2x?w=700&fmt=webp",
             "label": "Shop handbags",
-            "link": "",
-            "label_mobile": "",
-            "link_mobile": ""
+            "link": "https://www.katespade.com/shop/handbags/view-all",
+            "label_mobile": "Shop handbags",
+            "link_mobile": "https://www.katespade.com/shop/handbags/view-all"
           }
         },
         "tile_YqAjei": {
           "type": "tile",
           "settings": {
+            "image_url": "https://cms.katespade.com/i/katespade/stocking-stuffers-desktop-12-3-26-2x?w=900&fmt=webp",
+            "image_mobile_url": "https://cms.katespade.com/i/katespade/stocking-stuffers-mobile-12-3-26-2x?w=700&fmt=webp",
             "label": "Shop stocking stuffers",
-            "link": "",
-            "label_mobile": "",
-            "link_mobile": ""
+            "link": "https://www.katespade.com/shop/gifts/stocking-stuffers",
+            "label_mobile": "Shop stocking stuffers",
+            "link_mobile": "https://www.katespade.com/shop/gifts/stocking-stuffers"
           }
         },
         "tile_qGckqq": {
           "type": "tile",
           "settings": {
+            "image_url": "https://cms.katespade.com/i/katespade/gifts-under-100-desktop-12-3-26-2x?w=900&fmt=webp",
+            "image_mobile_url": "https://cms.katespade.com/i/katespade/gifts-under-100-mobile-12-3-26-2x?w=700&fmt=webp",
             "label": "Shop gifts under $100",
-            "link": "",
-            "label_mobile": "",
-            "link_mobile": ""
+            "link": "https://www.katespade.com/shop/gifts/100-under",
+            "label_mobile": "Shop gifts under $100",
+            "link_mobile": "https://www.katespade.com/shop/gifts/100-under"
           }
         },
         "tile_k6Rfkg": {
           "type": "tile",
           "settings": {
+            "image_url": "https://cms.katespade.com/i/katespade/shoes-desktop-12-3-26-2x?w=900&fmt=webp",
+            "image_mobile_url": "https://cms.katespade.com/i/katespade/shoes-mobile-12-3-26-2x?w=700&fmt=webp",
             "label": "Shop shoes",
-            "link": "",
-            "label_mobile": "",
-            "link_mobile": ""
+            "link": "https://www.katespade.com/shop/shoes/view-all",
+            "label_mobile": "Shop shoes",
+            "link_mobile": "https://www.katespade.com/shop/shoes/view-all"
           }
         }
       },
@@ -683,19 +691,21 @@
       ],
       "name": "Shop category grid",
       "settings": {
+        "image_url": "https://cms.katespade.com/i/katespade/wallets-desktop-12-3-26-2x?w=1400&fmt=webp",
+        "image_mobile_url": "https://cms.katespade.com/i/katespade/wallets-mobile-12-3-26-2x?w=900&fmt=webp",
         "label": "Shop wallets",
-        "link": "",
+        "link": "https://www.katespade.com/shop/wallets/view-all",
         "label_mobile": "Shop wallets",
-        "link_mobile": "",
-        "feature_size": 12,
+        "link_mobile": "https://www.katespade.com/shop/wallets/view-all",
+        "feature_size": 14,
         "feature_weight": "400",
-        "feature_color": "#ffffff",
-        "feature_size_mobile": 13,
+        "feature_color": "#000000",
+        "feature_size_mobile": 14,
         "feature_weight_mobile": "400",
-        "feature_color_mobile": "#1A202C",
-        "tile_size": 12,
+        "feature_color_mobile": "#000000",
+        "tile_size": 14,
         "tile_weight": "400",
-        "tile_color": "#1A202C",
+        "tile_color": "#000000",
         "tile_size_mobile": 11,
         "tile_weight_mobile": "400",
         "background": "#ffffff",

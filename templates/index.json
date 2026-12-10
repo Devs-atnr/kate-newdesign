@@ -145,106 +145,6 @@
         "mobile_cta_text_size": 12
       }
     },
-    "optimized_video_banner_RfT3Me": {
-      "type": "optimized-video-banner",
-      "name": "Optimized Video Banner",
-      "settings": {
-        "content_section": false,
-        "content_position": "over",
-        "video_heading": "",
-        "video_heading_tag": "h1",
-        "video_description_P": "",
-        "heading_font_size1": 1.6,
-        "description_font_size": 1.6,
-        "heading_color": "#ffffff",
-        "description_color": "#ffffff",
-        "heading_alignment": "center",
-        "mobile_heading_font_size1": 2.4,
-        "mobile_description_font_size": 1.4,
-        "mobile_heading_color": "#ffffff",
-        "autoplay": true,
-        "loop": true,
-        "muted": true,
-        "button1_text": "Learn More",
-        "button1_link": "",
-        "button1_bg_color": "#ff6600",
-        "button1_text_color": "#ffffff",
-        "button2_text": "Shop Now",
-        "button2_link": "",
-        "button2_bg_color": "#0099ff",
-        "button2_text_color": "#ffffff",
-        "section_bg_color": "#000000",
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "mobile_padding_top": 0,
-        "mobile_padding_bottom": 0,
-        "mobile_content_position": "same",
-        "mobile_description_color": "#ffffff",
-        "show_controls": false,
-        "show_native_controls": false,
-        "banner_link": "",
-        "banner_link_label": ""
-      }
-    },
-    "rich_text_NaBGNm": {
-      "type": "rich-text",
-      "blocks": {
-        "heading_PKDnhV": {
-          "type": "heading",
-          "settings": {
-            "heading": "Express your many sides.",
-            "heading_size": "h1"
-          }
-        },
-        "text_Bqizmg": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Embrace all that you are with boundary-breaking musician Elyanna.</p>",
-            "body_text_size": "text-base"
-          }
-        },
-        "button_tbmwWj": {
-          "type": "button",
-          "settings": {
-            "button_label": "Discover The Campaign",
-            "button_link": "/collections/tabby",
-            "button_style_secondary": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false,
-            "button_width": "200px",
-            "button_width_mobile": "200px",
-            "button_padding": "12px 24px 8px 24px",
-            "button_padding_mobile": "12px 24px 8px 24px",
-            "button_radius": "",
-            "button_radius_mobile": "",
-            "button_font_size": "",
-            "button_font_size_mobile": "",
-            "button_color": "",
-            "button_bg": "",
-            "button_bg_hover": "",
-            "button_color_hover": ""
-          }
-        }
-      },
-      "block_order": [
-        "heading_PKDnhV",
-        "text_Bqizmg",
-        "button_tbmwWj"
-      ],
-      "custom_css": [],
-      "name": "t:sections.rich-text.presets.name",
-      "settings": {
-        "custom_class": "",
-        "desktop_content_position": "center",
-        "content_alignment": "center",
-        "color_scheme": "color-scheme-1",
-        "full_width": true,
-        "padding_top": 40,
-        "padding_bottom": 52,
-        "text_color": ""
-      }
-    },
     "image_collage_grid_GFEMHY": {
       "type": "image-collage-grid",
       "blocks": {
@@ -254,10 +154,10 @@
             "image": "shopify://shop_images/spotlight-1-desktop-12-3-26-2x.webp",
             "link": "",
             "link_mobi": "/products/tabby-shoulder-bag-26-ch857",
-            "heading": "For festive plans",
-            "button_label": "Shop handbags",
+            "heading": "",
+            "button_label": "",
             "button_link": "",
-            "button_label_mobile": "Shop handbags",
+            "button_label_mobile": "",
             "button_link_mobile": ""
           }
         },
@@ -267,10 +167,10 @@
             "image": "shopify://shop_images/spotlight-2-desktop-12-3-26-2x.webp",
             "link": "/products/brooklyn-shoulder-bag-28-cu068",
             "link_mobi": "/products/brooklyn-shoulder-bag-28-cu068",
-            "heading": "Unwrap delight",
-            "button_label": "Shop gifts",
+            "heading": "",
+            "button_label": "",
             "button_link": "",
-            "button_label_mobile": "Shop gifts",
+            "button_label_mobile": "",
             "button_link_mobile": ""
           }
         }
@@ -286,15 +186,7 @@
         "columns_desktop": "2",
         "columns_mobile": "1",
         "reverse_mobile": false,
-        "desktop_ratio": "adapt",
-        "heading_size": 44,
-        "heading_size_mobile": 28,
-        "heading_weight": "400",
-        "caption_color": "#1A202C",
-        "button_size": 12,
-        "button_weight": "400",
-        "button_size_mobile": 11,
-        "button_weight_mobile": "400",
+        "desktop_ratio": "1 / 1",
         "border_radius": 0,
         "enable_hover": false,
         "prioritize_images": false,
@@ -306,6 +198,14 @@
         "side_padding_mobile": 0,
         "padding_top_mobile": 0,
         "padding_bottom_mobile": 0,
+        "heading_size": 44,
+        "heading_size_mobile": 28,
+        "heading_weight": "400",
+        "caption_color": "#1a202c",
+        "button_size": 12,
+        "button_weight": "400",
+        "button_size_mobile": 11,
+        "button_weight_mobile": "400",
         "custom_class": ""
       }
     },
@@ -734,14 +634,87 @@
         "pad_top_m": 32,
         "pad_bottom_m": 16
       }
+    },
+    "ks_shop_category_xWCGtT": {
+      "type": "ks-shop-category",
+      "blocks": {
+        "tile_FpRGgL": {
+          "type": "tile",
+          "settings": {
+            "label": "Shop handbags",
+            "link": "",
+            "label_mobile": "",
+            "link_mobile": ""
+          }
+        },
+        "tile_YqAjei": {
+          "type": "tile",
+          "settings": {
+            "label": "Shop stocking stuffers",
+            "link": "",
+            "label_mobile": "",
+            "link_mobile": ""
+          }
+        },
+        "tile_qGckqq": {
+          "type": "tile",
+          "settings": {
+            "label": "Shop gifts under $100",
+            "link": "",
+            "label_mobile": "",
+            "link_mobile": ""
+          }
+        },
+        "tile_k6Rfkg": {
+          "type": "tile",
+          "settings": {
+            "label": "Shop shoes",
+            "link": "",
+            "label_mobile": "",
+            "link_mobile": ""
+          }
+        }
+      },
+      "block_order": [
+        "tile_FpRGgL",
+        "tile_YqAjei",
+        "tile_qGckqq",
+        "tile_k6Rfkg"
+      ],
+      "name": "Shop category grid",
+      "settings": {
+        "label": "Shop wallets",
+        "link": "",
+        "label_mobile": "Shop wallets",
+        "link_mobile": "",
+        "feature_size": 12,
+        "feature_weight": "400",
+        "feature_color": "#ffffff",
+        "feature_size_mobile": 13,
+        "feature_weight_mobile": "400",
+        "feature_color_mobile": "#1A202C",
+        "tile_size": 12,
+        "tile_weight": "400",
+        "tile_color": "#1A202C",
+        "tile_size_mobile": 11,
+        "tile_weight_mobile": "400",
+        "background": "#ffffff",
+        "tile_background": "#f4f4f4",
+        "gap": 8,
+        "gap_mobile": 8,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_x": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "padding_x_mobile": 0
+      }
     }
   },
   "order": [
     "ks_sale_hero",
     "ks_joy_sale_Q9N36j",
     "summer_sale_banner_QrxFYW",
-    "optimized_video_banner_RfT3Me",
-    "rich_text_NaBGNm",
     "image_collage_grid_GFEMHY",
     "rich_text_JBdP7K",
     "portrait_gallery_slider_jkPy9q",
@@ -749,6 +722,7 @@
     "portrait_gallery_slider_Dcm4xy",
     "rich_text_j7CNqA",
     "coach_services_Kkh9Ln",
-    "newsletter"
+    "newsletter",
+    "ks_shop_category_xWCGtT"
   ]
 }

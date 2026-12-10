@@ -57,6 +57,7 @@
   }
 
   #KsCat-{{ section.id }} .ks-cat__feature-media {
+    position: relative;
     display: block;
     height: auto;
     color: inherit;
@@ -92,14 +93,19 @@
     text-decoration: underline;
   }
 
-  #KsCat-{{ section.id }} .ks-cat__feature-label--desktop {
+  #MainContent #KsCat-{{ section.id }} .ks-cat__feature-label--desktop {
     position: absolute;
-    left: 22px;
-    bottom: 20px;
+    left: 50%;
+    bottom: 22px;
     z-index: 2;
+    display: inline-block;
+    margin: 0;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    text-align: center;
   }
 
-  #KsCat-{{ section.id }} .ks-cat__feature-label--mobile {
+  #MainContent #KsCat-{{ section.id }} .ks-cat__feature-label--mobile {
     display: none;
   }
 
@@ -179,17 +185,22 @@
       object-fit: contain;
     }
 
-    #KsCat-{{ section.id }} .ks-cat__feature-label--desktop {
+    #MainContent #KsCat-{{ section.id }} .ks-cat__feature-label--desktop {
       display: none;
     }
 
-    #KsCat-{{ section.id }} .ks-cat__feature-label--mobile {
-      display: block;
-      position: static;
-      margin: 16px 16px 8px;
+    #MainContent #KsCat-{{ section.id }} .ks-cat__feature-label--mobile {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      z-index: 2;
+      display: inline-block;
+      margin: 0;
+      transform: translateX(-50%);
+      white-space: nowrap;
       text-align: center;
       font-size: var(--ks-cat-feature-size-m);
-      font-weight: var(--ks-cat-feature-weight-m);
+      font-weight: var(--ks-cat-feature-weight-m) !important;
       color: var(--ks-cat-feature-color-m, #000000) !important;
     }
 
@@ -253,25 +264,16 @@
         {%- else -%}
           {{ 'collection-apparel-1' | placeholder_svg_tag: 'ks-cat__placeholder' }}
         {%- endif -%}
+        {%- if feature_label != blank -%}
+          <span class="ks-cat__label ks-cat__feature-label ks-cat__feature-label--desktop">{{ feature_label }}</span>
+        {%- endif -%}
+        {%- if feature_label_mobile != blank -%}
+          <span class="ks-cat__label ks-cat__feature-label ks-cat__feature-label--mobile">{{ feature_label_mobile }}</span>
+        {%- endif -%}
       {%- if feature_link != blank -%}
         </a>
       {%- else -%}
         </div>
-      {%- endif -%}
-
-      {%- if feature_label != blank -%}
-        {%- if feature_link != blank -%}
-          <a class="ks-cat__label ks-cat__feature-label ks-cat__feature-label--desktop" href="{{ feature_link }}">{{ feature_label }}</a>
-        {%- else -%}
-          <span class="ks-cat__label ks-cat__feature-label ks-cat__feature-label--desktop">{{ feature_label }}</span>
-        {%- endif -%}
-      {%- endif -%}
-      {%- if feature_label_mobile != blank -%}
-        {%- if feature_link_mobile != blank -%}
-          <a class="ks-cat__label ks-cat__feature-label ks-cat__feature-label--mobile" href="{{ feature_link_mobile }}">{{ feature_label_mobile }}</a>
-        {%- else -%}
-          <span class="ks-cat__label ks-cat__feature-label ks-cat__feature-label--mobile">{{ feature_label_mobile }}</span>
-        {%- endif -%}
       {%- endif -%}
     </div>
 

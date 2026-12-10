@@ -77,6 +77,8 @@
         "overlay_color": "#8a8a8a",
         "heading_size": 42,
         "heading_size_mobile": 28,
+        "heading_weight": "400",
+        "link_weight": "400",
         "card_gap": 0,
         "pad_y": 36,
         "pad_x": 20

@@ -161,7 +161,17 @@
             "button_label": "Shop handbags",
             "button_link": "https://www.katespade.com/shop/handbags/view-all",
             "button_label_mobile": "Shop handbags",
-            "button_link_mobile": "https://www.katespade.com/shop/handbags/view-all"
+            "button_link_mobile": "https://www.katespade.com/shop/handbags/view-all",
+            "heading_font": "serif",
+            "heading_size": 56,
+            "heading_size_mobile": 32,
+            "heading_weight": "400",
+            "heading_color": "#ffffff",
+            "button_font": "sans",
+            "button_size": 16,
+            "button_size_mobile": 14,
+            "button_weight": "400",
+            "button_color": "#ffffff"
           }
         },
         "image_block_ixf3ta": {
@@ -174,7 +184,17 @@
             "button_label": "Shop gifts",
             "button_link": "https://www.katespade.com/shop/gifts/view-all",
             "button_label_mobile": "Shop gifts",
-            "button_link_mobile": "https://www.katespade.com/shop/gifts/view-all"
+            "button_link_mobile": "https://www.katespade.com/shop/gifts/view-all",
+            "heading_font": "serif",
+            "heading_size": 56,
+            "heading_size_mobile": 32,
+            "heading_weight": "400",
+            "heading_color": "#000000",
+            "button_font": "sans",
+            "button_size": 16,
+            "button_size_mobile": 14,
+            "button_weight": "400",
+            "button_color": "#000000"
           }
         }
       },
@@ -285,7 +305,7 @@
         "tile_color": "#000000",
         "tile_size_mobile": 11,
         "tile_weight_mobile": "400",
-        "background": "#F4F4F4",
+        "background": "#f4f4f4",
         "tile_background": "#f4f4f4",
         "gap": 0,
         "gap_mobile": 0,

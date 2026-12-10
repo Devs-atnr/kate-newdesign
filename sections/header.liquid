@@ -784,6 +784,15 @@ transform: scale(1.03);
   width: auto;
   transform: translateX(-50%);
 }
+.header__heading-logo--wordmark {
+  color: #000000;
+}
+.header__heading-logo--wordmark.header__heading-logo--dark {
+  display: block;
+}
+.header__heading-logo--wordmark.header__heading-logo--light {
+  color: #ffffff;
+}
 .header-wrapper.is-overlay.has-light-logo:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .header__heading-logo--light { display: block; }
 .header-wrapper.is-overlay.has-light-logo:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .header__heading-logo--dark { visibility: hidden; }
 .section-header.scrolled-past-header .header__heading-logo--light { display: none !important; }
@@ -1272,7 +1281,7 @@ transform: scale(1.03);
   endfor
 -%}
 
-<{% if section.settings.sticky_header_type != 'none' %}sticky-header data-sticky-type="{{ section.settings.sticky_header_type }}"{% else %}div{% endif %} class="header-wrapper color-{{ section.settings.color_scheme }} {% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %}{% if header_overlay %} is-overlay{% endif %}{% if section.settings.logo_light != blank %} has-light-logo{% endif %}">
+<{% if section.settings.sticky_header_type != 'none' %}sticky-header data-sticky-type="{{ section.settings.sticky_header_type }}"{% else %}div{% endif %} class="header-wrapper color-{{ section.settings.color_scheme }} {% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %}{% if header_overlay %} is-overlay{% endif %} has-light-logo">
   {%- liquid
     assign social_links = false
     assign localization_forms = false
@@ -1383,8 +1392,13 @@ transform: scale(1.03);
       {%- if request.page_type == 'index' -%}
         <h4 class="header__heading">
       {%- endif -%}
-          <a href="{{ routes.root_url }}" class="header__heading-link link link--text focus-inset">
-            {%- if settings.logo != blank -%}
+          <a href="{{ routes.root_url }}" class="header__heading-link link link--text focus-inset" aria-label="{{ shop.name | escape }}">
+            {%- if section.settings.ks_wordmark -%}
+              <div class="header__heading-logo-wrapper">
+                {% render 'ks-wordmark', tone: 'dark' %}
+                {% render 'ks-wordmark', tone: 'light' %}
+              </div>
+            {%- elsif settings.logo != blank -%}
               <div class="header__heading-logo-wrapper">
                 {%- assign logo_alt = settings.logo.alt | default: shop.name | escape -%}
                 {%- assign logo_height = settings.logo_width | divided_by: settings.logo.aspect_ratio -%}
@@ -1409,10 +1423,24 @@ transform: scale(1.03);
                     alt: logo_alt,
                     loading: 'eager'
                   }}
+                {%- else -%}
+                  {% render 'ks-wordmark', tone: 'light' %}
                 {%- endif -%}
               </div>
             {%- else -%}
-              <span class="h2">{{ shop.name }}</span>
+              <div class="header__heading-logo-wrapper">
+                {% render 'ks-wordmark', tone: 'dark' %}
+                {%- if section.settings.logo_light != blank -%}
+                  {%- assign logo_alt = shop.name | escape -%}
+                  {{ section.settings.logo_light | image_url: width: 600 | image_tag:
+                    class: 'header__heading-logo header__heading-logo--light',
+                    alt: logo_alt,
+                    loading: 'eager'
+                  }}
+                {%- else -%}
+                  {% render 'ks-wordmark', tone: 'light' %}
+                {%- endif -%}
+              </div>
             {%- endif -%}
           </a>
       {%- if request.page_type == 'index' -%}
@@ -1774,8 +1802,13 @@ transform: scale(1.03);
         <h1 class="header__heading">
       {%- endif -%}
 <div style="margin-inline-start: 5px; margin-top: 5px; "> <span class="ly-custom-0"></span></div>
-          <a href="{{ routes.root_url }}" class="header__heading-link link link--text focus-inset">
-            {%- if settings.logo != blank -%}
+          <a href="{{ routes.root_url }}" class="header__heading-link link link--text focus-inset" aria-label="{{ shop.name | escape }}">
+            {%- if section.settings.ks_wordmark -%}
+              <div class="header__heading-logo-wrapper">
+                {% render 'ks-wordmark', tone: 'dark' %}
+                {% render 'ks-wordmark', tone: 'light' %}
+              </div>
+            {%- elsif settings.logo != blank -%}
               <div class="header__heading-logo-wrapper">
                 {%- assign logo_alt = settings.logo.alt | default: shop.name | escape -%}
                 {%- assign logo_height = settings.logo_width | divided_by: settings.logo.aspect_ratio -%}
@@ -1797,10 +1830,22 @@ transform: scale(1.03);
                     width: settings.logo_width,
                     alt: logo_alt
                   }}
+                {%- else -%}
+                  {% render 'ks-wordmark', tone: 'light' %}
                 {%- endif -%}
               </div>
             {%- else -%}
-              <span class="h2">{{ shop.name }}</span>
+              <div class="header__heading-logo-wrapper">
+                {% render 'ks-wordmark', tone: 'dark' %}
+                {%- if section.settings.logo_light != blank -%}
+                  {{ section.settings.logo_light | image_url: width: 600 | image_tag:
+                    class: 'header__heading-logo header__heading-logo--light',
+                    alt: shop.name
+                  }}
+                {%- else -%}
+                  {% render 'ks-wordmark', tone: 'light' %}
+                {%- endif -%}
+              </div>
             {%- endif -%}
           </a>
       {%- if request.page_type == 'index' -%}
@@ -3066,10 +3111,17 @@ document.addEventListener("DOMContentLoaded", function () {
       "label": "Mega menu sale banner link"
     },
     {
+      "type": "checkbox",
+      "id": "ks_wordmark",
+      "label": "Kate Spade logo, light and dark",
+      "default": true,
+      "info": "Black wordmark on the white header, white wordmark while the header is transparent."
+    },
+    {
       "type": "image_picker",
       "id": "logo_light",
       "label": "Light logo",
-      "info": "Shown while the header is transparent. The theme logo is used on the white header."
+      "info": "Shown while the header is transparent. Leave blank to use the white Kate Spade wordmark. The theme logo is the dark logo; leave that blank to use the black wordmark."
     },
     {
       "type": "checkbox",

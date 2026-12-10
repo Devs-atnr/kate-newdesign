@@ -382,7 +382,7 @@
       ],
       "settings": {
         "show_desktop": true,
-        "show_mobile": true,
+        "show_mobile": false,
         "background": "#470314",
         "color": "#fdf5dc",
         "color_mobile": "#fdf5dc",

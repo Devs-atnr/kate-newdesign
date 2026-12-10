@@ -65,11 +65,7 @@
     </div>
 
     {%- if collection != blank and collection.products_count > 0 -%}
-      <div class="ks-joy__stage">
-        <button class="ks-joy__nav ks-joy__nav--prev" type="button" data-ks-joy-prev aria-label="Previous" hidden>
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 4.5 7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-        </button>
-        <div class="ks-joy__track-wrap">
+      <div class="ks-joy__track-wrap">
         <div class="ks-joy__track" data-ks-joy-track>
           {%- for product in collection.products limit: limit -%}
             {%- liquid
@@ -105,46 +101,79 @@
               data-variant-id="{{ current.id }}"
               data-available="{{ current.available }}"
             >
-              {%- liquid
-                assign on_sale = false
-                if compare != blank and compare > price
-                  assign on_sale = true
-                  assign saved = compare | minus: price
-                  assign pct = saved | times: 100.0 | divided_by: compare | round
-                endif
-              -%}
-              <a class="ks-joy__media" href="{{ product.url }}">
+              <a class="ks-joy__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
                 {%- if product.featured_media -%}
                   <img
                     class="ks-joy__img"
-                    src="{{ product.featured_media | image_url: width: 800 }}"
-                    srcset="{{ product.featured_media | image_url: width: 240 }} 240w, {{ product.featured_media | image_url: width: 480 }} 480w, {{ product.featured_media | image_url: width: 800 }} 800w"
-                    sizes="(max-width: 749px) 30vw, 22vw"
-                    alt=""
+                    src="{{ product.featured_media | image_url: width: 640 }}"
+                    srcset="{{ product.featured_media | image_url: width: 320 }} 320w, {{ product.featured_media | image_url: width: 640 }} 640w, {{ product.featured_media | image_url: width: 900 }} 900w"
+                    sizes="(max-width: 749px) 78vw, 16vw"
+                    alt="{{ image_alt }}"
                     loading="lazy"
                     width="{{ product.featured_media.width }}"
                     height="{{ product.featured_media.height }}"
                   >
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'ks-joy__img' }}
                 {%- endif -%}
               </a>
 
-              <div class="ks-joy__info">
+              <div class="ks-joy__panel ks-joy__panel--desktop">
+                <div class="ks-joy__panel-center">
+                  <a class="ks-joy__title" href="{{ product.url }}">{{ product.title }}</a>
+                  <div class="ks-joy__prices">
+                    <span class="ks-joy__price">{{ price | money_without_trailing_zeros }}</span>
+                    {%- if compare != blank and compare > price -%}
+                      <span class="ks-joy__compare">{{ compare | money_without_trailing_zeros }}</span>
+                    {%- endif -%}
+                  </div>
+                  {%- if extra > 0 -%}
+                    <p class="ks-joy__promo">
+                      <strong>{{ promo_cents | money_without_trailing_zeros }}</strong>
+                      <span>{{ promo_suffix }}</span>
+                    </p>
+                  {%- endif -%}
+                  <button
+                    type="button"
+                    class="ks-joy__atc"
+                    data-ks-joy-atc
+                    {% unless current.available %}disabled{% endunless %}
+                  >
+                    <span class="ks-joy__atc-icon" aria-hidden="true">
+                      <svg width="18" height="18" aria-hidden="true" focusable="false">
+                        <use href="#icon-addToBag"></use>
+                      </svg>
+                    </span>
+                    <span data-ks-joy-atc-label>{{ atc_label }}</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="ks-joy__panel ks-joy__panel--mobile">
                 <a class="ks-joy__title" href="{{ product.url }}">{{ product.title }}</a>
                 <div class="ks-joy__prices">
-                  {%- if on_sale -%}
-                    <span class="ks-joy__price">{{ price | money_without_trailing_zeros }}</span>
+                  <span class="ks-joy__price">{{ price | money_without_trailing_zeros }}</span>
+                  {%- if compare != blank and compare > price -%}
                     <span class="ks-joy__compare">{{ compare | money_without_trailing_zeros }}</span>
-                    <span class="ks-joy__pct">({{ pct }}%)</span>
-                  {%- else -%}
-                    <span class="ks-joy__regular">{{ price | money_without_trailing_zeros }}</span>
                   {%- endif -%}
                 </div>
+                {%- if extra > 0 -%}
+                  <p class="ks-joy__promo">
+                    <strong>{{ promo_cents | money_without_trailing_zeros }}</strong>
+                    <span>{{ promo_suffix }}</span>
+                  </p>
+                {%- endif -%}
                 <button
                   type="button"
                   class="ks-joy__atc"
                   data-ks-joy-atc
                   {% unless current.available %}disabled{% endunless %}
                 >
+                  <span class="ks-joy__atc-icon" aria-hidden="true">
+                    <svg width="18" height="18" aria-hidden="true" focusable="false">
+                      <use href="#icon-addToBag"></use>
+                    </svg>
+                  </span>
                   <span data-ks-joy-atc-label>{{ atc_label }}</span>
                 </button>
               </div>
@@ -193,10 +222,6 @@
             </article>
           {%- endfor -%}
         </div>
-        </div>
-        <button class="ks-joy__nav ks-joy__nav--next" type="button" data-ks-joy-next aria-label="Next">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 4.5 16.5 12 9 19.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-        </button>
       </div>
       <div class="ks-joy__dots" data-ks-joy-dots aria-hidden="true"></div>
     {%- else -%}
@@ -727,180 +752,6 @@
       margin-top: 22px;
     }
   }
-
-  #MainContent .ks-joy {
-    background: #ffffff;
-    border-top: 0;
-  }
-  #MainContent .ks-joy__inner {
-    max-width: 1160px;
-    margin: 0 auto;
-    padding: 48px 56px 56px;
-  }
-  #MainContent .ks-joy__head {
-    display: block;
-    margin: 0 0 28px;
-    padding: 0;
-    text-align: center;
-  }
-  #MainContent .ks-joy__heading {
-    font-family: GaramondMTProRegular, Baskerville, Georgia, serif !important;
-    font-size: 34px;
-    font-weight: 400 !important;
-    line-height: 40px;
-    letter-spacing: 0.01em;
-    text-transform: none;
-    text-align: center;
-    color: #1a1a1a !important;
-  }
-  #MainContent .ks-joy__link { display: none; }
-  #MainContent .ks-joy__stage {
-    position: relative;
-  }
-  #MainContent .ks-joy__track-wrap {
-    overflow: visible;
-    width: auto;
-    padding: 0;
-  }
-  #MainContent .ks-joy__track {
-    display: flex;
-    justify-content: flex-start;
-    gap: 16px;
-    width: 100%;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    scrollbar-width: none;
-  }
-  #MainContent .ks-joy__card {
-    flex: 0 0 calc((100% - 48px) / 4);
-    width: calc((100% - 48px) / 4);
-    max-width: none;
-    padding: 0;
-    scroll-snap-align: start;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-  #MainContent .ks-joy__media {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    background: #f3f3f3;
-    overflow: hidden;
-  }
-  #MainContent .ks-joy__img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    mix-blend-mode: normal;
-    background: transparent;
-  }
-  #MainContent .ks-joy__info {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    padding-top: 12px;
-  }
-  #MainContent .ks-joy__title {
-    margin: 0;
-    color: #111111 !important;
-    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif !important;
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 16px;
-    text-decoration: none;
-  }
-  #MainContent .ks-joy__prices {
-    gap: 4px;
-    margin: 2px 0 0;
-    color: #111111;
-    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif !important;
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 16px;
-  }
-  #MainContent .ks-joy__price,
-  #MainContent .ks-joy__pct {
-    color: #d0122a !important;
-    font-size: 13px;
-    font-weight: 400;
-    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif !important;
-  }
-  #MainContent .ks-joy__regular {
-    color: #111111;
-    font-weight: 400;
-  }
-  #MainContent .ks-joy__compare {
-    color: #222222 !important;
-    font-size: 13px;
-    font-weight: 400;
-    text-decoration: line-through;
-  }
-  #MainContent .ks-joy__atc {
-    width: auto;
-    height: auto;
-    min-width: 0;
-    min-height: 32px;
-    margin-top: 12px;
-    padding: 6px 16px;
-    border: 1px solid #1a1a1a !important;
-    border-radius: 999px;
-    background: #ffffff !important;
-    box-shadow: none;
-    color: #1a1a1a !important;
-    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif !important;
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 16px;
-  }
-  #MainContent .ks-joy__nav {
-    position: absolute;
-    z-index: 2;
-    top: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: #111111;
-    cursor: pointer;
-    transform: translateY(-50%);
-  }
-  #MainContent .ks-joy__nav[hidden] { display: none; }
-  #MainContent .ks-joy__nav--prev { left: -42px; }
-  #MainContent .ks-joy__nav--next { right: -42px; }
-  #MainContent .ks-joy__dots { display: none !important; }
-  @media screen and (max-width: 749px) {
-    #MainContent .ks-joy__inner { padding: 28px 12px 32px; }
-    #MainContent .ks-joy__head { margin-bottom: 18px; padding: 0; }
-    #MainContent .ks-joy__heading { font-size: 24px; line-height: 28px; }
-    #MainContent .ks-joy__track { gap: 8px; }
-    #MainContent .ks-joy__card {
-      flex-basis: calc((100% - 16px) / 3);
-      width: calc((100% - 16px) / 3);
-      max-width: none;
-    }
-    #MainContent .ks-joy__info { padding-top: 8px; }
-    #MainContent .ks-joy__title { font-size: 11px; line-height: 14px; }
-    #MainContent .ks-joy__prices,
-    #MainContent .ks-joy__price,
-    #MainContent .ks-joy__compare,
-    #MainContent .ks-joy__pct { font-size: 11px; line-height: 14px; }
-    #MainContent .ks-joy__atc {
-      min-height: 30px;
-      margin-top: 8px;
-      padding: 5px 12px;
-      font-size: 11px;
-      line-height: 14px;
-    }
-    #MainContent .ks-joy__nav { display: none !important; }
-  }
 {% endstylesheet %}
 
 <script>
@@ -1139,51 +990,15 @@
       }
     });
 
-    var prev = root.querySelector('[data-ks-joy-prev]');
-    var next = root.querySelector('[data-ks-joy-next]');
-
-    function placeArrows() {
-      var media = root.querySelector('.ks-joy__media');
-      if (!media || !prev || !next) return;
-      var top = media.offsetHeight / 2;
-      prev.style.top = top + 'px';
-      next.style.top = top + 'px';
-    }
-
-    function updateArrows() {
-      if (!track || !prev || !next) return;
-      var max = track.scrollWidth - track.clientWidth;
-      var mobile = window.matchMedia('(max-width: 749px)').matches;
-      prev.hidden = mobile || track.scrollLeft <= 2;
-      next.hidden = mobile || max <= 2 || track.scrollLeft >= max - 2;
-    }
-
-    function step(dir) {
-      var card = track && track.querySelector('[data-ks-joy-card]');
-      var gap = track ? parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0 : 0;
-      var amount = card ? card.getBoundingClientRect().width + gap : 0;
-      if (track) track.scrollBy({ left: dir * amount, behavior: 'smooth' });
-    }
-
-    if (prev) prev.addEventListener('click', function () { step(-1); });
-    if (next) next.addEventListener('click', function () { step(1); });
-
     if (track) {
       buildDots();
       track.addEventListener('scroll', function () {
-        window.requestAnimationFrame(function () {
-          syncDots();
-          updateArrows();
-        });
+        window.requestAnimationFrame(syncDots);
       }, { passive: true });
       window.addEventListener('resize', function () {
         buildDots();
         syncDots();
-        placeArrows();
-        updateArrows();
       });
-      placeArrows();
-      updateArrows();
     }
   })();
 </script>

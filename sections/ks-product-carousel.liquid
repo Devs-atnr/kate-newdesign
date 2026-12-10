@@ -12,6 +12,20 @@
   assign pad_y_m = section.settings.padding_y_mobile | default: section.settings.pad_top_m | default: 28
   assign heading_size = section.settings.heading_size | default: 34
   assign heading_size_m = section.settings.heading_size_mobile | default: section.settings.heading_size_m | default: 24
+  assign heading_lh = section.settings.heading_line | default: 40
+  if heading_lh < 20
+    assign heading_lh = heading_size | times: 12 | divided_by: 10
+  endif
+  assign heading_lh_m = section.settings.heading_line_mobile | default: 28
+  if heading_lh_m < 16
+    assign heading_lh_m = heading_size_m | times: 12 | divided_by: 10
+  endif
+  if cols > 6
+    assign cols = 4
+  endif
+  if cols < 2
+    assign cols = 4
+  endif
 -%}
 
 <section
@@ -34,9 +48,9 @@
     --ks-seen-gap: {{ gap_desktop }}px;
     --ks-seen-gap-m: {{ section.settings.gap_mobile | default: 8 }}px;
     --ks-seen-heading-size: {{ heading_size }}px;
-    --ks-seen-heading-lh: {{ section.settings.heading_line | default: 40 }}px;
+    --ks-seen-heading-lh: {{ heading_lh }}px;
     --ks-seen-heading-size-m: {{ heading_size_m }}px;
-    --ks-seen-heading-lh-m: {{ section.settings.heading_line_mobile | default: 28 }}px;
+    --ks-seen-heading-lh-m: {{ heading_lh_m }}px;
     --ks-seen-title-size: {{ section.settings.title_size | default: 13 }}px;
     --ks-seen-title-lh: {{ section.settings.title_line | default: 16 }}px;
     --ks-seen-title-size-m: {{ section.settings.title_size_mobile | default: 11 }}px;
@@ -137,11 +151,16 @@
     position: relative;
     max-width: var(--ks-seen-max);
     margin: 0 auto;
+    padding: 0 36px;
+    box-sizing: border-box;
   }
 
   #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__track {
-    display: flex;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: flex-start;
     gap: var(--ks-seen-gap);
+    width: 100%;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
@@ -152,24 +171,34 @@
   #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__track::-webkit-scrollbar { display: none; }
 
   #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__card {
-    flex: 0 0 calc((100% - (var(--ks-seen-cols) - 1) * var(--ks-seen-gap)) / var(--ks-seen-cols));
-    min-width: 0;
+    flex: 0 0 calc((100% - (var(--ks-seen-cols) - 1) * var(--ks-seen-gap)) / var(--ks-seen-cols)) !important;
+    width: calc((100% - (var(--ks-seen-cols) - 1) * var(--ks-seen-gap)) / var(--ks-seen-cols)) !important;
+    max-width: calc((100% - (var(--ks-seen-cols) - 1) * var(--ks-seen-gap)) / var(--ks-seen-cols)) !important;
+    min-width: 0 !important;
     scroll-snap-align: start;
-    display: flex;
+    display: flex !important;
     flex-direction: column;
     align-items: center;
     text-align: center;
+    box-sizing: border-box;
   }
 
   #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__media {
     display: block;
     width: 100%;
     aspect-ratio: 1 / 1;
-    background-color: var(--ks-seen-well);
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
+    background-color: var(--ks-seen-well, #f3f3f3);
     overflow: hidden;
+    font-size: 0;
+    color: transparent;
+  }
+
+  #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
     font-size: 0;
     color: transparent;
   }
@@ -263,8 +292,8 @@
     transform: translateY(-50%);
   }
 
-  #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__nav--prev { left: -42px; }
-  #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__nav--next { right: -42px; }
+  #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__nav--prev { left: 0; }
+  #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__nav--next { right: 0; }
 
   #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__nav[hidden] { display: none; }
 
@@ -278,8 +307,13 @@
       line-height: var(--ks-seen-heading-lh-m);
     }
     #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__track { gap: var(--ks-seen-gap-m); }
+    #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__stage {
+      padding: 0;
+    }
     #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__card {
-      flex-basis: calc((100% - (var(--ks-seen-cols-m) - 1) * var(--ks-seen-gap-m)) / var(--ks-seen-cols-m));
+      flex: 0 0 calc((100% - (var(--ks-seen-cols-m) - 1) * var(--ks-seen-gap-m)) / var(--ks-seen-cols-m)) !important;
+      width: calc((100% - (var(--ks-seen-cols-m) - 1) * var(--ks-seen-gap-m)) / var(--ks-seen-cols-m)) !important;
+      max-width: calc((100% - (var(--ks-seen-cols-m) - 1) * var(--ks-seen-gap-m)) / var(--ks-seen-cols-m)) !important;
     }
     #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__title {
       margin-top: 8px;

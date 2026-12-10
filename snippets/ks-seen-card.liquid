@@ -1,0 +1,40 @@
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign on_sale = false
+  if current.compare_at_price > current.price
+    assign on_sale = true
+    assign saved = current.compare_at_price | minus: current.price
+    assign pct = saved | times: 100.0 | divided_by: current.compare_at_price | round
+  endif
+  assign label = section.settings.button_label | default: 'Add to Bag'
+-%}
+<article class="ks-seen__card">
+  <a class="ks-seen__media" href="{{ product.url }}">
+    {%- if product.featured_image -%}
+      {{
+        product.featured_image
+        | image_url: width: 800
+        | image_tag:
+          loading: 'lazy',
+          alt: '',
+          widths: '200, 320, 480, 640, 800',
+          sizes: '(min-width: 750px) 22vw, 30vw'
+      }}
+    {%- endif -%}
+  </a>
+  <h3 class="ks-seen__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+  <p class="ks-seen__price">
+    {%- if on_sale -%}
+      <span class="ks-seen__sale">{{ current.price | money_without_trailing_zeros }}</span>
+      <s class="ks-seen__compare">{{ current.compare_at_price | money_without_trailing_zeros }}</s>
+      <span class="ks-seen__pct">({{ pct }}%)</span>
+    {%- else -%}
+      <span>{{ current.price | money_without_trailing_zeros }}</span>
+    {%- endif -%}
+  </p>
+  {%- if current.available -%}
+    <button class="ks-seen__atc" type="button" data-ks-seen-add="{{ current.id }}">{{ label }}</button>
+  {%- else -%}
+    <button class="ks-seen__atc" type="button" disabled>Sold out</button>
+  {%- endif -%}
+</article>

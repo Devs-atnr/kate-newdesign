@@ -515,7 +515,7 @@
     },
     "ks_seen_these": {
       "type": "ks-seen-these",
-      "name": "Have You Seen These",
+      "name": "Custom carousel",
       "settings": {
         "show_desktop": true,
         "show_mobile": true,

@@ -150,17 +150,11 @@
     display: block;
     width: 100%;
     aspect-ratio: 1 / 1;
-    background: var(--ks-seen-well);
+    background-color: var(--ks-seen-well);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
     overflow: hidden;
-    position: relative;
-  }
-
-  #MainContent #KsSeen-{{ section.id }} .ks-seen__media img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center;
     font-size: 0;
     color: transparent;
   }
@@ -368,7 +362,7 @@
 
 {% schema %}
 {
-  "name": "Have You Seen These",
+  "name": "Custom carousel",
   "tag": "section",
   "class": "ks-seen-these",
   "settings": [
@@ -425,7 +419,7 @@
   ],
   "presets": [
     {
-      "name": "Have You Seen These",
+      "name": "Custom carousel",
       "category": "Products"
     }
   ]

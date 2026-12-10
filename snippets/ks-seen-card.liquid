@@ -9,20 +9,7 @@
   assign label = section.settings.button_label | default: 'Add to Bag'
 -%}
 <article class="ks-seen__card">
-  <a class="ks-seen__media" href="{{ product.url }}">
-    {%- if product.featured_image -%}
-      <img
-        src="{{ product.featured_image | image_url: width: 800 }}"
-        srcset="{{ product.featured_image | image_url: width: 240 }} 240w, {{ product.featured_image | image_url: width: 480 }} 480w, {{ product.featured_image | image_url: width: 800 }} 800w"
-        sizes="(min-width: 750px) 22vw, 30vw"
-        alt=""
-        width="800"
-        height="800"
-        loading="lazy"
-        onerror="this.remove()"
-      >
-    {%- endif -%}
-  </a>
+  <a class="ks-seen__media" href="{{ product.url }}"{% if product.featured_image %} style="background-image: url('{{ product.featured_image | image_url: width: 800 }}');"{% endif %}></a>
   <h3 class="ks-seen__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
   <p class="ks-seen__price">
     {%- if on_sale -%}

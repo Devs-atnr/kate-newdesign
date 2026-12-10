@@ -515,6 +515,7 @@
     },
     "ks_seen_these": {
       "type": "ks-seen-these",
+      "name": "Have you seen these",
       "settings": {
         "show_desktop": true,
         "show_mobile": true,

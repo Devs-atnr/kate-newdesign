@@ -337,6 +337,7 @@
         "heading_nqwfVK",
         "button_UaeTaG"
       ],
+      "disabled": true,
       "custom_css": [],
       "name": "t:sections.rich-text.presets.name",
       "settings": {
@@ -348,354 +349,6 @@
         "padding_top": 40,
         "padding_bottom": 52,
         "text_color": ""
-      }
-    },
-    "portrait_gallery_slider_jkPy9q": {
-      "type": "portrait-gallery-slider",
-      "blocks": {
-        "image_GecTCA": {
-          "type": "image",
-          "settings": {
-            "title": "",
-            "link": "/products/soft-tabby-shoulder-bag-20-in-crystal-signature-jacquard-cfq99"
-          }
-        },
-        "image_TrCE7E": {
-          "type": "image",
-          "settings": {
-            "title": "",
-            "link": "/products/plaza-bag-with-crystal-signature-cft38"
-          }
-        },
-        "image_XCP33e": {
-          "type": "image",
-          "settings": {
-            "title": "",
-            "link": "/products/essential-card-case-with-crystal-signature-cft04"
-          }
-        },
-        "image_WTW6Gd": {
-          "type": "image",
-          "settings": {
-            "title": "",
-            "link": "/products/crystal-signature-soft-tabby-shoulder-bag-26-cdz34"
-          }
-        }
-      },
-      "block_order": [
-        "image_GecTCA",
-        "image_TrCE7E",
-        "image_XCP33e",
-        "image_WTW6Gd"
-      ],
-      "name": "Portrait Gallery Slider",
-      "settings": {
-        "background_color": "#ffffff",
-        "heading": "",
-        "heading_size": 16,
-        "mobile_heading_size": 14,
-        "desktop_max_width": 2000,
-        "desktop_columns": 4,
-        "desktop_gap": 6,
-        "desktop_padding": 10,
-        "mobile_columns": "2",
-        "mobile_gap": 5,
-        "mobile_padding": 10,
-        "autoplay": true,
-        "autoplay_speed": 3,
-        "image_ratio": "1 / 1",
-        "caption_size": 10,
-        "mobile_caption_size": 10,
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "mobile_padding_top": 0,
-        "mobile_padding_bottom": 0
-      }
-    },
-    "rich_text_X4Acen": {
-      "type": "rich-text",
-      "blocks": {
-        "heading_QhCnWm": {
-          "type": "heading",
-          "settings": {
-            "heading": "Styles for all your expressions.",
-            "heading_size": "h1"
-          }
-        },
-        "button_7GGQdh": {
-          "type": "button",
-          "settings": {
-            "button_label": "Shop All",
-            "button_link": "/collections/women_fp_bags",
-            "button_style_secondary": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false,
-            "button_width": "200px",
-            "button_width_mobile": "200px",
-            "button_padding": "12px 24px 8px 24px",
-            "button_padding_mobile": "12px 24px 8px 24px",
-            "button_radius": "",
-            "button_radius_mobile": "",
-            "button_font_size": "",
-            "button_font_size_mobile": "",
-            "button_color": "",
-            "button_bg": "",
-            "button_bg_hover": "",
-            "button_color_hover": ""
-          }
-        }
-      },
-      "block_order": [
-        "heading_QhCnWm",
-        "button_7GGQdh"
-      ],
-      "custom_css": [],
-      "name": "t:sections.rich-text.presets.name",
-      "settings": {
-        "custom_class": "",
-        "desktop_content_position": "center",
-        "content_alignment": "center",
-        "color_scheme": "color-scheme-1",
-        "full_width": true,
-        "padding_top": 40,
-        "padding_bottom": 52,
-        "text_color": ""
-      }
-    },
-    "portrait_gallery_slider_Dcm4xy": {
-      "type": "portrait-gallery-slider",
-      "blocks": {
-        "image_3iGTKR": {
-          "type": "image",
-          "settings": {
-            "title": "",
-            "link": "/products/soft-tabby-shoulder-bag-20-in-crystal-signature-jacquard-cfq99"
-          }
-        },
-        "image_eHkBd7": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/Card.png",
-            "title": "",
-            "link": "/products/plaza-bag-with-crystal-signature-cft38"
-          }
-        },
-        "image_wmxqdr": {
-          "type": "image",
-          "settings": {
-            "title": "",
-            "link": "/products/essential-card-case-with-crystal-signature-cft04"
-          }
-        },
-        "image_9Y7xXk": {
-          "type": "image",
-          "settings": {
-            "title": "",
-            "link": "/products/crystal-signature-soft-tabby-shoulder-bag-26-cdz34"
-          }
-        }
-      },
-      "block_order": [
-        "image_3iGTKR",
-        "image_eHkBd7",
-        "image_wmxqdr",
-        "image_9Y7xXk"
-      ],
-      "name": "Portrait Gallery Slider",
-      "settings": {
-        "background_color": "#ffffff",
-        "heading": "",
-        "heading_size": 16,
-        "mobile_heading_size": 14,
-        "desktop_max_width": 2000,
-        "desktop_columns": 4,
-        "desktop_gap": 6,
-        "desktop_padding": 10,
-        "mobile_columns": "2",
-        "mobile_gap": 5,
-        "mobile_padding": 10,
-        "autoplay": true,
-        "autoplay_speed": 3,
-        "image_ratio": "3 / 4",
-        "caption_size": 10,
-        "mobile_caption_size": 10,
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "mobile_padding_top": 0,
-        "mobile_padding_bottom": 0
-      }
-    },
-    "rich_text_j7CNqA": {
-      "type": "rich-text",
-      "blocks": {
-        "heading_Fni7pp": {
-          "type": "heading",
-          "settings": {
-            "heading": "Our greatest Ramadan gifts have arrived.",
-            "heading_size": "h1"
-          }
-        },
-        "button_hg4txd": {
-          "type": "button",
-          "settings": {
-            "button_label": "Shop Gifts",
-            "button_link": "/collections/ramadan-specials",
-            "button_style_secondary": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false,
-            "button_width": "200px",
-            "button_width_mobile": "200px",
-            "button_padding": "12px 24px 8px 24px",
-            "button_padding_mobile": "12px 24px 8px 24px",
-            "button_radius": "",
-            "button_radius_mobile": "",
-            "button_font_size": "",
-            "button_font_size_mobile": "",
-            "button_color": "",
-            "button_bg": "",
-            "button_bg_hover": "",
-            "button_color_hover": ""
-          }
-        }
-      },
-      "block_order": [
-        "heading_Fni7pp",
-        "button_hg4txd"
-      ],
-      "custom_css": [],
-      "name": "t:sections.rich-text.presets.name",
-      "settings": {
-        "custom_class": "",
-        "desktop_content_position": "center",
-        "content_alignment": "center",
-        "color_scheme": "color-scheme-1",
-        "full_width": true,
-        "padding_top": 40,
-        "padding_bottom": 52,
-        "text_color": ""
-      }
-    },
-    "coach_services_Kkh9Ln": {
-      "type": "coach-services",
-      "blocks": {
-        "service_wVFpBb": {
-          "type": "service",
-          "settings": {
-            "title": "Let's text",
-            "description": "Be the first to hear when you sign-up to SMS messaging.",
-            "link_text": "Contact Us",
-            "link_text_two": "Learn More",
-            "link_url": "shopify://pages/contact-us",
-            "link_urltwo": ""
-          }
-        },
-        "service_tCJ6Aq": {
-          "type": "service",
-          "settings": {
-            "title": "Buy Now, Pay Later",
-            "description": "Pay in 4 interest-free installments with Tabby or Tamara.\n18+, T&Cs apply. Credit subject to approval.",
-            "link_text": "More About Tabby",
-            "link_text_two": "More About Tamara",
-            "link_url": "shopify://pages/tabby",
-            "link_urltwo": "shopify://pages/tamara"
-          }
-        },
-        "service_FmPWPU": {
-          "type": "service",
-          "settings": {
-            "title": "Expert Advice",
-            "description": "Questions? Ask away. We're happy to help.",
-            "link_text": "Contact Us",
-            "link_text_two": "Learn More",
-            "link_url": "shopify://pages/contact-us",
-            "link_urltwo": ""
-          }
-        },
-        "service_cfbbw7": {
-          "type": "service",
-          "settings": {
-            "title": "Free Shipping",
-            "description": "On orders over  SAR 500.",
-            "link_text": "About Shipping",
-            "link_text_two": "About Returns",
-            "link_url": "shopify://pages/shipping",
-            "link_urltwo": "shopify://pages/exchange-return-policy"
-          }
-        },
-        "service_mmMNae": {
-          "type": "service",
-          "disabled": true,
-          "settings": {
-            "title": "Warranty & Repairs",
-            "description": "We offer a one-year warranty on all products.",
-            "link_text": "Our Services",
-            "link_text_two": "Learn More",
-            "link_url": "",
-            "link_urltwo": ""
-          }
-        },
-        "service_a9wbMW": {
-          "type": "service",
-          "settings": {
-            "title": "Product Care",
-            "description": "Trust your bag to our care. It's free at Coach stores.",
-            "link_text": "Explore Coach Care",
-            "link_text_two": "Learn More",
-            "link_url": "shopify://pages/coach-care",
-            "link_urltwo": ""
-          }
-        },
-        "service_DjcrWX": {
-          "type": "service",
-          "settings": {
-            "title": "Phone Orders",
-            "description": "Give us a call to place your Coach order.",
-            "link_text": "Contact Us",
-            "link_text_two": "Learn More",
-            "link_url": "shopify://pages/contact-us",
-            "link_urltwo": ""
-          }
-        },
-        "service_e3F3hX": {
-          "type": "service",
-          "settings": {
-            "title": "WhatsApp",
-            "description": "Questions? Ask us via WhatsApp.",
-            "link_text": "Say Hello",
-            "link_text_two": "Learn More",
-            "link_url": "https://api.whatsapp.com/send/?phone=966501995607&text&app_absent=0",
-            "link_urltwo": ""
-          }
-        },
-        "service_6MmCXy": {
-          "type": "service",
-          "settings": {
-            "title": "Coach Create Customization",
-            "description": "Our craftsmen can embellish, rivet, or digitally print your designs.",
-            "link_text": "Explore",
-            "link_text_two": "Learn More",
-            "link_url": "shopify://pages/customize-bags",
-            "link_urltwo": ""
-          }
-        }
-      },
-      "block_order": [
-        "service_wVFpBb",
-        "service_tCJ6Aq",
-        "service_FmPWPU",
-        "service_cfbbw7",
-        "service_mmMNae",
-        "service_a9wbMW",
-        "service_DjcrWX",
-        "service_e3F3hX",
-        "service_6MmCXy"
-      ],
-      "custom_css": [],
-      "name": "Coach Services Accordion",
-      "settings": {
-        "title": "Coach at your service."
       }
     },
     "newsletter": {
@@ -735,7 +388,11 @@
             "heading": "BUY NOW,\nPAY LATER",
             "text": "Split your purchase into\nfour interest-free payments.",
             "button_label": "Try it",
-            "link": "https://www.katespade.com/support/payment-options"
+            "link": "https://www.katespade.com/support/payment-options",
+            "heading_mobile": "",
+            "text_mobile": "",
+            "button_label_mobile": "",
+            "link_mobile": ""
           }
         },
         "benefit_ship": {
@@ -745,7 +402,11 @@
             "heading": "FREE SHIPPING\n& RETURNS",
             "text": "No risk, just rewards\nwith extended returns.",
             "button_label": "Shop new arrivals",
-            "link": "https://www.katespade.com/shop/new/view-all"
+            "link": "https://www.katespade.com/shop/new/view-all",
+            "heading_mobile": "",
+            "text_mobile": "",
+            "button_label_mobile": "",
+            "link_mobile": ""
           }
         },
         "benefit_offer": {
@@ -755,7 +416,11 @@
             "heading": "ENJOY 15% OFF\nYOUR FIRST ORDER",
             "text": "When you sign up for\nemail & SMS!",
             "button_label": "See details",
-            "link": "https://www.katespade.com/signup"
+            "link": "https://www.katespade.com/signup",
+            "heading_mobile": "",
+            "text_mobile": "",
+            "button_label_mobile": "",
+            "link_mobile": ""
           }
         },
         "benefit_pickup": {
@@ -765,7 +430,11 @@
             "heading": "BUY ONLINE,\nPICK UP IN STORE",
             "text": "To get the gift you\nneed in a pinch.",
             "button_label": "In-store pickup",
-            "link": "https://www.katespade.com/support/in-store-pickup"
+            "link": "https://www.katespade.com/support/in-store-pickup",
+            "heading_mobile": "",
+            "text_mobile": "",
+            "button_label_mobile": "",
+            "link_mobile": ""
           }
         },
         "benefit_service": {
@@ -775,7 +444,11 @@
             "heading": "CUSTOMER\nSERVICE",
             "text": "Call or email us—we're\nhere to help, anytime.",
             "button_label": "Contact us",
-            "link": "https://www.katespade.com/support/contactus"
+            "link": "https://www.katespade.com/support/contactus",
+            "heading_mobile": "",
+            "text_mobile": "",
+            "button_label_mobile": "",
+            "link_mobile": ""
           }
         }
       },
@@ -790,11 +463,11 @@
         "show_desktop": true,
         "show_mobile": true,
         "background": "#470314",
-        "color": "#FDF5DC",
-        "color_mobile": "#FDF5DC",
-        "button_color": "#FDF5DC",
-        "button_color_mobile": "#FDF5DC",
-        "divider_color": "#FDF5DC",
+        "color": "#fdf5dc",
+        "color_mobile": "#fdf5dc",
+        "button_color": "#fdf5dc",
+        "button_color_mobile": "#fdf5dc",
+        "divider_color": "#fdf5dc",
         "recolor_icons": true,
         "heading_size": 29,
         "heading_line": 24,
@@ -829,13 +502,8 @@
     "summer_sale_banner_QrxFYW",
     "image_collage_grid_GFEMHY",
     "ks_shop_category_xWCGtT",
+    "ks_feature_benefits",
     "rich_text_JBdP7K",
-    "portrait_gallery_slider_jkPy9q",
-    "rich_text_X4Acen",
-    "portrait_gallery_slider_Dcm4xy",
-    "rich_text_j7CNqA",
-    "coach_services_Kkh9Ln",
-"newsletter",
-    "ks_feature_benefits"
+    "newsletter"
   ]
 }

@@ -26,7 +26,7 @@
     --ks-joy-pad-x: {{ section.settings.pad_x }}px;
     --ks-joy-pad-bottom: {% if section.settings.pad_bottom != blank %}{{ section.settings.pad_bottom }}{% else %}28{% endif %}px;
     --ks-joy-pad-y-m: {% if section.settings.pad_y_mobile != blank %}{{ section.settings.pad_y_mobile }}{% else %}28{% endif %}px;
-    --ks-joy-pad-x-m: {% if section.settings.pad_x_mobile != blank %}{{ section.settings.pad_x_mobile }}{% else %}16{% endif %}px;
+    --ks-joy-pad-x-m: {% if section.settings.pad_x_mobile != blank %}{{ section.settings.pad_x_mobile }}{% else %}64{% endif %}px;
     --ks-joy-pad-bottom-m: {% if section.settings.pad_bottom_mobile != blank %}{{ section.settings.pad_bottom_mobile }}{% else %}24{% endif %}px;
     --ks-joy-gap: {{ section.settings.card_gap }}px;
     --ks-joy-heading-size: {{ section.settings.heading_size }}px;
@@ -46,6 +46,12 @@
   "
   {{ section.shopify_attributes }}
 >
+  <svg class="ks-joy__sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="icon-addToBag" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M18.792 16.22h-3.184v-3.168c0-.302-.228-.552-.514-.552-.287 0-.515.25-.515.552v3.169h-3.184a.542.542 0 0 0-.551.529c0 .294.25.53.551.53h3.184v3.168c0 .302.228.552.515.552.287 0 .514-.25.514-.552V17.28h3.184a.542.542 0 0 0 .552-.529c0-.294-.25-.53-.552-.53Z"/>
+      <path fill="currentColor" d="M9.992 17.856H6.371a.307.307 0 0 1-.216-.1c-.067-.065-.108-.14-.108-.214V8.597c0-.075.033-.15.108-.216a.307.307 0 0 1 .216-.1h1.536v1.906c0 .14.05.273.15.364.19.2.54.2.74 0 .099-.1.149-.223.149-.372V8.274h3.812v1.905c0 .14.05.273.15.364.191.199.54.199.74 0 .099-.1.149-.224.149-.373V8.265h1.537c.074 0 .149.034.216.1.066.066.1.14.1.215v2.64h1.037V8.58c0-.38-.132-.704-.398-.96a1.312 1.312 0 0 0-.964-.39H13.79v-.29c0-.82-.291-1.515-.856-2.087C12.368 4.29 11.662 4 10.84 4c-.823 0-1.52.29-2.094.853-.565.563-.855 1.267-.855 2.087v.29H6.354c-.382 0-.706.133-.964.39-.265.264-.39.587-.39.96v8.937c0 .38.133.704.39.96.258.265.59.398.964.398h3.63V17.84l.008.016Zm-1.055-10.9c0-.538.183-.985.549-1.35.373-.372.814-.546 1.354-.546.54 0 .988.182 1.354.547.373.372.548.811.548 1.35v.29H8.929v-.29h.008Z"/>
+    </symbol>
+  </svg>
   <div class="ks-joy__inner">
     <div class="ks-joy__head">
       {%- if section.settings.heading != blank -%}
@@ -134,10 +140,8 @@
                     {% unless current.available %}disabled{% endunless %}
                   >
                     <span class="ks-joy__atc-icon" aria-hidden="true">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <path d="M7 8.5h10l-.85 11H7.85L7 8.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-                        <path d="M9.2 8.5V7.2a2.8 2.8 0 0 1 5.6 0v1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                        <path d="M12 13.2v4.4M9.8 15.4h4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      <svg width="18" height="18" aria-hidden="true" focusable="false">
+                        <use href="#icon-addToBag"></use>
                       </svg>
                     </span>
                     <span data-ks-joy-atc-label>{{ atc_label }}</span>
@@ -166,10 +170,8 @@
                   {% unless current.available %}disabled{% endunless %}
                 >
                   <span class="ks-joy__atc-icon" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <path d="M7 8.5h10l-.85 11H7.85L7 8.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-                      <path d="M9.2 8.5V7.2a2.8 2.8 0 0 1 5.6 0v1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                      <path d="M12 13.2v4.4M9.8 15.4h4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    <svg width="18" height="18" aria-hidden="true" focusable="false">
+                      <use href="#icon-addToBag"></use>
                     </svg>
                   </span>
                   <span data-ks-joy-atc-label>{{ atc_label }}</span>
@@ -453,8 +455,16 @@
     letter-spacing: 0.01em;
     cursor: pointer;
   }
+  .ks-joy__sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
   .ks-joy__atc-icon svg {
     display: block;
+    width: 18px;
+    height: 18px;
   }
   .ks-joy__panel--mobile .ks-joy__atc {
     background: linear-gradient(180deg, #f7f7f7 0%, #e8e8e8 100%);
@@ -665,7 +675,7 @@
       text-align: center;
       gap: 8px;
       margin-bottom: 8px;
-      padding: 0 var(--ks-joy-pad-x-m, 16px);
+      padding: 0 var(--ks-joy-pad-x-m, 64px);
     }
     .ks-joy__heading {
       font-size: var(--ks-joy-heading-size-m, 28px);
@@ -676,7 +686,7 @@
       font-weight: var(--ks-joy-link-weight-m, 400);
     }
     .ks-joy__track-wrap {
-      padding: 0 var(--ks-joy-pad-x-m, 16px);
+      padding: 0 var(--ks-joy-pad-x-m, 64px);
       overflow: hidden;
     }
     .ks-joy__track {
@@ -1314,11 +1324,11 @@
       "type": "range",
       "id": "pad_x_mobile",
       "min": 0,
-      "max": 48,
+      "max": 80,
       "step": 2,
       "unit": "px",
       "label": "Side padding",
-      "default": 16
+      "default": 64
     }
   ],
   "presets": [

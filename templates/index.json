@@ -513,8 +513,8 @@
         "pad_bottom_m": 16
       }
     },
-    "custom_slider": {
-      "type": "custom-slider",
+    "ks_custom_product_carousel": {
+      "type": "ks-custom-product-carousel",
       "name": "Custom product carousel",
       "settings": {
         "show_desktop": true,
@@ -564,7 +564,7 @@
   "order": [
     "ks_sale_hero",
     "ks_joy_sale_Q9N36j",
-    "custom_slider",
+    "ks_custom_product_carousel",
     "summer_sale_banner_QrxFYW",
     "image_collage_grid_GFEMHY",
     "ks_shop_category_xWCGtT",

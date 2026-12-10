@@ -282,11 +282,6 @@
         "tile_color": "#000000",
         "tile_size_mobile": 11,
         "tile_weight_mobile": "400",
-        "label_bottom": 22,
-        "label_bottom_mobile": 18,
-        "letter_spacing": 4,
-        "line_height": 100,
-        "line_height_mobile": 100,
         "background": "#ffffff",
         "tile_background": "#f4f4f4",
         "gap": 0,
@@ -296,124 +291,7 @@
         "padding_x": 0,
         "padding_top_mobile": 0,
         "padding_bottom_mobile": 0,
-        "padding_x_mobile": 12
-      }
-    },
-    "ks_feature_benefits": {
-      "type": "ks-feature-benefits",
-      "blocks": {
-        "benefit_pay": {
-          "type": "benefit",
-          "settings": {
-            "icon_url": "https://cms.katespade.com/i/katespade/payment-black-icon",
-            "heading": "BUY NOW,\nPAY LATER",
-            "text": "Split your purchase into\nfour interest-free payments.",
-            "button_label": "Try it",
-            "link": "https://www.katespade.com/support/payment-options",
-            "heading_mobile": "",
-            "text_mobile": "",
-            "button_label_mobile": "",
-            "link_mobile": ""
-          }
-        },
-        "benefit_ship": {
-          "type": "benefit",
-          "settings": {
-            "icon_url": "https://cms.katespade.com/i/katespade/bus-white-icon",
-            "heading": "FREE SHIPPING\n& RETURNS",
-            "text": "No risk, just rewards\nwith extended returns.",
-            "button_label": "Shop new arrivals",
-            "link": "https://www.katespade.com/shop/new/view-all",
-            "heading_mobile": "",
-            "text_mobile": "",
-            "button_label_mobile": "",
-            "link_mobile": ""
-          }
-        },
-        "benefit_offer": {
-          "type": "benefit",
-          "settings": {
-            "icon_url": "https://cms.katespade.com/i/katespade/present-white-icon",
-            "heading": "ENJOY 15% OFF\nYOUR FIRST ORDER",
-            "text": "When you sign up for\nemail & SMS!",
-            "button_label": "See details",
-            "link": "https://www.katespade.com/signup",
-            "heading_mobile": "",
-            "text_mobile": "",
-            "button_label_mobile": "",
-            "link_mobile": ""
-          }
-        },
-        "benefit_pickup": {
-          "type": "benefit",
-          "settings": {
-            "icon_url": "https://cms.katespade.com/i/katespade/shop-white-icon",
-            "heading": "BUY ONLINE,\nPICK UP IN STORE",
-            "text": "To get the gift you\nneed in a pinch.",
-            "button_label": "In-store pickup",
-            "link": "https://www.katespade.com/support/in-store-pickup",
-            "heading_mobile": "",
-            "text_mobile": "",
-            "button_label_mobile": "",
-            "link_mobile": ""
-          }
-        },
-        "benefit_service": {
-          "type": "benefit",
-          "settings": {
-            "icon_url": "https://cms.katespade.com/i/katespade/chat-white-icon",
-            "heading": "CUSTOMER\nSERVICE",
-            "text": "Call or email us—we're\nhere to help, anytime.",
-            "button_label": "Contact us",
-            "link": "https://www.katespade.com/support/contactus",
-            "heading_mobile": "",
-            "text_mobile": "",
-            "button_label_mobile": "",
-            "link_mobile": ""
-          }
-        }
-      },
-      "block_order": [
-        "benefit_pay",
-        "benefit_ship",
-        "benefit_offer",
-        "benefit_pickup",
-        "benefit_service"
-      ],
-      "settings": {
-        "show_desktop": true,
-        "show_mobile": false,
-        "background": "#470314",
-        "color": "#fdf5dc",
-        "color_mobile": "#fdf5dc",
-        "button_color": "#fdf5dc",
-        "button_color_mobile": "#fdf5dc",
-        "divider_color": "#fdf5dc",
-        "recolor_icons": true,
-        "heading_size": 29,
-        "heading_line": 24,
-        "heading_size_mobile": 24,
-        "heading_line_mobile": 22,
-        "body_size": 17,
-        "body_line": 36,
-        "body_size_mobile": 15,
-        "body_line_mobile": 20,
-        "button_size": 17,
-        "button_line": 17,
-        "button_size_mobile": 15,
-        "button_line_mobile": 15,
-        "button_tracking": 4,
-        "icon_size": 29,
-        "icon_size_mobile": 28,
-        "gap_after_icon": 19,
-        "gap_after_heading": 10,
-        "gap_before_button": 19,
-        "padding_y": 38,
-        "padding_x": 29,
-        "padding_y_mobile": 28,
-        "padding_x_mobile": 20,
-        "divider_width": 1,
-        "divider_inset": 38
+        "padding_x_mobile": 0
       }
     },
     "rich_text_JBdP7K": {
@@ -502,7 +380,6 @@
     "summer_sale_banner_QrxFYW",
     "image_collage_grid_GFEMHY",
     "ks_shop_category_xWCGtT",
-    "ks_feature_benefits",
     "rich_text_JBdP7K",
     "newsletter"
   ]

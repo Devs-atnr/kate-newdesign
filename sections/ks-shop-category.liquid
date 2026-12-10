@@ -37,11 +37,6 @@
     --ks-cat-tile-weight-m: {{ section.settings.tile_weight_mobile }};
     --ks-cat-tile-color: {{ section.settings.tile_color | default: '#000000' }};
     --ks-cat-tile-bg: {{ section.settings.tile_background }};
-    --ks-cat-label-bottom: {{ section.settings.label_bottom }}px;
-    --ks-cat-label-bottom-m: {{ section.settings.label_bottom_mobile }}px;
-    --ks-cat-track: {{ section.settings.letter_spacing | divided_by: 10.0 }}px;
-    --ks-cat-line: {{ section.settings.line_height | divided_by: 100.0 }};
-    --ks-cat-line-m: {{ section.settings.line_height_mobile | divided_by: 100.0 }};
     background: {{ section.settings.background }};
     padding: {{ section.settings.padding_top }}px {{ section.settings.padding_x }}px {{ section.settings.padding_bottom }}px;
     box-sizing: border-box;
@@ -62,7 +57,6 @@
   }
 
   #KsCat-{{ section.id }} .ks-cat__feature-media {
-    position: relative;
     display: block;
     height: auto;
     color: inherit;
@@ -70,13 +64,10 @@
   }
 
   #KsCat-{{ section.id }} .ks-cat__feature-media img,
-  #KsCat-{{ section.id }} .ks-cat__tile-media img,
   #KsCat-{{ section.id }} .ks-cat__placeholder {
     display: block;
     width: 100%;
-    max-width: 100%;
-    height: auto !important;
-    max-height: none;
+    height: auto;
     object-fit: contain;
   }
 
@@ -84,32 +75,28 @@
     background: #ececec;
   }
 
-  #MainContent #KsCat-{{ section.id }} .ks-cat__label {
-    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif !important;
-    font-weight: 400;
-    letter-spacing: var(--ks-cat-track);
-    line-height: var(--ks-cat-line);
+  #KsCat-{{ section.id }} .ks-cat__label {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
     text-transform: uppercase;
     text-decoration: underline;
-    text-underline-offset: 4px;
+    text-underline-offset: 5px;
     text-decoration-thickness: 1px;
   }
 
-  #MainContent #KsCat-{{ section.id }} .ks-cat__feature-label {
+  #KsCat-{{ section.id }} .ks-cat__feature-label {
     font-size: var(--ks-cat-feature-size);
-    font-weight: var(--ks-cat-feature-weight) !important;
+    font-weight: var(--ks-cat-feature-weight);
     color: var(--ks-cat-feature-color, #000000) !important;
     text-decoration: underline;
   }
 
   #KsCat-{{ section.id }} .ks-cat__feature-label--desktop {
     position: absolute;
-    left: 50%;
-    bottom: var(--ks-cat-label-bottom);
+    left: 22px;
+    bottom: 20px;
     z-index: 2;
-    transform: translateX(-50%);
-    max-width: calc(100% - 24px);
-    text-align: center;
   }
 
   #KsCat-{{ section.id }} .ks-cat__feature-label--mobile {
@@ -124,7 +111,6 @@
   }
 
   #KsCat-{{ section.id }} .ks-cat__tile {
-    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -136,7 +122,6 @@
   }
 
   #KsCat-{{ section.id }} .ks-cat__tile-media {
-    position: relative;
     display: block;
     width: 100%;
   }
@@ -155,18 +140,11 @@
     height: auto;
   }
 
-  #MainContent #KsCat-{{ section.id }} .ks-cat__tile-label {
-    position: absolute;
-    left: 50%;
-    bottom: var(--ks-cat-label-bottom);
-    z-index: 2;
+  #KsCat-{{ section.id }} .ks-cat__tile-label {
     display: inline-block;
-    margin: 0;
-    max-width: calc(100% - 16px);
-    transform: translateX(-50%);
-    text-align: center;
+    margin: 4px 12px 18px;
     font-size: var(--ks-cat-tile-size);
-    font-weight: var(--ks-cat-tile-weight) !important;
+    font-weight: var(--ks-cat-tile-weight);
     color: var(--ks-cat-tile-color, #000000) !important;
   }
 
@@ -198,22 +176,13 @@
       display: none;
     }
 
-    #MainContent #KsCat-{{ section.id }} .ks-cat__label {
-      line-height: var(--ks-cat-line-m);
-    }
-
     #KsCat-{{ section.id }} .ks-cat__feature-label--mobile {
       display: block;
-      position: absolute;
-      left: 50%;
-      bottom: var(--ks-cat-label-bottom-m);
-      z-index: 2;
-      margin: 0;
-      transform: translateX(-50%);
-      max-width: calc(100% - 16px);
+      position: static;
+      margin: 16px 16px 8px;
       text-align: center;
       font-size: var(--ks-cat-feature-size-m);
-      font-weight: var(--ks-cat-feature-weight-m) !important;
+      font-weight: var(--ks-cat-feature-weight-m);
       color: var(--ks-cat-feature-color-m, #000000) !important;
     }
 
@@ -227,9 +196,9 @@
 
     #KsCat-{{ section.id }} .ks-cat__tile-label--mobile {
       display: inline-block;
-      bottom: var(--ks-cat-label-bottom-m);
+      margin-bottom: 16px;
       font-size: var(--ks-cat-tile-size-m);
-      font-weight: var(--ks-cat-tile-weight-m) !important;
+      font-weight: var(--ks-cat-tile-weight-m);
     }
   }
 {%- endstyle -%}
@@ -267,16 +236,25 @@
         {%- else -%}
           {{ 'collection-apparel-1' | placeholder_svg_tag: 'ks-cat__placeholder' }}
         {%- endif -%}
-        {%- if feature_label != blank -%}
-          <span class="ks-cat__label ks-cat__feature-label ks-cat__feature-label--desktop">{{ feature_label }}</span>
-        {%- endif -%}
-        {%- if feature_label_mobile != blank -%}
-          <span class="ks-cat__label ks-cat__feature-label ks-cat__feature-label--mobile">{{ feature_label_mobile }}</span>
-        {%- endif -%}
       {%- if feature_link != blank -%}
         </a>
       {%- else -%}
         </div>
+      {%- endif -%}
+
+      {%- if feature_label != blank -%}
+        {%- if feature_link != blank -%}
+          <a class="ks-cat__label ks-cat__feature-label ks-cat__feature-label--desktop" href="{{ feature_link }}">{{ feature_label }}</a>
+        {%- else -%}
+          <span class="ks-cat__label ks-cat__feature-label ks-cat__feature-label--desktop">{{ feature_label }}</span>
+        {%- endif -%}
+      {%- endif -%}
+      {%- if feature_label_mobile != blank -%}
+        {%- if feature_link_mobile != blank -%}
+          <a class="ks-cat__label ks-cat__feature-label ks-cat__feature-label--mobile" href="{{ feature_link_mobile }}">{{ feature_label_mobile }}</a>
+        {%- else -%}
+          <span class="ks-cat__label ks-cat__feature-label ks-cat__feature-label--mobile">{{ feature_label_mobile }}</span>
+        {%- endif -%}
       {%- endif -%}
     </div>
 
@@ -360,13 +338,13 @@
             {%- else -%}
               {{ 'product-apparel-1' | placeholder_svg_tag: 'ks-cat__placeholder' }}
             {%- endif -%}
-            {%- if tile_label != blank -%}
-              <span class="ks-cat__label ks-cat__tile-label ks-cat__tile-label--desktop">{{ tile_label }}</span>
-            {%- endif -%}
-            {%- if tile_label_mobile != blank -%}
-              <span class="ks-cat__label ks-cat__tile-label ks-cat__tile-label--mobile">{{ tile_label_mobile }}</span>
-            {%- endif -%}
           </span>
+          {%- if tile_label != blank -%}
+            <span class="ks-cat__label ks-cat__tile-label ks-cat__tile-label--desktop">{{ tile_label }}</span>
+          {%- endif -%}
+          {%- if tile_label_mobile != blank -%}
+            <span class="ks-cat__label ks-cat__tile-label ks-cat__tile-label--mobile">{{ tile_label_mobile }}</span>
+          {%- endif -%}
         {%- if tile_link != blank -%}
           </a>
         {%- else -%}
@@ -432,12 +410,6 @@
       { "value": "600", "label": "Semibold" },
       { "value": "700", "label": "Bold" }
     ]},
-    { "type": "header", "content": "Label inside the image" },
-    { "type": "range", "id": "label_bottom", "min": 0, "max": 80, "step": 1, "unit": "px", "label": "Label distance from image bottom", "default": 22 },
-    { "type": "range", "id": "label_bottom_mobile", "min": 0, "max": 64, "step": 1, "unit": "px", "label": "Label distance from image bottom mobile", "default": 18 },
-    { "type": "range", "id": "letter_spacing", "min": 0, "max": 20, "step": 1, "label": "Letter spacing", "info": "Divided by 10. 4 = 0.4px.", "default": 4 },
-    { "type": "range", "id": "line_height", "min": 80, "max": 160, "step": 5, "label": "Line height", "info": "100 = 1, 120 = 1.2.", "default": 100 },
-    { "type": "range", "id": "line_height_mobile", "min": 80, "max": 160, "step": 5, "label": "Line height mobile", "default": 100 },
     { "type": "header", "content": "Layout" },
     { "type": "color", "id": "background", "label": "Background", "default": "#ffffff" },
     { "type": "color", "id": "tile_background", "label": "Tile background", "default": "#f4f4f4" },
@@ -445,10 +417,10 @@
     { "type": "range", "id": "gap_mobile", "min": 0, "max": 32, "step": 2, "unit": "px", "label": "Gap mobile", "default": 8 },
     { "type": "range", "id": "padding_top", "min": 0, "max": 80, "step": 2, "unit": "px", "label": "Top padding desktop", "default": 0 },
     { "type": "range", "id": "padding_bottom", "min": 0, "max": 80, "step": 2, "unit": "px", "label": "Bottom padding desktop", "default": 0 },
-    { "type": "range", "id": "padding_x", "min": 0, "max": 80, "step": 1, "unit": "px", "label": "Inner space left and right", "default": 0 },
+    { "type": "range", "id": "padding_x", "min": 0, "max": 60, "step": 2, "unit": "px", "label": "Side padding desktop", "default": 0 },
     { "type": "range", "id": "padding_top_mobile", "min": 0, "max": 60, "step": 2, "unit": "px", "label": "Top padding mobile", "default": 0 },
     { "type": "range", "id": "padding_bottom_mobile", "min": 0, "max": 60, "step": 2, "unit": "px", "label": "Bottom padding mobile", "default": 0 },
-    { "type": "range", "id": "padding_x_mobile", "min": 0, "max": 48, "step": 1, "unit": "px", "label": "Inner space left and right mobile", "default": 0 }
+    { "type": "range", "id": "padding_x_mobile", "min": 0, "max": 40, "step": 2, "unit": "px", "label": "Side padding mobile", "default": 0 }
   ],
   "blocks": [
     {

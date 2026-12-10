@@ -395,6 +395,103 @@
         "pad_top_m": 32,
         "pad_bottom_m": 16
       }
+    },
+    "ks_feature_benefits_bar": {
+      "type": "ks-feature-benefits",
+      "settings": {
+        "show_desktop": true,
+        "show_mobile": true,
+        "background": "#470314",
+        "color": "#FDF5DC",
+        "color_mobile": "#FDF5DC",
+        "button_color": "#FDF5DC",
+        "button_color_mobile": "#FDF5DC",
+        "divider_color": "#FDF5DC",
+        "recolor_icons": true,
+        "heading_size": 29,
+        "heading_line": 24,
+        "heading_size_mobile": 24,
+        "heading_line_mobile": 22,
+        "body_size": 17,
+        "body_line": 22,
+        "body_size_mobile": 15,
+        "body_line_mobile": 20,
+        "button_size": 17,
+        "button_line": 17,
+        "button_size_mobile": 15,
+        "button_line_mobile": 15,
+        "button_tracking": 4,
+        "icon_size": 29,
+        "icon_size_mobile": 28,
+        "gap_after_icon": 19,
+        "gap_after_heading": 10,
+        "gap_before_button": 19,
+        "padding_y": 38,
+        "padding_x": 29,
+        "padding_y_mobile": 28,
+        "padding_x_mobile": 20,
+        "divider_width": 1,
+        "divider_inset": 38
+      },
+      "blocks": {
+        "perk_pay": {
+          "type": "benefit",
+          "settings": {
+            "icon_url": "https://cms.katespade.com/i/katespade/payment-black-icon",
+            "heading": "BUY NOW,\nPAY LATER",
+            "text": "Split your purchase into\nfour interest-free payments.",
+            "button_label": "Try it",
+            "link": "https://www.katespade.com/"
+          }
+        },
+        "perk_ship": {
+          "type": "benefit",
+          "settings": {
+            "icon_url": "https://cms.katespade.com/i/katespade/bus-white-icon",
+            "heading": "FREE SHIPPING\n& RETURNS",
+            "text": "No risk, just rewards\nwith extended returns.",
+            "button_label": "Shop new arrivals",
+            "link": "https://www.katespade.com/shop/new/view-all"
+          }
+        },
+        "perk_off": {
+          "type": "benefit",
+          "settings": {
+            "icon_url": "https://cms.katespade.com/i/katespade/present-white-icon",
+            "heading": "ENJOY 15% OFF\nYOUR FIRST ORDER",
+            "text": "When you sign up for\nemail & SMS!",
+            "button_label": "See details",
+            "link": "https://www.katespade.com/"
+          }
+        },
+        "perk_bopis": {
+          "type": "benefit",
+          "settings": {
+            "icon_url": "https://cms.katespade.com/i/katespade/shop-white-icon",
+            "heading": "BUY ONLINE,\nPICK UP IN STORE",
+            "text": "To get the gift you\nneed in a pinch.",
+            "button_label": "In-store pickup",
+            "link": "https://www.katespade.com/stores"
+          }
+        },
+        "perk_help": {
+          "type": "benefit",
+          "settings": {
+            "icon_url": "https://cms.katespade.com/i/katespade/chat-white-icon",
+            "heading": "CUSTOMER\nSERVICE",
+            "text": "Call or email us—we're\nhere to help, anytime.",
+            "button_label": "Contact us",
+            "link": "https://www.katespade.com/contact-us"
+          }
+        }
+      },
+      "block_order": [
+        "perk_pay",
+        "perk_ship",
+        "perk_off",
+        "perk_bopis",
+        "perk_help"
+      ]
     }
   },
   "order": [
@@ -404,6 +501,7 @@
     "image_collage_grid_GFEMHY",
     "ks_shop_category_xWCGtT",
     "rich_text_JBdP7K",
+    "ks_feature_benefits_bar",
     "newsletter"
   ]
 }

@@ -100,6 +100,7 @@
         "logo_width_mobile": 90,
         "mega_sale_image": "shopify://shop_images/DEC2026_Flyout_EOSS-en.webp",
         "mega_sale_link": "",
+        "ks_wordmark": true,
         "light_text": true,
         "transparent_text": "#ffffff",
         "header_min_height": 0,

@@ -11,15 +11,16 @@
 <article class="ks-seen__card">
   <a class="ks-seen__media" href="{{ product.url }}">
     {%- if product.featured_image -%}
-      {{
-        product.featured_image
-        | image_url: width: 800
-        | image_tag:
-          loading: 'lazy',
-          alt: '',
-          widths: '200, 320, 480, 640, 800',
-          sizes: '(min-width: 750px) 22vw, 30vw'
-      }}
+      <img
+        src="{{ product.featured_image | image_url: width: 800 }}"
+        srcset="{{ product.featured_image | image_url: width: 240 }} 240w, {{ product.featured_image | image_url: width: 480 }} 480w, {{ product.featured_image | image_url: width: 800 }} 800w"
+        sizes="(min-width: 750px) 22vw, 30vw"
+        alt=""
+        width="800"
+        height="800"
+        loading="lazy"
+        onerror="this.remove()"
+      >
     {%- endif -%}
   </a>
   <h3 class="ks-seen__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>

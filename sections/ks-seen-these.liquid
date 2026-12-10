@@ -161,21 +161,32 @@
     height: 100%;
     object-fit: contain;
     object-position: center;
+    font-size: 0;
+    color: transparent;
   }
 
   #MainContent #KsSeen-{{ section.id }} .ks-seen__title {
     margin: 12px 0 0;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
     color: var(--ks-seen-title) !important;
     font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif !important;
     font-size: var(--ks-seen-title-size);
     font-weight: 500;
     line-height: var(--ks-seen-title-lh);
     letter-spacing: 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
   #MainContent #KsSeen-{{ section.id }} .ks-seen__title a {
+    display: block;
+    overflow: hidden;
     color: inherit !important;
     text-decoration: none;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
   #MainContent #KsSeen-{{ section.id }} .ks-seen__price {
@@ -357,7 +368,7 @@
 
 {% schema %}
 {
-  "name": "Have you seen these",
+  "name": "Have You Seen These",
   "tag": "section",
   "class": "ks-seen-these",
   "settings": [
@@ -413,7 +424,10 @@
     { "type": "range", "id": "padding_x_mobile", "min": 0, "max": 40, "step": 1, "unit": "px", "label": "Padding left and right mobile", "default": 12 }
   ],
   "presets": [
-    { "name": "Have you seen these" }
+    {
+      "name": "Have You Seen These",
+      "category": "Products"
+    }
   ]
 }
 {% endschema %}

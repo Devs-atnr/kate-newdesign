@@ -6,7 +6,7 @@
     assign saved = current.compare_at_price | minus: current.price
     assign pct = saved | times: 100.0 | divided_by: current.compare_at_price | round
   endif
-  assign label = section.settings.button_label | default: 'Add to Bag'
+  assign label = section.settings.button_label | default: section.settings.quick_add_label | default: 'Add to Bag'
 -%}
 <article class="ks-seen__card">
   <a class="ks-seen__media" href="{{ product.url }}"{% if product.featured_image %} style="background-image: url('{{ product.featured_image | image_url: width: 800 }}');"{% endif %}></a>

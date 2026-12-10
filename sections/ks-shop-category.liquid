@@ -101,20 +101,19 @@
     text-decoration: underline;
   }
 
-  #KsCat-{{ section.id }} .ks-cat__feature-label--desktop,
-  #KsCat-{{ section.id }} .ks-cat__feature-label--mobile {
-    position: static;
-    left: auto;
-    bottom: auto;
-    z-index: 1;
-    display: block;
-    transform: none;
-    max-width: 12em;
-    margin: 16px auto 8px;
-    text-align: center;
+  #MainContent #KsCat-{{ section.id }} .ks-cat__feature-label--desktop {
+    position: absolute;
+    left: 22px;
+    bottom: 18px;
+    z-index: 2;
+    display: inline-block;
+    margin: 0;
+    max-width: none;
+    text-align: left;
+    white-space: nowrap;
   }
 
-  #KsCat-{{ section.id }} .ks-cat__feature-label--mobile {
+  #MainContent #KsCat-{{ section.id }} .ks-cat__feature-label--mobile {
     display: none;
   }
 
@@ -160,20 +159,21 @@
 
   #MainContent #KsCat-{{ section.id }} .ks-cat__tile-label {
     position: static;
-    left: auto;
-    bottom: auto;
     z-index: 1;
-    display: inline-block;
-    margin: 14px 8px 18px;
-    max-width: 9em;
-    transform: none;
+    margin: 14px 8px 20px;
+    max-width: 100%;
     text-align: center;
+    white-space: nowrap;
     font-size: var(--ks-cat-tile-size);
     font-weight: var(--ks-cat-tile-weight) !important;
     color: var(--ks-cat-tile-color, #000000) !important;
   }
 
-  #KsCat-{{ section.id }} .ks-cat__tile-label--mobile {
+  #MainContent #KsCat-{{ section.id }} .ks-cat__tile-label--desktop {
+    display: inline-block;
+  }
+
+  #MainContent #KsCat-{{ section.id }} .ks-cat__tile-label--mobile {
     display: none;
   }
 
@@ -197,7 +197,7 @@
       object-fit: contain;
     }
 
-    #KsCat-{{ section.id }} .ks-cat__feature-label--desktop {
+    #MainContent #KsCat-{{ section.id }} .ks-cat__feature-label--desktop {
       display: none;
     }
 
@@ -205,10 +205,15 @@
       line-height: var(--ks-cat-line-m);
     }
 
-    #KsCat-{{ section.id }} .ks-cat__feature-label--mobile {
-      display: block;
-      margin: 14px auto 8px;
-      max-width: 10em;
+    #MainContent #KsCat-{{ section.id }} .ks-cat__feature-label--mobile {
+      display: inline-block;
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      margin: 0;
+      max-width: none;
+      text-align: left;
+      white-space: nowrap;
       font-size: var(--ks-cat-feature-size-m);
       font-weight: var(--ks-cat-feature-weight-m) !important;
       color: var(--ks-cat-feature-color-m, #000000) !important;
@@ -218,14 +223,13 @@
       gap: var(--ks-cat-gap-m);
     }
 
-    #KsCat-{{ section.id }} .ks-cat__tile-label--desktop {
+    #MainContent #KsCat-{{ section.id }} .ks-cat__tile-label--desktop {
       display: none;
     }
 
-    #KsCat-{{ section.id }} .ks-cat__tile-label--mobile {
+    #MainContent #KsCat-{{ section.id }} .ks-cat__tile-label--mobile {
       display: inline-block;
-      margin: 12px 8px 16px;
-      max-width: 9em;
+      margin: 12px 6px 16px;
       font-size: var(--ks-cat-tile-size-m);
       font-weight: var(--ks-cat-tile-weight-m) !important;
     }

@@ -24,11 +24,25 @@
     --ks-joy-overlay: {{ section.settings.overlay_color }};
     --ks-joy-pad-y: {{ section.settings.pad_y }}px;
     --ks-joy-pad-x: {{ section.settings.pad_x }}px;
+    --ks-joy-pad-bottom: {% if section.settings.pad_bottom != blank %}{{ section.settings.pad_bottom }}{% else %}28{% endif %}px;
+    --ks-joy-pad-y-m: {% if section.settings.pad_y_mobile != blank %}{{ section.settings.pad_y_mobile }}{% else %}28{% endif %}px;
+    --ks-joy-pad-x-m: {% if section.settings.pad_x_mobile != blank %}{{ section.settings.pad_x_mobile }}{% else %}16{% endif %}px;
+    --ks-joy-pad-bottom-m: {% if section.settings.pad_bottom_mobile != blank %}{{ section.settings.pad_bottom_mobile }}{% else %}24{% endif %}px;
     --ks-joy-gap: {{ section.settings.card_gap }}px;
     --ks-joy-heading-size: {{ section.settings.heading_size }}px;
     --ks-joy-heading-size-m: {{ section.settings.heading_size_mobile }}px;
     --ks-joy-heading-weight: {{ section.settings.heading_weight | default: 400 }};
+    --ks-joy-heading-weight-m: {{ section.settings.heading_weight_mobile | default: 400 }};
+    --ks-joy-link-size: {% if section.settings.link_size != blank %}{{ section.settings.link_size }}{% else %}11{% endif %}px;
+    --ks-joy-link-size-m: {% if section.settings.link_size_mobile != blank %}{{ section.settings.link_size_mobile }}{% else %}11{% endif %}px;
     --ks-joy-link-weight: {{ section.settings.link_weight | default: 400 }};
+    --ks-joy-link-weight-m: {{ section.settings.link_weight_mobile | default: 400 }};
+    --ks-joy-title-size-m: {% if section.settings.title_size_mobile != blank %}{{ section.settings.title_size_mobile }}{% else %}16{% endif %}px;
+    --ks-joy-title-weight-m: {{ section.settings.title_weight_mobile | default: 400 }};
+    --ks-joy-price-size-m: {% if section.settings.price_size_mobile != blank %}{{ section.settings.price_size_mobile }}{% else %}20{% endif %}px;
+    --ks-joy-compare-size-m: {% if section.settings.compare_size_mobile != blank %}{{ section.settings.compare_size_mobile }}{% else %}16{% endif %}px;
+    --ks-joy-promo-size-m: {% if section.settings.promo_size_mobile != blank %}{{ section.settings.promo_size_mobile }}{% else %}13{% endif %}px;
+    --ks-joy-atc-size-m: {% if section.settings.atc_size_mobile != blank %}{{ section.settings.atc_size_mobile }}{% else %}14{% endif %}px;
   "
   {{ section.shopify_attributes }}
 >
@@ -230,7 +244,7 @@
     width: 100%;
     max-width: none;
     margin: 0;
-    padding: var(--ks-joy-pad-y, 36px) 0 28px;
+    padding: var(--ks-joy-pad-y, 36px) 0 var(--ks-joy-pad-bottom, 28px);
     box-sizing: border-box;
   }
   .ks-joy__head {
@@ -254,7 +268,7 @@
   .ks-joy__link {
     flex: none;
     font-family: HelveticaLTPro-Roman, HelveticaLTW05-Roman, Helvetica, Arial, sans-serif;
-    font-size: 11px;
+    font-size: var(--ks-joy-link-size, 11px);
     font-weight: var(--ks-joy-link-weight, 400);
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -643,22 +657,27 @@
   }
   @media screen and (max-width: 749px) {
     .ks-joy__inner {
-      padding: 28px 0 24px;
+      padding: var(--ks-joy-pad-y-m, 28px) 0 var(--ks-joy-pad-bottom-m, 24px);
     }
     .ks-joy__head {
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 10px;
-      margin-bottom: 18px;
-      padding: 0 var(--ks-joy-pad-x, 20px);
+      gap: 8px;
+      margin-bottom: 8px;
+      padding: 0 var(--ks-joy-pad-x-m, 16px);
     }
     .ks-joy__heading {
       font-size: var(--ks-joy-heading-size-m, 28px);
+      font-weight: var(--ks-joy-heading-weight-m, 400);
+    }
+    .ks-joy__link {
+      font-size: var(--ks-joy-link-size-m, 11px);
+      font-weight: var(--ks-joy-link-weight-m, 400);
     }
     .ks-joy__track-wrap {
-      padding: 0 var(--ks-joy-pad-x, 20px);
-      overflow-x: auto;
+      padding: 0 var(--ks-joy-pad-x-m, 16px);
+      overflow: hidden;
     }
     .ks-joy__track {
       gap: 0;
@@ -668,9 +687,10 @@
       scrollbar-width: none;
     }
     .ks-joy__card {
-      flex: 0 0 78%;
-      width: 78%;
-      max-width: 78%;
+      flex: 0 0 100%;
+      width: 100%;
+      max-width: 100%;
+      padding: 0;
       scroll-snap-align: start;
     }
     .ks-joy__card:hover .ks-joy__panel--desktop,
@@ -679,9 +699,46 @@
     }
     .ks-joy__panel--mobile {
       display: block;
+      padding: 12px 0 0;
+    }
+    .ks-joy__panel--mobile .ks-joy__title {
+      margin-bottom: 8px;
+      font-size: var(--ks-joy-title-size-m, 16px);
+      font-weight: var(--ks-joy-title-weight-m, 400);
+    }
+    .ks-joy__panel--mobile .ks-joy__prices {
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .ks-joy__panel--mobile .ks-joy__price {
+      font-size: var(--ks-joy-price-size-m, 20px);
+    }
+    .ks-joy__panel--mobile .ks-joy__compare {
+      font-size: var(--ks-joy-compare-size-m, 16px);
+    }
+    .ks-joy__panel--mobile .ks-joy__promo {
+      width: 100%;
+      align-self: auto;
+      margin: 0;
+      min-height: 36px;
+      font-size: var(--ks-joy-promo-size-m, 13px);
+    }
+    .ks-joy__panel--mobile .ks-joy__promo strong {
+      font-size: var(--ks-joy-promo-size-m, 13px);
+      color: #ffffff;
+    }
+    .ks-joy__panel--mobile .ks-joy__atc {
+      margin-top: 16px;
+      min-width: 168px;
+      min-height: 44px;
+      background: #ffffff;
+      border: 1px solid #d6d6d6;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      font-size: var(--ks-joy-atc-size-m, 14px);
     }
     .ks-joy__dots {
       display: flex;
+      margin-top: 22px;
     }
   }
 {% endstylesheet %}
@@ -1024,7 +1081,7 @@
     { "type": "color", "id": "overlay_color", "label": "Hover overlay", "default": "#8a8a8a" },
     {
       "type": "header",
-      "content": "Spacing and type"
+      "content": "Desktop type"
     },
     {
       "type": "range",
@@ -1033,18 +1090,8 @@
       "max": 64,
       "step": 1,
       "unit": "px",
-      "label": "Heading size desktop",
+      "label": "Heading size",
       "default": 42
-    },
-    {
-      "type": "range",
-      "id": "heading_size_mobile",
-      "min": 18,
-      "max": 40,
-      "step": 1,
-      "unit": "px",
-      "label": "Heading size mobile",
-      "default": 28
     },
     {
       "type": "select",
@@ -1060,6 +1107,16 @@
       ]
     },
     {
+      "type": "range",
+      "id": "link_size",
+      "min": 9,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Shop link size",
+      "default": 11
+    },
+    {
       "type": "select",
       "id": "link_weight",
       "label": "Shop link font weight",
@@ -1073,24 +1130,28 @@
       ]
     },
     {
-      "type": "range",
-      "id": "card_gap",
-      "min": 0,
-      "max": 40,
-      "step": 2,
-      "unit": "px",
-      "label": "Product gap",
-      "default": 0
+      "type": "header",
+      "content": "Desktop padding"
     },
     {
       "type": "range",
       "id": "pad_y",
-      "min": 12,
+      "min": 0,
       "max": 80,
       "step": 2,
       "unit": "px",
-      "label": "Vertical padding",
+      "label": "Top padding",
       "default": 36
+    },
+    {
+      "type": "range",
+      "id": "pad_bottom",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 28
     },
     {
       "type": "range",
@@ -1101,6 +1162,163 @@
       "unit": "px",
       "label": "Side padding",
       "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Product gap",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile type"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 18,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading size",
+      "default": 28
+    },
+    {
+      "type": "select",
+      "id": "heading_weight_mobile",
+      "label": "Heading font weight",
+      "default": "400",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "link_size_mobile",
+      "min": 9,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Shop link size",
+      "default": 11
+    },
+    {
+      "type": "select",
+      "id": "link_weight_mobile",
+      "label": "Shop link font weight",
+      "default": "400",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "title_size_mobile",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Product title size",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "title_weight_mobile",
+      "label": "Product title font weight",
+      "default": "400",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "price_size_mobile",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Sale price size",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "compare_size_mobile",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Compare price size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "promo_size_mobile",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Promo bar text size",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "atc_size_mobile",
+      "min": 11,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Add to bag text size",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Mobile padding"
+    },
+    {
+      "type": "range",
+      "id": "pad_y_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "pad_bottom_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "pad_x_mobile",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Side padding",
+      "default": 16
     }
   ],
   "presets": [

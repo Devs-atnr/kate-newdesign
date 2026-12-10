@@ -95,37 +95,40 @@
     padding: 48px 40px;
     box-sizing: border-box;
   }
-  #KSSale-{{ section.id }} .ks-sale__eyebrow {
+  #MainContent #KSSale-{{ section.id }} .ks-sale__eyebrow {
     margin: 0;
     color: #ffffff;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: var(--ks-sale-eyebrow, 28px);
+    font-family: GaramondMTProRegular, Baskerville, Georgia, serif !important;
+    font-size: var(--ks-sale-eyebrow, 32px);
     font-weight: 400;
-    line-height: 1.2;
+    line-height: 1.15;
+    letter-spacing: 0;
+    text-transform: none;
   }
-  #KSSale-{{ section.id }} .ks-sale__heading {
+  #MainContent #KSSale-{{ section.id }} .ks-sale__heading {
     margin: 0;
-    max-width: 100%;
+    max-width: 12em;
     color: #ffffff;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: var(--ks-sale-heading, 58px);
+    font-family: GaramondMTProRegular, Baskerville, Georgia, serif !important;
+    font-size: var(--ks-sale-heading, 64px);
     font-weight: 400;
-    line-height: 1.02;
-    letter-spacing: 0.035em;
+    line-height: 0.95;
+    letter-spacing: 0.02em;
     text-transform: uppercase;
   }
-  #KSSale-{{ section.id }} .ks-sale__btn {
+  #MainContent #KSSale-{{ section.id }} .ks-sale__btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 44px;
-    margin-top: 14px;
-    padding: 12px 26px;
+    min-height: 46px;
+    margin-top: 18px;
+    padding: 12px 28px;
     border-radius: 999px;
     text-decoration: none;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
+    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif !important;
+    font-size: {{ section.settings.button_size }}px;
+    font-weight: {{ section.settings.button_weight }};
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
   #KSSale-{{ section.id }} .ks-sale__arrow {
@@ -149,7 +152,11 @@
     #KSSale-{{ section.id }} .ks-sale__content { padding: 32px 20px; gap: 10px; }
     #KSSale-{{ section.id }} .ks-sale__eyebrow { font-size: var(--ks-sale-eyebrow-m, 22px); }
     #KSSale-{{ section.id }} .ks-sale__heading { font-size: var(--ks-sale-heading-m, 40px); max-width: 14ch; line-height: 1.05; }
-    #KSSale-{{ section.id }} .ks-sale__btn { min-height: 42px; padding: 10px 18px; }
+    #MainContent #KSSale-{{ section.id }} .ks-sale__btn {
+      min-height: 42px;
+      padding: 10px 22px;
+      font-size: {{ section.settings.button_size_mobile }}px;
+    }
   }
   #KSSale-{{ section.id }}.is-auto,
   #KSSale-{{ section.id }}.is-auto .ks-sale__slide,
@@ -218,7 +225,15 @@
     { "type": "range", "id": "eyebrow_size", "min": 16, "max": 48, "step": 1, "unit": "px", "label": "Eyebrow size desktop", "default": 28 },
     { "type": "range", "id": "eyebrow_size_mobile", "min": 14, "max": 36, "step": 1, "unit": "px", "label": "Eyebrow size mobile", "default": 22 },
     { "type": "range", "id": "heading_size", "min": 28, "max": 92, "step": 1, "unit": "px", "label": "Heading size desktop", "default": 58 },
-    { "type": "range", "id": "heading_size_mobile", "min": 24, "max": 56, "step": 1, "unit": "px", "label": "Heading size mobile", "default": 36 }
+    { "type": "range", "id": "heading_size_mobile", "min": 24, "max": 56, "step": 1, "unit": "px", "label": "Heading size mobile", "default": 36 },
+    { "type": "range", "id": "button_size", "min": 10, "max": 20, "step": 1, "unit": "px", "label": "Button size", "default": 14 },
+    { "type": "range", "id": "button_size_mobile", "min": 10, "max": 18, "step": 1, "unit": "px", "label": "Button size mobile", "default": 13 },
+    { "type": "select", "id": "button_weight", "label": "Button weight", "default": "500", "options": [
+      { "value": "400", "label": "Regular" },
+      { "value": "500", "label": "Medium" },
+      { "value": "600", "label": "Semibold" },
+      { "value": "700", "label": "Bold" }
+    ]}
   ],
   "blocks": [
     {

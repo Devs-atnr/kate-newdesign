@@ -20,11 +20,11 @@
             "mobile_image": "shopify://shop_images/hero-mobile-12-3-26-2x.webp",
             "mobile_url": "",
             "eyebrow": "End of Season Sale",
-            "heading": "Extra 40% off sale styles",
+            "heading": "Extra 40% off\nSale styles",
             "button_label": "Shop sale",
             "button_link": "shopify://collections/ramadan-specials",
             "text_color": "#ffffff",
-            "button_bg": "rgba(0,0,0,0)",
+            "button_bg": "#ffffff",
             "button_color": "#111111",
             "align": "center",
             "overlay_color": "#000000",
@@ -47,8 +47,11 @@
         "height_mobile": 640,
         "eyebrow_size": 28,
         "eyebrow_size_mobile": 22,
-        "heading_size": 58,
-        "heading_size_mobile": 40
+        "heading_size": 64,
+        "heading_size_mobile": 40,
+        "button_size": 14,
+        "button_size_mobile": 13,
+        "button_weight": "500"
       }
     },
     "ks_joy_sale_Q9N36j": {
@@ -278,7 +281,7 @@
         "feature_weight_mobile": "600",
         "feature_color_mobile": "#000000",
         "tile_size": 14,
-        "tile_weight": "400",
+        "tile_weight": "500",
         "tile_color": "#000000",
         "tile_size_mobile": 11,
         "tile_weight_mobile": "400",

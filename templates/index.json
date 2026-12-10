@@ -237,13 +237,15 @@
         "image_block_DXJ8Ky": {
           "type": "image_block",
           "settings": {
-            "link": "/products/tabby-shoulder-bag-26-ch857",
+            "image": "shopify://shop_images/spotlight-1-desktop-12-3-26-2x.webp",
+            "link": "",
             "link_mobi": "/products/tabby-shoulder-bag-26-ch857"
           }
         },
         "image_block_ixf3ta": {
           "type": "image_block",
           "settings": {
+            "image": "shopify://shop_images/spotlight-2-desktop-12-3-26-2x.webp",
             "link": "/products/brooklyn-shoulder-bag-28-cu068",
             "link_mobi": "/products/brooklyn-shoulder-bag-28-cu068"
           }

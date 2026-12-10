@@ -168,7 +168,7 @@
             "heading_weight": "400",
             "heading_color": "#ffffff",
             "button_font": "sans",
-            "button_size": 16,
+            "button_size": 12,
             "button_size_mobile": 14,
             "button_weight": "400",
             "button_color": "#ffffff"
@@ -191,7 +191,7 @@
             "heading_weight": "400",
             "heading_color": "#000000",
             "button_font": "sans",
-            "button_size": 16,
+            "button_size": 12,
             "button_size_mobile": 14,
             "button_weight": "400",
             "button_color": "#000000"

@@ -382,9 +382,12 @@ predictive-search[beforeopen="true"] .whenBeforeOpen {
   font-weight: 500;
 }
 .ks-search-empty__grid {
-  display: block;
-  max-width: 180px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 160px));
+  gap: 16px;
+  max-width: none;
 }
+.ks-search-empty__viewed[hidden] { display: none; }
 .ks-search-card {
   display: grid;
   gap: 8px;
@@ -522,9 +525,8 @@ ul#predictive-search-results-products-list {
 }
 @media screen and (max-width: 749px) {
   .ks-search-empty { grid-template-columns: 1fr; padding: 8px 0 28px; gap: 28px; }
-  .ks-search-empty__grid { max-width: 160px; }
-  ul#predictive-search-results-products-list,
-  .ks-search-empty__grid {
+  .ks-search-empty__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 360px; }
+  ul#predictive-search-results-products-list {
     display: flex;
     gap: 16px;
     overflow-x: auto;

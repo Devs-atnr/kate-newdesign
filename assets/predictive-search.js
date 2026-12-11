@@ -101,12 +101,87 @@ this.input.form.addEventListener('reset', () => {
     });
   }
 
+  formatStoredMoney(cents) {
+    const format = (window.Shopify && window.Shopify.money_format) || '${{amount}}';
+    if (window.Shopify && typeof window.Shopify.formatMoney === 'function') {
+      return window.Shopify.formatMoney(cents, format);
+    }
+    const amount = (Number(cents) / 100).toFixed(0);
+    return String(format).replace(/\{\{\s*amount[^}]*\}\}/, amount);
+  }
+
+  viewedCard(item) {
+    const title = this.escapeHtml(item.productTitle || '');
+    const url = this.escapeHtml(item.productUrl || '#');
+    const img = item.productImg
+      ? '<span class="ks-search-card__media"><img src="' + this.escapeHtml(item.productImg) + '" alt=""></span>'
+      : '<span class="ks-search-card__media"></span>';
+    let price = '<span>' + this.escapeHtml(item.productPrice || '') + '</span>';
+    if (item.productCompare) {
+      price = '<span class="ks-search-card__sale">' + this.escapeHtml(item.productPrice) + '</span>'
+        + '<s>' + this.escapeHtml(item.productCompare) + '</s>'
+        + (item.productPercent ? '<span class="ks-search-card__sale">(' + this.escapeHtml(item.productPercent) + '%)</span>' : '');
+    }
+    return '<a class="ks-search-card" href="' + url + '">' + img
+      + '<span class="ks-search-card__title">' + title + '</span>'
+      + '<span class="ks-search-card__price">' + price + '</span></a>';
+  }
+
+  escapeHtml(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  renderRecentProducts() {
+    const root = this.beforeOpenContainer;
+    const grid = root?.querySelector('[data-ks-viewed-grid]');
+    const wrap = root?.querySelector('[data-ks-viewed]');
+    if (!grid || !wrap) return;
+
+    let stored = [];
+    try { stored = JSON.parse(localStorage.getItem('recently_viewed')) || []; } catch (e) { stored = []; }
+    if (!Array.isArray(stored) || !stored.length) {
+      wrap.setAttribute('hidden', '');
+      grid.innerHTML = '';
+      return;
+    }
+
+    const items = stored.slice(-4).reverse();
+    const paint = () => {
+      grid.innerHTML = items.map((item) => this.viewedCard(item)).join('');
+      wrap.removeAttribute('hidden');
+    };
+    const missing = items.filter((item) => item && item.productHandle && !item.productPrice);
+    if (!missing.length) {
+      paint();
+      return;
+    }
+
+    Promise.all(missing.map((item) => fetch('/products/' + encodeURIComponent(item.productHandle) + '.js')
+      .then((response) => response.json())
+      .then((product) => {
+        item.productTitle = item.productTitle || product.title;
+        item.productUrl = item.productUrl || product.url;
+        item.productImg = item.productImg || (product.featured_image || '');
+        item.productPrice = this.formatStoredMoney(product.price);
+        if (product.compare_at_price && product.compare_at_price > product.price) {
+          item.productCompare = this.formatStoredMoney(product.compare_at_price);
+          item.productPercent = Math.round(((product.compare_at_price - product.price) * 100) / product.compare_at_price);
+        }
+      })
+      .catch(() => {}))).then(paint);
+  }
+
   renderRecentSearches() {
     const header = document.querySelector('sticky-header, .header-wrapper, .header');
     if (header && this.beforeOpenContainer) {
       this.beforeOpenContainer.style.top = header.getBoundingClientRect().bottom + 'px';
     }
     if (this.beforeOpenContainer) this.beforeOpenContainer.removeAttribute('hidden');
+    this.renderRecentProducts();
     this.beforeOpenContainer?.querySelectorAll('[data-popular-term]').forEach((btn) => {
       if (btn.dataset.bound) return;
       btn.dataset.bound = 'true';

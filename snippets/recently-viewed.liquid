@@ -67,10 +67,13 @@
 <script>
   function setRecentlyViewedPdp() {
     const pdpData = {
-      productTitle: "{{ product.title | escape }}",
-      productImg: "{{ product.featured_image | img_url: '400x' }}",
+      productTitle: {{ product.title | json }},
+      productImg: "{{ product.featured_image | image_url: width: 480 }}",
       productUrl: "{{ product.url }}",
-      productHandle: "{{ product.handle }}"
+      productHandle: "{{ product.handle }}",
+      productPrice: {{ product.selected_or_first_available_variant.price | money_without_trailing_zeros | json }},
+      productCompare: {% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}{{ product.selected_or_first_available_variant.compare_at_price | money_without_trailing_zeros | json }}{% else %}""{% endif %},
+      productPercent: {% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}{{ product.selected_or_first_available_variant.compare_at_price | minus: product.selected_or_first_available_variant.price | times: 100.0 | divided_by: product.selected_or_first_available_variant.compare_at_price | round }}{% else %}0{% endif %}
     };
 
     if (!pdpData.productTitle || !pdpData.productImg || !pdpData.productUrl || !pdpData.productHandle) return;

@@ -237,12 +237,28 @@ this.input.form.addEventListener('reset', () => {
       });
   }
 
+  placePanel() {
+    const header = document.querySelector('sticky-header, .header-wrapper, .header');
+    if (!header || !this.beforeOpenContainer) return;
+    const top = Math.max(0, Math.round(header.getBoundingClientRect().bottom));
+    this.beforeOpenContainer.style.top = top + 'px';
+  }
+
+  bindPanelScroll() {
+    if (this._panelScrollBound) return;
+    this._panelScrollBound = true;
+    this._onPanelScroll = () => {
+      if (!this.hasAttribute('beforeopen') && !this.hasAttribute('open')) return;
+      this.placePanel();
+    };
+    window.addEventListener('scroll', this._onPanelScroll, { passive: true });
+    window.addEventListener('resize', this._onPanelScroll, { passive: true });
+  }
+
   renderRecentSearches() {
     this.setAttribute('beforeopen', 'true');
-    const header = document.querySelector('sticky-header, .header-wrapper, .header');
-    if (header && this.beforeOpenContainer) {
-      this.beforeOpenContainer.style.top = header.getBoundingClientRect().bottom + 'px';
-    }
+    this.bindPanelScroll();
+    this.placePanel();
     if (this.beforeOpenContainer) this.beforeOpenContainer.removeAttribute('hidden');
     this.renderRecentProducts();
     this.beforeOpenContainer?.querySelectorAll('[data-popular-term]').forEach((btn) => {
@@ -394,23 +410,41 @@ this.input.form.addEventListener('reset', () => {
       if (!img || frames.length < 2) return;
       let index = 0;
       let timer;
-      img.style.transition = 'opacity 0.25s ease';
+      let showingFirst = true;
+      const nextImg = img.cloneNode(false);
+      nextImg.style.opacity = '0';
+      nextImg.removeAttribute('src');
+      img.parentElement.appendChild(nextImg);
+      const layers = [img, nextImg];
       card.addEventListener('mouseenter', () => {
         clearInterval(timer);
         timer = setInterval(() => {
           index = (index + 1) % frames.length;
-          img.style.opacity = '0';
-          window.setTimeout(() => {
-            img.src = frames[index];
-            img.style.opacity = '1';
-          }, 160);
-        }, 700);
+          const incoming = layers[showingFirst ? 1 : 0];
+          const outgoing = layers[showingFirst ? 0 : 1];
+          const reveal = () => {
+            incoming.style.opacity = '1';
+            outgoing.style.opacity = '0';
+            showingFirst = !showingFirst;
+          };
+          if (incoming.getAttribute('src') === frames[index]) {
+            reveal();
+            return;
+          }
+          incoming.onload = () => {
+            incoming.onload = null;
+            reveal();
+          };
+          incoming.src = frames[index];
+        }, 900);
       });
       card.addEventListener('mouseleave', () => {
         clearInterval(timer);
         index = 0;
-        img.style.opacity = '1';
+        showingFirst = true;
         img.src = frames[0];
+        img.style.opacity = '1';
+        nextImg.style.opacity = '0';
       });
     });
   }

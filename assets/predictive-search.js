@@ -242,6 +242,10 @@ this.input.form.addEventListener('reset', () => {
     if (!header || !this.beforeOpenContainer) return;
     const top = Math.max(0, Math.round(header.getBoundingClientRect().bottom));
     this.beforeOpenContainer.style.top = top + 'px';
+    const empty = this.beforeOpenContainer.querySelector('.ks-search-empty');
+    if (!empty || !this.input) return;
+    const sideLeft = this.input.getBoundingClientRect().left - empty.getBoundingClientRect().left;
+    if (sideLeft > 80) empty.style.setProperty('--ks-side-left', Math.round(sideLeft) + 'px');
   }
 
   bindPanelScroll() {

@@ -101,13 +101,6 @@
         "pad_x_mobile": 48
       }
     },
-    "custom_slider": {
-      "type": "custom-slider",
-      "name": "Custom product carousel",
-      "settings": {
-        "include_margins": true
-      }
-    },
     "summer_sale_banner_QrxFYW": {
       "type": "summer-sale-banner",
       "disabled": true,
@@ -492,68 +485,15 @@
         "divider_width": 1,
         "divider_inset": 38
       }
-    },
-    "ks_product_carousel_PtMiUx": {
-      "type": "ks-product-carousel",
-      "name": "KS product carousel",
-      "settings": {
-        "show_desktop": true,
-        "show_mobile": true,
-        "heading": "Have You Seen These...",
-        "collection": "fp_tech",
-        "products_to_show": 8,
-        "button_label": "Add to Bag",
-        "columns_desktop": 4,
-        "columns_mobile": 3,
-        "show_arrows": true,
-        "bg_color": "#ffffff",
-        "image_bg": "#f0f0f0",
-        "heading_color": "#1a1a1a",
-        "title_color": "#2c2c2c",
-        "price_color": "#2c2c2c",
-        "sale_color": "#c21b32",
-        "compare_color": "#222222",
-        "button_color": "#1a1a1a",
-        "button_bg": "#ffffff",
-        "arrow_color": "#111111",
-        "heading_size": 30,
-        "heading_line": 36,
-        "heading_size_mobile": 24,
-        "heading_line_mobile": 28,
-        "title_size": 12,
-        "title_line": 16,
-        "title_size_mobile": 11,
-        "title_line_mobile": 14,
-        "price_size": 12,
-        "price_line": 16,
-        "price_size_mobile": 11,
-        "price_line_mobile": 14,
-        "button_size": 12,
-        "button_line": 16,
-        "button_size_mobile": 11,
-        "button_line_mobile": 14,
-        "max_width": 840,
-        "gap": 10,
-        "gap_mobile": 8,
-        "padding_y": 40,
-        "padding_x": 80,
-        "padding_y_mobile": 28,
-        "padding_x_mobile": 12,
-        "quick_add_label": "Add to Bag",
-        "card_gap": 16,
-        "card_bg": "#f0f0f0"
-      }
     }
   },
   "order": [
     "ks_sale_hero",
     "ks_joy_sale_Q9N36j",
-    "custom_slider",
     "summer_sale_banner_QrxFYW",
     "image_collage_grid_GFEMHY",
     "ks_shop_category_xWCGtT",
     "rich_text_JBdP7K",
-    "ks_feature_benefits_bar",
-    "ks_product_carousel_PtMiUx"
+    "ks_feature_benefits_bar"
   ]
 }

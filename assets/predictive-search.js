@@ -159,16 +159,21 @@ setupEventListeners() {
   }
 
   formatStoredMoney(cents) {
-    const amount = Math.round(Number(cents)) / 100;
-    const text = amount.toFixed(2).replace(/\.00$/, '');
-    return 'SAR ' + text;
+    const amount = Math.round(Number(cents) / 100);
+    return 'SAR ' + amount.toLocaleString('en-US');
   }
 
   toSar(value) {
     let text = String(value == null ? '' : value);
     text = text.replace(/\.00(?!\d)/g, '');
-    text = text.replace(/sar/ig, '').replace(/[$€£]/g, '').replace(/\s+/g, ' ').trim();
+    text = text.replace(/sar|ر\.?\s*س\.?|﷼/ig, '');
+    text = text.replace(/\bsr\b/ig, '');
+    text = text.replace(/[$€£]/g, '').replace(/,/g, '').replace(/\s+/g, ' ').trim();
     if (!text) return '';
+    const num = Number(text);
+    if (!Number.isNaN(num)) {
+      text = Math.round(num).toLocaleString('en-US');
+    }
     return 'SAR ' + text;
   }
 

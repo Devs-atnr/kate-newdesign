@@ -1024,14 +1024,60 @@ transform: scale(1.03);
     #shopify-section-{{ section.id }} .menu-drawer__utility-links > .menu-drawer__account { order: 1; }
     #shopify-section-{{ section.id }} .ks-drawer-country { order: 2; }
     #shopify-section-{{ section.id }} .menu_bootem { order: 3; }
-    #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search .field,
-    #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search .search__input {
+    #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search .field {
+      position: relative !important;
+      display: flex !important;
+      align-items: center !important;
+      width: 100% !important;
+      max-width: none !important;
+      min-height: 48px !important;
+      margin: 0 !important;
+      padding: 0 44px 0 40px !important;
       border: 0 !important;
-      border-bottom: 1px solid #e5e5e5 !important;
+      border-bottom: 1px solid #d8d8d8 !important;
       border-radius: 0 !important;
       box-shadow: none !important;
       background: transparent !important;
-      min-height: 44px;
+    }
+    #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search .search__input {
+      position: static !important;
+      inset: auto !important;
+      width: 100% !important;
+      height: 48px !important;
+      min-height: 48px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      font-size: 15px !important;
+      text-align: left !important;
+    }
+    #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search .field__label {
+      display: none !important;
+    }
+    #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search .search__button {
+      position: absolute !important;
+      left: 0 !important;
+      right: auto !important;
+      top: 50% !important;
+      transform: translateY(-50%) !important;
+      width: 24px !important;
+      height: 24px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search .search__button .svg-wrapper {
+      transform: none !important;
+      padding: 0 !important;
+      justify-content: center !important;
+    }
+    #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search .reset__button {
+      position: absolute !important;
+      right: 0 !important;
+      top: 50% !important;
+      transform: translateY(-50%) !important;
+      opacity: 1 !important;
     }
     #shopify-section-{{ section.id }} .header__heading-logo {
       width: var(--logo-w-m);
@@ -1923,9 +1969,21 @@ padding: 0;
 
             .search__button.field__button span.svg-wrapper {
     justify-content: end;
-    transform: rotate(16deg);
-                  padding-bottom: 5px;
+    transform: none;
+    padding-bottom: 0;
 }
+            predictive-search[beforeopen="true"] .desktop-search .field,
+            predictive-search[open] .desktop-search .field,
+            .desktop-search:has(predictive-search[beforeopen="true"]) .field,
+            .desktop-search:has(predictive-search[open]) .field {
+              width: 220px !important;
+            }
+            .desktop-search .field__label {
+              display: none !important;
+            }
+            .desktop-search .search__input::placeholder {
+              opacity: 1 !important;
+            }
         @media only screen and (min-width: 769px) {
                       ul#predictive-search-results-products-list li {
     width: calc(25%);
@@ -1966,8 +2024,8 @@ padding: 0;
           type="search"
           name="q"
           value="{{ search.terms | escape }}"
-          placeholder="Search"
-          data-placeholder="Search"
+          placeholder="What can we help you find?"
+          data-placeholder="What can we help you find?"
           {%- if settings.predictive_search_enabled -%}
             role="combobox"
             aria-expanded="false"
@@ -2127,8 +2185,8 @@ padding: 0;
   type="search"
   name="q"
   value="{{ search.terms | escape }}"
-  placeholder="Search"
-  data-placeholder="Search"
+  placeholder="What are you looking for?"
+  data-placeholder="What are you looking for?"
   {%- if settings.predictive_search_enabled -%}
     role="combobox"
     aria-expanded="false"

@@ -408,7 +408,7 @@ predictive-search[beforeopen="true"] .whenBeforeOpen .under_search_R {
 .ks-search-empty__mobile { display: none; }
 .ks-search-empty__desktop { display: block; }
 .ks-search-empty__viewed {
-  max-width: calc(var(--ks-side-left, 72%) - 96px);
+  max-width: calc(var(--ks-side-left, 72%) - 72px);
 }
 .ks-search-empty__side {
   position: absolute;
@@ -417,7 +417,7 @@ predictive-search[beforeopen="true"] .whenBeforeOpen .under_search_R {
   display: grid;
   gap: 28px;
   align-content: start;
-  width: 260px;
+  width: min(280px, calc(100% - var(--ks-side-left, 72%)));
 }
 .ks-search-empty__side-head {
   display: flex;
@@ -451,10 +451,10 @@ predictive-search[beforeopen="true"] .whenBeforeOpen .under_search_R {
 }
 .ks-search-empty__grid {
   display: grid;
-  grid-template-columns: repeat(4, 182px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
-  width: max-content;
-  max-width: 100%;
+  width: 100%;
+  max-width: 776px;
   align-items: start;
 }
 .ks-search-empty__viewed[hidden] { display: none; }
@@ -464,13 +464,16 @@ predictive-search[beforeopen="true"] .whenBeforeOpen .under_search_R {
   color: #111;
   text-decoration: none;
   text-align: left;
+  min-width: 0;
 }
 .ks-search-card__media,
 .ks-result-card__media {
   display: block;
   position: relative;
-  width: 182px;
-  height: 230px;
+  width: 100%;
+  max-width: 182px;
+  aspect-ratio: 182 / 230;
+  height: auto;
   background: #f0f0f0;
   overflow: hidden;
   font-size: 0;
@@ -490,9 +493,12 @@ predictive-search[beforeopen="true"] .whenBeforeOpen .under_search_R {
   transition: opacity 0.55s ease;
 }
 .ks-search-card__title {
-  display: block;
-  font-family: MaisonNeueMedium, "Maison Neue", HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
-  font-size: 14px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+  font-size: 13px;
   font-weight: 400;
   line-height: 1.3;
   letter-spacing: 0;
@@ -500,12 +506,15 @@ predictive-search[beforeopen="true"] .whenBeforeOpen .under_search_R {
 }
 .ks-search-card__price {
   display: block;
-  font-family: MaisonNeueMedium, "Maison Neue", HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
-  font-size: 14px;
+  font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+  font-size: 13px;
   font-weight: 400;
   line-height: 1.3;
   letter-spacing: 0;
   color: #222;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .ks-search-card__sale { color: #2f7a52; }
 .ks-search-card__price s {
@@ -615,8 +624,8 @@ ul#predictive-search-results-products-list li {
 .ks-result-card__title,
 .predictive-search__item-heading.ks-result-card__title {
   margin: 0 !important;
-  font-family: MaisonNeueMedium, "Maison Neue", HelveticaLTPro-Roman, Helvetica, Arial, sans-serif !important;
-  font-size: 14px !important;
+  font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif !important;
+  font-size: 13px !important;
   font-weight: 400 !important;
   line-height: 1.3 !important;
   letter-spacing: 0 !important;
@@ -626,8 +635,8 @@ ul#predictive-search-results-products-list li {
 }
 .ks-result-card__price {
   margin: 0;
-  font-family: MaisonNeueMedium, "Maison Neue", HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
-  font-size: 14px;
+  font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+  font-size: 13px;
   font-weight: 400;
   line-height: 1.3;
   color: #222;
@@ -744,14 +753,23 @@ ul#predictive-search-results-products-list li {
     grid-template-columns: none;
   }
   .ks-search-card__media,
-  .ks-result-card__media { width: 132px; height: 167px; }
-  .ks-search-card,
+  .ks-result-card__media { max-width: none; width: 100%; aspect-ratio: 182 / 230; height: auto; }
+  .ks-search-mobile__grid .ks-search-card { width: auto; }
   ul#predictive-search-results-products-list li { width: 132px; flex: 0 0 132px; }
-  ul#predictive-search-results-products-list li { width: 132px; }
+}
+/* Force mobile layout whenever the mobile search chrome is open (theme editor + phones). */
+.header.is-mobile-search .ks-search-empty__desktop { display: none !important; }
+.header.is-mobile-search .ks-search-empty__mobile { display: grid !important; gap: 28px; }
+.header.is-mobile-search .ks-search-empty {
+  min-height: 0;
+  padding: 12px 0 32px;
+  background: var(--ks-search-mobile-bg, #f2f2f2);
 }
 @media screen and (min-width: 990px) {
   .ks-search-empty__mobile { display: none !important; }
   .ks-search-empty__desktop { display: block !important; }
+  .header.is-mobile-search .ks-search-empty__desktop { display: none !important; }
+  .header.is-mobile-search .ks-search-empty__mobile { display: grid !important; gap: 28px; }
 }
 .recent_ViedBox h2.title.inline-richtext {
     font-size: 12px;

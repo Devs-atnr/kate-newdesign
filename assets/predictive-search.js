@@ -113,9 +113,11 @@ this.input.form.addEventListener('reset', () => {
   viewedCard(item) {
     const title = this.escapeHtml(item.productTitle || '');
     const url = this.escapeHtml(item.productUrl || '#');
-    const img = item.productImg
-      ? '<span class="ks-search-card__media"><img src="' + this.escapeHtml(item.productImg) + '" alt=""></span>'
-      : '<span class="ks-search-card__media"></span>';
+    const img = '<span class="ks-search-card__media">'
+      + (item.productImg
+        ? '<img src="' + this.escapeHtml(item.productImg) + '" alt="" onerror="this.remove()">'
+        : '')
+      + '</span>';
     let price = '<span>' + this.escapeHtml(item.productPrice || '') + '</span>';
     if (item.productCompare) {
       price = '<span class="ks-search-card__sale">' + this.escapeHtml(item.productPrice) + '</span>'
@@ -154,7 +156,7 @@ this.input.form.addEventListener('reset', () => {
       grid.innerHTML = items.map((item) => this.viewedCard(item)).join('');
       wrap.removeAttribute('hidden');
     };
-    const missing = items.filter((item) => item && item.productHandle && !item.productPrice);
+    const missing = items.filter((item) => item && item.productHandle && (!item.productPrice || !item.productImg));
     if (!missing.length) {
       paint();
       return;
@@ -165,7 +167,10 @@ this.input.form.addEventListener('reset', () => {
       .then((product) => {
         item.productTitle = item.productTitle || product.title;
         item.productUrl = item.productUrl || product.url;
-        item.productImg = item.productImg || (product.featured_image || '');
+        item.productImg = item.productImg || product.featured_image || (product.images && product.images[0]) || '';
+        if (item.productImg && item.productImg.indexOf('//') === -1) {
+          item.productImg = window.location.origin + item.productImg;
+        }
         item.productPrice = this.formatStoredMoney(product.price);
         if (product.compare_at_price && product.compare_at_price > product.price) {
           item.productCompare = this.formatStoredMoney(product.compare_at_price);

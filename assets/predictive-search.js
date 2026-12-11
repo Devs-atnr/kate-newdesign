@@ -102,12 +102,17 @@ this.input.form.addEventListener('reset', () => {
   }
 
   formatStoredMoney(cents) {
-    const format = (window.Shopify && window.Shopify.money_format) || '${{amount}}';
-    if (window.Shopify && typeof window.Shopify.formatMoney === 'function') {
-      return window.Shopify.formatMoney(cents, format);
-    }
-    const amount = (Number(cents) / 100).toFixed(0);
-    return String(format).replace(/\{\{\s*amount[^}]*\}\}/, amount);
+    const amount = Math.round(Number(cents)) / 100;
+    const text = amount.toFixed(2).replace(/\.00$/, '');
+    return 'SAR ' + text;
+  }
+
+  toSar(value) {
+    let text = String(value == null ? '' : value);
+    text = text.replace(/\.00(?!\d)/g, '');
+    text = text.replace(/sar/ig, '').replace(/[$€£]/g, '').replace(/\s+/g, ' ').trim();
+    if (!text) return '';
+    return 'SAR ' + text;
   }
 
   viewedCard(item) {
@@ -118,10 +123,10 @@ this.input.form.addEventListener('reset', () => {
         ? '<img src="' + this.escapeHtml(item.productImg) + '" alt="" onerror="this.remove()">'
         : '')
       + '</span>';
-    let price = '<span>' + this.escapeHtml(item.productPrice || '') + '</span>';
+    let price = '<span>' + this.escapeHtml(this.toSar(item.productPrice)) + '</span>';
     if (item.productCompare) {
-      price = '<span class="ks-search-card__sale">' + this.escapeHtml(item.productPrice) + '</span>'
-        + '<s>' + this.escapeHtml(item.productCompare) + '</s>'
+      price = '<span class="ks-search-card__sale">' + this.escapeHtml(this.toSar(item.productPrice)) + '</span>'
+        + '<s>' + this.escapeHtml(this.toSar(item.productCompare)) + '</s>'
         + (item.productPercent ? '<span class="ks-search-card__sale">(' + this.escapeHtml(item.productPercent) + '%)</span>' : '');
     }
     return '<a class="ks-search-card" href="' + url + '">' + img

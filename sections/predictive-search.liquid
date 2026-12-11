@@ -148,47 +148,51 @@
                     class="predictive-search__item predictive-search__item--link-with-thumbnail link link--text"
                     tabindex="-1"
                   >
+{%- liquid
+  assign ks_variant = product.selected_or_first_available_variant
+  assign ks_price = ks_variant.price
+  assign ks_compare = ks_variant.compare_at_price
+  assign ks_price_text = ks_price | money_without_currency | replace: '.00', '' | replace: 'SAR', '' | replace: '$', '' | strip
+  assign ks_compare_text = ks_compare | money_without_currency | replace: '.00', '' | replace: 'SAR', '' | replace: '$', '' | strip
+-%}
+<span class="ks-result-card__media">
 {%- if product.featured_media != blank -%}
-  {% assign media = product.featured_media %}
-  
-  {% if media.media_type == 'video' %}
-    {{ media | media_tag: 
-      image_size: '600x', 
-      autoplay: true, 
-      loop: true, 
-      muted: true, 
-      playsinline: true, 
-      preload: 'metadata', 
+  {%- assign media = product.featured_media -%}
+  {%- if media.media_type == 'video' -%}
+    {{ media | media_tag:
+      image_size: '600x',
+      autoplay: true,
+      loop: true,
+      muted: true,
+      playsinline: true,
+      preload: 'metadata',
       controls: false,
       class: 'predictive-search__image'
     }}
   {%- else -%}
-    <img 
-      src="{{ media | image_url: width: 600 }}" 
-      srcset="
-        {{ media | image_url: width: 300 }} 300w,
-        {{ media | image_url: width: 600 }} 600w,
-        {{ media | image_url: width: 900 }} 900w
-      "
-      sizes="(min-width: 768px) 600px, 100vw"
-      alt="{{ media.alt | escape }}"
+    <img
+      src="{{ media | image_url: width: 600 }}"
+      alt=""
       class="predictive-search__image"
       loading="lazy"
+      width="600"
+      height="600"
     >
-  {% endif %}
+  {%- endif -%}
 {%- endif -%}
-
-                    <div class="predictive-search__item-content{% unless settings.predictive_search_show_vendor or settings.predictive_search_show_price %} predictive-search__item-content--centered{% endunless %}">
-                      {%- if settings.predictive_search_show_vendor -%}
-                        <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
-                        <div class="predictive-search__item-vendor caption-with-letter-spacing">
-                          {{ product.vendor }}
-                        </div>
-                      {%- endif -%}
-                      <p class="predictive-search__item-heading h5">{{ product.title | escape }}</p>
-                      {%- if settings.predictive_search_show_price -%}
-                        {% render 'price', product: product, use_variant: true, show_badges: false %}
-                      {%- endif -%}
+</span>
+                    <div class="predictive-search__item-content ks-result-card__copy">
+                      <p class="predictive-search__item-heading ks-result-card__title">{{ product.title | escape }}</p>
+                      <p class="ks-result-card__price">
+                        {%- if ks_compare > ks_price -%}
+                          {%- assign ks_off = ks_compare | minus: ks_price | times: 100.0 | divided_by: ks_compare | round -%}
+                          <span class="ks-result-card__sale">SAR {{ ks_price_text }}</span>
+                          <s>SAR {{ ks_compare_text }}</s>
+                          <span class="ks-result-card__sale">({{ ks_off }}%)</span>
+                        {%- else -%}
+                          <span>SAR {{ ks_price_text }}</span>
+                        {%- endif -%}
+                      </p>
                     </div>
                   </a>
                 </li>

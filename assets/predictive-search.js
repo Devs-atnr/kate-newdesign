@@ -21,6 +21,10 @@ setupEventListeners() {
   this.input.addEventListener('pointerdown', () => {
     this.pointerInside = true;
     this.openedAt = Date.now();
+    if ((this.hasAttribute('beforeopen') || this.hasAttribute('open')) && !this.getQuery().length) {
+      this.hidePanel(true);
+      return;
+    }
     this.showPanel();
   });
   this.addEventListener('focusout', this.onFocusOut.bind(this));
@@ -33,10 +37,21 @@ setupEventListeners() {
   });
   this.addEventListener('keyup', this.onKeyup.bind(this));
   this.addEventListener('keydown', this.onKeydown.bind(this));
+  const searchBtn = this.querySelector('.search__button');
+  if (searchBtn) {
+    searchBtn.addEventListener('click', (event) => {
+      if (!this.getQuery().length && (this.hasAttribute('beforeopen') || this.hasAttribute('open'))) {
+        event.preventDefault();
+        this.hidePanel(true);
+      }
+    });
+  }
   document.addEventListener('pointerdown', (event) => {
     if (!this.hasAttribute('beforeopen') && !this.hasAttribute('open')) return;
     if (this.contains(event.target)) return;
-    if (event.target.closest('[data-open-mobile-search], .ks-mobile-search')) return;
+    if (event.target.closest('[data-open-mobile-search], .ks-mobile-search, .ks-search-close')) return;
+    // Ignore scrollbars / non-primary buttons; never close from scroll itself.
+    if (event.button != null && event.button !== 0) return;
     this.hidePanel(true);
   });
   document.addEventListener('keydown', (event) => {
@@ -80,6 +95,7 @@ setupEventListeners() {
     this.removeAttribute('beforeopen');
     if (this.beforeOpenContainer) this.beforeOpenContainer.setAttribute('hidden', true);
     this.close(clearResults);
+    this.isOpen = false;
     document.documentElement.classList.remove('ks-search-open');
     document.body.classList.remove('ks-search-open');
     const header = document.querySelector('.header');
@@ -153,9 +169,10 @@ setupEventListeners() {
   }
 
   onFocusOut(event) {
-    if (event.relatedTarget && this.contains(event.relatedTarget)) return;
+    // Keep the desktop panel open while scrolling / clicking inside it.
+    // Closing is intentional only: Escape, outside click, reset, or search toggle.
     if (this.hasAttribute('beforeopen') || this.hasAttribute('open')) return;
-    this.scheduleClose();
+    if (event.relatedTarget && this.contains(event.relatedTarget)) return;
   }
 
   formatStoredMoney(cents) {
@@ -282,6 +299,7 @@ setupEventListeners() {
   bindPanelScroll() {
     if (this._panelScrollBound) return;
     this._panelScrollBound = true;
+    // Reposition under the header only. Never close on scroll/wheel.
     this._onPanelScroll = () => {
       if (!this.hasAttribute('beforeopen') && !this.hasAttribute('open')) return;
       this.placePanel();
@@ -327,11 +345,18 @@ setupEventListeners() {
 
   renderRecentSearches() {
     this.setAttribute('beforeopen', 'true');
+    this.isOpen = true;
     this.bindPanelScroll();
     this.placePanel();
     if (this.beforeOpenContainer) this.beforeOpenContainer.removeAttribute('hidden');
     document.documentElement.classList.add('ks-search-open');
     document.body.classList.add('ks-search-open');
+    const sticky = document.querySelector('sticky-header');
+    const section = document.querySelector('.section-header');
+    if (section) {
+      section.classList.add('shopify-section-header-sticky');
+      section.classList.remove('shopify-section-header-hidden');
+    }
     this.renderRecentProducts();
     this.fillRecentList();
     this.beforeOpenContainer?.querySelectorAll('[data-popular-term]').forEach((btn) => {

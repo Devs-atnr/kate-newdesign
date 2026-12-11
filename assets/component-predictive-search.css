@@ -339,6 +339,14 @@ predictive-search[loading] .predictive-search__results-groups-wrapper ~ .predict
 }
 
 
+html.ks-search-open .section-header.shopify-section-header-hidden {
+  transform: translateY(0) !important;
+}
+html.ks-search-open .section-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
 predictive-search[beforeopen="true"] .whenBeforeOpen {
     position: fixed;
     left: 0;
@@ -348,8 +356,9 @@ predictive-search[beforeopen="true"] .whenBeforeOpen {
     transform: none;
     height: auto;
     background: transparent;
-    z-index: 30;
-    transition: top 0.28s ease, opacity 0.28s ease, transform 0.28s ease;
+    z-index: 35;
+    transition: top 0.28s ease, opacity 0.28s ease;
+    pointer-events: auto;
 }
 predictive-search[beforeopen="true"] .whenBeforeOpen::before {
   content: "";
@@ -652,6 +661,7 @@ ul#predictive-search-results-products-list li {
   font-style: normal;
 }
 .ks-ask {
+  display: none !important;
   background: var(--ks-ask-bg, #fff8ee);
   border: 1px solid var(--ks-ask-border, #d90804);
   border-radius: 8px;

@@ -46,10 +46,23 @@ class StickyHeader extends HTMLElement {
         observer.observe(this.header);
     }
 
+    isSearchPanelOpen() {
+        if (document.documentElement.classList.contains("ks-search-open")) return true;
+        const search = this.predictiveSearch || this.querySelector("predictive-search");
+        if (!search) return false;
+        return search.isOpen || search.hasAttribute("beforeopen") || search.hasAttribute("open");
+    }
+
     onScroll() {
         const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
 
-        if (this.predictiveSearch && this.predictiveSearch.isOpen) return;
+        // Keep header + desktop search panel visible while the panel is open.
+        if (this.isSearchPanelOpen()) {
+            this.header.classList.add("scrolled-past-header", "shopify-section-header-sticky");
+            this.header.classList.remove("shopify-section-header-hidden");
+            this.currentScrollTop = scrollTop;
+            return;
+        }
 
         if (scrollTop > this.currentScrollTop && scrollTop > this.headerBounds.bottom) {
             this.header.classList.add("scrolled-past-header");
@@ -78,6 +91,7 @@ class StickyHeader extends HTMLElement {
 
     hide() {
         if (this.headerIsAlwaysSticky) return;
+        if (this.isSearchPanelOpen()) return;
         this.header.classList.add("shopify-section-header-hidden", "shopify-section-header-sticky");
         this.closeMenuDisclosure();
         this.closeSearchModal();
@@ -114,12 +128,18 @@ customElements.define("sticky-header", StickyHeader);
 // Hover Mega menu opening function
 function closeHeaderSearch() {
     document.querySelectorAll("predictive-search").forEach((search) => {
+        if (typeof search.hidePanel === "function") {
+            search.hidePanel(true);
+            return;
+        }
         search.removeAttribute("beforeopen");
         const input = search.querySelector('input[type="search"]');
         if (input) input.blur();
         if (typeof search.close === "function") search.close(true);
     });
     document.querySelectorAll("[data-before-open]").forEach((panel) => panel.setAttribute("hidden", ""));
+    document.documentElement.classList.remove("ks-search-open");
+    document.body.classList.remove("ks-search-open");
 }
 
 function bindMegaMenuHover(item) {

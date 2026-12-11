@@ -1,8 +1,17 @@
 {%- liquid
   assign page_handle = collection.handle
   assign section_handle = ''
-  if section.settings.show_on_collection != blank
+  assign section_label = ''
+  if section.settings.show_by == 'url'
+    assign section_raw = section.settings.show_on_url | default: '' | strip | split: '?' | first | split: '#' | first
+    if section_raw contains '/collections/'
+      assign section_raw = section_raw | split: '/collections/' | last
+    endif
+    assign section_handle = section_raw | remove: '/' | split: '/' | first
+    assign section_label = section.settings.show_on_url
+  elsif section.settings.show_on_collection != blank
     assign section_handle = section.settings.show_on_collection.handle
+    assign section_label = section.settings.show_on_collection.title
   endif
   assign section_hidden = false
   if section_handle != blank and section_handle != page_handle
@@ -12,7 +21,13 @@
   unless section_hidden
     for block in section.blocks
       assign block_handle = ''
-      if block.settings.show_on_collection != blank
+      if block.settings.show_by == 'url'
+        assign block_raw = block.settings.show_on_url | default: '' | strip | split: '?' | first | split: '#' | first
+        if block_raw contains '/collections/'
+          assign block_raw = block_raw | split: '/collections/' | last
+        endif
+        assign block_handle = block_raw | remove: '/' | split: '/' | first
+      elsif block.settings.show_on_collection != blank
         assign block_handle = block.settings.show_on_collection.handle
       endif
       if block_handle != blank
@@ -32,7 +47,13 @@
       {%- for block in section.blocks -%}
         {%- liquid
           assign block_handle = ''
-          if block.settings.show_on_collection != blank
+          if block.settings.show_by == 'url'
+            assign block_raw = block.settings.show_on_url | default: '' | strip | split: '?' | first | split: '#' | first
+            if block_raw contains '/collections/'
+              assign block_raw = block_raw | split: '/collections/' | last
+            endif
+            assign block_handle = block_raw | remove: '/' | split: '/' | first
+          elsif block.settings.show_on_collection != blank
             assign block_handle = block.settings.show_on_collection.handle
           endif
           assign show_block = false
@@ -44,7 +65,25 @@
         -%}
         {%- if show_block -%}
           {%- liquid
-            assign circle_collection = block.settings.collection
+            assign circle_collection = blank
+            assign picked_url = ''
+            assign picked_handle = ''
+            if block.settings.choose_by == 'url'
+              assign picked_raw = block.settings.collection_url | default: '' | strip
+              assign picked_path = picked_raw | split: '?' | first | split: '#' | first
+              if picked_path contains '/collections/'
+                assign picked_handle = picked_path | split: '/collections/' | last | remove: '/' | split: '/' | first
+                assign picked_url = '/collections/' | append: picked_handle
+              elsif picked_path != blank
+                assign picked_handle = picked_path | remove: '/' | split: '/' | first
+                assign picked_url = '/collections/' | append: picked_handle
+              endif
+              if picked_handle != blank
+                assign circle_collection = collections[picked_handle]
+              endif
+            else
+              assign circle_collection = block.settings.collection
+            endif
             assign circle_image = block.settings.image
             assign circle_image_url = block.settings.image_url | strip
             if circle_image == blank and circle_image_url == blank and circle_collection != blank
@@ -59,6 +98,9 @@
               assign circle_title = circle_collection.title
             endif
             assign circle_url = block.settings.link
+            if circle_url == blank and picked_url != blank
+              assign circle_url = picked_url
+            endif
             if circle_url == blank and circle_collection != blank
               assign circle_url = circle_collection.url
             endif
@@ -88,9 +130,9 @@
 {%- elsif request.design_mode -%}
   <div class="ks-col-circles__editor" id="KsColCircles-{{ section.id }}">
     {%- if section_hidden -%}
-      This section is set to {{ section.settings.show_on_collection.title }}. Open that collection to preview it.
+      This section is set to {{ section_label }}. Open that collection to preview it.
     {%- else -%}
-      Choose “Show on collection”, then add circles. Nothing is shown on other collections.
+      Choose the collection, or paste a URL such as /collections/handbag-view-all. Nothing is shown on other collections.
     {%- endif -%}
   </div>
 {%- endif -%}
@@ -186,8 +228,19 @@
   "class": "ks-collection-circles-section",
   "enabled_on": { "templates": ["collection"] },
   "settings": [
-    { "type": "paragraph", "content": "Add this section from Add section. Pick the collection page it belongs to. Only that collection shows these circles. Add the section again for another collection." },
-    { "type": "collection", "id": "show_on_collection", "label": "Show on collection" },
+    { "type": "paragraph", "content": "Choose the collection page for this section. Use Select collection, or Collection URL such as /collections/handbag-view-all. Only that collection shows these circles." },
+    {
+      "type": "select",
+      "id": "show_by",
+      "label": "Show on",
+      "default": "collection",
+      "options": [
+        { "value": "collection", "label": "Select collection" },
+        { "value": "url", "label": "Collection URL" }
+      ]
+    },
+    { "type": "collection", "id": "show_on_collection", "label": "Collection", "visible_if": "{{ section.settings.show_by == 'collection' }}" },
+    { "type": "text", "id": "show_on_url", "label": "Collection URL", "info": "Example: /collections/handbag-view-all", "visible_if": "{{ section.settings.show_by == 'url' }}" },
     { "type": "color", "id": "background", "label": "Background", "default": "#f3f3f3" },
     { "type": "color", "id": "circle_background", "label": "Circle background", "default": "#ffffff" },
     { "type": "color", "id": "label_color", "label": "Label color", "default": "#222222" },
@@ -203,9 +256,32 @@
       "type": "circle",
       "name": "Circle",
       "settings": [
-        { "type": "collection", "id": "show_on_collection", "label": "Show on collection", "info": "Optional. Use this when one section holds circles for more than one collection." },
-        { "type": "collection", "id": "collection", "label": "Collection" },
-        { "type": "image_picker", "id": "image", "label": "Image" },
+        {
+          "type": "select",
+          "id": "show_by",
+          "label": "Show on",
+          "default": "collection",
+          "info": "Leave unused to follow the section. Set this when one section has circles for more than one collection.",
+          "options": [
+            { "value": "collection", "label": "Select collection" },
+            { "value": "url", "label": "Collection URL" }
+          ]
+        },
+        { "type": "collection", "id": "show_on_collection", "label": "Show on collection", "visible_if": "{{ block.settings.show_by == 'collection' }}" },
+        { "type": "text", "id": "show_on_url", "label": "Show on URL", "info": "Example: /collections/handbag-view-all", "visible_if": "{{ block.settings.show_by == 'url' }}" },
+        {
+          "type": "select",
+          "id": "choose_by",
+          "label": "Circle collection",
+          "default": "collection",
+          "options": [
+            { "value": "collection", "label": "Select collection" },
+            { "value": "url", "label": "Collection URL" }
+          ]
+        },
+        { "type": "collection", "id": "collection", "label": "Collection", "visible_if": "{{ block.settings.choose_by == 'collection' }}" },
+        { "type": "text", "id": "collection_url", "label": "Collection URL", "info": "Example: /collections/handbag-view-all", "visible_if": "{{ block.settings.choose_by == 'url' }}" },
+        { "type": "image_picker", "id": "image", "label": "Different image", "info": "Shown instead of the collection image." },
         { "type": "text", "id": "image_url", "label": "Image URL" },
         { "type": "text", "id": "title", "label": "Title" },
         { "type": "text", "id": "description", "label": "Description" },

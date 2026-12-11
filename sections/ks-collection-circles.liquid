@@ -13,32 +13,35 @@
     assign section_handle = section.settings.show_on_collection.handle
     assign section_label = section.settings.show_on_collection.title
   endif
-  assign section_hidden = false
-  if section_handle != blank and section_handle != page_handle
-    assign section_hidden = true
-  endif
   assign visible_count = 0
-  unless section_hidden
-    for block in section.blocks
-      assign block_handle = ''
-      if block.settings.show_by == 'url'
-        assign block_raw = block.settings.show_on_url | default: '' | strip | split: '?' | first | split: '#' | first
-        if block_raw contains '/collections/'
-          assign block_raw = block_raw | split: '/collections/' | last
-        endif
-        assign block_handle = block_raw | remove: '/' | split: '/' | first
-      elsif block.settings.show_on_collection != blank
-        assign block_handle = block.settings.show_on_collection.handle
+  for block in section.blocks
+    assign block_handle = ''
+    if block.settings.show_by == 'url'
+      assign block_raw = block.settings.show_on_url | default: '' | strip | split: '?' | first | split: '#' | first
+      if block_raw contains '/collections/'
+        assign block_raw = block_raw | split: '/collections/' | last
       endif
-      if block_handle != blank
-        if block_handle == page_handle
-          assign visible_count = visible_count | plus: 1
+      assign block_handle = block_raw | remove: '/' | split: '/' | first
+    elsif block.settings.show_on_collection != blank
+      assign block_handle = block.settings.show_on_collection.handle
+    endif
+    if block_handle == blank
+      if block.settings.choose_by == 'url'
+        assign circle_raw = block.settings.collection_url | default: '' | strip | split: '?' | first | split: '#' | first
+        if circle_raw contains '/collections/'
+          assign circle_raw = circle_raw | split: '/collections/' | last
         endif
-      elsif section_handle != blank and section_handle == page_handle
-        assign visible_count = visible_count | plus: 1
+        assign block_handle = circle_raw | remove: '/' | split: '/' | first
+      elsif block.settings.collection != blank
+        assign block_handle = block.settings.collection.handle
       endif
-    endfor
-  endunless
+    endif
+    if block_handle != blank and block_handle == page_handle
+      assign visible_count = visible_count | plus: 1
+    elsif block_handle == blank and section_handle != blank and section_handle == page_handle
+      assign visible_count = visible_count | plus: 1
+    endif
+  endfor
 -%}
 
 {%- if visible_count > 0 -%}
@@ -55,6 +58,17 @@
             assign block_handle = block_raw | remove: '/' | split: '/' | first
           elsif block.settings.show_on_collection != blank
             assign block_handle = block.settings.show_on_collection.handle
+          endif
+          if block_handle == blank
+            if block.settings.choose_by == 'url'
+              assign circle_raw = block.settings.collection_url | default: '' | strip | split: '?' | first | split: '#' | first
+              if circle_raw contains '/collections/'
+                assign circle_raw = circle_raw | split: '/collections/' | last
+              endif
+              assign block_handle = circle_raw | remove: '/' | split: '/' | first
+            elsif block.settings.collection != blank
+              assign block_handle = block.settings.collection.handle
+            endif
           endif
           assign show_block = false
           if block_handle != blank and block_handle == page_handle
@@ -86,6 +100,9 @@
             endif
             assign circle_image = block.settings.image
             assign circle_image_url = block.settings.image_url | strip
+            unless circle_image_url contains '.webp' or circle_image_url contains '.jpg' or circle_image_url contains '.jpeg' or circle_image_url contains '.png' or circle_image_url contains '.gif' or circle_image_url contains '.avif' or circle_image_url contains 'cdn.shopify' or circle_image_url contains 'cdn/shop'
+              assign circle_image_url = ''
+            endunless
             if circle_image == blank and circle_image_url == blank and circle_collection != blank
               if circle_collection.image != blank
                 assign circle_image = circle_collection.image
@@ -280,9 +297,9 @@
           ]
         },
         { "type": "collection", "id": "collection", "label": "Collection", "visible_if": "{{ block.settings.choose_by == 'collection' }}" },
-        { "type": "text", "id": "collection_url", "label": "Collection URL", "info": "Example: /collections/handbag-view-all", "visible_if": "{{ block.settings.choose_by == 'url' }}" },
+        { "type": "text", "id": "collection_url", "label": "Collection URL", "info": "Example: /collections/handbag-view-all. This circle shows on that collection when Show on is empty.", "visible_if": "{{ block.settings.choose_by == 'url' }}" },
         { "type": "image_picker", "id": "image", "label": "Different image", "info": "Shown instead of the collection image." },
-        { "type": "text", "id": "image_url", "label": "Image URL" },
+        { "type": "text", "id": "image_url", "label": "Image URL", "info": "A direct image address, such as a .webp or .jpg link. A collection page URL does not go here." },
         { "type": "text", "id": "title", "label": "Title" },
         { "type": "text", "id": "description", "label": "Description" },
         { "type": "url", "id": "link", "label": "Link" }

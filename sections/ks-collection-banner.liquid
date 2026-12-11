@@ -1,0 +1,95 @@
+{%- liquid
+  assign banner_line = collection.metafields.custom.sale_banner_line.value | default: collection.metafields.custom.sale_banner_line | default: section.settings.banner_line
+  assign banner_offer = collection.metafields.custom.sale_banner_offer.value | default: collection.metafields.custom.sale_banner_offer | default: section.settings.banner_offer
+  assign banner_label = collection.metafields.custom.sale_banner_label.value | default: collection.metafields.custom.sale_banner_label | default: section.settings.banner_link_label
+  assign banner_link = collection.metafields.custom.sale_banner_link.value | default: collection.metafields.custom.sale_banner_link | default: section.settings.banner_link
+  if banner_link == blank and section.settings.banner_collection != blank
+    assign banner_link = section.settings.banner_collection.url
+  endif
+-%}
+
+{%- if section.settings.show_banner -%}
+  <div class="ks-col-banner" id="KsColBanner-{{ section.id }}">
+    <div class="ks-col-banner__inner">
+      {%- if banner_line != blank -%}
+        <p class="ks-col-banner__line">{{ banner_line }}</p>
+      {%- endif -%}
+      {%- if banner_offer != blank -%}
+        <p class="ks-col-banner__offer">{{ banner_offer }}</p>
+      {%- endif -%}
+      {%- if banner_label != blank -%}
+        <a class="ks-col-banner__link" href="{{ banner_link | default: routes.all_products_collection_url }}">{{ banner_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+<style>
+  #shopify-section-{{ section.id }} { width: 100%; max-width: none; }
+  #KsColBanner-{{ section.id }} {
+    background: {{ section.settings.banner_color }};
+    color: {{ section.settings.banner_text }};
+  }
+  #KsColBanner-{{ section.id }} .ks-col-banner__inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    min-height: {{ section.settings.banner_height }}px;
+    padding: 16px 24px;
+    text-align: center;
+  }
+  #KsColBanner-{{ section.id }} .ks-col-banner__line,
+  #KsColBanner-{{ section.id }} .ks-col-banner__offer {
+    margin: 0;
+    font-family: GaramondMTPro, GaramondMTProRegular, "Times New Roman", serif;
+    font-weight: 400;
+    color: {{ section.settings.banner_text }};
+    line-height: 1;
+  }
+  #KsColBanner-{{ section.id }} .ks-col-banner__line { font-size: {{ section.settings.line_size }}px; }
+  #KsColBanner-{{ section.id }} .ks-col-banner__offer { font-size: {{ section.settings.offer_size }}px; letter-spacing: 0.2px; }
+  #KsColBanner-{{ section.id }} .ks-col-banner__link {
+    color: {{ section.settings.banner_text }};
+    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  @media screen and (max-width: 749px) {
+    #KsColBanner-{{ section.id }} .ks-col-banner__inner {
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      min-height: 64px;
+      padding: 14px 16px;
+    }
+    #KsColBanner-{{ section.id }} .ks-col-banner__line { font-size: {{ section.settings.line_size | times: 0.65 | round: 0 }}px; }
+    #KsColBanner-{{ section.id }} .ks-col-banner__offer { font-size: {{ section.settings.offer_size | times: 0.55 | round: 0 }}px; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Collection sale banner",
+  "tag": "section",
+  "class": "ks-collection-banner-section",
+  "enabled_on": { "templates": ["collection"] },
+  "settings": [
+    { "type": "checkbox", "id": "show_banner", "label": "Show banner", "default": true },
+    { "type": "text", "id": "banner_line", "label": "Line", "default": "End Of Season Sale", "info": "Each collection can override this with the sale_banner_line metafield." },
+    { "type": "text", "id": "banner_offer", "label": "Offer", "default": "EXTRA 40% OFF SALE", "info": "Override per collection with sale_banner_offer." },
+    { "type": "range", "id": "line_size", "min": 16, "max": 48, "step": 1, "unit": "px", "label": "Line size", "default": 28 },
+    { "type": "range", "id": "offer_size", "min": 18, "max": 64, "step": 1, "unit": "px", "label": "Offer size", "default": 40 },
+    { "type": "range", "id": "banner_height", "min": 48, "max": 140, "step": 2, "unit": "px", "label": "Height", "default": 78 },
+    { "type": "text", "id": "banner_link_label", "label": "Link label", "default": "SHOP NOW" },
+    { "type": "url", "id": "banner_link", "label": "Link" },
+    { "type": "collection", "id": "banner_collection", "label": "Link collection" },
+    { "type": "color", "id": "banner_color", "label": "Background", "default": "#6d1f33" },
+    { "type": "color", "id": "banner_text", "label": "Text", "default": "#ffffff" }
+  ],
+  "presets": [{ "name": "Collection sale banner" }]
+}
+{% endschema %}

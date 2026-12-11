@@ -365,10 +365,10 @@ predictive-search[beforeopen="true"] .whenBeforeOpen {
 }
 .ks-search-empty {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
-  gap: 36px 40px;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 32px 28px;
   align-items: start;
-  padding: 28px 8px 40px;
+  padding: 28px 12px 40px;
   background: #fff;
 }
 .ks-search-empty__side {
@@ -475,8 +475,8 @@ predictive-search[beforeopen="true"] .whenBeforeOpen {
   padding-bottom: 0 !important;
 }
 .predictive-search__result-group.moreproductive {
-  width: min(780px, calc(100% - 200px));
-  margin: 22px auto 32px;
+  width: min(1160px, calc(100% - 48px));
+  margin: 22px auto 36px;
   flex: none !important;
 }
 .ks-search-results__head {

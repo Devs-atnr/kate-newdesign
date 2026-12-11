@@ -147,6 +147,7 @@
                     href="{{ product.url }}"
                     class="predictive-search__item predictive-search__item--link-with-thumbnail link link--text"
                     tabindex="-1"
+                    data-ks-images='[{% for image in product.images limit: 6 %}{{ image | image_url: width: 700 | json }}{% unless forloop.last %},{% endunless %}{% endfor %}]'
                   >
 {%- liquid
   assign ks_variant = product.selected_or_first_available_variant

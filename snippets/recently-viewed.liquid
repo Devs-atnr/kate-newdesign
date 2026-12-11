@@ -68,7 +68,8 @@
   function setRecentlyViewedPdp() {
     const pdpData = {
       productTitle: {{ product.title | json }},
-      productImg: "{{ product.featured_image | image_url: width: 480 }}",
+      productImg: "{{ product.featured_image | image_url: width: 700 }}",
+      productImages: [{% for image in product.images limit: 6 %}"{{ image | image_url: width: 700 }}"{% unless forloop.last %},{% endunless %}{% endfor %}],
       productUrl: "{{ product.url }}",
       productHandle: "{{ product.handle }}",
       productPrice: {{ product.selected_or_first_available_variant.price | money_without_trailing_zeros | json }},

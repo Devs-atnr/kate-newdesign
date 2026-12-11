@@ -14,9 +14,24 @@ class PredictiveSearch extends SearchForm {
   }
 
 setupEventListeners() {
+  this.pointerInside = false;
+  this.openedAt = 0;
   this.input.form.addEventListener('submit', this.onFormSubmit.bind(this));
   this.input.addEventListener('focus', this.onFocus.bind(this));
+  this.input.addEventListener('pointerdown', () => {
+    this.pointerInside = true;
+    this.openedAt = Date.now();
+    this.showPanel();
+  });
   this.addEventListener('focusout', this.onFocusOut.bind(this));
+  this.addEventListener('mouseenter', () => {
+    this.pointerInside = true;
+    clearTimeout(this.closeTimer);
+  });
+  this.addEventListener('mouseleave', () => {
+    this.pointerInside = false;
+    this.scheduleClose();
+  });
   this.addEventListener('keyup', this.onKeyup.bind(this));
   this.addEventListener('keydown', this.onKeydown.bind(this));
 
@@ -37,12 +52,43 @@ this.input.form.addEventListener('reset', () => {
     return this.input.value.trim();
   }
 
-  onFocus() {
-    this.setAttribute('beforeopen', 'true');
-
+  showPanel() {
     const currentSearchTerm = this.getQuery();
     if (!currentSearchTerm.length) {
-      this.renderRecentSearches(); // Show recent only when empty
+      this.renderRecentSearches();
+      return;
+    }
+    this.removeAttribute('beforeopen');
+    if (this.beforeOpenContainer) this.beforeOpenContainer.setAttribute('hidden', true);
+    if (this.searchTerm !== currentSearchTerm) {
+      this.onChange();
+    } else if (this.getAttribute('results') === 'true') {
+      this.open();
+    } else {
+      this.getSearchResults(this.searchTerm);
+    }
+  }
+
+  scheduleClose() {
+    clearTimeout(this.closeTimer);
+    this.closeTimer = setTimeout(() => {
+      if (this.pointerInside || this.matches(':hover')) return;
+      if (this.contains(document.activeElement)) return;
+      if (Date.now() - this.openedAt < 450) {
+        this.scheduleClose();
+        return;
+      }
+      this.removeAttribute('beforeopen');
+      if (this.beforeOpenContainer) this.beforeOpenContainer.setAttribute('hidden', true);
+      this.close();
+    }, 320);
+  }
+
+  onFocus() {
+    this.openedAt = Date.now();
+    const currentSearchTerm = this.getQuery();
+    if (!currentSearchTerm.length) {
+      this.renderRecentSearches();
       return;
     }
 
@@ -91,14 +137,9 @@ this.input.form.addEventListener('reset', () => {
     localStorage.setItem('recentSearches', JSON.stringify(recent));
   }
 
-  onFocusOut() {
-    setTimeout(() => {
-      if (!this.contains(document.activeElement)) {
-        this.removeAttribute('beforeopen');
-        if (this.beforeOpenContainer) this.beforeOpenContainer.setAttribute('hidden', true);
-        this.close();
-      }
-    });
+  onFocusOut(event) {
+    if (event.relatedTarget && this.contains(event.relatedTarget)) return;
+    this.scheduleClose();
   }
 
   formatStoredMoney(cents) {
@@ -118,9 +159,12 @@ this.input.form.addEventListener('reset', () => {
   viewedCard(item) {
     const title = this.escapeHtml(item.productTitle || '');
     const url = this.escapeHtml(item.productUrl || '#');
+    const frames = Array.isArray(item.productImages) && item.productImages.length
+      ? item.productImages
+      : (item.productImg ? [item.productImg] : []);
     const img = '<span class="ks-search-card__media">'
-      + (item.productImg
-        ? '<img src="' + this.escapeHtml(item.productImg) + '" alt="" onerror="this.remove()">'
+      + (frames[0]
+        ? '<img src="' + this.escapeHtml(frames[0]) + '" alt="" onerror="this.remove()">'
         : '')
       + '</span>';
     let price = '<span>' + this.escapeHtml(this.toSar(item.productPrice)) + '</span>';
@@ -129,7 +173,7 @@ this.input.form.addEventListener('reset', () => {
         + '<s>' + this.escapeHtml(this.toSar(item.productCompare)) + '</s>'
         + (item.productPercent ? '<span class="ks-search-card__sale">(' + this.escapeHtml(item.productPercent) + '%)</span>' : '');
     }
-    return '<a class="ks-search-card" href="' + url + '">' + img
+    return '<a class="ks-search-card" data-ks-images="' + this.escapeHtml(JSON.stringify(frames)) + '" href="' + url + '">' + img
       + '<span class="ks-search-card__title">' + title + '</span>'
       + '<span class="ks-search-card__price">' + price + '</span></a>';
   }
@@ -160,8 +204,9 @@ this.input.form.addEventListener('reset', () => {
     const paint = () => {
       grid.innerHTML = items.map((item) => this.viewedCard(item)).join('');
       wrap.removeAttribute('hidden');
+      this.bindGalleries(grid);
     };
-    const missing = items.filter((item) => item && item.productHandle && (!item.productPrice || !item.productImg));
+    const missing = items.filter((item) => item && item.productHandle && (!item.productPrice || !item.productImg || !item.productImages));
     if (!missing.length) {
       paint();
       return;
@@ -172,7 +217,11 @@ this.input.form.addEventListener('reset', () => {
       .then((product) => {
         item.productTitle = item.productTitle || product.title;
         item.productUrl = item.productUrl || product.url;
-        item.productImg = item.productImg || product.featured_image || (product.images && product.images[0]) || '';
+        const urls = (product.images || []).slice(0, 6).map((src) => (
+          src && src.indexOf('//') === -1 ? window.location.origin + src : src
+        )).filter(Boolean);
+        item.productImages = urls;
+        item.productImg = item.productImg || product.featured_image || urls[0] || '';
         if (item.productImg && item.productImg.indexOf('//') === -1) {
           item.productImg = window.location.origin + item.productImg;
         }
@@ -182,10 +231,14 @@ this.input.form.addEventListener('reset', () => {
           item.productPercent = Math.round(((product.compare_at_price - product.price) * 100) / product.compare_at_price);
         }
       })
-      .catch(() => {}))).then(paint);
+      .catch(() => {}))).then(() => {
+        try { localStorage.setItem('recently_viewed', JSON.stringify(stored)); } catch (e) {}
+        paint();
+      });
   }
 
   renderRecentSearches() {
+    this.setAttribute('beforeopen', 'true');
     const header = document.querySelector('sticky-header, .header-wrapper, .header');
     if (header && this.beforeOpenContainer) {
       this.beforeOpenContainer.style.top = header.getBoundingClientRect().bottom + 'px';
@@ -323,9 +376,43 @@ this.input.form.addEventListener('reset', () => {
 
   renderSearchResults(markup) {
     this.predictiveSearchResults.innerHTML = markup;
+    this.bindGalleries(this.predictiveSearchResults);
     this.setAttribute('results', true);
     this.setLiveRegionResults();
     this.open();
+  }
+
+  bindGalleries(root) {
+    if (!root) return;
+    root.querySelectorAll('[data-ks-images]').forEach((card) => {
+      if (card.dataset.ksGalleryBound) return;
+      card.dataset.ksGalleryBound = '1';
+      let frames = [];
+      try { frames = JSON.parse(card.getAttribute('data-ks-images') || '[]'); } catch (e) { frames = []; }
+      frames = (frames || []).filter(Boolean);
+      const img = card.querySelector('img');
+      if (!img || frames.length < 2) return;
+      let index = 0;
+      let timer;
+      img.style.transition = 'opacity 0.25s ease';
+      card.addEventListener('mouseenter', () => {
+        clearInterval(timer);
+        timer = setInterval(() => {
+          index = (index + 1) % frames.length;
+          img.style.opacity = '0';
+          window.setTimeout(() => {
+            img.src = frames[index];
+            img.style.opacity = '1';
+          }, 160);
+        }, 700);
+      });
+      card.addEventListener('mouseleave', () => {
+        clearInterval(timer);
+        index = 0;
+        img.style.opacity = '1';
+        img.src = frames[0];
+      });
+    });
   }
 
   setLiveRegionResults() {

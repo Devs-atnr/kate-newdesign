@@ -1,69 +1,103 @@
 {%- liquid
-  assign circle_list = collection.metafields.custom.circle_collections.value
+  assign page_handle = collection.handle
+  assign section_handle = ''
+  if section.settings.show_on_collection != blank
+    assign section_handle = section.settings.show_on_collection.handle
+  endif
+  assign section_hidden = false
+  if section_handle != blank and section_handle != page_handle
+    assign section_hidden = true
+  endif
+  assign visible_count = 0
+  unless section_hidden
+    for block in section.blocks
+      assign block_handle = ''
+      if block.settings.show_on_collection != blank
+        assign block_handle = block.settings.show_on_collection.handle
+      endif
+      if block_handle != blank
+        if block_handle == page_handle
+          assign visible_count = visible_count | plus: 1
+        endif
+      elsif section_handle != blank and section_handle == page_handle
+        assign visible_count = visible_count | plus: 1
+      endif
+    endfor
+  endunless
 -%}
 
-<div class="ks-col-circles" id="KsColCircles-{{ section.id }}">
-  <ul class="ks-col-circles__list" role="list">
-    {%- if circle_list != blank -%}
-      {%- for circle_collection in circle_list -%}
-        {%- liquid
-          assign circle_image = circle_collection.image
-          if circle_image == blank
-            assign circle_image = circle_collection.products.first.featured_image
-          endif
-        -%}
-        <li class="ks-col-circles__item">
-          <a class="ks-col-circles__link" href="{{ circle_collection.url }}">
-            <span class="ks-col-circles__media">
-              {%- if circle_image != blank -%}
-                <img src="{{ circle_image | image_url: width: 360 }}" alt="{{ circle_image.alt | default: circle_collection.title | escape }}" width="180" height="180" loading="lazy">
-              {%- endif -%}
-            </span>
-            <span class="ks-col-circles__label">{{ circle_collection.title }}</span>
-          </a>
-        </li>
-      {%- endfor -%}
-    {%- else -%}
+{%- if visible_count > 0 -%}
+  <div class="ks-col-circles" id="KsColCircles-{{ section.id }}">
+    <ul class="ks-col-circles__list" role="list">
       {%- for block in section.blocks -%}
         {%- liquid
-          assign circle_collection = block.settings.collection
-          assign circle_image = block.settings.image
-          if circle_image == blank and circle_collection != blank
-            if circle_collection.image != blank
-              assign circle_image = circle_collection.image
-            elsif circle_collection.products.first.featured_image != blank
-              assign circle_image = circle_collection.products.first.featured_image
-            endif
+          assign block_handle = ''
+          if block.settings.show_on_collection != blank
+            assign block_handle = block.settings.show_on_collection.handle
           endif
-          assign circle_title = block.settings.title
-          if circle_title == blank and circle_collection != blank
-            assign circle_title = circle_collection.title
-          endif
-          assign circle_url = block.settings.link
-          if circle_url == blank and circle_collection != blank
-            assign circle_url = circle_collection.url
+          assign show_block = false
+          if block_handle != blank and block_handle == page_handle
+            assign show_block = true
+          elsif block_handle == blank and section_handle != blank and section_handle == page_handle
+            assign show_block = true
           endif
         -%}
-        <li class="ks-col-circles__item" {{ block.shopify_attributes }}>
-          <a class="ks-col-circles__link" href="{{ circle_url | default: '#' }}">
-            <span class="ks-col-circles__media">
-              {%- if circle_image != blank -%}
-                <img src="{{ circle_image | image_url: width: 360 }}" alt="{{ circle_image.alt | default: circle_title | escape }}" width="180" height="180" loading="lazy">
+        {%- if show_block -%}
+          {%- liquid
+            assign circle_collection = block.settings.collection
+            assign circle_image = block.settings.image
+            assign circle_image_url = block.settings.image_url | strip
+            if circle_image == blank and circle_image_url == blank and circle_collection != blank
+              if circle_collection.image != blank
+                assign circle_image = circle_collection.image
+              elsif circle_collection.products.first.featured_image != blank
+                assign circle_image = circle_collection.products.first.featured_image
+              endif
+            endif
+            assign circle_title = block.settings.title
+            if circle_title == blank and circle_collection != blank
+              assign circle_title = circle_collection.title
+            endif
+            assign circle_url = block.settings.link
+            if circle_url == blank and circle_collection != blank
+              assign circle_url = circle_collection.url
+            endif
+            assign circle_text = block.settings.description
+          -%}
+          <li class="ks-col-circles__item" {{ block.shopify_attributes }}>
+            <a class="ks-col-circles__link" href="{{ circle_url | default: '#' }}">
+              <span class="ks-col-circles__media">
+                {%- if circle_image != blank -%}
+                  <img src="{{ circle_image | image_url: width: 480 }}" alt="{{ circle_image.alt | default: circle_title | escape }}" width="240" height="240" loading="lazy">
+                {%- elsif circle_image_url != blank -%}
+                  <img src="{{ circle_image_url | escape }}" alt="{{ circle_title | escape }}" width="240" height="240" loading="lazy">
+                {%- endif -%}
+              </span>
+              {%- if circle_title != blank -%}
+                <span class="ks-col-circles__label">{{ circle_title }}</span>
               {%- endif -%}
-            </span>
-            {%- if circle_title != blank -%}
-              <span class="ks-col-circles__label">{{ circle_title }}</span>
-            {%- endif -%}
-          </a>
-        </li>
+              {%- if circle_text != blank -%}
+                <span class="ks-col-circles__text">{{ circle_text }}</span>
+              {%- endif -%}
+            </a>
+          </li>
+        {%- endif -%}
       {%- endfor -%}
+    </ul>
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="ks-col-circles__editor" id="KsColCircles-{{ section.id }}">
+    {%- if section_hidden -%}
+      This section is set to {{ section.settings.show_on_collection.title }}. Open that collection to preview it.
+    {%- else -%}
+      Choose “Show on collection”, then add circles. Nothing is shown on other collections.
     {%- endif -%}
-  </ul>
-</div>
+  </div>
+{%- endif -%}
 
 <style>
   #shopify-section-{{ section.id }} { width: 100%; max-width: none; }
-  #KsColCircles-{{ section.id }} {
+  #KsColCircles-{{ section.id }}.ks-col-circles {
     background: {{ section.settings.background }};
     padding: {{ section.settings.padding_top }}px 20px {{ section.settings.padding_bottom }}px;
   }
@@ -111,9 +145,30 @@
     line-height: 1.3;
     text-align: center;
     color: {{ section.settings.label_color }};
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  #KsColCircles-{{ section.id }} .ks-col-circles__text {
+    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.35;
+    text-align: center;
+    color: {{ section.settings.label_color }};
+  }
+  #KsColCircles-{{ section.id }}.ks-col-circles__editor {
+    margin: 12px 20px;
+    padding: 12px 14px;
+    background: #fff8ee;
+    color: #222;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 13px;
   }
   @media screen and (max-width: 749px) {
-    #KsColCircles-{{ section.id }} .ks-col-circles__list { justify-content: flex-start; padding: 0 4px 8px; }
+    #KsColCircles-{{ section.id }} .ks-col-circles__list {
+      justify-content: flex-start;
+      padding: 0 4px 8px;
+      -webkit-overflow-scrolling: touch;
+    }
     #KsColCircles-{{ section.id }} .ks-col-circles__item,
     #KsColCircles-{{ section.id }} .ks-col-circles__media {
       flex-basis: {{ section.settings.circle_size_mobile }}px;
@@ -131,7 +186,8 @@
   "class": "ks-collection-circles-section",
   "enabled_on": { "templates": ["collection"] },
   "settings": [
-    { "type": "paragraph", "content": "Each circle is its own collection and can use a different image. A collection list metafield named circle_collections replaces these blocks on that collection." },
+    { "type": "paragraph", "content": "Add this section from Add section. Pick the collection page it belongs to. Only that collection shows these circles. Add the section again for another collection." },
+    { "type": "collection", "id": "show_on_collection", "label": "Show on collection" },
     { "type": "color", "id": "background", "label": "Background", "default": "#f3f3f3" },
     { "type": "color", "id": "circle_background", "label": "Circle background", "default": "#ffffff" },
     { "type": "color", "id": "label_color", "label": "Label color", "default": "#222222" },
@@ -147,26 +203,20 @@
       "type": "circle",
       "name": "Circle",
       "settings": [
+        { "type": "collection", "id": "show_on_collection", "label": "Show on collection", "info": "Optional. Use this when one section holds circles for more than one collection." },
         { "type": "collection", "id": "collection", "label": "Collection" },
-        { "type": "image_picker", "id": "image", "label": "Different image", "info": "Shown instead of the collection image." },
-        { "type": "text", "id": "title", "label": "Label" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_url", "label": "Image URL" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "description", "label": "Description" },
         { "type": "url", "id": "link", "label": "Link" }
       ]
     }
   ],
-  "max_blocks": 12,
+  "max_blocks": 24,
   "presets": [
     {
-      "name": "Collection circles",
-      "blocks": [
-        { "type": "circle", "settings": { "title": "Dresses" } },
-        { "type": "circle", "settings": { "title": "Tops" } },
-        { "type": "circle", "settings": { "title": "Bottoms" } },
-        { "type": "circle", "settings": { "title": "Jackets/Coats" } },
-        { "type": "circle", "settings": { "title": "Matching Sets" } },
-        { "type": "circle", "settings": { "title": "Sleepwear" } },
-        { "type": "circle", "settings": { "title": "Swim" } }
-      ]
+      "name": "Collection circles"
     }
   ]
 }

@@ -30,21 +30,27 @@ setupEventListeners() {
   });
   this.addEventListener('mouseleave', () => {
     this.pointerInside = false;
-    this.scheduleClose();
   });
   this.addEventListener('keyup', this.onKeyup.bind(this));
   this.addEventListener('keydown', this.onKeydown.bind(this));
-
-  // ✅ Hide both recent search UI and predictive results when reset clears input
-this.input.form.addEventListener('reset', () => {
-  requestAnimationFrame(() => {
-    this.input.value = '';
-    this.removeAttribute('beforeopen');
-    this.close(true);
-    document.querySelector('[data-before-open]')?.setAttribute('hidden', true);
+  document.addEventListener('pointerdown', (event) => {
+    if (!this.hasAttribute('beforeopen') && !this.hasAttribute('open')) return;
+    if (this.contains(event.target)) return;
+    if (event.target.closest('[data-open-mobile-search], .ks-mobile-search')) return;
+    this.hidePanel(true);
   });
-});
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (!this.hasAttribute('beforeopen') && !this.hasAttribute('open')) return;
+    this.hidePanel(true);
+  });
 
+  this.input.form.addEventListener('reset', () => {
+    requestAnimationFrame(() => {
+      this.input.value = '';
+      this.hidePanel(true);
+    });
+  });
 }
 
 
@@ -69,6 +75,17 @@ this.input.form.addEventListener('reset', () => {
     }
   }
 
+  hidePanel(clearResults = false) {
+    clearTimeout(this.closeTimer);
+    this.removeAttribute('beforeopen');
+    if (this.beforeOpenContainer) this.beforeOpenContainer.setAttribute('hidden', true);
+    this.close(clearResults);
+    document.documentElement.classList.remove('ks-search-open');
+    document.body.classList.remove('ks-search-open');
+    const header = document.querySelector('.header');
+    if (header) header.classList.remove('is-mobile-search');
+  }
+
   scheduleClose() {
     clearTimeout(this.closeTimer);
     this.closeTimer = setTimeout(() => {
@@ -78,9 +95,7 @@ this.input.form.addEventListener('reset', () => {
         this.scheduleClose();
         return;
       }
-      this.removeAttribute('beforeopen');
-      if (this.beforeOpenContainer) this.beforeOpenContainer.setAttribute('hidden', true);
-      this.close();
+      this.hidePanel();
     }, 320);
   }
 
@@ -139,6 +154,7 @@ this.input.form.addEventListener('reset', () => {
 
   onFocusOut(event) {
     if (event.relatedTarget && this.contains(event.relatedTarget)) return;
+    if (this.hasAttribute('beforeopen') || this.hasAttribute('open')) return;
     this.scheduleClose();
   }
 
@@ -190,21 +206,31 @@ this.input.form.addEventListener('reset', () => {
     const root = this.beforeOpenContainer;
     const grid = root?.querySelector('[data-ks-viewed-grid]');
     const wrap = root?.querySelector('[data-ks-viewed]');
-    if (!grid || !wrap) return;
+    const mobileGrid = root?.querySelector('[data-ks-viewed-grid-mobile]');
+    const mobileWrap = root?.querySelector('[data-ks-viewed-mobile]');
+    if (!grid && !mobileGrid) return;
 
     let stored = [];
     try { stored = JSON.parse(localStorage.getItem('recently_viewed')) || []; } catch (e) { stored = []; }
     if (!Array.isArray(stored) || !stored.length) {
-      wrap.setAttribute('hidden', '');
-      grid.innerHTML = '';
+      if (wrap) { wrap.setAttribute('hidden', ''); grid.innerHTML = ''; }
+      if (mobileWrap) { mobileWrap.setAttribute('hidden', ''); mobileGrid.innerHTML = ''; }
       return;
     }
 
     const items = stored.slice(-4).reverse();
     const paint = () => {
-      grid.innerHTML = items.map((item) => this.viewedCard(item)).join('');
-      wrap.removeAttribute('hidden');
-      this.bindGalleries(grid);
+      const markup = items.map((item) => this.viewedCard(item)).join('');
+      if (grid && wrap) {
+        grid.innerHTML = markup;
+        wrap.removeAttribute('hidden');
+        this.bindGalleries(grid);
+      }
+      if (mobileGrid && mobileWrap) {
+        mobileGrid.innerHTML = items.slice(0, 3).map((item) => this.viewedCard(item)).join('');
+        mobileWrap.removeAttribute('hidden');
+        this.bindGalleries(mobileGrid);
+      }
     };
     const missing = items.filter((item) => item && item.productHandle && (!item.productPrice || !item.productImg || !item.productImages));
     if (!missing.length) {
@@ -259,53 +285,73 @@ this.input.form.addEventListener('reset', () => {
     window.addEventListener('resize', this._onPanelScroll, { passive: true });
   }
 
+  runTerm(term) {
+    if (!term) return;
+    this.input.value = term;
+    this.toggleResetButton?.();
+    this.removeAttribute('beforeopen');
+    this.beforeOpenContainer?.setAttribute('hidden', true);
+    this.searchTerm = term;
+    this.getSearchResults(term);
+  }
+
+  fillRecentList() {
+    const list = this.beforeOpenContainer?.querySelector('[data-ks-recent-list]');
+    const clearBtn = this.beforeOpenContainer?.querySelector('[data-ks-clear-recent]');
+    if (!list) return;
+    let recent = [];
+    let fallback = [];
+    try { recent = JSON.parse(localStorage.getItem('recentSearches')) || []; } catch (e) { recent = []; }
+    try { fallback = JSON.parse(list.getAttribute('data-ks-fallback') || '[]'); } catch (e) { fallback = []; }
+    recent = (Array.isArray(recent) ? recent : []).filter(Boolean).slice(0, 5);
+    const terms = recent.length ? recent : (Array.isArray(fallback) ? fallback : []);
+    list.innerHTML = terms.map((term) =>
+      '<li><button type="button" data-popular-term="' + this.escapeHtml(term) + '">' + this.escapeHtml(term) + '</button></li>'
+    ).join('');
+    list.querySelectorAll('[data-popular-term]').forEach((btn) => {
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', (event) => {
+        this.runTerm(event.currentTarget.getAttribute('data-popular-term'));
+      });
+    });
+    if (clearBtn) {
+      if (recent.length) clearBtn.removeAttribute('hidden');
+      else clearBtn.setAttribute('hidden', '');
+    }
+  }
+
   renderRecentSearches() {
     this.setAttribute('beforeopen', 'true');
     this.bindPanelScroll();
     this.placePanel();
     if (this.beforeOpenContainer) this.beforeOpenContainer.removeAttribute('hidden');
+    document.documentElement.classList.add('ks-search-open');
+    document.body.classList.add('ks-search-open');
     this.renderRecentProducts();
+    this.fillRecentList();
     this.beforeOpenContainer?.querySelectorAll('[data-popular-term]').forEach((btn) => {
       if (btn.dataset.bound) return;
       btn.dataset.bound = 'true';
       btn.addEventListener('click', (event) => {
-        const term = event.currentTarget.getAttribute('data-popular-term');
-        this.input.value = term;
-        this.removeAttribute('beforeopen');
-        this.beforeOpenContainer?.setAttribute('hidden', true);
-        this.searchTerm = term;
-        this.getSearchResults(term);
+        this.runTerm(event.currentTarget.getAttribute('data-popular-term'));
       });
     });
-
-    const recent = JSON.parse(localStorage.getItem('recentSearches')) || [];
-
-    if (!recent.length || !this.recentSearchesContainer || !this.beforeOpenContainer) {
-      this.recentSearchesContainer?.setAttribute('hidden', true);
-      return;
+    const clearBtn = this.beforeOpenContainer?.querySelector('[data-ks-clear-recent]');
+    if (clearBtn && !clearBtn.dataset.bound) {
+      clearBtn.dataset.bound = 'true';
+      clearBtn.addEventListener('click', () => {
+        localStorage.removeItem('recentSearches');
+        this.fillRecentList();
+      });
     }
-
-    this.recentSearchesContainer.innerHTML = recent.map(term => `
-      <li>
-        <button type="button" class="recent-search-item" data-term="${term}">${term}</button>
-      </li>`).join('');
-
-    this.recentSearchesContainer.removeAttribute('hidden');
-    this.beforeOpenContainer.removeAttribute('hidden');
-
-    this.recentSearchesContainer.querySelectorAll('.recent-search-item').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const term = e.currentTarget.getAttribute('data-term');
-        this.input.value = term;
-        this.removeAttribute('beforeopen');
-        this.beforeOpenContainer?.setAttribute('hidden', true);
-        this.getSearchResults(term);
-      });
-    });
   }
 
   onKeyup(event) {
-    if (!this.getQuery().length) this.close(true);
+    if (!this.getQuery().length) {
+      this.close(true);
+      this.renderRecentSearches();
+      return;
+    }
     event.preventDefault();
 
     switch (event.code) {

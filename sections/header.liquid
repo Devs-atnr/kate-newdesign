@@ -979,12 +979,13 @@ transform: scale(1.03);
       position: fixed;
       inset: 0;
       z-index: 120;
-      background: #fff;
+      background: #f2f2f2;
       overflow: auto;
       padding: 12px 16px 40px;
+      -webkit-overflow-scrolling: touch;
     }
     #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search { display: block !important; }
-    #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search { position: relative; }
+    #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search { position: sticky; top: 0; z-index: 3; background: #f2f2f2; padding-bottom: 8px; }
     #shopify-section-{{ section.id }} .header.is-mobile-search .ks-search-close {
       display: flex;
       position: absolute;
@@ -1007,6 +1008,17 @@ transform: scale(1.03);
       top: auto !important;
       height: auto !important;
       box-shadow: none !important;
+      background: transparent !important;
+    }
+    #shopify-section-{{ section.id }} .header.is-mobile-search .whenBeforeOpen::before { display: none !important; }
+    #shopify-section-{{ section.id }} .header.is-mobile-search .under_search_R {
+      background: transparent !important;
+      box-shadow: none !important;
+      animation: none !important;
+    }
+    html.ks-search-open,
+    body.ks-search-open {
+      overflow: hidden !important;
     }
     #shopify-section-{{ section.id }} .menu-drawer__utility-links { display: flex; flex-direction: column; }
     #shopify-section-{{ section.id }} .menu-drawer__utility-links > .menu-drawer__account { order: 1; }
@@ -2612,10 +2624,21 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     if (!header) return;
     header.classList.add('is-mobile-search');
+    document.documentElement.classList.add('ks-search-open');
+    document.body.classList.add('ks-search-open');
     var input = header.querySelector('.desktop-search .search__input');
     if (!input) return;
     input.setAttribute('placeholder', 'What are you looking for?');
     setTimeout(function () { input.focus(); }, 40);
+  }
+
+  function closeSearch() {
+    var header = document.querySelector('.header');
+    if (header) header.classList.remove('is-mobile-search');
+    document.documentElement.classList.remove('ks-search-open');
+    document.body.classList.remove('ks-search-open');
+    var panel = document.querySelector('predictive-search');
+    if (panel && typeof panel.hidePanel === 'function') panel.hidePanel(true);
   }
 
   document.addEventListener('click', function (event) {
@@ -2628,8 +2651,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     if (event.target.closest('[data-close-mobile-search]')) {
       event.preventDefault();
-      var header = document.querySelector('.header');
-      if (header) header.classList.remove('is-mobile-search');
+      closeSearch();
       return;
     }
     if (event.target.closest('[data-close-drawer]')) {
@@ -2757,9 +2779,85 @@ document.addEventListener("DOMContentLoaded", function () {
     {
       "type": "textarea",
       "id": "popular_searches",
-      "label": "Popular searches",
+      "label": "Popular / trending searches",
       "default": "Bag Charm\nDeco\nWatch\nJewelry\nCard Holder",
-      "info": "One search term per line."
+      "info": "One search term per line. Used for desktop recent-search fallback and mobile trending pills."
+    },
+    {
+      "type": "text",
+      "id": "search_trending_heading",
+      "label": "Mobile trending heading",
+      "default": "Trending Searches"
+    },
+    {
+      "type": "text",
+      "id": "search_for_you_heading",
+      "label": "Mobile products heading",
+      "default": "Just For You"
+    },
+    {
+      "type": "color",
+      "id": "search_desktop_bg",
+      "label": "Desktop search panel background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "search_mobile_bg",
+      "label": "Mobile search panel background",
+      "default": "#f2f2f2"
+    },
+    {
+      "type": "header",
+      "content": "Ask Joy assistant"
+    },
+    {
+      "type": "text",
+      "id": "ask_joy_title",
+      "label": "Ask Joy title",
+      "default": "Ask Joy"
+    },
+    {
+      "type": "text",
+      "id": "ask_joy_subtitle",
+      "label": "Ask Joy subtitle",
+      "default": "Your AI-Powered Shopping Assistant."
+    },
+    {
+      "type": "color",
+      "id": "ask_joy_bg",
+      "label": "Ask Joy background",
+      "default": "#fff8ee"
+    },
+    {
+      "type": "color",
+      "id": "ask_joy_border",
+      "label": "Ask Joy border",
+      "default": "#d90804"
+    },
+    {
+      "type": "text",
+      "id": "ask_joy_chip_1",
+      "label": "Ask Joy chip 1",
+      "default": "Totes for work"
+    },
+    {
+      "type": "text",
+      "id": "ask_joy_chip_2",
+      "label": "Ask Joy chip 2",
+      "default": "Something bold"
+    },
+    {
+      "type": "text",
+      "id": "ask_joy_chip_3",
+      "label": "Ask Joy chip 3",
+      "default": "Going-out bag"
+    },
+    {
+      "type": "text",
+      "id": "ask_joy_chip_4",
+      "label": "Ask Joy chip 4",
+      "default": "Everyday bag"
     },
     {
       "type": "select",

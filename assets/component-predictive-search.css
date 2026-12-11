@@ -347,20 +347,43 @@ predictive-search[beforeopen="true"] .whenBeforeOpen {
     min-width: 0;
     transform: none;
     height: auto;
-    background: #fff;
+    background: transparent;
     z-index: 30;
-    box-shadow: 0 18px 28px rgba(0,0,0,0.08);
-    transition: top 0.28s ease;
+    transition: top 0.28s ease, opacity 0.28s ease, transform 0.28s ease;
+}
+predictive-search[beforeopen="true"] .whenBeforeOpen::before {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: inherit;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+  z-index: -1;
+}
+predictive-search[beforeopen="true"] .whenBeforeOpen .under_search_R {
+  position: relative;
+  background: var(--ks-search-desktop-bg, #fff);
+  box-shadow: 0 18px 28px rgba(0,0,0,0.08);
+  animation: ksSearchDrop 0.28s ease;
+}
+@keyframes ksSearchDrop {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 @media screen and (min-width: 750px) {
   predictive-search[beforeopen=true] .whenBeforeOpen,
-  predictive-search[beforeopen=true] .whenBeforeOpen .under_search_R,
   .frequentsearch[open] .predictive-search,
   predictive-search[open] .predictive-search {
-    background: #fff !important;
     height: auto !important;
     min-height: 0 !important;
     max-height: none !important;
+  }
+  predictive-search[beforeopen=true] .whenBeforeOpen .under_search_R,
+  .frequentsearch[open] .predictive-search,
+  predictive-search[open] .predictive-search {
+    background: var(--ks-search-desktop-bg, #fff) !important;
     box-shadow: 0 18px 28px rgba(0,0,0,0.08);
   }
 }
@@ -380,8 +403,10 @@ predictive-search[beforeopen="true"] .whenBeforeOpen {
   display: block;
   min-height: 380px;
   padding: 28px 0 48px;
-  background: #fff;
+  background: var(--ks-search-desktop-bg, #fff);
 }
+.ks-search-empty__mobile { display: none; }
+.ks-search-empty__desktop { display: block; }
 .ks-search-empty__viewed {
   max-width: calc(var(--ks-side-left, 72%) - 96px);
 }
@@ -394,6 +419,27 @@ predictive-search[beforeopen="true"] .whenBeforeOpen {
   align-content: start;
   width: 260px;
 }
+.ks-search-empty__side-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ks-search-empty__side-head .ks-search-empty__label { margin-bottom: 14px; }
+.ks-search-empty__clear {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0 0 14px;
+  font-family: MaisonNeueBook, Helvetica, Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.04px;
+  text-transform: uppercase;
+  color: #666;
+  cursor: pointer;
+}
+.ks-search-empty__clear[hidden] { display: none; }
+.ks-search-empty__clear:hover { text-decoration: underline; }
 .ks-search-empty__label {
   margin: 0 0 14px;
   color: #222;
@@ -594,10 +640,11 @@ ul#predictive-search-results-products-list li {
   font-style: normal;
 }
 .ks-ask {
-  background: #fff8ee;
-  border: 1px solid #d90804;
+  background: var(--ks-ask-bg, #fff8ee);
+  border: 1px solid var(--ks-ask-border, #d90804);
   border-radius: 8px;
   padding: 16px 16px 18px;
+  color: var(--ks-ask-border, #d90804);
 }
 .ks-ask__head {
   display: flex;
@@ -606,7 +653,7 @@ ul#predictive-search-results-products-list li {
 }
 .ks-ask__title {
   margin: 0;
-  color: #d90804;
+  color: var(--ks-ask-border, #d90804);
   font-family: "Palatino Linotype", Palatino, Georgia, serif;
   font-size: 22px;
   font-style: italic;
@@ -620,7 +667,7 @@ ul#predictive-search-results-products-list li {
   font-size: 12px;
   line-height: 1.3;
 }
-.ks-ask__chevron { margin-left: auto; padding-top: 4px; }
+.ks-ask__chevron { margin-left: auto; padding-top: 4px; color: #111; }
 .ks-ask__chips {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -638,11 +685,58 @@ ul#predictive-search-results-products-list li {
   cursor: pointer;
   color: #111;
 }
-@media screen and (max-width: 749px) {
-  .ks-search-empty { display: grid; grid-template-columns: 1fr; min-height: 0; padding: 8px 0 28px; gap: 28px; }
-  .ks-search-empty__viewed { max-width: none; }
-  .ks-search-empty__side { position: static; left: auto; top: auto; width: 100%; }
-  .ks-search-empty__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 360px; }
+.ks-search-mobile__heading {
+  margin: 0 0 14px;
+  font-family: "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #111;
+}
+.ks-search-mobile__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ks-search-mobile__pill {
+  border: 1px solid #e4e4e4;
+  background: #fff;
+  border-radius: 999px;
+  min-height: 40px;
+  padding: 8px 16px;
+  font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  color: #111;
+  cursor: pointer;
+}
+.ks-search-mobile__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.ks-search-mobile__grid .ks-search-card {
+  text-align: center;
+}
+.ks-search-mobile__grid .ks-search-card__media {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 182 / 230;
+}
+.ks-search-mobile__grid .ks-search-card__title,
+.ks-search-mobile__grid .ks-search-card__price {
+  text-align: center;
+  font-size: 12px;
+}
+.ks-search-mobile__foryou[hidden] { display: none; }
+@media screen and (max-width: 989px) {
+  .ks-search-empty__desktop { display: none !important; }
+  .ks-search-empty__mobile { display: grid; gap: 28px; }
+  .ks-search-empty {
+    min-height: 0;
+    padding: 12px 0 32px;
+    background: var(--ks-search-mobile-bg, #f2f2f2);
+  }
+  .ks-ask--mobile { margin-top: 4px; }
   ul#predictive-search-results-products-list {
     display: flex !important;
     gap: 16px;
@@ -654,6 +748,10 @@ ul#predictive-search-results-products-list li {
   .ks-search-card,
   ul#predictive-search-results-products-list li { width: 132px; flex: 0 0 132px; }
   ul#predictive-search-results-products-list li { width: 132px; }
+}
+@media screen and (min-width: 990px) {
+  .ks-search-empty__mobile { display: none !important; }
+  .ks-search-empty__desktop { display: block !important; }
 }
 .recent_ViedBox h2.title.inline-richtext {
     font-size: 12px;

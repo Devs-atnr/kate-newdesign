@@ -31,65 +31,121 @@
         "circle_1": {
           "type": "circle",
           "settings": {
+            "show_by": "collection",
+            "show_on_collection": "",
+            "show_on_url": "",
+            "choose_by": "url",
             "collection": "new-view-all",
+            "collection_url": "/collections/handbag-view-all",
             "image": "shopify://shop_images/vf-new-1-v39.webp",
+            "image_url": "/collections/handbag-view-all",
             "title": "Hangbags",
+            "description": "",
             "link": "shopify://collections/new-handbags-1"
           }
         },
         "circle_4h9XAr": {
           "type": "circle",
           "settings": {
+            "show_by": "collection",
+            "show_on_collection": "",
+            "show_on_url": "",
+            "choose_by": "collection",
             "collection": "",
+            "collection_url": "",
+            "image_url": "",
             "title": "",
+            "description": "",
             "link": ""
           }
         },
         "circle_2": {
           "type": "circle",
           "settings": {
+            "show_by": "collection",
+            "show_on_collection": "",
+            "show_on_url": "",
+            "choose_by": "collection",
             "collection": "",
+            "collection_url": "",
+            "image_url": "",
             "title": "Tops",
+            "description": "",
             "link": ""
           }
         },
         "circle_3": {
           "type": "circle",
           "settings": {
+            "show_by": "collection",
+            "show_on_collection": "",
+            "show_on_url": "",
+            "choose_by": "collection",
             "collection": "",
+            "collection_url": "",
+            "image_url": "",
             "title": "Bottoms",
+            "description": "",
             "link": ""
           }
         },
         "circle_4": {
           "type": "circle",
           "settings": {
+            "show_by": "collection",
+            "show_on_collection": "",
+            "show_on_url": "",
+            "choose_by": "collection",
             "collection": "",
+            "collection_url": "",
+            "image_url": "",
             "title": "Jackets/Coats",
+            "description": "",
             "link": ""
           }
         },
         "circle_5": {
           "type": "circle",
           "settings": {
+            "show_by": "collection",
+            "show_on_collection": "",
+            "show_on_url": "",
+            "choose_by": "collection",
             "collection": "",
+            "collection_url": "",
+            "image_url": "",
             "title": "Matching Sets",
+            "description": "",
             "link": ""
           }
         },
         "circle_6": {
           "type": "circle",
           "settings": {
+            "show_by": "collection",
+            "show_on_collection": "",
+            "show_on_url": "",
+            "choose_by": "collection",
             "collection": "",
+            "collection_url": "",
+            "image_url": "",
             "title": "Sleepwear",
+            "description": "",
             "link": ""
           }
         },
         "circle_7": {
           "type": "circle",
           "settings": {
+            "show_by": "collection",
+            "show_on_collection": "",
+            "show_on_url": "",
+            "choose_by": "collection",
             "collection": "",
+            "collection_url": "",
+            "image_url": "",
             "title": "Swim",
+            "description": "",
             "link": ""
           }
         }
@@ -105,6 +161,9 @@
         "circle_7"
       ],
       "settings": {
+        "show_by": "url",
+        "show_on_collection": "",
+        "show_on_url": "",
         "background": "#f3f3f3",
         "circle_background": "#ffffff",
         "label_color": "#222222",

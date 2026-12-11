@@ -131,6 +131,7 @@
     background: var(--ks-seen-bg);
     padding: var(--ks-seen-pad-y) var(--ks-seen-pad-x);
     box-sizing: border-box;
+    overflow: visible;
   }
 
   #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__heading {
@@ -138,7 +139,7 @@
     max-width: var(--ks-seen-max);
     color: var(--ks-seen-heading) !important;
     font-family: GaramondMTProRegular, Baskerville, "Times New Roman", serif !important;
-    font-size: var(--ks-seen-heading-size);
+    font-size: var(--ks-seen-heading-size) !important;
     font-weight: 400 !important;
     font-style: normal !important;
     line-height: var(--ks-seen-heading-lh);
@@ -152,6 +153,7 @@
     max-width: var(--ks-seen-max);
     margin: 0 auto;
     box-sizing: border-box;
+    overflow: visible;
   }
 
   #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__track {
@@ -211,7 +213,7 @@
     overflow: hidden;
     color: var(--ks-seen-title) !important;
     font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif !important;
-    font-size: var(--ks-seen-title-size);
+    font-size: var(--ks-seen-title-size) !important;
     font-weight: 400 !important;
     line-height: var(--ks-seen-title-lh);
     letter-spacing: 0;
@@ -233,7 +235,7 @@
     margin: 3px 0 0;
     color: var(--ks-seen-price) !important;
     font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif !important;
-    font-size: var(--ks-seen-price-size);
+    font-size: var(--ks-seen-price-size) !important;
     font-weight: 400 !important;
     line-height: var(--ks-seen-price-lh);
     white-space: nowrap;
@@ -242,6 +244,7 @@
   #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__sale,
   #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__pct {
     color: var(--ks-seen-sale) !important;
+    font-weight: 500;
   }
 
   #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__compare {
@@ -260,15 +263,16 @@
     justify-content: center;
     width: auto !important;
     min-width: 0 !important;
-    margin-top: 14px;
-    min-height: 32px;
-    padding: 6px 18px;
-    border: 1px solid #d5d5d5 !important;
+    margin-top: 12px;
+    min-height: 30px;
+    height: auto !important;
+    padding: 5px 16px;
+    border: 1px solid #e0e0e0 !important;
     border-radius: 999px !important;
     background: var(--ks-seen-btn-bg) !important;
     color: var(--ks-seen-btn) !important;
     font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif !important;
-    font-size: var(--ks-seen-btn-size);
+    font-size: var(--ks-seen-btn-size) !important;
     font-weight: 400 !important;
     line-height: var(--ks-seen-btn-lh);
     letter-spacing: 0 !important;
@@ -287,7 +291,6 @@
   #shopify-section-{{ section.id }} #CustomCarousel-{{ section.id }} .ks-seen__nav {
     position: absolute;
     z-index: 2;
-    top: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -298,6 +301,7 @@
     background: transparent;
     color: var(--ks-seen-arrow);
     cursor: pointer;
+    top: 32%;
     transform: translateY(-50%);
   }
 

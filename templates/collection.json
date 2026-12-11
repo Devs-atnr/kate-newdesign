@@ -31,7 +31,7 @@
         "circle_1": {
           "type": "circle",
           "settings": {
-            "collection": "new",
+            "collection": "new-view-all",
             "image": "shopify://shop_images/vf-new-1-v39.webp",
             "title": "Hangbags",
             "link": "shopify://collections/new-handbags-1"

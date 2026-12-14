@@ -123,6 +123,102 @@
             "description": "",
             "link": "shopify://collections/new-handbags-1"
           }
+        },
+        "circle_XEDMCp": {
+          "type": "circle",
+          "settings": {
+            "show_by": "collection",
+            "show_on_collection": "",
+            "show_on_url": "",
+            "choose_by": "url",
+            "collection": "",
+            "collection_url": "https://www.katespade.sa/en/collections/handbag-view-all",
+            "image": "shopify://shop_images/1.webp",
+            "image_url": "",
+            "title": "Crossbody Bags",
+            "description": "",
+            "link": ""
+          }
+        },
+        "circle_gpRxty": {
+          "type": "circle",
+          "settings": {
+            "show_by": "collection",
+            "show_on_collection": "",
+            "show_on_url": "",
+            "choose_by": "url",
+            "collection": "",
+            "collection_url": "https://www.katespade.sa/en/collections/handbag-view-all",
+            "image": "shopify://shop_images/2.webp",
+            "image_url": "",
+            "title": "Shoulder Bags",
+            "description": "",
+            "link": ""
+          }
+        },
+        "circle_Ga7beq": {
+          "type": "circle",
+          "settings": {
+            "show_by": "collection",
+            "show_on_collection": "",
+            "show_on_url": "",
+            "choose_by": "url",
+            "collection": "",
+            "collection_url": "https://www.katespade.sa/en/collections/handbag-view-all",
+            "image": "shopify://shop_images/3.webp",
+            "image_url": "",
+            "title": "Tote Bags",
+            "description": "",
+            "link": ""
+          }
+        },
+        "circle_FmJikj": {
+          "type": "circle",
+          "settings": {
+            "show_by": "collection",
+            "show_on_collection": "",
+            "show_on_url": "",
+            "choose_by": "url",
+            "collection": "",
+            "collection_url": "https://www.katespade.sa/en/collections/handbag-view-all",
+            "image": "shopify://shop_images/4.webp",
+            "image_url": "",
+            "title": "Satchels",
+            "description": "",
+            "link": ""
+          }
+        },
+        "circle_9Lx6jn": {
+          "type": "circle",
+          "settings": {
+            "show_by": "collection",
+            "show_on_collection": "",
+            "show_on_url": "",
+            "choose_by": "url",
+            "collection": "",
+            "collection_url": "https://www.katespade.sa/en/collections/handbag-view-all",
+            "image": "shopify://shop_images/5.webp",
+            "image_url": "",
+            "title": "Mini Bags",
+            "description": "",
+            "link": ""
+          }
+        },
+        "circle_JfTmBb": {
+          "type": "circle",
+          "settings": {
+            "show_by": "collection",
+            "show_on_collection": "",
+            "show_on_url": "",
+            "choose_by": "url",
+            "collection": "",
+            "collection_url": "https://www.katespade.sa/en/collections/handbag-view-all",
+            "image": "shopify://shop_images/6.webp",
+            "image_url": "",
+            "title": "$300 & Under Handbags",
+            "description": "",
+            "link": ""
+          }
         }
       },
       "block_order": [
@@ -131,7 +227,13 @@
         "circle_pDmxWB",
         "circle_Ch6xpQ",
         "circle_3KbRi8",
-        "circle_Gig6Lg"
+        "circle_Gig6Lg",
+        "circle_XEDMCp",
+        "circle_gpRxty",
+        "circle_Ga7beq",
+        "circle_FmJikj",
+        "circle_9Lx6jn",
+        "circle_JfTmBb"
       ],
       "settings": {
         "show_by": "url",

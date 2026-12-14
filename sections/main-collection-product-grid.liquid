@@ -20,14 +20,26 @@
     padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
   }
 
-  /* Page gray; cards themselves stay transparent like the ref */
+  /*
+    Ref look: one seamless gray page, no white card boxes.
+    darken + #f0f0f0 backdrop turns white/light studio BGs into the same gray
+    without over-darkening bags that already sit on gray photos.
+  */
   #shopify-section-{{ section.id }} {
     --plp-bg: #f0f0f0;
-    background: var(--plp-bg);
+    background: var(--plp-bg) !important;
+  }
+
+  #shopify-section-{{ section.id }} .gradients,
+  #shopify-section-{{ section.id }} .section-{{ section.id }}-padding,
+  #shopify-section-{{ section.id }} [class*='color-scheme'] {
+    background: var(--plp-bg) !important;
+    background-color: var(--plp-bg) !important;
   }
 
   #shopify-section-{{ section.id }} .product-grid-container {
     padding-top: 1.2rem;
+    background: var(--plp-bg) !important;
   }
 
   #shopify-section-{{ section.id }} .card,
@@ -40,21 +52,9 @@
   #shopify-section-{{ section.id }} .card__content,
   #shopify-section-{{ section.id }} .card-information,
   #shopify-section-{{ section.id }} .card-product-info,
-  #shopify-section-{{ section.id }} .product-grid .grid__item,
-  #shopify-section-{{ section.id }} .card__media,
-  #shopify-section-{{ section.id }} .card--standard .card__media,
-  #shopify-section-{{ section.id }} .card .media,
-  #shopify-section-{{ section.id }} .card__media .media,
-  #shopify-section-{{ section.id }} .card__media.gradient,
-  #shopify-section-{{ section.id }} .media--transparent,
-  #shopify-section-{{ section.id }} .global-media-settings,
-  #shopify-section-{{ section.id }} .slick-slider,
-  #shopify-section-{{ section.id }} .js-variant-slider,
-  #shopify-section-{{ section.id }} .slick-list,
-  #shopify-section-{{ section.id }} .slick-track,
-  #shopify-section-{{ section.id }} .slick-slide,
-  #shopify-section-{{ section.id }} .slide,
-  #shopify-section-{{ section.id }} .slide > a {
+  #shopify-section-{{ section.id }} .card__heading,
+  #shopify-section-{{ section.id }} .price,
+  #shopify-section-{{ section.id }} .product-grid .grid__item {
     background: transparent !important;
     background-color: transparent !important;
     background-image: none !important;
@@ -79,10 +79,14 @@
     --image-padding: 0px !important;
   }
 
+  /* Media sits on page gray so darken can unify studio whites */
   #shopify-section-{{ section.id }} .card__media,
   #shopify-section-{{ section.id }} .card--standard .card__media,
   #shopify-section-{{ section.id }} .card .media,
   #shopify-section-{{ section.id }} .card__media .media,
+  #shopify-section-{{ section.id }} .card__media.gradient,
+  #shopify-section-{{ section.id }} .media--transparent,
+  #shopify-section-{{ section.id }} .global-media-settings,
   #shopify-section-{{ section.id }} .slick-slider,
   #shopify-section-{{ section.id }} .js-variant-slider,
   #shopify-section-{{ section.id }} .slick-list,
@@ -96,6 +100,8 @@
     max-width: 100% !important;
     left: 0 !important;
     right: 0 !important;
+    background: var(--plp-bg) !important;
+    background-color: var(--plp-bg) !important;
     box-sizing: border-box !important;
   }
 
@@ -112,7 +118,6 @@
     height: 100% !important;
   }
 
-  /* Transparent card + multiply = white studio photos match page gray */
   #shopify-section-{{ section.id }} .card__media img,
   #shopify-section-{{ section.id }} .media img,
   #shopify-section-{{ section.id }} .slide img,
@@ -131,7 +136,7 @@
     object-position: center center !important;
     aspect-ratio: unset !important;
     background: transparent !important;
-    mix-blend-mode: multiply;
+    mix-blend-mode: darken;
   }
 
   #shopify-section-{{ section.id }} .slide > a.full-unstyled-link {
@@ -140,12 +145,14 @@
     display: block !important;
     width: 100% !important;
     height: 100% !important;
-    background: transparent !important;
+    background: var(--plp-bg) !important;
   }
 
   #shopify-section-{{ section.id }} .open-variant-modal,
   #shopify-section-{{ section.id }} .quick-add__submit,
-  #shopify-section-{{ section.id }} .commercial_btn {
+  #shopify-section-{{ section.id }} .commercial_btn,
+  #shopify-section-{{ section.id }} .card__badge,
+  #shopify-section-{{ section.id }} .badge {
     mix-blend-mode: normal !important;
   }
 

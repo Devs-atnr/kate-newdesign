@@ -117,19 +117,14 @@
                 assign presentation = filter.presentation | default: default_presentation
                 assign filter_label_down = filter.label | downcase
                 assign facet_layout_mod = ''
-                assign facet_display_mod = ' facets__display--list'
                 if filter_label_down contains 'size'
                   assign facet_layout_mod = ' facets-layout--size'
-                  assign facet_display_mod = ' facets__display--size'
                 elsif filter_label_down contains 'color' or filter_label_down contains 'colour'
                   assign facet_layout_mod = ' facets-layout--color'
-                  assign facet_display_mod = ' facets__display--color'
                 elsif presentation == 'swatch'
                   assign facet_layout_mod = ' facets-layout--color'
-                  assign facet_display_mod = ' facets__display--color'
                 else
                   assign facet_layout_mod = ' facets-layout--list'
-                  assign facet_display_mod = ' facets__display--list'
                 endif
 
                 if presentation == 'image'
@@ -163,13 +158,13 @@
                               ({{ filter.active_values.size }})</span
                             >
                           {%- endif -%}
-                          {{- 'icon-caret.svg' | inline_asset_content -}}
                         </span>
                         {%- if filter_type == 'vertical' and filter.operator == 'AND' -%}
                           <span class="facets__and-helptext">
                             {{ 'products.facets.filter_and_operator_subtitle' | t }}
                           </span>
                         {%- endif -%}
+                        {{- 'icon-caret.svg' | inline_asset_content -}}
                         {%- if filter.active_values.size > 0 -%}
                           <div class="facets__selected-count">{{ filter.active_values.size }}</div>
                         {%- endif -%}
@@ -177,7 +172,7 @@
                     </summary>
                     <div
                       id="Facet-{{ forloop.index }}-{{ section.id }}"
-                      class="parent-display {% if filter_type == 'horizontal' %}facets__display{{ facet_display_mod }}{% else %}facets__display-vertical{% endif %}"
+                      class="parent-display {% if filter_type == 'horizontal' %}facets__display{% else %}facets__display-vertical{% endif %}"
                     >
                       {%- if filter_type == 'horizontal' -%}
                         <button
@@ -320,10 +315,8 @@
                   >
                     <summary class="facets__summary caption-large focus-offset{% if filter.min_value.value != null or filter.max_value.value != null %} is-active{% endif %}">
                       <div class="nicher_dev">
-                        <span class="facets__summary-label">
-                          {{ filter.label | escape }}
-                          {{- 'icon-caret.svg' | inline_asset_content -}}
-                        </span>
+                        <span>{{ filter.label | escape }}</span>
+                        {{- 'icon-caret.svg' | inline_asset_content -}}
                         {%- if filter.min_value.value != null or filter.max_value.value != null -%}
                           <div class="facets__selected-count">1</div>
                         {%- endif -%}

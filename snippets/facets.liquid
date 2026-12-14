@@ -115,24 +115,13 @@
               {% liquid
                 assign total_active_values = total_active_values | plus: filter.active_values.size
                 assign presentation = filter.presentation | default: default_presentation
-                assign filter_label_down = filter.label | downcase
-                assign facet_layout_mod = ''
-                if filter_label_down contains 'size'
-                  assign facet_layout_mod = ' facets-layout--size'
-                elsif filter_label_down contains 'color' or filter_label_down contains 'colour'
-                  assign facet_layout_mod = ' facets-layout--color'
-                elsif presentation == 'swatch'
-                  assign facet_layout_mod = ' facets-layout--color'
-                else
-                  assign facet_layout_mod = ' facets-layout--list'
-                endif
 
                 if presentation == 'image'
                   assign show_more_number = 12
-                  assign visual_layout_class = 'facets-layout facets-layout-grid facets-layout-grid--' | append: presentation | append: facet_layout_mod
+                  assign visual_layout_class = 'facets-layout facets-layout-grid facets-layout-grid--' | append: presentation
                 else
                   assign show_more_number = 10
-                  assign visual_layout_class = 'facets-layout facets-layout-list facets-layout-list--' | append: presentation | append: facet_layout_mod
+                  assign visual_layout_class = 'facets-layout facets-layout-list facets-layout-list--' | append: presentation
                 endif
               %}
 
@@ -147,45 +136,59 @@
                     {% endif %}
                   >
                     <summary
-                      class="facets__summary caption-large focus-offset{% if filter.active_values.size > 0 %} is-active{% endif %}"
+                      class="facets__summary caption-large focus-offset"
                       aria-label="{{ filter.label | escape }} ({{ 'products.facets.filters_selected.one' | t: count: filter.active_values.size }})"
                     >
                       <div class="nicher_dev">
                         <span class="facets__summary-label">
                           {{- filter.label | escape }}
+               
                           {%- if filter_type == 'vertical' -%}
                             <span class="facets__selected{% if filter.active_values.size == 0 %} hidden{% endif %}">
                               ({{ filter.active_values.size }})</span
                             >
                           {%- endif -%}
+                                      
                         </span>
                         {%- if filter_type == 'vertical' and filter.operator == 'AND' -%}
                           <span class="facets__and-helptext">
                             {{ 'products.facets.filter_and_operator_subtitle' | t }}
                           </span>
                         {%- endif -%}
+                 
                         {{- 'icon-caret.svg' | inline_asset_content -}}
-                        {%- if filter.active_values.size > 0 -%}
-                          <div class="facets__selected-count">{{ filter.active_values.size }}</div>
-                        {%- endif -%}
+                {% if filter.active_values.size == 1 %}
+                <div class="facets__selected-count">
+        {{ filter.active_values.size }}
+      </div>
+      {% endif %}
                       </div>
                     </summary>
                     <div
                       id="Facet-{{ forloop.index }}-{{ section.id }}"
                       class="parent-display {% if filter_type == 'horizontal' %}facets__display{% else %}facets__display-vertical{% endif %}"
                     >
-                      {%- if filter_type == 'horizontal' -%}
-                        <button
-                          type="button"
-                          class="facets__display-close"
-                          aria-label="{{ 'accessibility.close' | t }}"
-                          onclick="this.closest('details').removeAttribute('open')"
-                        >
-                          <span class="svg-wrapper">
-                            {{- 'icon-close.svg' | inline_asset_content -}}
-                          </span>
-                        </button>
+                      {% comment %}
+                      {%- if filter_type != 'vertical' -%}
+                        <div class="facets__header">
+                          <div>
+                          <span class="facets__selected">
+                              {{- 'products.facets.filters_selected' | t: count: filter.active_values.size -}}
+                            </span>
+                            {%- if filter.operator == 'AND' -%}
+                              <span class="facets__and-helptext">
+                                {{ 'products.facets.filter_and_operator_subtitle' | t }}
+                              </span>
+                            {%- endif -%}
+                          </div>
+                          <facet-remove>
+                            <a href="{{ filter.url_to_remove }}" class="facets__reset link underlined-link">
+                              {{ 'products.facets.reset' | t }}
+                            </a>
+                          </facet-remove>
+                        </div>
                       {%- endif -%}
+                      {% endcomment %}
                       <fieldset class="facets-wrap parent-wrap {% if filter_type == 'vertical' %} facets-wrap-vertical{% endif %}">
                         <legend class="visually-hidden">{{ filter.label | escape }}</legend>
                         {%- liquid
@@ -313,32 +316,35 @@
                       open
                     {% endif %}
                   >
-                    <summary class="facets__summary caption-large focus-offset{% if filter.min_value.value != null or filter.max_value.value != null %} is-active{% endif %}">
+                    <summary class="facets__summary caption-large focus-offset">
                       <div class="nicher_dev">
                         <span>{{ filter.label | escape }}</span>
                         {{- 'icon-caret.svg' | inline_asset_content -}}
-                        {%- if filter.min_value.value != null or filter.max_value.value != null -%}
-                          <div class="facets__selected-count">1</div>
-                        {%- endif -%}
                       </div>
                     </summary>
                     <div
                       id="Facet-{{ forloop.index }}-{{ section.id }}"
-                      class="{% if filter_type == 'horizontal' %}facets__display facets__display--price{% else %}facets__display-vertical{% endif %}"
+                      class="{% if filter_type == 'horizontal' %}facets__display{% else %}facets__display-vertical{% endif %}"
                     >
-                      {%- if filter_type == 'horizontal' -%}
-                        <button
-                          type="button"
-                          class="facets__display-close"
-                          aria-label="{{ 'accessibility.close' | t }}"
-                          onclick="this.closest('details').removeAttribute('open')"
-                        >
-                          <span class="svg-wrapper">
-                            {{- 'icon-close.svg' | inline_asset_content -}}
-                          </span>
-                        </button>
-                      {%- endif -%}
-                      <price-range class="facets__price" data-range-max="{{ filter.range_max | money_without_currency | replace: ',', '' }}">
+                                      {% comment %}
+                      <div class="{% if filter_type == 'horizontal' %}facets__header{% else %}facets__header-vertical{% endif %}">
+                        {%- assign max_price_amount = filter.range_max | money | strip_html | escape -%}
+
+                        <span class="facets__selected">
+                          {{- 'products.facets.max_price' | t: price: max_price_amount -}}
+                        </span>
+                         
+                        {%- if filter_type != 'vertical' -%}
+                          <facet-remove>
+                            <a href="{{ filter.url_to_remove }}" class="facets__reset link underlined-link">
+                              {{ 'products.facets.reset' | t }}
+                            </a>
+                          </facet-remove>
+                        {%- endif -%}
+
+                      </div>
+                                              {% endcomment %}
+                      <price-range class="facets__price">
                         {% render 'price-facet', filter: filter, id_prefix: 'Filter-', filter_type: filter_type %}
                       </price-range>
                     </div>

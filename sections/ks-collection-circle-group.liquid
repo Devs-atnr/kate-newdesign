@@ -1,0 +1,253 @@
+{%- liquid
+  assign page_handle = collection.handle
+-%}
+
+{%- capture circle_items -%}
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign block_handle = ''
+      assign stamped = false
+      if block.settings.show_by == 'url'
+        assign block_raw = block.settings.show_on_url | default: '' | strip | split: '?' | first | split: '#' | first
+        if block_raw contains '/collections/'
+          assign block_raw = block_raw | split: '/collections/' | last
+        endif
+        assign block_handle = block_raw | remove: '/' | split: '/' | first
+      elsif block.settings.show_on_collection != blank
+        assign block_handle = block.settings.show_on_collection.handle
+      endif
+      assign show_block = false
+      if block_handle != blank and block_handle == page_handle
+        assign show_block = true
+      endif
+    -%}
+    {%- if show_block -%}
+      {%- for i in (1..8) -%}
+        {%- liquid
+          assign title_key = 'title_' | append: i
+          assign image_key = 'image_' | append: i
+          assign url_key = 'image_url_' | append: i
+          assign link_key = 'link_' | append: i
+          assign circle_title = block.settings[title_key] | default: '' | strip
+          assign circle_image = block.settings[image_key]
+          assign circle_image_url = block.settings[url_key] | default: '' | strip
+          assign circle_image_check = circle_image_url | downcase
+          unless circle_image_check contains '.webp' or circle_image_check contains '.jpg' or circle_image_check contains '.jpeg' or circle_image_check contains '.png' or circle_image_check contains '.gif' or circle_image_check contains '.avif' or circle_image_check contains 'cdn.shopify' or circle_image_check contains 'cdn/shop'
+            assign circle_image_url = ''
+          endunless
+          assign circle_url = block.settings[link_key]
+        -%}
+        {%- if circle_title != blank or circle_image != blank or circle_image_url != blank -%}
+          <li class="ks-col-groups__item" {% if stamped == false %}{{ block.shopify_attributes }}{% endif %}>
+            {%- liquid
+              if stamped == false
+                assign stamped = true
+              endif
+            -%}
+            <a class="ks-col-groups__link" href="{{ circle_url | default: '#' }}">
+              <span class="ks-col-groups__media">
+                {%- if circle_image != blank -%}
+                  <img src="{{ circle_image | image_url: width: 480 }}" alt="{{ circle_image.alt | default: circle_title | escape }}" width="240" height="240" loading="lazy">
+                {%- elsif circle_image_url != blank -%}
+                  <img src="{{ circle_image_url | escape }}" alt="{{ circle_title | escape }}" width="240" height="240" loading="lazy">
+                {%- endif -%}
+              </span>
+              {%- if circle_title != blank -%}
+                <span class="ks-col-groups__label">{{ circle_title }}</span>
+              {%- endif -%}
+            </a>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- assign circle_items = circle_items | strip -%}
+
+{%- if circle_items != blank or request.design_mode -%}
+  <style>
+    #shopify-section-{{ section.id }} { width: 100%; max-width: none; }
+    #KsColGroups-{{ section.id }}.ks-col-groups {
+      background: {{ section.settings.background }};
+      padding: {{ section.settings.padding_top }}px 20px {{ section.settings.padding_bottom }}px;
+    }
+    #KsColGroups-{{ section.id }} .ks-col-groups__list {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: {{ section.settings.gap }}px;
+      margin: 0 auto;
+      padding: 0;
+      list-style: none;
+      max-width: 1280px;
+      overflow-x: auto;
+    }
+    #KsColGroups-{{ section.id }} .ks-col-groups__item {
+      flex: 0 0 {{ section.settings.circle_size }}px;
+      width: {{ section.settings.circle_size }}px;
+    }
+    #KsColGroups-{{ section.id }} .ks-col-groups__link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: {{ section.settings.label_color }};
+      text-decoration: none;
+    }
+    #KsColGroups-{{ section.id }} .ks-col-groups__media {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: {{ section.settings.circle_size }}px;
+      height: {{ section.settings.circle_size }}px;
+      border-radius: 50%;
+      background: {{ section.settings.circle_background }};
+      overflow: hidden;
+    }
+    #KsColGroups-{{ section.id }} .ks-col-groups__media img {
+      width: 78%;
+      height: 78%;
+      object-fit: contain;
+    }
+    #KsColGroups-{{ section.id }} .ks-col-groups__label {
+      font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+      font-size: {{ section.settings.label_size }}px;
+      line-height: 1.3;
+      text-align: center;
+      color: {{ section.settings.label_color }};
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    #KsColGroups-{{ section.id }}.ks-col-groups__editor {
+      margin: 12px 20px;
+      padding: 12px 14px;
+      background: #fff8ee;
+      color: #222;
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 13px;
+    }
+    @media screen and (max-width: 749px) {
+      #KsColGroups-{{ section.id }} .ks-col-groups__list {
+        justify-content: flex-start;
+        padding: 0 4px 8px;
+        -webkit-overflow-scrolling: touch;
+      }
+      #KsColGroups-{{ section.id }} .ks-col-groups__item,
+      #KsColGroups-{{ section.id }} .ks-col-groups__media {
+        flex-basis: {{ section.settings.circle_size_mobile }}px;
+        width: {{ section.settings.circle_size_mobile }}px;
+      }
+      #KsColGroups-{{ section.id }} .ks-col-groups__media { height: {{ section.settings.circle_size_mobile }}px; }
+      #KsColGroups-{{ section.id }} .ks-col-groups__label { font-size: 12px; }
+    }
+  </style>
+{%- endif -%}
+
+{%- if circle_items != blank -%}
+  <div class="ks-col-groups" id="KsColGroups-{{ section.id }}">
+    <ul class="ks-col-groups__list" role="list">
+      {{ circle_items }}
+    </ul>
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="ks-col-groups__editor" id="KsColGroups-{{ section.id }}">
+    {%- if section.blocks.size > 0 -%}
+      These circles are set for another collection. Open that collection to preview them, or set Show on to this collection.
+    {%- else -%}
+      Add a Collection block, choose the collection, then fill up to 8 circles. Use an image URL and a title. This row shows only on that collection.
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Circle groups",
+  "tag": "section",
+  "class": "ks-collection-circle-group",
+  "enabled_on": { "templates": ["collection"] },
+  "settings": [
+    { "type": "paragraph", "content": "Add one Collection block per collection page. Each block holds 8 circles (image, image URL, title, link). A page that needs more than 8 circles can use a second block with the same collection." },
+    { "type": "color", "id": "background", "label": "Background", "default": "#f3f3f3" },
+    { "type": "color", "id": "circle_background", "label": "Circle background", "default": "#ffffff" },
+    { "type": "color", "id": "label_color", "label": "Label color", "default": "#222222" },
+    { "type": "range", "id": "circle_size", "min": 80, "max": 200, "step": 2, "unit": "px", "label": "Circle size", "default": 132 },
+    { "type": "range", "id": "circle_size_mobile", "min": 72, "max": 140, "step": 2, "unit": "px", "label": "Circle size mobile", "default": 96 },
+    { "type": "range", "id": "label_size", "min": 11, "max": 20, "step": 1, "unit": "px", "label": "Label size", "default": 13 },
+    { "type": "range", "id": "gap", "min": 8, "max": 48, "step": 2, "unit": "px", "label": "Gap", "default": 18 },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 80, "step": 2, "unit": "px", "label": "Padding top", "default": 28 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 80, "step": 2, "unit": "px", "label": "Padding bottom", "default": 8 }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        { "type": "paragraph", "content": "These 8 circles show only on the collection you choose below. Leave a circle blank to skip it." },
+        { "type": "text", "id": "label", "label": "Editor name", "info": "Sidebar name only, for example Jewelry. It is not shown on the store." },
+        {
+          "type": "select",
+          "id": "show_by",
+          "label": "Show on",
+          "default": "collection",
+          "options": [
+            { "value": "collection", "label": "Select collection" },
+            { "value": "url", "label": "Collection URL" }
+          ]
+        },
+        { "type": "collection", "id": "show_on_collection", "label": "Collection", "visible_if": "{{ block.settings.show_by == 'collection' }}" },
+        { "type": "text", "id": "show_on_url", "label": "Collection URL", "info": "Example: /collections/handbag-view-all", "visible_if": "{{ block.settings.show_by == 'url' }}" },
+        { "type": "header", "content": "Circle 1" },
+        { "type": "image_picker", "id": "image_1", "label": "Image" },
+        { "type": "text", "id": "image_url_1", "label": "Image URL", "info": "A direct image address, such as a .webp or .jpg link. A collection page URL does not go here." },
+        { "type": "text", "id": "title_1", "label": "Title" },
+        { "type": "url", "id": "link_1", "label": "Link" },
+        { "type": "header", "content": "Circle 2" },
+        { "type": "image_picker", "id": "image_2", "label": "Image" },
+        { "type": "text", "id": "image_url_2", "label": "Image URL" },
+        { "type": "text", "id": "title_2", "label": "Title" },
+        { "type": "url", "id": "link_2", "label": "Link" },
+        { "type": "header", "content": "Circle 3" },
+        { "type": "image_picker", "id": "image_3", "label": "Image" },
+        { "type": "text", "id": "image_url_3", "label": "Image URL" },
+        { "type": "text", "id": "title_3", "label": "Title" },
+        { "type": "url", "id": "link_3", "label": "Link" },
+        { "type": "header", "content": "Circle 4" },
+        { "type": "image_picker", "id": "image_4", "label": "Image" },
+        { "type": "text", "id": "image_url_4", "label": "Image URL" },
+        { "type": "text", "id": "title_4", "label": "Title" },
+        { "type": "url", "id": "link_4", "label": "Link" },
+        { "type": "header", "content": "Circle 5" },
+        { "type": "image_picker", "id": "image_5", "label": "Image" },
+        { "type": "text", "id": "image_url_5", "label": "Image URL" },
+        { "type": "text", "id": "title_5", "label": "Title" },
+        { "type": "url", "id": "link_5", "label": "Link" },
+        { "type": "header", "content": "Circle 6" },
+        { "type": "image_picker", "id": "image_6", "label": "Image" },
+        { "type": "text", "id": "image_url_6", "label": "Image URL" },
+        { "type": "text", "id": "title_6", "label": "Title" },
+        { "type": "url", "id": "link_6", "label": "Link" },
+        { "type": "header", "content": "Circle 7" },
+        { "type": "image_picker", "id": "image_7", "label": "Image" },
+        { "type": "text", "id": "image_url_7", "label": "Image URL" },
+        { "type": "text", "id": "title_7", "label": "Title" },
+        { "type": "url", "id": "link_7", "label": "Link" },
+        { "type": "header", "content": "Circle 8" },
+        { "type": "image_picker", "id": "image_8", "label": "Image" },
+        { "type": "text", "id": "image_url_8", "label": "Image URL" },
+        { "type": "text", "id": "title_8", "label": "Title" },
+        { "type": "url", "id": "link_8", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 50,
+  "presets": [
+    {
+      "name": "Circle groups",
+      "blocks": [
+        { "type": "collection" }
+      ]
+    }
+  ]
+}
+{% endschema %}

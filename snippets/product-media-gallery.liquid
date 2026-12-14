@@ -81,7 +81,7 @@
     </a>
     <ul
       id="Slider-Gallery-{{ section.id }}"
-      class="product__media-list contains-media grid grid--peek list-unstyled slider slider--mobile"
+      class="product__media-list contains-media grid grid--peek list-unstyled slider slider--mobile slider--tablet-up ks-pdp-gallery-track"
       role="list"
     >
       {%- liquid
@@ -157,8 +157,8 @@
       {%- endfor -%}
     </ul>
     <div class="slider-indicators"></div>
-    <div class="visibility-hidden-mob">
-    <div class="slider-buttons quick-add-hidden{% if hide_mobile_slider %} small-hide{% endif %}">
+    <div class="ks-pdp-gallery-nav">
+    <div class="slider-buttons quick-add-hidden{% if hide_mobile_slider and media_count <= 1 %} small-hide{% endif %}">
       <button
         type="button"
         class="slider-button slider-button--prev"
@@ -169,7 +169,7 @@
           {{- 'icon-caret.svg' | inline_asset_content -}}
         </span>
       </button>
-      <div class="slider-counter caption">
+      <div class="slider-counter caption visually-hidden">
         <span class="slider-counter--current">1</span>
         <span aria-hidden="true"> / </span>
         <span class="visually-hidden">{{ 'general.slider.of' | t }}</span>

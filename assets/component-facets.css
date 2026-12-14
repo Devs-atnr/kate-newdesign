@@ -1,8 +1,12 @@
 .facets-container {
   display: grid;
-  grid-template-columns: repeat(2, auto);
-  grid-template-rows: repeat(2, auto);
-  padding-top: 1rem;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  padding-top: 0.4rem;
+  padding-bottom: 1.6rem;
+  column-gap: 2rem;
+  row-gap: 1rem;
 }
 
 .active-facets-mobile {
@@ -163,15 +167,74 @@
 
 .facets__form {
   display: grid;
-  gap: 0 3.5rem;
-  grid-template-columns: 1fr max-content max-content;
-  margin-bottom: 0.5rem;
+  gap: 1rem 2rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  margin-bottom: 0;
 }
 
 .facets__wrapper {
   display: flex;
   flex-wrap: wrap;
-flex-direction: row-reverse;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.facets .facets__disclosure {
+  margin: 0;
+  position: relative;
+}
+
+.facets .facets__summary {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.facets .nicher_dev,
+.facets .facets__summary > div {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.6rem;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid #d6d6d6;
+  border-radius: 999px;
+  background: #fff;
+  color: #222;
+  font-size: 1.3rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.facets .facets__disclosure[open] .nicher_dev,
+.facets .facets__summary:hover > div,
+.facets .facets__disclosure[open] .facets__summary > div {
+  border-color: #111;
+}
+
+.facets .facet-filters {
+  grid-column: 2;
+  grid-row: 1;
+  padding-left: 0;
+  justify-self: end;
+}
+
+.facets .facet-filters__label {
+  color: #8a8a8a;
+  font-size: 1.3rem;
+}
+
+.facets .facet-filters__sort {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #111;
+}
+
+.facets .active-facets-desktop {
+  grid-column: 1 / -1;
 }
 .facets__heading {
   display: block;

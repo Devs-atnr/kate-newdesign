@@ -1,4 +1,5 @@
 {{ 'template-collection.css' | asset_url | stylesheet_tag }}
+{{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 {% if section.settings.image_shape == 'blob' %}
@@ -19,6 +20,39 @@
     padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
   }
 
+  #shopify-section-{{ section.id }} {
+    background: #f5f5f5;
+  }
+
+  #shopify-section-{{ section.id }} .product-grid-container {
+    padding-top: 1.2rem;
+  }
+
+  #shopify-section-{{ section.id }} .card-information,
+  #shopify-section-{{ section.id }} .card__content,
+  #shopify-section-{{ section.id }} .card__heading,
+  #shopify-section-{{ section.id }} .price {
+    text-align: center;
+  }
+
+  #shopify-section-{{ section.id }} .card__heading {
+    font-size: 1.3rem;
+    line-height: 1.35;
+    font-weight: 400;
+  }
+
+  #shopify-section-{{ section.id }} .price {
+    font-size: 1.3rem;
+  }
+
+  #shopify-section-{{ section.id }} .facets .product-count {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} #main-collection-filters {
+    margin-bottom: 0.8rem;
+  }
+
   @media screen and (min-width: 750px) {
     .section-{{ section.id }}-padding {
       padding-top: {{ section.settings.padding_top }}px;
@@ -27,7 +61,7 @@
     li.inserted_rows {
     width: calc(50% - var(--grid-desktop-horizontal-spacing) * 3 / 4);
     max-width: calc(100% - var(--grid-desktop-horizontal-spacing) * 3 / 4);
-}
+  }
   }
   
   .Promotional-banner {
@@ -74,11 +108,22 @@
       {%- endif -%}
     </div>
   </div> {% endcomment %}
-   <div class="collection-hero__inner page-width {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
-       <div class="collection-hero__text-wrapper">
-      <h1 class="collection-hero__title">
-        {{- collection.title | escape -}}
-      </h1>
+  <div class="collection-hero__inner page-width collection-hero__inner--plp {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+    <div class="collection-hero__text-wrapper collection-hero__text-wrapper--plp">
+      <div class="collection-hero__title-row">
+        <h1 class="collection-hero__title">
+          {{- collection.title | escape -}}
+        </h1>
+        <span class="collection-hero__count" id="ProductCountDesktop" role="status">
+          {%- if collection.results_count -%}
+            {{ 'templates.search.results_with_count' | t: terms: collection.terms, count: collection.results_count }}
+          {%- elsif collection.products_count == collection.all_products_count -%}
+            {{ 'products.facets.product_count_simple' | t: count: collection.products_count }}
+          {%- else -%}
+            {{ 'products.facets.product_count' | t: product_count: collection.products_count, count: collection.all_products_count }}
+          {%- endif -%}
+        </span>
+      </div>
       {%- if section.settings.show_collection_description -%}
         <div class="collection-hero__description rte">{{ collection.description }}</div>
       {%- endif -%}

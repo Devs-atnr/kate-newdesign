@@ -1,0 +1,45 @@
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign on_sale = false
+  if current.compare_at_price > current.price
+    assign on_sale = true
+  endif
+  assign label = atc_label | default: section.settings.button_label | default: 'Add to Bag'
+  assign price_text = current.price | money_without_trailing_zeros | replace: '.00', '' | replace: ',00', ''
+  assign compare_text = current.compare_at_price | money_without_trailing_zeros | replace: '.00', '' | replace: ',00', ''
+-%}
+<article class="ks-liked__card">
+  <a class="ks-liked__media" href="{{ product.url }}">
+    {%- if product.featured_image -%}
+      <img
+        src="{{ product.featured_image | image_url: width: 800 }}"
+        srcset="
+          {{ product.featured_image | image_url: width: 240 }} 240w,
+          {{ product.featured_image | image_url: width: 480 }} 480w,
+          {{ product.featured_image | image_url: width: 800 }} 800w
+        "
+        sizes="(min-width: 750px) 22vw, 45vw"
+        alt="{{ product.featured_image.alt | default: product.title | escape }}"
+        width="{{ product.featured_image.width }}"
+        height="{{ product.featured_image.height }}"
+        loading="lazy"
+      >
+    {%- endif -%}
+  </a>
+  <h3 class="ks-liked__title">
+    <a href="{{ product.url }}">{{ product.title }}</a>
+  </h3>
+  <p class="ks-liked__price">
+    {%- if on_sale -%}
+      <span class="ks-liked__sale">{{ price_text }}</span>
+      <s class="ks-liked__compare">{{ compare_text }}</s>
+    {%- else -%}
+      <span>{{ price_text }}</span>
+    {%- endif -%}
+  </p>
+  {%- if current.available -%}
+    <button class="ks-liked__atc" type="button" data-ks-liked-add="{{ current.id }}">{{ label }}</button>
+  {%- else -%}
+    <button class="ks-liked__atc" type="button" disabled>Sold out</button>
+  {%- endif -%}
+</article>

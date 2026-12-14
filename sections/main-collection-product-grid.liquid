@@ -80,12 +80,11 @@
     border-radius: 0 !important;
   }
 
-  #shopify-section-{{ section.id }} .card__inner:before,
+  /* Keep .card__inner:before — Dawn uses it for image aspect-ratio height */
   #shopify-section-{{ section.id }} .card__inner:after,
-  #shopify-section-{{ section.id }} .card--standard .card__inner:before,
   #shopify-section-{{ section.id }} .card--standard .card__inner:after,
-  #shopify-section-{{ section.id }} .card--card:before,
   #shopify-section-{{ section.id }} .card--card:after,
+  #shopify-section-{{ section.id }} .card--card:before,
   #shopify-section-{{ section.id }} .grid__item:before,
   #shopify-section-{{ section.id }} .grid__item:after,
   #shopify-section-{{ section.id }} .card-wrapper:before,
@@ -95,6 +94,15 @@
     border: 0 !important;
     box-shadow: none !important;
     background: none !important;
+  }
+
+  #shopify-section-{{ section.id }} .card__inner:before,
+  #shopify-section-{{ section.id }} .card--standard .card__inner:before,
+  #shopify-section-{{ section.id }} .ratio:before {
+    display: block !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
   }
 
   /* Kill Dawn transform that isolates blend and leaves white boxes */

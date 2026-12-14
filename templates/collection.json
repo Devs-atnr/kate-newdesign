@@ -315,6 +315,102 @@
             "description": "",
             "link": ""
           }
+        },
+        "circle_fmHKfm": {
+          "type": "circle",
+          "settings": {
+            "show_by": "collection",
+            "show_on_collection": "",
+            "show_on_url": "",
+            "choose_by": "url",
+            "collection": "",
+            "collection_url": "https://www.katespade.sa/en/collections/jewelry-watches-view-all",
+            "image": "shopify://shop_images/1_0feed105-88a2-4d78-a769-33a73f90181d.webp",
+            "image_url": "",
+            "title": "Earring",
+            "description": "",
+            "link": ""
+          }
+        },
+        "circle_8cUcEf": {
+          "type": "circle",
+          "settings": {
+            "show_by": "collection",
+            "show_on_collection": "",
+            "show_on_url": "",
+            "choose_by": "url",
+            "collection": "",
+            "collection_url": "https://www.katespade.sa/en/collections/jewelry-watches-view-all",
+            "image": "shopify://shop_images/4_57bbb20a-b043-4aa9-84e1-6c1beb1b44a5.webp",
+            "image_url": "",
+            "title": "Necklaces",
+            "description": "",
+            "link": ""
+          }
+        },
+        "circle_b6xgWc": {
+          "type": "circle",
+          "settings": {
+            "show_by": "collection",
+            "show_on_collection": "",
+            "show_on_url": "",
+            "choose_by": "url",
+            "collection": "",
+            "collection_url": "https://www.katespade.sa/en/collections/jewelry-watches-view-all",
+            "image": "shopify://shop_images/3_78863eaf-d7ae-45ae-a809-0156ec5da75e.webp",
+            "image_url": "",
+            "title": "Bracelets",
+            "description": "",
+            "link": ""
+          }
+        },
+        "circle_Te7yQq": {
+          "type": "circle",
+          "settings": {
+            "show_by": "collection",
+            "show_on_collection": "",
+            "show_on_url": "",
+            "choose_by": "url",
+            "collection": "",
+            "collection_url": "https://www.katespade.sa/en/collections/jewelry-watches-view-all",
+            "image": "shopify://shop_images/5_2ffbabdb-49fc-49ea-96bc-e05358964a6b.webp",
+            "image_url": "",
+            "title": "$60 & Under Jewelry",
+            "description": "",
+            "link": ""
+          }
+        },
+        "circle_mtBhaU": {
+          "type": "circle",
+          "settings": {
+            "show_by": "collection",
+            "show_on_collection": "",
+            "show_on_url": "",
+            "choose_by": "url",
+            "collection": "",
+            "collection_url": "https://www.katespade.sa/en/collections/jewelry-watches-view-all",
+            "image": "shopify://shop_images/6_2e6f33ee-30b1-45d2-bafc-b352877148b8.webp",
+            "image_url": "",
+            "title": "Personalization",
+            "description": "",
+            "link": ""
+          }
+        },
+        "circle_eRxkWn": {
+          "type": "circle",
+          "settings": {
+            "show_by": "collection",
+            "show_on_collection": "",
+            "show_on_url": "",
+            "choose_by": "url",
+            "collection": "",
+            "collection_url": "https://www.katespade.sa/en/collections/jewelry-watches-view-all",
+            "image": "shopify://shop_images/vf-jewelry-7-v24-02.webp",
+            "image_url": "",
+            "title": "Novelty",
+            "description": "",
+            "link": ""
+          }
         }
       },
       "block_order": [
@@ -335,7 +431,13 @@
         "circle_7zWay9",
         "circle_NHRzWy",
         "circle_GqVRUr",
-        "circle_WhFkJN"
+        "circle_WhFkJN",
+        "circle_fmHKfm",
+        "circle_8cUcEf",
+        "circle_b6xgWc",
+        "circle_Te7yQq",
+        "circle_mtBhaU",
+        "circle_eRxkWn"
       ],
       "settings": {
         "show_by": "url",

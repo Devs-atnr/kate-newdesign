@@ -1,0 +1,14 @@
+{% render 'ks-circle-image', circle_block: block %}
+
+{% schema %}
+{
+  "name": "Image 5",
+  "tag": null,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image upload" },
+    { "type": "text", "id": "image_url", "label": "Image URL", "info": "Optional. A direct image address, such as a .webp or .jpg link. Used when no image is uploaded. A collection page URL does not go here." },
+    { "type": "text", "id": "title", "label": "Image title" },
+    { "type": "url", "id": "link", "label": "Destination URL", "info": "Collection, product, or page this image opens." }
+  ]
+}
+{% endschema %}

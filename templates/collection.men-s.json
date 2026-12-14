@@ -1,1 +1,150 @@
-{"sections":{"banner":{"type":"main-collection-banner","settings":{"show_collection_description":true,"show_collection_image":false,"color_scheme":"scheme-2","collection_menu":"men-collection-menu"}},"product-grid":{"type":"main-collection-product-grid","settings":{"products_per_page":4,"columns_desktop":4,"columns_mobile":"2","color_scheme":"scheme-2","image_ratio":"adapt","image_shape":"default","show_secondary_image":false,"show_vendor":false,"show_rating":false,"quick_add":"standard","enable_filtering":true,"filter_type":"horizontal","enable_sorting":true,"padding_top":0,"padding_bottom":36}},"ks_collection_banner":{"type":"ks-collection-banner","settings":{"show_banner":true,"banner_line":"End Of Season Sale","banner_offer":"EXTRA 40% OFF SALE","line_size":28,"offer_size":40,"banner_height":78,"banner_link_label":"SHOP NOW","banner_link":"/collections/sale-clothing-1","banner_color":"#6d1f33","banner_text":"#ffffff"}},"ks_collection_circles":{"type":"ks-collection-circles","blocks":{"circle_1":{"type":"circle","settings":{"title":"Dresses"}},"circle_2":{"type":"circle","settings":{"title":"Tops"}},"circle_3":{"type":"circle","settings":{"title":"Bottoms"}},"circle_4":{"type":"circle","settings":{"title":"Jackets/Coats"}},"circle_5":{"type":"circle","settings":{"title":"Matching Sets"}},"circle_6":{"type":"circle","settings":{"title":"Sleepwear"}},"circle_7":{"type":"circle","settings":{"title":"Swim"}}},"block_order":["circle_1","circle_2","circle_3","circle_4","circle_5","circle_6","circle_7"],"settings":{"background":"#f3f3f3","circle_background":"#ffffff","label_color":"#222222","circle_size":132,"circle_size_mobile":96,"label_size":13,"gap":18,"padding_top":28,"padding_bottom":8}},"ks_collection_seo":{"name":"KS Collection SEO","type":"ks-collection-seo","settings":{"breadcrumb_root":"Kate Spade","show_more_label":"SHOW MORE","bg_color":"#f5f5f5","collapsed_lines":3,"show_breadcrumbs":true,"show_less_label":"SHOW LESS"}}},"order":["ks_collection_banner","ks_collection_circles","banner","product-grid","ks_collection_seo"]}
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_scheme": "scheme-2",
+        "collection_menu": "men-collection-menu"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-2",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "standard",
+        "enable_filtering": true,
+        "filter_type": "horizontal",
+        "enable_sorting": true,
+        "padding_top": 0,
+        "padding_bottom": 36
+      }
+    },
+    "ks_collection_banner": {
+      "type": "ks-collection-banner",
+      "settings": {
+        "show_banner": true,
+        "banner_line": "End Of Season Sale",
+        "banner_offer": "EXTRA 40% OFF SALE",
+        "line_size": 28,
+        "offer_size": 40,
+        "banner_height": 78,
+        "banner_link_label": "SHOP NOW",
+        "banner_link": "/collections/sale-clothing-1",
+        "banner_color": "#6d1f33",
+        "banner_text": "#ffffff"
+      }
+    },
+    "ks_collection_circles": {
+      "type": "ks-collection-circles",
+      "blocks": {
+        "circle_1": {
+          "type": "circle",
+          "settings": {
+            "title": "Dresses"
+          }
+        },
+        "circle_2": {
+          "type": "circle",
+          "settings": {
+            "title": "Tops"
+          }
+        },
+        "circle_3": {
+          "type": "circle",
+          "settings": {
+            "title": "Bottoms"
+          }
+        },
+        "circle_4": {
+          "type": "circle",
+          "settings": {
+            "title": "Jackets/Coats"
+          }
+        },
+        "circle_5": {
+          "type": "circle",
+          "settings": {
+            "title": "Matching Sets"
+          }
+        },
+        "circle_6": {
+          "type": "circle",
+          "settings": {
+            "title": "Sleepwear"
+          }
+        },
+        "circle_7": {
+          "type": "circle",
+          "settings": {
+            "title": "Swim"
+          }
+        }
+      },
+      "block_order": [
+        "circle_1",
+        "circle_2",
+        "circle_3",
+        "circle_4",
+        "circle_5",
+        "circle_6",
+        "circle_7"
+      ],
+      "settings": {
+        "background": "#f3f3f3",
+        "circle_background": "#ffffff",
+        "label_color": "#222222",
+        "circle_size": 132,
+        "circle_size_mobile": 96,
+        "label_size": 13,
+        "gap": 18,
+        "padding_top": 28,
+        "padding_bottom": 8
+      }
+    },
+    "ks_collection_seo": {
+      "type": "ks-collection-seo",
+      "name": "KS Collection SEO",
+      "settings": {
+        "show_breadcrumbs": true,
+        "breadcrumb_root": "Kate Spade",
+        "breadcrumb_parent": "",
+        "heading": "",
+        "show_more_label": "SHOW MORE",
+        "show_less_label": "SHOW LESS",
+        "collapsed_lines": 3,
+        "related_collections": [],
+        "bg_color": "#f5f5f5",
+        "text_color": "#1a1a1a",
+        "muted_color": "#555555",
+        "pill_bg": "#ffffff",
+        "pill_border": "#d0d0d0",
+        "heading_size": 36,
+        "heading_size_mobile": 28,
+        "body_size": 14,
+        "max_width": 920,
+        "tags_max_width": 1180,
+        "padding_y": 56,
+        "padding_x": 48,
+        "padding_y_mobile": 40,
+        "padding_x_mobile": 20
+      }
+    }
+  },
+  "order": [
+    "ks_collection_banner",
+    "ks_collection_circles",
+    "banner",
+    "product-grid",
+    "ks_collection_seo"
+  ]
+}

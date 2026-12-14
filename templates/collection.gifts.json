@@ -1,1 +1,134 @@
-{"sections":{"banner":{"type":"main-collection-banner","disabled":true,"settings":{"show_collection_description":true,"show_collection_image":false,"color_scheme":"scheme-2","collection_menu":"main-menu"}},"portrait_gallery_slider_KqQWm7":{"type":"portrait-gallery-slider","blocks":{"image_HJ3THY":{"type":"image","settings":{"image":"shopify://shop_images/image_03_1.jpg","title":"Gifts For Her","link":"/collections/outlet-gift-for-her"}},"image_DH8gij":{"type":"image","settings":{"image":"shopify://shop_images/image_10.jpg","title":"gifts for him","link":"/collections/outlet-gift-for-him"}},"image_mPiJDP":{"type":"image","settings":{"image":"shopify://shop_images/image_01_1.jpg","title":"bestsellers","link":"/collections/bestsellers-1"}},"image_KUyLNY":{"type":"image","settings":{"image":"shopify://shop_images/image_06.jpg","title":"small gifts","link":"/collections/coach-outlet-womens-accessories"}}},"block_order":["image_HJ3THY","image_DH8gij","image_mPiJDP","image_KUyLNY"],"name":"Portrait Gallery Slider","settings":{"background_color":"#efeff1","heading":"","heading_size":16,"mobile_heading_size":14,"desktop_max_width":1300,"desktop_columns":4,"desktop_gap":8,"desktop_padding":0,"mobile_columns":"2","mobile_gap":5,"mobile_padding":10,"autoplay":true,"autoplay_speed":3,"image_ratio":"1 / 1","caption_size":16,"mobile_caption_size":10,"padding_top":24,"padding_bottom":0,"mobile_padding_top":20,"mobile_padding_bottom":0}},"product-grid":{"type":"main-collection-product-grid","settings":{"products_per_page":8,"columns_desktop":4,"columns_mobile":"2","color_scheme":"scheme-2","image_ratio":"adapt","image_shape":"default","show_secondary_image":false,"show_vendor":false,"show_rating":false,"quick_add":"standard","enable_filtering":true,"filter_type":"horizontal","enable_sorting":true,"padding_top":0,"padding_bottom":36}},"ks_collection_seo":{"name":"KS Collection SEO","type":"ks-collection-seo","settings":{"breadcrumb_root":"Kate Spade","show_more_label":"SHOW MORE","bg_color":"#f5f5f5","collapsed_lines":3,"show_breadcrumbs":true,"show_less_label":"SHOW LESS"}}},"order":["banner","portrait_gallery_slider_KqQWm7","product-grid","ks_collection_seo"]}
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "disabled": true,
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_scheme": "scheme-2",
+        "collection_menu": "main-menu"
+      }
+    },
+    "portrait_gallery_slider_KqQWm7": {
+      "type": "portrait-gallery-slider",
+      "blocks": {
+        "image_HJ3THY": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/image_03_1.jpg",
+            "title": "Gifts For Her",
+            "link": "/collections/outlet-gift-for-her"
+          }
+        },
+        "image_DH8gij": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/image_10.jpg",
+            "title": "gifts for him",
+            "link": "/collections/outlet-gift-for-him"
+          }
+        },
+        "image_mPiJDP": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/image_01_1.jpg",
+            "title": "bestsellers",
+            "link": "/collections/bestsellers-1"
+          }
+        },
+        "image_KUyLNY": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/image_06.jpg",
+            "title": "small gifts",
+            "link": "/collections/coach-outlet-womens-accessories"
+          }
+        }
+      },
+      "block_order": [
+        "image_HJ3THY",
+        "image_DH8gij",
+        "image_mPiJDP",
+        "image_KUyLNY"
+      ],
+      "name": "Portrait Gallery Slider",
+      "settings": {
+        "background_color": "#efeff1",
+        "heading": "",
+        "heading_size": 16,
+        "mobile_heading_size": 14,
+        "desktop_max_width": 1300,
+        "desktop_columns": 4,
+        "desktop_gap": 8,
+        "desktop_padding": 0,
+        "mobile_columns": "2",
+        "mobile_gap": 5,
+        "mobile_padding": 10,
+        "autoplay": true,
+        "autoplay_speed": 3,
+        "image_ratio": "1 / 1",
+        "caption_size": 16,
+        "mobile_caption_size": 10,
+        "padding_top": 24,
+        "padding_bottom": 0,
+        "mobile_padding_top": 20,
+        "mobile_padding_bottom": 0
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 8,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-2",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "standard",
+        "enable_filtering": true,
+        "filter_type": "horizontal",
+        "enable_sorting": true,
+        "padding_top": 0,
+        "padding_bottom": 36
+      }
+    },
+    "ks_collection_seo": {
+      "type": "ks-collection-seo",
+      "name": "KS Collection SEO",
+      "settings": {
+        "show_breadcrumbs": true,
+        "breadcrumb_root": "Kate Spade",
+        "breadcrumb_parent": "",
+        "heading": "",
+        "show_more_label": "SHOW MORE",
+        "show_less_label": "SHOW LESS",
+        "collapsed_lines": 3,
+        "related_collections": [],
+        "bg_color": "#f5f5f5",
+        "text_color": "#1a1a1a",
+        "muted_color": "#555555",
+        "pill_bg": "#ffffff",
+        "pill_border": "#d0d0d0",
+        "heading_size": 36,
+        "heading_size_mobile": 28,
+        "body_size": 14,
+        "max_width": 920,
+        "tags_max_width": 1180,
+        "padding_y": 56,
+        "padding_x": 48,
+        "padding_y_mobile": 40,
+        "padding_x_mobile": 20
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "portrait_gallery_slider_KqQWm7",
+    "product-grid",
+    "ks_collection_seo"
+  ]
+}

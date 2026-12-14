@@ -67,10 +67,46 @@
             "title_8": "",
             "link_8": ""
           }
+        },
+        "circle_bX8jJr": {
+          "type": "circle",
+          "settings": {
+            "label": "",
+            "show_by": "url",
+            "show_on_collection": "",
+            "show_on_url": "https://www.katespade.sa/en/collections/handbag-view-all",
+            "image_1": "shopify://shop_images/1.webp",
+            "image_url_1": "",
+            "title_1": "HangBags",
+            "link_1": "",
+            "description_1": "",
+            "image_url_2": "",
+            "title_2": "",
+            "link_2": "",
+            "image_url_3": "",
+            "title_3": "",
+            "link_3": "",
+            "image_url_4": "",
+            "title_4": "",
+            "link_4": "",
+            "image_url_5": "",
+            "title_5": "",
+            "link_5": "",
+            "image_url_6": "",
+            "title_6": "",
+            "link_6": "",
+            "image_url_7": "",
+            "title_7": "",
+            "link_7": "",
+            "image_url_8": "",
+            "title_8": "",
+            "link_8": ""
+          }
         }
       },
       "block_order": [
-        "circle_VebgAn"
+        "circle_VebgAn",
+        "circle_bX8jJr"
       ],
       "settings": {
         "background": "#f3f3f3",

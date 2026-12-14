@@ -1,6 +1,6 @@
 <product-info
     id="MainProduct-{{ section.id }}"
-    class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}"
+    class="ks-pdp section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}"
     data-section="{{ section.id }}"
     data-product-id="{{ product.id }}"
     data-update-url="true"
@@ -17,6 +17,7 @@
     {{ 'component-slider.css' | asset_url | stylesheet_tag }}
     {{ 'component-rating.css' | asset_url | stylesheet_tag }}
     {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
+    {{ 'ks-pdp.css' | asset_url | stylesheet_tag }}
 
     {% unless product.has_only_default_variant %}
       {{ 'component-product-variant-picker.css' | asset_url | stylesheet_tag }}
@@ -581,7 +582,7 @@ h2#monogramPreviewText {
 
 
 
-      <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
+      <div class="product ks-pdp product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
         <div class="grid__item product__media-wrapper">
           {% render 'product-media-gallery', variant_images: variant_images %}
         </div>
@@ -594,7 +595,25 @@ h2#monogramPreviewText {
   {% render 'customproductbuilder-initializer', product: product %}
   {% else %}
             {%- assign product_form_id = 'product-form-' | append: section.id -%}
-            
+
+            {%- if settings.enable-wishlist -%}
+              <button
+                type="button"
+                class="ks-pdp-save wishlist_button"
+                data-title="{{ product.title | escape }}"
+                data-handle="{{ product.handle }}"
+                data-img="{{ product.featured_image | image_url: width: 600 }}"
+                data-price="{{ product.price | money_without_currency }}"
+                data-url="{{ product.url }}"
+                onclick="toggleWishlist(this)"
+                aria-label="Save"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                  <path d="M16.5 4.5c2.206 0 4 1.794 4 4 0 4.67-5.543 8.94-8.5 11.023C9.043 17.44 3.5 13.17 3.5 8.5c0-2.206 1.794-4 4-4 1.298 0 2.522.638 3.273 1.706L12 7.953l1.227-1.746c.75-1.07 1.975-1.707 3.273-1.707m0-1.5c-1.862 0-3.505.928-4.5 2.344C11.005 3.928 9.362 3 7.5 3 4.462 3 2 5.462 2 8.5c0 5.72 6.5 10.438 10 12.85 3.5-2.412 10-7.13 10-12.85C22 5.462 19.538 3 16.5 3z" fill="currentColor"/>
+                </svg>
+                <span>Save</span>
+              </button>
+            {%- endif -%}
 
             {%- for block in section.blocks -%}
               {%- case block.type -%}

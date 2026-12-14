@@ -186,33 +186,68 @@
   position: relative;
 }
 
+/* Kate Spade double-outline filter pills:
+   outer ring on summary, inner ring on .nicher_dev */
+.facets summary.facets__summary.caption-large.focus-offset,
+.facets .facets__summary.caption-large.focus-offset,
 .facets .facets__summary {
-  margin: 0;
-  padding: 0;
+  margin: 0 !important;
+  padding: 0.35rem !important;
   list-style: none;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  background: transparent !important;
+  border: 1.5px solid #e4e4e4 !important;
+  border-radius: 999px !important;
+  color: #222;
+  transition: border-color 0.15s ease, border-width 0.15s ease, padding 0.15s ease;
 }
 
 .facets .nicher_dev,
 .facets .facets__summary > div {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  min-height: 3.6rem;
-  padding: 0.7rem 1.4rem;
-  border: 1px solid #d6d6d6;
+  gap: 0.55rem;
+  min-height: 3.2rem;
+  padding: 0.65rem 1.35rem;
+  border: 1px solid #d0d0d0;
   border-radius: 999px;
   background: #fff;
   color: #222;
   font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
   line-height: 1;
   white-space: nowrap;
+  box-shadow: none;
 }
 
-.facets .facets__disclosure[open] .nicher_dev,
+.facets .facets__summary .svg-wrapper,
+.facets .facets__summary .icon-caret,
+.facets .nicher_dev .svg-wrapper,
+.facets .nicher_dev svg {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.facets summary.facets__summary.caption-large.focus-offset:hover,
+.facets .facets__summary:hover,
+.facets .facets__disclosure[open] summary.facets__summary,
+.facets .facets__disclosure[open] .facets__summary,
+.facets .facets__disclosure[open] .facets__summary.caption-large.focus-offset {
+  border-color: #111 !important;
+  border-width: 2px !important;
+  padding: calc(0.35rem - 0.5px) !important;
+}
+
+.facets .facets__summary:hover > .nicher_dev,
 .facets .facets__summary:hover > div,
+.facets .facets__disclosure[open] .nicher_dev,
 .facets .facets__disclosure[open] .facets__summary > div {
-  border-color: #111;
+  border-color: #c8c8c8;
 }
 
 .facets .facet-filters {
@@ -225,12 +260,178 @@
 .facets .facet-filters__label {
   color: #8a8a8a;
   font-size: 1.3rem;
+  margin: 0 0.4rem 0 0;
+}
+
+.facets .facet-filters__label label {
+  text-transform: none;
+  color: #8a8a8a;
+  font-size: 1.3rem;
+  font-weight: 400;
 }
 
 .facets .facet-filters__sort {
   font-size: 1.3rem;
   font-weight: 700;
   color: #111;
+}
+
+/* Hide Dawn native caret next to custom sort dropdown */
+.facets .facet-filters .select > .svg-wrapper {
+  display: none;
+}
+
+.facets .facet-filters .select {
+  position: relative;
+  width: auto;
+  min-width: 0;
+}
+
+/* Sort by custom dropdown — open on hover, compact pop */
+.facets .custom-dropdown {
+  position: relative;
+  display: inline-block;
+  min-width: 0;
+  z-index: 4;
+}
+
+.facets .custom-dropdown .dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  color: #111;
+}
+
+.facets .custom-dropdown .dropdown-label {
+  flex: 0 1 auto;
+  font-family: HelveticaLTPro-Bold, Helvetica, Arial, sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.facets .custom-dropdown .dropdown-toggle .svg-wrapper,
+.facets .custom-dropdown .dropdown-toggle .icon-caret {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  position: static;
+  transition: transform 0.15s ease;
+}
+
+.facets .custom-dropdown.open .dropdown-toggle .svg-wrapper,
+.facets .custom-dropdown.open .dropdown-toggle .icon-caret {
+  transform: rotate(180deg);
+}
+
+.facets .custom-dropdown .dropdown-menu {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  right: 0;
+  left: auto;
+  min-width: 18rem;
+  width: max-content;
+  max-width: 24rem;
+  margin: 0;
+  padding: 0.4rem 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 0.6rem;
+  box-shadow: 0 0.8rem 2.4rem rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(0.4rem);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+  z-index: 20;
+}
+
+.facets .custom-dropdown.open .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.facets .custom-dropdown .dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  padding: 0.85rem 1.4rem 0.85rem 1.2rem;
+  border: 0;
+  background: #fff;
+  color: #222;
+  font-size: 1.3rem;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.facets .custom-dropdown .dropdown-item:hover {
+  background: #f5f5f5;
+}
+
+.facets .custom-dropdown .dropdown-item.is-active {
+  background: #efefef;
+  color: #111;
+}
+
+.facets .custom-dropdown .checkmark-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  opacity: 0;
+  flex: 0 0 1.2rem;
+}
+
+.facets .custom-dropdown .checkmark-icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: #111;
+}
+
+.facets .custom-dropdown .dropdown-item.is-active .checkmark-icon {
+  opacity: 1;
+}
+
+.facets .custom-dropdown .item-label {
+  flex: 1 1 auto;
+}
+
+/* Filter popover size / typography */
+.facets .facets__display {
+  width: min(32rem, calc(100vw - 3rem));
+  max-height: 42rem;
+  border: 1px solid #e5e5e5;
+  border-radius: 0.8rem;
+  box-shadow: 0 1rem 2.8rem rgba(0, 0, 0, 0.12);
+  padding: 0;
+  left: 0;
+  top: calc(100% + 0.8rem);
+  z-index: 15;
+}
+
+.facets .facets__header {
+  font-size: 1.3rem;
+  padding: 1.2rem 1.6rem;
+}
+
+.facets .facet-checkbox,
+.facets .facet-checkbox__text-label {
+  font-size: 1.3rem;
 }
 
 .facets .active-facets-desktop {
@@ -253,14 +454,12 @@
 
 .facets__summary {
   color: rgba(var(--color-foreground), 0.75);
-  font-size: 1.4rem;
-  padding: 0 1.75rem 0 0;
-  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
 }
 
 .facets__summary .svg-wrapper {
-  height: auto;
-  width: auto;
+  height: 1rem;
+  width: 1rem;
 }
 
 .facets__disclosure fieldset {
@@ -271,7 +470,7 @@
 
 .facets__disclosure[open] .facets__summary,
 .facets__summary:hover {
-  color: rgb(var(--color-foreground));
+  color: #111;
 }
 
 .facets__disclosure[open] .facets__display,
@@ -315,18 +514,17 @@
 }
 
 .facets__display {
-  border-width: var(--popup-border-width);
-  border-style: solid;
-  border-color: rgba(var(--color-foreground), var(--popup-border-opacity));
-  border-radius: 10px;
-background-color: #fff;
-    position: absolute;
-    top: calc(100% + .5rem);
-    left: -1.2rem;
-    width: 30rem;
-    max-height: 55rem;
-    overflow-y: auto;
-    box-shadow: 0 0 33px 5px #0000001a;
+  border: 1px solid #e5e5e5;
+  border-radius: 0.8rem;
+  background-color: #fff;
+  position: absolute;
+  top: calc(100% + 0.8rem);
+  left: 0;
+  width: min(32rem, calc(100vw - 3rem));
+  max-height: 42rem;
+  overflow-y: auto;
+  box-shadow: 0 1rem 2.8rem rgba(0, 0, 0, 0.12);
+  z-index: 15;
 }
 
 .facets__header {
@@ -1186,9 +1384,9 @@ input.mobile-facets__checkbox {
   width: 1.8rem;
 }
 .nicher_dev {
-    display: flex;
-    gap: 10px;
-    align-items: center;
+  display: inline-flex;
+  gap: 0.55rem;
+  align-items: center;
 }
 .facets__selected-count {
     background: #000;

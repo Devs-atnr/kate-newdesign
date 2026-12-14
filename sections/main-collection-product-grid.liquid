@@ -20,7 +20,7 @@
     padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
   }
 
-  /* Match image-2 gray (#f0f0f0) everywhere */
+  /* Page gray; cards themselves stay transparent like the ref */
   #shopify-section-{{ section.id }} {
     --plp-bg: #f0f0f0;
     background: var(--plp-bg);
@@ -40,32 +40,7 @@
   #shopify-section-{{ section.id }} .card__content,
   #shopify-section-{{ section.id }} .card-information,
   #shopify-section-{{ section.id }} .card-product-info,
-  #shopify-section-{{ section.id }} .product-grid .grid__item {
-    background: var(--plp-bg) !important;
-    background-color: var(--plp-bg) !important;
-    background-image: none !important;
-    --color-background: 240, 240, 240;
-    border: 0 !important;
-    box-shadow: none !important;
-  }
-
-  #shopify-section-{{ section.id }} .card__inner:after,
-  #shopify-section-{{ section.id }} .card--standard .card__inner:after,
-  #shopify-section-{{ section.id }} .card--card:after {
-    content: none !important;
-    box-shadow: none !important;
-    background: transparent !important;
-  }
-
-  /* Image area: same gray as image 2; white studio photos multiply into it */
-  #shopify-section-{{ section.id }} .card,
-  #shopify-section-{{ section.id }} .card-wrapper,
-  #shopify-section-{{ section.id }} .card-product-wrapper,
-  #shopify-section-{{ section.id }} .product-card-wrapper,
-  #shopify-section-{{ section.id }} .card__inner {
-    --image-padding: 0px !important;
-  }
-
+  #shopify-section-{{ section.id }} .product-grid .grid__item,
   #shopify-section-{{ section.id }} .card__media,
   #shopify-section-{{ section.id }} .card--standard .card__media,
   #shopify-section-{{ section.id }} .card .media,
@@ -80,14 +55,47 @@
   #shopify-section-{{ section.id }} .slick-slide,
   #shopify-section-{{ section.id }} .slide,
   #shopify-section-{{ section.id }} .slide > a {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    --color-background: 240, 240, 240;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  #shopify-section-{{ section.id }} .card__inner:after,
+  #shopify-section-{{ section.id }} .card--standard .card__inner:after,
+  #shopify-section-{{ section.id }} .card--card:after {
+    content: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+
+  #shopify-section-{{ section.id }} .card,
+  #shopify-section-{{ section.id }} .card-wrapper,
+  #shopify-section-{{ section.id }} .card-product-wrapper,
+  #shopify-section-{{ section.id }} .product-card-wrapper,
+  #shopify-section-{{ section.id }} .card__inner {
+    --image-padding: 0px !important;
+  }
+
+  #shopify-section-{{ section.id }} .card__media,
+  #shopify-section-{{ section.id }} .card--standard .card__media,
+  #shopify-section-{{ section.id }} .card .media,
+  #shopify-section-{{ section.id }} .card__media .media,
+  #shopify-section-{{ section.id }} .slick-slider,
+  #shopify-section-{{ section.id }} .js-variant-slider,
+  #shopify-section-{{ section.id }} .slick-list,
+  #shopify-section-{{ section.id }} .slick-track,
+  #shopify-section-{{ section.id }} .slick-slide,
+  #shopify-section-{{ section.id }} .slide,
+  #shopify-section-{{ section.id }} .slide > a {
     margin: 0 !important;
     padding: 0 !important;
     width: 100% !important;
     max-width: 100% !important;
     left: 0 !important;
     right: 0 !important;
-    background: var(--plp-bg) !important;
-    background-color: var(--plp-bg) !important;
     box-sizing: border-box !important;
   }
 
@@ -104,6 +112,7 @@
     height: 100% !important;
   }
 
+  /* Transparent card + multiply = white studio photos match page gray */
   #shopify-section-{{ section.id }} .card__media img,
   #shopify-section-{{ section.id }} .media img,
   #shopify-section-{{ section.id }} .slide img,
@@ -121,8 +130,7 @@
     object-fit: cover !important;
     object-position: center center !important;
     aspect-ratio: unset !important;
-    background: var(--plp-bg) !important;
-    /* White (#fff) studio bg → #f0f0f0 like image 2 */
+    background: transparent !important;
     mix-blend-mode: multiply;
   }
 
@@ -132,7 +140,7 @@
     display: block !important;
     width: 100% !important;
     height: 100% !important;
-    background: var(--plp-bg) !important;
+    background: transparent !important;
   }
 
   #shopify-section-{{ section.id }} .open-variant-modal,

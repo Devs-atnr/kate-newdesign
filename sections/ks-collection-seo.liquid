@@ -273,27 +273,43 @@
   }
 
   #shopify-section-{{ section.id }} .ks-seo__pill {
+    position: relative;
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 40px;
-    padding: 0.55rem 1.15rem;
-    border: 1px solid var(--ks-seo-pill-border);
+    min-height: 36px;
+    margin-bottom: 6px;
+    padding: 0.5rem 1.15rem 0.55rem;
+    border: 0;
     border-radius: 999px;
     background: var(--ks-seo-pill-bg);
     color: var(--ks-seo-text);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
     font-size: 13px;
     line-height: 1.2;
     text-decoration: none;
     white-space: nowrap;
     scroll-snap-align: start;
-    transition: border-color 0.15s ease, background 0.15s ease;
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+  }
+
+  #shopify-section-{{ section.id }} .ks-seo__pill::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -5px;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid var(--ks-seo-pill-bg);
+    transform: translateX(-50%);
   }
 
   #shopify-section-{{ section.id }} .ks-seo__pill:hover {
-    border-color: #999;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
   }
 
   @media screen and (min-width: 990px) {

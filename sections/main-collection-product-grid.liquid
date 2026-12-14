@@ -156,6 +156,36 @@
     mix-blend-mode: normal !important;
   }
 
+  #shopify-section-{{ section.id }} .card__badge .badge {
+    position: relative;
+    display: inline-block;
+    padding: 0.45rem 0.95rem 0.5rem !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: #ffffff !important;
+    color: #1a1a1a !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.01em !important;
+    line-height: 1.2 !important;
+    text-transform: none !important;
+  }
+
+  #shopify-section-{{ section.id }} .card__badge .badge::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -5px;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid #ffffff;
+    transform: translateX(-50%);
+  }
+
   #shopify-section-{{ section.id }} .card-information,
   #shopify-section-{{ section.id }} .card__content,
   #shopify-section-{{ section.id }} .card__heading,

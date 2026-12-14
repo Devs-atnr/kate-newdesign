@@ -817,12 +817,12 @@ ul.facets-layout.facets-layout-list.facets-layout-list--text.facets__list label.
   }
 }
 
-/* Price pop — match Kate Spade: centered under pill, roomy spacing */
+/* Price pop — starts at Price pill left edge, roomy spacing */
 .facets .facets__disclosure .facets__display.facets__display--price,
 .facets__display--price {
-  left: 50% !important;
+  left: 0 !important;
   right: auto !important;
-  transform: translateX(-50%);
+  transform: none !important;
   top: calc(100% + 1.2rem) !important;
   width: 36rem !important;
   max-width: calc(100vw - 2.4rem);
@@ -893,14 +893,14 @@ ul.facets-layout.facets-layout-list.facets-layout-list--text.facets__list label.
   transform: translateY(-50%);
   z-index: 5;
   margin: 0;
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   font-weight: 700;
   color: #111;
   pointer-events: none;
   line-height: 1;
   white-space: nowrap;
-  max-width: 4.2rem;
-  overflow: hidden;
+  letter-spacing: 0.02em;
+  font-family: Helvetica, Arial, sans-serif;
 }
 
 .facets__price .field__label {
@@ -1636,8 +1636,8 @@ input.mobile-facets__checkbox {
   outline: none !important;
   min-height: 5.6rem !important;
   height: 5.6rem !important;
-  /* Extra left pad so ر.س / $ never overlaps the number */
-  padding: 1.8rem 1.4rem 1.2rem 5.6rem !important;
+  /* Room for English currency code (SAR) + number */
+  padding: 1.8rem 1.4rem 1.2rem 5.2rem !important;
   font-size: 1.6rem !important;
   font-weight: 700 !important;
   color: #111 !important;

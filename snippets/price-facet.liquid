@@ -1,6 +1,9 @@
 {% liquid
   assign range_max_raw = filter.range_max | money_without_currency | replace: ',', '' | split: '.' | first
-  assign currency_symbol = cart.currency.symbol
+  comment
+    Use English ISO code (SAR, USD) instead of localized symbol like ر.س
+  endcomment
+  assign currency_symbol = cart.currency.iso_code | default: 'SAR'
 
   if filter.min_value.value
     assign min_display = filter.min_value.value | money_without_currency | replace: ',', '' | split: '.' | first

@@ -27,16 +27,31 @@
     assign related = collection.metafields.custom.related_collections.value | default: collection.metafields.custom.related_collections
   elsif collection.metafields.custom.related_collection != blank
     assign related = collection.metafields.custom.related_collection.value | default: collection.metafields.custom.related_collection
+  elsif collection.metafields.custom.relative_collections != blank
+    assign related = collection.metafields.custom.relative_collections.value | default: collection.metafields.custom.relative_collections
   endif
   if related == blank and section.settings.related_collections != blank
     assign related = section.settings.related_collections
   endif
 
-  assign has_related = false
-  if related != blank and related.size > 0
-    assign has_related = true
+  assign related_count = 0
+  if related != blank
+    if related.size > 0
+      assign related_count = related.size
+    elsif related.url != blank
+      assign related_count = 1
+    endif
   endif
-  if has_related == false and section.blocks.size > 0
+
+  assign block_tag_count = 0
+  for block in section.blocks
+    if block.type == 'tag'
+      assign block_tag_count = block_tag_count | plus: 1
+    endif
+  endfor
+
+  assign has_related = false
+  if related_count > 0 or block_tag_count > 0
     assign has_related = true
   endif
 
@@ -67,6 +82,7 @@
     --ks-seo-pad-y-m: {{ section.settings.padding_y_mobile | default: 40 }}px;
     --ks-seo-pad-x-m: {{ section.settings.padding_x_mobile | default: 20 }}px;
     --ks-seo-max: {{ section.settings.max_width | default: 920 }}px;
+    --ks-seo-tags-max: {{ section.settings.tags_max_width | default: 1180 }}px;
     --ks-seo-lines: {{ section.settings.collapsed_lines | default: 3 }};
   "
   {{ section.shopify_attributes }}
@@ -105,32 +121,35 @@
         </button>
       </div>
     {%- endif -%}
-
-    {%- if has_related -%}
-      <div class="ks-seo__tags" data-ks-seo-tags>
-        <div class="ks-seo__tags-track" tabindex="0">
-          {%- if related != blank and related.size > 0 -%}
-            {%- for rel in related -%}
-              {%- if rel != blank and rel.url != blank -%}
-                <a class="ks-seo__pill" href="{{ rel.url }}">{{ rel.title }}</a>
-              {%- endif -%}
-            {%- endfor -%}
-          {%- elsif section.blocks.size > 0 -%}
-            {%- for block in section.blocks -%}
-              {%- if block.type == 'tag' -%}
-                {%- assign tag_col = block.settings.collection -%}
-                {%- assign tag_label = block.settings.label | default: tag_col.title -%}
-                {%- assign tag_url = block.settings.link | default: tag_col.url -%}
-                {%- if tag_label != blank and tag_url != blank -%}
-                  <a class="ks-seo__pill" href="{{ tag_url }}" {{ block.shopify_attributes }}>{{ tag_label }}</a>
-                {%- endif -%}
-              {%- endif -%}
-            {%- endfor -%}
-          {%- endif -%}
-        </div>
-      </div>
-    {%- endif -%}
   </div>
+
+  {%- if has_related -%}
+    <div class="ks-seo__tags" data-ks-seo-tags>
+      <div class="ks-seo__tags-track" data-ks-seo-tags-track tabindex="0" role="list">
+        {%- if related_count > 0 -%}
+          {%- if related.size > 0 -%}
+            {%- for rel in related -%}
+              {%- if rel != blank and rel.url != blank and rel.handle != collection.handle -%}
+                <a class="ks-seo__pill" href="{{ rel.url }}" role="listitem">{{ rel.title }}</a>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- elsif related.url != blank and related.handle != collection.handle -%}
+            <a class="ks-seo__pill" href="{{ related.url }}" role="listitem">{{ related.title }}</a>
+          {%- endif -%}
+        {%- endif -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'tag' -%}
+            {%- assign tag_col = block.settings.collection -%}
+            {%- assign tag_label = block.settings.label | default: tag_col.title -%}
+            {%- assign tag_url = block.settings.link | default: tag_col.url -%}
+            {%- if tag_label != blank and tag_url != blank -%}
+              <a class="ks-seo__pill" href="{{ tag_url }}" role="listitem" {{ block.shopify_attributes }}>{{ tag_label }}</a>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
 </section>
 
 {%- style -%}
@@ -252,20 +271,27 @@
   }
 
   #shopify-section-{{ section.id }} .ks-seo__tags {
-    margin-top: 0.5rem;
+    margin: 0.25rem auto 0;
+    max-width: var(--ks-seo-tags-max);
   }
 
   #shopify-section-{{ section.id }} .ks-seo__tags-track {
     display: flex;
     flex-wrap: nowrap;
     justify-content: flex-start;
-    gap: 10px;
+    gap: 12px;
     overflow-x: auto;
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    padding: 4px 2px 8px;
+    padding: 6px 4px 10px;
     scroll-snap-type: x proximity;
+    cursor: grab;
+  }
+
+  #shopify-section-{{ section.id }} .ks-seo__tags-track.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
   }
 
   #shopify-section-{{ section.id }} .ks-seo__tags-track::-webkit-scrollbar {
@@ -273,50 +299,32 @@
   }
 
   #shopify-section-{{ section.id }} .ks-seo__pill {
-    position: relative;
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 36px;
-    margin-bottom: 6px;
-    padding: 0.5rem 1.15rem 0.55rem;
-    border: 0;
+    min-height: 42px;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--ks-seo-pill-border);
     border-radius: 999px;
     background: var(--ks-seo-pill-bg);
     color: var(--ks-seo-text);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
     font-size: 13px;
     line-height: 1.2;
     text-decoration: none;
     white-space: nowrap;
     scroll-snap-align: start;
-    transition: box-shadow 0.15s ease, transform 0.15s ease;
-  }
-
-  #shopify-section-{{ section.id }} .ks-seo__pill::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    bottom: -5px;
-    width: 0;
-    height: 0;
-    border-left: 5px solid transparent;
-    border-right: 5px solid transparent;
-    border-top: 5px solid var(--ks-seo-pill-bg);
-    transform: translateX(-50%);
+    transition: border-color 0.15s ease, background 0.15s ease;
   }
 
   #shopify-section-{{ section.id }} .ks-seo__pill:hover {
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    border-color: #999;
   }
 
   @media screen and (min-width: 990px) {
     #shopify-section-{{ section.id }} .ks-seo__tags-track {
       justify-content: center;
-      flex-wrap: wrap;
-      overflow: visible;
     }
   }
 
@@ -327,6 +335,11 @@
 
     #shopify-section-{{ section.id }} .ks-seo__heading {
       font-size: var(--ks-seo-heading-size-m) !important;
+    }
+
+    #shopify-section-{{ section.id }} .ks-seo__tags-track {
+      justify-content: flex-start;
+      gap: 10px;
     }
   }
 {%- endstyle -%}
@@ -344,12 +357,10 @@
       if (body && btn) {
         var moreText = {{ section.settings.show_more_label | default: 'SHOW MORE' | json }};
         var lessText = {{ section.settings.show_less_label | default: 'SHOW LESS' | json }};
-        var needsToggle = body.scrollHeight > body.clientHeight + 4;
 
         body.classList.add('ks-seo__desc--collapsed');
-        // Re-check after clamp applied
         requestAnimationFrame(function () {
-          needsToggle = body.scrollHeight > body.clientHeight + 2;
+          var needsToggle = body.scrollHeight > body.clientHeight + 2;
           if (needsToggle) {
             btn.hidden = false;
             btn.setAttribute('aria-expanded', 'false');
@@ -372,6 +383,48 @@
           }
         });
       }
+    }
+
+    var track = root.querySelector('[data-ks-seo-tags-track]');
+    if (track) {
+      var isDown = false;
+      var startX = 0;
+      var startScroll = 0;
+      var moved = false;
+
+      track.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        isDown = true;
+        moved = false;
+        startX = e.clientX;
+        startScroll = track.scrollLeft;
+        track.classList.add('is-dragging');
+        try { track.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+
+      track.addEventListener('pointermove', function (e) {
+        if (!isDown) return;
+        var dx = e.clientX - startX;
+        if (Math.abs(dx) > 4) moved = true;
+        track.scrollLeft = startScroll - dx;
+      });
+
+      function endDrag(e) {
+        if (!isDown) return;
+        isDown = false;
+        track.classList.remove('is-dragging');
+        try { track.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+
+      track.addEventListener('pointerup', endDrag);
+      track.addEventListener('pointercancel', endDrag);
+      track.addEventListener('click', function (e) {
+        if (moved) {
+          e.preventDefault();
+          e.stopPropagation();
+          moved = false;
+        }
+      }, true);
     }
   })();
 </script>
@@ -438,7 +491,7 @@
       "type": "collection_list",
       "id": "related_collections",
       "label": "Related collections",
-      "info": "Used when collection metafield custom.related_collections is empty. Pills link to each collection."
+      "info": "Pill tags. Prefer collection metafield custom.related_collections (list of collections). This setting is the fallback. Blocks can add extra pills."
     },
     {
       "type": "header",
@@ -517,6 +570,16 @@
       "step": 20,
       "unit": "px",
       "default": 920
+    },
+    {
+      "type": "range",
+      "id": "tags_max_width",
+      "label": "Tags slider max width",
+      "min": 800,
+      "max": 1400,
+      "step": 20,
+      "unit": "px",
+      "default": 1180
     },
     {
       "type": "range",

@@ -66,39 +66,84 @@
     box-shadow: none !important;
   }
 
-  /* Full-bleed product images — no left/right gutters */
+  /* Full-bleed product images — kill left/right gutters */
   #shopify-section-{{ section.id }} .card,
   #shopify-section-{{ section.id }} .card-wrapper,
   #shopify-section-{{ section.id }} .card-product-wrapper,
-  #shopify-section-{{ section.id }} .product-card-wrapper {
-    --image-padding: 0rem;
+  #shopify-section-{{ section.id }} .product-card-wrapper,
+  #shopify-section-{{ section.id }} .card__inner {
+    --image-padding: 0px !important;
   }
 
   #shopify-section-{{ section.id }} .card__media,
-  #shopify-section-{{ section.id }} .card--standard .card__media {
+  #shopify-section-{{ section.id }} .card--standard .card__media,
+  #shopify-section-{{ section.id }} .card .media,
+  #shopify-section-{{ section.id }} .card__media .media,
+  #shopify-section-{{ section.id }} .slick-slider,
+  #shopify-section-{{ section.id }} .js-variant-slider,
+  #shopify-section-{{ section.id }} .slick-list,
+  #shopify-section-{{ section.id }} .slick-track,
+  #shopify-section-{{ section.id }} .slick-slide,
+  #shopify-section-{{ section.id }} .slide,
+  #shopify-section-{{ section.id }} .slide > a {
     margin: 0 !important;
+    padding: 0 !important;
     width: 100% !important;
+    max-width: 100% !important;
     left: 0 !important;
     right: 0 !important;
+    background: transparent !important;
+    box-sizing: border-box !important;
   }
 
-  #shopify-section-{{ section.id }} .card .media,
-  #shopify-section-{{ section.id }} .card__media .media {
-    background: transparent !important;
+  #shopify-section-{{ section.id }} .card__inner.ratio,
+  #shopify-section-{{ section.id }} .card__media,
+  #shopify-section-{{ section.id }} .card .media {
+    overflow: hidden !important;
+  }
+
+  #shopify-section-{{ section.id }} .slick-slide,
+  #shopify-section-{{ section.id }} .slide {
+    float: none !important;
+    display: block !important;
+    height: 100% !important;
   }
 
   #shopify-section-{{ section.id }} .card__media img,
   #shopify-section-{{ section.id }} .media img,
   #shopify-section-{{ section.id }} .slide img,
   #shopify-section-{{ section.id }} .main-product-image,
-  #shopify-section-{{ section.id }} .main-product-media img {
-    background: transparent !important;
+  #shopify-section-{{ section.id }} .main-product-media img,
+  #shopify-section-{{ section.id }} img.createrinner {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
     width: 100% !important;
     height: 100% !important;
     max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
     object-fit: cover !important;
     object-position: center center !important;
-    mix-blend-mode: normal;
+    aspect-ratio: unset !important;
+    background: transparent !important;
+    /* White studio backdrop blends into page gray */
+    mix-blend-mode: multiply;
+  }
+
+  #shopify-section-{{ section.id }} .slide > a.full-unstyled-link {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  /* Keep Add to Bag readable on hover (don't multiply the button) */
+  #shopify-section-{{ section.id }} .open-variant-modal,
+  #shopify-section-{{ section.id }} .quick-add__submit,
+  #shopify-section-{{ section.id }} .commercial_btn {
+    mix-blend-mode: normal !important;
   }
 
   #shopify-section-{{ section.id }} .card-information,

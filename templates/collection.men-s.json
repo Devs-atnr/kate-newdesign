@@ -136,7 +136,8 @@
         "padding_y": 56,
         "padding_x": 48,
         "padding_y_mobile": 40,
-        "padding_x_mobile": 20
+        "padding_x_mobile": 20,
+        "mega_menu": "main-menu-2-0-copy"
       }
     }
   },

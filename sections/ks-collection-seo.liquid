@@ -2,36 +2,124 @@
   assign show_crumbs = section.settings.show_breadcrumbs
   assign root_label = section.settings.breadcrumb_root | default: 'Kate Spade'
   assign heading_text = section.settings.heading | default: collection.title
+
   assign desc_source = collection.description
   if section.settings.description_override != blank
     assign desc_source = section.settings.description_override
   endif
 
+  assign collection_path = collection.url | split: '?' | first
+  assign collection_handle_token = '/collections/' | append: collection.handle
+
   assign parent_label = section.settings.breadcrumb_parent
   assign parent_url = blank
-  assign parent_meta = collection.metafields.custom.parent_collection.value | default: collection.metafields.custom.parent_collection
-  if parent_meta != blank
-    if parent_meta.title != blank
-      assign parent_label = parent_meta.title
-      assign parent_url = parent_meta.url
-    elsif parent_meta != blank and parent_label == blank
-      assign parent_label = parent_meta
+  assign menu_tag_links = blank
+  assign menu_found = false
+
+  assign mega_menu = section.settings.mega_menu
+  if mega_menu == blank
+    assign mega_menu = linklists['main-menu-2-0-copy']
+  endif
+  if mega_menu == blank
+    assign mega_menu = linklists['main-menu']
+  endif
+
+  if mega_menu != blank and mega_menu.links.size > 0
+    for top in mega_menu.links
+      if menu_found
+        break
+      endif
+
+      assign top_match = false
+      if top.url contains collection_handle_token or top.url == collection_path or top.url == collection.url
+        assign top_match = true
+      elsif top.type == 'collection_link' and top.object.handle == collection.handle
+        assign top_match = true
+      endif
+
+      if top_match
+        assign menu_found = true
+        if top.links.size > 0
+          assign menu_tag_links = top.links
+        endif
+        break
+      endif
+
+      for child in top.links
+        if menu_found
+          break
+        endif
+
+        assign child_match = false
+        if child.url contains collection_handle_token or child.url == collection_path or child.url == collection.url
+          assign child_match = true
+        elsif child.type == 'collection_link' and child.object.handle == collection.handle
+          assign child_match = true
+        endif
+
+        if child_match
+          assign menu_found = true
+          if parent_label == blank
+            assign parent_label = top.title
+            assign parent_url = top.url
+          endif
+          if child.links.size > 0
+            assign menu_tag_links = child.links
+          else
+            assign menu_tag_links = top.links
+          endif
+          break
+        endif
+
+        for grand in child.links
+          assign grand_match = false
+          if grand.url contains collection_handle_token or grand.url == collection_path or grand.url == collection.url
+            assign grand_match = true
+          elsif grand.type == 'collection_link' and grand.object.handle == collection.handle
+            assign grand_match = true
+          endif
+
+          if grand_match
+            assign menu_found = true
+            if parent_label == blank
+              assign parent_label = child.title
+              assign parent_url = child.url
+            endif
+            assign menu_tag_links = child.links
+            break
+          endif
+        endfor
+      endfor
+    endfor
+  endif
+
+  if parent_label == blank
+    assign parent_meta = collection.metafields.custom.parent_collection.value | default: collection.metafields.custom.parent_collection
+    if parent_meta != blank
+      if parent_meta.title != blank
+        assign parent_label = parent_meta.title
+        assign parent_url = parent_meta.url
+      else
+        assign parent_label = parent_meta
+      endif
     endif
   endif
-  if collection.metafields.custom.breadcrumb_parent != blank and parent_label == blank
+  if parent_label == blank and collection.metafields.custom.breadcrumb_parent != blank
     assign parent_label = collection.metafields.custom.breadcrumb_parent.value | default: collection.metafields.custom.breadcrumb_parent
   endif
 
   assign related = blank
-  if collection.metafields.custom.related_collections != blank
-    assign related = collection.metafields.custom.related_collections.value | default: collection.metafields.custom.related_collections
-  elsif collection.metafields.custom.related_collection != blank
-    assign related = collection.metafields.custom.related_collection.value | default: collection.metafields.custom.related_collection
-  elsif collection.metafields.custom.relative_collections != blank
-    assign related = collection.metafields.custom.relative_collections.value | default: collection.metafields.custom.relative_collections
-  endif
-  if related == blank and section.settings.related_collections != blank
-    assign related = section.settings.related_collections
+  if menu_tag_links == blank
+    if collection.metafields.custom.related_collections != blank
+      assign related = collection.metafields.custom.related_collections.value | default: collection.metafields.custom.related_collections
+    elsif collection.metafields.custom.related_collection != blank
+      assign related = collection.metafields.custom.related_collection.value | default: collection.metafields.custom.related_collection
+    elsif collection.metafields.custom.relative_collections != blank
+      assign related = collection.metafields.custom.relative_collections.value | default: collection.metafields.custom.relative_collections
+    endif
+    if related == blank and section.settings.related_collections != blank
+      assign related = section.settings.related_collections
+    endif
   endif
 
   assign related_count = 0
@@ -43,6 +131,11 @@
     endif
   endif
 
+  assign menu_tag_count = 0
+  if menu_tag_links != blank
+    assign menu_tag_count = menu_tag_links.size
+  endif
+
   assign block_tag_count = 0
   for block in section.blocks
     if block.type == 'tag'
@@ -51,7 +144,7 @@
   endfor
 
   assign has_related = false
-  if related_count > 0 or block_tag_count > 0
+  if menu_tag_count > 0 or related_count > 0 or block_tag_count > 0
     assign has_related = true
   endif
 
@@ -126,7 +219,19 @@
   {%- if has_related -%}
     <div class="ks-seo__tags" data-ks-seo-tags>
       <div class="ks-seo__tags-track" data-ks-seo-tags-track tabindex="0" role="list">
-        {%- if related_count > 0 -%}
+        {%- if menu_tag_count > 0 -%}
+          {%- for tag_link in menu_tag_links -%}
+            {%- assign is_current_tag = false -%}
+            {%- if tag_link.url contains collection_handle_token or tag_link.url == collection_path or tag_link.url == collection.url -%}
+              {%- assign is_current_tag = true -%}
+            {%- elsif tag_link.type == 'collection_link' and tag_link.object.handle == collection.handle -%}
+              {%- assign is_current_tag = true -%}
+            {%- endif -%}
+            {%- if is_current_tag == false and tag_link.title != blank and tag_link.url != blank -%}
+              <a class="ks-seo__pill" href="{{ tag_link.url }}" role="listitem">{{ tag_link.title }}</a>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- elsif related_count > 0 -%}
           {%- if related.size > 0 -%}
             {%- for rel in related -%}
               {%- if rel != blank and rel.url != blank and rel.handle != collection.handle -%}
@@ -438,7 +543,14 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "Shows at the bottom of the collection page. Related tag pills come from the collection metafield custom.related_collections, or pick collections below."
+      "content": "Heading + body use the collection title and description. Tag pills come from sibling links in the selected mega menu."
+    },
+    {
+      "type": "link_list",
+      "id": "mega_menu",
+      "label": "Mega menu for tags",
+      "info": "Uses the same navigation tree as the header mega menu. Finds this collection, then shows sibling menu links as pills. Also fills the breadcrumb parent when possible.",
+      "default": "main-menu"
     },
     {
       "type": "checkbox",
@@ -455,8 +567,8 @@
     {
       "type": "text",
       "id": "breadcrumb_parent",
-      "label": "Breadcrumb parent",
-      "info": "Optional middle crumb. Or set collection metafield custom.parent_collection / custom.breadcrumb_parent."
+      "label": "Breadcrumb parent override",
+      "info": "Leave blank to auto-fill from the mega menu parent link."
     },
     {
       "type": "text",
@@ -468,7 +580,7 @@
       "type": "richtext",
       "id": "description_override",
       "label": "Description override",
-      "info": "Defaults to collection description."
+      "info": "Leave blank to use the collection description from admin."
     },
     {
       "type": "text",
@@ -494,8 +606,8 @@
     {
       "type": "collection_list",
       "id": "related_collections",
-      "label": "Related collections",
-      "info": "Pill tags. Prefer collection metafield custom.related_collections (list of collections). This setting is the fallback. Blocks can add extra pills."
+      "label": "Related collections fallback",
+      "info": "Only used when this collection is not found in the mega menu."
     },
     {
       "type": "header",

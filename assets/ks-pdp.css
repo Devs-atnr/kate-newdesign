@@ -6,7 +6,7 @@ product-info.ks-pdp {
 
 .ks-pdp {
   --ks-pdp-bg: #f5f5f5;
-  --ks-pdp-gallery: #eeeeee;
+  --ks-pdp-gallery: #f5f5f5;
   --ks-pdp-ink: #1a1a1a;
   --ks-pdp-muted: #6b6b6b;
 }
@@ -46,10 +46,12 @@ product-info.ks-pdp {
 .ks-pdp slider-component.slider-mobile-gutter {
   position: relative;
   display: block;
-  background: var(--ks-pdp-gallery);
-  border: 1px solid #e4e4e4;
-  border-radius: 16px;
-  overflow: hidden;
+  background: transparent;
+  border: 0 !important;
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: none !important;
+  outline: 0 !important;
 }
 
 .ks-pdp .product__media-list,
@@ -59,7 +61,7 @@ product-info.ks-pdp {
   align-items: stretch;
   gap: 0 !important;
   margin: 0 !important;
-  padding: 24px 0 !important;
+  padding: 12px 0 !important;
   width: 100% !important;
   max-width: none !important;
   overflow-x: auto !important;
@@ -68,10 +70,11 @@ product-info.ks-pdp {
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  background: var(--ks-pdp-gallery) !important;
+  background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
+  outline: 0 !important;
   grid-template-columns: none !important;
 }
 
@@ -103,14 +106,30 @@ product-info.ks-pdp {
 .ks-pdp .product__modal-opener,
 .ks-pdp .product__media,
 .ks-pdp .global-media-settings,
+.ks-pdp .global-media-settings--no-shadow,
 .ks-pdp .media,
-.ks-pdp .deferred-media {
-  background: var(--ks-pdp-gallery) !important;
-  background-color: var(--ks-pdp-gallery) !important;
+.ks-pdp .deferred-media,
+.ks-pdp .product__media-wrapper,
+.ks-pdp .product__media-item {
+  background: transparent !important;
+  background-color: transparent !important;
   border: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
   box-shadow: none !important;
   border-radius: 0 !important;
   outline: 0 !important;
+}
+
+.ks-pdp .product-media-container::before,
+.ks-pdp .product-media-container::after,
+.ks-pdp .product__media::before,
+.ks-pdp .product__media::after,
+.ks-pdp .global-media-settings::after {
+  display: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  background: none !important;
 }
 
 .ks-pdp .product__media img,
@@ -194,9 +213,9 @@ product-info.ks-pdp {
 
 @media screen and (max-width: 749px) {
   .ks-pdp slider-component.slider-mobile-gutter {
+    border: 0 !important;
     border-radius: 0;
-    border-left: 0;
-    border-right: 0;
+    background: transparent !important;
   }
 
   .ks-pdp .product__media-item,

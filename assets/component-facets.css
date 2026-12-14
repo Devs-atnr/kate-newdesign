@@ -864,7 +864,7 @@ ul.facets-layout.facets-layout-list.facets-layout-list--text.facets__list label.
   left: 1.4rem;
   top: 50%;
   transform: translateY(-50%);
-  z-index: 2;
+  z-index: 5;
   margin: 0;
   font-size: 1.6rem;
   font-weight: 700;
@@ -1645,19 +1645,21 @@ input.mobile-facets__checkbox {
 
 .facets__price-track {
   position: absolute;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: #d8d8d8;
+  left: 0.8rem;
+  right: 0.8rem;
+  height: 4px;
+  background: #cfcfcf;
   border-radius: 999px;
   overflow: hidden;
   pointer-events: none;
+  z-index: 1;
 }
 
 .facets__price-track-fill {
   height: 100%;
   background: #111;
   width: 100%;
+  margin-left: 0;
   transform-origin: left center;
 }
 

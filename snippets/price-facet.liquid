@@ -1,15 +1,15 @@
 {% liquid
-  assign range_max_raw = filter.range_max | money_without_currency | replace: ',', ''
+  assign range_max_raw = filter.range_max | money_without_currency | replace: ',', '' | split: '.' | first
   assign currency_symbol = cart.currency.symbol
 
   if filter.min_value.value
-    assign min_display = filter.min_value.value | money_without_currency | replace: ',', ''
+    assign min_display = filter.min_value.value | money_without_currency | replace: ',', '' | split: '.' | first
   else
     assign min_display = '0'
   endif
 
   if filter.max_value.value
-    assign max_display = filter.max_value.value | money_without_currency | replace: ',', ''
+    assign max_display = filter.max_value.value | money_without_currency | replace: ',', '' | split: '.' | first
   else
     assign max_display = range_max_raw
   endif
@@ -55,7 +55,7 @@
 
 <div class="facets__price-slider" data-price-slider>
   <div class="facets__price-track">
-    <div class="facets__price-track-fill"></div>
+    <div class="facets__price-track-fill" style="margin-left: 0%; width: 100%;"></div>
   </div>
   <input
     type="range"

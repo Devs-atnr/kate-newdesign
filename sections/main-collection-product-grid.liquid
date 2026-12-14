@@ -62,7 +62,11 @@
   #shopify-section-{{ section.id }} .card-information,
   #shopify-section-{{ section.id }} .card-product-info,
   #shopify-section-{{ section.id }} .card__heading,
-  #shopify-section-{{ section.id }} .price {
+  #shopify-section-{{ section.id }} .price,
+  #shopify-section-{{ section.id }} .card__media,
+  #shopify-section-{{ section.id }} .media,
+  #shopify-section-{{ section.id }} .global-media-settings,
+  #shopify-section-{{ section.id }} .placeholder-svg {
     background: transparent !important;
     background-color: transparent !important;
     background-image: none !important;
@@ -75,19 +79,29 @@
     border-right: 0 !important;
     border-top: 0 !important;
     border-bottom: 0 !important;
+    border-inline: 0 !important;
+    border-inline-start: 0 !important;
+    border-inline-end: 0 !important;
     outline: 0 !important;
     box-shadow: none !important;
     border-radius: 0 !important;
   }
 
-  /* Decorative border/shadow only — do NOT hide ratio height pseudo */
+  /* Kill decorative card borders/shadows (keep ratio :before intact) */
   #shopify-section-{{ section.id }} .card__inner:after,
   #shopify-section-{{ section.id }} .card--standard .card__inner:after,
-  #shopify-section-{{ section.id }} .card--card:after {
+  #shopify-section-{{ section.id }} .card--card:after,
+  #shopify-section-{{ section.id }} .card:after,
+  #shopify-section-{{ section.id }} .card-wrapper:after,
+  #shopify-section-{{ section.id }} .product-grid .grid__item:after,
+  #shopify-section-{{ section.id }} .product-grid .grid__item:before,
+  #shopify-section-{{ section.id }} .card:before,
+  #shopify-section-{{ section.id }} .card-wrapper:before {
     content: none !important;
     display: none !important;
     box-shadow: none !important;
     background: none !important;
+    border: 0 !important;
   }
 
   /* Force image area height (fixes collapsed cards) */
@@ -120,7 +134,8 @@
   #shopify-section-{{ section.id }} .card--standard .card__media,
   #shopify-section-{{ section.id }} .card__inner .media,
   #shopify-section-{{ section.id }} .card__media .media,
-  #shopify-section-{{ section.id }} .media--transparent {
+  #shopify-section-{{ section.id }} .media--transparent,
+  #shopify-section-{{ section.id }} .global-media-settings {
     position: absolute !important;
     inset: 0 !important;
     width: 100% !important;
@@ -131,6 +146,8 @@
     background: transparent !important;
     background-color: transparent !important;
     border: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
     overflow: hidden !important;

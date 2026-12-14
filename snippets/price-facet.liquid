@@ -1,47 +1,78 @@
-{% comment %}
-<span class="field-currency">{{ cart.currency.symbol }}</span>
-{% endcomment %}
-<div class="field">
-  <input
-    class="field__input price_ranger"
-    name="{{ filter.min_value.param_name }}"
-    id="{{ id_prefix }}{{ filter.label | escape }}-GTE"
-    {%- if filter.min_value.value -%}
-      value="{{ filter.min_value.value | money_without_currency }}"
-    {%- endif -%}
-    type="text"
-    inputmode="decimal"
-    placeholder="0"
-    data-pattern="\d| |,|\."
-    data-min="0"
-    data-max="{{ filter.range_max | money_without_currency }}"
-  >
-  <label class="field__label" for="{{ id_prefix }}{{ filter.label | escape }}-GTE">
-    {{- 'products.facets.from' | t -}}
-  </label>
+{% liquid
+  assign range_max_raw = filter.range_max | money_without_currency | replace: ',', ''
+  assign currency_symbol = cart.currency.symbol
+
+  if filter.min_value.value
+    assign min_display = filter.min_value.value | money_without_currency | replace: ',', ''
+  else
+    assign min_display = '0'
+  endif
+
+  if filter.max_value.value
+    assign max_display = filter.max_value.value | money_without_currency | replace: ',', ''
+  else
+    assign max_display = range_max_raw
+  endif
+%}
+
+<div class="facets__price-fields">
+  <div class="field">
+    <span class="field-currency" aria-hidden="true">{{ currency_symbol }}</span>
+    <input
+      class="field__input price_ranger"
+      name="{{ filter.min_value.param_name }}"
+      id="{{ id_prefix }}{{ filter.label | escape }}-GTE"
+      value="{{ min_display }}"
+      type="text"
+      inputmode="decimal"
+      placeholder="0"
+      data-pattern="\d| |,|\."
+      data-min="0"
+      data-max="{{ range_max_raw }}"
+    >
+    <label class="field__label" for="{{ id_prefix }}{{ filter.label | escape }}-GTE">Min Price</label>
+  </div>
+
+  <div class="dash_line" aria-hidden="true"></div>
+
+  <div class="field">
+    <span class="field-currency" aria-hidden="true">{{ currency_symbol }}</span>
+    <input
+      class="field__input price_ranger"
+      name="{{ filter.max_value.param_name }}"
+      id="{{ id_prefix }}{{ filter.label | escape }}-LTE"
+      value="{{ max_display }}"
+      type="text"
+      inputmode="decimal"
+      placeholder="{{ range_max_raw }}"
+      data-pattern="\d| |,|\."
+      data-min="0"
+      data-max="{{ range_max_raw }}"
+    >
+    <label class="field__label" for="{{ id_prefix }}{{ filter.label | escape }}-LTE">Max Price</label>
+  </div>
 </div>
-{% comment %}
-{%- if filter_type != 'vertical' -%}
-  <span class="field-currency">{{ cart.currency.symbol }}</span>
-{%- endif -%}
-{% endcomment %}
-<div class="dash_line"></div>
-<div class="field">
+
+<div class="facets__price-slider" data-price-slider>
+  <div class="facets__price-track">
+    <div class="facets__price-track-fill"></div>
+  </div>
   <input
-    class="field__input price_ranger"
-    name="{{ filter.max_value.param_name }}"
-    id="{{ id_prefix }}{{ filter.label | escape }}-LTE"
-    {%- if filter.max_value.value -%}
-      value="{{ filter.max_value.value | money_without_currency }}"
-    {%- endif -%}
-    type="text"
-    inputmode="decimal"
-    placeholder="{{ filter.range_max | money_without_currency }}"
-    data-pattern="\d| |,|\."
-    data-min="0"
-    data-max="{{ filter.range_max | money_without_currency }}"
+    type="range"
+    class="facets__price-range facets__price-range--min"
+    min="0"
+    max="{{ range_max_raw }}"
+    step="1"
+    value="{{ min_display }}"
+    aria-label="Min Price"
   >
-  <label class="field__label" for="{{ id_prefix }}{{ filter.label | escape }}-LTE">
-    {{- 'products.facets.to' | t -}}
-  </label>
+  <input
+    type="range"
+    class="facets__price-range facets__price-range--max"
+    min="0"
+    max="{{ range_max_raw }}"
+    step="1"
+    value="{{ max_display }}"
+    aria-label="Max Price"
+  >
 </div>

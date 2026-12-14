@@ -324,26 +324,13 @@
                     </summary>
                     <div
                       id="Facet-{{ forloop.index }}-{{ section.id }}"
-                      class="{% if filter_type == 'horizontal' %}facets__display{% else %}facets__display-vertical{% endif %}"
+                      class="{% if filter_type == 'horizontal' %}facets__display facets__display--price{% else %}facets__display-vertical{% endif %}"
                     >
-                                      {% comment %}
-                      <div class="{% if filter_type == 'horizontal' %}facets__header{% else %}facets__header-vertical{% endif %}">
-                        {%- assign max_price_amount = filter.range_max | money | strip_html | escape -%}
-
-                        <span class="facets__selected">
-                          {{- 'products.facets.max_price' | t: price: max_price_amount -}}
-                        </span>
-                         
-                        {%- if filter_type != 'vertical' -%}
-                          <facet-remove>
-                            <a href="{{ filter.url_to_remove }}" class="facets__reset link underlined-link">
-                              {{ 'products.facets.reset' | t }}
-                            </a>
-                          </facet-remove>
-                        {%- endif -%}
-
-                      </div>
-                                              {% endcomment %}
+                      {%- if filter_type == 'horizontal' -%}
+                        <button type="button" class="facets__display-close" aria-label="{{ 'accessibility.close' | t }}" data-close-facets>
+                          <span class="svg-wrapper">{{ 'icon-close.svg' | inline_asset_content }}</span>
+                        </button>
+                      {%- endif -%}
                       <price-range class="facets__price">
                         {% render 'price-facet', filter: filter, id_prefix: 'Filter-', filter_type: filter_type %}
                       </price-range>

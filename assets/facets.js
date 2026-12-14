@@ -989,19 +989,65 @@ FacetFiltersForm.searchParamsPrev = window.location.search.slice(1);
 customElements.define('facet-filters-form', FacetFiltersForm);
 FacetFiltersForm.setListeners();
 
+document.addEventListener('click', (event) => {
+  const closeBtn = event.target.closest('[data-close-facets]');
+  if (!closeBtn) return;
+  const details = closeBtn.closest('details');
+  if (details) details.removeAttribute('open');
+});
+
 class PriceRange extends HTMLElement {
   constructor() {
     super();
-    this.querySelectorAll('input').forEach((element) => {
+    const textInputs = this.querySelectorAll('.price_ranger');
+    this.minInput = textInputs[0];
+    this.maxInput = textInputs[1];
+    this.minRange = this.querySelector('.facets__price-range--min');
+    this.maxRange = this.querySelector('.facets__price-range--max');
+    this.fill = this.querySelector('.facets__price-track-fill');
+
+    this.querySelectorAll('.price_ranger').forEach((element) => {
       element.addEventListener('change', this.onRangeChange.bind(this));
+      element.addEventListener('input', this.onTextInput.bind(this));
       element.addEventListener('keydown', this.onKeyDown.bind(this));
     });
+
+    if (this.minRange && this.maxRange) {
+      this.minRange.addEventListener('input', this.onSliderInput.bind(this));
+      this.maxRange.addEventListener('input', this.onSliderInput.bind(this));
+      this.minRange.addEventListener('change', this.onSliderChange.bind(this));
+      this.maxRange.addEventListener('change', this.onSliderChange.bind(this));
+    }
+
     this.setMinAndMaxValues();
+    this.syncSliderFromInputs();
   }
 
   onRangeChange(event) {
     this.adjustToValidValues(event.currentTarget);
     this.setMinAndMaxValues();
+    this.syncSliderFromInputs();
+  }
+
+  onTextInput() {
+    this.syncSliderFromInputs();
+  }
+
+  onSliderInput(event) {
+    const minVal = Number(this.minRange.value);
+    const maxVal = Number(this.maxRange.value);
+    if (minVal > maxVal) {
+      if (event.currentTarget === this.minRange) this.minRange.value = maxVal;
+      else this.maxRange.value = minVal;
+    }
+    if (this.minInput) this.minInput.value = this.minRange.value;
+    if (this.maxInput) this.maxInput.value = this.maxRange.value;
+    this.updateFill();
+  }
+
+  onSliderChange() {
+    this.setMinAndMaxValues();
+    this.minInput?.dispatchEvent(new Event('input', { bubbles: true }));
   }
 
   onKeyDown(event) {
@@ -1012,20 +1058,43 @@ class PriceRange extends HTMLElement {
   }
 
   setMinAndMaxValues() {
-    const inputs = this.querySelectorAll('input');
+    const inputs = this.querySelectorAll('.price_ranger');
     const minInput = inputs[0];
     const maxInput = inputs[1];
+    if (!minInput || !maxInput) return;
     if (maxInput.value) minInput.setAttribute('data-max', maxInput.value);
     if (minInput.value) maxInput.setAttribute('data-min', minInput.value);
     if (minInput.value === '') maxInput.setAttribute('data-min', 0);
     if (maxInput.value === '') minInput.setAttribute('data-max', maxInput.getAttribute('data-max'));
   }
 
+  syncSliderFromInputs() {
+    if (!this.minRange || !this.maxRange) return;
+    const min = Number(String(this.minInput?.value || 0).replace(/[^\d.]/g, '')) || 0;
+    const maxAttr = Number(this.maxRange.max) || 0;
+    const max = Number(String(this.maxInput?.value || maxAttr).replace(/[^\d.]/g, '')) || maxAttr;
+    this.minRange.value = Math.min(min, max);
+    this.maxRange.value = Math.max(min, max);
+    this.updateFill();
+  }
+
+  updateFill() {
+    if (!this.fill || !this.minRange || !this.maxRange) return;
+    const max = Number(this.maxRange.max) || 1;
+    const minVal = Number(this.minRange.value) || 0;
+    const maxVal = Number(this.maxRange.value) || max;
+    const start = (minVal / max) * 100;
+    const end = (maxVal / max) * 100;
+    this.fill.style.marginLeft = `${start}%`;
+    this.fill.style.width = `${Math.max(end - start, 0)}%`;
+  }
+
   adjustToValidValues(input) {
-    const value = Number(input.value);
+    const value = Number(String(input.value).replace(/[^\d.]/g, ''));
     const min = Number(input.getAttribute('data-min'));
     const max = Number(input.getAttribute('data-max'));
 
+    if (Number.isNaN(value)) return;
     if (value < min) input.value = min;
     if (value > max) input.value = max;
   }

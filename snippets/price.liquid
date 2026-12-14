@@ -26,13 +26,13 @@
   assign price_min = product.price_min
   assign price_max = product.price_max
   assign available = target.available | default: false
-  assign money_price = price | money
-  assign money_price_min = price_min | money
-  assign money_price_max = price_max | money
+  assign money_price = price | money_without_trailing_zeros | replace: '.00', '' | replace: ',00', ''
+  assign money_price_min = price_min | money_without_trailing_zeros | replace: '.00', '' | replace: ',00', ''
+  assign money_price_max = price_max | money_without_trailing_zeros | replace: '.00', '' | replace: ',00', ''
   if settings.currency_code_enabled
-    assign money_price = price | money_with_currency
-    assign money_price_min = price_min | money_with_currency
-    assign money_price_max = price_max | money_with_currency
+    assign money_price = price | money_with_currency | replace: '.00', '' | replace: ',00', ''
+    assign money_price_min = price_min | money_with_currency | replace: '.00', '' | replace: ',00', ''
+    assign money_price_max = price_max | money_with_currency | replace: '.00', '' | replace: ',00', ''
   endif
 
   if target == product and product.price_varies
@@ -68,9 +68,9 @@
         <span>
           <s class="price-item price-item--regular variant-item__old-price">
             {% if settings.currency_code_enabled %}
-              {{ compare_at_price | money_with_currency }}
+              {{ compare_at_price | money_with_currency | replace: '.00', '' | replace: ',00', '' }}
             {% else %}
-              {{ compare_at_price | money }}
+              {{ compare_at_price | money_without_trailing_zeros | replace: '.00', '' | replace: ',00', '' }}
             {% endif %}
           </s>
         </span>
@@ -86,7 +86,7 @@
   {%- else -%}
     <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
     <span class="price-item price-item--regular">
-     {{ price | money_without_trailing_zeros | replace: '.00', '' }}
+     {{ money_price }}
     </span>
   {%- endif -%}
 </div>
@@ -97,9 +97,9 @@
     <span>
       <s class="price-item price-item--regular">
         {% if settings.currency_code_enabled %}
-          {{ compare_at_price | money_without_trailing_zeros | replace: '.00', '' }}
+          {{ compare_at_price | money_with_currency | replace: '.00', '' | replace: ',00', '' }}
         {% else %}
-          {{ compare_at_price | money }}
+          {{ compare_at_price | money_without_trailing_zeros | replace: '.00', '' | replace: ',00', '' }}
         {% endif %}
       </s>
     </span>
@@ -107,7 +107,7 @@
   
   <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.sale_price' | t }}</span>
   <span class="price-item price-item--sale price-item--last">
-    {{ price | money_without_trailing_zeros | replace: '.00', '' }}
+    {{ money_price }}
   </span>
 {%- comment -%}
 {%- if product.compare_at_price and product.compare_at_price > product.price -%}

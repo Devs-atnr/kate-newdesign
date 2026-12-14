@@ -438,9 +438,10 @@ summaryBox.innerHTML = html;
 
   function formatMoneyFromCents(cents) {
     const amount = (Number(cents) || 0) / 100;
-    const formatted = amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    // Keep storefront currency label if present on existing price nodes
-    return 'AED ' + formatted;
+    const formatted = amount
+      .toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })
+      .replace(/\.00$/, '');
+    return 'SAR ' + formatted;
   }
 
   function syncPriceSortCards() {
@@ -748,7 +749,10 @@ summaryBox.innerHTML = html;
       }
 
       function formatSAR(amount) {
-        return amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ر.س';
+        const formatted = Number(amount)
+          .toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })
+          .replace(/\.00$/, '');
+        return formatted + ' SAR';
       }
 
       // =====================

@@ -486,8 +486,10 @@ function updateVariantPriceWithSelectors($card, $swatch, cardIndex, variantId) {
 
   const formatPrice = price => {
     let amount = price / 100;
-    let numStr = amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    return `${numStr} ر.س`;
+    let numStr = amount
+      .toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })
+      .replace(/\.00$/, '');
+    return `${numStr} SAR`;
   };
 
   function render(price, compare) {

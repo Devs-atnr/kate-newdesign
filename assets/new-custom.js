@@ -384,7 +384,9 @@ function formatPriceWithDiscount(price, compareAtPrice) {
 
   // Format number with comma separators
   const formatNumber = (amount) => {
-    return (amount / 100).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+    const value = amount / 100;
+    const fixed = value % 1 === 0 ? String(Math.round(value)) : value.toFixed(2);
+    return fixed.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   };
 
   // Calculate discount percentage

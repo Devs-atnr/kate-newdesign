@@ -1,0 +1,41 @@
+{%- comment -%}
+  Parent container only. Images are added as nested Image blocks.
+{%- endcomment -%}
+<div class="ks-col-circles__group" {{ block.shopify_attributes }}>
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+{
+  "name": "Main Collection",
+  "tag": null,
+  "blocks": [
+    { "type": "_circle-image" }
+  ],
+  "settings": [
+    { "type": "paragraph", "content": "This block is only a container. Do not put an image here. Add Image blocks for Handbags, Wallets, Shoes, and every other category. Each Image block has its own picture, title, and URLs." },
+    { "type": "text", "id": "label", "label": "Name", "info": "Sidebar name only, for example Main Collection. It is not shown on the store." },
+    {
+      "type": "select",
+      "id": "show_by",
+      "label": "Default show on",
+      "default": "url",
+      "info": "Optional. Used by Image blocks that do not set their own Collection URL.",
+      "options": [
+        { "value": "collection", "label": "Select collection" },
+        { "value": "url", "label": "Collection URL" }
+      ]
+    },
+    { "type": "collection", "id": "show_on_collection", "label": "Collection", "visible_if": "{{ block.settings.show_by == 'collection' }}" },
+    { "type": "text", "id": "show_on_url", "label": "Collection URL", "info": "Example: /collections/new-view-all", "visible_if": "{{ block.settings.show_by == 'url' }}" }
+  ],
+  "presets": [
+    {
+      "name": "Main Collection",
+      "settings": {
+        "label": "Main Collection"
+      }
+    }
+  ]
+}
+{% endschema %}

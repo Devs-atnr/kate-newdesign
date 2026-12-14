@@ -1,0 +1,112 @@
+{%- liquid
+  assign page_handle = collection.handle
+  assign show_handle = ''
+  if block.settings.show_by == 'url' and block.settings.collection_url != blank
+    assign raw = block.settings.collection_url | strip | split: '?' | first | split: '#' | first
+    if raw contains '/collections/'
+      assign raw = raw | split: '/collections/' | last
+    endif
+    assign show_handle = raw | remove: '/' | split: '/' | first
+  elsif block.settings.show_by == 'collection' and block.settings.collection != blank
+    assign show_handle = block.settings.collection.handle
+  endif
+  assign show_image = false
+  if show_handle != blank and show_handle == page_handle
+    assign show_image = true
+  elsif show_handle == blank and request.design_mode
+    assign show_image = true
+  endif
+
+  assign circle_title = block.settings.title | default: '' | strip
+  assign circle_image = block.settings.image
+  assign circle_image_url = block.settings.image_url | default: '' | strip
+  assign circle_image_check = circle_image_url | downcase
+  unless circle_image_check contains '.webp' or circle_image_check contains '.jpg' or circle_image_check contains '.jpeg' or circle_image_check contains '.png' or circle_image_check contains '.gif' or circle_image_check contains '.avif' or circle_image_check contains 'cdn.shopify' or circle_image_check contains 'cdn/shop'
+    assign circle_image_url = ''
+  endunless
+  assign circle_url = block.settings.link
+  assign circle_collection = blank
+  assign picked_url = ''
+  assign picked_handle = ''
+  if block.settings.show_by == 'url'
+    assign picked_raw = block.settings.collection_url | default: '' | strip
+    assign picked_path = picked_raw | split: '?' | first | split: '#' | first
+    if picked_path contains '/collections/'
+      assign picked_handle = picked_path | split: '/collections/' | last | remove: '/' | split: '/' | first
+      assign picked_url = '/collections/' | append: picked_handle
+    elsif picked_path != blank
+      assign picked_handle = picked_path | remove: '/' | split: '/' | first
+      assign picked_url = '/collections/' | append: picked_handle
+    endif
+    if picked_handle != blank
+      assign circle_collection = collections[picked_handle]
+    endif
+  elsif block.settings.collection != blank
+    assign circle_collection = block.settings.collection
+  endif
+  if circle_image == blank and circle_image_url == blank and circle_collection != blank
+    if circle_collection.image != blank
+      assign circle_image = circle_collection.image
+    elsif circle_collection.products.first.featured_image != blank
+      assign circle_image = circle_collection.products.first.featured_image
+    endif
+  endif
+  if circle_title == blank and circle_collection != blank
+    assign circle_title = circle_collection.title
+  endif
+  if circle_url == blank and picked_url != blank
+    assign circle_url = picked_url
+  endif
+  if circle_url == blank and circle_collection != blank
+    assign circle_url = circle_collection.url
+  endif
+  assign has_media = false
+  if circle_image != blank or circle_image_url != blank
+    assign has_media = true
+  endif
+-%}
+{%- if show_image and has_media -%}
+  <li class="ks-col-circles__item" {{ block.shopify_attributes }}>
+    <a class="ks-col-circles__link" href="{{ circle_url | default: '#' }}">
+      <span class="ks-col-circles__media">
+        {%- if circle_image != blank -%}
+          <img src="{{ circle_image | image_url: width: 480 }}" alt="{{ circle_image.alt | default: circle_title | escape }}" width="240" height="240" loading="lazy">
+        {%- else -%}
+          <img src="{{ circle_image_url | escape }}" alt="{{ circle_title | escape }}" width="240" height="240" loading="lazy">
+        {%- endif -%}
+      </span>
+      {%- if circle_title != blank -%}
+        <span class="ks-col-circles__label">{{ circle_title }}</span>
+      {%- endif -%}
+    </a>
+  </li>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Image",
+  "tag": null,
+  "settings": [
+    { "type": "paragraph", "content": "One collection circle image. Upload an image or paste an image URL, then set the title and destination link. Collection URL controls which collection page shows this image." },
+    { "type": "image_picker", "id": "image", "label": "Image upload" },
+    { "type": "text", "id": "image_url", "label": "Image URL", "info": "Optional. A direct image address, such as a .webp or .jpg link. Used when no image is uploaded. A collection page URL does not go here." },
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "url", "id": "link", "label": "Destination URL", "info": "Collection, product, or page this image opens. If empty, the Collection URL below is used." },
+    {
+      "type": "select",
+      "id": "show_by",
+      "label": "Show on",
+      "default": "url",
+      "options": [
+        { "value": "collection", "label": "Select collection" },
+        { "value": "url", "label": "Collection URL" }
+      ]
+    },
+    { "type": "collection", "id": "collection", "label": "Collection", "visible_if": "{{ block.settings.show_by == 'collection' }}" },
+    { "type": "text", "id": "collection_url", "label": "Collection URL", "info": "Example: /collections/handbag-view-all. This image shows on that collection page. Also used as the link when Destination URL is empty.", "visible_if": "{{ block.settings.show_by == 'url' }}" }
+  ],
+  "presets": [
+    { "name": "Image" }
+  ]
+}
+{% endschema %}

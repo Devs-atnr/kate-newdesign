@@ -1087,9 +1087,9 @@ class PriceRange extends HTMLElement {
     const end = (maxVal / max) * 100;
     this.fill.style.marginLeft = `${start}%`;
     this.fill.style.width = `${Math.max(end - start, 0)}%`;
-    // Outside selection stays light; selected span is black (Kate Spade)
+    this.fill.style.background = '#000';
     const track = this.fill.parentElement;
-    if (track) track.style.background = '#cfcfcf';
+    if (track) track.style.background = '#d6d6d6';
   }
 
   adjustToValidValues(input) {

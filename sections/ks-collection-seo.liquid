@@ -4,8 +4,18 @@
   assign heading_text = section.settings.heading | default: collection.title
 
   assign desc_source = collection.description
-  if section.settings.description_override != blank
+  assign desc_plain = desc_source | strip_html | strip
+  if desc_plain == blank and section.settings.description != blank
+    assign desc_source = section.settings.description
+  elsif section.settings.description != blank and section.settings.use_section_description
+    assign desc_source = section.settings.description
+  endif
+  if desc_source == blank and section.settings.description_override != blank
     assign desc_source = section.settings.description_override
+  endif
+  assign desc_plain = desc_source | strip_html | strip
+  if desc_plain == blank
+    assign desc_source = blank
   endif
 
   assign collection_path = collection.url | split: '?' | first
@@ -578,9 +588,22 @@
     },
     {
       "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "info": "Used when the collection has no description in admin. Turn on “Use section description” to always use this text instead."
+    },
+    {
+      "type": "checkbox",
+      "id": "use_section_description",
+      "label": "Use section description",
+      "default": false,
+      "info": "When on, the Description field above replaces the collection description."
+    },
+    {
+      "type": "richtext",
       "id": "description_override",
-      "label": "Description override",
-      "info": "Leave blank to use the collection description from admin."
+      "label": "Description override (legacy)",
+      "info": "Kept for older setups. Prefer Description above."
     },
     {
       "type": "text",

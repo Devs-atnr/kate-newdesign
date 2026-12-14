@@ -188,6 +188,50 @@
     </div>
     </div>
   </slider-component>
+  <script>
+    (function () {
+      var root = document.getElementById('GalleryViewer-{{ section.id }}');
+      if (!root) return;
+      var track = root.querySelector('.product__media-list');
+      var prev = root.querySelector('.slider-button--prev');
+      var next = root.querySelector('.slider-button--next');
+      if (!track) return;
+
+      function slideWidth() {
+        var item = track.querySelector('.product__media-item');
+        return item ? item.getBoundingClientRect().width : track.clientWidth * 0.75;
+      }
+
+      function updateButtons() {
+        var max = track.scrollWidth - track.clientWidth - 2;
+        if (prev) prev.disabled = track.scrollLeft <= 2;
+        if (next) next.disabled = track.scrollLeft >= max;
+      }
+
+      function go(dir) {
+        track.scrollBy({ left: dir * slideWidth(), behavior: 'smooth' });
+      }
+
+      if (prev) {
+        prev.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          go(-1);
+        });
+      }
+      if (next) {
+        next.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          go(1);
+        });
+      }
+
+      track.addEventListener('scroll', updateButtons, { passive: true });
+      window.addEventListener('resize', updateButtons);
+      updateButtons();
+    })();
+  </script>
   {%- if first_3d_model -%}
     <button
       class="button button--full-width product__xr-button"

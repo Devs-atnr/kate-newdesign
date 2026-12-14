@@ -21,26 +21,23 @@
   }
 
   /*
-    Seamless PLP: transparent cards, no side borders.
-    Do NOT override ratio/slick layout — that hides product images.
+    Seamless PLP: remove card/image-wrapper backgrounds + side borders only.
+    No image layout, sizing, visibility, or Liquid changes.
   */
   #shopify-section-{{ section.id }} {
     --plp-bg: #f0f0f0;
     --border-width: 0px;
     --border-opacity: 0;
     --image-padding: 0px;
-    background: var(--plp-bg) !important;
+    --shadow-opacity: 0;
+    background-color: var(--plp-bg);
   }
 
-  #shopify-section-{{ section.id }} .gradients,
   #shopify-section-{{ section.id }} .section-{{ section.id }}-padding,
-  #shopify-section-{{ section.id }} [class*='color-scheme'],
-  #shopify-section-{{ section.id }} .collection,
   #shopify-section-{{ section.id }} .product-grid-container,
   #shopify-section-{{ section.id }} #product-grid,
   #shopify-section-{{ section.id }} .product-grid {
-    background: var(--plp-bg) !important;
-    background-color: var(--plp-bg) !important;
+    background-color: var(--plp-bg);
   }
 
   #shopify-section-{{ section.id }} .product-grid-container {
@@ -55,68 +52,28 @@
   #shopify-section-{{ section.id }} .card-product-wrapper,
   #shopify-section-{{ section.id }} .product-card-wrapper,
   #shopify-section-{{ section.id }} .card__inner,
-  #shopify-section-{{ section.id }} .card__inner.gradient,
   #shopify-section-{{ section.id }} .card__content,
   #shopify-section-{{ section.id }} .card-information,
   #shopify-section-{{ section.id }} .card__media,
   #shopify-section-{{ section.id }} .media,
-  #shopify-section-{{ section.id }} .global-media-settings,
-  #shopify-section-{{ section.id }} .slick-slider,
-  #shopify-section-{{ section.id }} .slick-list,
-  #shopify-section-{{ section.id }} .slick-track,
-  #shopify-section-{{ section.id }} .slick-slide,
-  #shopify-section-{{ section.id }} .slide,
-  #shopify-section-{{ section.id }} .slide > a {
+  #shopify-section-{{ section.id }} .global-media-settings {
     background: transparent !important;
     background-color: transparent !important;
-    --color-background: 240, 240, 240;
-    --border-width: 0px;
-    --border-opacity: 0;
-    --image-padding: 0px;
     border: 0 !important;
     border-left: 0 !important;
     border-right: 0 !important;
+    outline: 0 !important;
     box-shadow: none !important;
+    --border-width: 0px;
+    --border-opacity: 0;
+    --image-padding: 0px;
+    --shadow-opacity: 0;
   }
 
-  /* Remove Dawn card border/shadow pseudo only (not ratio height) */
   #shopify-section-{{ section.id }} .card--card:after,
   #shopify-section-{{ section.id }} .card--standard .card__inner:after {
     box-shadow: none !important;
     background: none !important;
-    border: 0 !important;
-  }
-
-  #shopify-section-{{ section.id }} .card__inner.gradient,
-  #shopify-section-{{ section.id }} .card--card.gradient {
-    transform: none !important;
-  }
-
-  #shopify-section-{{ section.id }} .card__media img,
-  #shopify-section-{{ section.id }} .media img,
-  #shopify-section-{{ section.id }} .slide img,
-  #shopify-section-{{ section.id }} .main-product-image,
-  #shopify-section-{{ section.id }} img.createrinner {
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    max-width: 100% !important;
-    object-fit: contain !important;
-    object-position: center center !important;
-    aspect-ratio: unset !important;
-    background: transparent !important;
-    border: 0 !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    mix-blend-mode: darken;
-  }
-
-  #shopify-section-{{ section.id }} .card__badge,
-  #shopify-section-{{ section.id }} .badge,
-  #shopify-section-{{ section.id }} .open-variant-modal,
-  #shopify-section-{{ section.id }} .quick-add__submit,
-  #shopify-section-{{ section.id }} .commercial_btn {
-    mix-blend-mode: normal !important;
   }
 
   #shopify-section-{{ section.id }} .card-information,

@@ -21,25 +21,10 @@
   }
 
   /*
-    Seamless PLP: remove card/image-wrapper backgrounds + side borders only.
-    No image layout, sizing, visibility, or Liquid changes.
+    Targeted only: clear product card + image wrapper backgrounds and side borders.
+    Main section / color-scheme background stays unchanged.
+    Product images, Liquid, and layout are not modified.
   */
-  #shopify-section-{{ section.id }} {
-    --plp-bg: #f0f0f0;
-    --border-width: 0px;
-    --border-opacity: 0;
-    --image-padding: 0px;
-    --shadow-opacity: 0;
-    background-color: var(--plp-bg);
-  }
-
-  #shopify-section-{{ section.id }} .section-{{ section.id }}-padding,
-  #shopify-section-{{ section.id }} .product-grid-container,
-  #shopify-section-{{ section.id }} #product-grid,
-  #shopify-section-{{ section.id }} .product-grid {
-    background-color: var(--plp-bg);
-  }
-
   #shopify-section-{{ section.id }} .product-grid-container {
     padding-top: 1.2rem;
   }

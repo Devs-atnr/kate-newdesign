@@ -28,31 +28,51 @@
     padding-top: 1.2rem;
   }
 
-  /* Match card image area to page background — no white box */
+  /* Remove product card backgrounds — blend into page gray */
   #shopify-section-{{ section.id }} .card,
   #shopify-section-{{ section.id }} .card-wrapper,
+  #shopify-section-{{ section.id }} .card-product-wrapper,
+  #shopify-section-{{ section.id }} .product-card-wrapper,
   #shopify-section-{{ section.id }} .card__inner,
   #shopify-section-{{ section.id }} .card__inner.gradient,
+  #shopify-section-{{ section.id }} .card__inner.color-scheme-1,
   #shopify-section-{{ section.id }} .card__media,
   #shopify-section-{{ section.id }} .card__media.gradient,
   #shopify-section-{{ section.id }} .media,
   #shopify-section-{{ section.id }} .media--transparent,
   #shopify-section-{{ section.id }} .global-media-settings,
   #shopify-section-{{ section.id }} .slide,
-  #shopify-section-{{ section.id }} .product-grid .grid__item {
-    background: #f5f5f5 !important;
-    background-color: #f5f5f5 !important;
+  #shopify-section-{{ section.id }} .product-grid .grid__item,
+  #shopify-section-{{ section.id }} .card__content,
+  #shopify-section-{{ section.id }} .card-information,
+  #shopify-section-{{ section.id }} .card-product-info {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    --color-background: 245, 245, 245;
   }
 
   #shopify-section-{{ section.id }} .card__inner:after,
-  #shopify-section-{{ section.id }} .card--standard .card__inner:after {
+  #shopify-section-{{ section.id }} .card--standard .card__inner:after,
+  #shopify-section-{{ section.id }} .card--card:after {
+    content: none !important;
     box-shadow: none !important;
     background: transparent !important;
   }
 
+  #shopify-section-{{ section.id }} .card,
+  #shopify-section-{{ section.id }} .card__inner {
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* White photo backgrounds blend into page gray */
   #shopify-section-{{ section.id }} .card__media img,
-  #shopify-section-{{ section.id }} .media img {
+  #shopify-section-{{ section.id }} .media img,
+  #shopify-section-{{ section.id }} .slide img,
+  #shopify-section-{{ section.id }} .main-product-image {
     background: transparent !important;
+    mix-blend-mode: multiply;
   }
 
   #shopify-section-{{ section.id }} .card-information,

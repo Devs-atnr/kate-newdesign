@@ -1,13 +1,44 @@
 {%- liquid
   assign page_handle = collection.handle
+  assign section_handle = ''
+  assign section_label = ''
+  if section.settings.show_by == 'url'
+    assign section_raw = section.settings.show_on_url | default: '' | strip | split: '?' | first | split: '#' | first
+    if section_raw contains '/collections/'
+      assign section_raw = section_raw | split: '/collections/' | last
+    endif
+    assign section_handle = section_raw | remove: '/' | split: '/' | first
+    assign section_label = section.settings.show_on_url
+  elsif section.settings.show_on_collection != blank
+    assign section_handle = section.settings.show_on_collection.handle
+    assign section_label = section.settings.show_on_collection.title
+  endif
   assign visible_count = 0
   for block in section.blocks
     assign block_handle = ''
-    capture block_handle
-      render 'ks-circle-target', source: block.settings, fallback: section.settings
-    endcapture
-    assign block_handle = block_handle | strip
+    if block.settings.show_by == 'url' and block.settings.show_on_url != blank
+      assign block_raw = block.settings.show_on_url | default: '' | strip | split: '?' | first | split: '#' | first
+      if block_raw contains '/collections/'
+        assign block_raw = block_raw | split: '/collections/' | last
+      endif
+      assign block_handle = block_raw | remove: '/' | split: '/' | first
+    elsif block.settings.show_on_collection != blank
+      assign block_handle = block.settings.show_on_collection.handle
+    endif
+    if block_handle == blank
+      if block.settings.choose_by == 'url'
+        assign circle_raw = block.settings.collection_url | default: '' | strip | split: '?' | first | split: '#' | first
+        if circle_raw contains '/collections/'
+          assign circle_raw = circle_raw | split: '/collections/' | last
+        endif
+        assign block_handle = circle_raw | remove: '/' | split: '/' | first
+      elsif block.settings.collection != blank
+        assign block_handle = block.settings.collection.handle
+      endif
+    endif
     if block_handle != blank and block_handle == page_handle
+      assign visible_count = visible_count | plus: 1
+    elsif block_handle == blank and section_handle != blank and section_handle == page_handle
       assign visible_count = visible_count | plus: 1
     endif
   endfor
@@ -19,10 +50,6 @@
     #KsColCircles-{{ section.id }}.ks-col-circles {
       background: {{ section.settings.background }};
       padding: {{ section.settings.padding_top }}px 20px {{ section.settings.padding_bottom }}px;
-    }
-    #KsColCircles-{{ section.id }}.is-empty {
-      background: transparent;
-      padding: 0;
     }
     #KsColCircles-{{ section.id }} .ks-col-circles__list {
       display: flex;
@@ -71,6 +98,13 @@
       text-decoration: underline;
       text-underline-offset: 3px;
     }
+    #KsColCircles-{{ section.id }} .ks-col-circles__text {
+      font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+      font-size: 12px;
+      line-height: 1.35;
+      text-align: center;
+      color: {{ section.settings.label_color }};
+    }
     #KsColCircles-{{ section.id }} .ks-col-circles__editor {
       margin: 12px 20px;
       padding: 12px 14px;
@@ -96,38 +130,62 @@
   </style>
 {%- endif -%}
 
-{%- unless request.design_mode -%}
-  {%- if visible_count == 0 -%}
-    <style>#shopify-section-{{ section.id }} { display: none; }</style>
-  {%- endif -%}
-{%- endunless -%}
-
-<div id="KsColCircles-{{ section.id }}" class="ks-col-circles{% if visible_count == 0 %} is-empty{% endif %}">
-  {%- if visible_count == 0 and request.design_mode -%}
-    <div class="ks-col-circles__editor">
-      {%- if section.blocks.size > 0 -%}
-        These circles are set for another collection. Open that collection to preview them, or set Show on to this collection.
-      {%- else -%}
-        Add a Collection Circle, choose its collection, then fill Image 1 to Image 8. Each image has its own picture, title, and link. This row shows only on that collection.
-      {%- endif -%}
-    </div>
-  {%- endif -%}
-  {%- if visible_count > 0 -%}
+{%- if visible_count > 0 -%}
+  <div class="ks-col-circles" id="KsColCircles-{{ section.id }}">
     <ul class="ks-col-circles__list" role="list">
       {%- for block in section.blocks -%}
         {%- liquid
           assign block_handle = ''
-          capture block_handle
-            render 'ks-circle-target', source: block.settings, fallback: section.settings
-          endcapture
-          assign block_handle = block_handle | strip
+          if block.settings.show_by == 'url' and block.settings.show_on_url != blank
+            assign block_raw = block.settings.show_on_url | default: '' | strip | split: '?' | first | split: '#' | first
+            if block_raw contains '/collections/'
+              assign block_raw = block_raw | split: '/collections/' | last
+            endif
+            assign block_handle = block_raw | remove: '/' | split: '/' | first
+          elsif block.settings.show_on_collection != blank
+            assign block_handle = block.settings.show_on_collection.handle
+          endif
+          if block_handle == blank
+            if block.settings.choose_by == 'url'
+              assign circle_raw = block.settings.collection_url | default: '' | strip | split: '?' | first | split: '#' | first
+              if circle_raw contains '/collections/'
+                assign circle_raw = circle_raw | split: '/collections/' | last
+              endif
+              assign block_handle = circle_raw | remove: '/' | split: '/' | first
+            elsif block.settings.collection != blank
+              assign block_handle = block.settings.collection.handle
+            endif
+          endif
           assign show_block = false
           if block_handle != blank and block_handle == page_handle
+            assign show_block = true
+          elsif block_handle == blank and section_handle != blank and section_handle == page_handle
             assign show_block = true
           endif
         -%}
         {%- if show_block -%}
-          {%- assign stamped = false -%}
+          {%- liquid
+            assign circle_collection = blank
+            assign picked_url = ''
+            assign picked_handle = ''
+            if block.settings.choose_by == 'url'
+              assign picked_raw = block.settings.collection_url | default: '' | strip
+              assign picked_path = picked_raw | split: '?' | first | split: '#' | first
+              if picked_path contains '/collections/'
+                assign picked_handle = picked_path | split: '/collections/' | last | remove: '/' | split: '/' | first
+                assign picked_url = '/collections/' | append: picked_handle
+              elsif picked_path != blank
+                assign picked_handle = picked_path | remove: '/' | split: '/' | first
+                assign picked_url = '/collections/' | append: picked_handle
+              endif
+              if picked_handle != blank
+                assign circle_collection = collections[picked_handle]
+              endif
+            else
+              assign circle_collection = block.settings.collection
+            endif
+            assign stamped = false
+          -%}
           {%- for i in (1..8) -%}
             {%- liquid
               assign title_key = 'title_' | append: i
@@ -137,43 +195,84 @@
               assign circle_title = block.settings[title_key] | default: '' | strip
               assign circle_image = block.settings[image_key]
               assign circle_image_url = block.settings[url_key] | default: '' | strip
+              assign circle_url = block.settings[link_key]
+              assign circle_text = ''
+              if i == 1
+                if circle_title == blank
+                  assign circle_title = block.settings.title | default: '' | strip
+                endif
+                if circle_image == blank
+                  assign circle_image = block.settings.image
+                endif
+                if circle_image_url == blank
+                  assign circle_image_url = block.settings.image_url | default: '' | strip
+                endif
+                if circle_url == blank
+                  assign circle_url = block.settings.link
+                endif
+                assign circle_text = block.settings.description_1 | default: block.settings.description | default: '' | strip
+              endif
               assign circle_image_check = circle_image_url | downcase
               unless circle_image_check contains '.webp' or circle_image_check contains '.jpg' or circle_image_check contains '.jpeg' or circle_image_check contains '.png' or circle_image_check contains '.gif' or circle_image_check contains '.avif' or circle_image_check contains 'cdn.shopify' or circle_image_check contains 'cdn/shop'
                 assign circle_image_url = ''
               endunless
-              assign circle_url = block.settings[link_key]
+              if i == 1
+                if circle_image == blank and circle_image_url == blank and circle_collection != blank
+                  if circle_collection.image != blank
+                    assign circle_image = circle_collection.image
+                  elsif circle_collection.products.first.featured_image != blank
+                    assign circle_image = circle_collection.products.first.featured_image
+                  endif
+                endif
+                if circle_title == blank and circle_collection != blank
+                  assign circle_title = circle_collection.title
+                endif
+                if circle_url == blank and picked_url != blank
+                  assign circle_url = picked_url
+                endif
+                if circle_url == blank and circle_collection != blank
+                  assign circle_url = circle_collection.url
+                endif
+              endif
+              assign has_media = false
+              if circle_image != blank or circle_image_url != blank
+                assign has_media = true
+              endif
             -%}
-            {%- if circle_image != blank or circle_image_url != blank -%}
+            {%- if has_media -%}
               <li class="ks-col-circles__item"{% unless stamped %} {{ block.shopify_attributes }}{% endunless %}>
                 {%- assign stamped = true -%}
-                {%- if circle_url != blank -%}
-                  <a class="ks-col-circles__link" href="{{ circle_url }}">
-                {%- else -%}
-                  <div class="ks-col-circles__link">
-                {%- endif -%}
-                    <span class="ks-col-circles__media">
-                      {%- if circle_image != blank -%}
-                        <img src="{{ circle_image | image_url: width: 480 }}" alt="{{ circle_image.alt | default: circle_title | escape }}" width="240" height="240" loading="lazy">
-                      {%- else -%}
-                        <img src="{{ circle_image_url | escape }}" alt="{{ circle_title | escape }}" width="240" height="240" loading="lazy">
-                      {%- endif -%}
-                    </span>
-                    {%- if circle_title != blank -%}
-                      <span class="ks-col-circles__label">{{ circle_title }}</span>
+                <a class="ks-col-circles__link" href="{{ circle_url | default: '#' }}">
+                  <span class="ks-col-circles__media">
+                    {%- if circle_image != blank -%}
+                      <img src="{{ circle_image | image_url: width: 480 }}" alt="{{ circle_image.alt | default: circle_title | escape }}" width="240" height="240" loading="lazy">
+                    {%- else -%}
+                      <img src="{{ circle_image_url | escape }}" alt="{{ circle_title | escape }}" width="240" height="240" loading="lazy">
                     {%- endif -%}
-                {%- if circle_url != blank -%}
-                  </a>
-                {%- else -%}
-                  </div>
-                {%- endif -%}
+                  </span>
+                  {%- if circle_title != blank -%}
+                    <span class="ks-col-circles__label">{{ circle_title }}</span>
+                  {%- endif -%}
+                  {%- if circle_text != blank -%}
+                    <span class="ks-col-circles__text">{{ circle_text }}</span>
+                  {%- endif -%}
+                </a>
               </li>
             {%- endif -%}
           {%- endfor -%}
         {%- endif -%}
       {%- endfor -%}
     </ul>
-  {%- endif -%}
-</div>
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="ks-col-circles__editor" id="KsColCircles-{{ section.id }}">
+    {%- if section.blocks.size > 0 -%}
+      These circles are set for another collection. Open that collection to preview them, or set Show on / Collection URL to this collection.
+    {%- else -%}
+      Add a Collection Circle. Image 1 keeps the existing collection image and URL. Image 2 to Image 8 are extra images.
+    {%- endif -%}
+  </div>
+{%- endif -%}
 
 {% schema %}
 {
@@ -189,7 +288,7 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "Add one Collection Circle per collection. Each block holds Image 1 to Image 8. Every image has its own upload, image URL, title, and destination. Images show only on the collection selected for that block."
+      "content": "Add one Collection Circle for each category. Image 1 keeps the existing collection image, title, and URL. Image 2 to Image 8 are extra images for that same circle. Matching still uses Show on or the Circle collection URL."
     },
     {
       "type": "select",
@@ -307,20 +406,20 @@
       "settings": [
         {
           "type": "paragraph",
-          "content": "Image 1 to Image 8 below belong to this collection only. Leave an image blank to skip it. A collection page can use a second Collection Circle when it needs more than 8 images."
+          "content": "Image 1 is the existing collection circle image. Fill Image 2 to Image 8 for more images on the same collection. Matching still follows Show on, or the Circle collection URL when Show on is empty."
         },
         {
           "type": "text",
           "id": "label",
           "label": "Category name",
-          "info": "Sidebar name, for example Handbags. It is not shown on the circle."
+          "info": "Sidebar name, for example Handbags."
         },
         {
           "type": "select",
           "id": "show_by",
           "label": "Show on",
-          "default": "url",
-          "info": "These images show only on this collection. Leave both empty to follow the section.",
+          "default": "collection",
+          "info": "Leave unused to follow the section. Set this when one section has circles for more than one collection.",
           "options": [
             {
               "value": "collection",
@@ -335,15 +434,45 @@
         {
           "type": "collection",
           "id": "show_on_collection",
-          "label": "Collection",
+          "label": "Show on collection",
           "visible_if": "{{ block.settings.show_by == 'collection' }}"
         },
         {
           "type": "text",
           "id": "show_on_url",
-          "label": "Collection URL",
+          "label": "Show on URL",
           "info": "Example: /collections/handbag-view-all",
           "visible_if": "{{ block.settings.show_by == 'url' }}"
+        },
+        {
+          "type": "select",
+          "id": "choose_by",
+          "label": "Circle collection",
+          "default": "url",
+          "info": "Used for collection image matching. This circle shows on that collection when Show on is empty. Image 1 also uses this URL when Destination URL is empty.",
+          "options": [
+            {
+              "value": "collection",
+              "label": "Select collection"
+            },
+            {
+              "value": "url",
+              "label": "Collection URL"
+            }
+          ]
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection",
+          "visible_if": "{{ block.settings.choose_by == 'collection' }}"
+        },
+        {
+          "type": "text",
+          "id": "collection_url",
+          "label": "Collection URL",
+          "info": "Example: /collections/handbag-view-all. This circle shows on that collection when Show on is empty.",
+          "visible_if": "{{ block.settings.choose_by == 'url' }}"
         },
         {
           "type": "header",
@@ -352,7 +481,8 @@
         {
           "type": "image_picker",
           "id": "image_1",
-          "label": "Image upload"
+          "label": "Image upload",
+          "info": "Existing collection circle image maps here as Image 1."
         },
         {
           "type": "text",
@@ -369,7 +499,12 @@
           "type": "url",
           "id": "link_1",
           "label": "Destination URL",
-          "info": "Collection, product, or page this image opens."
+          "info": "Collection, product, or page this image opens. If empty, the Circle collection URL is used."
+        },
+        {
+          "type": "text",
+          "id": "description_1",
+          "label": "Description"
         },
         {
           "type": "header",
@@ -564,7 +699,7 @@
           "type": "circle",
           "settings": {
             "label": "Handbags",
-            "show_by": "url"
+            "choose_by": "url"
           }
         }
       ]

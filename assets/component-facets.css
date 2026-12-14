@@ -184,6 +184,12 @@
 .facets .facets__disclosure {
   margin: 0;
   position: relative;
+  overflow: visible;
+}
+
+.facets .facets__disclosure.facets__disclosure--price,
+.facets .js-filter:has(.facets__display--price) {
+  overflow: visible;
 }
 
 /*
@@ -811,18 +817,35 @@ ul.facets-layout.facets-layout-list.facets-layout-list--text.facets__list label.
   }
 }
 
+/* Price pop — match Kate Spade: centered under pill, roomy spacing */
+.facets .facets__disclosure .facets__display.facets__display--price,
 .facets__display--price {
-  width: min(34rem, calc(100vw - 3rem));
-  padding: 2.4rem 2rem 2rem;
-  position: relative;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%);
+  top: calc(100% + 1.2rem) !important;
+  width: 36rem !important;
+  max-width: calc(100vw - 2.4rem);
+  padding: 3.2rem 2.8rem 2.8rem !important;
+  border: 0 !important;
+  border-radius: 1.2rem !important;
+  box-shadow: 0 0.8rem 2.8rem rgba(0, 0, 0, 0.14) !important;
+  overflow: visible !important;
+  animation: none !important;
+  position: absolute;
+  z-index: 20;
+}
+
+.facets__disclosure[open] .facets__display--price {
+  animation: none !important;
 }
 
 .facets__display-close {
   position: absolute;
-  top: 0.8rem;
-  right: 0.8rem;
-  width: 2.8rem;
-  height: 2.8rem;
+  top: 1.2rem;
+  right: 1.2rem;
+  width: 2.4rem;
+  height: 2.4rem;
   border: 0;
   background: transparent;
   padding: 0;
@@ -830,33 +853,37 @@ ul.facets-layout.facets-layout-list.facets-layout-list--text.facets__list label.
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 2;
+  z-index: 3;
+  color: #111;
 }
 
 .facets__display-close .svg-wrapper,
 .facets__display-close svg {
-  width: 1.4rem;
-  height: 1.4rem;
+  width: 1.2rem;
+  height: 1.2rem;
 }
 
 .facets__price {
   display: flex;
   flex-direction: column;
-  gap: 2.4rem;
-  padding: 0.4rem 0 0;
+  gap: 3.2rem;
+  padding: 0.8rem 0 0;
   align-items: stretch;
 }
 
 .facets__price-fields {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.2rem;
+  padding: 0 0.4rem;
 }
 
 .facets__price .field {
-  flex: 1;
+  flex: 1 1 0;
   position: relative;
   align-items: center;
+  direction: ltr;
+  min-width: 0;
 }
 
 .facets__price .field-currency {
@@ -866,15 +893,20 @@ ul.facets-layout.facets-layout-list.facets-layout-list--text.facets__list label.
   transform: translateY(-50%);
   z-index: 5;
   margin: 0;
-  font-size: 1.6rem;
+  font-size: 1.5rem;
   font-weight: 700;
   color: #111;
   pointer-events: none;
   line-height: 1;
+  white-space: nowrap;
+  max-width: 4.2rem;
+  overflow: hidden;
 }
 
 .facets__price .field__label {
-  left: 1.2rem;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  white-space: nowrap;
 }
 
 button.facets__button {
@@ -1602,52 +1634,58 @@ input.mobile-facets__checkbox {
   border: 1px solid #111 !important;
   box-shadow: none !important;
   outline: none !important;
-  min-height: 5.2rem !important;
-  height: 5.2rem !important;
-  padding: 1.6rem 1.2rem 1rem 2.8rem !important;
+  min-height: 5.6rem !important;
+  height: 5.6rem !important;
+  /* Extra left pad so ر.س / $ never overlaps the number */
+  padding: 1.8rem 1.4rem 1.2rem 5.6rem !important;
   font-size: 1.6rem !important;
   font-weight: 700 !important;
   color: #111 !important;
   letter-spacing: 0.01em;
   margin: 0 !important;
+  width: 100% !important;
+  direction: ltr !important;
+  text-align: left !important;
 }
 
 .facets__price label.field__label {
   top: 0 !important;
-  left: 1.2rem !important;
+  left: 50% !important;
   color: #575757 !important;
   z-index: 9;
   background: #fff;
-  transform: translateY(-50%) !important;
+  transform: translate(-50%, -50%) !important;
   letter-spacing: 0.02em;
-  font-size: 1.1rem !important;
+  font-size: 1.2rem !important;
   font-weight: 400;
-  padding: 0 0.4rem;
+  padding: 0 0.6rem;
   margin: 0;
   pointer-events: none;
+  white-space: nowrap;
 }
 
 .dash_line {
-  width: 1.2rem;
+  width: 1.4rem;
   height: 1px;
-  background-color: #111;
+  background-color: #9a9a9a;
   display: block !important;
   flex-shrink: 0;
 }
 
 .facets__price-slider {
   position: relative;
-  height: 3.2rem;
+  height: 3.6rem;
   display: flex;
   align-items: center;
-  margin: 0 0.4rem;
+  margin: 0 0.8rem 0.4rem;
+  padding: 0 0.4rem;
 }
 
 .facets__price-track {
   position: absolute;
-  left: 0.8rem;
-  right: 0.8rem;
-  height: 4px;
+  left: 1.2rem;
+  right: 1.2rem;
+  height: 3px;
   background: #cfcfcf;
   border-radius: 999px;
   overflow: hidden;
@@ -1672,7 +1710,7 @@ input.mobile-facets__checkbox {
   background: transparent;
   pointer-events: none;
   margin: 0;
-  height: 3.2rem;
+  height: 3.6rem;
   z-index: 2;
 }
 
@@ -1680,16 +1718,20 @@ input.mobile-facets__checkbox {
   z-index: 3;
 }
 
+.facets__price-range--max {
+  z-index: 4;
+}
+
 .facets__price-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 2.4rem;
-  height: 2.4rem;
+  width: 2.6rem;
+  height: 2.6rem;
   border-radius: 50%;
   background:
-    linear-gradient(#8a8a8a, #8a8a8a) 8px center / 1.5px 10px no-repeat,
-    linear-gradient(#8a8a8a, #8a8a8a) 11.5px center / 1.5px 10px no-repeat,
-    linear-gradient(#8a8a8a, #8a8a8a) 15px center / 1.5px 10px no-repeat,
+    linear-gradient(#8a8a8a, #8a8a8a) 9px center / 1.5px 11px no-repeat,
+    linear-gradient(#8a8a8a, #8a8a8a) 12.5px center / 1.5px 11px no-repeat,
+    linear-gradient(#8a8a8a, #8a8a8a) 16px center / 1.5px 11px no-repeat,
     #fff;
   border: 1px solid #111;
   box-shadow: none;
@@ -1698,13 +1740,13 @@ input.mobile-facets__checkbox {
 }
 
 .facets__price-range::-moz-range-thumb {
-  width: 2.4rem;
-  height: 2.4rem;
+  width: 2.6rem;
+  height: 2.6rem;
   border-radius: 50%;
   background:
-    linear-gradient(#8a8a8a, #8a8a8a) 8px center / 1.5px 10px no-repeat,
-    linear-gradient(#8a8a8a, #8a8a8a) 11.5px center / 1.5px 10px no-repeat,
-    linear-gradient(#8a8a8a, #8a8a8a) 15px center / 1.5px 10px no-repeat,
+    linear-gradient(#8a8a8a, #8a8a8a) 9px center / 1.5px 11px no-repeat,
+    linear-gradient(#8a8a8a, #8a8a8a) 12.5px center / 1.5px 11px no-repeat,
+    linear-gradient(#8a8a8a, #8a8a8a) 16px center / 1.5px 11px no-repeat,
     #fff;
   border: 1px solid #111;
   box-shadow: none;

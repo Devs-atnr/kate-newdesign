@@ -1,0 +1,579 @@
+{%- liquid
+  assign show_crumbs = section.settings.show_breadcrumbs
+  assign root_label = section.settings.breadcrumb_root | default: 'Kate Spade'
+  assign heading_text = section.settings.heading | default: collection.title
+  assign desc_source = collection.description
+  if section.settings.description_override != blank
+    assign desc_source = section.settings.description_override
+  endif
+
+  assign parent_label = section.settings.breadcrumb_parent
+  assign parent_url = blank
+  assign parent_meta = collection.metafields.custom.parent_collection.value | default: collection.metafields.custom.parent_collection
+  if parent_meta != blank
+    if parent_meta.title != blank
+      assign parent_label = parent_meta.title
+      assign parent_url = parent_meta.url
+    elsif parent_meta != blank and parent_label == blank
+      assign parent_label = parent_meta
+    endif
+  endif
+  if collection.metafields.custom.breadcrumb_parent != blank and parent_label == blank
+    assign parent_label = collection.metafields.custom.breadcrumb_parent.value | default: collection.metafields.custom.breadcrumb_parent
+  endif
+
+  assign related = blank
+  if collection.metafields.custom.related_collections != blank
+    assign related = collection.metafields.custom.related_collections.value | default: collection.metafields.custom.related_collections
+  elsif collection.metafields.custom.related_collection != blank
+    assign related = collection.metafields.custom.related_collection.value | default: collection.metafields.custom.related_collection
+  endif
+  if related == blank and section.settings.related_collections != blank
+    assign related = section.settings.related_collections
+  endif
+
+  assign has_related = false
+  if related != blank and related.size > 0
+    assign has_related = true
+  endif
+  if has_related == false and section.blocks.size > 0
+    assign has_related = true
+  endif
+
+  assign show_section = false
+  if collection != blank
+    if desc_source != blank or has_related or heading_text != blank
+      assign show_section = true
+    endif
+  endif
+-%}
+
+{%- if show_section -%}
+<section
+  id="KsCollectionSeo-{{ section.id }}"
+  class="ks-seo"
+  data-ks-seo
+  style="
+    --ks-seo-bg: {{ section.settings.bg_color | default: '#f5f5f5' }};
+    --ks-seo-text: {{ section.settings.text_color | default: '#1a1a1a' }};
+    --ks-seo-muted: {{ section.settings.muted_color | default: '#555555' }};
+    --ks-seo-pill-bg: {{ section.settings.pill_bg | default: '#ffffff' }};
+    --ks-seo-pill-border: {{ section.settings.pill_border | default: '#d0d0d0' }};
+    --ks-seo-heading-size: {{ section.settings.heading_size | default: 36 }}px;
+    --ks-seo-heading-size-m: {{ section.settings.heading_size_mobile | default: 28 }}px;
+    --ks-seo-body-size: {{ section.settings.body_size | default: 14 }}px;
+    --ks-seo-pad-y: {{ section.settings.padding_y | default: 56 }}px;
+    --ks-seo-pad-x: {{ section.settings.padding_x | default: 48 }}px;
+    --ks-seo-pad-y-m: {{ section.settings.padding_y_mobile | default: 40 }}px;
+    --ks-seo-pad-x-m: {{ section.settings.padding_x_mobile | default: 20 }}px;
+    --ks-seo-max: {{ section.settings.max_width | default: 920 }}px;
+    --ks-seo-lines: {{ section.settings.collapsed_lines | default: 3 }};
+  "
+  {{ section.shopify_attributes }}
+>
+  <div class="ks-seo__inner">
+    {%- if show_crumbs -%}
+      <nav class="ks-seo__crumbs" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url }}">{{ root_label }}</a>
+        {%- if parent_label != blank -%}
+          <span class="ks-seo__sep" aria-hidden="true">/</span>
+          {%- if parent_url != blank -%}
+            <a href="{{ parent_url }}">{{ parent_label }}</a>
+          {%- else -%}
+            <span>{{ parent_label }}</span>
+          {%- endif -%}
+        {%- endif -%}
+        <span class="ks-seo__sep" aria-hidden="true">/</span>
+        <span class="ks-seo__current">{{ collection.title }}</span>
+      </nav>
+    {%- endif -%}
+
+    {%- if heading_text != blank -%}
+      <h2 class="ks-seo__heading">{{ heading_text }}</h2>
+    {%- endif -%}
+
+    {%- if desc_source != blank -%}
+      <div class="ks-seo__desc-wrap" data-ks-seo-desc>
+        <div class="ks-seo__desc rte" data-ks-seo-desc-body>
+          {{ desc_source }}
+        </div>
+        <button type="button" class="ks-seo__more" data-ks-seo-more hidden>
+          <span data-ks-seo-more-label>{{ section.settings.show_more_label | default: 'SHOW MORE' }}</span>
+          <svg class="ks-seo__chev" viewBox="0 0 12 8" width="10" height="7" aria-hidden="true" focusable="false">
+            <path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+      </div>
+    {%- endif -%}
+
+    {%- if has_related -%}
+      <div class="ks-seo__tags" data-ks-seo-tags>
+        <div class="ks-seo__tags-track" tabindex="0">
+          {%- if related != blank and related.size > 0 -%}
+            {%- for rel in related -%}
+              {%- if rel != blank and rel.url != blank -%}
+                <a class="ks-seo__pill" href="{{ rel.url }}">{{ rel.title }}</a>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- elsif section.blocks.size > 0 -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'tag' -%}
+                {%- assign tag_col = block.settings.collection -%}
+                {%- assign tag_label = block.settings.label | default: tag_col.title -%}
+                {%- assign tag_url = block.settings.link | default: tag_col.url -%}
+                {%- if tag_label != blank and tag_url != blank -%}
+                  <a class="ks-seo__pill" href="{{ tag_url }}" {{ block.shopify_attributes }}>{{ tag_label }}</a>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .ks-seo {
+    background: var(--ks-seo-bg);
+    color: var(--ks-seo-text);
+    padding: var(--ks-seo-pad-y) var(--ks-seo-pad-x);
+  }
+
+  #shopify-section-{{ section.id }} .ks-seo__inner {
+    max-width: var(--ks-seo-max);
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  #shopify-section-{{ section.id }} .ks-seo__crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0 0 1.25rem;
+    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--ks-seo-muted);
+  }
+
+  #shopify-section-{{ section.id }} .ks-seo__crumbs a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #shopify-section-{{ section.id }} .ks-seo__crumbs a:hover {
+    text-decoration: underline;
+  }
+
+  #shopify-section-{{ section.id }} .ks-seo__sep {
+    color: inherit;
+  }
+
+  #shopify-section-{{ section.id }} .ks-seo__current {
+    color: var(--ks-seo-text);
+    font-weight: 600;
+  }
+
+  #shopify-section-{{ section.id }} .ks-seo__heading {
+    margin: 0 0 1rem;
+    color: var(--ks-seo-text) !important;
+    font-family: GaramondMTPro, GaramondMTProRegular, Baskerville, "Times New Roman", serif !important;
+    font-size: var(--ks-seo-heading-size) !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+  }
+
+  #shopify-section-{{ section.id }} .ks-seo__desc-wrap {
+    margin: 0 auto 2rem;
+    max-width: 52rem;
+  }
+
+  #shopify-section-{{ section.id }} .ks-seo__desc {
+    margin: 0;
+    color: var(--ks-seo-text);
+    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-size: var(--ks-seo-body-size);
+    line-height: 1.55;
+    overflow: hidden;
+  }
+
+  #shopify-section-{{ section.id }} .ks-seo__desc.ks-seo__desc--collapsed {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--ks-seo-lines);
+    line-clamp: var(--ks-seo-lines);
+  }
+
+  #shopify-section-{{ section.id }} .ks-seo__desc > *:first-child {
+    margin-top: 0;
+  }
+
+  #shopify-section-{{ section.id }} .ks-seo__desc > *:last-child {
+    margin-bottom: 0;
+  }
+
+  #shopify-section-{{ section.id }} .ks-seo__desc p {
+    margin: 0 0 0.75em;
+  }
+
+  #shopify-section-{{ section.id }} .ks-seo__more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    margin-top: 0.85rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ks-seo-text);
+    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  #shopify-section-{{ section.id }} .ks-seo__more:hover {
+    text-decoration: underline;
+  }
+
+  #shopify-section-{{ section.id }} .ks-seo__chev {
+    display: block;
+    transition: transform 0.2s ease;
+  }
+
+  #shopify-section-{{ section.id }} .ks-seo__more[aria-expanded="true"] .ks-seo__chev {
+    transform: rotate(180deg);
+  }
+
+  #shopify-section-{{ section.id }} .ks-seo__tags {
+    margin-top: 0.5rem;
+  }
+
+  #shopify-section-{{ section.id }} .ks-seo__tags-track {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 4px 2px 8px;
+    scroll-snap-type: x proximity;
+  }
+
+  #shopify-section-{{ section.id }} .ks-seo__tags-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} .ks-seo__pill {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0.55rem 1.15rem;
+    border: 1px solid var(--ks-seo-pill-border);
+    border-radius: 999px;
+    background: var(--ks-seo-pill-bg);
+    color: var(--ks-seo-text);
+    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    scroll-snap-align: start;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  #shopify-section-{{ section.id }} .ks-seo__pill:hover {
+    border-color: #999;
+  }
+
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} .ks-seo__tags-track {
+      justify-content: center;
+      flex-wrap: wrap;
+      overflow: visible;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .ks-seo {
+      padding: var(--ks-seo-pad-y-m) var(--ks-seo-pad-x-m);
+    }
+
+    #shopify-section-{{ section.id }} .ks-seo__heading {
+      font-size: var(--ks-seo-heading-size-m) !important;
+    }
+  }
+{%- endstyle -%}
+
+<script>
+  (function () {
+    var root = document.getElementById('KsCollectionSeo-{{ section.id }}');
+    if (!root) return;
+
+    var wrap = root.querySelector('[data-ks-seo-desc]');
+    if (wrap) {
+      var body = wrap.querySelector('[data-ks-seo-desc-body]');
+      var btn = wrap.querySelector('[data-ks-seo-more]');
+      var label = wrap.querySelector('[data-ks-seo-more-label]');
+      if (body && btn) {
+        var moreText = {{ section.settings.show_more_label | default: 'SHOW MORE' | json }};
+        var lessText = {{ section.settings.show_less_label | default: 'SHOW LESS' | json }};
+        var needsToggle = body.scrollHeight > body.clientHeight + 4;
+
+        body.classList.add('ks-seo__desc--collapsed');
+        // Re-check after clamp applied
+        requestAnimationFrame(function () {
+          needsToggle = body.scrollHeight > body.clientHeight + 2;
+          if (needsToggle) {
+            btn.hidden = false;
+            btn.setAttribute('aria-expanded', 'false');
+          } else {
+            body.classList.remove('ks-seo__desc--collapsed');
+            btn.hidden = true;
+          }
+        });
+
+        btn.addEventListener('click', function () {
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          if (expanded) {
+            body.classList.add('ks-seo__desc--collapsed');
+            btn.setAttribute('aria-expanded', 'false');
+            if (label) label.textContent = moreText;
+          } else {
+            body.classList.remove('ks-seo__desc--collapsed');
+            btn.setAttribute('aria-expanded', 'true');
+            if (label) label.textContent = lessText;
+          }
+        });
+      }
+    }
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "KS Collection SEO",
+  "tag": "section",
+  "class": "section-ks-collection-seo",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "Show breadcrumbs",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_root",
+      "label": "Breadcrumb root",
+      "default": "Kate Spade"
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_parent",
+      "label": "Breadcrumb parent",
+      "info": "Optional middle crumb. Or set collection metafield custom.parent_collection / custom.breadcrumb_parent."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading override",
+      "info": "Defaults to collection title."
+    },
+    {
+      "type": "richtext",
+      "id": "description_override",
+      "label": "Description override",
+      "info": "Defaults to collection description."
+    },
+    {
+      "type": "text",
+      "id": "show_more_label",
+      "label": "Show more label",
+      "default": "SHOW MORE"
+    },
+    {
+      "type": "text",
+      "id": "show_less_label",
+      "label": "Show less label",
+      "default": "SHOW LESS"
+    },
+    {
+      "type": "range",
+      "id": "collapsed_lines",
+      "label": "Collapsed description lines",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "collection_list",
+      "id": "related_collections",
+      "label": "Related collections",
+      "info": "Used when collection metafield custom.related_collections is empty. Pills link to each collection."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Breadcrumb muted",
+      "default": "#555555"
+    },
+    {
+      "type": "color",
+      "id": "pill_bg",
+      "label": "Pill background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "pill_border",
+      "label": "Pill border",
+      "default": "#d0d0d0"
+    },
+    {
+      "type": "header",
+      "content": "Size & spacing"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 24,
+      "max": 56,
+      "step": 1,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size mobile",
+      "min": 20,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Body size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Content max width",
+      "min": 640,
+      "max": 1200,
+      "step": 20,
+      "unit": "px",
+      "default": 920
+    },
+    {
+      "type": "range",
+      "id": "padding_y",
+      "label": "Padding top/bottom",
+      "min": 24,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_x",
+      "label": "Padding left/right",
+      "min": 12,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_y_mobile",
+      "label": "Padding Y mobile",
+      "min": 20,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_x_mobile",
+      "label": "Padding X mobile",
+      "min": 12,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tag",
+      "name": "Related tag",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label override"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link override"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KS Collection SEO",
+      "category": "Collection"
+    }
+  ],
+  "enabled_on": {
+    "templates": ["collection"]
+  }
+}
+{% endschema %}

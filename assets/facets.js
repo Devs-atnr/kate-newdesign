@@ -176,6 +176,7 @@ class FacetFiltersForm extends HTMLElement {
 
     FacetFiltersForm.renderActiveFacets(parsedHTML);
     FacetFiltersForm.renderAdditionalElements(parsedHTML);
+    FacetFiltersForm.normalizeFacetLayouts();
 
     if (countsToRender && event && event.target && event.target.closest) {
       const closestFilter = event.target.closest('.js-filter');
@@ -1114,3 +1115,43 @@ class FacetRemove extends HTMLElement {
 }
 
 customElements.define('facet-remove', FacetRemove);
+
+FacetFiltersForm.normalizeFacetLayouts = function normalizeFacetLayouts() {
+  document.querySelectorAll('.facets__disclosure.js-filter').forEach((details) => {
+    const summaryText = (details.querySelector('.facets__summary')?.textContent || '').toLowerCase();
+    const display = details.querySelector('.facets__display');
+    const list = details.querySelector('.facets__list, .facets-layout');
+    if (!display || !list) return;
+
+    const isSize = summaryText.includes('size');
+    const isColor =
+      summaryText.includes('color') ||
+      summaryText.includes('colour') ||
+      list.classList.contains('facets-layout-list--swatch');
+    const isPrice = summaryText.includes('price') || details.querySelector('price-range');
+
+    display.classList.remove('facets__display--list', 'facets__display--color', 'facets__display--size', 'facets__display--price');
+    list.classList.remove('facets-layout--list', 'facets-layout--color', 'facets-layout--size');
+
+    if (isPrice) {
+      display.classList.add('facets__display--price');
+    } else if (isSize) {
+      display.classList.add('facets__display--size');
+      list.classList.add('facets-layout--size');
+    } else if (isColor) {
+      display.classList.add('facets__display--color');
+      list.classList.add('facets-layout--color');
+    } else {
+      display.classList.add('facets__display--list');
+      list.classList.add('facets-layout--list');
+    }
+  });
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  FacetFiltersForm.normalizeFacetLayouts();
+});
+
+if (document.readyState !== 'loading') {
+  FacetFiltersForm.normalizeFacetLayouts();
+}

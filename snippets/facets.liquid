@@ -116,15 +116,14 @@
                 assign total_active_values = total_active_values | plus: filter.active_values.size
                 assign presentation = filter.presentation | default: default_presentation
                 assign filter_label_down = filter.label | downcase
+                assign filter_param_down = filter.param_name | downcase
+                assign filter_key = filter_label_down | append: ' ' | append: filter_param_down
                 assign facet_layout_mod = ''
                 assign facet_display_mod = ' facets__display--list'
-                if filter_label_down contains 'size'
+                if filter_key contains 'size'
                   assign facet_layout_mod = ' facets-layout--size'
                   assign facet_display_mod = ' facets__display--size'
-                elsif filter_label_down contains 'color' or filter_label_down contains 'colour'
-                  assign facet_layout_mod = ' facets-layout--color'
-                  assign facet_display_mod = ' facets__display--color'
-                elsif presentation == 'swatch'
+                elsif filter_key contains 'color' or filter_key contains 'colour' or filter_key contains 'swatch' or presentation == 'swatch'
                   assign facet_layout_mod = ' facets-layout--color'
                   assign facet_display_mod = ' facets__display--color'
                 else

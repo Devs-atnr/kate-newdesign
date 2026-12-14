@@ -276,16 +276,20 @@
   padding: 2.8rem 1.6rem 1.6rem;
 }
 
-.facets__display--list {
-  width: 25.2rem; /* 220px chip + padding */
+.facets__display--list,
+.facets__display:has(.facets-layout--list):not(:has(.facets-layout--color)):not(:has(.facets-layout--size)):not(:has(.facets-layout-list--swatch)) {
+  width: 25.2rem;
 }
 
-.facets__display--color {
-  width: 34rem;
+.facets__display--color,
+.facets__display:has(.facets-layout--color),
+.facets__display:has(.facets-layout-list--swatch) {
+  width: 36rem;
 }
 
-.facets__display--size {
-  width: 48.4rem; /* 4 x 105.2px chips + gaps + padding */
+.facets__display--size,
+.facets__display:has(.facets-layout--size) {
+  width: min(56rem, calc(100vw - 2.4rem));
 }
 
 .facets__display--price {
@@ -296,8 +300,11 @@
   .facets__display--list,
   .facets__display--color,
   .facets__display--size,
-  .facets__display--price {
-    width: min(100vw - 3rem, 34rem);
+  .facets__display--price,
+  .facets__display:has(.facets-layout--color),
+  .facets__display:has(.facets-layout-list--swatch),
+  .facets__display:has(.facets-layout--size) {
+    width: min(100vw - 2.4rem, 36rem);
   }
 }
 
@@ -306,6 +313,36 @@
 .facets__display .facets-layout {
   box-sizing: border-box;
   max-width: 100%;
+}
+
+/* Force Kate Spade layouts even if a modifier class is missing */
+.facets__display--color .facets__list,
+.facets__display--color .facets-layout,
+.facets__display:has(.facets-layout-list--swatch) .facets__list,
+.facets-layout-list--swatch,
+.facets-layout--color {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 0.8rem !important;
+  width: 100% !important;
+}
+
+.facets__display--size .facets__list,
+.facets__display--size .facets-layout,
+.facets-layout--size {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 0.8rem !important;
+  width: 100% !important;
+}
+
+.facets__display--list .facets__list,
+.facets__display--list .facets-layout,
+.facets-layout--list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.8rem !important;
+  width: 100% !important;
 }
 
 .facets__display-close {
@@ -362,24 +399,9 @@
 .facets-layout-list--swatch,
 .facets-layout--color {
   --swatch-input--size: 2.2rem;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.8rem;
-  width: 100%;
 }
 
-.facets-layout--size {
-  display: grid;
-  grid-template-columns: repeat(4, 10.52rem);
-  justify-content: start;
-  gap: 0.8rem;
-  width: 100%;
-}
-
-.facets-layout--list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
+.facets-layout--size .facets__label {
   width: 100%;
 }
 
@@ -615,25 +637,30 @@
   white-space: nowrap;
 }
 
+.facets__display--size .facets__label,
 .facets-layout--size .facets__label {
   display: flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 10.52rem;
+  width: 100%;
   min-height: 4.8rem;
   border: 1px solid #d6d6d6;
   border-radius: 999px;
-  padding: 1.2rem 2.4rem;
+  padding: 1.2rem 1.6rem;
   background: #fff;
   text-align: center;
+  font-size: 1.4rem;
+  color: #000;
 }
 
+.facets__display--size .facets__label.active,
+.facets__display--size .facets__label:has(:checked),
 .facets-layout--size .facets__label.active,
 .facets-layout--size .facets__label:has(:checked) {
   border-color: #111;
   border-width: 2px;
-  padding: calc(1.2rem - 1px) calc(2.4rem - 1px);
+  padding: calc(1.2rem - 1px) calc(1.6rem - 1px);
 }
 
 .facets-layout--size .facet-checkbox > svg,
@@ -1300,7 +1327,7 @@ input.mobile-facets__checkbox {
   justify-content: center;
   box-sizing: border-box;
   min-height: 4rem;
-  padding: 0.2rem;
+  padding: 0.8rem 1.4rem;
   border: 1px solid #d6d6d6;
   border-radius: 999px;
   background: #fff;
@@ -1308,18 +1335,16 @@ input.mobile-facets__checkbox {
   font-size: 1.4rem;
   line-height: 1;
   white-space: nowrap;
-  transition: border-color 0.15s ease;
+  transition: border-color 0.15s ease, border-width 0.15s ease, padding 0.15s ease;
 }
 
 .nicher_dev .facets__summary-label {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  box-sizing: border-box;
-  min-height: 3.4rem;
-  padding: 0.6rem 1.4rem;
-  border: 1px solid #d6d6d6;
-  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  min-height: 0;
 }
 
 .nicher_dev .facets__summary-label .icon-caret,
@@ -1333,12 +1358,8 @@ input.mobile-facets__checkbox {
 .facets__summary.is-active .nicher_dev,
 .facets__summary:hover .nicher_dev {
   border-color: #111;
-}
-
-.facets__disclosure[open] .nicher_dev .facets__summary-label,
-.facets__summary.is-active .nicher_dev .facets__summary-label,
-.facets__summary:hover .nicher_dev .facets__summary-label {
-  border-color: #111;
+  border-width: 2px;
+  padding: calc(0.8rem - 1px) calc(1.4rem - 1px);
 }
 
 .facets__disclosure[open] .nicher_dev .icon-caret {

@@ -160,6 +160,43 @@
         "read_less_label": "Read less",
         "faqs_heading": "Frequently Asked Questions"
       }
+    },
+    "ks_styles_liked_NnGKwp": {
+      "type": "ks-styles-liked",
+      "disabled": true,
+      "name": "KS Styles you liked",
+      "settings": {
+        "show_arrows": true,
+        "heading": "Styles you liked and more.",
+        "products": [],
+        "collection": "fp_tech",
+        "products_to_show": 8,
+        "button_label": "Add to Bag",
+        "columns_desktop": 4,
+        "columns_mobile": 2,
+        "bg_color": "#f7f7f7",
+        "image_bg": "#eeeeee",
+        "heading_color": "#1a1a1a",
+        "title_color": "#111111",
+        "price_color": "#111111",
+        "sale_color": "#c21b32",
+        "compare_color": "#888888",
+        "button_color": "#1a1a1a",
+        "button_bg": "#ffffff",
+        "button_border": "#d8d8d8",
+        "heading_size": 36,
+        "heading_size_mobile": 26,
+        "title_size": 13,
+        "price_size": 13,
+        "button_size": 13,
+        "max_width": 1200,
+        "gap": 16,
+        "gap_mobile": 10,
+        "padding_y": 48,
+        "padding_x": 48,
+        "padding_y_mobile": 28,
+        "padding_x_mobile": 16
+      }
     }
   },
   "order": [
@@ -167,6 +204,7 @@
     "ks_collection_circles",
     "banner",
     "product-grid",
-    "collection_description_faqs_3mcD8r"
+    "collection_description_faqs_3mcD8r",
+    "ks_styles_liked_NnGKwp"
   ]
 }

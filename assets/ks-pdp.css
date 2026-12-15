@@ -15,16 +15,18 @@ product-info.ks-pdp {
   --ks-pdp-ease: 250ms ease;
 }
 
-@media screen and (min-width: 750px) {
-  product-info.ks-pdp,
-  product-info.ks-pdp .page-width {
-    max-width: 100% !important;
-    width: 100% !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-  }
+product-info.ks-pdp {
+  overflow-x: clip;
+}
+
+product-info.ks-pdp .page-width,
+product-info.ks-pdp .page-width.no-page-width {
+  width: 100vw !important;
+  max-width: none !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: 0 !important;
+  padding: 12px 15px 32px !important;
+  box-sizing: border-box !important;
 }
 
 .ks-pdp .product.grid {
@@ -33,8 +35,8 @@ product-info.ks-pdp {
   box-sizing: border-box;
   max-width: none !important;
   width: 100% !important;
-  margin: 0;
-  padding: 12px 15px 32px;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 @media screen and (min-width: 990px) {
@@ -55,7 +57,7 @@ product-info.ks-pdp {
   }
 
   .ks-pdp .product--large:not(.product--no-media) .product__info-wrapper {
-    padding: 6px 4px 32px 4px;
+    padding: 24px 0 0 !important;
   }
 }
 
@@ -81,8 +83,8 @@ product-info.ks-pdp {
   width: 100%;
   height: auto;
   aspect-ratio: 2.2 / 1;
-  max-height: 626px;
-  min-height: 420px;
+  max-height: none;
+  min-height: 0;
   background: #efefef !important;
   border: 1px solid #d8d8d8 !important;
   border-radius: 16px;
@@ -201,13 +203,17 @@ product-info.ks-pdp {
   right: 0 !important;
   bottom: 0 !important;
   display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-  max-height: none !important;
+  width: 48% !important;
+  height: 72% !important;
+  max-width: 550px !important;
+  max-height: 360px !important;
+  left: 50% !important;
+  top: 58% !important;
+  right: auto !important;
+  bottom: auto !important;
   object-fit: contain !important;
-  object-position: center 62% !important;
-  transform: none !important;
+  object-position: center center !important;
+  transform: translate(-50%, -50%) !important;
   mix-blend-mode: normal;
   background: transparent !important;
   border: 0 !important;
@@ -284,13 +290,13 @@ product-info.ks-pdp {
 
 .ks-pdp .ks-pdp-gallery-nav .slider-button .svg-wrapper {
   display: flex;
-  width: 16px;
-  height: 16px;
+  width: 36px;
+  height: 36px;
 }
 
 .ks-pdp .ks-pdp-gallery-nav .slider-button svg {
-  width: 30px;
-  height: 30px;
+  width: 36px !important;
+  height: 36px !important;
 }
 
 .ks-pdp .ks-pdp-gallery-nav .slider-button--prev .svg-wrapper,
@@ -572,7 +578,7 @@ product-info.ks-pdp {
   overflow-x: auto;
   scroll-behavior: smooth;
   scrollbar-width: none;
-  padding: 2px 28px 6px;
+  padding: 2px 22px 6px 0;
 }
 
 .ks-pdp .ks-size-track::-webkit-scrollbar {
@@ -708,6 +714,10 @@ product-info.ks-pdp {
 .ks-pdp .product-form,
 .ks-pdp .buy_Block .product-form {
   margin: 18px 0 0;
+}
+
+.ks-pdp .ks-size-guide {
+  margin: 8px 0 0 !important;
 }
 
 .ks-pdp .creator_Form,
@@ -1220,15 +1230,25 @@ product-info.ks-pdp {
   display: none !important;
 }
 
+.ks-pdp button.ks-pdp-save {
+  overflow: visible !important;
+  white-space: nowrap !important;
+}
+
 .ks-pdp button.ks-pdp-save span {
   display: inline !important;
   visibility: visible !important;
   opacity: 1 !important;
+  position: static !important;
   width: auto !important;
   height: auto !important;
+  margin: 0 !important;
   font-size: 14px !important;
+  font-weight: 400 !important;
   line-height: 1 !important;
   color: #111 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
 }
 
 .ks-pdp .creator_Form .product-form__quantity {
@@ -1375,6 +1395,23 @@ product-info.ks-pdp {
   background: transparent !important;
   border: 0 !important;
   padding: 0 0 10px !important;
+}
+
+.ks-pdp .swatch_P_box,
+.ks-pdp .swatch_P_box label,
+.ks-pdp .swatch_over {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+}
+
+.ks-pdp .swatch_P_box label::before,
+.ks-pdp .swatch_P_box label::after {
+  content: none !important;
+  display: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 
 .ks-pdp .swatch_P_box label.shoeas.color-swatch,

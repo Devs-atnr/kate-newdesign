@@ -120,6 +120,7 @@
         </fieldset>
 
       {%- elsif picker_type == 'button' -%}
+        {%- unless useColor and is_size_option == false -%}
         <fieldset class="js product-form__input product-form__input--pill add-new seconer{% if useColor and is_size_option == false %} ks-color-buttons{% endif %}">
           <legend class="form__label ks-color-buttons__label{% if footwear_chart != blank and is_size_option %} coach-size-chart-label{% endif %}">
             <span>{{ translated_option_name }}</span>
@@ -136,6 +137,7 @@
             id_suffix: '-alt'
           %}
         </fieldset>
+        {%- endunless -%}
 
         <fieldset
           class="js product-form__input product-form__input--pill noiner thirer{% if is_size_option %} ks-size-fieldset{% endif %}"

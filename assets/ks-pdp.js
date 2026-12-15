@@ -337,7 +337,35 @@
       consider(px, py - 1);
     }
     ctx.putImageData(image, 0, 0);
-    return canvas.toDataURL("image/png");
+    var minX = w;
+    var minY = h;
+    var maxX = 0;
+    var maxY = 0;
+    var found = false;
+    for (y = 0; y < h; y++) {
+      for (x = 0; x < w; x++) {
+        if (d[(y * w + x) * 4 + 3] > 24) {
+          found = true;
+          if (x < minX) minX = x;
+          if (y < minY) minY = y;
+          if (x > maxX) maxX = x;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+    if (!found) return canvas.toDataURL("image/png");
+    var pad = Math.round(Math.max(w, h) * 0.06);
+    minX = Math.max(0, minX - pad);
+    minY = Math.max(0, minY - pad);
+    maxX = Math.min(w - 1, maxX + pad);
+    maxY = Math.min(h - 1, maxY + pad);
+    var cw = maxX - minX + 1;
+    var ch = maxY - minY + 1;
+    var cropped = document.createElement("canvas");
+    cropped.width = cw;
+    cropped.height = ch;
+    cropped.getContext("2d").drawImage(canvas, minX, minY, cw, ch, 0, 0, cw, ch);
+    return cropped.toDataURL("image/png");
   }
 
   function cutoutMedia(root) {

@@ -449,10 +449,16 @@ product-info.ks-pdp .breadcrumb {
 
 .ks-pdp .ks-pdp-save svg {
   display: block;
-  width: 16px;
-  height: 16px;
-  flex: 0 0 16px;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  overflow: visible;
   shape-rendering: geometricPrecision;
+}
+
+.ks-pdp .ks-pdp-save .heart-outline path {
+  fill: none !important;
+  stroke: #111 !important;
 }
 
 .ks-pdp .ks-pdp-save.is-saved,

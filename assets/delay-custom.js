@@ -295,7 +295,12 @@ function isArabicLocale() {
 }
 
 function getWishlistPageUrl() {
-  return "#wishlist";
+  var path = location.pathname || "";
+  if (isArabicLocale() || /^\/ar(\/|$)/.test(path)) return "/ar/pages/wishlist";
+  if (/^\/en(\/|$)/.test(path) || (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0) {
+    return "/en/pages/wishlist";
+  }
+  return "/pages/wishlist";
 }
 
 function openWishlistDrawer() {
@@ -599,12 +604,15 @@ function bindWishlistDrawer() {
     var openBtn = event.target.closest("[data-wishlist-open], .button-floating, a.wishlist-link");
     if (openBtn) {
       var href = openBtn.getAttribute("href") || "";
+      // Prefer the real wishlist page when the link points there.
+      if (/\/pages\/wishlist\/?$/.test(href) || /\/en\/pages\/wishlist\/?$/.test(href) || /\/ar\/pages\/wishlist\/?$/.test(href)) {
+        return;
+      }
       if (
         openBtn.hasAttribute("data-wishlist-open") ||
         openBtn.classList.contains("button-floating") ||
         openBtn.classList.contains("wishlist-link") ||
-        href === "#wishlist" ||
-        /\/pages\/wishlist\/?$/.test(href)
+        href === "#wishlist"
       ) {
         event.preventDefault();
         openWishlistDrawer();

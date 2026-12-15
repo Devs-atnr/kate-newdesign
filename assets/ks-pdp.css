@@ -24,6 +24,16 @@ product-info.ks-pdp {
   right: auto !important;
 }
 
+/* Let the transparent header sit over the PDP gallery */
+@media screen and (min-width: 990px) {
+  #MainContent > .shopify-section:has(> product-info.ks-pdp) {
+    margin-top: calc(-1 * var(--header-height, 120px));
+  }
+  #MainContent > .shopify-section:has(> product-info.ks-pdp) product-info.ks-pdp {
+    padding-top: calc(var(--header-height, 120px) + 12px) !important;
+  }
+}
+
 .ks-pdp {
   --ks-pdp-bg: #efefef;
   --ks-pdp-gallery: #f7f7f7;
@@ -471,6 +481,12 @@ product-info.ks-pdp .breadcrumb {
 .ks-pdp .ks-pdp-save .heart-filled path {
   fill: #d50032 !important;
   stroke: #d50032 !important;
+}
+
+.ks-pdp .ks-pdp-save:not(.is-saved) .heart-outline path,
+.ks-pdp .ks-pdp-save[aria-pressed="false"] .heart-outline path {
+  fill: none !important;
+  stroke: #111 !important;
 }
 
 .ks-pdp .ks-pdp-save.is-saved span,

@@ -90,6 +90,9 @@
         "custom_liquid_DUmPDe",
         "share"
       ],
+      "custom_css": [
+        "@media screen and (min-width: 750px) {#GalleryViewer-template--32750088519966__main {width: 99% !important; }}"
+      ],
       "settings": {
         "enable_sticky_info": true,
         "color_scheme": "",

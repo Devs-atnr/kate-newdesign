@@ -31,10 +31,16 @@
     assign materials_image_mf = product_ref.metafields[ns][materials_image_key]
 
     if style_mf != blank
-      assign style_number = style_mf.value | default: style_mf
+      assign style_number = style_mf.value | default: style_mf | strip_html | strip
     endif
-    if style_number == blank and product_ref.selected_or_first_available_variant.sku != blank
-      assign style_number = product_ref.selected_or_first_available_variant.sku
+    if style_number == blank
+      assign sku_candidate = product_ref.selected_or_first_available_variant.sku | strip
+      if sku_candidate != blank
+        assign sku_digits = sku_candidate | replace: '0', '' | replace: '1', '' | replace: '2', '' | replace: '3', '' | replace: '4', '' | replace: '5', '' | replace: '6', '' | replace: '7', '' | replace: '8', '' | replace: '9', ''
+        if sku_digits != blank or sku_candidate.size < 12
+          assign style_number = sku_candidate
+        endif
+      endif
     endif
 
     if measurements_mf != blank
@@ -51,9 +57,6 @@
     endif
     if notes_mf != blank
       assign editors_notes = notes_mf.value | default: notes_mf
-    endif
-    if editors_notes == blank and section.settings.show_editors_notes and product_ref.description != blank
-      assign editors_notes = product_ref.description
     endif
 
     if materials_image_mf != blank
@@ -131,10 +134,11 @@
                   <div class="ks-details__value">
                     {%- if row_mf != blank and row_mf.type contains 'list.' -%}
                       {%- for item in row_value -%}
-                        <div>{{ item }}</div>
+                        <div>{{ item | strip_html | strip | escape }}</div>
                       {%- endfor -%}
                     {%- else -%}
-                      {{ row_value | newline_to_br }}
+                      {%- assign flat_value = row_value | strip_html | strip -%}
+                      {{ flat_value | escape | newline_to_br }}
                     {%- endif -%}
                   </div>
                 </div>
@@ -149,10 +153,10 @@
                 <div class="ks-details__value">
                   {%- if measurements_mf.type contains 'list.' -%}
                     {%- for item in measurements_raw -%}
-                      <div>{{ item }}</div>
+                      <div>{{ item | strip_html | strip | escape }}</div>
                     {%- endfor -%}
                   {%- else -%}
-                    {{ measurements_raw | newline_to_br }}
+                    {{ measurements_raw | strip_html | strip | escape | newline_to_br }}
                   {%- endif -%}
                 </div>
               </div>
@@ -164,10 +168,10 @@
                 <div class="ks-details__value">
                   {%- if materials_mf.type contains 'list.' -%}
                     {%- for item in materials_raw -%}
-                      <div>{{ item }}</div>
+                      <div>{{ item | strip_html | strip | escape }}</div>
                     {%- endfor -%}
                   {%- else -%}
-                    {{ materials_raw | newline_to_br }}
+                    {{ materials_raw | strip_html | strip | escape | newline_to_br }}
                   {%- endif -%}
                 </div>
               </div>
@@ -183,10 +187,11 @@
                   {%- if features_raw != blank -%}
                     {%- if features_mf.type contains 'list.' -%}
                       {%- for item in features_raw -%}
-                        <li>{{ item }}</li>
+                        <li>{{ item | strip_html | strip | escape }}</li>
                       {%- endfor -%}
                     {%- else -%}
-                      {%- assign feature_lines = features_raw | newline_to_br | split: '<br />' -%}
+                      {%- assign feature_flat = features_raw | strip_html -%}
+                      {%- assign feature_lines = feature_flat | newline_to_br | split: '<br />' -%}
                       {%- for line in feature_lines -%}
                         {%- assign clean = line | strip_html | strip -%}
                         {%- if clean != blank -%}
@@ -197,7 +202,7 @@
                   {%- else -%}
                     {%- for block in feature_blocks -%}
                       {%- if block.settings.text != blank -%}
-                        <li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>
+                        <li {{ block.shopify_attributes }}>{{ block.settings.text | strip_html | strip | escape }}</li>
                       {%- endif -%}
                     {%- endfor -%}
                   {%- endif -%}
@@ -232,10 +237,10 @@
                   <div class="ks-details__value">
                     {%- if row_mf != blank and row_mf.type contains 'list.' -%}
                       {%- for item in row_value -%}
-                        <div>{{ item }}</div>
+                        <div>{{ item | strip_html | strip | escape }}</div>
                       {%- endfor -%}
                     {%- else -%}
-                      {{ row_value | newline_to_br }}
+                      {{ row_value | strip_html | strip | escape | newline_to_br }}
                     {%- endif -%}
                   </div>
                 </div>
@@ -249,10 +254,10 @@
               <div class="ks-details__value">
                 {%- if additional_mf.type contains 'list.' -%}
                   {%- for item in additional_raw -%}
-                    <div>{{ item }}</div>
+                    <div>{{ item | strip_html | strip | escape }}</div>
                   {%- endfor -%}
                 {%- else -%}
-                  {{ additional_raw | newline_to_br }}
+                  {{ additional_raw | strip_html | strip | escape | newline_to_br }}
                 {%- endif -%}
               </div>
             </div>
@@ -261,7 +266,7 @@
           {%- if editors_notes != blank and section.settings.show_editors_notes -%}
             <div class="ks-details__notes">
               <div class="ks-details__notes-title">{{ section.settings.notes_label | default: "Editor's Notes" | escape }}</div>
-              <div class="ks-details__notes-body rte">{{ editors_notes }}</div>
+              <div class="ks-details__notes-body">{{ editors_notes | strip_html | strip | escape | newline_to_br }}</div>
             </div>
           {%- endif -%}
         </div>
@@ -473,59 +478,95 @@
     min-height: 0;
     overflow-y: auto;
     overflow-x: hidden;
-    padding-right: 16px;
+    padding-right: 18px;
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
     scrollbar-width: thin;
-    scrollbar-color: #6b6b6b transparent;
+    scrollbar-color: #717171 #f0f0f0;
   }
 
   .ks-details__scroll::-webkit-scrollbar {
-    width: 2px;
+    width: 2px !important;
+    height: 2px !important;
   }
 
   .ks-details__scroll::-webkit-scrollbar-track {
-    background: transparent;
-    border-radius: 0;
+    background: #f0f0f0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
   }
 
   .ks-details__scroll::-webkit-scrollbar-thumb {
-    background: #6b6b6b;
-    border-radius: 0;
-    border: 0;
-    min-height: 48px;
+    background: #717171 !important;
+    border-radius: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    min-height: 40px;
   }
 
   .ks-details__scroll::-webkit-scrollbar-thumb:hover {
-    background: #4a4a4a;
+    background: #555555 !important;
   }
 
   .ks-details__scroll::-webkit-scrollbar-corner {
-    background: transparent;
+    background: transparent !important;
   }
 
-  .ks-details__scroll::-webkit-scrollbar-button,
-  .ks-details__scroll::-webkit-scrollbar-button:start:decrement,
-  .ks-details__scroll::-webkit-scrollbar-button:end:increment,
-  .ks-details__scroll::-webkit-scrollbar-button:vertical:start:decrement,
-  .ks-details__scroll::-webkit-scrollbar-button:vertical:end:increment,
-  .ks-details__scroll::-webkit-scrollbar-button:horizontal:start:decrement,
-  .ks-details__scroll::-webkit-scrollbar-button:horizontal:end:increment,
-  .ks-details__scroll::-webkit-scrollbar-button:single-button {
+  .ks-details__scroll::-webkit-scrollbar-button {
     display: none !important;
     width: 0 !important;
     height: 0 !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
     background: transparent !important;
     border: 0 !important;
   }
 
-  /* Left → right: label column | value column */
+  .ks-details__scroll::-webkit-scrollbar-button:single-button,
+  .ks-details__scroll::-webkit-scrollbar-button:start,
+  .ks-details__scroll::-webkit-scrollbar-button:end,
+  .ks-details__scroll::-webkit-scrollbar-button:vertical:start:decrement,
+  .ks-details__scroll::-webkit-scrollbar-button:vertical:end:increment,
+  .ks-details__scroll::-webkit-scrollbar-button:horizontal:start:decrement,
+  .ks-details__scroll::-webkit-scrollbar-button:horizontal:end:increment,
+  .ks-details__scroll::-webkit-scrollbar-button:decrement,
+  .ks-details__scroll::-webkit-scrollbar-button:increment {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: none !important;
+  }
+
+  /* Left → right: label | value on every row */
+  .ks-details__row,
+  .ks-details__notes {
+    display: grid !important;
+    grid-template-columns: 180px minmax(0, 1fr) !important;
+    column-gap: 32px !important;
+    row-gap: 0 !important;
+    align-items: start !important;
+    width: 100%;
+  }
+
   .ks-details__row {
-    display: grid;
-    grid-template-columns: minmax(168px, 38%) minmax(0, 1fr);
-    column-gap: 28px;
-    row-gap: 0;
-    align-items: start;
     padding: 0 0 28px;
+    margin: 0;
+  }
+
+  .ks-details__scroll .ks-details__value h1,
+  .ks-details__scroll .ks-details__value h2,
+  .ks-details__scroll .ks-details__value h3,
+  .ks-details__scroll .ks-details__value h4,
+  .ks-details__scroll .ks-details__notes-body h1,
+  .ks-details__scroll .ks-details__notes-body h2,
+  .ks-details__scroll .ks-details__notes-body h3,
+  .ks-details__scroll .ks-details__notes-body h4,
+  .ks-details__scroll .ks-details__value ul,
+  .ks-details__scroll .ks-details__notes-body ul {
+    all: unset;
+    display: block;
+    font: inherit;
+    color: inherit;
   }
 
   /* Kate Spade inspect: MaisonNeueMedium 16/19 weight 500 ls 0.4px */
@@ -570,12 +611,9 @@
   }
 
   .ks-details__notes {
-    display: grid;
-    grid-template-columns: minmax(168px, 38%) minmax(0, 1fr);
-    column-gap: 28px;
-    align-items: start;
     padding-top: 0;
     padding-bottom: 28px;
+    margin: 0;
   }
 
   .ks-details__notes-title {
@@ -819,8 +857,8 @@
 
     .ks-details__row,
     .ks-details__notes {
-      grid-template-columns: minmax(140px, 40%) minmax(0, 1fr);
-      column-gap: 16px;
+      grid-template-columns: 140px minmax(0, 1fr) !important;
+      column-gap: 16px !important;
       padding-bottom: 22px;
     }
   }
@@ -828,8 +866,8 @@
   @media screen and (max-width: 549px) {
     .ks-details__row,
     .ks-details__notes {
-      grid-template-columns: minmax(120px, 42%) minmax(0, 1fr);
-      column-gap: 12px;
+      grid-template-columns: 120px minmax(0, 1fr) !important;
+      column-gap: 12px !important;
     }
   }
 {% endstylesheet %}

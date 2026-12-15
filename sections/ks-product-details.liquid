@@ -52,9 +52,6 @@
     if notes_mf != blank
       assign editors_notes = notes_mf.value | default: notes_mf
     endif
-    if editors_notes == blank and product_ref.description != blank
-      assign editors_notes = product_ref.description
-    endif
 
     if materials_image_mf != blank
       assign materials_image = materials_image_mf.value | default: materials_image_mf
@@ -265,14 +262,14 @@
                       type="button"
                       class="ks-details__hotspot"
                       style="left: {{ block.settings.hotspot_x }}%; top: {{ block.settings.hotspot_y }}%;"
-                      aria-expanded="false"
+                      aria-expanded="true"
                       data-ks-details-hotspot
                       aria-label="{{ block.settings.hotspot_label | default: 'More details' | escape }}"
                     >
                       <span aria-hidden="true">+</span>
                     </button>
                     {%- if block.settings.hotspot_label != blank or block.settings.hotspot_text != blank -%}
-                      <div class="ks-details__hotspot-tip" hidden data-ks-details-hotspot-tip>
+                      <div class="ks-details__hotspot-tip" data-ks-details-hotspot-tip>
                         {%- if block.settings.hotspot_label != blank -%}
                           <strong>{{ block.settings.hotspot_label | escape }}</strong>
                         {%- endif -%}
@@ -316,14 +313,14 @@
                     type="button"
                     class="ks-details__hotspot"
                     style="left: {{ section.settings.hotspot_x }}%; top: {{ section.settings.hotspot_y }}%;"
-                    aria-expanded="false"
+                    aria-expanded="true"
                     data-ks-details-hotspot
                     aria-label="{{ section.settings.hotspot_label | default: 'More details' | escape }}"
                   >
                     <span aria-hidden="true">+</span>
                   </button>
                   {%- if section.settings.hotspot_label != blank or section.settings.hotspot_text != blank -%}
-                    <div class="ks-details__hotspot-tip" hidden data-ks-details-hotspot-tip>
+                    <div class="ks-details__hotspot-tip" data-ks-details-hotspot-tip>
                       {%- if section.settings.hotspot_label != blank -%}
                         <strong>{{ section.settings.hotspot_label | escape }}</strong>
                       {%- endif -%}
@@ -350,37 +347,42 @@
   .ks-details {
     background: var(--ks-details-bg, #efefef);
     color: var(--ks-details-ink, #111);
-    padding: var(--ks-details-pad-y, 48px) var(--ks-details-pad-x, 24px) var(--ks-details-pad-b, 40px);
+    padding: var(--ks-details-pad-y, 40px) var(--ks-details-pad-x, 20px) var(--ks-details-pad-b, 36px);
     box-sizing: border-box;
+    width: 100%;
   }
 
   .ks-details__inner {
-    max-width: 1440px;
-    margin: 0 auto;
+    width: 100%;
+    max-width: none;
+    margin: 0;
   }
 
   .ks-details__heading {
-    margin: 0 0 22px;
-    font-family: Georgia, "Times New Roman", Times, serif;
-    font-size: clamp(28px, 3vw, 40px);
-    font-weight: 500;
-    letter-spacing: -0.02em;
+    margin: 0 0 18px;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: clamp(26px, 2.4vw, 34px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
     line-height: 1.15;
     color: var(--ks-details-ink, #111);
   }
 
+  /* Exact 50% / 50% cards across the screen */
   .ks-details__grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.9fr);
-    gap: 18px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
     align-items: stretch;
+    width: 100%;
   }
 
   .ks-details__card {
     background: var(--ks-details-card, #fff);
-    border-radius: var(--ks-details-radius, 22px);
+    border-radius: var(--ks-details-radius, 16px);
     box-sizing: border-box;
     min-width: 0;
+    width: 100%;
   }
 
   .ks-details__card--info {
@@ -388,7 +390,7 @@
     flex-direction: column;
     height: var(--ks-details-card-h, 560px);
     max-height: var(--ks-details-card-h, 560px);
-    padding: 28px 8px 20px 28px;
+    padding: 28px 10px 22px 28px;
   }
 
   .ks-details__scroll {
@@ -397,25 +399,25 @@
     overflow-y: auto;
     padding-right: 18px;
     scrollbar-width: thin;
-    scrollbar-color: #cfcfcf transparent;
+    scrollbar-color: #c8c8c8 transparent;
   }
 
   .ks-details__scroll::-webkit-scrollbar {
-    width: 6px;
+    width: 5px;
   }
 
   .ks-details__scroll::-webkit-scrollbar-thumb {
-    background: #cfcfcf;
+    background: #c8c8c8;
     border-radius: 999px;
   }
 
   .ks-details__row {
     display: grid;
-    grid-template-columns: minmax(120px, 160px) minmax(0, 1fr);
-    gap: 18px 28px;
-    padding: 0 0 18px;
+    grid-template-columns: minmax(150px, 38%) minmax(0, 1fr);
+    gap: 12px 24px;
+    padding: 0 0 16px;
     font-size: 14px;
-    line-height: 1.55;
+    line-height: 1.5;
   }
 
   .ks-details__label {
@@ -426,12 +428,13 @@
 
   .ks-details__value {
     font-family: Helvetica, Arial, sans-serif;
-    color: var(--ks-details-muted, #4a4a4a);
+    font-weight: 400;
+    color: var(--ks-details-muted, #333);
   }
 
   .ks-details__features {
     margin: 0;
-    padding-left: 1.1em;
+    padding-left: 1.15em;
   }
 
   .ks-details__features li + li {
@@ -439,7 +442,7 @@
   }
 
   .ks-details__notes {
-    padding-top: 8px;
+    padding-top: 4px;
   }
 
   .ks-details__notes-title {
@@ -453,8 +456,8 @@
   .ks-details__notes-body p {
     font-family: Helvetica, Arial, sans-serif;
     font-size: 14px;
-    line-height: 1.6;
-    color: var(--ks-details-muted, #4a4a4a);
+    line-height: 1.55;
+    color: var(--ks-details-muted, #333);
     margin: 0;
   }
 
@@ -464,15 +467,15 @@
 
   .ks-details__actions {
     flex: 0 0 auto;
-    padding-top: 18px;
+    padding-top: 16px;
   }
 
   .ks-details__size-guide {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 36px;
-    padding: 0 18px;
+    min-height: 34px;
+    padding: 0 16px;
     border: 0;
     border-radius: 999px;
     background: #111;
@@ -480,7 +483,7 @@
     font-family: Helvetica, Arial, sans-serif;
     font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.02em;
     cursor: pointer;
   }
 
@@ -490,11 +493,13 @@
 
   .ks-details__panels {
     min-width: 0;
+    width: 100%;
     height: var(--ks-details-card-h, 560px);
   }
 
   .ks-details__panels-track {
     display: flex;
+    width: 100%;
     height: 100%;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -511,13 +516,13 @@
     width: 100%;
     height: 100%;
     scroll-snap-align: start;
-    padding: 22px 22px 18px;
+    padding: 20px 20px 18px;
     display: flex;
     flex-direction: column;
   }
 
   .ks-details__panel-title {
-    margin: 0 0 14px;
+    margin: 0 0 12px;
     text-align: center;
     font-family: Helvetica, Arial, sans-serif;
     font-size: 18px;
@@ -528,9 +533,9 @@
     position: relative;
     flex: 1 1 auto;
     min-height: 0;
-    border-radius: 12px;
+    border-radius: 10px;
     overflow: hidden;
-    background: #f3f3f3;
+    background: #f2f2f2;
   }
 
   .ks-details__panel-media img,
@@ -539,6 +544,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center center;
   }
 
   .ks-details__panel-placeholder {
@@ -547,15 +553,15 @@
 
   .ks-details__hotspot {
     position: absolute;
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
     margin: 0;
     padding: 0;
     border: 0;
     border-radius: 50%;
     background: #fff;
     color: #111;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
     transform: translate(-50%, -50%);
     cursor: pointer;
     z-index: 2;
@@ -568,14 +574,14 @@
 
   .ks-details__hotspot-tip {
     position: absolute;
-    left: 16px;
-    right: 16px;
-    bottom: 16px;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
     z-index: 3;
     padding: 14px 16px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.96);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
     font-family: Helvetica, Arial, sans-serif;
     font-size: 13px;
     line-height: 1.45;
@@ -585,6 +591,7 @@
   .ks-details__hotspot-tip strong {
     display: block;
     margin-bottom: 4px;
+    font-weight: 700;
   }
 
   .ks-details__hotspot-tip p {
@@ -595,7 +602,7 @@
   .ks-details__pager {
     display: flex;
     justify-content: center;
-    margin-top: 18px;
+    margin-top: 16px;
   }
 
   .ks-details__pager-pill {
@@ -632,6 +639,7 @@
     .ks-details__panels {
       height: auto;
       max-height: none;
+      width: 100%;
     }
 
     .ks-details__card--info {
@@ -846,7 +854,7 @@
       "id": "editors_notes_key",
       "label": "Editor's notes metafield key",
       "default": "editors_notes",
-      "info": "Falls back to the product description."
+      "info": "Product metafield only. Leave empty to hide Editor's Notes."
     },
     {
       "type": "text",
@@ -955,7 +963,7 @@
       "step": 2,
       "unit": "px",
       "label": "Card radius",
-      "default": 22
+      "default": 16
     },
     {
       "type": "range",
@@ -975,7 +983,7 @@
       "step": 4,
       "unit": "px",
       "label": "Padding top",
-      "default": 48
+      "default": 40
     },
     {
       "type": "range",
@@ -985,7 +993,7 @@
       "step": 4,
       "unit": "px",
       "label": "Padding bottom",
-      "default": 40
+      "default": 36
     },
     {
       "type": "range",
@@ -995,7 +1003,7 @@
       "step": 4,
       "unit": "px",
       "label": "Padding sides",
-      "default": 24
+      "default": 20
     }
   ],
   "blocks": [

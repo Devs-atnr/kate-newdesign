@@ -41,9 +41,9 @@
     endif
   -%}
 
-  {%- unless option_disabled -%}
+  {%- unless option_disabled and show_unavailable != true -%}
   {%- capture input_id -%}
-    {{ section.id }}-{{ option.position }}-{{ forloop.index0 -}}
+    {{ section.id }}-{{ option.position }}-{{ forloop.index0 }}{{ id_suffix -}}
   {%- endcapture -%}
 
   {%- capture input_name -%}
@@ -67,13 +67,19 @@
       name="{{ input_name | escape }}"
       value="{{ value | escape }}"
       form="{{ product_form_id }}"
-      {% if value.selected %}
+      {% if option_disabled %}
+        disabled
+        aria-disabled="true"
+      {% elsif value.selected %}
         checked
       {% endif %}
       {{ input_dataset }}
     >
-    <label for="{{ input_id }}" class="color-swatch swatch-bg-{{ variant.id }}">
+    <label for="{{ input_id }}" class="color-swatch swatch-bg-{{ variant.id }}{% if option_disabled %} is-unavailable{% endif %}">
       {{ value }}
+      {%- if option_disabled -%}
+        <span class="visually-hidden"> unavailable</span>
+      {%- endif -%}
     </label>
   {%- elsif picker_type == 'dropdown' or picker_type == 'swatch_dropdown' -%}
     <option

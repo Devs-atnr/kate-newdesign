@@ -132,12 +132,18 @@
             product: product,
             option: option,
             block: block,
-            picker_type: picker_type
+            picker_type: picker_type,
+            id_suffix: '-alt'
           %}
         </fieldset>
 
-        <fieldset class="js product-form__input product-form__input--pill noiner thirer">
-          {%- if useColor -%}
+        <fieldset
+          class="js product-form__input product-form__input--pill noiner thirer{% if is_size_option %} ks-size-fieldset{% endif %}"
+          {% if is_size_option %}
+            data-ks-size
+          {% endif %}
+        >
+          {%- if useColor and is_size_option == false -%}
             <legend class="form__label sadaqa hide-on-mob">
               <span class="hide-on-mob">{{ translated_option_name }}</span>
               <span id="selected-{{ option.name | handleize }}">
@@ -150,12 +156,47 @@
               option: option,
               block: block
             %}
-          {%- else -%}
-            <legend class="form__label{% if footwear_chart != blank and is_size_option %} coach-size-chart-label{% endif %}">
-              <span>{{ translated_option_name }}</span>
-              {%- if footwear_chart != blank and is_size_option -%}
-                {% render 'custom-size-chart', chart_type: footwear_chart, trigger_only: true %}
+          {%- elsif is_size_option -%}
+            <legend class="form__label ks-size-legend{% if footwear_chart != blank %} coach-size-chart-label{% endif %}">
+              <span class="ks-size-legend__name">
+                {{ translated_option_name }}:
+                <span data-selected-value></span>
+              </span>
+              <button type="button" class="ks-size-guide" data-ks-size-guide>
+                Size Guide
+              </button>
+              {%- if footwear_chart != blank -%}
+                <span class="visually-hidden">
+                  {% render 'custom-size-chart', chart_type: footwear_chart, trigger_only: true %}
+                </span>
               {%- endif -%}
+            </legend>
+            <div class="ks-size-scroller">
+              <button type="button" class="ks-size-nav ks-size-nav--prev" data-ks-size-prev aria-label="Previous sizes">
+                <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false">
+                  <path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="ks-size-fade ks-size-fade--left" aria-hidden="true"></div>
+              <div class="ks-size-track" data-ks-size-track>
+                {% render 'product-variant-options',
+                  product: product,
+                  option: option,
+                  block: block,
+                  picker_type: picker_type,
+                  show_unavailable: true
+                %}
+              </div>
+              <div class="ks-size-fade ks-size-fade--right" aria-hidden="true"></div>
+              <button type="button" class="ks-size-nav ks-size-nav--next" data-ks-size-next aria-label="Next sizes">
+                <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false">
+                  <path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          {%- else -%}
+            <legend class="form__label">
+              <span>{{ translated_option_name }}</span>
             </legend>
 
             {% render 'product-variant-options',

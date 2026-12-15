@@ -135,9 +135,7 @@ product-info.ks-pdp .breadcrumb {
 
 .ks-pdp .product__media-list,
 .ks-pdp .ks-pdp-gallery-track {
-  /* First image: full frame. Peek mode toggled via .is-peeking */
-  --ks-gallery-slide: 100%;
-  --ks-gallery-peek: 0%;
+  --ks-gallery-peek: 64px;
   display: flex !important;
   flex-direction: row !important;
   flex-wrap: nowrap !important;
@@ -145,13 +143,16 @@ product-info.ks-pdp .breadcrumb {
   gap: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
+  padding-inline-start: 0 !important;
   width: 100% !important;
   height: 100% !important;
   overflow-x: auto !important;
   overflow-y: hidden !important;
   scroll-snap-type: x mandatory;
   scroll-snap-stop: always;
-  scroll-padding-inline: var(--ks-gallery-peek);
+  scroll-padding-inline: var(--ks-gallery-peek) !important;
+  scroll-padding-left: var(--ks-gallery-peek) !important;
+  scroll-padding-right: var(--ks-gallery-peek) !important;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
@@ -163,33 +164,13 @@ product-info.ks-pdp .breadcrumb {
   transform: none !important;
 }
 
-/* After leaving first image: show left + right product peeks */
-.ks-pdp .product__media-list.is-peeking,
-.ks-pdp .ks-pdp-gallery-track.is-peeking {
-  --ks-gallery-slide: 78%;
-  --ks-gallery-peek: 11%;
-}
-
-.ks-pdp .product__media-list::before,
-.ks-pdp .product__media-list::after,
-.ks-pdp .ks-pdp-gallery-track::before,
-.ks-pdp .ks-pdp-gallery-track::after {
-  content: "";
-  flex: 0 0 var(--ks-gallery-peek);
-  width: var(--ks-gallery-peek);
-  min-width: var(--ks-gallery-peek);
-  max-width: var(--ks-gallery-peek);
-  height: 1px;
-  overflow: hidden;
-  pointer-events: none;
-}
-
 .ks-pdp .product__media-list::-webkit-scrollbar {
   width: 0;
   height: 0;
   display: none;
 }
 
+/* Center slide + left/right peeks of prev/next images */
 .ks-pdp .product__media-item,
 .ks-pdp .product__media-item.slider__slide,
 .ks-pdp .product__media-item.is-active,
@@ -199,15 +180,15 @@ product-info.ks-pdp .breadcrumb {
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
-  flex: 0 0 var(--ks-gallery-slide) !important;
-  width: var(--ks-gallery-slide) !important;
-  max-width: var(--ks-gallery-slide) !important;
-  min-width: var(--ks-gallery-slide) !important;
+  flex: 0 0 calc(100% - (var(--ks-gallery-peek) * 2)) !important;
+  width: calc(100% - (var(--ks-gallery-peek) * 2)) !important;
+  max-width: calc(100% - (var(--ks-gallery-peek) * 2)) !important;
+  min-width: calc(100% - (var(--ks-gallery-peek) * 2)) !important;
   height: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
   padding-inline-start: 0 !important;
-  scroll-margin: 0 !important;
+  scroll-margin-left: 0 !important;
   scroll-snap-align: center !important;
   scroll-snap-stop: always;
   overflow: hidden !important;
@@ -267,7 +248,7 @@ product-info.ks-pdp .breadcrumb {
 .ks-pdp .deferred-media img {
   position: absolute !important;
   display: block !important;
-  /* First image: centered KS size */
+  /* Match KS US inspected render size: ~500 × 647 */
   width: min(500px, 52%) !important;
   height: min(647px, 94%) !important;
   max-width: min(500px, 52%) !important;
@@ -286,24 +267,13 @@ product-info.ks-pdp .breadcrumb {
   visibility: visible !important;
 }
 
-/* Peek mode: larger so left/right product edges are visible */
-.ks-pdp .product__media-list.is-peeking .product__media img,
-.ks-pdp .product__media-list.is-peeking .media img,
-.ks-pdp .product__media-list.is-peeking .product-media-container img,
-.ks-pdp .product__media-list.is-peeking .deferred-media img {
-  width: min(620px, 86%) !important;
-  height: min(660px, 94%) !important;
-  max-width: min(620px, 86%) !important;
-  max-height: min(660px, 94%) !important;
-}
-
 .ks-pdp .thumbnail-slider,
 .ks-pdp .slider-indicators,
 .ks-pdp .product__xr-button {
   display: none !important;
 }
 
-/* White circular prev/next over side peeks */
+/* White circular prev/next over the side peeks */
 .ks-pdp .ks-pdp-gallery-nav {
   display: block !important;
   pointer-events: none;
@@ -330,16 +300,16 @@ product-info.ks-pdp .breadcrumb {
   top: 50%;
   transform: translateY(-50%);
   z-index: 6;
-  width: 52px !important;
-  height: 52px !important;
-  min-width: 52px !important;
-  min-height: 52px !important;
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
   padding: 0 !important;
   margin: 0 !important;
   border-radius: 50% !important;
   border: 0 !important;
-  background: #ffffff !important;
-  color: #111111 !important;
+  background: #fff !important;
+  color: #111 !important;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
   opacity: 1 !important;
   visibility: visible !important;
@@ -365,13 +335,13 @@ product-info.ks-pdp .breadcrumb {
 
 .ks-pdp .ks-pdp-gallery-nav .slider-button .svg-wrapper {
   display: flex;
-  width: 22px;
-  height: 22px;
+  width: 18px;
+  height: 18px;
 }
 
 .ks-pdp .ks-pdp-gallery-nav .slider-button svg {
-  width: 22px !important;
-  height: 22px !important;
+  width: 18px !important;
+  height: 18px !important;
 }
 
 .ks-pdp .ks-pdp-gallery-nav .slider-button--prev .svg-wrapper,
@@ -395,10 +365,20 @@ product-info.ks-pdp .breadcrumb {
     border-radius: 16px;
   }
 
-  .ks-pdp .product__media-list.is-peeking,
-  .ks-pdp .ks-pdp-gallery-track.is-peeking {
-    --ks-gallery-slide: 82%;
-    --ks-gallery-peek: 9%;
+  .ks-pdp .product__media-list,
+  .ks-pdp .ks-pdp-gallery-track {
+    --ks-gallery-peek: 36px;
+    padding: 0 !important;
+    padding-inline-start: 0 !important;
+    scroll-padding-inline: var(--ks-gallery-peek) !important;
+  }
+
+  .ks-pdp .product__media-item,
+  .ks-pdp .product__media-item.slider__slide {
+    flex-basis: calc(100% - (var(--ks-gallery-peek) * 2)) !important;
+    width: calc(100% - (var(--ks-gallery-peek) * 2)) !important;
+    max-width: calc(100% - (var(--ks-gallery-peek) * 2)) !important;
+    min-width: calc(100% - (var(--ks-gallery-peek) * 2)) !important;
   }
 
   .ks-pdp .product__media img,

@@ -162,11 +162,11 @@
       <button
         type="button"
         class="slider-button slider-button--prev"
-        name="ks-previous"
+        name="previous"
         aria-label="{{ 'general.slider.previous_slide' | t }}"
       >
         <span class="svg-wrapper">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M15 4L7 12L15 20"/>
           </svg>
         </span>
@@ -180,11 +180,11 @@
       <button
         type="button"
         class="slider-button slider-button--next"
-        name="ks-next"
+        name="next"
         aria-label="{{ 'general.slider.next_slide' | t }}"
       >
         <span class="svg-wrapper">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M9 4L17 12L9 20"/>
           </svg>
         </span>
@@ -200,7 +200,6 @@
       var prev = root.querySelector('.slider-button--prev');
       var next = root.querySelector('.slider-button--next');
       if (!track) return;
-      var animating = false;
 
       function slides() {
         return Array.prototype.slice.call(track.querySelectorAll('.product__media-item'));
@@ -209,12 +208,14 @@
       function currentIndex() {
         var items = slides();
         if (!items.length) return 0;
-        var center = track.scrollLeft + track.clientWidth / 2;
+        var mid = track.scrollLeft + track.clientWidth / 2;
         var best = 0;
         var bestDist = Infinity;
         items.forEach(function (item, i) {
-          var mid = item.offsetLeft + item.offsetWidth / 2;
-          var dist = Math.abs(mid - center);
+          var box = item.getBoundingClientRect();
+          var trackBox = track.getBoundingClientRect();
+          var center = box.left - trackBox.left + track.scrollLeft + box.width / 2;
+          var dist = Math.abs(center - mid);
           if (dist < bestDist) {
             bestDist = dist;
             best = i;
@@ -223,89 +224,42 @@
         return best;
       }
 
-      function setPeekMode(enabled) {
-        track.classList.toggle('is-peeking', !!enabled);
+      function updateButtons() {
+        var items = slides();
+        var i = currentIndex();
+        if (prev) prev.disabled = i <= 0;
+        if (next) next.disabled = i >= items.length - 1;
       }
 
-      function scrollToIndex(index, smooth) {
+      function go(dir) {
         var items = slides();
-        if (!items.length) return;
-        index = Math.max(0, Math.min(items.length - 1, index));
-        var item = items[index];
-        var left = item.offsetLeft - (track.clientWidth - item.offsetWidth) / 2;
-        track.scrollTo({
-          left: Math.max(0, left),
-          behavior: smooth ? 'smooth' : 'auto'
-        });
-      }
-
-      function updateButtons(index) {
-        var items = slides();
-        if (typeof index !== 'number') index = currentIndex();
-        if (prev) prev.disabled = index <= 0;
-        if (next) next.disabled = index >= items.length - 1;
-      }
-
-      function goTo(index) {
-        var items = slides();
-        if (!items.length || animating) return;
-        index = Math.max(0, Math.min(items.length - 1, index));
-        var peek = index > 0;
-        animating = true;
-        setPeekMode(peek);
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () {
-            scrollToIndex(index, true);
-            updateButtons(index);
-            window.setTimeout(function () {
-              animating = false;
-              updateButtons(currentIndex());
-            }, 420);
-          });
-        });
+        var nextIndex = Math.max(0, Math.min(items.length - 1, currentIndex() + dir));
+        var target = items[nextIndex];
+        if (!target) return;
+        var trackBox = track.getBoundingClientRect();
+        var box = target.getBoundingClientRect();
+        var left = box.left - trackBox.left + track.scrollLeft - (track.clientWidth - box.width) / 2;
+        track.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
       }
 
       if (prev) {
         prev.addEventListener('click', function (e) {
           e.preventDefault();
           e.stopPropagation();
-          goTo(currentIndex() - 1);
+          go(-1);
         });
       }
       if (next) {
         next.addEventListener('click', function (e) {
           e.preventDefault();
           e.stopPropagation();
-          goTo(currentIndex() + 1);
+          go(1);
         });
       }
 
-      var scrollTimer;
-      track.addEventListener(
-        'scroll',
-        function () {
-          window.clearTimeout(scrollTimer);
-          scrollTimer = window.setTimeout(function () {
-            if (animating) return;
-            var index = currentIndex();
-            setPeekMode(index > 0);
-            updateButtons(index);
-          }, 80);
-        },
-        { passive: true }
-      );
-
-      window.addEventListener('resize', function () {
-        var index = currentIndex();
-        setPeekMode(index > 0);
-        scrollToIndex(index, false);
-        updateButtons(index);
-      });
-
-      /* First image: full frame, no left/right peeks */
-      setPeekMode(false);
-      track.scrollLeft = 0;
-      updateButtons(0);
+      track.addEventListener('scroll', updateButtons, { passive: true });
+      window.addEventListener('resize', updateButtons);
+      updateButtons();
     })();
   </script>
   {%- if first_3d_model -%}

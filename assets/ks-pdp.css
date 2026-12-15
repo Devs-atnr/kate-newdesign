@@ -1214,6 +1214,23 @@ product-info.ks-pdp {
   justify-content: flex-start !important;
 }
 
+.ks-pdp fieldset.add-new,
+.ks-pdp fieldset.ks-color-buttons,
+.ks-pdp fieldset.product-form__input.ks-color-buttons {
+  display: none !important;
+}
+
+.ks-pdp button.ks-pdp-save span {
+  display: inline !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: auto !important;
+  height: auto !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+  color: #111 !important;
+}
+
 .ks-pdp .creator_Form .product-form__quantity {
   display: flex !important;
 }

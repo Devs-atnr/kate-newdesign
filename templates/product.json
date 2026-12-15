@@ -109,6 +109,110 @@
         "padding_bottom": 12
       }
     },
+    "ks_product_details": {
+      "type": "ks-product-details",
+      "blocks": {
+        "detail_measurements": {
+          "type": "detail_line",
+          "settings": {
+            "label": "Measurements",
+            "text": "Heel Height: 4.5\"\nPlatform Height: 1\"",
+            "metafield_key": "measurements"
+          }
+        },
+        "detail_materials": {
+          "type": "detail_line",
+          "settings": {
+            "label": "Materials",
+            "text": "Velvet\nLining: sheep leather",
+            "metafield_key": "materials"
+          }
+        },
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "text": "Sky high (4.5 inch)"
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "text": "Squared toe"
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "text": "Buckle closure"
+          }
+        },
+        "detail_additional": {
+          "type": "detail_line",
+          "settings": {
+            "label": "Additional Details",
+            "text": "Imported",
+            "metafield_key": "additional_details"
+          }
+        },
+        "panel_materials": {
+          "type": "panel",
+          "settings": {
+            "title": "Materials",
+            "image_metafield_key": "materials_image",
+            "show_hotspot": true,
+            "hotspot_x": 48,
+            "hotspot_y": 62,
+            "hotspot_label": "Velvet",
+            "hotspot_text": "Soft velvet upper with embroidered floral detail."
+          }
+        }
+      },
+      "block_order": [
+        "detail_measurements",
+        "detail_materials",
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "detail_additional",
+        "panel_materials"
+      ],
+      "settings": {
+        "heading": "Product details",
+        "metafield_namespace": "custom",
+        "show_style_number": true,
+        "style_label": "Style Number",
+        "style_number_key": "style_number",
+        "measurements_label": "Measurements",
+        "measurements_key": "measurements",
+        "materials_label": "Materials",
+        "materials_key": "materials",
+        "features_label": "Features",
+        "features_key": "features",
+        "additional_label": "Additional Details",
+        "additional_key": "additional_details",
+        "show_editors_notes": true,
+        "notes_label": "Editor's Notes",
+        "editors_notes_key": "editors_notes",
+        "materials_image_key": "materials_image",
+        "materials_panel_title": "Materials",
+        "show_size_guide": true,
+        "size_guide_label": "Size Guide",
+        "show_default_hotspot": true,
+        "hotspot_x": 48,
+        "hotspot_y": 62,
+        "hotspot_label": "Velvet",
+        "hotspot_text": "Soft velvet upper with embroidered floral detail.",
+        "background": "#efefef",
+        "card_background": "#ffffff",
+        "text_color": "#111111",
+        "muted_color": "#4a4a4a",
+        "card_radius": 22,
+        "card_height": 560,
+        "padding_top": 48,
+        "padding_bottom": 40,
+        "padding_x": 24
+      }
+    },
     "tabs_information_HxyCNi": {
       "type": "tabs-information",
       "blocks": {
@@ -206,6 +310,7 @@
   },
   "order": [
     "main",
+    "ks_product_details",
     "tabs_information_HxyCNi",
     "pdp-video-banner",
     "see-what-fits",

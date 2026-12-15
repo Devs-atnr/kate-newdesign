@@ -1,0 +1,1153 @@
+{%- liquid
+  assign product_ref = product
+  if product_ref == blank and closest.product != blank
+    assign product_ref = closest.product
+  endif
+
+  assign ns = section.settings.metafield_namespace | default: 'custom' | strip
+  assign style_key = section.settings.style_number_key | default: 'style_number' | strip
+  assign measurements_key = section.settings.measurements_key | default: 'measurements' | strip
+  assign materials_key = section.settings.materials_key | default: 'materials' | strip
+  assign features_key = section.settings.features_key | default: 'features' | strip
+  assign additional_key = section.settings.additional_key | default: 'additional_details' | strip
+  assign notes_key = section.settings.editors_notes_key | default: 'editors_notes' | strip
+  assign materials_image_key = section.settings.materials_image_key | default: 'materials_image' | strip
+
+  assign style_number = blank
+  assign measurements_raw = blank
+  assign materials_raw = blank
+  assign features_raw = blank
+  assign additional_raw = blank
+  assign editors_notes = blank
+  assign materials_image = blank
+
+  if product_ref != blank
+    assign style_mf = product_ref.metafields[ns][style_key]
+    assign measurements_mf = product_ref.metafields[ns][measurements_key]
+    assign materials_mf = product_ref.metafields[ns][materials_key]
+    assign features_mf = product_ref.metafields[ns][features_key]
+    assign additional_mf = product_ref.metafields[ns][additional_key]
+    assign notes_mf = product_ref.metafields[ns][notes_key]
+    assign materials_image_mf = product_ref.metafields[ns][materials_image_key]
+
+    if style_mf != blank
+      assign style_number = style_mf.value | default: style_mf
+    endif
+    if style_number == blank and product_ref.selected_or_first_available_variant.sku != blank
+      assign style_number = product_ref.selected_or_first_available_variant.sku
+    endif
+
+    if measurements_mf != blank
+      assign measurements_raw = measurements_mf.value | default: measurements_mf
+    endif
+    if materials_mf != blank
+      assign materials_raw = materials_mf.value | default: materials_mf
+    endif
+    if features_mf != blank
+      assign features_raw = features_mf.value | default: features_mf
+    endif
+    if additional_mf != blank
+      assign additional_raw = additional_mf.value | default: additional_mf
+    endif
+    if notes_mf != blank
+      assign editors_notes = notes_mf.value | default: notes_mf
+    endif
+    if editors_notes == blank and product_ref.description != blank
+      assign editors_notes = product_ref.description
+    endif
+
+    if materials_image_mf != blank
+      assign materials_image = materials_image_mf.value | default: materials_image_mf
+    endif
+    if materials_image == blank and product_ref.featured_media != blank
+      assign materials_image = product_ref.featured_media
+    elsif materials_image == blank and product_ref.featured_image != blank
+      assign materials_image = product_ref.featured_image
+    endif
+  endif
+
+  assign detail_blocks = section.blocks | where: 'type', 'detail_line'
+  assign feature_blocks = section.blocks | where: 'type', 'feature'
+  assign panel_blocks = section.blocks | where: 'type', 'panel'
+-%}
+
+<section
+  id="KsDetails-{{ section.id }}"
+  class="ks-details"
+  data-ks-details
+  style="
+    --ks-details-bg: {{ section.settings.background | default: '#efefef' }};
+    --ks-details-card: {{ section.settings.card_background | default: '#ffffff' }};
+    --ks-details-ink: {{ section.settings.text_color | default: '#111111' }};
+    --ks-details-muted: {{ section.settings.muted_color | default: '#4a4a4a' }};
+    --ks-details-pad-y: {{ section.settings.padding_top }}px;
+    --ks-details-pad-b: {{ section.settings.padding_bottom }}px;
+    --ks-details-pad-x: {{ section.settings.padding_x }}px;
+    --ks-details-radius: {{ section.settings.card_radius }}px;
+    --ks-details-card-h: {{ section.settings.card_height }}px;
+  "
+>
+  <div class="ks-details__inner">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="ks-details__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    <div class="ks-details__grid">
+      <article class="ks-details__card ks-details__card--info">
+        <div class="ks-details__scroll">
+          {%- if style_number != blank and section.settings.show_style_number -%}
+            <div class="ks-details__row">
+              <div class="ks-details__label">{{ section.settings.style_label | default: 'Style Number' | escape }}</div>
+              <div class="ks-details__value">{{ style_number | escape }}</div>
+            </div>
+          {%- endif -%}
+
+          {%- for block in detail_blocks -%}
+            {%- liquid
+              assign row_label = block.settings.label
+              assign row_value = block.settings.text
+              if block.settings.metafield_key != blank and product_ref != blank
+                assign row_mf = product_ref.metafields[ns][block.settings.metafield_key]
+                if row_mf != blank
+                  assign row_value = row_mf.value | default: row_mf
+                endif
+              endif
+            -%}
+            {%- if row_label != blank or row_value != blank -%}
+              <div class="ks-details__row" {{ block.shopify_attributes }}>
+                {%- if row_label != blank -%}
+                  <div class="ks-details__label">{{ row_label | escape }}</div>
+                {%- endif -%}
+                <div class="ks-details__value">{{ row_value }}</div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+
+          {%- if detail_blocks.size == 0 -%}
+            {%- if measurements_raw != blank -%}
+              <div class="ks-details__row">
+                <div class="ks-details__label">{{ section.settings.measurements_label | default: 'Measurements' | escape }}</div>
+                <div class="ks-details__value">
+                  {%- if measurements_mf.type contains 'list.' -%}
+                    {%- for item in measurements_raw -%}
+                      <div>{{ item }}</div>
+                    {%- endfor -%}
+                  {%- else -%}
+                    {{ measurements_raw | newline_to_br }}
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endif -%}
+
+            {%- if materials_raw != blank -%}
+              <div class="ks-details__row">
+                <div class="ks-details__label">{{ section.settings.materials_label | default: 'Materials' | escape }}</div>
+                <div class="ks-details__value">
+                  {%- if materials_mf.type contains 'list.' -%}
+                    {%- for item in materials_raw -%}
+                      <div>{{ item }}</div>
+                    {%- endfor -%}
+                  {%- else -%}
+                    {{ materials_raw | newline_to_br }}
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endif -%}
+
+          {%- if feature_blocks.size > 0 or features_raw != blank -%}
+            <div class="ks-details__row ks-details__row--features">
+              <div class="ks-details__label">{{ section.settings.features_label | default: 'Features' | escape }}</div>
+              <div class="ks-details__value">
+                <ul class="ks-details__features">
+                  {%- if feature_blocks.size > 0 -%}
+                    {%- for block in feature_blocks -%}
+                      {%- if block.settings.text != blank -%}
+                        <li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- elsif features_mf.type contains 'list.' -%}
+                    {%- for item in features_raw -%}
+                      <li>{{ item }}</li>
+                    {%- endfor -%}
+                  {%- else -%}
+                    {%- assign feature_lines = features_raw | newline_to_br | split: '<br />' -%}
+                    {%- for line in feature_lines -%}
+                      {%- assign clean = line | strip_html | strip -%}
+                      {%- if clean != blank -%}
+                        <li>{{ clean | escape }}</li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- endif -%}
+                </ul>
+              </div>
+            </div>
+          {%- endif -%}
+
+          {%- if additional_raw != blank -%}
+            <div class="ks-details__row">
+              <div class="ks-details__label">{{ section.settings.additional_label | default: 'Additional Details' | escape }}</div>
+              <div class="ks-details__value">
+                {%- if additional_mf.type contains 'list.' -%}
+                  {%- for item in additional_raw -%}
+                    <div>{{ item }}</div>
+                  {%- endfor -%}
+                {%- else -%}
+                  {{ additional_raw | newline_to_br }}
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+
+          {%- if editors_notes != blank and section.settings.show_editors_notes -%}
+            <div class="ks-details__notes">
+              <div class="ks-details__notes-title">{{ section.settings.notes_label | default: "Editor's Notes" | escape }}</div>
+              <div class="ks-details__notes-body rte">{{ editors_notes }}</div>
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- if section.settings.show_size_guide -%}
+          <div class="ks-details__actions">
+            <button type="button" class="ks-details__size-guide" data-ks-details-size-guide>
+              {{ section.settings.size_guide_label | default: 'Size Guide' | escape }}
+            </button>
+          </div>
+        {%- endif -%}
+      </article>
+
+      <div class="ks-details__panels" data-ks-details-panels>
+        <div class="ks-details__panels-track" data-ks-details-track>
+          {%- if panel_blocks.size > 0 -%}
+            {%- for block in panel_blocks -%}
+              {%- liquid
+                assign panel_title = block.settings.title
+                assign panel_image = block.settings.image
+                if panel_image == blank and block.settings.image_metafield_key != blank and product_ref != blank
+                  assign panel_mf = product_ref.metafields[ns][block.settings.image_metafield_key]
+                  if panel_mf != blank
+                    assign panel_image = panel_mf.value | default: panel_mf
+                  endif
+                endif
+                if panel_image == blank
+                  assign panel_image = materials_image
+                endif
+              -%}
+              <article class="ks-details__card ks-details__card--panel" {{ block.shopify_attributes }}>
+                {%- if panel_title != blank -%}
+                  <h3 class="ks-details__panel-title">{{ panel_title | escape }}</h3>
+                {%- endif -%}
+                <div class="ks-details__panel-media">
+                  {%- liquid
+                    assign panel_alt = panel_title | default: product_ref.title
+                    if panel_image.preview_image != blank
+                      assign panel_render = panel_image.preview_image
+                    else
+                      assign panel_render = panel_image
+                    endif
+                  -%}
+                  {%- if panel_render != blank -%}
+                    {{
+                      panel_render
+                      | image_url: width: 1200
+                      | image_tag:
+                        loading: 'lazy',
+                        widths: '400, 600, 800, 1000, 1200',
+                        sizes: '(min-width: 990px) 34vw, 100vw',
+                        alt: panel_alt
+                    }}
+                  {%- else -%}
+                    <div class="ks-details__panel-placeholder" aria-hidden="true"></div>
+                  {%- endif -%}
+
+                  {%- if block.settings.show_hotspot -%}
+                    <button
+                      type="button"
+                      class="ks-details__hotspot"
+                      style="left: {{ block.settings.hotspot_x }}%; top: {{ block.settings.hotspot_y }}%;"
+                      aria-expanded="false"
+                      data-ks-details-hotspot
+                      aria-label="{{ block.settings.hotspot_label | default: 'More details' | escape }}"
+                    >
+                      <span aria-hidden="true">+</span>
+                    </button>
+                    {%- if block.settings.hotspot_label != blank or block.settings.hotspot_text != blank -%}
+                      <div class="ks-details__hotspot-tip" hidden data-ks-details-hotspot-tip>
+                        {%- if block.settings.hotspot_label != blank -%}
+                          <strong>{{ block.settings.hotspot_label | escape }}</strong>
+                        {%- endif -%}
+                        {%- if block.settings.hotspot_text != blank -%}
+                          <p>{{ block.settings.hotspot_text | escape }}</p>
+                        {%- endif -%}
+                      </div>
+                    {%- endif -%}
+                  {%- endif -%}
+                </div>
+              </article>
+            {%- endfor -%}
+          {%- else -%}
+            <article class="ks-details__card ks-details__card--panel">
+              <h3 class="ks-details__panel-title">{{ section.settings.materials_panel_title | default: 'Materials' | escape }}</h3>
+              <div class="ks-details__panel-media">
+                {%- liquid
+                  assign default_alt = product_ref.title
+                  if materials_image.preview_image != blank
+                    assign default_render = materials_image.preview_image
+                  else
+                    assign default_render = materials_image
+                  endif
+                -%}
+                {%- if default_render != blank -%}
+                  {{
+                    default_render
+                    | image_url: width: 1200
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '400, 600, 800, 1000, 1200',
+                      sizes: '(min-width: 990px) 34vw, 100vw',
+                      alt: default_alt
+                  }}
+                {%- else -%}
+                  <div class="ks-details__panel-placeholder" aria-hidden="true"></div>
+                {%- endif -%}
+
+                {%- if section.settings.show_default_hotspot -%}
+                  <button
+                    type="button"
+                    class="ks-details__hotspot"
+                    style="left: {{ section.settings.hotspot_x }}%; top: {{ section.settings.hotspot_y }}%;"
+                    aria-expanded="false"
+                    data-ks-details-hotspot
+                    aria-label="{{ section.settings.hotspot_label | default: 'More details' | escape }}"
+                  >
+                    <span aria-hidden="true">+</span>
+                  </button>
+                  {%- if section.settings.hotspot_label != blank or section.settings.hotspot_text != blank -%}
+                    <div class="ks-details__hotspot-tip" hidden data-ks-details-hotspot-tip>
+                      {%- if section.settings.hotspot_label != blank -%}
+                        <strong>{{ section.settings.hotspot_label | escape }}</strong>
+                      {%- endif -%}
+                      {%- if section.settings.hotspot_text != blank -%}
+                        <p>{{ section.settings.hotspot_text | escape }}</p>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                {%- endif -%}
+              </div>
+            </article>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    <div class="ks-details__pager" data-ks-details-pager hidden>
+      <div class="ks-details__pager-pill" role="tablist" aria-label="Product details panels"></div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .ks-details {
+    background: var(--ks-details-bg, #efefef);
+    color: var(--ks-details-ink, #111);
+    padding: var(--ks-details-pad-y, 48px) var(--ks-details-pad-x, 24px) var(--ks-details-pad-b, 40px);
+    box-sizing: border-box;
+  }
+
+  .ks-details__inner {
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  .ks-details__heading {
+    margin: 0 0 22px;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--ks-details-ink, #111);
+  }
+
+  .ks-details__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.9fr);
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .ks-details__card {
+    background: var(--ks-details-card, #fff);
+    border-radius: var(--ks-details-radius, 22px);
+    box-sizing: border-box;
+    min-width: 0;
+  }
+
+  .ks-details__card--info {
+    display: flex;
+    flex-direction: column;
+    height: var(--ks-details-card-h, 560px);
+    max-height: var(--ks-details-card-h, 560px);
+    padding: 28px 8px 20px 28px;
+  }
+
+  .ks-details__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 18px;
+    scrollbar-width: thin;
+    scrollbar-color: #cfcfcf transparent;
+  }
+
+  .ks-details__scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .ks-details__scroll::-webkit-scrollbar-thumb {
+    background: #cfcfcf;
+    border-radius: 999px;
+  }
+
+  .ks-details__row {
+    display: grid;
+    grid-template-columns: minmax(120px, 160px) minmax(0, 1fr);
+    gap: 18px 28px;
+    padding: 0 0 18px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .ks-details__label {
+    font-family: Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    color: var(--ks-details-ink, #111);
+  }
+
+  .ks-details__value {
+    font-family: Helvetica, Arial, sans-serif;
+    color: var(--ks-details-muted, #4a4a4a);
+  }
+
+  .ks-details__features {
+    margin: 0;
+    padding-left: 1.1em;
+  }
+
+  .ks-details__features li + li {
+    margin-top: 2px;
+  }
+
+  .ks-details__notes {
+    padding-top: 8px;
+  }
+
+  .ks-details__notes-title {
+    font-family: Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  .ks-details__notes-body,
+  .ks-details__notes-body p {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ks-details-muted, #4a4a4a);
+    margin: 0;
+  }
+
+  .ks-details__notes-body p + p {
+    margin-top: 10px;
+  }
+
+  .ks-details__actions {
+    flex: 0 0 auto;
+    padding-top: 18px;
+  }
+
+  .ks-details__size-guide {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 999px;
+    background: #111;
+    color: #fff;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+  }
+
+  .ks-details__size-guide:hover {
+    background: #000;
+  }
+
+  .ks-details__panels {
+    min-width: 0;
+    height: var(--ks-details-card-h, 560px);
+  }
+
+  .ks-details__panels-track {
+    display: flex;
+    height: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .ks-details__panels-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ks-details__card--panel {
+    position: relative;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    scroll-snap-align: start;
+    padding: 22px 22px 18px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ks-details__panel-title {
+    margin: 0 0 14px;
+    text-align: center;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  .ks-details__panel-media {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f3f3f3;
+  }
+
+  .ks-details__panel-media img,
+  .ks-details__panel-placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ks-details__panel-placeholder {
+    background: linear-gradient(135deg, #ececec, #f7f7f7);
+  }
+
+  .ks-details__hotspot {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #111;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .ks-details__hotspot-tip {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 3;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #111;
+  }
+
+  .ks-details__hotspot-tip strong {
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .ks-details__hotspot-tip p {
+    margin: 0;
+    color: #555;
+  }
+
+  .ks-details__pager {
+    display: flex;
+    justify-content: center;
+    margin-top: 18px;
+  }
+
+  .ks-details__pager-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 22px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+
+  .ks-details__dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #d0d0d0;
+    cursor: pointer;
+  }
+
+  .ks-details__dot.is-active {
+    background: #111;
+  }
+
+  @media screen and (max-width: 989px) {
+    .ks-details__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .ks-details__card--info,
+    .ks-details__panels {
+      height: auto;
+      max-height: none;
+    }
+
+    .ks-details__card--info {
+      min-height: 420px;
+      max-height: 520px;
+    }
+
+    .ks-details__panels {
+      height: 460px;
+    }
+
+    .ks-details__row {
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding-bottom: 16px;
+    }
+  }
+{% endstylesheet %}
+
+<script>
+  (function () {
+    var root = document.getElementById('KsDetails-{{ section.id }}');
+    if (!root || root.dataset.ready === 'true') return;
+    root.dataset.ready = 'true';
+
+    var track = root.querySelector('[data-ks-details-track]');
+    var pager = root.querySelector('[data-ks-details-pager]');
+    var pill = root.querySelector('.ks-details__pager-pill');
+    var panels = track ? Array.prototype.slice.call(track.children) : [];
+
+    function go(index) {
+      if (!track || !panels[index]) return;
+      panels[index].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+      updateDots(index);
+    }
+
+    function updateDots(active) {
+      if (!pill) return;
+      Array.prototype.forEach.call(pill.querySelectorAll('.ks-details__dot'), function (dot, i) {
+        dot.classList.toggle('is-active', i === active);
+        dot.setAttribute('aria-selected', i === active ? 'true' : 'false');
+      });
+    }
+
+    function currentIndex() {
+      if (!track || !panels.length) return 0;
+      var left = track.scrollLeft;
+      var best = 0;
+      var bestDist = Infinity;
+      panels.forEach(function (panel, i) {
+        var dist = Math.abs(panel.offsetLeft - left);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = i;
+        }
+      });
+      return best;
+    }
+
+    if (panels.length > 1 && pager && pill) {
+      pager.hidden = false;
+      panels.forEach(function (_, i) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ks-details__dot' + (i === 0 ? ' is-active' : '');
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-label', 'Panel ' + (i + 1));
+        btn.addEventListener('click', function () {
+          go(i);
+        });
+        pill.appendChild(btn);
+      });
+      track.addEventListener(
+        'scroll',
+        function () {
+          updateDots(currentIndex());
+        },
+        { passive: true }
+      );
+    }
+
+    root.addEventListener('click', function (event) {
+      var hotspot = event.target.closest('[data-ks-details-hotspot]');
+      if (hotspot) {
+        var media = hotspot.closest('.ks-details__panel-media');
+        var tip = media && media.querySelector('[data-ks-details-hotspot-tip]');
+        var open = hotspot.getAttribute('aria-expanded') === 'true';
+        hotspot.setAttribute('aria-expanded', open ? 'false' : 'true');
+        if (tip) tip.hidden = open;
+        return;
+      }
+
+      var guide = event.target.closest('[data-ks-details-size-guide]');
+      if (!guide) return;
+      var dialog =
+        document.querySelector('[data-ks-size-dialog]') ||
+        document.querySelector('dialog.ks-size-dialog') ||
+        document.querySelector('dialog.coach-size-chart-modal');
+      if (dialog && typeof dialog.showModal === 'function') {
+        dialog.showModal();
+        return;
+      }
+      var fallback = document.querySelector('[data-ks-size-guide], [data-coach-size-chart-open]');
+      if (fallback) fallback.click();
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "KS Product Details",
+  "tag": "section",
+  "class": "section-ks-product-details",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Product details"
+    },
+    {
+      "type": "header",
+      "content": "Dynamic product fields"
+    },
+    {
+      "type": "text",
+      "id": "metafield_namespace",
+      "label": "Metafield namespace",
+      "default": "custom"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_style_number",
+      "label": "Show style number / SKU",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "style_label",
+      "label": "Style number label",
+      "default": "Style Number"
+    },
+    {
+      "type": "text",
+      "id": "style_number_key",
+      "label": "Style number metafield key",
+      "default": "style_number",
+      "info": "Uses variant SKU when metafield is empty."
+    },
+    {
+      "type": "text",
+      "id": "measurements_label",
+      "label": "Measurements label",
+      "default": "Measurements"
+    },
+    {
+      "type": "text",
+      "id": "measurements_key",
+      "label": "Measurements metafield key",
+      "default": "measurements"
+    },
+    {
+      "type": "text",
+      "id": "materials_label",
+      "label": "Materials label",
+      "default": "Materials"
+    },
+    {
+      "type": "text",
+      "id": "materials_key",
+      "label": "Materials metafield key",
+      "default": "materials"
+    },
+    {
+      "type": "text",
+      "id": "features_label",
+      "label": "Features label",
+      "default": "Features"
+    },
+    {
+      "type": "text",
+      "id": "features_key",
+      "label": "Features metafield key",
+      "default": "features"
+    },
+    {
+      "type": "text",
+      "id": "additional_label",
+      "label": "Additional details label",
+      "default": "Additional Details"
+    },
+    {
+      "type": "text",
+      "id": "additional_key",
+      "label": "Additional details metafield key",
+      "default": "additional_details"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_editors_notes",
+      "label": "Show editor's notes",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "notes_label",
+      "label": "Editor's notes label",
+      "default": "Editor's Notes"
+    },
+    {
+      "type": "text",
+      "id": "editors_notes_key",
+      "label": "Editor's notes metafield key",
+      "default": "editors_notes",
+      "info": "Falls back to the product description."
+    },
+    {
+      "type": "text",
+      "id": "materials_image_key",
+      "label": "Materials image metafield key",
+      "default": "materials_image",
+      "info": "Falls back to the product featured image."
+    },
+    {
+      "type": "text",
+      "id": "materials_panel_title",
+      "label": "Default materials panel title",
+      "default": "Materials"
+    },
+    {
+      "type": "header",
+      "content": "Size guide"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_size_guide",
+      "label": "Show Size Guide button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "size_guide_label",
+      "label": "Size Guide label",
+      "default": "Size Guide"
+    },
+    {
+      "type": "header",
+      "content": "Default hotspot"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_default_hotspot",
+      "label": "Show hotspot on default materials panel",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "hotspot_x",
+      "min": 5,
+      "max": 95,
+      "step": 1,
+      "unit": "%",
+      "label": "Hotspot horizontal position",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "hotspot_y",
+      "min": 5,
+      "max": 95,
+      "step": 1,
+      "unit": "%",
+      "label": "Hotspot vertical position",
+      "default": 62
+    },
+    {
+      "type": "text",
+      "id": "hotspot_label",
+      "label": "Hotspot title",
+      "default": "Velvet"
+    },
+    {
+      "type": "textarea",
+      "id": "hotspot_text",
+      "label": "Hotspot text",
+      "default": "Soft velvet upper with embroidered floral detail."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#efefef"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Muted text",
+      "default": "#4a4a4a"
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Card radius",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "card_height",
+      "min": 420,
+      "max": 720,
+      "step": 10,
+      "unit": "px",
+      "label": "Card height (desktop)",
+      "default": 560
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_x",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding sides",
+      "default": 24
+    }
+  ],
+  "blocks": [
+    {
+      "type": "detail_line",
+      "name": "Detail row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Measurements"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Heel Height: 4.5\"\nPlatform Height: 1\""
+        },
+        {
+          "type": "text",
+          "id": "metafield_key",
+          "label": "Optional metafield key",
+          "info": "When set, overrides Text with product.metafields.[namespace].[key]."
+        }
+      ]
+    },
+    {
+      "type": "feature",
+      "name": "Feature bullet",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Feature",
+          "default": "Squared toe"
+        }
+      ]
+    },
+    {
+      "type": "panel",
+      "name": "Materials panel",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Materials"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_metafield_key",
+          "label": "Image metafield key",
+          "info": "Optional file/image metafield. Falls back to Image setting, then product image."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_hotspot",
+          "label": "Show hotspot",
+          "default": true
+        },
+        {
+          "type": "range",
+          "id": "hotspot_x",
+          "min": 5,
+          "max": 95,
+          "step": 1,
+          "unit": "%",
+          "label": "Hotspot horizontal",
+          "default": 48
+        },
+        {
+          "type": "range",
+          "id": "hotspot_y",
+          "min": 5,
+          "max": 95,
+          "step": 1,
+          "unit": "%",
+          "label": "Hotspot vertical",
+          "default": 62
+        },
+        {
+          "type": "text",
+          "id": "hotspot_label",
+          "label": "Hotspot title",
+          "default": "Velvet"
+        },
+        {
+          "type": "textarea",
+          "id": "hotspot_text",
+          "label": "Hotspot text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KS Product Details",
+      "blocks": [
+        {
+          "type": "detail_line",
+          "settings": {
+            "label": "Measurements",
+            "text": "Heel Height: 4.5\"\nPlatform Height: 1\"",
+            "metafield_key": "measurements"
+          }
+        },
+        {
+          "type": "detail_line",
+          "settings": {
+            "label": "Materials",
+            "text": "Velvet\nLining: sheep leather",
+            "metafield_key": "materials"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "text": "Sky high (4.5 inch)"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "text": "Squared toe"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "text": "Buckle closure"
+          }
+        },
+        {
+          "type": "panel",
+          "settings": {
+            "title": "Materials",
+            "show_hotspot": true,
+            "hotspot_label": "Velvet",
+            "hotspot_text": "Soft velvet upper with embroidered floral detail."
+          }
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": ["product"]
+  }
+}
+{% endschema %}

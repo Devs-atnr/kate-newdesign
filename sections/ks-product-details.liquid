@@ -20,6 +20,7 @@
   assign additional_raw = blank
   assign editors_notes = blank
   assign materials_image = blank
+  assign desc_html = blank
 
   if product_ref != blank
     assign style_mf = product_ref.metafields[ns][style_key]
@@ -29,64 +30,62 @@
     assign additional_mf = product_ref.metafields[ns][additional_key]
     assign notes_mf = product_ref.metafields[ns][notes_key]
     assign materials_image_mf = product_ref.metafields[ns][materials_image_key]
+    assign desc_html = product_ref.description
 
     if style_mf != blank
-      assign style_number = style_mf | metafield_text | strip
-      if style_number == blank
-        assign style_number = style_mf.value | default: style_mf | append: '' | strip_html | strip
-      endif
+      assign style_number = style_mf.value | default: style_mf | append: '' | strip_html | strip
     endif
 
+    comment
+      Prefer Kate Spade style codes (letters + digits). Ignore long numeric UPCs/barcodes.
+    endcomment
     if style_number != blank
-      assign style_non_digit = style_number | replace: '0', '' | replace: '1', '' | replace: '2', '' | replace: '3', '' | replace: '4', '' | replace: '5', '' | replace: '6', '' | replace: '7', '' | replace: '8', '' | replace: '9', ''
-      if style_non_digit == blank and style_number.size >= 10
+      assign style_letters = style_number | replace: '0', '' | replace: '1', '' | replace: '2', '' | replace: '3', '' | replace: '4', '' | replace: '5', '' | replace: '6', '' | replace: '7', '' | replace: '8', '' | replace: '9', '' | replace: '-', '' | replace: ' ', ''
+      if style_letters == blank and style_number.size >= 10
         assign style_number = blank
       endif
     endif
 
     if style_number == blank
-      assign sku_candidate = product_ref.selected_or_first_available_variant.sku | strip
+      assign sku_candidate = product_ref.selected_or_first_available_variant.sku | default: '' | strip
       if sku_candidate != blank
-        assign sku_non_digit = sku_candidate | replace: '0', '' | replace: '1', '' | replace: '2', '' | replace: '3', '' | replace: '4', '' | replace: '5', '' | replace: '6', '' | replace: '7', '' | replace: '8', '' | replace: '9', ''
-        if sku_non_digit != blank
+        assign sku_letters = sku_candidate | replace: '0', '' | replace: '1', '' | replace: '2', '' | replace: '3', '' | replace: '4', '' | replace: '5', '' | replace: '6', '' | replace: '7', '' | replace: '8', '' | replace: '9', '' | replace: '-', '' | replace: ' ', ''
+        if sku_letters != blank
           assign style_number = sku_candidate
         endif
       endif
     endif
 
     if measurements_mf != blank
-      assign measurements_raw = measurements_mf | metafield_text | strip
-      if measurements_raw == blank
-        assign measurements_raw = measurements_mf.value | default: measurements_mf | append: '' | strip_html | strip
+      if measurements_mf.type contains 'list.'
+        assign measurements_raw = measurements_mf.value
+      else
+        assign measurements_raw = measurements_mf.value | default: measurements_mf | append: '' | strip
       endif
     endif
     if materials_mf != blank
-      assign materials_raw = materials_mf | metafield_text | strip
-      if materials_raw == blank
-        assign materials_raw = materials_mf.value | default: materials_mf | append: '' | strip_html | strip
+      if materials_mf.type contains 'list.'
+        assign materials_raw = materials_mf.value
+      else
+        assign materials_raw = materials_mf.value | default: materials_mf | append: '' | strip
       endif
     endif
     if features_mf != blank
       if features_mf.type contains 'list.'
         assign features_raw = features_mf.value
       else
-        assign features_raw = features_mf | metafield_text | strip
-        if features_raw == blank
-          assign features_raw = features_mf.value | default: features_mf | append: '' | strip_html | strip
-        endif
+        assign features_raw = features_mf.value | default: features_mf | append: '' | strip
       endif
     endif
     if additional_mf != blank
-      assign additional_raw = additional_mf | metafield_text | strip
-      if additional_raw == blank
-        assign additional_raw = additional_mf.value | default: additional_mf | append: '' | strip_html | strip
+      if additional_mf.type contains 'list.'
+        assign additional_raw = additional_mf.value
+      else
+        assign additional_raw = additional_mf.value | default: additional_mf | append: '' | strip
       endif
     endif
     if notes_mf != blank
-      assign editors_notes = notes_mf | metafield_text | strip
-      if editors_notes == blank
-        assign editors_notes = notes_mf.value | default: notes_mf | append: '' | strip_html | strip
-      endif
+      assign editors_notes = notes_mf.value | default: notes_mf
     endif
 
     if materials_image_mf != blank
@@ -102,7 +101,107 @@
   assign detail_blocks = section.blocks | where: 'type', 'detail_line'
   assign feature_blocks = section.blocks | where: 'type', 'feature'
   assign panel_blocks = section.blocks | where: 'type', 'panel'
+
+  comment
+    Parse product.description HTML for Kate Spade detail headings when metafields/blocks are empty.
+  endcomment
+  if desc_html != blank
+    assign desc_plain = desc_html | strip_html | strip
+  endif
 -%}
+
+{%- capture sections_json -%}
+[
+{%- assign first_section = true -%}
+{%- if style_number != blank and section.settings.show_style_number -%}
+  {%- unless first_section -%},{%- endunless -%}
+  {"id":"style","label":{{ section.settings.style_label | default: 'Style Number' | json }},"items":[{{ style_number | json }}]}
+  {%- assign first_section = false -%}
+{%- endif -%}
+
+{%- for block in detail_blocks -%}
+  {%- liquid
+    assign row_label = block.settings.label | strip
+    assign row_label_down = row_label | downcase
+    assign row_value = block.settings.text
+    if block.settings.metafield_key != blank and product_ref != blank
+      assign row_mf = product_ref.metafields[ns][block.settings.metafield_key]
+      if row_mf != blank
+        if row_mf.type contains 'list.'
+          assign row_value = row_mf.value
+        else
+          assign row_value = row_mf.value | default: row_mf
+        endif
+      endif
+    endif
+  -%}
+  {%- if row_label != blank and row_value != blank -%}
+    {%- unless first_section -%},{%- endunless -%}
+    {"id":"block-{{ block.id }}","label":{{ row_label | json }},"html":{{ row_value | json }},"isFeatures":{% if row_label_down contains 'feature' %}true{% else %}false{% endif %}}
+    {%- assign first_section = false -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- if detail_blocks.size == 0 -%}
+  {%- if measurements_raw != blank -%}
+    {%- unless first_section -%},{%- endunless -%}
+    {"id":"measurements","label":{{ section.settings.measurements_label | default: 'Measurements' | json }},"raw":{{ measurements_raw | json }},"isList":{% if measurements_mf.type contains 'list.' %}true{% else %}false{% endif %}}
+    {%- assign first_section = false -%}
+  {%- endif -%}
+  {%- if materials_raw != blank -%}
+    {%- unless first_section -%},{%- endunless -%}
+    {"id":"materials","label":{{ section.settings.materials_label | default: 'Materials' | json }},"raw":{{ materials_raw | json }},"isList":{% if materials_mf.type contains 'list.' %}true{% else %}false{% endif %}}
+    {%- assign first_section = false -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- if feature_blocks.size > 0 or features_raw != blank -%}
+  {%- unless first_section -%},{%- endunless -%}
+  {"id":"features","label":{{ section.settings.features_label | default: 'Features' | json }},"isFeatures":true
+  {%- if feature_blocks.size > 0 -%}
+    ,"items":[
+    {%- for block in feature_blocks -%}
+      {%- if block.settings.text != blank -%}
+        {%- unless forloop.first -%},{%- endunless -%}{{ block.settings.text | json }}
+      {%- endif -%}
+    {%- endfor -%}
+    ]
+  {%- elsif features_mf.type contains 'list.' -%}
+    ,"items":[
+    {%- for item in features_raw -%}
+      {%- unless forloop.first -%},{%- endunless -%}{{ item | json }}
+    {%- endfor -%}
+    ]
+  {%- else -%}
+    ,"raw":{{ features_raw | json }}
+  {%- endif -%}
+  }
+  {%- assign first_section = false -%}
+{%- endif -%}
+
+{%- assign has_additional_block = false -%}
+{%- for block in detail_blocks -%}
+  {%- assign row_label_down = block.settings.label | downcase -%}
+  {%- if row_label_down contains 'additional' -%}
+    {%- assign has_additional_block = true -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if has_additional_block == false and additional_raw != blank -%}
+  {%- unless first_section -%},{%- endunless -%}
+  {"id":"additional","label":{{ section.settings.additional_label | default: 'Additional Details' | json }},"raw":{{ additional_raw | json }},"isList":{% if additional_mf.type contains 'list.' %}true{% else %}false{% endif %}}
+  {%- assign first_section = false -%}
+{%- endif -%}
+
+{%- if editors_notes != blank and section.settings.show_editors_notes -%}
+  {%- unless first_section -%},{%- endunless -%}
+  {"id":"notes","label":{{ section.settings.notes_label | default: "Editor's Notes" | json }},"html":{{ editors_notes | json }},"isNotes":true}
+  {%- assign first_section = false -%}
+{%- elsif section.settings.show_editors_notes and desc_html != blank and editors_notes == blank and detail_blocks.size == 0 and measurements_raw == blank and materials_raw == blank -%}
+  {%- unless first_section -%},{%- endunless -%}
+  {"id":"notes","label":{{ section.settings.notes_label | default: "Editor's Notes" | json }},"html":{{ desc_html | json }},"isNotes":true}
+{%- endif -%}
+]
+{%- endcapture -%}
 
 <section
   id="KsDetails-{{ section.id }}"
@@ -112,16 +211,17 @@
     --ks-details-bg: {{ section.settings.background | default: '#f2f2f2' }};
     --ks-details-card: {{ section.settings.card_background | default: '#ffffff' }};
     --ks-details-ink: {{ section.settings.text_color | default: '#111111' }};
-    --ks-details-muted: {{ section.settings.muted_color | default: '#333333' }};
+    --ks-details-muted: {{ section.settings.muted_color | default: '#222222' }};
+    --ks-details-media: {{ section.settings.media_background | default: '#ececec' }};
     --ks-details-pad-y: {{ section.settings.padding_top }}px;
     --ks-details-pad-b: {{ section.settings.padding_bottom }}px;
     --ks-details-pad-x: {{ section.settings.padding_x }}px;
     --ks-details-radius: {{ section.settings.card_radius }}px;
     --ks-details-card-h: {{ section.settings.card_height }}px;
-    --ks-font-heading: {{ section.settings.font_heading | default: "GaramondMTPro, GaramondMTProRegular, Baskerville, Georgia, 'Times New Roman', serif" }};
-    --ks-font-label: {{ section.settings.font_label | default: 'HelveticaLTPro-Bold, HelveticaNeueLTPro-BdEx, Helvetica, Arial, sans-serif' }};
-    --ks-font-body: {{ section.settings.font_body | default: "-apple-system, BlinkMacSystemFont, 'Segoe UI', HelveticaLTPro-Roman, Helvetica, Arial, sans-serif" }};
-    --ks-font-panel: {{ section.settings.font_panel | default: 'HelveticaLTPro-Roman, Helvetica, Arial, sans-serif' }};
+    --ks-details-heading-size: {{ section.settings.heading_size }}px;
+    --ks-details-nav-size: {{ section.settings.nav_size }}px;
+    --ks-details-section-size: {{ section.settings.section_title_size }}px;
+    --ks-details-body-size: {{ section.settings.body_size }}px;
   "
 >
   <div class="ks-details__inner">
@@ -131,131 +231,173 @@
 
     <div class="ks-details__grid">
       <article class="ks-details__card ks-details__card--info">
-        <div class="ks-details__scroll-shell">
-        <div class="ks-details__scroll" data-ks-details-scroll>
-          {%- if style_number != blank and section.settings.show_style_number -%}
-            <div class="ks-details__row">
-              <span class="ks-details__label">{{ section.settings.style_label | default: 'Style Number' | escape }}</span>
-              <span class="ks-details__value">{{ style_number | escape }}</span>
-            </div>
-          {%- endif -%}
+        <div class="ks-details__info-layout">
+          <nav class="ks-details__toc" data-ks-details-toc aria-label="Product detail sections"></nav>
+          <div class="ks-details__scroll" data-ks-details-scroll>
+            <div class="ks-details__content" data-ks-details-content>
+              {%- comment -%} Server-rendered fallback content (also hydrated into TOC by JS) {%- endcomment -%}
 
-          {%- for block in detail_blocks -%}
-            {%- assign row_label_down = block.settings.label | downcase -%}
-            {%- unless row_label_down contains 'additional' -%}
-              {%- liquid
-                assign row_label = block.settings.label
-                assign row_value = blank
-                assign row_mf = blank
-                if block.settings.metafield_key != blank and product_ref != blank
-                  assign row_mf = product_ref.metafields[ns][block.settings.metafield_key]
-                  if row_mf != blank
-                    assign row_value = row_mf | metafield_text | strip
-                    if row_value == blank
-                      assign row_value = row_mf.value | default: row_mf | append: '' | strip_html | strip
-                    endif
-                  endif
-                elsif block.settings.text != blank
-                  assign row_value = block.settings.text | strip_html | strip
-                endif
-              -%}
-              {%- if row_value != blank -%}
-                <div class="ks-details__row" {{ block.shopify_attributes }}>
-                  <span class="ks-details__label">{{ row_label | escape }}</span>
-                  <span class="ks-details__value">{{ row_value | escape | newline_to_br }}</span>
-                </div>
+              {%- if style_number != blank and section.settings.show_style_number -%}
+                <section class="ks-details__section" id="KsDetails-{{ section.id }}-style" data-ks-details-section data-label="{{ section.settings.style_label | default: 'Style Number' | escape }}">
+                  <h3 class="ks-details__section-title">{{ section.settings.style_label | default: 'Style Number' | escape }}</h3>
+                  <ul class="ks-details__list"><li>{{ style_number | escape }}</li></ul>
+                </section>
               {%- endif -%}
-            {%- endunless -%}
-          {%- endfor -%}
 
-          {%- if detail_blocks.size == 0 -%}
-            {%- if measurements_raw != blank -%}
-              <div class="ks-details__row">
-                <span class="ks-details__label">{{ section.settings.measurements_label | default: 'Measurements' | escape }}</span>
-                <span class="ks-details__value">{{ measurements_raw | escape | newline_to_br }}</span>
-              </div>
-            {%- endif -%}
-            {%- if materials_raw != blank -%}
-              <div class="ks-details__row">
-                <span class="ks-details__label">{{ section.settings.materials_label | default: 'Materials' | escape }}</span>
-                <span class="ks-details__value">{{ materials_raw | escape | newline_to_br }}</span>
-              </div>
-            {%- endif -%}
-          {%- endif -%}
-
-          {%- if features_raw != blank or feature_blocks.size > 0 -%}
-            <div class="ks-details__row ks-details__row--features">
-              <span class="ks-details__label">{{ section.settings.features_label | default: 'Features' | escape }}</span>
-              <span class="ks-details__value">
-                {%- if features_raw != blank -%}
-                  {%- if features_mf.type contains 'list.' -%}
-                    {%- for item in features_raw -%}
-                      <span class="ks-details__line">{{ item | strip_html | strip | escape }}</span>
-                    {%- endfor -%}
-                  {%- else -%}
-                    {%- assign feature_lines = features_raw | newline_to_br | split: '<br />' -%}
-                    {%- for line in feature_lines -%}
-                      {%- assign clean = line | strip_html | strip -%}
-                      {%- if clean != blank -%}
-                        <span class="ks-details__line">{{ clean | escape }}</span>
-                      {%- endif -%}
-                    {%- endfor -%}
+              {%- for block in detail_blocks -%}
+                {%- assign row_label_down = block.settings.label | downcase -%}
+                {%- unless row_label_down contains 'additional' -%}
+                  {%- liquid
+                    assign row_label = block.settings.label
+                    assign row_value = block.settings.text
+                    if block.settings.metafield_key != blank and product_ref != blank
+                      assign row_mf = product_ref.metafields[ns][block.settings.metafield_key]
+                      if row_mf != blank
+                        assign row_value = row_mf.value | default: row_mf
+                      endif
+                    endif
+                  -%}
+                  {%- if row_label != blank and row_value != blank -%}
+                    <section class="ks-details__section" id="KsDetails-{{ section.id }}-{{ block.id }}" data-ks-details-section data-label="{{ row_label | escape }}" {{ block.shopify_attributes }}>
+                      <h3 class="ks-details__section-title">{{ row_label | escape }}</h3>
+                      <div class="ks-details__section-body">
+                        {%- assign value_text = row_value | append: '' -%}
+                        {%- if value_text contains '<' -%}
+                          {{ row_value }}
+                        {%- else -%}
+                          <ul class="ks-details__list">
+                            {%- assign lines = value_text | newline_to_br | split: '<br />' -%}
+                            {%- for line in lines -%}
+                              {%- assign clean = line | strip_html | strip -%}
+                              {%- if clean != blank -%}
+                                <li>{{ clean | escape }}</li>
+                              {%- endif -%}
+                            {%- endfor -%}
+                          </ul>
+                        {%- endif -%}
+                      </div>
+                    </section>
                   {%- endif -%}
-                {%- else -%}
-                  {%- for block in feature_blocks -%}
-                    {%- if block.settings.text != blank -%}
-                      <span class="ks-details__line" {{ block.shopify_attributes }}>{{ block.settings.text | strip_html | strip | escape }}</span>
-                    {%- endif -%}
-                  {%- endfor -%}
+                {%- endunless -%}
+              {%- endfor -%}
+
+              {%- if detail_blocks.size == 0 -%}
+                {%- if measurements_raw != blank -%}
+                  <section class="ks-details__section" id="KsDetails-{{ section.id }}-measurements" data-ks-details-section data-label="{{ section.settings.measurements_label | default: 'Measurements' | escape }}">
+                    <h3 class="ks-details__section-title">{{ section.settings.measurements_label | default: 'Measurements' | escape }}</h3>
+                    <ul class="ks-details__list">
+                      {%- if measurements_mf.type contains 'list.' -%}
+                        {%- for item in measurements_raw -%}<li>{{ item }}</li>{%- endfor -%}
+                      {%- else -%}
+                        {%- assign lines = measurements_raw | newline_to_br | split: '<br />' -%}
+                        {%- for line in lines -%}
+                          {%- assign clean = line | strip_html | strip -%}
+                          {%- if clean != blank -%}<li>{{ clean | escape }}</li>{%- endif -%}
+                        {%- endfor -%}
+                      {%- endif -%}
+                    </ul>
+                  </section>
                 {%- endif -%}
-              </span>
-            </div>
-          {%- endif -%}
 
-          {%- assign has_additional_block = false -%}
-          {%- for block in detail_blocks -%}
-            {%- assign row_label_down = block.settings.label | downcase -%}
-            {%- if row_label_down contains 'additional' -%}
-              {%- liquid
-                assign row_label = block.settings.label
-                assign row_value = blank
-                if block.settings.metafield_key != blank and product_ref != blank
-                  assign row_mf = product_ref.metafields[ns][block.settings.metafield_key]
-                  if row_mf != blank
-                    assign row_value = row_mf | metafield_text | strip
-                    if row_value == blank
-                      assign row_value = row_mf.value | default: row_mf | append: '' | strip_html | strip
-                    endif
-                  endif
-                elsif block.settings.text != blank
-                  assign row_value = block.settings.text | strip_html | strip
-                endif
-              -%}
-              {%- if row_value != blank -%}
-                {%- assign has_additional_block = true -%}
-                <div class="ks-details__row" {{ block.shopify_attributes }}>
-                  <span class="ks-details__label">{{ row_label | escape }}</span>
-                  <span class="ks-details__value">{{ row_value | escape | newline_to_br }}</span>
-                </div>
+                {%- if materials_raw != blank -%}
+                  <section class="ks-details__section" id="KsDetails-{{ section.id }}-materials" data-ks-details-section data-label="{{ section.settings.materials_label | default: 'Materials' | escape }}">
+                    <h3 class="ks-details__section-title">{{ section.settings.materials_label | default: 'Materials' | escape }}</h3>
+                    <ul class="ks-details__list">
+                      {%- if materials_mf.type contains 'list.' -%}
+                        {%- for item in materials_raw -%}<li>{{ item }}</li>{%- endfor -%}
+                      {%- else -%}
+                        {%- assign lines = materials_raw | newline_to_br | split: '<br />' -%}
+                        {%- for line in lines -%}
+                          {%- assign clean = line | strip_html | strip -%}
+                          {%- if clean != blank -%}<li>{{ clean | escape }}</li>{%- endif -%}
+                        {%- endfor -%}
+                      {%- endif -%}
+                    </ul>
+                  </section>
+                {%- endif -%}
               {%- endif -%}
-            {%- endif -%}
-          {%- endfor -%}
 
-          {%- if has_additional_block == false and additional_raw != blank -%}
-            <div class="ks-details__row">
-              <span class="ks-details__label">{{ section.settings.additional_label | default: 'Additional Details' | escape }}</span>
-              <span class="ks-details__value">{{ additional_raw | escape | newline_to_br }}</span>
-            </div>
-          {%- endif -%}
+              {%- if feature_blocks.size > 0 or features_raw != blank -%}
+                <section class="ks-details__section" id="KsDetails-{{ section.id }}-features" data-ks-details-section data-label="{{ section.settings.features_label | default: 'Features' | escape }}">
+                  <h3 class="ks-details__section-title">{{ section.settings.features_label | default: 'Features' | escape }}</h3>
+                  <ul class="ks-details__list">
+                    {%- if feature_blocks.size > 0 -%}
+                      {%- for block in feature_blocks -%}
+                        {%- if block.settings.text != blank -%}
+                          <li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    {%- elsif features_mf.type contains 'list.' -%}
+                      {%- for item in features_raw -%}<li>{{ item }}</li>{%- endfor -%}
+                    {%- else -%}
+                      {%- assign lines = features_raw | newline_to_br | split: '<br />' -%}
+                      {%- for line in lines -%}
+                        {%- assign clean = line | strip_html | strip -%}
+                        {%- if clean != blank -%}<li>{{ clean | escape }}</li>{%- endif -%}
+                      {%- endfor -%}
+                    {%- endif -%}
+                  </ul>
+                </section>
+              {%- endif -%}
 
-          {%- if editors_notes != blank and section.settings.show_editors_notes -%}
-            <div class="ks-details__row ks-details__row--notes">
-              <span class="ks-details__label">{{ section.settings.notes_label | default: "Editor's Notes" | escape }}</span>
-              <span class="ks-details__value">{{ editors_notes | escape | newline_to_br }}</span>
+              {%- for block in detail_blocks -%}
+                {%- assign row_label_down = block.settings.label | downcase -%}
+                {%- if row_label_down contains 'additional' -%}
+                  {%- liquid
+                    assign row_label = block.settings.label
+                    assign row_value = block.settings.text
+                    if block.settings.metafield_key != blank and product_ref != blank
+                      assign row_mf = product_ref.metafields[ns][block.settings.metafield_key]
+                      if row_mf != blank
+                        assign row_value = row_mf.value | default: row_mf
+                      endif
+                    endif
+                  -%}
+                  {%- if row_label != blank and row_value != blank -%}
+                    <section class="ks-details__section" id="KsDetails-{{ section.id }}-{{ block.id }}" data-ks-details-section data-label="{{ row_label | escape }}" {{ block.shopify_attributes }}>
+                      <h3 class="ks-details__section-title">{{ row_label | escape }}</h3>
+                      <ul class="ks-details__list">
+                        {%- assign lines = row_value | append: '' | newline_to_br | split: '<br />' -%}
+                        {%- for line in lines -%}
+                          {%- assign clean = line | strip_html | strip -%}
+                          {%- if clean != blank -%}<li>{{ clean | escape }}</li>{%- endif -%}
+                        {%- endfor -%}
+                      </ul>
+                    </section>
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+
+              {%- if has_additional_block == false and additional_raw != blank -%}
+                <section class="ks-details__section" id="KsDetails-{{ section.id }}-additional" data-ks-details-section data-label="{{ section.settings.additional_label | default: 'Additional Details' | escape }}">
+                  <h3 class="ks-details__section-title">{{ section.settings.additional_label | default: 'Additional Details' | escape }}</h3>
+                  <ul class="ks-details__list">
+                    {%- if additional_mf.type contains 'list.' -%}
+                      {%- for item in additional_raw -%}<li>{{ item }}</li>{%- endfor -%}
+                    {%- else -%}
+                      {%- assign lines = additional_raw | newline_to_br | split: '<br />' -%}
+                      {%- for line in lines -%}
+                        {%- assign clean = line | strip_html | strip -%}
+                        {%- if clean != blank -%}<li>{{ clean | escape }}</li>{%- endif -%}
+                      {%- endfor -%}
+                    {%- endif -%}
+                  </ul>
+                </section>
+              {%- endif -%}
+
+              {%- if editors_notes != blank and section.settings.show_editors_notes -%}
+                <section class="ks-details__section" id="KsDetails-{{ section.id }}-notes" data-ks-details-section data-label="{{ section.settings.notes_label | default: "Editor's Notes" | escape }}">
+                  <h3 class="ks-details__section-title">{{ section.settings.notes_label | default: "Editor's Notes" | escape }}</h3>
+                  <div class="ks-details__notes-body rte">{{ editors_notes }}</div>
+                </section>
+              {%- endif -%}
+
+              {%- comment -%} Hidden source: parse description headings client-side if no structured sections {%- endcomment -%}
+              {%- if desc_html != blank -%}
+                <template data-ks-details-description>{{ desc_html }}</template>
+              {%- endif -%}
             </div>
-          {%- endif -%}
-        </div>
-        <div class="ks-details__scrollbar" aria-hidden="true"><div class="ks-details__scrollbar-thumb" data-ks-details-thumb></div></div>
+          </div>
         </div>
 
         {%- if section.settings.show_size_guide -%}
@@ -283,34 +425,31 @@
                 if panel_image == blank
                   assign panel_image = materials_image
                 endif
+                if panel_image.preview_image != blank
+                  assign panel_render = panel_image.preview_image
+                else
+                  assign panel_render = panel_image
+                endif
+                assign panel_alt = panel_title | default: product_ref.title
               -%}
               <article class="ks-details__card ks-details__card--panel" {{ block.shopify_attributes }}>
                 {%- if panel_title != blank -%}
                   <h3 class="ks-details__panel-title">{{ panel_title | escape }}</h3>
                 {%- endif -%}
                 <div class="ks-details__panel-media">
-                  {%- liquid
-                    assign panel_alt = panel_title | default: product_ref.title
-                    if panel_image.preview_image != blank
-                      assign panel_render = panel_image.preview_image
-                    else
-                      assign panel_render = panel_image
-                    endif
-                  -%}
                   {%- if panel_render != blank -%}
                     {{
                       panel_render
-                      | image_url: width: 1200
+                      | image_url: width: 1400
                       | image_tag:
                         loading: 'lazy',
-                        widths: '400, 600, 800, 1000, 1200',
-                        sizes: '(min-width: 990px) 34vw, 100vw',
+                        widths: '480, 720, 960, 1200, 1400',
+                        sizes: '(min-width: 990px) 48vw, 100vw',
                         alt: panel_alt
                     }}
                   {%- else -%}
                     <div class="ks-details__panel-placeholder" aria-hidden="true"></div>
                   {%- endif -%}
-
                   {%- if block.settings.show_hotspot -%}
                     <button
                       type="button"
@@ -324,12 +463,8 @@
                     </button>
                     {%- if block.settings.hotspot_label != blank or block.settings.hotspot_text != blank -%}
                       <div class="ks-details__hotspot-tip" hidden data-ks-details-hotspot-tip>
-                        {%- if block.settings.hotspot_label != blank -%}
-                          <strong>{{ block.settings.hotspot_label | escape }}</strong>
-                        {%- endif -%}
-                        {%- if block.settings.hotspot_text != blank -%}
-                          <p>{{ block.settings.hotspot_text | escape }}</p>
-                        {%- endif -%}
+                        {%- if block.settings.hotspot_label != blank -%}<strong>{{ block.settings.hotspot_label | escape }}</strong>{%- endif -%}
+                        {%- if block.settings.hotspot_text != blank -%}<p>{{ block.settings.hotspot_text | escape }}</p>{%- endif -%}
                       </div>
                     {%- endif -%}
                   {%- endif -%}
@@ -337,31 +472,30 @@
               </article>
             {%- endfor -%}
           {%- else -%}
+            {%- liquid
+              if materials_image.preview_image != blank
+                assign default_render = materials_image.preview_image
+              else
+                assign default_render = materials_image
+              endif
+              assign default_alt = product_ref.title
+            -%}
             <article class="ks-details__card ks-details__card--panel">
               <h3 class="ks-details__panel-title">{{ section.settings.materials_panel_title | default: 'Materials' | escape }}</h3>
               <div class="ks-details__panel-media">
-                {%- liquid
-                  assign default_alt = product_ref.title
-                  if materials_image.preview_image != blank
-                    assign default_render = materials_image.preview_image
-                  else
-                    assign default_render = materials_image
-                  endif
-                -%}
                 {%- if default_render != blank -%}
                   {{
                     default_render
-                    | image_url: width: 1200
+                    | image_url: width: 1400
                     | image_tag:
                       loading: 'lazy',
-                      widths: '400, 600, 800, 1000, 1200',
-                      sizes: '(min-width: 990px) 34vw, 100vw',
+                      widths: '480, 720, 960, 1200, 1400',
+                      sizes: '(min-width: 990px) 48vw, 100vw',
                       alt: default_alt
                   }}
                 {%- else -%}
                   <div class="ks-details__panel-placeholder" aria-hidden="true"></div>
                 {%- endif -%}
-
                 {%- if section.settings.show_default_hotspot -%}
                   <button
                     type="button"
@@ -375,12 +509,8 @@
                   </button>
                   {%- if section.settings.hotspot_label != blank or section.settings.hotspot_text != blank -%}
                     <div class="ks-details__hotspot-tip" hidden data-ks-details-hotspot-tip>
-                      {%- if section.settings.hotspot_label != blank -%}
-                        <strong>{{ section.settings.hotspot_label | escape }}</strong>
-                      {%- endif -%}
-                      {%- if section.settings.hotspot_text != blank -%}
-                        <p>{{ section.settings.hotspot_text | escape }}</p>
-                      {%- endif -%}
+                      {%- if section.settings.hotspot_label != blank -%}<strong>{{ section.settings.hotspot_label | escape }}</strong>{%- endif -%}
+                      {%- if section.settings.hotspot_text != blank -%}<p>{{ section.settings.hotspot_text | escape }}</p>{%- endif -%}
                     </div>
                   {%- endif -%}
                 {%- endif -%}
@@ -399,52 +529,42 @@
 
 {% stylesheet %}
   .ks-details {
+    --ks-serif: Georgia, "Times New Roman", Times, serif;
+    --ks-sans: Helvetica, Arial, sans-serif;
     background: var(--ks-details-bg, #f2f2f2);
     color: var(--ks-details-ink, #111);
-    padding: var(--ks-details-pad-y, 40px) var(--ks-details-pad-x, 24px) var(--ks-details-pad-b, 36px);
+    padding: var(--ks-details-pad-y, 40px) var(--ks-details-pad-x, 20px) var(--ks-details-pad-b, 36px);
     box-sizing: border-box;
     width: 100%;
-    max-width: 100%;
   }
 
-  /*
-    Kate Spade layout: heading + two cards sit in the LEFT ~50% of the screen.
-    Right half stays empty.
-  */
   .ks-details__inner {
-    width: 50%;
-    max-width: 50%;
+    width: 100%;
+    max-width: none;
     margin: 0;
-    padding: 0;
-    box-sizing: border-box;
   }
 
-  /* Kate Spade inspect: KateSerifRegular 32/32 weight 400 ls 0.2px */
   .ks-details__heading {
-    margin: 0 0 16px;
-    font-family: var(--ks-font-heading);
-    font-size: 32px;
-    font-weight: 400;
-    letter-spacing: 0.2px;
-    line-height: 32px;
-    color: #000000;
-    text-align: left;
+    margin: 0 0 22px;
+    font-family: var(--ks-serif);
+    font-size: var(--ks-details-heading-size, 40px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: #111;
   }
 
-  /* Specs ~62%, Materials ~38% inside the left half */
   .ks-details__grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px;
     align-items: stretch;
     width: 100%;
   }
 
   .ks-details__card {
-    background: var(--ks-details-card, #ffffff);
-    border: 1px solid #e8e8e8;
-    border-radius: var(--ks-details-radius, 16px);
-    box-shadow: none;
+    background: var(--ks-details-card, #fff);
+    border-radius: var(--ks-details-radius, 18px);
     box-sizing: border-box;
     min-width: 0;
     width: 100%;
@@ -453,127 +573,128 @@
   .ks-details__card--info {
     display: flex;
     flex-direction: column;
-    width: 100%;
-    height: var(--ks-details-card-h, 520px);
-    max-height: var(--ks-details-card-h, 520px);
-    padding: 26px 4px 18px 24px;
+    height: var(--ks-details-card-h, 560px);
+    max-height: var(--ks-details-card-h, 560px);
+    padding: 28px 12px 22px 28px;
   }
 
-  /* Hide native scrollbar (arrows included); draw a 2px custom line instead */
-  .ks-details__scroll-shell {
-    position: relative;
+  .ks-details__info-layout {
+    display: grid;
+    grid-template-columns: minmax(150px, 34%) minmax(0, 1fr);
+    gap: 18px;
     flex: 1 1 auto;
     min-height: 0;
+  }
+
+  .ks-details__toc {
     display: flex;
     flex-direction: column;
+    gap: 14px;
+    padding-top: 4px;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+
+  .ks-details__toc::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ks-details__toc-btn {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    font-family: var(--ks-sans);
+    font-size: var(--ks-details-nav-size, 13px);
+    font-weight: 700;
+    line-height: 1.35;
+    color: #111;
+    cursor: pointer;
+  }
+
+  .ks-details__toc-btn.is-active {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .ks-details__scroll {
-    flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
-    overflow-x: hidden;
     padding-right: 14px;
-    scroll-behavior: smooth;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+    scrollbar-width: thin;
+    scrollbar-color: #c8c8c8 transparent;
   }
 
   .ks-details__scroll::-webkit-scrollbar {
-    width: 0 !important;
-    height: 0 !important;
-    display: none !important;
+    width: 6px;
   }
 
-  .ks-details__scrollbar {
-    position: absolute;
-    top: 0;
-    right: 4px;
-    bottom: 0;
-    width: 2px;
-    background: #ececec;
-    border-radius: 0;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 120ms ease;
+  .ks-details__scroll::-webkit-scrollbar-thumb {
+    background: #c8c8c8;
+    border-radius: 999px;
   }
 
-  .ks-details__scroll-shell.is-scrollable .ks-details__scrollbar {
-    opacity: 1;
+  .ks-details__section + .ks-details__section {
+    margin-top: 28px;
   }
 
-  .ks-details__scrollbar-thumb {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 2px;
-    background: #717171;
-    border-radius: 0;
-    min-height: 24px;
+  .ks-details__section-title {
+    margin: 0 0 12px;
+    font-family: var(--ks-serif);
+    font-size: var(--ks-details-section-size, 28px);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    color: #111;
   }
 
-  /* Each row = label LEFT + value RIGHT (never a sidebar) */
-  .ks-details__row {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    align-items: flex-start !important;
-    justify-content: flex-start !important;
-    gap: 32px;
-    width: 100%;
-    box-sizing: border-box;
-    padding: 0 0 28px;
+  .ks-details__list {
+    margin: 0;
+    padding-left: 1.15em;
+    font-family: var(--ks-sans);
+    font-size: var(--ks-details-body-size, 14px);
+    line-height: 1.55;
+    color: var(--ks-details-muted, #222);
+  }
+
+  .ks-details__list li + li {
+    margin-top: 4px;
+  }
+
+  .ks-details__notes-body,
+  .ks-details__notes-body p,
+  .ks-details__section-body {
+    font-family: var(--ks-sans);
+    font-size: var(--ks-details-body-size, 14px);
+    line-height: 1.55;
+    color: var(--ks-details-muted, #222);
     margin: 0;
   }
 
-  .ks-details__label {
-    flex: 0 0 180px;
-    width: 180px;
-    max-width: 180px;
-    font-family: var(--ks-font-label);
-    font-weight: 500;
-    font-size: 16px;
-    line-height: 24px;
-    letter-spacing: 0.4px;
-    color: #000000;
-    text-align: left;
-  }
-
-  .ks-details__value {
-    flex: 1 1 auto;
-    min-width: 0;
-    font-family: var(--ks-font-body);
-    font-weight: 400;
-    font-size: 16px;
-    line-height: 24px;
-    letter-spacing: 0;
-    color: #1a202c;
-    text-align: left;
-  }
-
-  .ks-details__line {
-    display: block;
+  .ks-details__notes-body p + p {
+    margin-top: 10px;
   }
 
   .ks-details__actions {
     flex: 0 0 auto;
-    padding-top: 16px;
+    padding-top: 18px;
   }
 
   .ks-details__size-guide {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 34px;
-    padding: 0 16px;
+    min-height: 36px;
+    padding: 0 18px;
     border: 0;
     border-radius: 999px;
-    background: #111111;
-    color: #ffffff;
-    font-family: HelveticaLTPro-Bold, Helvetica, Arial, sans-serif;
-    font-size: 12px;
+    background: #111;
+    color: #fff;
+    font-family: var(--ks-sans);
+    font-size: 13px;
     font-weight: 700;
-    letter-spacing: 0.01em;
     cursor: pointer;
   }
 
@@ -584,7 +705,7 @@
   .ks-details__panels {
     min-width: 0;
     width: 100%;
-    height: var(--ks-details-card-h, 520px);
+    height: var(--ks-details-card-h, 560px);
   }
 
   .ks-details__panels-track {
@@ -601,26 +722,23 @@
   }
 
   .ks-details__card--panel {
-    position: relative;
     flex: 0 0 100%;
     width: 100%;
     height: 100%;
     scroll-snap-align: start;
-    padding: 22px 22px 20px;
+    padding: 22px;
     display: flex;
     flex-direction: column;
+    box-sizing: border-box;
   }
 
-  /* Kate Spade inspect: MaisonNeueBook 24/29 weight 400 */
   .ks-details__panel-title {
-    margin: 0 0 12px;
+    margin: 0 0 14px;
     text-align: center;
-    font-family: var(--ks-font-panel);
-    font-size: 24px;
-    font-weight: 400;
-    letter-spacing: 0;
-    line-height: 29px;
-    color: #000000;
+    font-family: var(--ks-serif);
+    font-size: 22px;
+    font-weight: 500;
+    color: #111;
   }
 
   .ks-details__panel-media {
@@ -629,7 +747,7 @@
     min-height: 0;
     border-radius: 12px;
     overflow: hidden;
-    background: #f4f4f4;
+    background: var(--ks-details-media, #ececec);
   }
 
   .ks-details__panel-media img,
@@ -642,7 +760,7 @@
   }
 
   .ks-details__panel-placeholder {
-    background: linear-gradient(135deg, #ececec, #f7f7f7);
+    background: linear-gradient(135deg, #e8e8e8, #f5f5f5);
   }
 
   .ks-details__hotspot {
@@ -674,9 +792,9 @@
     z-index: 3;
     padding: 14px 16px;
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.96);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-    font-family: Helvetica, Arial, sans-serif;
+    font-family: var(--ks-sans);
     font-size: 13px;
     line-height: 1.45;
     color: #111;
@@ -685,7 +803,6 @@
   .ks-details__hotspot-tip strong {
     display: block;
     margin-bottom: 4px;
-    font-weight: 700;
   }
 
   .ks-details__hotspot-tip p {
@@ -696,56 +813,39 @@
   .ks-details__pager {
     display: flex;
     justify-content: center;
-    width: 100%;
     margin-top: 18px;
   }
 
   .ks-details__pager-pill {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 6px;
-    min-height: 16px;
-    padding: 6px 12px;
+    gap: 8px;
+    min-height: 18px;
+    padding: 8px 14px;
     border-radius: 999px;
-    background: #ffffff;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
   }
 
   .ks-details__dot {
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
     padding: 0;
     border: 0;
     border-radius: 999px;
-    background: #c8c8c8;
+    background: #d2d2d2;
     cursor: pointer;
-    transition: width 160ms ease, background-color 160ms ease, border-radius 160ms ease;
+    transition: width 160ms ease, background-color 160ms ease;
   }
 
   .ks-details__dot.is-active {
-    width: 18px;
-    height: 6px;
-    border-radius: 999px;
-    background: #111111;
-  }
-
-  @media screen and (max-width: 1199px) {
-    .ks-details__inner {
-      width: min(58%, 680px);
-      max-width: 58%;
-    }
+    width: 24px;
+    background: #111;
   }
 
   @media screen and (max-width: 989px) {
-    .ks-details {
-      padding-left: 16px;
-      padding-right: 16px;
-    }
-
-    .ks-details__inner {
-      width: 100%;
-      max-width: 100%;
+    .ks-details__heading {
+      font-size: 32px;
     }
 
     .ks-details__grid {
@@ -756,39 +856,38 @@
     .ks-details__panels {
       height: auto;
       max-height: none;
-      width: 100%;
     }
 
     .ks-details__card--info {
-      min-height: 420px;
-      max-height: 560px;
+      min-height: 460px;
+      max-height: 620px;
+      padding: 22px 12px 18px 20px;
+    }
+
+    .ks-details__info-layout {
+      grid-template-columns: minmax(120px, 38%) minmax(0, 1fr);
+      gap: 12px;
     }
 
     .ks-details__panels {
       height: 460px;
     }
 
-    .ks-details__row {
-      gap: 16px;
-      padding-bottom: 22px;
-    }
-
-    .ks-details__label {
-      flex-basis: 140px;
-      width: 140px;
-      max-width: 140px;
+    .ks-details__section-title {
+      font-size: 24px;
     }
   }
 
-  @media screen and (max-width: 549px) {
-    .ks-details__row {
-      gap: 12px;
+  @media screen and (max-width: 749px) {
+    .ks-details__info-layout {
+      grid-template-columns: 1fr;
     }
 
-    .ks-details__label {
-      flex-basis: 120px;
-      width: 120px;
-      max-width: 120px;
+    .ks-details__toc {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      max-height: none;
     }
   }
 {% endstylesheet %}
@@ -799,35 +898,135 @@
     if (!root || root.dataset.ready === 'true') return;
     root.dataset.ready = 'true';
 
+    var toc = root.querySelector('[data-ks-details-toc]');
+    var scrollBox = root.querySelector('[data-ks-details-scroll]');
+    var content = root.querySelector('[data-ks-details-content]');
     var track = root.querySelector('[data-ks-details-track]');
     var pager = root.querySelector('[data-ks-details-pager]');
     var pill = root.querySelector('.ks-details__pager-pill');
     var panels = track ? Array.prototype.slice.call(track.children) : [];
-    var scrollEl = root.querySelector('[data-ks-details-scroll]');
-    var scrollShell = scrollEl && scrollEl.parentElement;
-    var thumb = root.querySelector('[data-ks-details-thumb]');
 
-    function syncScrollbar() {
-      if (!scrollEl || !scrollShell || !thumb) return;
-      var view = scrollEl.clientHeight;
-      var full = scrollEl.scrollHeight;
-      if (full <= view + 1) {
-        scrollShell.classList.remove('is-scrollable');
-        return;
+    function parseDescription() {
+      var tpl = root.querySelector('[data-ks-details-description]');
+      if (!tpl || !content) return;
+      var existing = content.querySelectorAll('[data-ks-details-section]');
+      if (existing.length) return;
+
+      var html = tpl.innerHTML || '';
+      if (!html.trim()) return;
+
+      var wrap = document.createElement('div');
+      wrap.innerHTML = html;
+
+      var headings = wrap.querySelectorAll('h1, h2, h3, h4, strong, b');
+      var pairs = [];
+      var known = /style\s*number|measurement|material|feature|additional|editor/i;
+
+      function collectUntilNext(start) {
+        var parts = [];
+        var node = start.nextSibling;
+        while (node) {
+          if (node.nodeType === 1) {
+            var tag = node.tagName.toLowerCase();
+            if (/^h[1-4]$/.test(tag)) break;
+            if ((tag === 'strong' || tag === 'b') && known.test((node.textContent || '').trim())) break;
+          }
+          if (node.nodeType === 1 || (node.nodeType === 3 && node.textContent.trim())) {
+            parts.push(node.outerHTML || node.textContent);
+          }
+          node = node.nextSibling;
+        }
+        return parts.join('').trim();
       }
-      scrollShell.classList.add('is-scrollable');
-      var ratio = view / full;
-      var thumbH = Math.max(24, Math.round(view * ratio));
-      var maxTop = view - thumbH;
-      var top = maxTop <= 0 ? 0 : Math.round((scrollEl.scrollTop / (full - view)) * maxTop);
-      thumb.style.height = thumbH + 'px';
-      thumb.style.transform = 'translateY(' + top + 'px)';
+
+      Array.prototype.forEach.call(headings, function (h) {
+        var label = (h.textContent || '').replace(/:$/, '').trim();
+        if (!label || !known.test(label)) return;
+        var body = collectUntilNext(h);
+        if (!body) return;
+        pairs.push({ label: label, body: body });
+      });
+
+      if (!pairs.length) return;
+
+      pairs.forEach(function (pair, i) {
+        var section = document.createElement('section');
+        section.className = 'ks-details__section';
+        section.id = 'KsDetails-{{ section.id }}-parsed-' + i;
+        section.setAttribute('data-ks-details-section', '');
+        section.setAttribute('data-label', pair.label);
+        section.innerHTML =
+          '<h3 class="ks-details__section-title"></h3><div class="ks-details__section-body"></div>';
+        section.querySelector('.ks-details__section-title').textContent = pair.label;
+        var bodyEl = section.querySelector('.ks-details__section-body');
+        bodyEl.innerHTML = pair.body;
+        if (!bodyEl.querySelector('ul, ol, p, li')) {
+          var lines = (bodyEl.textContent || '')
+            .split(/\n|•/)
+            .map(function (s) {
+              return s.trim();
+            })
+            .filter(Boolean);
+          if (lines.length) {
+            bodyEl.innerHTML =
+              '<ul class="ks-details__list">' +
+              lines
+                .map(function (line) {
+                  return '<li>' + line.replace(/</g, '&lt;') + '</li>';
+                })
+                .join('') +
+              '</ul>';
+          }
+        } else {
+          var lists = bodyEl.querySelectorAll('ul, ol');
+          Array.prototype.forEach.call(lists, function (list) {
+            list.classList.add('ks-details__list');
+          });
+        }
+        content.appendChild(section);
+      });
     }
 
-    if (scrollEl) {
-      syncScrollbar();
-      scrollEl.addEventListener('scroll', syncScrollbar, { passive: true });
-      window.addEventListener('resize', syncScrollbar);
+    function buildToc() {
+      if (!toc || !content) return;
+      toc.innerHTML = '';
+      var sections = content.querySelectorAll('[data-ks-details-section]');
+      Array.prototype.forEach.call(sections, function (section, index) {
+        var label = section.getAttribute('data-label') || section.querySelector('.ks-details__section-title')?.textContent || 'Section';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ks-details__toc-btn' + (index === 0 ? ' is-active' : '');
+        btn.textContent = label;
+        btn.setAttribute('data-target', section.id);
+        btn.addEventListener('click', function () {
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          Array.prototype.forEach.call(toc.querySelectorAll('.ks-details__toc-btn'), function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+        });
+        toc.appendChild(btn);
+      });
+    }
+
+    function syncToc() {
+      if (!toc || !scrollBox || !content) return;
+      var sections = content.querySelectorAll('[data-ks-details-section]');
+      if (!sections.length) return;
+      var top = scrollBox.scrollTop + 24;
+      var active = sections[0];
+      Array.prototype.forEach.call(sections, function (section) {
+        if (section.offsetTop <= top) active = section;
+      });
+      Array.prototype.forEach.call(toc.querySelectorAll('.ks-details__toc-btn'), function (btn) {
+        btn.classList.toggle('is-active', btn.getAttribute('data-target') === active.id);
+      });
+    }
+
+    parseDescription();
+    buildToc();
+    if (scrollBox) {
+      scrollBox.addEventListener('scroll', syncToc, { passive: true });
+      syncToc();
     }
 
     function go(index) {
@@ -840,7 +1039,6 @@
       if (!pill) return;
       Array.prototype.forEach.call(pill.querySelectorAll('.ks-details__dot'), function (dot, i) {
         dot.classList.toggle('is-active', i === active);
-        dot.setAttribute('aria-selected', i === active ? 'true' : 'false');
       });
     }
 
@@ -859,13 +1057,12 @@
       return best;
     }
 
-    if (panels.length > 1 && pager && pill) {
+    if (panels.length > 0 && pager && pill) {
       pager.hidden = false;
       panels.forEach(function (_, i) {
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'ks-details__dot' + (i === 0 ? ' is-active' : '');
-        btn.setAttribute('role', 'tab');
         btn.setAttribute('aria-label', 'Panel ' + (i + 1));
         btn.addEventListener('click', function () {
           go(i);
@@ -933,7 +1130,7 @@
     {
       "type": "checkbox",
       "id": "show_style_number",
-      "label": "Show style number / SKU",
+      "label": "Show style number",
       "default": true
     },
     {
@@ -947,7 +1144,7 @@
       "id": "style_number_key",
       "label": "Style number metafield key",
       "default": "style_number",
-      "info": "Uses variant SKU when metafield is empty."
+      "info": "Also reads from product description headings. Ignores long numeric barcodes."
     },
     {
       "type": "text",
@@ -1013,20 +1210,18 @@
       "type": "text",
       "id": "editors_notes_key",
       "label": "Editor's notes metafield key",
-      "default": "editors_notes",
-      "info": "Product metafield only. Leave empty to hide Editor's Notes."
+      "default": "editors_notes"
     },
     {
       "type": "text",
       "id": "materials_image_key",
       "label": "Materials image metafield key",
-      "default": "materials_image",
-      "info": "Falls back to the product featured image."
+      "default": "materials_image"
     },
     {
       "type": "text",
       "id": "materials_panel_title",
-      "label": "Default materials panel title",
+      "label": "Materials panel title",
       "default": "Materials"
     },
     {
@@ -1052,7 +1247,7 @@
     {
       "type": "checkbox",
       "id": "show_default_hotspot",
-      "label": "Show hotspot on default materials panel",
+      "label": "Show hotspot on materials image",
       "default": true
     },
     {
@@ -1062,8 +1257,8 @@
       "max": 95,
       "step": 1,
       "unit": "%",
-      "label": "Hotspot horizontal position",
-      "default": 48
+      "label": "Hotspot horizontal",
+      "default": 50
     },
     {
       "type": "range",
@@ -1072,136 +1267,19 @@
       "max": 95,
       "step": 1,
       "unit": "%",
-      "label": "Hotspot vertical position",
-      "default": 62
+      "label": "Hotspot vertical",
+      "default": 48
     },
     {
       "type": "text",
       "id": "hotspot_label",
       "label": "Hotspot title",
-      "default": "Velvet"
+      "default": "Materials"
     },
     {
       "type": "textarea",
       "id": "hotspot_text",
-      "label": "Hotspot text",
-      "default": "Soft velvet upper with embroidered floral detail."
-    },
-    {
-      "type": "header",
-      "content": "Typography"
-    },
-    {
-      "type": "select",
-      "id": "font_heading",
-      "label": "Heading font",
-      "options": [
-        {
-          "value": "GaramondMTPro, GaramondMTProRegular, Baskerville, Georgia, 'Times New Roman', serif",
-          "label": "Garamond (KateSerif)"
-        },
-        {
-          "value": "HelveticaLTPro-Roman, Helvetica, Arial, sans-serif",
-          "label": "Helvetica Roman"
-        },
-        {
-          "value": "HelveticaLTPro-Bold, HelveticaNeueLTPro-BdEx, Helvetica, Arial, sans-serif",
-          "label": "Helvetica Bold"
-        },
-        {
-          "value": "HelveticaNeue53ExtendedNormal, HelveticaNeueLTPro-Ex, 'Helvetica Neue', Helvetica, Arial, sans-serif",
-          "label": "Helvetica Neue Extended"
-        },
-        {
-          "value": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
-          "label": "System / Segoe UI"
-        }
-      ],
-      "default": "GaramondMTPro, GaramondMTProRegular, Baskerville, Georgia, 'Times New Roman', serif"
-    },
-    {
-      "type": "select",
-      "id": "font_label",
-      "label": "Label font",
-      "options": [
-        {
-          "value": "HelveticaLTPro-Bold, HelveticaNeueLTPro-BdEx, Helvetica, Arial, sans-serif",
-          "label": "Helvetica Bold (Maison Medium)"
-        },
-        {
-          "value": "HelveticaLTPro-Roman, Helvetica, Arial, sans-serif",
-          "label": "Helvetica Roman"
-        },
-        {
-          "value": "HelveticaNeue53ExtendedNormal, HelveticaNeueLTPro-Ex, 'Helvetica Neue', Helvetica, Arial, sans-serif",
-          "label": "Helvetica Neue Extended"
-        },
-        {
-          "value": "GaramondMTPro, GaramondMTProRegular, Baskerville, Georgia, 'Times New Roman', serif",
-          "label": "Garamond"
-        },
-        {
-          "value": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
-          "label": "System / Segoe UI"
-        }
-      ],
-      "default": "HelveticaLTPro-Bold, HelveticaNeueLTPro-BdEx, Helvetica, Arial, sans-serif"
-    },
-    {
-      "type": "select",
-      "id": "font_body",
-      "label": "Body / value font",
-      "options": [
-        {
-          "value": "-apple-system, BlinkMacSystemFont, 'Segoe UI', HelveticaLTPro-Roman, Helvetica, Arial, sans-serif",
-          "label": "System / Segoe UI"
-        },
-        {
-          "value": "HelveticaLTPro-Roman, Helvetica, Arial, sans-serif",
-          "label": "Helvetica Roman (Maison Book)"
-        },
-        {
-          "value": "HelveticaLTPro-Bold, Helvetica, Arial, sans-serif",
-          "label": "Helvetica Bold"
-        },
-        {
-          "value": "HelveticaNeue53ExtendedNormal, HelveticaNeueLTPro-Ex, 'Helvetica Neue', Helvetica, Arial, sans-serif",
-          "label": "Helvetica Neue Extended"
-        },
-        {
-          "value": "GaramondMTPro, GaramondMTProRegular, Baskerville, Georgia, 'Times New Roman', serif",
-          "label": "Garamond"
-        }
-      ],
-      "default": "-apple-system, BlinkMacSystemFont, 'Segoe UI', HelveticaLTPro-Roman, Helvetica, Arial, sans-serif"
-    },
-    {
-      "type": "select",
-      "id": "font_panel",
-      "label": "Materials panel title font",
-      "options": [
-        {
-          "value": "HelveticaLTPro-Roman, Helvetica, Arial, sans-serif",
-          "label": "Helvetica Roman (Maison Book)"
-        },
-        {
-          "value": "HelveticaLTPro-Bold, Helvetica, Arial, sans-serif",
-          "label": "Helvetica Bold"
-        },
-        {
-          "value": "GaramondMTPro, GaramondMTProRegular, Baskerville, Georgia, 'Times New Roman', serif",
-          "label": "Garamond"
-        },
-        {
-          "value": "HelveticaNeue53ExtendedNormal, HelveticaNeueLTPro-Ex, 'Helvetica Neue', Helvetica, Arial, sans-serif",
-          "label": "Helvetica Neue Extended"
-        },
-        {
-          "value": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
-          "label": "System / Segoe UI"
-        }
-      ],
-      "default": "HelveticaLTPro-Roman, Helvetica, Arial, sans-serif"
+      "label": "Hotspot text"
     },
     {
       "type": "header",
@@ -1221,6 +1299,12 @@
     },
     {
       "type": "color",
+      "id": "media_background",
+      "label": "Image box background",
+      "default": "#ececec"
+    },
+    {
+      "type": "color",
       "id": "text_color",
       "label": "Text",
       "default": "#111111"
@@ -1228,8 +1312,48 @@
     {
       "type": "color",
       "id": "muted_color",
-      "label": "Muted text",
-      "default": "#333333"
+      "label": "Body text",
+      "default": "#222222"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 28,
+      "max": 56,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading size",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "nav_size",
+      "min": 11,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Left nav size",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "section_title_size",
+      "min": 20,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Section title size",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Body size",
+      "default": 14
     },
     {
       "type": "range",
@@ -1239,7 +1363,7 @@
       "step": 2,
       "unit": "px",
       "label": "Card radius",
-      "default": 16
+      "default": 18
     },
     {
       "type": "range",
@@ -1248,8 +1372,8 @@
       "max": 720,
       "step": 10,
       "unit": "px",
-      "label": "Card height (desktop)",
-      "default": 520
+      "label": "Card height",
+      "default": 560
     },
     {
       "type": "range",
@@ -1285,25 +1409,24 @@
   "blocks": [
     {
       "type": "detail_line",
-      "name": "Detail row",
+      "name": "Detail section",
       "settings": [
         {
           "type": "text",
           "id": "label",
-          "label": "Label",
+          "label": "Heading",
           "default": "Measurements"
         },
         {
           "type": "textarea",
           "id": "text",
-          "label": "Fallback text",
-          "info": "Used only when metafield key is empty, or metafield has no value."
+          "label": "Content",
+          "default": "Heel Height: 2.5\""
         },
         {
           "type": "text",
           "id": "metafield_key",
-          "label": "Product metafield key",
-          "info": "Reads product.metafields.[namespace].[key]. When set, only shows if that metafield has a value."
+          "label": "Optional metafield key"
         }
       ]
     },
@@ -1315,7 +1438,7 @@
           "type": "text",
           "id": "text",
           "label": "Feature",
-          "default": "Squared toe"
+          "default": "Buckle closure"
         }
       ]
     },
@@ -1337,8 +1460,7 @@
         {
           "type": "text",
           "id": "image_metafield_key",
-          "label": "Image metafield key",
-          "info": "Optional file/image metafield. Falls back to Image setting, then product image."
+          "label": "Image metafield key"
         },
         {
           "type": "checkbox",
@@ -1354,7 +1476,7 @@
           "step": 1,
           "unit": "%",
           "label": "Hotspot horizontal",
-          "default": 48
+          "default": 50
         },
         {
           "type": "range",
@@ -1364,13 +1486,12 @@
           "step": 1,
           "unit": "%",
           "label": "Hotspot vertical",
-          "default": 62
+          "default": 48
         },
         {
           "type": "text",
           "id": "hotspot_label",
-          "label": "Hotspot title",
-          "default": "Velvet"
+          "label": "Hotspot title"
         },
         {
           "type": "textarea",
@@ -1388,6 +1509,7 @@
           "type": "detail_line",
           "settings": {
             "label": "Measurements",
+            "text": "Heel Height: 2.5\"",
             "metafield_key": "measurements"
           }
         },
@@ -1395,13 +1517,31 @@
           "type": "detail_line",
           "settings": {
             "label": "Materials",
+            "text": "Leather\nLining: gomo sheep lining",
             "metafield_key": "materials"
           }
+        },
+        {
+          "type": "feature",
+          "settings": { "text": "Mid (2.5 inch)" }
+        },
+        {
+          "type": "feature",
+          "settings": { "text": "High heel" }
+        },
+        {
+          "type": "feature",
+          "settings": { "text": "Round toe" }
+        },
+        {
+          "type": "feature",
+          "settings": { "text": "Buckle closure" }
         },
         {
           "type": "detail_line",
           "settings": {
             "label": "Additional Details",
+            "text": "Imported",
             "metafield_key": "additional_details"
           }
         },
@@ -1409,15 +1549,8 @@
           "type": "panel",
           "settings": {
             "title": "Materials",
-            "image_metafield_key": "materials_image",
-            "show_hotspot": false
-          }
-        },
-        {
-          "type": "panel",
-          "settings": {
-            "title": "Details",
-            "show_hotspot": false
+            "show_hotspot": true,
+            "image_metafield_key": "materials_image"
           }
         }
       ]

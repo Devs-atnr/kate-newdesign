@@ -116,7 +116,7 @@
           "type": "detail_line",
           "settings": {
             "label": "Measurements",
-            "text": "",
+            "text": "Heel Height: 2.5\"",
             "metafield_key": "measurements"
           }
         },
@@ -124,15 +124,31 @@
           "type": "detail_line",
           "settings": {
             "label": "Materials",
-            "text": "",
+            "text": "Leather\nLining: gomo sheep lining",
             "metafield_key": "materials"
           }
+        },
+        "feature_1": {
+          "type": "feature",
+          "settings": { "text": "Mid (2.5 inch)" }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": { "text": "High heel" }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": { "text": "Round toe" }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": { "text": "Buckle closure" }
         },
         "detail_additional": {
           "type": "detail_line",
           "settings": {
             "label": "Additional Details",
-            "text": "",
+            "text": "Imported",
             "metafield_key": "additional_details"
           }
         },
@@ -142,20 +158,8 @@
             "title": "Materials",
             "image_metafield_key": "materials_image",
             "show_hotspot": true,
-            "hotspot_x": 48,
-            "hotspot_y": 62,
-            "hotspot_label": "",
-            "hotspot_text": ""
-          }
-        },
-        "panel_details": {
-          "type": "panel",
-          "settings": {
-            "title": "Details",
-            "image_metafield_key": "",
-            "show_hotspot": false,
-            "hotspot_x": 48,
-            "hotspot_y": 62,
+            "hotspot_x": 50,
+            "hotspot_y": 48,
             "hotspot_label": "",
             "hotspot_text": ""
           }
@@ -164,9 +168,12 @@
       "block_order": [
         "detail_measurements",
         "detail_materials",
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
         "detail_additional",
-        "panel_materials",
-        "panel_details"
+        "panel_materials"
       ],
       "settings": {
         "heading": "Product details",
@@ -189,24 +196,25 @@
         "materials_panel_title": "Materials",
         "show_size_guide": true,
         "size_guide_label": "Size Guide",
-        "show_default_hotspot": false,
-        "hotspot_x": 48,
-        "hotspot_y": 62,
-        "hotspot_label": "",
+        "show_default_hotspot": true,
+        "hotspot_x": 50,
+        "hotspot_y": 48,
+        "hotspot_label": "Materials",
         "hotspot_text": "",
-        "font_heading": "GaramondMTPro, GaramondMTProRegular, Baskerville, Georgia, 'Times New Roman', serif",
-        "font_label": "HelveticaLTPro-Bold, HelveticaNeueLTPro-BdEx, Helvetica, Arial, sans-serif",
-        "font_body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', HelveticaLTPro-Roman, Helvetica, Arial, sans-serif",
-        "font_panel": "HelveticaLTPro-Roman, Helvetica, Arial, sans-serif",
         "background": "#f2f2f2",
         "card_background": "#ffffff",
+        "media_background": "#ececec",
         "text_color": "#111111",
-        "muted_color": "#333333",
-        "card_radius": 16,
-        "card_height": 520,
+        "muted_color": "#222222",
+        "heading_size": 40,
+        "nav_size": 13,
+        "section_title_size": 28,
+        "body_size": 14,
+        "card_radius": 18,
+        "card_height": 560,
         "padding_top": 40,
         "padding_bottom": 36,
-        "padding_x": 24
+        "padding_x": 20
       }
     },
     "tabs_information_HxyCNi": {

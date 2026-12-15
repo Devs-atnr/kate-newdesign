@@ -3,10 +3,13 @@
 .shopify-section:has(> product-info.ks-pdp) {
   width: 100% !important;
   max-width: none !important;
-  margin: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  margin-bottom: 0 !important;
   padding-left: 0 !important;
   padding-right: 0 !important;
   overflow: visible !important;
+  background: #efefef !important;
 }
 
 product-info.ks-pdp {
@@ -24,11 +27,17 @@ product-info.ks-pdp {
   right: auto !important;
 }
 
-/* Let the transparent header sit over the PDP gallery */
+/* Pull PDP under the header so resting header matches #efefef gallery */
 @media screen and (min-width: 990px) {
-  #MainContent > .shopify-section:has(> product-info.ks-pdp) {
-    margin-top: calc(-1 * var(--header-height, 120px));
+  body:has(product-info.ks-pdp) .shopify-section-group-header-group,
+  body:has(product-info.ks-pdp) .section-header {
+    background: transparent !important;
   }
+
+  #MainContent > .shopify-section:has(> product-info.ks-pdp) {
+    margin-top: calc(-1 * var(--header-height, 120px)) !important;
+  }
+
   #MainContent > .shopify-section:has(> product-info.ks-pdp) product-info.ks-pdp {
     padding-top: calc(var(--header-height, 120px) + 12px) !important;
   }

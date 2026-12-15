@@ -76,10 +76,10 @@
   class="ks-details"
   data-ks-details
   style="
-    --ks-details-bg: {{ section.settings.background | default: '#efefef' }};
+    --ks-details-bg: {{ section.settings.background | default: '#f2f2f2' }};
     --ks-details-card: {{ section.settings.card_background | default: '#ffffff' }};
     --ks-details-ink: {{ section.settings.text_color | default: '#111111' }};
-    --ks-details-muted: {{ section.settings.muted_color | default: '#4a4a4a' }};
+    --ks-details-muted: {{ section.settings.muted_color | default: '#333333' }};
     --ks-details-pad-y: {{ section.settings.padding_top }}px;
     --ks-details-pad-b: {{ section.settings.padding_bottom }}px;
     --ks-details-pad-x: {{ section.settings.padding_x }}px;
@@ -378,9 +378,9 @@
 
 {% stylesheet %}
   .ks-details {
-    background: var(--ks-details-bg, #efefef);
+    background: var(--ks-details-bg, #f2f2f2);
     color: var(--ks-details-ink, #111);
-    padding: var(--ks-details-pad-y, 36px) var(--ks-details-pad-x, 24px) var(--ks-details-pad-b, 32px);
+    padding: var(--ks-details-pad-y, 40px) var(--ks-details-pad-x, 24px) var(--ks-details-pad-b, 36px);
     box-sizing: border-box;
     width: 100%;
     max-width: 100%;
@@ -399,29 +399,30 @@
   }
 
   .ks-details__heading {
-    margin: 0 0 18px;
-    font-family: GaramondMTPro, GaramondMTProRegular, Georgia, "Times New Roman", Times, serif;
-    font-size: clamp(30px, 2.8vw, 40px);
+    margin: 0 0 16px;
+    font-family: GaramondMTPro, GaramondMTProRegular, Baskerville, Georgia, "Times New Roman", serif;
+    font-size: 36px;
     font-weight: 400;
     letter-spacing: 0;
     line-height: 1.15;
-    color: var(--ks-details-ink, #111);
+    color: #111111;
     text-align: left;
   }
 
-  /* Within the left 50%: specs card wider, materials card narrower */
+  /* Specs ~62%, Materials ~38% inside the left half */
   .ks-details__grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    gap: 14px;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 12px;
     align-items: stretch;
     width: 100%;
   }
 
   .ks-details__card {
     background: var(--ks-details-card, #ffffff);
-    border-radius: var(--ks-details-radius, 18px);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e8e8e8;
+    border-radius: var(--ks-details-radius, 16px);
+    box-shadow: none;
     box-sizing: border-box;
     min-width: 0;
     width: 100%;
@@ -433,51 +434,74 @@
     width: 100%;
     height: var(--ks-details-card-h, 520px);
     max-height: var(--ks-details-card-h, 520px);
-    padding: 28px 6px 20px 26px;
+    padding: 26px 4px 18px 24px;
   }
 
+  /* Pencil-thin KS scrollbar */
   .ks-details__scroll {
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
-    padding-right: 22px;
+    overflow-x: hidden;
+    padding-right: 18px;
     scrollbar-width: thin;
-    scrollbar-color: #c5c5c5 transparent;
+    scrollbar-color: #707070 #ececec;
   }
 
   .ks-details__scroll::-webkit-scrollbar {
-    width: 6px;
+    width: 2px;
+  }
+
+  .ks-details__scroll::-webkit-scrollbar-track {
+    background: #ececec;
+    border-radius: 0;
   }
 
   .ks-details__scroll::-webkit-scrollbar-thumb {
-    background: #c5c5c5;
-    border-radius: 999px;
+    background: #707070;
+    border-radius: 0;
+    border: 0;
+    min-height: 40px;
+  }
+
+  .ks-details__scroll::-webkit-scrollbar-thumb:hover {
+    background: #555555;
   }
 
   .ks-details__row {
     display: grid;
-    grid-template-columns: 168px minmax(0, 1fr);
-    gap: 10px 28px;
-    padding: 0 0 18px;
-    font-size: 15px;
-    line-height: 1.55;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 8px 24px;
+    padding: 0 0 16px;
+    font-size: 14px;
+    line-height: 1.5;
   }
 
   .ks-details__label {
-    font-family: Helvetica, Arial, sans-serif;
+    font-family: HelveticaLTPro-Bold, HelveticaNeueLTPro-BdEx, Helvetica, Arial, sans-serif;
     font-weight: 700;
-    color: var(--ks-details-ink, #111);
+    font-size: 14px;
+    line-height: 1.5;
+    color: #111111;
   }
 
   .ks-details__value {
-    font-family: Helvetica, Arial, sans-serif;
+    font-family: HelveticaLTPro-Roman, HelveticaNeueLTPro-Roman, Helvetica, Arial, sans-serif;
     font-weight: 400;
-    color: var(--ks-details-muted, #222);
+    font-size: 14px;
+    line-height: 1.5;
+    color: #333333;
   }
 
   .ks-details__features {
     margin: 0;
-    padding-left: 1.15em;
+    padding-left: 1.1em;
+  }
+
+  .ks-details__features li {
+    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
   }
 
   .ks-details__features li + li {
@@ -486,49 +510,51 @@
 
   .ks-details__notes {
     display: grid;
-    grid-template-columns: 168px minmax(0, 1fr);
-    gap: 10px 28px;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 8px 24px;
     padding-top: 2px;
     padding-bottom: 8px;
   }
 
   .ks-details__notes-title {
-    font-family: Helvetica, Arial, sans-serif;
+    font-family: HelveticaLTPro-Bold, Helvetica, Arial, sans-serif;
     font-weight: 700;
-    font-size: 15px;
+    font-size: 14px;
+    line-height: 1.5;
     margin: 0;
+    color: #111111;
   }
 
   .ks-details__notes-body,
   .ks-details__notes-body p {
-    font-family: Helvetica, Arial, sans-serif;
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--ks-details-muted, #222);
+    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #333333;
     margin: 0;
   }
 
   .ks-details__notes-body p + p {
-    margin-top: 10px;
+    margin-top: 8px;
   }
 
   .ks-details__actions {
     flex: 0 0 auto;
-    padding-top: 18px;
+    padding-top: 16px;
   }
 
   .ks-details__size-guide {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 36px;
-    padding: 0 18px;
+    min-height: 34px;
+    padding: 0 16px;
     border: 0;
     border-radius: 999px;
-    background: #111;
-    color: #fff;
-    font-family: Helvetica, Arial, sans-serif;
-    font-size: 13px;
+    background: #111111;
+    color: #ffffff;
+    font-family: HelveticaLTPro-Bold, Helvetica, Arial, sans-serif;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.01em;
     cursor: pointer;
@@ -569,11 +595,12 @@
   }
 
   .ks-details__panel-title {
-    margin: 0 0 14px;
+    margin: 0 0 12px;
     text-align: center;
-    font-family: Helvetica, Arial, sans-serif;
-    font-size: 18px;
-    font-weight: 500;
+    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #111111;
   }
 
   .ks-details__panel-media {
@@ -1003,7 +1030,7 @@
       "type": "color",
       "id": "background",
       "label": "Background",
-      "default": "#efefef"
+      "default": "#f2f2f2"
     },
     {
       "type": "color",
@@ -1021,7 +1048,7 @@
       "type": "color",
       "id": "muted_color",
       "label": "Muted text",
-      "default": "#4a4a4a"
+      "default": "#333333"
     },
     {
       "type": "range",
@@ -1041,7 +1068,7 @@
       "step": 10,
       "unit": "px",
       "label": "Card height (desktop)",
-      "default": 560
+      "default": 520
     },
     {
       "type": "range",

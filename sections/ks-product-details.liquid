@@ -398,14 +398,15 @@
     box-sizing: border-box;
   }
 
+  /* Kate Spade inspect: KateSerifRegular 32/32 weight 400 ls 0.2px */
   .ks-details__heading {
     margin: 0 0 16px;
-    font-family: GaramondMTPro, GaramondMTProRegular, Baskerville, Georgia, "Times New Roman", serif;
-    font-size: 36px;
+    font-family: KateSerifRegular, GaramondMTPro, GaramondMTProRegular, Baskerville, Georgia, "Times New Roman", serif;
+    font-size: 32px;
     font-weight: 400;
-    letter-spacing: 0;
-    line-height: 1.15;
-    color: #111111;
+    letter-spacing: 0.2px;
+    line-height: 32px;
+    color: #000000;
     text-align: left;
   }
 
@@ -470,27 +471,29 @@
 
   .ks-details__row {
     display: grid;
-    grid-template-columns: 150px minmax(0, 1fr);
+    grid-template-columns: 158px minmax(0, 1fr);
     gap: 8px 24px;
     padding: 0 0 16px;
-    font-size: 14px;
-    line-height: 1.5;
   }
 
+  /* Kate Spade inspect: MaisonNeueMedium 16/19 weight 500 ls 0.4px */
   .ks-details__label {
-    font-family: HelveticaLTPro-Bold, HelveticaNeueLTPro-BdEx, Helvetica, Arial, sans-serif;
-    font-weight: 700;
-    font-size: 14px;
-    line-height: 1.5;
-    color: #111111;
+    font-family: MaisonNeueMedium, HelveticaLTPro-Bold, HelveticaNeueLTPro-BdEx, Helvetica, Arial, sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 19px;
+    letter-spacing: 0.4px;
+    color: #000000;
   }
 
+  /* Kate Spade inspect: system/Segoe UI 16/24 weight 400 color #1A202C */
   .ks-details__value {
-    font-family: HelveticaLTPro-Roman, HelveticaNeueLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
     font-weight: 400;
-    font-size: 14px;
-    line-height: 1.5;
-    color: #333333;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0;
+    color: #1a202c;
   }
 
   .ks-details__features {
@@ -499,9 +502,11 @@
   }
 
   .ks-details__features li {
-    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
-    font-size: 14px;
-    line-height: 1.5;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: #1a202c;
   }
 
   .ks-details__features li + li {
@@ -510,27 +515,30 @@
 
   .ks-details__notes {
     display: grid;
-    grid-template-columns: 150px minmax(0, 1fr);
+    grid-template-columns: 158px minmax(0, 1fr);
     gap: 8px 24px;
     padding-top: 2px;
     padding-bottom: 8px;
   }
 
   .ks-details__notes-title {
-    font-family: HelveticaLTPro-Bold, Helvetica, Arial, sans-serif;
-    font-weight: 700;
-    font-size: 14px;
-    line-height: 1.5;
+    font-family: MaisonNeueMedium, HelveticaLTPro-Bold, Helvetica, Arial, sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 19px;
+    letter-spacing: 0.4px;
     margin: 0;
-    color: #111111;
+    color: #000000;
   }
 
   .ks-details__notes-body,
   .ks-details__notes-body p {
-    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
-    font-size: 14px;
-    line-height: 1.5;
-    color: #333333;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0;
+    color: #1a202c;
     margin: 0;
   }
 
@@ -594,13 +602,16 @@
     flex-direction: column;
   }
 
+  /* Kate Spade inspect: MaisonNeueBook 24/29 weight 400 */
   .ks-details__panel-title {
     margin: 0 0 12px;
     text-align: center;
-    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
-    font-size: 16px;
+    font-family: MaisonNeueBook, HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-size: 24px;
     font-weight: 400;
-    color: #111111;
+    letter-spacing: 0;
+    line-height: 29px;
+    color: #000000;
   }
 
   .ks-details__panel-media {

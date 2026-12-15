@@ -33,9 +33,13 @@
       if (!track || !prev || !next) return;
       var max = track.scrollWidth - track.clientWidth;
       var overflow = max > 8;
+      var atStart = !overflow || track.scrollLeft <= 2;
+      var atEnd = !overflow || track.scrollLeft >= max - 2;
       field.classList.toggle("is-scrollable", overflow);
-      prev.disabled = !overflow || track.scrollLeft <= 2;
-      next.disabled = !overflow || track.scrollLeft >= max - 2;
+      field.classList.toggle("is-at-start", atStart);
+      field.classList.toggle("is-at-end", atEnd);
+      prev.disabled = atStart;
+      next.disabled = atEnd;
     }
 
     function bindTrack() {

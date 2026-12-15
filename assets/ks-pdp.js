@@ -184,7 +184,16 @@
         }
         if (!form.classList.contains("creator_Form") && form.getAttribute("data-type") !== "add-to-cart-form") return;
         var field = sizeField();
-        if (!field || field.classList.contains("is-chosen")) return;
+        if (!field || field.classList.contains("is-chosen")) {
+          form.classList.add("is-loading");
+          var submitBtn = form.querySelector(".product-form__submit");
+          if (submitBtn) {
+            submitBtn.classList.add("loading");
+            var spinner = submitBtn.querySelector(".loading__spinner");
+            if (spinner) spinner.classList.remove("hidden");
+          }
+          return;
+        }
         event.preventDefault();
         event.stopPropagation();
         var notice = root.querySelector(".ks-availability__notice");
@@ -198,6 +207,15 @@
       },
       true
     );
+
+    var submitBtnWatch = root.querySelector(".creator_Form .product-form__submit, .product-form__submit");
+    if (submitBtnWatch && typeof MutationObserver !== "undefined") {
+      new MutationObserver(function () {
+        var form = submitBtnWatch.closest("form");
+        if (!form) return;
+        form.classList.toggle("is-loading", submitBtnWatch.classList.contains("loading"));
+      }).observe(submitBtnWatch, { attributes: true, attributeFilter: ["class"] });
+    }
 
     var observer = new MutationObserver(function () {
       cutoutMedia(root);

@@ -135,7 +135,8 @@ product-info.ks-pdp .breadcrumb {
 
 .ks-pdp .product__media-list,
 .ks-pdp .ks-pdp-gallery-track {
-  --ks-gallery-peek: 64px;
+  /* Side peeks of prev/next product photos */
+  --ks-gallery-peek: 88px;
   display: flex !important;
   flex-direction: row !important;
   flex-wrap: nowrap !important;
@@ -143,6 +144,7 @@ product-info.ks-pdp .breadcrumb {
   gap: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
+  padding-inline: 0 !important;
   padding-inline-start: 0 !important;
   width: 100% !important;
   height: 100% !important;
@@ -162,6 +164,7 @@ product-info.ks-pdp .breadcrumb {
   grid: none !important;
   grid-template-columns: none !important;
   transform: none !important;
+  box-sizing: border-box !important;
 }
 
 .ks-pdp .product__media-list::-webkit-scrollbar {
@@ -170,7 +173,7 @@ product-info.ks-pdp .breadcrumb {
   display: none;
 }
 
-/* Center slide + left/right peeks of prev/next images */
+/* Active slide centered; leftover width reveals adjacent slides */
 .ks-pdp .product__media-item,
 .ks-pdp .product__media-item.slider__slide,
 .ks-pdp .product__media-item.is-active,
@@ -188,11 +191,11 @@ product-info.ks-pdp .breadcrumb {
   margin: 0 !important;
   padding: 0 !important;
   padding-inline-start: 0 !important;
-  scroll-margin-left: 0 !important;
+  scroll-margin: 0 !important;
   scroll-snap-align: center !important;
   scroll-snap-stop: always;
   overflow: hidden !important;
-  background: transparent !important;
+  background: #efefef !important;
   border: 0 !important;
   box-shadow: none !important;
   transform: none !important;
@@ -248,11 +251,11 @@ product-info.ks-pdp .breadcrumb {
 .ks-pdp .deferred-media img {
   position: absolute !important;
   display: block !important;
-  /* Match KS US inspected render size: ~500 × 647 */
-  width: min(500px, 52%) !important;
-  height: min(647px, 94%) !important;
-  max-width: min(500px, 52%) !important;
-  max-height: min(647px, 94%) !important;
+  /* Fill most of the slide so left/right peeks show real product photos */
+  width: min(620px, 94%) !important;
+  height: min(680px, 96%) !important;
+  max-width: min(620px, 94%) !important;
+  max-height: min(680px, 96%) !important;
   left: 50% !important;
   top: 50% !important;
   right: auto !important;
@@ -367,8 +370,9 @@ product-info.ks-pdp .breadcrumb {
 
   .ks-pdp .product__media-list,
   .ks-pdp .ks-pdp-gallery-track {
-    --ks-gallery-peek: 36px;
+    --ks-gallery-peek: 48px;
     padding: 0 !important;
+    padding-inline: 0 !important;
     padding-inline-start: 0 !important;
     scroll-padding-inline: var(--ks-gallery-peek) !important;
   }
@@ -385,10 +389,10 @@ product-info.ks-pdp .breadcrumb {
   .ks-pdp .media img,
   .ks-pdp .product-media-container img,
   .ks-pdp .deferred-media img {
-    width: min(320px, 78%) !important;
-    height: min(420px, 88%) !important;
-    max-width: min(320px, 78%) !important;
-    max-height: min(420px, 88%) !important;
+    width: min(360px, 92%) !important;
+    height: min(440px, 94%) !important;
+    max-width: min(360px, 92%) !important;
+    max-height: min(440px, 94%) !important;
   }
 
   .ks-pdp .ks-pdp-gallery-nav .slider-button {

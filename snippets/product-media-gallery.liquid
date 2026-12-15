@@ -224,6 +224,16 @@
         return best;
       }
 
+      function scrollToIndex(index, behavior) {
+        var items = slides();
+        var target = items[index];
+        if (!target) return;
+        var trackBox = track.getBoundingClientRect();
+        var box = target.getBoundingClientRect();
+        var left = box.left - trackBox.left + track.scrollLeft - (track.clientWidth - box.width) / 2;
+        track.scrollTo({ left: Math.max(0, left), behavior: behavior || 'smooth' });
+      }
+
       function updateButtons() {
         var items = slides();
         var i = currentIndex();
@@ -234,12 +244,7 @@
       function go(dir) {
         var items = slides();
         var nextIndex = Math.max(0, Math.min(items.length - 1, currentIndex() + dir));
-        var target = items[nextIndex];
-        if (!target) return;
-        var trackBox = track.getBoundingClientRect();
-        var box = target.getBoundingClientRect();
-        var left = box.left - trackBox.left + track.scrollLeft - (track.clientWidth - box.width) / 2;
-        track.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+        scrollToIndex(nextIndex, 'smooth');
       }
 
       if (prev) {
@@ -258,7 +263,11 @@
       }
 
       track.addEventListener('scroll', updateButtons, { passive: true });
-      window.addEventListener('resize', updateButtons);
+      window.addEventListener('resize', function () {
+        scrollToIndex(currentIndex(), 'auto');
+        updateButtons();
+      });
+      scrollToIndex(0, 'auto');
       updateButtons();
     })();
   </script>

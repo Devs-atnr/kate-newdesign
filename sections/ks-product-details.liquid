@@ -380,37 +380,40 @@
   .ks-details {
     background: var(--ks-details-bg, #efefef);
     color: var(--ks-details-ink, #111);
-    padding: var(--ks-details-pad-y, 36px) var(--ks-details-pad-x, 16px) var(--ks-details-pad-b, 32px);
+    padding: var(--ks-details-pad-y, 36px) var(--ks-details-pad-x, 24px) var(--ks-details-pad-b, 32px);
     box-sizing: border-box;
-    width: 100vw;
-    max-width: 100vw;
-    margin-left: calc(50% - 50vw);
-    margin-right: calc(50% - 50vw);
+    width: 100%;
+    max-width: 100%;
   }
 
+  /*
+    Kate Spade layout: heading + two cards sit in the LEFT ~50% of the screen.
+    Right half stays empty.
+  */
   .ks-details__inner {
-    width: 100%;
-    max-width: none;
+    width: 50%;
+    max-width: 50%;
     margin: 0;
     padding: 0;
     box-sizing: border-box;
   }
 
   .ks-details__heading {
-    margin: 0 0 20px;
-    font-family: Georgia, "Times New Roman", Times, serif;
-    font-size: clamp(32px, 3.2vw, 42px);
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
+    margin: 0 0 18px;
+    font-family: GaramondMTPro, GaramondMTProRegular, Georgia, "Times New Roman", Times, serif;
+    font-size: clamp(30px, 2.8vw, 40px);
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.15;
     color: var(--ks-details-ink, #111);
+    text-align: left;
   }
 
-  /* Left details = 50% of screen, Materials = remaining 50% */
+  /* Within the left 50%: specs card wider, materials card narrower */
   .ks-details__grid {
     display: grid;
-    grid-template-columns: calc(50% - 8px) calc(50% - 8px);
-    gap: 16px;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 14px;
     align-items: stretch;
     width: 100%;
   }
@@ -418,6 +421,7 @@
   .ks-details__card {
     background: var(--ks-details-card, #ffffff);
     border-radius: var(--ks-details-radius, 18px);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
     box-sizing: border-box;
     min-width: 0;
     width: 100%;
@@ -427,9 +431,9 @@
     display: flex;
     flex-direction: column;
     width: 100%;
-    height: var(--ks-details-card-h, 580px);
-    max-height: var(--ks-details-card-h, 580px);
-    padding: 32px 8px 24px 32px;
+    height: var(--ks-details-card-h, 520px);
+    max-height: var(--ks-details-card-h, 520px);
+    padding: 28px 6px 20px 26px;
   }
 
   .ks-details__scroll {
@@ -537,7 +541,7 @@
   .ks-details__panels {
     min-width: 0;
     width: 100%;
-    height: var(--ks-details-card-h, 580px);
+    height: var(--ks-details-card-h, 520px);
   }
 
   .ks-details__panels-track {
@@ -645,7 +649,8 @@
   .ks-details__pager {
     display: flex;
     justify-content: center;
-    margin-top: 18px;
+    width: 100%;
+    margin-top: 16px;
   }
 
   .ks-details__pager-pill {
@@ -675,12 +680,22 @@
     background: #111;
   }
 
+  @media screen and (max-width: 1199px) {
+    .ks-details__inner {
+      width: min(58%, 680px);
+      max-width: 58%;
+    }
+  }
+
   @media screen and (max-width: 989px) {
     .ks-details {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    .ks-details__inner {
       width: 100%;
       max-width: 100%;
-      margin-left: 0;
-      margin-right: 0;
     }
 
     .ks-details__grid {

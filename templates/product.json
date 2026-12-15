@@ -207,14 +207,15 @@
         "text_color": "#111111",
         "muted_color": "#333333",
         "card_radius": 18,
-        "card_height": 580,
-        "padding_top": 36,
-        "padding_bottom": 32,
-        "padding_x": 16
+        "card_height": 520,
+        "padding_top": 40,
+        "padding_bottom": 36,
+        "padding_x": 24
       }
     },
     "tabs_information_HxyCNi": {
       "type": "tabs-information",
+      "disabled": true,
       "blocks": {
         "tab_pE4Xxr": {
           "type": "tab",

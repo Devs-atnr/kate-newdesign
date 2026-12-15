@@ -155,6 +155,11 @@
       field.dataset.ksBooted = "true";
       var slot = field.querySelector("[data-selected-value]");
       if (slot) slot.textContent = input.value;
+      var sizeError = root.querySelector("[data-ks-atc-size-error]");
+      if (sizeError) {
+        sizeError.hidden = true;
+        sizeError.classList.remove("is-attention");
+      }
       showPickup(true);
     });
 
@@ -196,6 +201,13 @@
         }
         event.preventDefault();
         event.stopPropagation();
+        var sizeError = root.querySelector("[data-ks-atc-size-error]");
+        if (sizeError) {
+          sizeError.hidden = false;
+          sizeError.classList.remove("is-attention");
+          void sizeError.offsetWidth;
+          sizeError.classList.add("is-attention");
+        }
         var notice = root.querySelector(".ks-availability__notice");
         if (notice) {
           notice.classList.remove("is-attention");
@@ -207,6 +219,62 @@
       },
       true
     );
+
+    function bindQty() {
+      var qty = root.querySelector("[data-ks-qty]");
+      if (!qty || qty.dataset.ksBound === "true") return;
+      qty.dataset.ksBound = "true";
+      var select = qty.querySelector("select.quantity__dropdown");
+      var trigger = qty.querySelector("[data-ks-qty-trigger]");
+      var valueEl = qty.querySelector("[data-ks-qty-value]");
+      var menu = qty.querySelector("[data-ks-qty-menu]");
+      if (!select || !trigger || !menu) return;
+
+      function closeMenu() {
+        menu.hidden = true;
+        trigger.setAttribute("aria-expanded", "false");
+        qty.classList.remove("is-open");
+      }
+
+      function openMenu() {
+        menu.hidden = false;
+        trigger.setAttribute("aria-expanded", "true");
+        qty.classList.add("is-open");
+      }
+
+      function setValue(val) {
+        select.value = String(val);
+        if (valueEl) valueEl.textContent = String(val);
+        menu.querySelectorAll("[data-value]").forEach(function (item) {
+          var on = item.getAttribute("data-value") === String(val);
+          item.classList.toggle("is-selected", on);
+          item.setAttribute("aria-selected", on ? "true" : "false");
+        });
+      }
+
+      trigger.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (menu.hidden) openMenu();
+        else closeMenu();
+      });
+
+      menu.addEventListener("click", function (event) {
+        var item = event.target.closest("[data-value]");
+        if (!item) return;
+        event.preventDefault();
+        setValue(item.getAttribute("data-value"));
+        closeMenu();
+      });
+
+      document.addEventListener("click", function (event) {
+        if (!qty.contains(event.target)) closeMenu();
+      });
+
+      setValue(select.value || "1");
+    }
+
+    bindQty();
 
     var submitBtnWatch = root.querySelector(".creator_Form .product-form__submit, .product-form__submit");
     if (submitBtnWatch && typeof MutationObserver !== "undefined") {

@@ -417,24 +417,23 @@ product-info.ks-pdp .breadcrumb {
   width: auto !important;
   height: auto !important;
   background: #fff !important;
-  border: 1px solid #dedede !important;
+  border: 0 !important;
+  outline: 0 !important;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   min-height: 36px;
   height: 36px;
   min-width: 78px;
   margin: 0 0 14px;
-  padding: 0 12px;
-  border: 1px solid #dedede;
+  padding: 0 14px;
   border-radius: 9px;
-  background: #fff;
-  color: #10181b;
-  box-shadow: none;
+  color: #111;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
   cursor: pointer;
   font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
   font-size: 13px;
   line-height: 1;
-  transition: border-color var(--ks-pdp-ease), background-color var(--ks-pdp-ease);
+  transition: box-shadow var(--ks-pdp-ease), background-color var(--ks-pdp-ease);
 }
 
 .ks-pdp .ks-pdp-save svg {
@@ -640,10 +639,11 @@ product-info.ks-pdp .breadcrumb {
   padding: 0 8px !important;
   white-space: nowrap;
   border-radius: 999px !important;
-  border: 1px solid #e6e6e6 !important;
+  border: 0 !important;
+  outline: 0 !important;
   background: #fff !important;
   color: #10181b !important;
-  box-shadow: none !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12) !important;
   font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
   font-size: 14px;
   font-weight: 400;
@@ -654,8 +654,9 @@ product-info.ks-pdp .breadcrumb {
 
 .ks-pdp .ks-size-fieldset.is-chosen input[type="radio"]:checked + label {
   background: #10181b !important;
-  border-color: #10181b !important;
+  border: 0 !important;
   color: #fff !important;
+  box-shadow: none !important;
 }
 
 .ks-pdp .ks-size-fieldset label::before,
@@ -669,9 +670,10 @@ product-info.ks-pdp .breadcrumb {
 
 .ks-pdp .ks-size-fieldset input[type="radio"]:disabled + label,
 .ks-pdp .ks-size-fieldset input[type="radio"] + label.is-unavailable {
-  border-color: #dfdfdf !important;
+  border: 0 !important;
   color: #999 !important;
   cursor: not-allowed;
+  box-shadow: none !important;
   background:
     linear-gradient(
       to top right,
@@ -755,6 +757,38 @@ product-info.ks-pdp .breadcrumb {
   margin: 8px 0 0 !important;
 }
 
+.ks-pdp .ks-atc-size-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 12px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #fff;
+  color: #c4342d;
+  font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.2;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.ks-pdp .ks-atc-size-error[hidden] {
+  display: none !important;
+}
+
+.ks-pdp .ks-atc-size-error.is-attention {
+  animation: ks-atc-shake 360ms ease;
+}
+
+@keyframes ks-atc-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
 .ks-pdp .creator_Form,
 .ks-pdp .product-form form.form {
   position: relative;
@@ -766,7 +800,7 @@ product-info.ks-pdp .breadcrumb {
   border: 0 !important;
   outline: 0 !important;
   border-radius: 999px;
-  overflow: hidden;
+  overflow: visible;
   background: #161616;
   box-shadow: none !important;
   transition: background-color 250ms ease, box-shadow 250ms ease;
@@ -790,17 +824,18 @@ product-info.ks-pdp .breadcrumb {
 }
 
 .ks-pdp .creator_Form .product-form__quantity,
-.ks-pdp .product-form form .product-form__quantity {
+.ks-pdp .product-form form .product-form__quantity,
+.ks-pdp .ks-qty {
   position: absolute !important;
   left: 0;
   top: 0;
   bottom: 0;
-  z-index: 2;
+  z-index: 5;
   display: flex;
   align-items: center;
   margin: 0 !important;
-  padding: 0 14px 0 18px;
-  width: 58px;
+  padding: 0 0 0 16px;
+  width: auto;
   min-width: 58px;
   max-width: none !important;
   background: transparent !important;
@@ -808,10 +843,12 @@ product-info.ks-pdp .breadcrumb {
 }
 
 .ks-pdp .creator_Form .product-form__quantity::after,
-.ks-pdp .product-form form .product-form__quantity::after {
+.ks-pdp .product-form form .product-form__quantity::after,
+.ks-pdp .ks-qty::after {
   content: "";
   width: 1px;
   height: 22px;
+  margin-left: 12px;
   background: rgba(255, 255, 255, 0.3);
   flex: 0 0 1px;
 }
@@ -822,24 +859,84 @@ product-info.ks-pdp .breadcrumb {
   display: none !important;
 }
 
-.ks-pdp .quantity__dropdown,
-.ks-pdp .creator_Form select.quantity__dropdown {
-  appearance: none;
-  -webkit-appearance: none;
+.ks-pdp .ks-qty__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   height: 64px;
   margin: 0;
-  border: 0 !important;
-  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23fff' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 2px center !important;
-  color: #fff !important;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
   font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
   font-size: 15px;
   font-weight: 500;
-  padding: 0 18px 0 0;
   cursor: pointer;
 }
 
-.ks-pdp .quantity__dropdown option {
+.ks-pdp .ks-qty__chevron {
+  display: block;
+  width: 10px;
+  height: 6px;
+  flex: 0 0 auto;
+}
+
+.ks-pdp .ks-qty__menu {
+  position: absolute;
+  left: 10px;
+  top: calc(100% + 6px);
+  z-index: 30;
+  min-width: 72px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid #d8d8d8;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  overflow: hidden;
+}
+
+.ks-pdp .ks-qty__menu[hidden] {
+  display: none !important;
+}
+
+.ks-pdp .ks-qty__menu li {
+  display: block;
+  padding: 10px 18px;
   color: #111;
+  font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  background: #fff;
+}
+
+.ks-pdp .ks-qty__menu li.is-selected,
+.ks-pdp .ks-qty__menu li[aria-selected="true"] {
+  background: #2f6fed;
+  color: #fff;
+}
+
+.ks-pdp .ks-qty__menu li:hover {
+  background: #2f6fed;
+  color: #fff;
+}
+
+.ks-pdp .quantity__dropdown,
+.ks-pdp .creator_Form select.quantity__dropdown {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
 }
 
 .ks-pdp .creator_Form .product-form__buttons,
@@ -850,6 +947,8 @@ product-info.ks-pdp .breadcrumb {
   margin: 0;
   max-width: none;
   background: transparent;
+  border-radius: 999px;
+  overflow: hidden;
 }
 
 .ks-pdp .product-form__submit {

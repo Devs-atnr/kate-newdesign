@@ -908,17 +908,19 @@ product-info.ks-pdp .breadcrumb {
 
 .ks-pdp .ks-qty__menu {
   position: absolute;
-  left: 10px;
-  top: calc(100% + 6px);
-  z-index: 30;
-  min-width: 72px;
+  left: 8px;
+  top: calc(100% + 4px);
+  z-index: 40;
+  min-width: 78px;
   margin: 0;
   padding: 0;
   list-style: none;
-  border: 1px solid #d8d8d8;
+  border: 1px solid #666;
+  outline: 1px solid #666;
+  outline-offset: -1px;
   border-radius: 0;
   background: #fff;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  box-shadow: none;
   overflow: hidden;
 }
 
@@ -928,25 +930,25 @@ product-info.ks-pdp .breadcrumb {
 
 .ks-pdp .ks-qty__menu li {
   display: block;
-  padding: 10px 18px;
+  padding: 10px 20px 10px 16px;
   color: #111;
   font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
   font-size: 18px;
   font-weight: 600;
   line-height: 1.2;
-  text-align: center;
+  text-align: right;
   cursor: pointer;
   background: #fff;
 }
 
 .ks-pdp .ks-qty__menu li.is-selected,
 .ks-pdp .ks-qty__menu li[aria-selected="true"] {
-  background: #2f6fed;
+  background: #1967d2;
   color: #fff;
 }
 
 .ks-pdp .ks-qty__menu li:hover {
-  background: #2f6fed;
+  background: #1967d2;
   color: #fff;
 }
 
@@ -1174,6 +1176,20 @@ product-info.ks-pdp .breadcrumb {
   background: #292929;
   color: #fff;
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 28px,
+    #000 calc(100% - 28px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 28px,
+    #000 calc(100% - 28px),
+    transparent 100%
+  );
 }
 
 .ks-pdp .ks-pay-viewport {
@@ -1263,19 +1279,29 @@ product-info.ks-pdp .breadcrumb {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 12px;
-  z-index: 1;
+  width: 48px;
+  z-index: 2;
   pointer-events: none;
 }
 
 .ks-pdp .ks-pay-fade--left {
   left: 0;
-  background: linear-gradient(90deg, #292929 0%, rgba(41, 41, 41, 0) 100%);
+  background: linear-gradient(
+    90deg,
+    #efefef 0%,
+    rgba(239, 239, 239, 0.85) 18%,
+    rgba(239, 239, 239, 0) 100%
+  );
 }
 
 .ks-pdp .ks-pay-fade--right {
   right: 0;
-  background: linear-gradient(270deg, #292929 0%, rgba(41, 41, 41, 0) 100%);
+  background: linear-gradient(
+    270deg,
+    #efefef 0%,
+    rgba(239, 239, 239, 0.85) 18%,
+    rgba(239, 239, 239, 0) 100%
+  );
 }
 
 @keyframes ks-pay-marquee {

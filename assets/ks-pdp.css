@@ -825,16 +825,34 @@ product-info.ks-pdp .breadcrumb {
   border-radius: 999px;
   overflow: visible;
   background: #161616;
-  box-shadow: none !important;
-  transition: background-color 250ms ease, box-shadow 250ms ease;
+  box-shadow: none;
+  transform: translateY(0);
+  transition:
+    background-color 250ms ease,
+    box-shadow 250ms ease,
+    transform 250ms ease;
 }
 
 .ks-pdp .creator_Form:hover,
-.ks-pdp .product-form form.form:hover {
-  background: #007a55;
+.ks-pdp .creator_Form:focus-within:hover,
+.ks-pdp .product-form form.form:hover,
+.ks-pdp .product-form form.form:focus-within:hover {
+  background: #007a55 !important;
   border: 0 !important;
   outline: 0 !important;
-  box-shadow: 0 10px 28px rgba(0, 122, 85, 0.28) !important;
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 18px rgba(0, 90, 60, 0.22),
+    0 18px 40px rgba(0, 122, 85, 0.34),
+    0 2px 6px rgba(0, 0, 0, 0.08) !important;
+}
+
+.ks-pdp .creator_Form:active,
+.ks-pdp .product-form form.form:active {
+  transform: translateY(1px);
+  box-shadow:
+    0 4px 10px rgba(0, 122, 85, 0.22),
+    0 8px 18px rgba(0, 122, 85, 0.18) !important;
 }
 
 .ks-pdp .creator_Form:focus,
@@ -843,7 +861,15 @@ product-info.ks-pdp .breadcrumb {
 .ks-pdp .product-form form.form:focus-within {
   border: 0 !important;
   outline: 0 !important;
-  box-shadow: none !important;
+}
+
+.ks-pdp .creator_Form.is-loading,
+.ks-pdp .product-form form.form.is-loading {
+  background: #007a55 !important;
+  transform: translateY(0);
+  box-shadow:
+    0 10px 18px rgba(0, 90, 60, 0.22),
+    0 18px 40px rgba(0, 122, 85, 0.34) !important;
 }
 
 .ks-pdp .creator_Form .product-form__quantity,
@@ -1045,12 +1071,6 @@ product-info.ks-pdp .breadcrumb {
   display: flex !important;
   align-items: center;
   justify-content: center;
-}
-
-.ks-pdp .creator_Form.is-loading,
-.ks-pdp .product-form form.form.is-loading {
-  background: #007a55;
-  box-shadow: none !important;
 }
 
 .ks-pdp .shopify-payment-button,
@@ -1272,7 +1292,6 @@ product-info.ks-pdp .breadcrumb {
 
 .ks-pdp .creator_Form:focus-within {
   outline: 0 !important;
-  box-shadow: none !important;
 }
 
 .ks-pdp .ks-pay-fade {

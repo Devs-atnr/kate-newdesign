@@ -1191,7 +1191,18 @@ product-info.ks-pdp .breadcrumb {
   width: 40px;
   height: 40px;
   padding: 0;
-  border-radius: 50%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #111;
+}
+
+.ks-pdp .ks-pickup-add .ks-icon-addToBagPlus,
+.ks-pdp .ks-pickup-add #icon-addToBagPlus {
+  display: block;
+  width: 22px;
+  height: 22px;
+  color: currentColor;
 }
 
 .ks-pdp .ks-pay {

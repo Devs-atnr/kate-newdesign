@@ -1074,26 +1074,34 @@ product-info.ks-pdp .breadcrumb {
 }
 
 .ks-pdp .ks-availability__notice {
-  min-height: 56px;
-  margin-top: 2px;
-  padding: 14px 16px;
-  border-radius: 12px;
+  min-height: 51px;
+  height: 51px;
+  margin-top: 4px;
+  padding: 0 16px;
+  border: 1px solid #c4342d;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
   font-size: 14px;
   line-height: 1.35;
+  color: #222;
 }
 
 .ks-pdp .ks-availability__notice p,
 .ks-pdp .ks-availability__copy p {
   margin: 0;
+  color: inherit;
 }
 
 .ks-pdp .ks-availability__notice.is-attention {
-  box-shadow: 0 0 0 2px #c4342d;
+  box-shadow: 0 2px 8px rgba(196, 52, 45, 0.18);
 }
 
 .ks-pdp .ks-info-icon {
   flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  color: #c4342d;
 }
 
 .ks-pdp .ks-availability__card {

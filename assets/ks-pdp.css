@@ -135,6 +135,7 @@ product-info.ks-pdp .breadcrumb {
 
 .ks-pdp .product__media-list,
 .ks-pdp .ks-pdp-gallery-track {
+  --ks-gallery-slide: 78%;
   --ks-gallery-peek: 11%;
   display: flex !important;
   flex-direction: row !important;
@@ -143,14 +144,13 @@ product-info.ks-pdp .breadcrumb {
   gap: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
-  padding-inline: var(--ks-gallery-peek) !important;
   width: 100% !important;
   height: 100% !important;
   overflow-x: auto !important;
   overflow-y: hidden !important;
   scroll-snap-type: x mandatory;
   scroll-snap-stop: always;
-  scroll-padding-inline: var(--ks-gallery-peek) !important;
+  scroll-padding-inline: var(--ks-gallery-peek);
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
@@ -162,13 +162,26 @@ product-info.ks-pdp .breadcrumb {
   transform: none !important;
 }
 
+/* Side spacers so first/last slides can center with peeks (no infinite stretch) */
+.ks-pdp .product__media-list::before,
+.ks-pdp .product__media-list::after,
+.ks-pdp .ks-pdp-gallery-track::before,
+.ks-pdp .ks-pdp-gallery-track::after {
+  content: "";
+  flex: 0 0 var(--ks-gallery-peek);
+  width: var(--ks-gallery-peek);
+  min-width: var(--ks-gallery-peek);
+  height: 1px;
+  pointer-events: none;
+}
+
 .ks-pdp .product__media-list::-webkit-scrollbar {
   width: 0;
   height: 0;
   display: none;
 }
 
-/* Center slide with prev/next peeks on both sides */
+/* One centered slide + left/right peeks — fixed % only, no looping */
 .ks-pdp .product__media-item,
 .ks-pdp .product__media-item.slider__slide,
 .ks-pdp .product__media-item.is-active,
@@ -178,10 +191,10 @@ product-info.ks-pdp .breadcrumb {
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
-  flex: 0 0 calc(100% - (var(--ks-gallery-peek) * 2)) !important;
-  width: calc(100% - (var(--ks-gallery-peek) * 2)) !important;
-  max-width: calc(100% - (var(--ks-gallery-peek) * 2)) !important;
-  min-width: calc(100% - (var(--ks-gallery-peek) * 2)) !important;
+  flex: 0 0 var(--ks-gallery-slide) !important;
+  width: var(--ks-gallery-slide) !important;
+  max-width: var(--ks-gallery-slide) !important;
+  min-width: var(--ks-gallery-slide) !important;
   height: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -365,6 +378,7 @@ product-info.ks-pdp .breadcrumb {
 
   .ks-pdp .product__media-list,
   .ks-pdp .ks-pdp-gallery-track {
+    --ks-gallery-slide: 82%;
     --ks-gallery-peek: 9%;
   }
 

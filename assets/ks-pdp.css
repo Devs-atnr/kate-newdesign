@@ -1,24 +1,9 @@
 ﻿/* Kate Spade PDP — exact gallery + buy box (ref: katespade.com) */
 
-body:has(product-info.ks-pdp),
-body.gradient:has(product-info.ks-pdp),
 product-info.ks-pdp {
   background: #efefef !important;
   background-color: #efefef !important;
-}
-
-/* Product page is only the buy card — no store chrome */
-body:has(product-info.ks-pdp) .shopify-section-group-header-group,
-body:has(product-info.ks-pdp) .shopify-section-group-footer-group,
-body:has(product-info.ks-pdp) .shopify-section:not(:has(product-info.ks-pdp)),
-product-info.ks-pdp .breadcrumb,
-product-info.ks-pdp .whatsapp-button-bh {
-  display: none !important;
-}
-
-product-info.ks-pdp {
   display: block;
-  min-height: 100vh;
 }
 
 .ks-pdp {
@@ -45,17 +30,18 @@ product-info.ks-pdp {
 .ks-pdp .product.grid {
   gap: 0;
   align-items: start;
-  max-width: 1560px !important;
+  box-sizing: border-box;
+  max-width: none !important;
   width: 100% !important;
-  margin: 0 auto;
-  padding: 28px 32px 48px;
+  margin: 0;
+  padding: 12px 15px 32px;
 }
 
 @media screen and (min-width: 990px) {
   .ks-pdp .product.grid {
     display: grid !important;
-    grid-template-columns: minmax(0, 74fr) minmax(0, 26fr);
-    column-gap: 28px;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    column-gap: 24px;
     align-items: start;
   }
 
@@ -93,12 +79,13 @@ product-info.ks-pdp {
   position: relative;
   display: block;
   width: 100%;
-  height: 650px;
-  min-height: 620px;
-  max-height: 680px;
-  background: #f7f7f7 !important;
-  border: 1px solid #e6e6e6 !important;
-  border-radius: 20px;
+  height: auto;
+  aspect-ratio: 2.2 / 1;
+  max-height: 626px;
+  min-height: 420px;
+  background: #efefef !important;
+  border: 1px solid #d8d8d8 !important;
+  border-radius: 16px;
   overflow: hidden;
   box-shadow: none !important;
   box-sizing: border-box;
@@ -112,7 +99,7 @@ product-info.ks-pdp {
   align-items: stretch;
   gap: 0 !important;
   margin: 0 !important;
-  padding: 8px 0 !important;
+  padding: 15px 0 !important;
   width: 100% !important;
   height: 100% !important;
   overflow-x: auto !important;
@@ -122,7 +109,7 @@ product-info.ks-pdp {
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  background: #f7f7f7 !important;
+  background: #efefef !important;
   border: 0 !important;
   box-shadow: none !important;
   grid: none !important;
@@ -219,9 +206,9 @@ product-info.ks-pdp {
   max-width: none !important;
   max-height: none !important;
   object-fit: contain !important;
-  object-position: center center !important;
-  transform: scale(1.62) !important;
-  mix-blend-mode: multiply;
+  object-position: center 62% !important;
+  transform: none !important;
+  mix-blend-mode: normal;
   background: transparent !important;
   border: 0 !important;
   opacity: 1 !important;
@@ -261,17 +248,18 @@ product-info.ks-pdp {
   top: 50%;
   transform: translateY(-50%);
   z-index: 6;
-  width: 68px !important;
-  height: 68px !important;
-  min-width: 68px !important;
-  min-height: 68px !important;
+  width: 74px !important;
+  height: 74px !important;
+  min-width: 74px !important;
+  min-height: 74px !important;
   padding: 0 !important;
   margin: 0 !important;
   border-radius: 50% !important;
   border: 0 !important;
   background: #fff !important;
   color: #111 !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  border: 1px solid #e0e0e0 !important;
+  box-shadow: none;
   opacity: 1 !important;
   visibility: visible !important;
   cursor: pointer;
@@ -282,11 +270,11 @@ product-info.ks-pdp {
 }
 
 .ks-pdp .ks-pdp-gallery-nav .slider-button--prev {
-  left: 16px;
+  left: 32px;
 }
 
 .ks-pdp .ks-pdp-gallery-nav .slider-button--next {
-  right: 16px;
+  right: 32px;
 }
 
 .ks-pdp .ks-pdp-gallery-nav .slider-button[disabled] {
@@ -301,8 +289,8 @@ product-info.ks-pdp {
 }
 
 .ks-pdp .ks-pdp-gallery-nav .slider-button svg {
-  width: 16px;
-  height: 16px;
+  width: 30px;
+  height: 30px;
 }
 
 .ks-pdp .ks-pdp-gallery-nav .slider-button--prev .svg-wrapper,
@@ -402,10 +390,12 @@ product-info.ks-pdp {
   align-items: center;
   gap: 6px;
   min-height: 36px;
+  height: 36px;
+  min-width: 78px;
   margin: 0 0 14px;
-  padding: 7px 14px 7px 11px;
+  padding: 0 12px;
   border: 1px solid #dedede;
-  border-radius: 999px;
+  border-radius: 9px;
   background: #fff;
   color: #10181b;
   box-shadow: none;
@@ -417,8 +407,8 @@ product-info.ks-pdp {
 }
 
 .ks-pdp .ks-pdp-save svg {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
 }
 
 .ks-pdp .ks-pdp-save.is-saved svg path,
@@ -436,13 +426,17 @@ product-info.ks-pdp {
   }
 }
 
+.ks-pdp .product__title a.product__title {
+  display: none !important;
+}
+
 .ks-pdp .product__title,
 .ks-pdp .product__title h1,
 .ks-pdp .product__title h2 {
   font-family: GaramondMTPro, "Iowan Old Style", Palatino, "Times New Roman", serif !important;
-  font-size: 52px !important;
-  font-weight: 500 !important;
-  line-height: 1.05 !important;
+  font-size: 28px !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
   letter-spacing: -0.01em !important;
   text-align: left !important;
   width: auto !important;
@@ -457,8 +451,8 @@ product-info.ks-pdp {
 .ks-pdp .price-item,
 .ks-pdp .price__container {
   font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif !important;
-  font-size: 24px !important;
-  font-weight: 700 !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
   text-align: left !important;
   color: var(--ks-pdp-ink) !important;
   letter-spacing: 0;
@@ -498,7 +492,7 @@ product-info.ks-pdp {
   flex-direction: column;
   align-items: stretch;
   vertical-align: top;
-  margin: 0 10px 0 0;
+  margin: 0 12px 0 0;
 }
 
 .ks-pdp .swatch_P_box input[type="radio"] {
@@ -574,7 +568,7 @@ product-info.ks-pdp {
 .ks-pdp .ks-size-track {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 5px;
   overflow-x: auto;
   scroll-behavior: smooth;
   scrollbar-width: none;
@@ -605,11 +599,12 @@ product-info.ks-pdp {
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  min-width: 52px;
-  width: auto !important;
-  height: 42px;
+  min-width: 74px;
+  width: 74px !important;
+  height: 45px;
   margin: 0 !important;
-  padding: 0 16px !important;
+  padding: 0 8px !important;
+  white-space: nowrap;
   border-radius: 999px !important;
   border: 1px solid #e6e6e6 !important;
   background: #fff !important;
@@ -640,18 +635,18 @@ product-info.ks-pdp {
 
 .ks-pdp .ks-size-fieldset input[type="radio"]:disabled + label,
 .ks-pdp .ks-size-fieldset input[type="radio"] + label.is-unavailable {
-  border-color: #ececec !important;
-  color: #b5b5b5 !important;
-  cursor: default;
+  border-color: #dfdfdf !important;
+  color: #999 !important;
+  cursor: not-allowed;
   background:
     linear-gradient(
       to top right,
       transparent calc(50% - 0.6px),
-      #b5b5b5 calc(50% - 0.6px),
-      #b5b5b5 calc(50% + 0.6px),
+      #999 calc(50% - 0.6px),
+      #999 calc(50% + 0.6px),
       transparent calc(50% + 0.6px)
     ),
-    #ececec !important;
+    #dfdfdf !important;
 }
 
 .ks-pdp .ks-size-fade {
@@ -721,18 +716,18 @@ product-info.ks-pdp {
   display: flex;
   align-items: stretch;
   width: 100%;
-  height: 66px;
+  height: 64px;
   margin: 0;
   border-radius: 999px;
   overflow: hidden;
-  background: #10181b;
+  background: #161616;
   transition: background-color 250ms ease, box-shadow 250ms ease;
 }
 
 .ks-pdp .creator_Form:hover,
 .ks-pdp .product-form form.form:hover {
-  background: #10181b;
-  box-shadow: none;
+  background: #007a55;
+  box-shadow: 0 10px 28px rgba(0, 122, 85, 0.32), 0 0 0 6px rgba(0, 122, 85, 0.14);
 }
 
 .ks-pdp .creator_Form .product-form__quantity,
@@ -745,12 +740,21 @@ product-info.ks-pdp {
   display: flex;
   align-items: center;
   margin: 0 !important;
-  padding: 0 16px 0 22px;
-  min-width: 72px;
+  padding: 0 14px 0 18px;
+  width: 58px;
+  min-width: 58px;
   max-width: none !important;
   background: transparent !important;
   border: 0 !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.32) !important;
+}
+
+.ks-pdp .creator_Form .product-form__quantity::after,
+.ks-pdp .product-form form .product-form__quantity::after {
+  content: "";
+  width: 1px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.3);
+  flex: 0 0 1px;
 }
 
 .ks-pdp .creator_Form .quantity__label,
@@ -763,7 +767,7 @@ product-info.ks-pdp {
 .ks-pdp .creator_Form select.quantity__dropdown {
   appearance: none;
   -webkit-appearance: none;
-  height: 66px;
+  height: 64px;
   margin: 0;
   border: 0 !important;
   background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23fff' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 2px center !important;
@@ -795,9 +799,9 @@ product-info.ks-pdp {
   justify-content: center;
   flex: 1 1 auto;
   width: 100% !important;
-  height: 66px;
+  height: 64px;
   margin: 0 !important;
-  min-height: 66px !important;
+  min-height: 64px !important;
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
@@ -1344,10 +1348,10 @@ product-info.ks-pdp {
 }
 
 .ks-pdp .price--on-sale .price-item--sale {
-  color: #e10600 !important;
-  font-weight: 700 !important;
-  font-size: 16px !important;
-  margin-left: 6px;
+  color: #c8102e !important;
+  font-weight: 600 !important;
+  font-size: 20px !important;
+  margin-left: 8px;
 }
 
 .ks-pdp .swatch_P_box {
@@ -1358,13 +1362,15 @@ product-info.ks-pdp {
 
 .ks-pdp .swatch_P_box label.shoeas.color-swatch,
 .ks-pdp .swatch_P_box label.color-swatch {
-  mix-blend-mode: multiply;
+  mix-blend-mode: normal;
   background-color: transparent !important;
   background-size: contain !important;
-  width: 64px !important;
-  height: 72px !important;
-  min-width: 64px !important;
-  min-height: 72px !important;
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 
 .ks-pdp .swatch_P_box.active::after {
@@ -1394,7 +1400,20 @@ product-info.ks-pdp {
 
 .ks-pdp .price,
 .ks-pdp .price__container,
-.ks-pdp .price__sale {
+.ks-pdp .price__regular {
+  display: block !important;
+}
+
+.ks-pdp .price__sale,
+.ks-pdp .price .price-item--discount {
+  display: none !important;
+}
+
+.ks-pdp .price--on-sale .price__regular {
+  display: none !important;
+}
+
+.ks-pdp .price--on-sale .price__sale {
   display: flex !important;
   flex-wrap: wrap;
   align-items: baseline;

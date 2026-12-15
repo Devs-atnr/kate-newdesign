@@ -163,14 +163,28 @@
                 <span data-selected-value>Select a size</span>
               </span>
             </div>
-            <div class="ks-size-grid" data-ks-size-track>
-              {% render 'product-variant-options',
-                product: product,
-                option: option,
-                block: block,
-                picker_type: picker_type,
-                show_unavailable: true
-              %}
+            <div class="ks-size-scroller">
+              <button type="button" class="ks-size-nav ks-size-nav--prev" data-ks-size-prev aria-label="Previous sizes">
+                <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false">
+                  <path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="ks-size-fade ks-size-fade--left" aria-hidden="true"></div>
+              <div class="ks-size-track" data-ks-size-track>
+                {% render 'product-variant-options',
+                  product: product,
+                  option: option,
+                  block: block,
+                  picker_type: picker_type,
+                  show_unavailable: true
+                %}
+              </div>
+              <div class="ks-size-fade ks-size-fade--right" aria-hidden="true"></div>
+              <button type="button" class="ks-size-nav ks-size-nav--next" data-ks-size-next aria-label="Next sizes">
+                <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false">
+                  <path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
             </div>
             <button type="button" class="ks-size-guide" data-ks-size-guide>
               Size Guide

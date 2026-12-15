@@ -120,9 +120,11 @@
 
       var save = event.target.closest(".ks-pdp-save");
       if (save && root.contains(save)) {
-        var pressed = save.getAttribute("aria-pressed") === "true";
-        save.setAttribute("aria-pressed", pressed ? "false" : "true");
-        save.classList.toggle("is-saved", !pressed);
+        var nextSaved = save.getAttribute("aria-pressed") !== "true";
+        save.setAttribute("aria-pressed", nextSaved ? "true" : "false");
+        save.classList.toggle("is-saved", nextSaved);
+        var saveLabel = save.querySelector("span");
+        if (saveLabel) saveLabel.textContent = nextSaved ? "Saved" : "Save";
       }
     });
 

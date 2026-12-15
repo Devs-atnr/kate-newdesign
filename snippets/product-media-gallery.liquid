@@ -166,8 +166,8 @@
         aria-label="{{ 'general.slider.previous_slide' | t }}"
       >
         <span class="svg-wrapper">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M16 2L6 12L16 22"/>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M15 4L7 12L15 20"/>
           </svg>
         </span>
       </button>
@@ -184,8 +184,8 @@
         aria-label="{{ 'general.slider.next_slide' | t }}"
       >
         <span class="svg-wrapper">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M8 2L18 12L8 22"/>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M9 4L17 12L9 20"/>
           </svg>
         </span>
       </button>
@@ -201,19 +201,44 @@
       var next = root.querySelector('.slider-button--next');
       if (!track) return;
 
-      function slideWidth() {
-        var item = track.querySelector('.product__media-item');
-        return item ? item.getBoundingClientRect().width : track.clientWidth;
+      function slides() {
+        return Array.prototype.slice.call(track.querySelectorAll('.product__media-item'));
+      }
+
+      function currentIndex() {
+        var items = slides();
+        var center = track.scrollLeft + track.clientWidth / 2;
+        var best = 0;
+        var bestDist = Infinity;
+        items.forEach(function (item, i) {
+          var mid = item.offsetLeft + item.offsetWidth / 2;
+          var dist = Math.abs(mid - center);
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = i;
+          }
+        });
+        return best;
+      }
+
+      function goTo(index) {
+        var items = slides();
+        if (!items.length) return;
+        index = Math.max(0, Math.min(items.length - 1, index));
+        var item = items[index];
+        var left = item.offsetLeft - (track.clientWidth - item.offsetWidth) / 2;
+        track.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
       }
 
       function updateButtons() {
-        var max = track.scrollWidth - track.clientWidth - 2;
-        if (prev) prev.disabled = track.scrollLeft <= 2;
-        if (next) next.disabled = track.scrollLeft >= max;
+        var items = slides();
+        var index = currentIndex();
+        if (prev) prev.disabled = index <= 0;
+        if (next) next.disabled = index >= items.length - 1;
       }
 
       function go(dir) {
-        track.scrollBy({ left: dir * slideWidth(), behavior: 'smooth' });
+        goTo(currentIndex() + dir);
       }
 
       if (prev) {

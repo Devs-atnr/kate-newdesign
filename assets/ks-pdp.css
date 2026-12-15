@@ -135,6 +135,7 @@ product-info.ks-pdp .breadcrumb {
 
 .ks-pdp .product__media-list,
 .ks-pdp .ks-pdp-gallery-track {
+  --ks-gallery-peek: 11%;
   display: flex !important;
   flex-direction: row !important;
   flex-wrap: nowrap !important;
@@ -142,15 +143,14 @@ product-info.ks-pdp .breadcrumb {
   gap: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
-  padding-inline-start: 0 !important;
+  padding-inline: var(--ks-gallery-peek) !important;
   width: 100% !important;
   height: 100% !important;
   overflow-x: auto !important;
   overflow-y: hidden !important;
   scroll-snap-type: x mandatory;
   scroll-snap-stop: always;
-  scroll-padding-inline: 0 !important;
-  scroll-padding-left: 0 !important;
+  scroll-padding-inline: var(--ks-gallery-peek) !important;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
@@ -168,7 +168,7 @@ product-info.ks-pdp .breadcrumb {
   display: none;
 }
 
-/* One full-frame slide. Adjacent images stay outside the viewport. */
+/* Center slide with prev/next peeks on both sides */
 .ks-pdp .product__media-item,
 .ks-pdp .product__media-item.slider__slide,
 .ks-pdp .product__media-item.is-active,
@@ -178,16 +178,16 @@ product-info.ks-pdp .breadcrumb {
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
-  flex: 0 0 100% !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 100% !important;
+  flex: 0 0 calc(100% - (var(--ks-gallery-peek) * 2)) !important;
+  width: calc(100% - (var(--ks-gallery-peek) * 2)) !important;
+  max-width: calc(100% - (var(--ks-gallery-peek) * 2)) !important;
+  min-width: calc(100% - (var(--ks-gallery-peek) * 2)) !important;
   height: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
   padding-inline-start: 0 !important;
-  scroll-margin-left: 0 !important;
-  scroll-snap-align: start !important;
+  scroll-margin: 0 !important;
+  scroll-snap-align: center !important;
   scroll-snap-stop: always;
   overflow: hidden !important;
   background: transparent !important;
@@ -246,11 +246,11 @@ product-info.ks-pdp .breadcrumb {
 .ks-pdp .deferred-media img {
   position: absolute !important;
   display: block !important;
-  /* Match KS US inspected render size: ~500 × 647 */
-  width: min(500px, 52%) !important;
-  height: min(647px, 94%) !important;
-  max-width: min(500px, 52%) !important;
-  max-height: min(647px, 94%) !important;
+  /* Large enough that side peeks show adjacent product edges */
+  width: min(620px, 86%) !important;
+  height: min(660px, 94%) !important;
+  max-width: min(620px, 86%) !important;
+  max-height: min(660px, 94%) !important;
   left: 50% !important;
   top: 50% !important;
   right: auto !important;
@@ -271,7 +271,7 @@ product-info.ks-pdp .breadcrumb {
   display: none !important;
 }
 
-/* White circular arrows */
+/* White circular prev/next over side peeks */
 .ks-pdp .ks-pdp-gallery-nav {
   display: block !important;
   pointer-events: none;
@@ -298,33 +298,32 @@ product-info.ks-pdp .breadcrumb {
   top: 50%;
   transform: translateY(-50%);
   z-index: 6;
-  width: 74px !important;
-  height: 74px !important;
-  min-width: 74px !important;
-  min-height: 74px !important;
+  width: 52px !important;
+  height: 52px !important;
+  min-width: 52px !important;
+  min-height: 52px !important;
   padding: 0 !important;
   margin: 0 !important;
   border-radius: 50% !important;
   border: 0 !important;
-  background: #fff !important;
-  color: #111 !important;
-  border: 1px solid #e0e0e0 !important;
-  box-shadow: none;
+  background: #ffffff !important;
+  color: #111111 !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
   opacity: 1 !important;
   visibility: visible !important;
   cursor: pointer;
 }
 
 .ks-pdp .ks-pdp-gallery-nav .slider-button:hover {
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
 }
 
 .ks-pdp .ks-pdp-gallery-nav .slider-button--prev {
-  left: 32px;
+  left: 18px;
 }
 
 .ks-pdp .ks-pdp-gallery-nav .slider-button--next {
-  right: 32px;
+  right: 18px;
 }
 
 .ks-pdp .ks-pdp-gallery-nav .slider-button[disabled] {
@@ -334,13 +333,13 @@ product-info.ks-pdp .breadcrumb {
 
 .ks-pdp .ks-pdp-gallery-nav .slider-button .svg-wrapper {
   display: flex;
-  width: 36px;
-  height: 36px;
+  width: 22px;
+  height: 22px;
 }
 
 .ks-pdp .ks-pdp-gallery-nav .slider-button svg {
-  width: 36px !important;
-  height: 36px !important;
+  width: 22px !important;
+  height: 22px !important;
 }
 
 .ks-pdp .ks-pdp-gallery-nav .slider-button--prev .svg-wrapper,
@@ -364,18 +363,9 @@ product-info.ks-pdp .breadcrumb {
     border-radius: 16px;
   }
 
-  .ks-pdp .product__media-list {
-    padding: 0 !important;
-    padding-inline-start: 0 !important;
-    scroll-padding-inline: 0 !important;
-  }
-
-  .ks-pdp .product__media-item,
-  .ks-pdp .product__media-item.slider__slide {
-    flex-basis: 100% !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 100% !important;
+  .ks-pdp .product__media-list,
+  .ks-pdp .ks-pdp-gallery-track {
+    --ks-gallery-peek: 9%;
   }
 
   .ks-pdp .product__media img,
@@ -396,11 +386,11 @@ product-info.ks-pdp .breadcrumb {
   }
 
   .ks-pdp .ks-pdp-gallery-nav .slider-button--prev {
-    left: 10px;
+    left: 8px;
   }
 
   .ks-pdp .ks-pdp-gallery-nav .slider-button--next {
-    right: 10px;
+    right: 8px;
   }
 }
 

@@ -227,10 +227,11 @@ product-info.ks-pdp .breadcrumb {
 .ks-pdp .deferred-media img {
   position: absolute !important;
   display: block !important;
-  width: 42% !important;
-  height: 64% !important;
-  max-width: 45% !important;
-  max-height: 68% !important;
+  /* Match KS US inspected render size: ~500 × 647 */
+  width: min(500px, 52%) !important;
+  height: min(647px, 94%) !important;
+  max-width: min(500px, 52%) !important;
+  max-height: min(647px, 94%) !important;
   left: 50% !important;
   top: 50% !important;
   right: auto !important;
@@ -356,6 +357,16 @@ product-info.ks-pdp .breadcrumb {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 100% !important;
+  }
+
+  .ks-pdp .product__media img,
+  .ks-pdp .media img,
+  .ks-pdp .product-media-container img,
+  .ks-pdp .deferred-media img {
+    width: min(320px, 78%) !important;
+    height: min(420px, 88%) !important;
+    max-width: min(320px, 78%) !important;
+    max-height: min(420px, 88%) !important;
   }
 
   .ks-pdp .ks-pdp-gallery-nav .slider-button {

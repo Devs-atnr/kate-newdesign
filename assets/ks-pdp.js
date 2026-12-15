@@ -63,21 +63,13 @@
         return;
       }
       field.dataset.ksBooted = "true";
-      var preset = /[?&]variant=/.test(window.location.search);
-      var checked = field.querySelector('input[type="radio"]:checked');
       var slot = field.querySelector("[data-selected-value]");
-      if (preset && checked) {
-        field.classList.add("is-chosen");
-        if (slot) slot.textContent = checked.value;
-        showPickup(true);
-      } else {
-        field.querySelectorAll('input[type="radio"]').forEach(function (input) {
-          input.checked = false;
-        });
-        if (slot) slot.textContent = "";
-        field.classList.remove("is-chosen");
-        showPickup(false);
-      }
+      field.querySelectorAll('input[type="radio"]').forEach(function (input) {
+        input.checked = false;
+      });
+      if (slot) slot.textContent = "";
+      field.classList.remove("is-chosen");
+      showPickup(false);
       bindTrack();
       updateSizeNav();
     }

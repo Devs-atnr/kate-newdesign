@@ -206,6 +206,24 @@
           <span class="visually-hidden">{{ value | escape }}</span>
         </label>
         {%- assign colorCodes = "" -%}
+      {%- else -%}
+        <label
+          data-{{ option.name }}-original="{{ original_value }}"
+          data-{{ option.name }}="{{ value }}"
+          style="background-image:url({%- liquid
+            assign optionIndex = option.position | minus: 1
+            for variant in product.variants
+              if variant.options[optionIndex] == original_value
+                echo variant.image | image_url: width: 160
+                break
+              endif
+            endfor
+          -%});"
+          class="shoeas color-swatch variant-swatch"
+          for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+        >
+          <span class="visually-hidden">{{ value | escape }}</span>
+        </label>
       {%- endif -%}
     {%- elsif block.settings.picker_type == 'dropdown' -%}
       <option

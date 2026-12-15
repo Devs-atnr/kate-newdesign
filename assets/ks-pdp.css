@@ -138,7 +138,7 @@ product-info.ks-pdp {
   max-width: 100% !important;
   height: auto !important;
   max-height: none !important;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 3;
   margin: 0 auto !important;
   padding: 0 !important;
   background: transparent !important;
@@ -269,12 +269,9 @@ product-info.ks-pdp {
   height: 16px;
 }
 
-.ks-pdp .ks-pdp-gallery-nav .slider-button--prev .svg-wrapper {
-  transform: rotate(90deg);
-}
-
+.ks-pdp .ks-pdp-gallery-nav .slider-button--prev .svg-wrapper,
 .ks-pdp .ks-pdp-gallery-nav .slider-button--next .svg-wrapper {
-  transform: rotate(-90deg);
+  transform: none !important;
 }
 
 @media screen and (max-width: 749px) {
@@ -349,8 +346,18 @@ product-info.ks-pdp {
   outline-offset: 3px;
 }
 
+.ks-pdp button.wishlist_button.ks-pdp-save,
 .ks-pdp .ks-pdp-save {
-  display: inline-flex;
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  left: auto !important;
+  z-index: 3;
+  display: inline-flex !important;
+  width: auto !important;
+  height: auto !important;
+  background: #fff !important;
+  border: 1px solid #dedede !important;
   align-items: center;
   gap: 6px;
   min-height: 36px;
@@ -578,25 +585,29 @@ product-info.ks-pdp {
   color: #fff !important;
 }
 
+.ks-pdp .ks-size-fieldset label::before,
+.ks-pdp .ks-size-fieldset label::after {
+  content: none !important;
+  display: none !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
 .ks-pdp .ks-size-fieldset input[type="radio"]:disabled + label,
 .ks-pdp .ks-size-fieldset input[type="radio"] + label.is-unavailable {
-  background: #ececec !important;
   border-color: #ececec !important;
   color: #b5b5b5 !important;
   cursor: default;
-}
-
-.ks-pdp .ks-size-fieldset input[type="radio"]:disabled + label::after,
-.ks-pdp .ks-size-fieldset input[type="radio"] + label.is-unavailable::after {
-  content: "";
-  position: absolute;
-  left: 14%;
-  right: 14%;
-  top: 50%;
-  height: 1px;
-  background: #b5b5b5;
-  transform: rotate(-32deg);
-  pointer-events: none;
+  background:
+    linear-gradient(
+      to top right,
+      transparent calc(50% - 0.6px),
+      #b5b5b5 calc(50% - 0.6px),
+      #b5b5b5 calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    #ececec !important;
 }
 
 .ks-pdp .ks-size-fade {
@@ -1136,5 +1147,69 @@ product-info.ks-pdp {
   .ks-pdp .product-form form.form {
     transition: none;
   }
+}
+
+/* Overrides for theme rules that pull the buy box off the reference */
+.ks-pdp .product__info-wrapper.grid__item {
+  margin-top: 0 !important;
+  background: transparent !important;
+}
+
+.ks-pdp .ks-pdp-save span {
+  display: inline !important;
+  position: static !important;
+}
+
+.ks-pdp fieldset.product-form__input {
+  display: block !important;
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+
+.ks-pdp .creator_Form .product-form__quantity {
+  display: flex !important;
+}
+
+.ks-pdp .swatch_over {
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  margin: 0 !important;
+}
+
+.ks-pdp .swatch_P_box {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+}
+
+.ks-pdp product-form.product-form,
+.ks-pdp .buy_Block product-form.product-form {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100% !important;
+}
+
+.ks-pdp .product-form__buttons {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+}
+
+.ks-pdp .product__description,
+.ks-pdp #inventory-info-app {
+  display: none !important;
+}
+
+.ks-pdp .ks-pay,
+.ks-pdp .ks-availability,
+.ks-pdp .creator_Form {
+  width: 100%;
+  align-self: stretch;
 }
 

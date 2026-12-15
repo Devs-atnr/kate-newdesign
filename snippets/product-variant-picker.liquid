@@ -157,9 +157,12 @@
               block: block
             %}
           {%- elsif is_size_option -%}
-            <legend class="form__label ks-size-heading">
-              <span>{{ translated_option_name }}</span>
-            </legend>
+            <div class="ks-size-legend{% if footwear_chart != blank %} coach-size-chart-label{% endif %}">
+              <span class="ks-size-legend__name">
+                {{ translated_option_name }}:
+                <span data-selected-value>Select a size</span>
+              </span>
+            </div>
             <div class="ks-size-grid" data-ks-size-track>
               {% render 'product-variant-options',
                 product: product,
@@ -169,14 +172,10 @@
                 show_unavailable: true
               %}
             </div>
-            <div class="ks-size-legend{% if footwear_chart != blank %} coach-size-chart-label{% endif %}">
-              <span class="ks-size-legend__name">
-                {{ translated_option_name }}:
-                <span data-selected-value></span>
-              </span>
-              <button type="button" class="ks-size-guide" data-ks-size-guide>
-                Size Guide
-              </button>
+            <button type="button" class="ks-size-guide" data-ks-size-guide>
+              Size Guide
+            </button>
+            <div class="visually-hidden">
               {%- if footwear_chart != blank -%}
                 <span class="visually-hidden">
                   {% render 'custom-size-chart', chart_type: footwear_chart, trigger_only: true %}

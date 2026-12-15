@@ -67,7 +67,7 @@
       field.querySelectorAll('input[type="radio"]').forEach(function (input) {
         input.checked = false;
       });
-      if (slot) slot.textContent = "";
+      if (slot) slot.textContent = "Select a size";
       field.classList.remove("is-chosen");
       showPickup(false);
       bindTrack();
@@ -194,6 +194,7 @@
     );
 
     var observer = new MutationObserver(function () {
+      cutoutMedia(root);
       var field = sizeField();
       if (!field) return;
       if (field.dataset.ksBooted === "true") {
@@ -223,8 +224,144 @@
       bootSize();
     }
 
+    cutoutMedia(root);
+
     window.addEventListener("resize", function () {
       updateSizeNav();
+    });
+  }
+
+  var cutoutCache = {};
+
+  function cutoutUrl(url) {
+    if (!url || cutoutCache[url]) return cutoutCache[url] || Promise.resolve(null);
+    cutoutCache[url] = new Promise(function (resolve) {
+      var img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = function () {
+        try {
+          resolve(backdropToAlpha(img));
+        } catch (error) {
+          resolve(null);
+        }
+      };
+      img.onerror = function () {
+        resolve(null);
+      };
+      img.src = url;
+    });
+    return cutoutCache[url];
+  }
+
+  function backdropToAlpha(img) {
+    var maxEdge = 900;
+    var scale = Math.min(1, maxEdge / Math.max(img.naturalWidth, img.naturalHeight));
+    var w = Math.max(1, Math.round(img.naturalWidth * scale));
+    var h = Math.max(1, Math.round(img.naturalHeight * scale));
+    var canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    var ctx = canvas.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, w, h);
+    var image = ctx.getImageData(0, 0, w, h);
+    var d = image.data;
+    var samples = [];
+    var stepX = Math.max(1, (w / 48) | 0);
+    var stepY = Math.max(1, (h / 48) | 0);
+    function take(x, y) {
+      var i = (y * w + x) * 4;
+      samples.push(d[i], d[i + 1], d[i + 2]);
+    }
+    for (var x = 0; x < w; x += stepX) {
+      take(x, 0);
+      take(x, h - 1);
+    }
+    for (var y = 0; y < h; y += stepY) {
+      take(0, y);
+      take(w - 1, y);
+    }
+    var count = samples.length / 3;
+    if (!count) return null;
+    var sr = 0;
+    var sg = 0;
+    var sb = 0;
+    for (var s = 0; s < samples.length; s += 3) {
+      sr += samples[s];
+      sg += samples[s + 1];
+      sb += samples[s + 2];
+    }
+    var br = sr / count;
+    var bg = sg / count;
+    var bb = sb / count;
+    var variance = 0;
+    for (s = 0; s < samples.length; s += 3) {
+      variance += Math.abs(samples[s] - br) + Math.abs(samples[s + 1] - bg) + Math.abs(samples[s + 2] - bb);
+    }
+    variance /= samples.length;
+    var brightness = (br + bg + bb) / 3;
+    if (brightness < 165 || variance > 22) return null;
+    var thresh = brightness > 215 ? 46 : 62;
+    var seen = new Uint8Array(w * h);
+    var stack = [];
+    function consider(px, py) {
+      if (px < 0 || py < 0 || px >= w || py >= h) return;
+      var idx = py * w + px;
+      if (seen[idx]) return;
+      seen[idx] = 1;
+      var i = idx * 4;
+      var dist = Math.hypot(d[i] - br, d[i + 1] - bg, d[i + 2] - bb);
+      var white = Math.hypot(d[i] - 255, d[i + 1] - 255, d[i + 2] - 255);
+      if (dist <= thresh || white <= 28) stack.push(idx);
+    }
+    for (x = 0; x < w; x++) {
+      consider(x, 0);
+      consider(x, h - 1);
+    }
+    for (y = 0; y < h; y++) {
+      consider(0, y);
+      consider(w - 1, y);
+    }
+    while (stack.length) {
+      var idx = stack.pop();
+      var i = idx * 4;
+      var dist = Math.hypot(d[i] - br, d[i + 1] - bg, d[i + 2] - bb);
+      var feather = thresh * 0.7;
+      d[i + 3] = dist <= feather ? 0 : Math.round(255 * ((dist - feather) / (thresh - feather)));
+      var px = idx % w;
+      var py = (idx / w) | 0;
+      consider(px + 1, py);
+      consider(px - 1, py);
+      consider(px, py + 1);
+      consider(px, py - 1);
+    }
+    ctx.putImageData(image, 0, 0);
+    return canvas.toDataURL("image/png");
+  }
+
+  function cutoutMedia(root) {
+    if (!root) return;
+    root.querySelectorAll(".product__media img, .media img").forEach(function (img) {
+      if (img.dataset.ksCutout === "1") return;
+      var url = img.currentSrc || img.src;
+      if (!url) return;
+      img.dataset.ksCutout = "1";
+      cutoutUrl(url).then(function (png) {
+        if (!png) return;
+        img.src = png;
+        img.removeAttribute("srcset");
+        img.classList.add("is-cutout");
+      });
+    });
+    root.querySelectorAll(".swatch_P_box label.shoeas, .swatch_P_box label.color-swatch").forEach(function (label) {
+      if (label.dataset.ksCutout === "1") return;
+      var match = (label.style.backgroundImage || "").match(/url\((['"]?)(.*?)\1\)/);
+      if (!match || !match[2]) return;
+      label.dataset.ksCutout = "1";
+      cutoutUrl(match[2]).then(function (png) {
+        if (!png) return;
+        label.style.backgroundImage = "url(" + png + ")";
+        label.classList.add("is-cutout");
+      });
     });
   }
 

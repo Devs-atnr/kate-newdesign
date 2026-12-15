@@ -493,6 +493,57 @@ h2#monogramPreviewText {
           padding-bottom: {{ section.settings.padding_bottom }}px;
         }
       }
+
+      #shopify-section-{{ section.id }} {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        overflow: visible !important;
+      }
+      #MainProduct-{{ section.id }}.ks-pdp {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 12px 15px 15px !important;
+        box-sizing: border-box !important;
+        background: #efefef !important;
+        left: auto !important;
+      }
+      #MainProduct-{{ section.id }} .ks-pdp-shell,
+      #MainProduct-{{ section.id }} .page-width {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+      }
+      @media screen and (min-width: 990px) {
+        #MainProduct-{{ section.id }} .product.grid {
+          display: grid !important;
+          grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) !important;
+          column-gap: 24px !important;
+          align-items: stretch !important;
+          width: 100% !important;
+          max-width: none !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+        #MainProduct-{{ section.id }} .product__media-wrapper,
+        #MainProduct-{{ section.id }} .product__info-wrapper,
+        #MainProduct-{{ section.id }} .grid__item {
+          width: auto !important;
+          max-width: none !important;
+          margin-left: 0 !important;
+          margin-right: 0 !important;
+        }
+        #MainProduct-{{ section.id }} slider-component.slider-mobile-gutter {
+          min-height: 660px !important;
+          height: 100% !important;
+          max-height: none !important;
+        }
+      }
     {%- endstyle -%}
 
     {% render 'script-after-load', src: 'product-info.js' %}
@@ -531,7 +582,7 @@ h2#monogramPreviewText {
     {%- endif -%}
 
     {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
-    <div class="page-width no-page-width">
+    <div class="ks-pdp-shell">
 
 
 

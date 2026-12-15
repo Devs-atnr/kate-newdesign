@@ -231,172 +231,162 @@
 
     <div class="ks-details__grid">
       <article class="ks-details__card ks-details__card--info">
-        <div class="ks-details__info-layout">
-          <nav class="ks-details__toc" data-ks-details-toc aria-label="Product detail sections"></nav>
-          <div class="ks-details__scroll" data-ks-details-scroll>
-            <div class="ks-details__content" data-ks-details-content>
-              {%- comment -%} Server-rendered fallback content (also hydrated into TOC by JS) {%- endcomment -%}
+        <div class="ks-details__scroll" data-ks-details-scroll>
+          <div class="ks-details__rows" data-ks-details-content>
+            {%- if style_number != blank and section.settings.show_style_number -%}
+              <div class="ks-details__row" data-ks-details-row data-label="{{ section.settings.style_label | default: 'Style Number' | escape }}">
+                <div class="ks-details__label">{{ section.settings.style_label | default: 'Style Number' | escape }}</div>
+                <div class="ks-details__value">{{ style_number | escape }}</div>
+              </div>
+            {%- endif -%}
 
-              {%- if style_number != blank and section.settings.show_style_number -%}
-                <section class="ks-details__section" id="KsDetails-{{ section.id }}-style" data-ks-details-section data-label="{{ section.settings.style_label | default: 'Style Number' | escape }}">
-                  <h3 class="ks-details__section-title">{{ section.settings.style_label | default: 'Style Number' | escape }}</h3>
-                  <ul class="ks-details__list"><li>{{ style_number | escape }}</li></ul>
-                </section>
-              {%- endif -%}
-
-              {%- for block in detail_blocks -%}
-                {%- assign row_label_down = block.settings.label | downcase -%}
-                {%- unless row_label_down contains 'additional' -%}
-                  {%- liquid
-                    assign row_label = block.settings.label
-                    assign row_value = block.settings.text
-                    if block.settings.metafield_key != blank and product_ref != blank
-                      assign row_mf = product_ref.metafields[ns][block.settings.metafield_key]
-                      if row_mf != blank
-                        assign row_value = row_mf.value | default: row_mf
-                      endif
+            {%- for block in detail_blocks -%}
+              {%- assign row_label_down = block.settings.label | downcase -%}
+              {%- unless row_label_down contains 'additional' -%}
+                {%- liquid
+                  assign row_label = block.settings.label
+                  assign row_value = block.settings.text
+                  if block.settings.metafield_key != blank and product_ref != blank
+                    assign row_mf = product_ref.metafields[ns][block.settings.metafield_key]
+                    if row_mf != blank
+                      assign row_value = row_mf.value | default: row_mf
                     endif
-                  -%}
-                  {%- if row_label != blank and row_value != blank -%}
-                    <section class="ks-details__section" id="KsDetails-{{ section.id }}-{{ block.id }}" data-ks-details-section data-label="{{ row_label | escape }}" {{ block.shopify_attributes }}>
-                      <h3 class="ks-details__section-title">{{ row_label | escape }}</h3>
-                      <div class="ks-details__section-body">
-                        {%- assign value_text = row_value | append: '' -%}
-                        {%- if value_text contains '<' -%}
-                          {{ row_value }}
-                        {%- else -%}
-                          <ul class="ks-details__list">
-                            {%- assign lines = value_text | newline_to_br | split: '<br />' -%}
-                            {%- for line in lines -%}
-                              {%- assign clean = line | strip_html | strip -%}
-                              {%- if clean != blank -%}
-                                <li>{{ clean | escape }}</li>
-                              {%- endif -%}
-                            {%- endfor -%}
-                          </ul>
-                        {%- endif -%}
-                      </div>
-                    </section>
-                  {%- endif -%}
-                {%- endunless -%}
-              {%- endfor -%}
-
-              {%- if detail_blocks.size == 0 -%}
-                {%- if measurements_raw != blank -%}
-                  <section class="ks-details__section" id="KsDetails-{{ section.id }}-measurements" data-ks-details-section data-label="{{ section.settings.measurements_label | default: 'Measurements' | escape }}">
-                    <h3 class="ks-details__section-title">{{ section.settings.measurements_label | default: 'Measurements' | escape }}</h3>
-                    <ul class="ks-details__list">
-                      {%- if measurements_mf.type contains 'list.' -%}
-                        {%- for item in measurements_raw -%}<li>{{ item }}</li>{%- endfor -%}
+                  endif
+                -%}
+                {%- if row_label != blank and row_value != blank -%}
+                  <div class="ks-details__row" data-ks-details-row data-label="{{ row_label | escape }}" {{ block.shopify_attributes }}>
+                    <div class="ks-details__label">{{ row_label | escape }}</div>
+                    <div class="ks-details__value">
+                      {%- assign value_text = row_value | append: '' -%}
+                      {%- if value_text contains '<' and value_text contains '>' -%}
+                        {{ row_value | strip_html | newline_to_br }}
                       {%- else -%}
-                        {%- assign lines = measurements_raw | newline_to_br | split: '<br />' -%}
+                        {%- assign lines = value_text | newline_to_br | split: '<br />' -%}
                         {%- for line in lines -%}
                           {%- assign clean = line | strip_html | strip -%}
-                          {%- if clean != blank -%}<li>{{ clean | escape }}</li>{%- endif -%}
+                          {%- if clean != blank -%}<div>{{ clean | escape }}</div>{%- endif -%}
                         {%- endfor -%}
                       {%- endif -%}
-                    </ul>
-                  </section>
+                    </div>
+                  </div>
                 {%- endif -%}
+              {%- endunless -%}
+            {%- endfor -%}
 
-                {%- if materials_raw != blank -%}
-                  <section class="ks-details__section" id="KsDetails-{{ section.id }}-materials" data-ks-details-section data-label="{{ section.settings.materials_label | default: 'Materials' | escape }}">
-                    <h3 class="ks-details__section-title">{{ section.settings.materials_label | default: 'Materials' | escape }}</h3>
-                    <ul class="ks-details__list">
-                      {%- if materials_mf.type contains 'list.' -%}
-                        {%- for item in materials_raw -%}<li>{{ item }}</li>{%- endfor -%}
-                      {%- else -%}
-                        {%- assign lines = materials_raw | newline_to_br | split: '<br />' -%}
-                        {%- for line in lines -%}
-                          {%- assign clean = line | strip_html | strip -%}
-                          {%- if clean != blank -%}<li>{{ clean | escape }}</li>{%- endif -%}
-                        {%- endfor -%}
+            {%- if detail_blocks.size == 0 -%}
+              {%- if measurements_raw != blank -%}
+                <div class="ks-details__row" data-ks-details-row data-label="{{ section.settings.measurements_label | default: 'Measurements' | escape }}">
+                  <div class="ks-details__label">{{ section.settings.measurements_label | default: 'Measurements' | escape }}</div>
+                  <div class="ks-details__value">
+                    {%- if measurements_mf.type contains 'list.' -%}
+                      {%- for item in measurements_raw -%}<div>{{ item }}</div>{%- endfor -%}
+                    {%- else -%}
+                      {%- assign lines = measurements_raw | newline_to_br | split: '<br />' -%}
+                      {%- for line in lines -%}
+                        {%- assign clean = line | strip_html | strip -%}
+                        {%- if clean != blank -%}<div>{{ clean | escape }}</div>{%- endif -%}
+                      {%- endfor -%}
+                    {%- endif -%}
+                  </div>
+                </div>
+              {%- endif -%}
+
+              {%- if materials_raw != blank -%}
+                <div class="ks-details__row" data-ks-details-row data-label="{{ section.settings.materials_label | default: 'Materials' | escape }}">
+                  <div class="ks-details__label">{{ section.settings.materials_label | default: 'Materials' | escape }}</div>
+                  <div class="ks-details__value">
+                    {%- if materials_mf.type contains 'list.' -%}
+                      {%- for item in materials_raw -%}<div>{{ item }}</div>{%- endfor -%}
+                    {%- else -%}
+                      {%- assign lines = materials_raw | newline_to_br | split: '<br />' -%}
+                      {%- for line in lines -%}
+                        {%- assign clean = line | strip_html | strip -%}
+                        {%- if clean != blank -%}<div>{{ clean | escape }}</div>{%- endif -%}
+                      {%- endfor -%}
+                    {%- endif -%}
+                  </div>
+                </div>
+              {%- endif -%}
+            {%- endif -%}
+
+            {%- if feature_blocks.size > 0 or features_raw != blank -%}
+              <div class="ks-details__row" data-ks-details-row data-label="{{ section.settings.features_label | default: 'Features' | escape }}">
+                <div class="ks-details__label">{{ section.settings.features_label | default: 'Features' | escape }}</div>
+                <div class="ks-details__value">
+                  {%- if feature_blocks.size > 0 -%}
+                    {%- for block in feature_blocks -%}
+                      {%- if block.settings.text != blank -%}
+                        <div {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</div>
                       {%- endif -%}
-                    </ul>
-                  </section>
-                {%- endif -%}
-              {%- endif -%}
-
-              {%- if feature_blocks.size > 0 or features_raw != blank -%}
-                <section class="ks-details__section" id="KsDetails-{{ section.id }}-features" data-ks-details-section data-label="{{ section.settings.features_label | default: 'Features' | escape }}">
-                  <h3 class="ks-details__section-title">{{ section.settings.features_label | default: 'Features' | escape }}</h3>
-                  <ul class="ks-details__list">
-                    {%- if feature_blocks.size > 0 -%}
-                      {%- for block in feature_blocks -%}
-                        {%- if block.settings.text != blank -%}
-                          <li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>
-                        {%- endif -%}
-                      {%- endfor -%}
-                    {%- elsif features_mf.type contains 'list.' -%}
-                      {%- for item in features_raw -%}<li>{{ item }}</li>{%- endfor -%}
-                    {%- else -%}
-                      {%- assign lines = features_raw | newline_to_br | split: '<br />' -%}
-                      {%- for line in lines -%}
-                        {%- assign clean = line | strip_html | strip -%}
-                        {%- if clean != blank -%}<li>{{ clean | escape }}</li>{%- endif -%}
-                      {%- endfor -%}
-                    {%- endif -%}
-                  </ul>
-                </section>
-              {%- endif -%}
-
-              {%- for block in detail_blocks -%}
-                {%- assign row_label_down = block.settings.label | downcase -%}
-                {%- if row_label_down contains 'additional' -%}
-                  {%- liquid
-                    assign row_label = block.settings.label
-                    assign row_value = block.settings.text
-                    if block.settings.metafield_key != blank and product_ref != blank
-                      assign row_mf = product_ref.metafields[ns][block.settings.metafield_key]
-                      if row_mf != blank
-                        assign row_value = row_mf.value | default: row_mf
-                      endif
-                    endif
-                  -%}
-                  {%- if row_label != blank and row_value != blank -%}
-                    <section class="ks-details__section" id="KsDetails-{{ section.id }}-{{ block.id }}" data-ks-details-section data-label="{{ row_label | escape }}" {{ block.shopify_attributes }}>
-                      <h3 class="ks-details__section-title">{{ row_label | escape }}</h3>
-                      <ul class="ks-details__list">
-                        {%- assign lines = row_value | append: '' | newline_to_br | split: '<br />' -%}
-                        {%- for line in lines -%}
-                          {%- assign clean = line | strip_html | strip -%}
-                          {%- if clean != blank -%}<li>{{ clean | escape }}</li>{%- endif -%}
-                        {%- endfor -%}
-                      </ul>
-                    </section>
+                    {%- endfor -%}
+                  {%- elsif features_mf.type contains 'list.' -%}
+                    {%- for item in features_raw -%}<div>{{ item }}</div>{%- endfor -%}
+                  {%- else -%}
+                    {%- assign lines = features_raw | newline_to_br | split: '<br />' -%}
+                    {%- for line in lines -%}
+                      {%- assign clean = line | strip_html | strip -%}
+                      {%- if clean != blank -%}<div>{{ clean | escape }}</div>{%- endif -%}
+                    {%- endfor -%}
                   {%- endif -%}
-                {%- endif -%}
-              {%- endfor -%}
+                </div>
+              </div>
+            {%- endif -%}
 
-              {%- if has_additional_block == false and additional_raw != blank -%}
-                <section class="ks-details__section" id="KsDetails-{{ section.id }}-additional" data-ks-details-section data-label="{{ section.settings.additional_label | default: 'Additional Details' | escape }}">
-                  <h3 class="ks-details__section-title">{{ section.settings.additional_label | default: 'Additional Details' | escape }}</h3>
-                  <ul class="ks-details__list">
-                    {%- if additional_mf.type contains 'list.' -%}
-                      {%- for item in additional_raw -%}<li>{{ item }}</li>{%- endfor -%}
-                    {%- else -%}
-                      {%- assign lines = additional_raw | newline_to_br | split: '<br />' -%}
+            {%- for block in detail_blocks -%}
+              {%- assign row_label_down = block.settings.label | downcase -%}
+              {%- if row_label_down contains 'additional' -%}
+                {%- liquid
+                  assign row_label = block.settings.label
+                  assign row_value = block.settings.text
+                  if block.settings.metafield_key != blank and product_ref != blank
+                    assign row_mf = product_ref.metafields[ns][block.settings.metafield_key]
+                    if row_mf != blank
+                      assign row_value = row_mf.value | default: row_mf
+                    endif
+                  endif
+                -%}
+                {%- if row_label != blank and row_value != blank -%}
+                  <div class="ks-details__row" data-ks-details-row data-label="{{ row_label | escape }}" {{ block.shopify_attributes }}>
+                    <div class="ks-details__label">{{ row_label | escape }}</div>
+                    <div class="ks-details__value">
+                      {%- assign lines = row_value | append: '' | newline_to_br | split: '<br />' -%}
                       {%- for line in lines -%}
                         {%- assign clean = line | strip_html | strip -%}
-                        {%- if clean != blank -%}<li>{{ clean | escape }}</li>{%- endif -%}
+                        {%- if clean != blank -%}<div>{{ clean | escape }}</div>{%- endif -%}
                       {%- endfor -%}
-                    {%- endif -%}
-                  </ul>
-                </section>
+                    </div>
+                  </div>
+                {%- endif -%}
               {%- endif -%}
+            {%- endfor -%}
 
-              {%- if editors_notes != blank and section.settings.show_editors_notes -%}
-                <section class="ks-details__section" id="KsDetails-{{ section.id }}-notes" data-ks-details-section data-label="{{ section.settings.notes_label | default: "Editor's Notes" | escape }}">
-                  <h3 class="ks-details__section-title">{{ section.settings.notes_label | default: "Editor's Notes" | escape }}</h3>
-                  <div class="ks-details__notes-body rte">{{ editors_notes }}</div>
-                </section>
-              {%- endif -%}
+            {%- if has_additional_block == false and additional_raw != blank -%}
+              <div class="ks-details__row" data-ks-details-row data-label="{{ section.settings.additional_label | default: 'Additional Details' | escape }}">
+                <div class="ks-details__label">{{ section.settings.additional_label | default: 'Additional Details' | escape }}</div>
+                <div class="ks-details__value">
+                  {%- if additional_mf.type contains 'list.' -%}
+                    {%- for item in additional_raw -%}<div>{{ item }}</div>{%- endfor -%}
+                  {%- else -%}
+                    {%- assign lines = additional_raw | newline_to_br | split: '<br />' -%}
+                    {%- for line in lines -%}
+                      {%- assign clean = line | strip_html | strip -%}
+                      {%- if clean != blank -%}<div>{{ clean | escape }}</div>{%- endif -%}
+                    {%- endfor -%}
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endif -%}
 
-              {%- comment -%} Hidden source: parse description headings client-side if no structured sections {%- endcomment -%}
-              {%- if desc_html != blank -%}
-                <template data-ks-details-description>{{ desc_html }}</template>
-              {%- endif -%}
-            </div>
+            {%- if editors_notes != blank and section.settings.show_editors_notes -%}
+              <div class="ks-details__row ks-details__row--notes" data-ks-details-row data-label="{{ section.settings.notes_label | default: "Editor's Notes" | escape }}">
+                <div class="ks-details__label">{{ section.settings.notes_label | default: "Editor's Notes" | escape }}</div>
+                <div class="ks-details__value ks-details__notes-body">{{ editors_notes | strip_html }}</div>
+              </div>
+            {%- endif -%}
+
+            {%- if desc_html != blank -%}
+              <template data-ks-details-description>{{ desc_html }}</template>
+            {%- endif -%}
           </div>
         </div>
 
@@ -575,113 +565,94 @@
     flex-direction: column;
     height: var(--ks-details-card-h, 540px);
     max-height: var(--ks-details-card-h, 540px);
-    padding: 32px 14px 24px 32px;
-  }
-
-  .ks-details__info-layout {
-    display: grid;
-    grid-template-columns: minmax(140px, 32%) minmax(0, 1fr);
-    gap: 20px;
-    flex: 1 1 auto;
-    min-height: 0;
-  }
-
-  .ks-details__toc {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding-top: 2px;
-    overflow: auto;
-    scrollbar-width: none;
-  }
-
-  .ks-details__toc::-webkit-scrollbar {
-    display: none;
-  }
-
-  .ks-details__toc-btn {
-    display: block;
-    width: 100%;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    text-align: left;
-    font-family: var(--ks-sans-bold);
-    font-size: var(--ks-details-nav-size, 13px);
-    font-weight: 700;
-    line-height: 1.35;
-    color: #000;
-    cursor: pointer;
-  }
-
-  .ks-details__toc-btn.is-active {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    text-decoration-thickness: 1px;
+    padding: 36px 10px 24px 36px;
   }
 
   .ks-details__scroll {
+    flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
-    padding-right: 16px;
+    overflow-x: hidden;
+    padding-right: 22px;
     scrollbar-width: thin;
-    scrollbar-color: #cfcfcf transparent;
+    scrollbar-color: #bdbdbd transparent;
   }
 
   .ks-details__scroll::-webkit-scrollbar {
-    width: 4px;
+    width: 2px;
+    height: 2px;
+  }
+
+  .ks-details__scroll::-webkit-scrollbar-track {
+    background: transparent;
   }
 
   .ks-details__scroll::-webkit-scrollbar-thumb {
-    background: #cfcfcf;
-    border-radius: 999px;
+    background: #bdbdbd;
+    border-radius: 0;
   }
 
-  .ks-details__scroll::-webkit-scrollbar-button {
-    display: none;
-    width: 0;
-    height: 0;
+  .ks-details__scroll::-webkit-scrollbar-button,
+  .ks-details__scroll::-webkit-scrollbar-button:start:decrement,
+  .ks-details__scroll::-webkit-scrollbar-button:end:increment,
+  .ks-details__scroll::-webkit-scrollbar-button:vertical:start:decrement,
+  .ks-details__scroll::-webkit-scrollbar-button:vertical:end:increment,
+  .ks-details__scroll::-webkit-scrollbar-button:vertical:start:increment,
+  .ks-details__scroll::-webkit-scrollbar-button:vertical:end:decrement {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
   }
 
-  .ks-details__section + .ks-details__section {
-    margin-top: 26px;
+  .ks-details__scroll::-webkit-scrollbar-corner {
+    background: transparent;
   }
 
-  .ks-details__section-title {
-    margin: 0 0 10px;
+  .ks-details__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .ks-details__row {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    width: 100%;
+  }
+
+  .ks-details__label {
+    flex: 0 0 42%;
+    max-width: 210px;
     font-family: var(--ks-sans-bold);
-    font-size: var(--ks-details-section-size, 18px);
+    font-size: var(--ks-details-body-size, 14px);
     font-weight: 700;
-    letter-spacing: 0;
-    line-height: 1.25;
+    line-height: 1.5;
     color: #000;
   }
 
-  .ks-details__list {
-    margin: 0;
-    padding-left: 1.2em;
+  .ks-details__value {
+    flex: 1 1 auto;
+    min-width: 0;
     font-family: var(--ks-sans);
     font-size: var(--ks-details-body-size, 14px);
+    font-weight: 400;
     line-height: 1.55;
     color: var(--ks-details-muted, #111);
   }
 
-  .ks-details__list li + li {
-    margin-top: 3px;
+  .ks-details__value div + div {
+    margin-top: 2px;
   }
 
   .ks-details__notes-body,
-  .ks-details__notes-body p,
-  .ks-details__section-body {
+  .ks-details__notes-body p {
     font-family: var(--ks-sans);
     font-size: var(--ks-details-body-size, 14px);
     line-height: 1.55;
     color: var(--ks-details-muted, #111);
     margin: 0;
-  }
-
-  .ks-details__notes-body p + p {
-    margin-top: 10px;
   }
 
   .ks-details__actions {
@@ -868,33 +839,32 @@
     .ks-details__card--info {
       min-height: 460px;
       max-height: 620px;
-      padding: 22px 12px 18px 20px;
-    }
-
-    .ks-details__info-layout {
-      grid-template-columns: minmax(120px, 38%) minmax(0, 1fr);
-      gap: 12px;
+      padding: 24px 10px 18px 22px;
     }
 
     .ks-details__panels {
       height: 460px;
     }
 
-    .ks-details__section-title {
-      font-size: 17px;
+    .ks-details__row {
+      gap: 16px;
+    }
+
+    .ks-details__label {
+      flex-basis: 38%;
+      max-width: 160px;
     }
   }
 
   @media screen and (max-width: 749px) {
-    .ks-details__info-layout {
-      grid-template-columns: 1fr;
+    .ks-details__row {
+      flex-direction: column;
+      gap: 6px;
     }
 
-    .ks-details__toc {
-      flex-direction: row;
-      flex-wrap: wrap;
-      gap: 10px 14px;
-      max-height: none;
+    .ks-details__label {
+      flex-basis: auto;
+      max-width: none;
     }
   }
 {% endstylesheet %}
@@ -905,8 +875,6 @@
     if (!root || root.dataset.ready === 'true') return;
     root.dataset.ready = 'true';
 
-    var toc = root.querySelector('[data-ks-details-toc]');
-    var scrollBox = root.querySelector('[data-ks-details-scroll]');
     var content = root.querySelector('[data-ks-details-content]');
     var track = root.querySelector('[data-ks-details-track]');
     var pager = root.querySelector('[data-ks-details-pager]');
@@ -916,17 +884,14 @@
     function parseDescription() {
       var tpl = root.querySelector('[data-ks-details-description]');
       if (!tpl || !content) return;
-      var existing = content.querySelectorAll('[data-ks-details-section]');
-      if (existing.length) return;
+      if (content.querySelectorAll('[data-ks-details-row]').length) return;
 
       var html = tpl.innerHTML || '';
       if (!html.trim()) return;
 
       var wrap = document.createElement('div');
       wrap.innerHTML = html;
-
       var headings = wrap.querySelectorAll('h1, h2, h3, h4, strong, b');
-      var pairs = [];
       var known = /style\s*number|measurement|material|feature|additional|editor/i;
 
       function collectUntilNext(start) {
@@ -939,11 +904,11 @@
             if ((tag === 'strong' || tag === 'b') && known.test((node.textContent || '').trim())) break;
           }
           if (node.nodeType === 1 || (node.nodeType === 3 && node.textContent.trim())) {
-            parts.push(node.outerHTML || node.textContent);
+            parts.push(node.textContent || '');
           }
           node = node.nextSibling;
         }
-        return parts.join('').trim();
+        return parts.join('\n').trim();
       }
 
       Array.prototype.forEach.call(headings, function (h) {
@@ -951,90 +916,33 @@
         if (!label || !known.test(label)) return;
         var body = collectUntilNext(h);
         if (!body) return;
-        pairs.push({ label: label, body: body });
-      });
-
-      if (!pairs.length) return;
-
-      pairs.forEach(function (pair, i) {
-        var section = document.createElement('section');
-        section.className = 'ks-details__section';
-        section.id = 'KsDetails-{{ section.id }}-parsed-' + i;
-        section.setAttribute('data-ks-details-section', '');
-        section.setAttribute('data-label', pair.label);
-        section.innerHTML =
-          '<h3 class="ks-details__section-title"></h3><div class="ks-details__section-body"></div>';
-        section.querySelector('.ks-details__section-title').textContent = pair.label;
-        var bodyEl = section.querySelector('.ks-details__section-body');
-        bodyEl.innerHTML = pair.body;
-        if (!bodyEl.querySelector('ul, ol, p, li')) {
-          var lines = (bodyEl.textContent || '')
-            .split(/\n|•/)
-            .map(function (s) {
-              return s.trim();
-            })
-            .filter(Boolean);
-          if (lines.length) {
-            bodyEl.innerHTML =
-              '<ul class="ks-details__list">' +
-              lines
-                .map(function (line) {
-                  return '<li>' + line.replace(/</g, '&lt;') + '</li>';
-                })
-                .join('') +
-              '</ul>';
-          }
-        } else {
-          var lists = bodyEl.querySelectorAll('ul, ol');
-          Array.prototype.forEach.call(lists, function (list) {
-            list.classList.add('ks-details__list');
-          });
-        }
-        content.appendChild(section);
-      });
-    }
-
-    function buildToc() {
-      if (!toc || !content) return;
-      toc.innerHTML = '';
-      var sections = content.querySelectorAll('[data-ks-details-section]');
-      Array.prototype.forEach.call(sections, function (section, index) {
-        var label = section.getAttribute('data-label') || section.querySelector('.ks-details__section-title')?.textContent || 'Section';
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'ks-details__toc-btn' + (index === 0 ? ' is-active' : '');
-        btn.textContent = label;
-        btn.setAttribute('data-target', section.id);
-        btn.addEventListener('click', function () {
-          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          Array.prototype.forEach.call(toc.querySelectorAll('.ks-details__toc-btn'), function (b) {
-            b.classList.toggle('is-active', b === btn);
-          });
+        var lines = body
+          .split(/\n|•/)
+          .map(function (s) {
+            return s.trim();
+          })
+          .filter(Boolean);
+        var row = document.createElement('div');
+        row.className = 'ks-details__row';
+        row.setAttribute('data-ks-details-row', '');
+        row.setAttribute('data-label', label);
+        var labelEl = document.createElement('div');
+        labelEl.className = 'ks-details__label';
+        labelEl.textContent = label;
+        var valueEl = document.createElement('div');
+        valueEl.className = 'ks-details__value';
+        lines.forEach(function (line) {
+          var div = document.createElement('div');
+          div.textContent = line;
+          valueEl.appendChild(div);
         });
-        toc.appendChild(btn);
-      });
-    }
-
-    function syncToc() {
-      if (!toc || !scrollBox || !content) return;
-      var sections = content.querySelectorAll('[data-ks-details-section]');
-      if (!sections.length) return;
-      var top = scrollBox.scrollTop + 24;
-      var active = sections[0];
-      Array.prototype.forEach.call(sections, function (section) {
-        if (section.offsetTop <= top) active = section;
-      });
-      Array.prototype.forEach.call(toc.querySelectorAll('.ks-details__toc-btn'), function (btn) {
-        btn.classList.toggle('is-active', btn.getAttribute('data-target') === active.id);
+        row.appendChild(labelEl);
+        row.appendChild(valueEl);
+        content.appendChild(row);
       });
     }
 
     parseDescription();
-    buildToc();
-    if (scrollBox) {
-      scrollBox.addEventListener('scroll', syncToc, { passive: true });
-      syncToc();
-    }
 
     function go(index) {
       if (!track || !panels[index]) return;

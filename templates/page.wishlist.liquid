@@ -1,8 +1,9 @@
-<!-- -Create template/page.wishlist.liquid- -->
-
+{% comment %}
+  Legacy liquid template kept as fallback.
+  Prefer templates/page.wishlist.json + sections/main-wishlist.
+  Create Online Store > Pages > Wishlist (handle: wishlist) and assign this template.
+{% endcomment %}
+{{ 'wishlist.css' | asset_url | stylesheet_tag }}
 <div class="page-width">
   {% render 'wishlist' %}
 </div>
-<script>
-
-</script>

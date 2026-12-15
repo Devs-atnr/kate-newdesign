@@ -474,7 +474,7 @@
   {% comment %}ly_liquid_scripts_begin{% endcomment %}{% capture ly_liquid_content %}{% comment %}ly_liquid_scripts_end{% endcomment %}
     <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
     {% if settings.wishlist-floating-button-position %}
-      <a href="/pages/wishlist" class="button-floating">
+      <a href="#wishlist" class="button-floating" data-wishlist-open aria-controls="wishlist-drawer">
         <svg width="30px" height="30px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <rect x="0" fill="none" width="24" height="24"/>
           <g>
@@ -484,6 +484,31 @@
         <p class="wishlist_text">Your Wishlist</p>
       </a>
     {% endif %}
+
+    <div
+      id="wishlist-drawer"
+      class="wishlist-drawer"
+      hidden
+      data-wishlist-drawer
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="wishlist-drawer-title"
+    >
+      <button type="button" class="wishlist-drawer__overlay" data-wishlist-close aria-label="Close wishlist"></button>
+      <div class="wishlist-drawer__panel" role="document">
+        <div class="wishlist-drawer__head">
+          <h2 id="wishlist-drawer-title">{% if request.locale.iso_code == 'ar' %}قائمة الأمنيات{% else %}My Wishlist{% endif %}</h2>
+          <button type="button" class="wishlist-drawer__close" data-wishlist-close aria-label="Close">
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+              <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="wishlist-drawer__body">
+          <div class="js-wishlistBlock" data-wishlist-locale="{% if request.locale.iso_code == 'ar' %}ar{% else %}en{% endif %}"></div>
+        </div>
+      </div>
+    </div>
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>
@@ -607,6 +632,8 @@
   <span class="toast-message"></span>
   <span class="toast-close" onclick="hideToast()">&times;</span>
 </div>
+
+{% comment %} OS 2.0 wishlist page template helper — create Online Store > Pages > Wishlist with handle "wishlist" and template page.wishlist {% endcomment %}
 
 {% if template != 'product' %}
 {% style %}

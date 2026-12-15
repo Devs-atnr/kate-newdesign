@@ -135,8 +135,9 @@ product-info.ks-pdp .breadcrumb {
 
 .ks-pdp .product__media-list,
 .ks-pdp .ks-pdp-gallery-track {
-  --ks-gallery-slide: 78%;
-  --ks-gallery-peek: 11%;
+  /* First image: full frame. Peek mode toggled via .is-peeking */
+  --ks-gallery-slide: 100%;
+  --ks-gallery-peek: 0%;
   display: flex !important;
   flex-direction: row !important;
   flex-wrap: nowrap !important;
@@ -162,7 +163,13 @@ product-info.ks-pdp .breadcrumb {
   transform: none !important;
 }
 
-/* Side spacers so first/last slides can center with peeks (no infinite stretch) */
+/* After leaving first image: show left + right product peeks */
+.ks-pdp .product__media-list.is-peeking,
+.ks-pdp .ks-pdp-gallery-track.is-peeking {
+  --ks-gallery-slide: 78%;
+  --ks-gallery-peek: 11%;
+}
+
 .ks-pdp .product__media-list::before,
 .ks-pdp .product__media-list::after,
 .ks-pdp .ks-pdp-gallery-track::before,
@@ -171,7 +178,9 @@ product-info.ks-pdp .breadcrumb {
   flex: 0 0 var(--ks-gallery-peek);
   width: var(--ks-gallery-peek);
   min-width: var(--ks-gallery-peek);
+  max-width: var(--ks-gallery-peek);
   height: 1px;
+  overflow: hidden;
   pointer-events: none;
 }
 
@@ -181,7 +190,6 @@ product-info.ks-pdp .breadcrumb {
   display: none;
 }
 
-/* One centered slide + left/right peeks — fixed % only, no looping */
 .ks-pdp .product__media-item,
 .ks-pdp .product__media-item.slider__slide,
 .ks-pdp .product__media-item.is-active,
@@ -259,11 +267,11 @@ product-info.ks-pdp .breadcrumb {
 .ks-pdp .deferred-media img {
   position: absolute !important;
   display: block !important;
-  /* Large enough that side peeks show adjacent product edges */
-  width: min(620px, 86%) !important;
-  height: min(660px, 94%) !important;
-  max-width: min(620px, 86%) !important;
-  max-height: min(660px, 94%) !important;
+  /* First image: centered KS size */
+  width: min(500px, 52%) !important;
+  height: min(647px, 94%) !important;
+  max-width: min(500px, 52%) !important;
+  max-height: min(647px, 94%) !important;
   left: 50% !important;
   top: 50% !important;
   right: auto !important;
@@ -276,6 +284,17 @@ product-info.ks-pdp .breadcrumb {
   border: 0 !important;
   opacity: 1 !important;
   visibility: visible !important;
+}
+
+/* Peek mode: larger so left/right product edges are visible */
+.ks-pdp .product__media-list.is-peeking .product__media img,
+.ks-pdp .product__media-list.is-peeking .media img,
+.ks-pdp .product__media-list.is-peeking .product-media-container img,
+.ks-pdp .product__media-list.is-peeking .deferred-media img {
+  width: min(620px, 86%) !important;
+  height: min(660px, 94%) !important;
+  max-width: min(620px, 86%) !important;
+  max-height: min(660px, 94%) !important;
 }
 
 .ks-pdp .thumbnail-slider,
@@ -376,8 +395,8 @@ product-info.ks-pdp .breadcrumb {
     border-radius: 16px;
   }
 
-  .ks-pdp .product__media-list,
-  .ks-pdp .ks-pdp-gallery-track {
+  .ks-pdp .product__media-list.is-peeking,
+  .ks-pdp .ks-pdp-gallery-track.is-peeking {
     --ks-gallery-slide: 82%;
     --ks-gallery-peek: 9%;
   }

@@ -85,6 +85,10 @@
     --ks-details-pad-x: {{ section.settings.padding_x }}px;
     --ks-details-radius: {{ section.settings.card_radius }}px;
     --ks-details-card-h: {{ section.settings.card_height }}px;
+    --ks-font-heading: {{ section.settings.font_heading | default: "GaramondMTPro, GaramondMTProRegular, Baskerville, Georgia, 'Times New Roman', serif" }};
+    --ks-font-label: {{ section.settings.font_label | default: 'HelveticaLTPro-Bold, HelveticaNeueLTPro-BdEx, Helvetica, Arial, sans-serif' }};
+    --ks-font-body: {{ section.settings.font_body | default: "-apple-system, BlinkMacSystemFont, 'Segoe UI', HelveticaLTPro-Roman, Helvetica, Arial, sans-serif" }};
+    --ks-font-panel: {{ section.settings.font_panel | default: 'HelveticaLTPro-Roman, Helvetica, Arial, sans-serif' }};
   "
 >
   <div class="ks-details__inner">
@@ -102,26 +106,37 @@
             </div>
           {%- endif -%}
 
-          {%- comment -%} Primary rows first (exclude Additional — that comes after Features) {%- endcomment -%}
+          {%- comment -%} Primary rows first (exclude Additional — that comes after Features). Metafield wins when key is set. {%- endcomment -%}
           {%- for block in detail_blocks -%}
             {%- assign row_label_down = block.settings.label | downcase -%}
             {%- unless row_label_down contains 'additional' -%}
               {%- liquid
                 assign row_label = block.settings.label
-                assign row_value = block.settings.text
+                assign row_value = blank
+                assign row_mf = blank
                 if block.settings.metafield_key != blank and product_ref != blank
                   assign row_mf = product_ref.metafields[ns][block.settings.metafield_key]
                   if row_mf != blank
                     assign row_value = row_mf.value | default: row_mf
                   endif
+                elsif block.settings.text != blank
+                  assign row_value = block.settings.text
                 endif
               -%}
-              {%- if row_label != blank or row_value != blank -%}
+              {%- if row_value != blank -%}
                 <div class="ks-details__row" {{ block.shopify_attributes }}>
                   {%- if row_label != blank -%}
                     <div class="ks-details__label">{{ row_label | escape }}</div>
                   {%- endif -%}
-                  <div class="ks-details__value">{{ row_value }}</div>
+                  <div class="ks-details__value">
+                    {%- if row_mf != blank and row_mf.type contains 'list.' -%}
+                      {%- for item in row_value -%}
+                        <div>{{ item }}</div>
+                      {%- endfor -%}
+                    {%- else -%}
+                      {{ row_value | newline_to_br }}
+                    {%- endif -%}
+                  </div>
                 </div>
               {%- endif -%}
             {%- endunless -%}
@@ -159,27 +174,30 @@
             {%- endif -%}
           {%- endif -%}
 
-          {%- if feature_blocks.size > 0 or features_raw != blank -%}
+          {%- comment -%} Features: product metafield first, then feature blocks as manual fallback {%- endcomment -%}
+          {%- if features_raw != blank or feature_blocks.size > 0 -%}
             <div class="ks-details__row ks-details__row--features">
               <div class="ks-details__label">{{ section.settings.features_label | default: 'Features' | escape }}</div>
               <div class="ks-details__value">
                 <ul class="ks-details__features">
-                  {%- if feature_blocks.size > 0 -%}
+                  {%- if features_raw != blank -%}
+                    {%- if features_mf.type contains 'list.' -%}
+                      {%- for item in features_raw -%}
+                        <li>{{ item }}</li>
+                      {%- endfor -%}
+                    {%- else -%}
+                      {%- assign feature_lines = features_raw | newline_to_br | split: '<br />' -%}
+                      {%- for line in feature_lines -%}
+                        {%- assign clean = line | strip_html | strip -%}
+                        {%- if clean != blank -%}
+                          <li>{{ clean | escape }}</li>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    {%- endif -%}
+                  {%- else -%}
                     {%- for block in feature_blocks -%}
                       {%- if block.settings.text != blank -%}
                         <li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>
-                      {%- endif -%}
-                    {%- endfor -%}
-                  {%- elsif features_mf.type contains 'list.' -%}
-                    {%- for item in features_raw -%}
-                      <li>{{ item }}</li>
-                    {%- endfor -%}
-                  {%- else -%}
-                    {%- assign feature_lines = features_raw | newline_to_br | split: '<br />' -%}
-                    {%- for line in feature_lines -%}
-                      {%- assign clean = line | strip_html | strip -%}
-                      {%- if clean != blank -%}
-                        <li>{{ clean | escape }}</li>
                       {%- endif -%}
                     {%- endfor -%}
                   {%- endif -%}
@@ -192,23 +210,34 @@
           {%- for block in detail_blocks -%}
             {%- assign row_label_down = block.settings.label | downcase -%}
             {%- if row_label_down contains 'additional' -%}
-              {%- assign has_additional_block = true -%}
               {%- liquid
                 assign row_label = block.settings.label
-                assign row_value = block.settings.text
+                assign row_value = blank
+                assign row_mf = blank
                 if block.settings.metafield_key != blank and product_ref != blank
                   assign row_mf = product_ref.metafields[ns][block.settings.metafield_key]
                   if row_mf != blank
                     assign row_value = row_mf.value | default: row_mf
                   endif
+                elsif block.settings.text != blank
+                  assign row_value = block.settings.text
                 endif
               -%}
-              {%- if row_label != blank or row_value != blank -%}
+              {%- if row_value != blank -%}
+                {%- assign has_additional_block = true -%}
                 <div class="ks-details__row" {{ block.shopify_attributes }}>
                   {%- if row_label != blank -%}
                     <div class="ks-details__label">{{ row_label | escape }}</div>
                   {%- endif -%}
-                  <div class="ks-details__value">{{ row_value }}</div>
+                  <div class="ks-details__value">
+                    {%- if row_mf != blank and row_mf.type contains 'list.' -%}
+                      {%- for item in row_value -%}
+                        <div>{{ item }}</div>
+                      {%- endfor -%}
+                    {%- else -%}
+                      {{ row_value | newline_to_br }}
+                    {%- endif -%}
+                  </div>
                 </div>
               {%- endif -%}
             {%- endif -%}
@@ -401,7 +430,7 @@
   /* Kate Spade inspect: KateSerifRegular 32/32 weight 400 ls 0.2px */
   .ks-details__heading {
     margin: 0 0 16px;
-    font-family: KateSerifRegular, GaramondMTPro, GaramondMTProRegular, Baskerville, Georgia, "Times New Roman", serif;
+    font-family: var(--ks-font-heading);
     font-size: 32px;
     font-weight: 400;
     letter-spacing: 0.2px;
@@ -438,35 +467,41 @@
     padding: 26px 4px 18px 24px;
   }
 
-  /* Pencil-thin KS scrollbar */
+  /* Hairline KS scrollbar — 1px dark thumb on light track */
   .ks-details__scroll {
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
     overflow-x: hidden;
-    padding-right: 18px;
+    padding-right: 14px;
     scrollbar-width: thin;
-    scrollbar-color: #707070 #ececec;
+    scrollbar-color: #6b6b6b #e8e8e8;
   }
 
   .ks-details__scroll::-webkit-scrollbar {
-    width: 2px;
+    width: 1px;
   }
 
   .ks-details__scroll::-webkit-scrollbar-track {
-    background: #ececec;
+    background: #e8e8e8;
     border-radius: 0;
   }
 
   .ks-details__scroll::-webkit-scrollbar-thumb {
-    background: #707070;
+    background: #6b6b6b;
     border-radius: 0;
     border: 0;
-    min-height: 40px;
+    min-height: 48px;
   }
 
   .ks-details__scroll::-webkit-scrollbar-thumb:hover {
-    background: #555555;
+    background: #4a4a4a;
+  }
+
+  .ks-details__scroll::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
   }
 
   .ks-details__row {
@@ -478,7 +513,7 @@
 
   /* Kate Spade inspect: MaisonNeueMedium 16/19 weight 500 ls 0.4px */
   .ks-details__label {
-    font-family: MaisonNeueMedium, HelveticaLTPro-Bold, HelveticaNeueLTPro-BdEx, Helvetica, Arial, sans-serif;
+    font-family: var(--ks-font-label);
     font-weight: 500;
     font-size: 16px;
     line-height: 19px;
@@ -488,7 +523,7 @@
 
   /* Kate Spade inspect: system/Segoe UI 16/24 weight 400 color #1A202C */
   .ks-details__value {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-family: var(--ks-font-body);
     font-weight: 400;
     font-size: 16px;
     line-height: 24px;
@@ -502,7 +537,7 @@
   }
 
   .ks-details__features li {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-family: var(--ks-font-body);
     font-weight: 400;
     font-size: 16px;
     line-height: 24px;
@@ -522,7 +557,7 @@
   }
 
   .ks-details__notes-title {
-    font-family: MaisonNeueMedium, HelveticaLTPro-Bold, Helvetica, Arial, sans-serif;
+    font-family: var(--ks-font-label);
     font-weight: 500;
     font-size: 16px;
     line-height: 19px;
@@ -533,7 +568,7 @@
 
   .ks-details__notes-body,
   .ks-details__notes-body p {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-family: var(--ks-font-body);
     font-weight: 400;
     font-size: 16px;
     line-height: 24px;
@@ -606,7 +641,7 @@
   .ks-details__panel-title {
     margin: 0 0 12px;
     text-align: center;
-    font-family: MaisonNeueBook, HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-family: var(--ks-font-panel);
     font-size: 24px;
     font-weight: 400;
     letter-spacing: 0;
@@ -688,34 +723,37 @@
     display: flex;
     justify-content: center;
     width: 100%;
-    margin-top: 16px;
+    margin-top: 18px;
   }
 
   .ks-details__pager-pill {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    min-height: 18px;
-    padding: 7px 14px;
+    justify-content: center;
+    gap: 6px;
+    min-height: 16px;
+    padding: 6px 12px;
     border-radius: 999px;
-    background: #fff;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   }
 
   .ks-details__dot {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
     padding: 0;
     border: 0;
     border-radius: 999px;
-    background: #d0d0d0;
+    background: #c8c8c8;
     cursor: pointer;
-    transition: width 160ms ease, background-color 160ms ease;
+    transition: width 160ms ease, background-color 160ms ease, border-radius 160ms ease;
   }
 
   .ks-details__dot.is-active {
-    width: 22px;
-    background: #111;
+    width: 18px;
+    height: 6px;
+    border-radius: 999px;
+    background: #111111;
   }
 
   @media screen and (max-width: 1199px) {
@@ -1035,6 +1073,122 @@
     },
     {
       "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "select",
+      "id": "font_heading",
+      "label": "Heading font",
+      "options": [
+        {
+          "value": "GaramondMTPro, GaramondMTProRegular, Baskerville, Georgia, 'Times New Roman', serif",
+          "label": "Garamond (KateSerif)"
+        },
+        {
+          "value": "HelveticaLTPro-Roman, Helvetica, Arial, sans-serif",
+          "label": "Helvetica Roman"
+        },
+        {
+          "value": "HelveticaLTPro-Bold, HelveticaNeueLTPro-BdEx, Helvetica, Arial, sans-serif",
+          "label": "Helvetica Bold"
+        },
+        {
+          "value": "HelveticaNeue53ExtendedNormal, HelveticaNeueLTPro-Ex, 'Helvetica Neue', Helvetica, Arial, sans-serif",
+          "label": "Helvetica Neue Extended"
+        },
+        {
+          "value": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
+          "label": "System / Segoe UI"
+        }
+      ],
+      "default": "GaramondMTPro, GaramondMTProRegular, Baskerville, Georgia, 'Times New Roman', serif"
+    },
+    {
+      "type": "select",
+      "id": "font_label",
+      "label": "Label font",
+      "options": [
+        {
+          "value": "HelveticaLTPro-Bold, HelveticaNeueLTPro-BdEx, Helvetica, Arial, sans-serif",
+          "label": "Helvetica Bold (Maison Medium)"
+        },
+        {
+          "value": "HelveticaLTPro-Roman, Helvetica, Arial, sans-serif",
+          "label": "Helvetica Roman"
+        },
+        {
+          "value": "HelveticaNeue53ExtendedNormal, HelveticaNeueLTPro-Ex, 'Helvetica Neue', Helvetica, Arial, sans-serif",
+          "label": "Helvetica Neue Extended"
+        },
+        {
+          "value": "GaramondMTPro, GaramondMTProRegular, Baskerville, Georgia, 'Times New Roman', serif",
+          "label": "Garamond"
+        },
+        {
+          "value": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
+          "label": "System / Segoe UI"
+        }
+      ],
+      "default": "HelveticaLTPro-Bold, HelveticaNeueLTPro-BdEx, Helvetica, Arial, sans-serif"
+    },
+    {
+      "type": "select",
+      "id": "font_body",
+      "label": "Body / value font",
+      "options": [
+        {
+          "value": "-apple-system, BlinkMacSystemFont, 'Segoe UI', HelveticaLTPro-Roman, Helvetica, Arial, sans-serif",
+          "label": "System / Segoe UI"
+        },
+        {
+          "value": "HelveticaLTPro-Roman, Helvetica, Arial, sans-serif",
+          "label": "Helvetica Roman (Maison Book)"
+        },
+        {
+          "value": "HelveticaLTPro-Bold, Helvetica, Arial, sans-serif",
+          "label": "Helvetica Bold"
+        },
+        {
+          "value": "HelveticaNeue53ExtendedNormal, HelveticaNeueLTPro-Ex, 'Helvetica Neue', Helvetica, Arial, sans-serif",
+          "label": "Helvetica Neue Extended"
+        },
+        {
+          "value": "GaramondMTPro, GaramondMTProRegular, Baskerville, Georgia, 'Times New Roman', serif",
+          "label": "Garamond"
+        }
+      ],
+      "default": "-apple-system, BlinkMacSystemFont, 'Segoe UI', HelveticaLTPro-Roman, Helvetica, Arial, sans-serif"
+    },
+    {
+      "type": "select",
+      "id": "font_panel",
+      "label": "Materials panel title font",
+      "options": [
+        {
+          "value": "HelveticaLTPro-Roman, Helvetica, Arial, sans-serif",
+          "label": "Helvetica Roman (Maison Book)"
+        },
+        {
+          "value": "HelveticaLTPro-Bold, Helvetica, Arial, sans-serif",
+          "label": "Helvetica Bold"
+        },
+        {
+          "value": "GaramondMTPro, GaramondMTProRegular, Baskerville, Georgia, 'Times New Roman', serif",
+          "label": "Garamond"
+        },
+        {
+          "value": "HelveticaNeue53ExtendedNormal, HelveticaNeueLTPro-Ex, 'Helvetica Neue', Helvetica, Arial, sans-serif",
+          "label": "Helvetica Neue Extended"
+        },
+        {
+          "value": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
+          "label": "System / Segoe UI"
+        }
+      ],
+      "default": "HelveticaLTPro-Roman, Helvetica, Arial, sans-serif"
+    },
+    {
+      "type": "header",
       "content": "Style"
     },
     {
@@ -1126,14 +1280,14 @@
         {
           "type": "textarea",
           "id": "text",
-          "label": "Text",
-          "default": "Heel Height: 4.5\"\nPlatform Height: 1\""
+          "label": "Fallback text",
+          "info": "Used only when metafield key is empty, or metafield has no value."
         },
         {
           "type": "text",
           "id": "metafield_key",
-          "label": "Optional metafield key",
-          "info": "When set, overrides Text with product.metafields.[namespace].[key]."
+          "label": "Product metafield key",
+          "info": "Reads product.metafields.[namespace].[key]. When set, only shows if that metafield has a value."
         }
       ]
     },
@@ -1218,7 +1372,6 @@
           "type": "detail_line",
           "settings": {
             "label": "Measurements",
-            "text": "Heel Height: 4.5\"\nPlatform Height: 1\"",
             "metafield_key": "measurements"
           }
         },
@@ -1226,35 +1379,29 @@
           "type": "detail_line",
           "settings": {
             "label": "Materials",
-            "text": "Velvet\nLining: sheep leather",
             "metafield_key": "materials"
           }
         },
         {
-          "type": "feature",
+          "type": "detail_line",
           "settings": {
-            "text": "Sky high (4.5 inch)"
-          }
-        },
-        {
-          "type": "feature",
-          "settings": {
-            "text": "Squared toe"
-          }
-        },
-        {
-          "type": "feature",
-          "settings": {
-            "text": "Buckle closure"
+            "label": "Additional Details",
+            "metafield_key": "additional_details"
           }
         },
         {
           "type": "panel",
           "settings": {
             "title": "Materials",
-            "show_hotspot": true,
-            "hotspot_label": "Velvet",
-            "hotspot_text": "Soft velvet upper with embroidered floral detail."
+            "image_metafield_key": "materials_image",
+            "show_hotspot": false
+          }
+        },
+        {
+          "type": "panel",
+          "settings": {
+            "title": "Details",
+            "show_hotspot": false
           }
         }
       ]

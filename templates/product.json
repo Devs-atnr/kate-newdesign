@@ -116,7 +116,7 @@
           "type": "detail_line",
           "settings": {
             "label": "Measurements",
-            "text": "Heel Height: 4.5\"\nPlatform Height: 1\"",
+            "text": "",
             "metafield_key": "measurements"
           }
         },
@@ -124,33 +124,15 @@
           "type": "detail_line",
           "settings": {
             "label": "Materials",
-            "text": "Velvet\nLining: sheep leather",
+            "text": "",
             "metafield_key": "materials"
-          }
-        },
-        "feature_1": {
-          "type": "feature",
-          "settings": {
-            "text": "Sky high (4.5 inch)"
-          }
-        },
-        "feature_2": {
-          "type": "feature",
-          "settings": {
-            "text": "Squared toe"
-          }
-        },
-        "feature_3": {
-          "type": "feature",
-          "settings": {
-            "text": "Buckle closure"
           }
         },
         "detail_additional": {
           "type": "detail_line",
           "settings": {
             "label": "Additional Details",
-            "text": "Imported",
+            "text": "",
             "metafield_key": "additional_details"
           }
         },
@@ -162,8 +144,20 @@
             "show_hotspot": true,
             "hotspot_x": 48,
             "hotspot_y": 62,
-            "hotspot_label": "Velvet",
-            "hotspot_text": "Soft velvet upper with embroidered floral detail."
+            "hotspot_label": "",
+            "hotspot_text": ""
+          }
+        },
+        "panel_details": {
+          "type": "panel",
+          "settings": {
+            "title": "Details",
+            "image_metafield_key": "",
+            "show_hotspot": false,
+            "hotspot_x": 48,
+            "hotspot_y": 62,
+            "hotspot_label": "",
+            "hotspot_text": ""
           }
         }
       },
@@ -171,10 +165,8 @@
         "detail_measurements",
         "detail_materials",
         "detail_additional",
-        "feature_1",
-        "feature_2",
-        "feature_3",
-        "panel_materials"
+        "panel_materials",
+        "panel_details"
       ],
       "settings": {
         "heading": "Product details",
@@ -197,11 +189,15 @@
         "materials_panel_title": "Materials",
         "show_size_guide": true,
         "size_guide_label": "Size Guide",
-        "show_default_hotspot": true,
+        "show_default_hotspot": false,
         "hotspot_x": 48,
         "hotspot_y": 62,
-        "hotspot_label": "Velvet",
-        "hotspot_text": "Soft velvet upper with embroidered floral detail.",
+        "hotspot_label": "",
+        "hotspot_text": "",
+        "font_heading": "GaramondMTPro, GaramondMTProRegular, Baskerville, Georgia, 'Times New Roman', serif",
+        "font_label": "HelveticaLTPro-Bold, HelveticaNeueLTPro-BdEx, Helvetica, Arial, sans-serif",
+        "font_body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', HelveticaLTPro-Roman, Helvetica, Arial, sans-serif",
+        "font_panel": "HelveticaLTPro-Roman, Helvetica, Arial, sans-serif",
         "background": "#f2f2f2",
         "card_background": "#ffffff",
         "text_color": "#111111",

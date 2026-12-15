@@ -455,9 +455,21 @@ product-info.ks-pdp .breadcrumb {
   shape-rendering: geometricPrecision;
 }
 
+.ks-pdp .ks-pdp-save.is-saved,
+.ks-pdp .ks-pdp-save[aria-pressed="true"] {
+  color: #d50032;
+}
+
 .ks-pdp .ks-pdp-save.is-saved svg path,
-.ks-pdp .ks-pdp-save[aria-pressed="true"] svg path {
-  fill: currentColor;
+.ks-pdp .ks-pdp-save[aria-pressed="true"] svg path,
+.ks-pdp .ks-pdp-save .heart-filled path {
+  fill: #d50032 !important;
+  stroke: #d50032 !important;
+}
+
+.ks-pdp .ks-pdp-save.is-saved span,
+.ks-pdp .ks-pdp-save[aria-pressed="true"] span {
+  color: #111 !important;
 }
 
 .ks-pdp media-gallery > .wishlist_button.hide-on-mob {

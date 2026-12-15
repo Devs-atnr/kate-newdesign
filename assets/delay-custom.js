@@ -390,6 +390,16 @@ function hideToast() {
     let t = document.getElementById("wishlist-toast");
     t && ((t.style.display = "none"), t.classList.remove("animate"));
 }
+function renderKsPdpSaveButton(button, saved) {
+  if (!button) return;
+  button.setAttribute("aria-pressed", saved ? "true" : "false");
+  button.classList.toggle("is-saved", !!saved);
+  button.setAttribute("aria-label", saved ? "Saved" : "Save");
+  button.innerHTML = saved
+    ? '<svg class="heart-filled" width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M8 13.2 3.4 8.8C2.2 7.6 2 6 2.8 4.9 3.6 3.8 5 3.6 6 4.4L8 6.2l2-1.8c1-.8 2.4-.6 3.2.5.8 1.1.6 2.7-.6 3.9L8 13.2z" fill="#d50032" stroke="#d50032" stroke-width="1.2" stroke-linejoin="round"/></svg><span>Saved</span>'
+    : '<svg class="heart-outline" width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M8 13.2 3.4 8.8C2.2 7.6 2 6 2.8 4.9 3.6 3.8 5 3.6 6 4.4L8 6.2l2-1.8c1-.8 2.4-.6 3.2.5.8 1.1.6 2.7-.6 3.9L8 13.2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Save</span>';
+}
+
 function toggleWishlist(t) {
   var title = readVisibleTitle(t) || t.getAttribute("data-title") || "";
   var handle = t.getAttribute("data-handle") || getProductHandleFromUrl(t.getAttribute("data-url"));
@@ -408,6 +418,7 @@ function toggleWishlist(t) {
     if (handle && entry.productHandle) return entry.productHandle === handle;
     return entry.productTitle === item.productTitle;
   });
+  var isPdpSave = t.classList && t.classList.contains("ks-pdp-save");
 
   if (alreadyExists) {
     wishlist = wishlist.filter(function (entry) {
@@ -417,7 +428,10 @@ function toggleWishlist(t) {
     saveWishlist(wishlist);
     showToast(title, "removed");
 
-    t.innerHTML = `
+    if (isPdpSave) {
+      renderKsPdpSaveButton(t, false);
+    } else {
+      t.innerHTML = `
       <svg class="heart-outline" width="25px" height="25px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         <rect x="0" fill="none" width="24" height="24"/>
         <g>
@@ -425,6 +439,7 @@ function toggleWishlist(t) {
         </g>
       </svg>
     `;
+    }
 
     let productBlock = t.closest(".wishlist-product__list");
     if (productBlock) productBlock.remove();
@@ -434,11 +449,15 @@ function toggleWishlist(t) {
     saveWishlist(wishlist);
     showToast(title, "added", getWishlistPageUrl());
 
-    t.innerHTML = `
+    if (isPdpSave) {
+      renderKsPdpSaveButton(t, true);
+    } else {
+      t.innerHTML = `
       <svg class="heart-filled" width="25px" height="25px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M19.3 5.71002C18.841 5.24601 18.2943 4.87797 17.6917 4.62731C17.0891 4.37666 16.4426 4.2484 15.79 4.25002C15.1373 4.2484 14.4909 4.37666 13.8883 4.62731C13.2857 4.87797 12.739 5.24601 12.28 5.71002L12 6.00002L11.72 5.72001C10.7917 4.79182 9.53273 4.27037 8.22 4.27037C6.90726 4.27037 5.64829 4.79182 4.72 5.72001C3.80386 6.65466 3.29071 7.91125 3.29071 9.22002C3.29071 10.5288 3.80386 11.7854 4.72 12.72L11.49 19.51C11.6306 19.6505 11.8212 19.7294 12.02 19.7294C12.2187 19.7294 12.4094 19.6505 12.55 19.51L19.32 12.72C20.2365 11.7823 20.7479 10.5221 20.7442 9.21092C20.7405 7.89973 20.2218 6.64248 19.3 5.71002Z" fill="#000000"/>
+        <path d="M19.3 5.71002C18.841 5.24601 18.2943 4.87797 17.6917 4.62731C17.0891 4.37666 16.4426 4.2484 15.79 4.25002C15.1373 4.2484 14.4909 4.37666 13.8883 4.62731C13.2857 4.87797 12.739 5.24601 12.28 5.71002L12 6.00002L11.72 5.72001C10.7917 4.79182 9.53273 4.27037 8.22 4.27037C6.90726 4.27037 5.64829 4.79182 4.72 5.72001C3.80386 6.65466 3.29071 7.91125 3.29071 9.22002C3.29071 10.5288 3.80386 11.7854 4.72 12.72L11.49 19.51C11.6306 19.6505 11.8212 19.7294 12.02 19.7294C12.2187 19.7294 12.4094 19.6505 12.55 19.51L19.32 12.72C20.2365 11.7823 20.7479 10.5221 20.7442 9.21092C20.7405 7.89973 20.2218 6.64248 19.3 5.71002Z" fill="#d50032"/>
       </svg>
     `;
+    }
   }
 
   const updatedWishlist = getWishlist();

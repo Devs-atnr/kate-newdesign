@@ -122,15 +122,31 @@
         return;
       }
 
-      var save = event.target.closest(".ks-pdp-save");
-      if (save && root.contains(save)) {
-        var nextSaved = save.getAttribute("aria-pressed") !== "true";
-        save.setAttribute("aria-pressed", nextSaved ? "true" : "false");
-        save.classList.toggle("is-saved", nextSaved);
-        var saveLabel = save.querySelector("span");
-        if (saveLabel) saveLabel.textContent = nextSaved ? "Saved" : "Save";
-      }
     });
+
+    function syncSaveButton() {
+      var save = root.querySelector(".ks-pdp-save");
+      if (!save) return;
+      var handle = save.getAttribute("data-handle") || "";
+      var title = save.getAttribute("data-title") || "";
+      var saved = false;
+      try {
+        if (typeof getWishlist === "function") {
+          saved = getWishlist().some(function (entry) {
+            if (handle && entry.productHandle) return entry.productHandle === handle;
+            return entry.productTitle === title;
+          });
+        }
+      } catch (err) {}
+      if (typeof renderKsPdpSaveButton === "function") {
+        renderKsPdpSaveButton(save, saved);
+      } else {
+        save.setAttribute("aria-pressed", saved ? "true" : "false");
+        save.classList.toggle("is-saved", saved);
+        var saveLabel = save.querySelector("span");
+        if (saveLabel) saveLabel.textContent = saved ? "Saved" : "Save";
+      }
+    }
 
     root.addEventListener("change", function (event) {
       var input = event.target;
@@ -311,10 +327,16 @@
     observer.observe(root, { childList: true, subtree: true });
 
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", bootSize);
+      document.addEventListener("DOMContentLoaded", function () {
+        bootSize();
+        syncSaveButton();
+      });
     } else {
       bootSize();
+      syncSaveButton();
     }
+
+    window.setTimeout(syncSaveButton, 400);
 
     cutoutMedia(root);
 

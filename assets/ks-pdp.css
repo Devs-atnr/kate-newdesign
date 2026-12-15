@@ -16,7 +16,7 @@ product-info.ks-pdp {
   width: 100% !important;
   max-width: none !important;
   margin: 0 !important;
-  padding: 12px 15px 15px !important;
+  padding: 12px 15px 15px 0 !important;
   box-sizing: border-box !important;
   overflow: visible !important;
   position: static !important;
@@ -129,6 +129,7 @@ product-info.ks-pdp .breadcrumb {
   overflow-x: auto !important;
   overflow-y: hidden !important;
   scroll-snap-type: x mandatory;
+  scroll-snap-stop: always;
   scroll-padding-inline: 0 !important;
   scroll-padding-left: 0 !important;
   scroll-behavior: smooth;
@@ -148,7 +149,7 @@ product-info.ks-pdp .breadcrumb {
   display: none;
 }
 
-/* 75% main slide — next/prev peek */
+/* One full-frame slide. Adjacent images stay outside the viewport. */
 .ks-pdp .product__media-item,
 .ks-pdp .product__media-item.slider__slide,
 .ks-pdp .product__media-item.is-active,
@@ -158,16 +159,18 @@ product-info.ks-pdp .breadcrumb {
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
-  flex: 0 0 78% !important;
-  width: 78% !important;
-  max-width: 78% !important;
-  min-width: 78% !important;
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 100% !important;
   height: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
   padding-inline-start: 0 !important;
   scroll-margin-left: 0 !important;
-  scroll-snap-align: center;
+  scroll-snap-align: start !important;
+  scroll-snap-stop: always;
+  overflow: hidden !important;
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
@@ -224,17 +227,17 @@ product-info.ks-pdp .breadcrumb {
 .ks-pdp .deferred-media img {
   position: absolute !important;
   display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: 100% !important;
-  max-height: 100% !important;
-  left: 0 !important;
-  top: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
+  width: 42% !important;
+  height: 64% !important;
+  max-width: 45% !important;
+  max-height: 68% !important;
+  left: 50% !important;
+  top: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
   object-fit: contain !important;
   object-position: center center !important;
-  transform: none !important;
+  transform: translate(-50%, -50%) !important;
   mix-blend-mode: normal;
   background: transparent !important;
   border: 0 !important;
@@ -349,10 +352,10 @@ product-info.ks-pdp .breadcrumb {
 
   .ks-pdp .product__media-item,
   .ks-pdp .product__media-item.slider__slide {
-    flex-basis: 84% !important;
-    width: 84% !important;
-    max-width: 84% !important;
-    min-width: 84% !important;
+    flex-basis: 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
   }
 
   .ks-pdp .ks-pdp-gallery-nav .slider-button {

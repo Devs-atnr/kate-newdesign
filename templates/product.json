@@ -271,7 +271,7 @@
     },
     "ks_visually_similar": {
       "type": "ks-visually-similar",
-      "name": "KS Similar",
+      "name": "Visually Similar",
       "disabled": false,
       "settings": {
         "heading": "Visually Similar",

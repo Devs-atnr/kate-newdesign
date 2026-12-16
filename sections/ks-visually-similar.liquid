@@ -609,7 +609,7 @@ html[dir="rtl"] .ks-vs__heading {
 
 {% schema %}
 {
-  "name": "KS Similar",
+  "name": "Visually Similar",
   "tag": "section",
   "class": "ks-visually-similar-section",
   "settings": [
@@ -685,11 +685,15 @@ html[dir="rtl"] .ks-vs__heading {
   ],
   "presets": [
     {
-      "name": "ks similar",
+      "name": "KS Visually Similar products",
+      "category": "Product",
       "settings": {
         "heading": "Visually Similar"
       }
     }
-  ]
+  ],
+  "enabled_on": {
+    "templates": ["product"]
+  }
 }
 {% endschema %}

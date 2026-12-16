@@ -146,7 +146,9 @@
         name="{{ option.name }}"
         value="{{ value | escape }}"
         form="{{ product_form_id }}"
-        {% if option.selected_value == value %}class="add-new-class"{% endif %}
+        data-product-url="{{ value.product_url }}"
+        data-option-value-id="{{ value.id }}"
+        {% if option.selected_value == value %}checked class="add-new-class"{% endif %}
       >
 
       {%- if swatchType == "variantImage" -%}

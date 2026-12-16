@@ -269,9 +269,9 @@
         "heading": "See What Fits"
       }
     },
-    "ks_visually_similar": {
-      "type": "ks-visually-similar",
-      "name": "Visually Similar",
+    "ks_similar_products": {
+      "type": "ks-similar-products",
+      "name": "KS Visually Similar products",
       "disabled": false,
       "settings": {
         "heading": "Visually Similar",
@@ -357,7 +357,7 @@
     "tabs_information_HxyCNi",
     "pdp-video-banner",
     "see-what-fits",
-    "ks_visually_similar",
+    "ks_similar_products",
     "related-products",
     "174792158983d96b47"
   ]

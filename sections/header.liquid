@@ -1164,18 +1164,27 @@ transform: scale(1.03);
     #shopify-section-{{ section.id }} .header.is-mobile-search .ks-search-close {
       display: flex;
       position: absolute;
-      top: 4px;
-      right: 0;
-      z-index: 2;
+      top: 16px;
+      right: 8px;
+      z-index: 4;
       width: 40px;
-      height: 40px;
+      height: 46px;
       align-items: center;
       justify-content: center;
       border: 0;
       background: transparent;
-      font-size: 28px;
+      color: #111;
+      font-size: 26px;
+      font-weight: 400;
       line-height: 1;
       cursor: pointer;
+    }
+    #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search .search {
+      display: flex !important;
+      align-items: center !important;
+      width: 100% !important;
+      background: transparent !important;
+      padding: 0 44px 0 0 !important;
     }
     #shopify-section-{{ section.id }} .header.is-mobile-search .whenBeforeOpen,
     #shopify-section-{{ section.id }} .header.is-mobile-search [data-before-open] {
@@ -1203,16 +1212,17 @@ transform: scale(1.03);
       position: relative !important;
       display: flex !important;
       align-items: center !important;
-      width: 100% !important;
+      flex: 1 1 auto !important;
+      width: auto !important;
       max-width: none !important;
-      min-height: 48px !important;
+      min-height: 46px !important;
       margin: 0 !important;
-      padding: 0 44px 0 40px !important;
+      padding: 0 12px 0 40px !important;
       border: 0 !important;
       border-bottom: 0 !important;
-      border-radius: 0 !important;
+      border-radius: 2px !important;
       box-shadow: none !important;
-      background: transparent !important;
+      background: #ffffff !important;
     }
     #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search .search__input {
       position: static !important;
@@ -3045,8 +3055,15 @@ document.addEventListener("DOMContentLoaded", function () {
     if (panel && typeof panel.hidePanel === 'function') panel.hidePanel(true);
   }
 
+  document.addEventListener('focusin', function (event) {
+    if (!window.matchMedia('(max-width: 989px)').matches) return;
+    if (!event.target.closest('.menu-drawer .-search input, .mega-menu .search input')) return;
+    event.target.blur();
+    openSearch();
+  });
+
   document.addEventListener('click', function (event) {
-    if (event.target.closest('[data-open-mobile-search]')) {
+    if (event.target.closest('[data-open-mobile-search], .menu-drawer .-search, .mega-menu .search, .mega-menu__search')) {
       if (window.matchMedia('(max-width: 989px)').matches) {
         event.preventDefault();
         openSearch();

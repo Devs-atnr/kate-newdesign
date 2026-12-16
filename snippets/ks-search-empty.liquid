@@ -90,7 +90,7 @@
       <p class="ks-search-mobile__heading">{{ mobile_for_you_heading }}</p>
       <div class="ks-search-mobile__grid" data-ks-viewed-grid-mobile>
         {%- if foryou_collection != blank and foryou_collection.products_count > 0 -%}
-          {%- for foryou_product in foryou_collection.products limit: 6 -%}
+          {%- for foryou_product in foryou_collection.products limit: 9 -%}
             <a class="ks-search-card" data-ks-fallback-card href="{{ foryou_product.url }}">
               <span class="ks-search-card__media">
                 {%- if foryou_product.featured_image -%}

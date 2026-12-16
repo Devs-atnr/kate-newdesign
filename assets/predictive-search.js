@@ -251,7 +251,7 @@ setupEventListeners() {
         this.bindGalleries(grid);
       }
       if (mobileGrid && mobileWrap) {
-        mobileGrid.innerHTML = items.slice(0, 6).map((item) => this.viewedCard(item)).join('');
+        mobileGrid.innerHTML = items.slice(0, 9).map((item) => this.viewedCard(item)).join('');
         mobileWrap.removeAttribute('hidden');
         this.bindGalleries(mobileGrid);
       }

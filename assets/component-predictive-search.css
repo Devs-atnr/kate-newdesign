@@ -733,8 +733,13 @@ ul#predictive-search-results-products-list li {
 }
 .ks-search-mobile__pills {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ks-search-mobile__pills::-webkit-scrollbar {
+  display: none;
 }
 .ks-search-mobile__pill {
   border: 1px solid #e4e4e4;
@@ -742,6 +747,7 @@ ul#predictive-search-results-products-list li {
   border-radius: 999px;
   min-height: 40px;
   padding: 8px 16px;
+  flex: 0 0 auto;
   font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
   font-size: 14px;
   color: #111;

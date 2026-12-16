@@ -2004,15 +2004,17 @@ product-info.ks-pdp .breadcrumb {
     color: #c21b32 !important;
     font-size: 20px !important;
     font-weight: 600 !important;
-    order: -1;
-    margin-left: 0 !important;
+    order: 0 !important;
+    margin: 0 !important;
   }
 
   .ks-pdp .price--on-sale .price-item--regular {
-    color: #111 !important;
+    color: #888 !important;
     font-size: 16px !important;
-    font-weight: 500 !important;
+    font-weight: 400 !important;
     text-decoration: line-through;
+    order: 1 !important;
+    margin: 0 !important;
   }
 
   .ks-pdp fieldset.product-form__input {
@@ -2478,7 +2480,7 @@ product-info.ks-pdp .breadcrumb {
   color: #c8102e !important;
   font-weight: 600 !important;
   font-size: 20px !important;
-  margin-left: 8px;
+  margin: 0 !important;
 }
 
 @media screen and (min-width: 750px) {
@@ -2546,25 +2548,53 @@ product-info.ks-pdp .breadcrumb {
 
 .ks-pdp .price,
 .ks-pdp .price__container,
-.ks-pdp .price__regular {
-  display: block !important;
+.ks-pdp .price__regular,
+.ks-pdp .price__sale {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: baseline !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  text-align: left !important;
 }
 
-.ks-pdp .price__sale,
+.ks-pdp .price__sale > span,
+.ks-pdp .price .price-item {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  float: none !important;
+}
+
 .ks-pdp .price .price-item--discount {
-  display: none !important;
+  display: inline !important;
 }
 
 .ks-pdp .price--on-sale .price__regular {
   display: none !important;
 }
 
-.ks-pdp .price--on-sale .price__sale {
-  display: flex !important;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: flex-start !important;
-  gap: 8px;
-  text-align: left !important;
+.ks-pdp .price--on-sale .price-item--sale {
+  order: 0 !important;
+  margin: 0 !important;
+  color: #c8102e !important;
+  font-weight: 600 !important;
+}
+
+.ks-pdp .price--on-sale .price-item--regular {
+  order: 1 !important;
+  margin: 0 !important;
+  color: #888 !important;
+  font-weight: 400 !important;
+  text-decoration: line-through !important;
+}
+
+.ks-pdp .price-item--discount {
+  order: 2 !important;
+  color: #007a55 !important;
+  font-weight: 400 !important;
 }
 

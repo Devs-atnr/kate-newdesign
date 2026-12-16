@@ -209,6 +209,9 @@
   #shopify-section-{{ section.id }} .ks-cc__field input::placeholder {
     color: transparent;
     opacity: 0;
+    font-family: "MaisonNeueBook", MaisonNeueBook, var(--ks-cc-sans);
+    font-size: 16px;
+    font-weight: 400;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__field input:focus {
@@ -227,8 +230,8 @@
     margin: 0;
     padding: 0;
     color: {{ section.settings.placeholder_color }};
-    font-family: var(--ks-cc-sans);
-    font-size: {{ section.settings.input_font_size }}px;
+    font-family: "MaisonNeueBook", MaisonNeueBook, var(--ks-cc-sans);
+    font-size: 16px;
     font-weight: 400;
     line-height: 1.35;
     white-space: nowrap;

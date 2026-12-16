@@ -1,0 +1,29 @@
+{
+  "sections": {
+    "main": {
+      "type": "ks-customer-care",
+      "blocks": {
+        "email": {
+          "type": "email_preferences",
+          "settings": {
+            "title": "Email Preferences",
+            "unsubscribe_label": "Unsubscribe",
+            "or_label": "Or",
+            "signup_label": "Sign Up"
+          }
+        }
+      },
+      "block_order": ["email"],
+      "settings": {
+        "heading": "Customer Care",
+        "heading_size": 36,
+        "sidebar_bg": "#fdf8ed",
+        "sidebar_pad_top": 40,
+        "sidebar_pad_bottom": 48,
+        "content_pad_top": 48,
+        "content_pad_bottom": 64
+      }
+    }
+  },
+  "order": ["main"]
+}

@@ -75,14 +75,6 @@
           "settings": {
             "share_label": "Share"
           }
-        },
-        "ks_product_highlights": {
-          "type": "ks_product_highlights",
-          "settings": {}
-        },
-        "ks_visually_similar": {
-          "type": "ks_visually_similar",
-          "settings": {}
         }
       },
       "block_order": [
@@ -96,9 +88,7 @@
         "buy_buttons",
         "description",
         "custom_liquid_DUmPDe",
-        "share",
-        "ks_product_highlights",
-        "ks_visually_similar"
+        "share"
       ],
       "custom_css": [
         "@media screen and (min-width: 750px) {#GalleryViewer-template--32750088519966__main {width: 100% !important; }}"
@@ -154,7 +144,6 @@
             "show_hotspot": true,
             "hotspot_x": 50,
             "hotspot_y": 48,
-            "hotspot_force_custom": false,
             "hotspot_label": "",
             "hotspot_text": ""
           }
@@ -167,7 +156,6 @@
             "show_hotspot": false,
             "hotspot_x": 50,
             "hotspot_y": 48,
-            "hotspot_force_custom": false,
             "hotspot_label": "",
             "hotspot_text": ""
           }
@@ -204,17 +192,8 @@
         "show_default_hotspot": true,
         "hotspot_x": 50,
         "hotspot_y": 48,
-        "hotspot_force_custom": false,
         "hotspot_label": "",
         "hotspot_text": "",
-        "tip_font_size": 12,
-        "tip_font_family": "MaisonNeueBook, Arial, sans-serif",
-        "tip_letter_spacing": 0,
-        "tip_word_spacing": 0,
-        "tip_line_height": 16,
-        "tip_font_weight": "400",
-        "tip_text_align": "center",
-        "tip_text_color": "#000000",
         "background": "#f5f5f5",
         "card_background": "#ffffff",
         "media_background": "#ebebeb",
@@ -233,7 +212,6 @@
     },
     "tabs_information_HxyCNi": {
       "type": "tabs-information",
-      "disabled": true,
       "blocks": {
         "tab_pE4Xxr": {
           "type": "tab",
@@ -262,79 +240,15 @@
         "tab_TcVH7L",
         "tab_Jfq7MG"
       ],
+      "disabled": true,
       "name": "Product Tabs",
       "settings": {
         "hide_on_desktop": true
       }
     },
-    "ks_product_highlights": {
-      "type": "ks-product-highlights",
-      "name": "Product highlights",
-      "blocks": {
-        "fit": {
-          "type": "card",
-          "settings": {
-            "heading": "See how it fits",
-            "image_source": "featured",
-            "metafield_key": "how_it_fits",
-            "show_button": true,
-            "button_label": "See how it fits me",
-            "button_link": ""
-          }
-        },
-        "space": {
-          "type": "card",
-          "settings": {
-            "heading": "Bag Space",
-            "image_source": "second",
-            "metafield_key": "bag_space",
-            "show_button": false,
-            "button_label": "See how it fits me",
-            "button_link": ""
-          }
-        }
-      },
-      "block_order": [
-        "fit",
-        "space"
-      ],
-      "settings": {
-        "heading": "Product highlights",
-        "heading_size": 22,
-        "heading_font": "KateSerifRegular, Georgia, serif",
-        "background": "#F2F2F2",
-        "padding_top": 12,
-        "padding_left": 8,
-        "heading_spacing": 16,
-        "card_width": 255,
-        "card_height": 432,
-        "card_gap": 8,
-        "card_background": "#FFFFFF",
-        "card_radius": 12,
-        "card_padding_x": 16,
-        "card_padding_bottom": 18,
-        "card_heading_size": 23,
-        "card_heading_font": "KateSerifRegular, Georgia, serif",
-        "card_heading_weight": "600",
-        "card_heading_tracking": 0,
-        "card_heading_top": 28,
-        "image_width": 208,
-        "image_height": 260,
-        "image_fit": "cover",
-        "image_position": "center center",
-        "button_width": 213,
-        "button_height": 52,
-        "button_background": "#10191E",
-        "button_color": "#FFFFFF",
-        "button_font_size": 16,
-        "button_font_weight": "600",
-        "button_radius": 7,
-        "metafield_namespace": "custom",
-        "show_on_desktop": false
-      }
-    },
     "pdp-video-banner": {
       "type": "pdp-video-banner",
+      "disabled": true,
       "settings": {
         "metafield_namespace": "custom",
         "desktop_metafield_key": "pdp_video_banner_desktop",
@@ -350,54 +264,14 @@
     },
     "see-what-fits": {
       "type": "see-what-fits",
+      "disabled": true,
       "settings": {
         "heading": "See What Fits"
       }
     },
-    "ks_visually_similar": {
-      "type": "ks-visually-similar",
-      "name": "Visually Similar",
-      "disabled": false,
-      "settings": {
-        "heading": "Visually Similar",
-        "heading_ar": "",
-        "heading_size": 48,
-        "heading_size_mobile": 20,
-        "heading_font": "KateSerifRegular, Georgia, serif",
-        "heading_weight": "400",
-        "heading_tracking": 0,
-        "heading_pad_left_mobile": 3,
-        "background": "#F2F2F2",
-        "padding_top": 60,
-        "padding_bottom": 55,
-        "padding_top_mobile": 8,
-        "padding_bottom_mobile": 20,
-        "products_to_show": 8,
-        "intent": "related",
-        "prefer_same_type": true,
-        "hide_unavailable": true,
-        "card_gap": 24,
-        "card_gap_mobile": 8,
-        "image_height": 300,
-        "image_height_mobile": 158,
-        "title_size": 15,
-        "title_size_mobile": 11,
-        "price_size": 15,
-        "price_size_mobile": 11,
-        "sale_color": "#007A55",
-        "button_background": "#FFFFFF",
-        "button_text": "#111111",
-        "button_height": 36,
-        "button_height_mobile": 27,
-        "button_width_mobile": 80,
-        "button_radius": 20,
-        "button_radius_mobile": 3,
-        "button_font_size": 12,
-        "button_font_size_mobile": 10
-      }
-    },
     "related-products": {
       "type": "related-products",
+      "disabled": true,
       "settings": {
         "heading": "You may also like",
         "heading_size": "h2",
@@ -438,11 +312,9 @@
   "order": [
     "main",
     "ks_product_details",
-    "ks_product_highlights",
     "tabs_information_HxyCNi",
     "pdp-video-banner",
     "see-what-fits",
-    "ks_visually_similar",
     "related-products",
     "174792158983d96b47"
   ]

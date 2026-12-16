@@ -16,15 +16,18 @@
     src: url("{{ 'MaisonNeueBook.woff2' | asset_url }}") format("woff2");
   }
   .ks-auth {
-    --ks-berry: #d50038;
-    --ks-field: #757575;
-    --ks-border: #9e9e9e;
-    --ks-ink: #111;
-    --ks-serif: "KateSerifRegular", KateSerifRegular, Georgia, serif;
-    --ks-sans: "MaisonNeueBook", MaisonNeueBook, Helvetica, Arial, sans-serif;
+    --ks-berry: #d50032;
+    --ks-field: #949494;
+    --ks-border: #c4c4c4;
+    --ks-border-focus: #000;
+    --ks-ink: #000;
+    --ks-btn: #101820;
+    --ks-btn-hover: #427e2b;
+    --ks-serif: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif;
+    --ks-sans: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif;
     background: #fff;
     color: var(--ks-ink);
-    padding: 28px 20px 72px;
+    padding: 24px 20px 72px;
     font-family: var(--ks-sans) !important;
   }
   .ks-auth input,
@@ -38,26 +41,29 @@
   }
   .ks-auth__banner {
     max-width: 920px;
-    margin: 0 auto 48px;
-    padding: 14px 20px;
-    background: #f6edd4;
+    margin: 0 auto 40px;
+    padding: 16px;
+    background: #fcf7e6;
     text-align: center;
+    color: var(--ks-ink);
     font-size: 14px;
     line-height: 1.4;
+    letter-spacing: 0;
   }
   .ks-auth__banner a {
     color: var(--ks-ink);
+    text-decoration: underline;
     text-underline-offset: 2px;
   }
   .ks-auth__grid {
-    max-width: 1080px;
+    max-width: 920px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 72px;
+    column-gap: 48px;
   }
   .ks-auth__signin {
-    padding-right: 56px;
+    padding-right: 40px;
     border-right: 1px solid #e6e6e6;
   }
   .ks-auth__title {
@@ -65,27 +71,26 @@
     font-family: var(--ks-serif) !important;
     font-size: 36px !important;
     font-weight: 400;
-    line-height: 1.15;
+    line-height: 1;
     letter-spacing: 0;
   }
   .ks-auth__lead {
-    margin: 0 0 22px;
+    margin: 0 0 24px;
     font-family: var(--ks-sans) !important;
-    font-size: 14px;
+    font-size: 14px !important;
     line-height: 1.4;
+    letter-spacing: 0;
   }
   .ks-auth__field {
     position: relative;
-    display: flex;
-    align-items: center;
-    margin: 0 0 18px;
-    min-height: 52px;
+    margin: 0 0 16px;
   }
   .ks-auth__field input {
     width: 100%;
-    height: 52px;
+    max-height: 48px;
+    height: 44px;
     margin: 0;
-    padding: 0 14px;
+    padding: 14px 16px;
     border: 1px solid var(--ks-border);
     border-radius: 2px;
     background: #fff;
@@ -93,58 +98,52 @@
     color: var(--ks-ink);
     caret-color: var(--ks-ink);
     font-family: var(--ks-sans) !important;
-    font-size: 16px !important;
-    line-height: 52px !important;
-    text-align: left;
-    transition: border-color 0.18s ease;
+    font-size: 0.875rem !important;
+    line-height: 1.35 !important;
+    letter-spacing: 0;
+    transition: border-color 0.25s ease-in-out;
   }
-  .ks-auth__field input::placeholder { color: transparent; opacity: 0; }
+  .ks-auth__field input::placeholder {
+    color: transparent;
+    opacity: 0;
+    font-family: var(--ks-sans);
+    font-size: 1rem;
+    line-height: 1.35;
+  }
   .ks-auth__field input:focus {
     outline: none;
-    border-color: var(--ks-ink);
+    border-color: var(--ks-border-focus);
+    box-shadow: none;
   }
   .ks-auth__label {
     position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    padding: 0 14px;
+    top: 10px;
+    left: 16px;
+    z-index: 1;
     margin: 0;
+    padding: 0;
+    width: auto;
+    white-space: nowrap;
     background: transparent;
     color: var(--ks-field);
     font-family: var(--ks-sans) !important;
-    font-size: 16px !important;
+    font-size: 1rem !important;
     line-height: 1.35 !important;
+    letter-spacing: 0;
     pointer-events: none;
-    transition:
-      top 0.18s ease,
-      bottom 0.18s ease,
-      padding 0.18s ease,
-      font-size 0.18s ease,
-      color 0.18s ease,
-      background-color 0.18s ease;
+    user-select: none;
+    transition: 0.2s;
     transform: none;
   }
   .ks-auth__field:focus-within .ks-auth__label,
   .ks-auth__field.is-filled .ks-auth__label {
-    top: 0;
-    bottom: auto;
-    right: auto;
-    left: 10px;
-    height: auto;
-    padding: 0 4px;
+    left: 12px;
+    padding: 0 0.25rem;
     background: #fff;
     color: var(--ks-field);
-    font-size: 12px !important;
-    line-height: 1 !important;
-    transform: translateY(-50%);
-  }
-  .ks-auth__field:focus-within:not(.is-invalid) .ks-auth__label {
-    color: var(--ks-ink);
+    font-size: 0.75rem !important;
+    line-height: 1.35 !important;
+    transform: translateY(-18px);
   }
   .ks-auth__field--password input,
   .ks-auth__field--info input {
@@ -152,15 +151,17 @@
   }
   .ks-auth__show {
     position: absolute;
-    top: 0;
-    right: 12px;
-    height: 52px;
+    top: 14px;
+    right: 16px;
+    height: auto;
     border: 0;
+    padding: 0;
     background: transparent;
-    color: #1a3a6b;
+    color: #949494;
     font-family: var(--ks-sans) !important;
-    font-size: 14px;
-    line-height: 52px;
+    font-size: 0.75rem !important;
+    line-height: 1.35;
+    letter-spacing: 0;
     text-decoration: underline;
     text-underline-offset: 2px;
     cursor: pointer;
@@ -168,29 +169,27 @@
   }
   .ks-auth__info {
     position: absolute;
-    top: 17px;
-    right: 12px;
-    width: 18px;
-    height: 18px;
-    border: 1px solid #111;
+    top: 13px;
+    right: 8px;
+    width: 16px;
+    height: 16px;
+    border: 1px solid #000;
     border-radius: 50%;
-    color: #111;
-    font-size: 12px;
-    line-height: 16px;
+    color: #000;
+    font-size: 11px;
+    line-height: 14px;
     text-align: center;
     cursor: help;
     z-index: 2;
   }
   .ks-auth__hint {
     display: none;
-    position: absolute;
-    left: 0;
-    top: calc(100% + 6px);
-    margin: 0;
+    margin: 8px 0 0;
     color: var(--ks-berry);
     font-family: var(--ks-sans) !important;
-    font-size: 12px;
+    font-size: 0.75rem !important;
     line-height: 1.35;
+    letter-spacing: 0;
   }
   .ks-auth__field.is-invalid input {
     border-color: var(--ks-berry);
@@ -204,8 +203,8 @@
   .ks-auth__form-error {
     margin: 0 0 12px;
     color: var(--ks-berry);
-    font-family: var(--ks-sans);
-    font-size: 14px;
+    font-family: var(--ks-sans) !important;
+    font-size: 0.75rem !important;
     line-height: 1.35;
   }
   .ks-auth__form-error:empty,
@@ -213,30 +212,32 @@
   .ks-auth__submit {
     display: block;
     width: 100%;
-    height: 48px;
+    min-height: 48px;
     margin: 8px 0 0;
+    padding: 16px 24px;
     border: 0;
     border-radius: 0;
-    background: #111;
+    background: var(--ks-btn);
     color: #fff;
     font-family: var(--ks-sans) !important;
-    font-size: 13px;
+    font-size: 14px !important;
     font-weight: 400;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.4px;
+    line-height: 1.15;
     text-transform: uppercase;
     cursor: pointer;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    transition: background-color 0.25s ease;
   }
   .ks-auth__submit:hover,
   .ks-auth__submit:focus-visible {
-    background: #2f6b1f;
+    background: var(--ks-btn-hover);
     color: #fff;
   }
   .ks-auth__submit[hidden],
   .ks-auth__step[hidden],
   .ks-auth__panel[hidden] { display: none !important; }
   .ks-auth__rules {
-    margin: -4px 0 16px;
+    margin: 0 0 16px;
     padding: 0;
     list-style: none;
   }
@@ -244,11 +245,12 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    margin: 0 0 8px;
-    color: #111;
+    margin: 0 0 6px;
+    color: #000;
     font-family: var(--ks-sans) !important;
-    font-size: 12px !important;
+    font-size: 0.75rem !important;
     line-height: 1.35;
+    letter-spacing: 0;
   }
   .ks-auth__rule-icon {
     width: 16px;
@@ -258,14 +260,14 @@
     color: #c8c8c8;
     transition: color 0.2s ease;
   }
-  .ks-auth__rules li.is-met { color: #111; }
-  .ks-auth__rules li.is-met .ks-auth__rule-icon { color: #111; }
+  .ks-auth__rules li.is-met { color: #000; }
+  .ks-auth__rules li.is-met .ks-auth__rule-icon { color: #000; }
   .ks-auth__check {
     display: flex;
     align-items: flex-start;
     gap: 10px;
     margin: 0 0 16px;
-    color: #222;
+    color: #000;
     font-family: var(--ks-sans) !important;
     font-size: 14px !important;
     line-height: 1.35;
@@ -309,7 +311,7 @@
     opacity: 1;
   }
   .ks-auth__check input:focus-visible + .ks-auth__check-box {
-    outline: 1px solid #111;
+    outline: 1px solid #101820;
     outline-offset: 2px;
   }
   .ks-auth__check-text {
@@ -318,21 +320,28 @@
     font-size: 14px !important;
     line-height: 1.35;
   }
-  .ks-auth__check a { color: #111; }
+  .ks-auth__check a {
+    color: #000;
+    text-decoration: underline;
+  }
   .ks-auth__fine {
     margin: 14px 0 0;
-    color: #333;
-    font-family: var(--ks-sans);
-    font-size: 11px;
-    line-height: 1.45;
-    letter-spacing: 0.01em;
+    color: #4a4a4a;
+    font-family: var(--ks-sans) !important;
+    font-size: 10px !important;
+    line-height: 1.35;
+    letter-spacing: 0.4px;
+  }
+  .ks-auth__fine a {
+    color: #4a4a4a;
+    text-decoration: underline;
   }
   @media screen and (max-width: 749px) {
     .ks-auth { padding: 16px 16px 48px; }
-    .ks-auth__banner { margin-bottom: 28px; font-size: 13px; }
+    .ks-auth__banner { margin-bottom: 28px; }
     .ks-auth__grid { grid-template-columns: 1fr; row-gap: 36px; }
     .ks-auth__signin { padding-right: 0; border-right: 0; }
-    .ks-auth__title { font-size: 36px; }
+    .ks-auth__title { font-size: 24px !important; }
   }
 {%- endstyle -%}
 
@@ -511,7 +520,7 @@
           <span class="ks-auth__check-text">Sign up to receive Kate Spade emails (you can withdraw your consent at any time). Read our <a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}"><strong>Privacy Policy</strong></a> and <a href="/pages/contact"><strong>Contact Us</strong></a> for more details.</span>
         </label>
         <button type="submit" class="ks-auth__submit">Create Account</button>
-        <p class="ks-auth__fine">By clicking Create Account, you agree to the Terms and Conditions. Read the Privacy Policy for more details.</p>
+        <p class="ks-auth__fine">kate spade uses your information to create and administer your account. By clicking Create Account, you agree to abide by kate spade <a href="{{ shop.terms_of_service.url | default: '/policies/terms-of-service' }}">TERMS AND CONDITIONS</a>. Read our <a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}">PRIVACY POLICY</a> for more details.</p>
       {%- endform -%}
     </div>
   </div>

@@ -650,18 +650,19 @@
     gap: 32px;
   }
 
+  /* Left column = values, right column = headings */
   .ks-details__row {
-    display: flex;
-    align-items: flex-start;
-    gap: 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 190px;
+    column-gap: 28px;
+    align-items: start;
     width: 100%;
   }
 
-  /* Left = values (KM487…), right = headings (Style Number, Measurements…) */
   .ks-details__value {
-    flex: 1 1 auto;
+    grid-column: 1;
+    grid-row: 1;
     min-width: 0;
-    order: 1;
     font-family: var(--ks-body);
     font-size: 14px;
     font-weight: 400;
@@ -671,9 +672,8 @@
   }
 
   .ks-details__label {
-    flex: 0 0 44%;
-    max-width: 180px;
-    order: 2;
+    grid-column: 2;
+    grid-row: 1;
     text-align: left;
     font-family: var(--ks-label);
     font-size: 16px;
@@ -980,18 +980,18 @@
 
   @media screen and (max-width: 749px) {
     .ks-details__row {
-      flex-direction: column;
-      gap: 6px;
+      grid-template-columns: 1fr;
+      row-gap: 6px;
     }
 
     .ks-details__label {
-      flex-basis: auto;
-      max-width: none;
-      order: 1;
+      grid-column: 1;
+      grid-row: 1;
     }
 
     .ks-details__value {
-      order: 2;
+      grid-column: 1;
+      grid-row: 2;
     }
   }
 {% endstylesheet %}
@@ -1090,55 +1090,111 @@
         .trim();
     }
 
+    var LABEL_BY_KEY = {
+      style: 'Style Number',
+      measurements: 'Measurements',
+      materials: 'Materials',
+      features: 'Features',
+      additional: 'Additional Details',
+      notes: "Editor's Notes"
+    };
+
+    function headingKey(line) {
+      var t = String(line || '')
+        .replace(/:$/, '')
+        .trim()
+        .toLowerCase();
+      if (/^style\s*number$/.test(t)) return 'style';
+      if (/^measurements?$/.test(t)) return 'measurements';
+      if (/^materials?$/.test(t)) return 'materials';
+      if (/^features?$/.test(t)) return 'features';
+      if (/^additional\s*details?$/.test(t)) return 'additional';
+      if (/^editor'?s?\s*notes?$/.test(t)) return 'notes';
+      return '';
+    }
+
+    function normalizeSpecText(plain) {
+      return String(plain || '')
+        .replace(/\u00a0/g, ' ')
+        .replace(/\s+/g, ' ')
+        .replace(/\s*(style\s*number)\s*/gi, '\nStyle Number\n')
+        .replace(/\s*(additional\s*details?)\s*/gi, '\nAdditional Details\n')
+        .replace(/\s*(editor'?s?\s*notes?)\s*/gi, "\nEditor's Notes\n")
+        .replace(/\s*(measurements?)\s*/gi, '\nMeasurements\n')
+        .replace(/\s*(materials?)\s*/gi, '\nMaterials\n')
+        .replace(/\s*(features?)\s*/gi, '\nFeatures\n')
+        .replace(/\n{2,}/g, '\n')
+        .trim();
+    }
+
+    function splitDetailLines(key, text) {
+      var value = String(text || '').replace(/^[:\-\s]+/, '').trim();
+      if (!value) return [];
+      if (key === 'style') {
+        var code = (value.match(/\b([A-Za-z]{1,3}\d{2,5})\b/) || [])[1];
+        return [code ? code.toUpperCase() : value];
+      }
+      if (key === 'materials' || key === 'features' || key === 'measurements') {
+        value = value
+          .replace(/\s+(Lining\s*:)/gi, '\n$1')
+          .replace(/\s+(Trim\s*:)/gi, '\n$1')
+          .replace(/\s+(Pebbled\s+leather)\b/gi, '\n$1')
+          .replace(/\s+(Embossed\s+logo)\b/gi, '\n$1')
+          .replace(/\s+(Zip\s+top\s+closure)\b/gi, '\n$1')
+          .replace(/\s+(Heel\s+Height\s*:)/gi, '\n$1');
+      }
+      return value
+        .split(/\n|•/)
+        .map(function (s) {
+          return s.trim();
+        })
+        .filter(Boolean);
+    }
+
     function parsePlainSections(plain) {
       var map = {};
       if (!plain) return map;
-
-      var markerRe =
-        /(style\s*number|measurements?|materials?|features?|additional\s*details?|editor'?s?\s*notes?)/gi;
-      var matches = [];
-      var match;
-      while ((match = markerRe.exec(plain)) !== null) {
-        matches.push({ index: match.index, text: match[0], end: markerRe.lastIndex });
-      }
-      if (!matches.length) {
-        var styleOnly = plain.match(/\b([A-Za-z]{1,3}\d{2,5})\b/);
-        if (styleOnly) map.style = { label: 'Style Number', lines: [styleOnly[1].toUpperCase()] };
-        return map;
-      }
-
-      if (matches[0].index > 0) {
-        var intro = plain.slice(0, matches[0].index).trim();
-        if (intro && intro.length > 40) {
-          map.intro = { label: "Editor's Notes", lines: [intro] };
+      var lines = normalizeSpecText(plain)
+        .split('\n')
+        .map(function (s) {
+          return s.trim();
+        })
+        .filter(Boolean);
+      var current = '';
+      var intro = [];
+      lines.forEach(function (line) {
+        var key = headingKey(line);
+        if (key) {
+          current = key;
+          if (!map[current]) map[current] = { label: LABEL_BY_KEY[current], lines: [] };
+          return;
+        }
+        if (!current) {
+          intro.push(line);
+          return;
+        }
+        map[current].lines.push(line);
+      });
+      Object.keys(map).forEach(function (key) {
+        map[key].lines = splitDetailLines(key, map[key].lines.join(' '));
+      });
+      if (intro.length) {
+        var introText = intro.join(' ').trim();
+        if (introText.length > 40 && !headingKey(introText)) {
+          map.intro = { label: "Editor's Notes", lines: [introText] };
         }
       }
-
-      matches.forEach(function (m, i) {
-        var start = m.end;
-        var end = i + 1 < matches.length ? matches[i + 1].index : plain.length;
-        var body = plain.slice(start, end).trim().replace(/^[:\-\s]+/, '');
-        var lines = body
-          .split(/\n|•|(?=\bLining:)|(?=\bTrim:)/)
-          .map(function (s) {
-            return s.trim();
-          })
-          .filter(Boolean);
-        if (!lines.length) return;
-        SECTION_DEFS.forEach(function (def) {
-          if (def.re.test(m.text) && !map[def.key]) {
-            if (def.key === 'style') {
-              var code = (lines[0].match(/\b([A-Za-z]{1,3}\d{2,5})\b/) || [])[1];
-              map[def.key] = { label: def.label, lines: [code ? code.toUpperCase() : lines[0]] };
-            } else if (def.key === 'notes') {
-              map[def.key] = { label: def.label, lines: [lines.join(' ')] };
-            } else {
-              map[def.key] = { label: def.label, lines: lines };
-            }
-          }
-        });
-      });
-
+      if (map.notes && map.notes.lines) {
+        var notesJoined = map.notes.lines.join(' ');
+        if (/style\s*number|measurements?|materials?/i.test(notesJoined)) {
+          var nested = parsePlainSections(notesJoined);
+          Object.keys(nested).forEach(function (key) {
+            if (key === 'notes' || key === 'intro') return;
+            if (nested[key].lines && nested[key].lines.length) map[key] = nested[key];
+          });
+          delete map.notes;
+        }
+      }
       return map;
     }
 
@@ -1196,10 +1252,15 @@
         }
       }
 
-      var plainMap = parsePlainSections(descriptionPlain());
+      var notesBag = toLines(readJsonBag('[data-ks-details-notes]')).join('\n');
+      var plainMap = parsePlainSections([descriptionPlain(), notesBag].filter(Boolean).join('\n'));
       Object.keys(plainMap).forEach(function (key) {
+        if (key === 'notes') return;
         if (!map[key] || !map[key].lines || !map[key].lines.length) map[key] = plainMap[key];
       });
+      if (map.notes && map.notes.lines && /style\s*number|measurements?|materials?/i.test(map.notes.lines.join(' '))) {
+        delete map.notes;
+      }
 
       var mfStyle = toLines(readJsonBag('[data-ks-details-style]'));
       var mfMeas = toLines(readJsonBag('[data-ks-details-measurements]'));

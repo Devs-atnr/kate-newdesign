@@ -191,10 +191,8 @@
                       <p class="predictive-search__item-heading ks-result-card__title">{{ product.title | escape }}</p>
                       <p class="ks-result-card__price">
                         {%- if ks_compare > ks_price -%}
-                          {%- assign ks_off = ks_compare | minus: ks_price | times: 100.0 | divided_by: ks_compare | round -%}
                           <span class="ks-result-card__sale">SAR {{ ks_price_text }}</span>
                           <s>SAR {{ ks_compare_text }}</s>
-                          <span class="ks-result-card__sale">({{ ks_off }}%)</span>
                         {%- else -%}
                           <span>SAR {{ ks_price_text }}</span>
                         {%- endif -%}

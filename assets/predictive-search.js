@@ -208,8 +208,7 @@ setupEventListeners() {
     let price = '<span>' + this.escapeHtml(this.toSar(item.productPrice)) + '</span>';
     if (item.productCompare) {
       price = '<span class="ks-search-card__sale">' + this.escapeHtml(this.toSar(item.productPrice)) + '</span>'
-        + '<s>' + this.escapeHtml(this.toSar(item.productCompare)) + '</s>'
-        + (item.productPercent ? '<span class="ks-search-card__sale">(' + this.escapeHtml(item.productPercent) + '%)</span>' : '');
+        + '<s>' + this.escapeHtml(this.toSar(item.productCompare)) + '</s>';
     }
     return '<a class="ks-search-card" data-ks-images="' + this.escapeHtml(JSON.stringify(frames)) + '" href="' + url + '">' + img
       + '<span class="ks-search-card__title">' + title + '</span>'

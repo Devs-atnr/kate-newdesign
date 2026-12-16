@@ -487,11 +487,22 @@ predictive-search[beforeopen="true"] .whenBeforeOpen .under_search_R {
   max-width: none;
   aspect-ratio: 182 / 230;
   height: auto;
-  background: #f0f0f0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
   overflow: hidden;
   font-size: 0;
   line-height: 0;
   color: transparent;
+}
+.ks-search-card,
+.ks-result-card__copy,
+.predictive-search__item--link-with-thumbnail,
+ul#predictive-search-results-products-list li {
+  border: 0 !important;
+  outline: 0;
+  box-shadow: none !important;
+  background: transparent !important;
 }
 .ks-search-card__media img,
 .ks-result-card__media .predictive-search__image {

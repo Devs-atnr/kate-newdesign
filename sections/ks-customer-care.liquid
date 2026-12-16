@@ -192,7 +192,8 @@
   }
 
   #shopify-section-{{ section.id }} .ks-cc__field input:focus {
-    outline: none;
+    outline: 1px solid #c4c4c4;
+    outline-offset: 2px;
     border-color: #000;
   }
 
@@ -244,6 +245,8 @@
 
   #shopify-section-{{ section.id }} .ks-cc__field.is-invalid input {
     border-color: #d50032;
+    outline: 1px solid #c4c4c4;
+    outline-offset: 2px;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__field.is-invalid .ks-cc__label {
@@ -252,6 +255,8 @@
 
   #shopify-section-{{ section.id }} .ks-cc__field.is-invalid input:focus {
     border-color: #d50032;
+    outline: 1px solid #c4c4c4;
+    outline-offset: 2px;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__hint {
@@ -292,13 +297,9 @@
     cursor: pointer;
     box-shadow: none;
     outline: none;
+    outline-offset: 2px;
     -webkit-tap-highlight-color: transparent;
-  }
-
-  #shopify-section-{{ section.id }} .ks-cc__btn::before,
-  #shopify-section-{{ section.id }} .ks-cc__btn::after {
-    content: none !important;
-    display: none !important;
+    transition: outline-color 0.2s ease, border-color 0.2s ease;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__btn:hover,
@@ -309,7 +310,8 @@
     color: #000;
     border-color: #000;
     box-shadow: none;
-    outline: none;
+    outline: 1px solid #c4c4c4;
+    outline-offset: 2px;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__or {

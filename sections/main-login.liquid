@@ -336,12 +336,78 @@
     color: #4a4a4a;
     text-decoration: underline;
   }
-  @media screen and (max-width: 749px) {
-    .ks-auth { padding: 16px 16px 48px; }
-    .ks-auth__banner { margin-bottom: 28px; }
-    .ks-auth__grid { grid-template-columns: 1fr; row-gap: 36px; }
-    .ks-auth__signin { padding-right: 0; border-right: 0; }
-    .ks-auth__title { font-size: 24px !important; }
+  .ks-auth__tabs {
+    display: none;
+  }
+  .ks-auth__tab {
+    flex: 1 1 50%;
+    margin: 0;
+    padding: 16px 8px;
+    border: 1px solid #c4c4c4;
+    border-radius: 0;
+    background: #fcf7e6;
+    color: #949494;
+    font-family: var(--ks-sans) !important;
+    font-size: 14px !important;
+    font-weight: 400;
+    letter-spacing: 0.4px;
+    line-height: 1.15;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .ks-auth__tab.is-active {
+    background: #101820;
+    border-color: #101820;
+    color: #fff;
+  }
+  .ks-auth__heading {
+    padding: 24px 0;
+  }
+  @media screen and (max-width: 768.98px) {
+    .ks-auth { padding: 0 12px 48px; }
+    .ks-auth__banner {
+      max-width: none;
+      margin: 0 -12px 0;
+      width: calc(100% + 24px);
+    }
+    .ks-auth__tabs {
+      display: flex;
+      width: 100%;
+      margin: 0 0 0;
+    }
+    .ks-auth__grid {
+      grid-template-columns: 1fr;
+      max-width: none;
+      column-gap: 0;
+    }
+    .ks-auth__signin {
+      padding-right: 0;
+      border-right: 0;
+    }
+    .ks-auth__title { font-size: 24px !important; line-height: 1; }
+    .ks-auth__pane[hidden] { display: none !important; }
+    .ks-auth__pane { padding-bottom: 3rem; }
+  }
+  @media screen and (min-width: 769px) {
+    .ks-auth__tabs { display: none !important; }
+    .ks-auth__pane[hidden] { display: block !important; }
+    .ks-auth__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .ks-auth__signin {
+      padding-right: 40px;
+      border-right: 1px solid #d8d8d8;
+    }
+    .ks-auth__title { font-size: 36px !important; }
+  }
+  @media screen and (min-width: 769px) and (max-width: 991.98px) {
+    .ks-auth { padding: 24px 24px 64px; }
+    .ks-auth__grid {
+      max-width: 100%;
+      column-gap: 32px;
+    }
+    .ks-auth__signin { padding-right: 24px; }
+    .ks-auth__title { font-size: 28px !important; }
   }
 {%- endstyle -%}
 
@@ -355,17 +421,24 @@
   </symbol>
 </svg>
 
-<div class="ks-auth">
+<div class="ks-auth" data-ks-auth>
   <p class="ks-auth__banner">
     Checking on the status of your order?
     <a href="https://www.aramex.com/sa/en/track/shipments" target="_blank" rel="noopener">Look it up here.</a>
   </p>
 
+  <div class="ks-auth__tabs" role="tablist" aria-label="Account">
+    <button type="button" class="ks-auth__tab is-active" role="tab" aria-selected="true" data-ks-tab="signin">Sign In</button>
+    <button type="button" class="ks-auth__tab" role="tab" aria-selected="false" data-ks-tab="register">Create Account</button>
+  </div>
+
   <div class="ks-auth__grid">
-    <div class="ks-auth__signin">
+    <div class="ks-auth__signin ks-auth__pane" data-ks-pane="signin">
       <div class="ks-auth__panel" data-ks-login-panel>
-        <h1 class="ks-auth__title" id="login">Sign In To Your Account</h1>
-        <p class="ks-auth__lead">Already have an account? Welcome back!</p>
+        <div class="ks-auth__heading">
+          <h1 class="ks-auth__title" id="login">Sign In To Your Account</h1>
+          <p class="ks-auth__lead">Already have an account? Welcome back!</p>
+        </div>
 
         {%- form 'customer_login', novalidate: 'novalidate', id: 'ks-login-form' -%}
           <div class="ks-auth__form-error" data-ks-form-error {% unless form.errors %}hidden{% endunless %}>
@@ -417,7 +490,7 @@
       </div>
     </div>
 
-    <div class="ks-auth__register">
+    <div class="ks-auth__register ks-auth__pane" data-ks-pane="register" hidden>
       {%- form 'create_customer', novalidate: 'novalidate', id: 'ks-register-form' -%}
         <div class="ks-auth__form-error" data-ks-form-error {% unless form.errors %}hidden{% endunless %}>
           {%- if form.errors -%}{{ form.errors | default_errors }}{%- endif -%}
@@ -528,6 +601,35 @@
 
 <script>
   (function () {
+    var auth = document.querySelector('[data-ks-auth]');
+    function setTab(name) {
+      if (!auth) return;
+      auth.querySelectorAll('[data-ks-tab]').forEach(function (tab) {
+        var on = tab.getAttribute('data-ks-tab') === name;
+        tab.classList.toggle('is-active', on);
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      auth.querySelectorAll('[data-ks-pane]').forEach(function (pane) {
+        var on = pane.getAttribute('data-ks-pane') === name;
+        if (on) pane.removeAttribute('hidden');
+        else pane.setAttribute('hidden', '');
+      });
+    }
+    if (auth) {
+      auth.querySelectorAll('[data-ks-tab]').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          setTab(tab.getAttribute('data-ks-tab'));
+        });
+      });
+      var registerFormEl = document.getElementById('ks-register-form');
+      var registerHasErrors = registerFormEl && registerFormEl.querySelector('.ks-auth__form-error:not([hidden])');
+      if (registerHasErrors || window.location.hash === '#register' || /register/i.test(window.location.pathname)) {
+        setTab('register');
+      } else {
+        setTab('signin');
+      }
+    }
+
     function syncFilled(field) {
       var input = field.querySelector('input');
       if (!input) return;

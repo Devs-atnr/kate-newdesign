@@ -2,8 +2,12 @@
 
 {%- style -%}
   .ks-auth {
+    --ks-berry: #a11b3a;
+    --ks-field: #757575;
+    --ks-border: #9e9e9e;
+    --ks-ink: #111;
     background: #fff;
-    color: #111;
+    color: var(--ks-ink);
     padding: 28px 20px 72px;
     font-family: Helvetica, Arial, sans-serif;
   }
@@ -17,7 +21,7 @@
     line-height: 1.4;
   }
   .ks-auth__banner a {
-    color: #111;
+    color: var(--ks-ink);
     text-underline-offset: 2px;
   }
   .ks-auth__grid {
@@ -46,44 +50,81 @@
   }
   .ks-auth__field {
     position: relative;
-    margin: 0 0 14px;
+    margin: 0 0 18px;
   }
   .ks-auth__field input {
     width: 100%;
-    height: 46px;
+    height: 52px;
     margin: 0;
-    padding: 0 14px;
-    border: 1px solid #cfcfcf;
-    border-radius: 0;
+    padding: 14px 14px 0;
+    border: 1px solid var(--ks-border);
+    border-radius: 2px;
     background: #fff;
     box-shadow: none;
-    color: #111;
+    color: var(--ks-ink);
+    caret-color: var(--ks-ink);
     font-family: Helvetica, Arial, sans-serif;
-    font-size: 15px;
-    line-height: 46px;
+    font-size: 16px;
+    line-height: 1.2;
+    transition: border-color 0.18s ease;
   }
-  .ks-auth__field input::placeholder { color: #8a8a8a; opacity: 1; }
+  .ks-auth__field input::placeholder { color: transparent; opacity: 0; }
   .ks-auth__field input:focus {
-    outline: 1px solid #111;
-    outline-offset: 0;
-    box-shadow: none;
+    outline: none;
+    border-color: var(--ks-ink);
   }
-  .ks-auth__field--password input { padding-right: 64px; }
+  .ks-auth__label {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0 4px;
+    margin: 0;
+    background: transparent;
+    color: var(--ks-field);
+    font-size: 16px;
+    line-height: 1;
+    pointer-events: none;
+    transition:
+      top 0.18s ease,
+      transform 0.18s ease,
+      font-size 0.18s ease,
+      color 0.18s ease,
+      background-color 0.18s ease;
+    transform-origin: left center;
+  }
+  .ks-auth__field:focus-within .ks-auth__label,
+  .ks-auth__field.is-filled .ks-auth__label {
+    top: 0;
+    transform: translateY(-50%) scale(0.78);
+    background: #fff;
+    color: var(--ks-field);
+    font-size: 16px;
+  }
+  .ks-auth__field:focus-within:not(.is-invalid) .ks-auth__label {
+    color: var(--ks-ink);
+  }
+  .ks-auth__field--password input,
+  .ks-auth__field--info input {
+    padding-right: 64px;
+  }
   .ks-auth__show {
     position: absolute;
     top: 0;
     right: 12px;
-    height: 46px;
+    height: 52px;
     border: 0;
     background: transparent;
-    color: #222;
+    color: #1a3a6b;
     font-family: Helvetica, Arial, sans-serif;
     font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 2px;
     cursor: pointer;
   }
   .ks-auth__info {
     position: absolute;
-    top: 13px;
+    top: 17px;
     right: 12px;
     width: 18px;
     height: 18px;
@@ -95,6 +136,30 @@
     text-align: center;
     cursor: help;
   }
+  .ks-auth__hint {
+    display: none;
+    margin: 6px 0 0;
+    color: var(--ks-berry);
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .ks-auth__field.is-invalid input {
+    border-color: var(--ks-berry);
+  }
+  .ks-auth__field.is-invalid .ks-auth__label {
+    color: var(--ks-berry);
+  }
+  .ks-auth__field.is-invalid .ks-auth__hint {
+    display: block;
+  }
+  .ks-auth__form-error {
+    margin: 0 0 12px;
+    color: var(--ks-berry);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .ks-auth__form-error:empty,
+  .ks-auth__form-error[hidden] { display: none !important; }
   .ks-auth__submit {
     display: block;
     width: 100%;
@@ -122,14 +187,8 @@
     text-decoration: underline;
     text-underline-offset: 2px;
   }
-  .ks-auth__error {
-    margin: 0 0 12px;
-    color: #9b1c1c;
-    font-size: 13px;
-    line-height: 1.4;
-  }
   .ks-auth__rules {
-    margin: 2px 0 16px;
+    margin: -4px 0 16px;
     padding: 0;
     list-style: none;
   }
@@ -201,13 +260,11 @@
         <p class="ks-auth__lead">Already have an account? Welcome back!</p>
 
         {%- form 'customer_login', novalidate: 'novalidate', id: 'ks-login-form' -%}
-          {%- if form.errors -%}
-            <div class="ks-auth__error" tabindex="-1" autofocus>
-              {{ form.errors | default_errors }}
-            </div>
-          {%- endif -%}
+          <div class="ks-auth__form-error" data-ks-form-error {% unless form.errors %}hidden{% endunless %}>
+            {%- if form.errors -%}{{ form.errors | default_errors }}{%- endif -%}
+          </div>
 
-          <div class="ks-auth__field">
+          <div class="ks-auth__field" data-ks-field>
             <input
               type="email"
               name="customer[email]"
@@ -217,22 +274,29 @@
               autocapitalize="off"
               placeholder="Email Address"
               required
+              data-ks-required="Email address is required."
+              data-ks-email="Please enter a valid email address."
               {% if form.errors contains 'form' %}aria-invalid="true"{% endif %}
             >
+            <label class="ks-auth__label" for="CustomerEmail">Email Address</label>
+            <p class="ks-auth__hint" data-ks-hint></p>
           </div>
 
           {%- if form.password_needed -%}
             <div class="ks-auth__step" data-ks-password-step {% unless form.errors %}hidden{% endunless %}>
-              <div class="ks-auth__field ks-auth__field--password">
+              <div class="ks-auth__field ks-auth__field--password" data-ks-field>
                 <input
                   type="password"
                   name="customer[password]"
                   id="CustomerPassword"
                   autocomplete="current-password"
                   placeholder="Password"
+                  data-ks-required="Password is required."
                   {% if form.errors %}required{% endif %}
                 >
+                <label class="ks-auth__label" for="CustomerPassword">Password</label>
                 <button type="button" class="ks-auth__show" data-ks-show="CustomerPassword">Show</button>
+                <p class="ks-auth__hint" data-ks-hint></p>
               </div>
             </div>
 
@@ -248,15 +312,17 @@
       <div class="ks-auth__panel" id="recover" data-ks-recover-panel hidden>
         <h2 class="ks-auth__title">Reset your password</h2>
         <p class="ks-auth__lead">We will email you a link to choose a new password.</p>
-        {%- form 'recover_customer_password' -%}
-          {%- if form.errors -%}
-            <div class="ks-auth__error">{{ form.errors | default_errors }}</div>
-          {%- endif -%}
+        {%- form 'recover_customer_password', novalidate: 'novalidate', id: 'ks-recover-form' -%}
+          <div class="ks-auth__form-error" data-ks-form-error {% unless form.errors %}hidden{% endunless %}>
+            {%- if form.errors -%}{{ form.errors | default_errors }}{%- endif -%}
+          </div>
           {%- if form.posted_successfully? -%}
             <p class="ks-auth__lead">Check your email for a reset link.</p>
           {%- endif -%}
-          <div class="ks-auth__field">
-            <input type="email" name="email" id="RecoverEmail" autocomplete="email" placeholder="Email Address" required>
+          <div class="ks-auth__field" data-ks-field>
+            <input type="email" name="email" id="RecoverEmail" autocomplete="email" placeholder="Email Address" required data-ks-required="Email address is required." data-ks-email="Please enter a valid email address.">
+            <label class="ks-auth__label" for="RecoverEmail">Email Address</label>
+            <p class="ks-auth__hint" data-ks-hint></p>
           </div>
           <button type="submit" class="ks-auth__submit">Send reset link</button>
           <a class="ks-auth__forgot" href="#login" data-ks-back>Back to sign in</a>
@@ -266,30 +332,83 @@
 
     <div class="ks-auth__register">
       {%- form 'create_customer', novalidate: 'novalidate', id: 'ks-register-form' -%}
-        {%- if form.errors -%}
-          <div class="ks-auth__error" tabindex="-1">{{ form.errors | default_errors }}</div>
-        {%- endif -%}
+        <div class="ks-auth__form-error" data-ks-form-error {% unless form.errors %}hidden{% endunless %}>
+          {%- if form.errors -%}{{ form.errors | default_errors }}{%- endif -%}
+        </div>
 
-        <div class="ks-auth__field">
-          <input type="text" name="customer[first_name]" id="RegisterForm-FirstName" autocomplete="given-name" placeholder="First Name" value="{{ form.first_name }}" required>
+        <div class="ks-auth__field" data-ks-field>
+          <input
+            type="text"
+            name="customer[first_name]"
+            id="RegisterForm-FirstName"
+            autocomplete="given-name"
+            placeholder="First Name"
+            maxlength="30"
+            value="{{ form.first_name }}"
+            required
+            data-ks-required="First name is required and must be 30 characters or less."
+            data-ks-maxlen="First name is required and must be 30 characters or less."
+          >
+          <label class="ks-auth__label" for="RegisterForm-FirstName">First Name</label>
+          <p class="ks-auth__hint" data-ks-hint></p>
         </div>
-        <div class="ks-auth__field">
-          <input type="text" name="customer[last_name]" id="RegisterForm-LastName" autocomplete="family-name" placeholder="Last Name" value="{{ form.last_name }}" required>
+        <div class="ks-auth__field" data-ks-field>
+          <input
+            type="text"
+            name="customer[last_name]"
+            id="RegisterForm-LastName"
+            autocomplete="family-name"
+            placeholder="Last Name"
+            maxlength="30"
+            value="{{ form.last_name }}"
+            required
+            data-ks-required="Last name is required and must be 30 characters or less."
+            data-ks-maxlen="Last name is required and must be 30 characters or less."
+          >
+          <label class="ks-auth__label" for="RegisterForm-LastName">Last Name</label>
+          <p class="ks-auth__hint" data-ks-hint></p>
         </div>
-        <div class="ks-auth__field">
-          <input type="email" name="customer[email]" id="RegisterForm-email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Email Address" value="{{ form.email }}" required>
+        <div class="ks-auth__field" data-ks-field>
+          <input
+            type="email"
+            name="customer[email]"
+            id="RegisterForm-email"
+            autocomplete="email"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="Email Address"
+            value="{{ form.email }}"
+            required
+            data-ks-required="Email address is required."
+            data-ks-email="Please enter a valid email address."
+          >
+          <label class="ks-auth__label" for="RegisterForm-email">Email Address</label>
+          <p class="ks-auth__hint" data-ks-hint></p>
         </div>
-        <div class="ks-auth__field ks-auth__field--password">
-          <input type="password" name="customer[password]" id="RegisterForm-password" autocomplete="new-password" placeholder="Password" required>
+        <div class="ks-auth__field ks-auth__field--password" data-ks-field>
+          <input
+            type="password"
+            name="customer[password]"
+            id="RegisterForm-password"
+            autocomplete="new-password"
+            placeholder="Password"
+            required
+            data-ks-required="Password is required."
+            data-ks-password="Password must be 8 or more characters and include a number and a letter."
+          >
+          <label class="ks-auth__label" for="RegisterForm-password">Password</label>
           <button type="button" class="ks-auth__show" data-ks-show="RegisterForm-password">Show</button>
+          <p class="ks-auth__hint" data-ks-hint></p>
         </div>
         <ul class="ks-auth__rules" aria-live="polite">
           <li data-ks-rule="length">Must be 8 or more characters</li>
           <li data-ks-rule="mix">Must include at least one number and letter</li>
         </ul>
-        <div class="ks-auth__field">
+        <div class="ks-auth__field ks-auth__field--info" data-ks-field>
           <input type="tel" id="Register-Number" autocomplete="tel" placeholder="Mobile Number" inputmode="tel">
+          <label class="ks-auth__label" for="Register-Number">Mobile Number</label>
           <span class="ks-auth__info" title="Used for order updates and optional text messages.">i</span>
+          <p class="ks-auth__hint" data-ks-hint></p>
         </div>
         <input type="hidden" name="customer[note]" id="Register-Note" value="">
 
@@ -309,97 +428,193 @@
 </div>
 
 <script>
-  document.querySelectorAll('[data-ks-show]').forEach(function (button) {
-    button.addEventListener('click', function () {
-      var input = document.getElementById(button.getAttribute('data-ks-show'));
+  (function () {
+    function syncFilled(field) {
+      var input = field.querySelector('input');
       if (!input) return;
-      var showing = input.type === 'text';
-      input.type = showing ? 'password' : 'text';
-      button.textContent = showing ? 'Show' : 'Hide';
-    });
-  });
+      field.classList.toggle('is-filled', Boolean(input.value && String(input.value).length));
+    }
 
-  var loginForm = document.getElementById('ks-login-form');
-  var continueButton = document.querySelector('[data-ks-continue]');
-  var submitButton = document.querySelector('[data-ks-submit]');
-  var passwordStep = document.querySelector('[data-ks-password-step]');
-  if (continueButton && passwordStep && loginForm) {
-    loginForm.addEventListener('submit', function (event) {
-      if (!passwordStep.hidden) return;
-      event.preventDefault();
-      continueButton.click();
-    });
-    continueButton.addEventListener('click', function () {
-      var email = document.getElementById('CustomerEmail');
-      if (!email.checkValidity()) {
-        email.reportValidity();
-        return;
-      }
-      passwordStep.hidden = false;
-      continueButton.hidden = true;
-      if (submitButton) submitButton.hidden = false;
-      var password = document.getElementById('CustomerPassword');
-      if (password) {
-        password.required = true;
-        password.focus();
-      }
-    });
-  }
+    function setInvalid(field, message) {
+      var hint = field.querySelector('[data-ks-hint]');
+      field.classList.add('is-invalid');
+      if (hint) hint.textContent = message || '';
+    }
 
-  var loginPanel = document.querySelector('[data-ks-login-panel]');
-  var recoverPanel = document.querySelector('[data-ks-recover-panel]');
-  var forgot = document.querySelector('[data-ks-forgot]');
-  var back = document.querySelector('[data-ks-back]');
-  if (forgot && recoverPanel && loginPanel) {
-    forgot.addEventListener('click', function (event) {
-      event.preventDefault();
+    function clearInvalid(field) {
+      var hint = field.querySelector('[data-ks-hint]');
+      field.classList.remove('is-invalid');
+      if (hint) hint.textContent = '';
+    }
+
+    function validateField(field) {
+      var input = field.querySelector('input');
+      if (!input || input.type === 'hidden') return true;
+      var value = (input.value || '').trim();
+      var max = Number(input.getAttribute('maxlength') || 0);
+
+      if (input.hasAttribute('required') && !value) {
+        setInvalid(field, input.getAttribute('data-ks-required') || 'This field is required.');
+        return false;
+      }
+      if (input.type === 'email' && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        setInvalid(field, input.getAttribute('data-ks-email') || 'Please enter a valid email address.');
+        return false;
+      }
+      if (max && value.length > max) {
+        setInvalid(field, input.getAttribute('data-ks-maxlen') || input.getAttribute('data-ks-required') || 'Too long.');
+        return false;
+      }
+      if (input.id === 'RegisterForm-password' && value) {
+        if (value.length < 8 || !/[A-Za-z]/.test(value) || !/\d/.test(value)) {
+          setInvalid(field, input.getAttribute('data-ks-password') || 'Password is invalid.');
+          return false;
+        }
+      }
+
+      clearInvalid(field);
+      return true;
+    }
+
+    function validateForm(form) {
+      var ok = true;
+      var firstBad = null;
+      form.querySelectorAll('[data-ks-field]').forEach(function (field) {
+        if (field.closest('[hidden]')) return;
+        var input = field.querySelector('input');
+        if (!input) return;
+        if (!input.hasAttribute('required') && input.id !== 'RegisterForm-password' && !input.value) {
+          clearInvalid(field);
+          return;
+        }
+        if (!validateField(field)) {
+          ok = false;
+          if (!firstBad) firstBad = field.querySelector('input');
+        }
+      });
+      if (firstBad) firstBad.focus();
+      return ok;
+    }
+
+    document.querySelectorAll('.ks-auth [data-ks-field]').forEach(function (field) {
+      var input = field.querySelector('input');
+      if (!input) return;
+      syncFilled(field);
+      input.addEventListener('focus', function () { syncFilled(field); });
+      input.addEventListener('blur', function () {
+        syncFilled(field);
+        if (input.hasAttribute('required') || input.value) validateField(field);
+      });
+      input.addEventListener('input', function () {
+        syncFilled(field);
+        if (field.classList.contains('is-invalid')) validateField(field);
+      });
+    });
+
+    document.querySelectorAll('[data-ks-show]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var input = document.getElementById(button.getAttribute('data-ks-show'));
+        if (!input) return;
+        var showing = input.type === 'text';
+        input.type = showing ? 'password' : 'text';
+        button.textContent = showing ? 'Show' : 'Hide';
+      });
+    });
+
+    var loginForm = document.getElementById('ks-login-form');
+    var continueButton = document.querySelector('[data-ks-continue]');
+    var submitButton = document.querySelector('[data-ks-submit]');
+    var passwordStep = document.querySelector('[data-ks-password-step]');
+
+    if (continueButton && passwordStep && loginForm) {
+      loginForm.addEventListener('submit', function (event) {
+        if (!passwordStep.hidden) {
+          if (!validateForm(loginForm)) event.preventDefault();
+          return;
+        }
+        event.preventDefault();
+        continueButton.click();
+      });
+      continueButton.addEventListener('click', function () {
+        var emailInput = document.getElementById('CustomerEmail');
+        var emailField = emailInput && emailInput.closest('[data-ks-field]');
+        if (emailField && !validateField(emailField)) return;
+        passwordStep.hidden = false;
+        continueButton.hidden = true;
+        if (submitButton) submitButton.hidden = false;
+        var password = document.getElementById('CustomerPassword');
+        if (password) {
+          password.required = true;
+          syncFilled(password.closest('[data-ks-field]'));
+          password.focus();
+        }
+      });
+    } else if (loginForm) {
+      loginForm.addEventListener('submit', function (event) {
+        if (!validateForm(loginForm)) event.preventDefault();
+      });
+    }
+
+    var recoverForm = document.getElementById('ks-recover-form');
+    if (recoverForm) {
+      recoverForm.addEventListener('submit', function (event) {
+        if (!validateForm(recoverForm)) event.preventDefault();
+      });
+    }
+
+    var loginPanel = document.querySelector('[data-ks-login-panel]');
+    var recoverPanel = document.querySelector('[data-ks-recover-panel]');
+    var forgot = document.querySelector('[data-ks-forgot]');
+    var back = document.querySelector('[data-ks-back]');
+    if (forgot && recoverPanel && loginPanel) {
+      forgot.addEventListener('click', function (event) {
+        event.preventDefault();
+        loginPanel.hidden = true;
+        recoverPanel.hidden = false;
+      });
+    }
+    if (back && recoverPanel && loginPanel) {
+      back.addEventListener('click', function (event) {
+        event.preventDefault();
+        recoverPanel.hidden = true;
+        loginPanel.hidden = false;
+      });
+    }
+    if (window.location.hash === '#recover' && recoverPanel && loginPanel) {
       loginPanel.hidden = true;
       recoverPanel.hidden = false;
-    });
-  }
-  if (back && recoverPanel && loginPanel) {
-    back.addEventListener('click', function (event) {
-      event.preventDefault();
-      recoverPanel.hidden = true;
-      loginPanel.hidden = false;
-    });
-  }
-  if (window.location.hash === '#recover' && recoverPanel && loginPanel) {
-    loginPanel.hidden = true;
-    recoverPanel.hidden = false;
-  }
+    }
 
-  var registerForm = document.getElementById('ks-register-form');
-  var registerPassword = document.getElementById('RegisterForm-password');
-  function paintRules() {
-    if (!registerPassword) return;
-    var value = registerPassword.value || '';
-    var lengthRule = document.querySelector('[data-ks-rule="length"]');
-    var mixRule = document.querySelector('[data-ks-rule="mix"]');
-    if (lengthRule) lengthRule.classList.toggle('is-met', value.length >= 8);
-    if (mixRule) mixRule.classList.toggle('is-met', /[A-Za-z]/.test(value) && /\d/.test(value));
-  }
-  if (registerPassword) registerPassword.addEventListener('input', paintRules);
-  if (registerForm) {
-    registerForm.addEventListener('submit', function (event) {
-      paintRules();
-      var value = registerPassword ? registerPassword.value : '';
-      if (value.length < 8 || !/[A-Za-z]/.test(value) || !/\d/.test(value)) {
-        event.preventDefault();
-        if (registerPassword) registerPassword.focus();
-        return;
-      }
-      var phone = document.getElementById('Register-Number');
-      var sms = document.getElementById('Register-Sms');
-      var note = document.getElementById('Register-Note');
-      if (note) {
-        var parts = [];
-        if (phone && phone.value.trim()) parts.push('Mobile: ' + phone.value.trim());
-        if (sms && sms.checked) parts.push('SMS marketing: yes');
-        note.value = parts.join(' | ');
-      }
-    });
-  }
+    var registerForm = document.getElementById('ks-register-form');
+    var registerPassword = document.getElementById('RegisterForm-password');
+    function paintRules() {
+      if (!registerPassword) return;
+      var value = registerPassword.value || '';
+      var lengthRule = document.querySelector('[data-ks-rule="length"]');
+      var mixRule = document.querySelector('[data-ks-rule="mix"]');
+      if (lengthRule) lengthRule.classList.toggle('is-met', value.length >= 8);
+      if (mixRule) mixRule.classList.toggle('is-met', /[A-Za-z]/.test(value) && /\d/.test(value));
+    }
+    if (registerPassword) registerPassword.addEventListener('input', paintRules);
+    if (registerForm) {
+      registerForm.addEventListener('submit', function (event) {
+        paintRules();
+        if (!validateForm(registerForm)) {
+          event.preventDefault();
+          return;
+        }
+        var phone = document.getElementById('Register-Number');
+        var sms = document.getElementById('Register-Sms');
+        var note = document.getElementById('Register-Note');
+        if (note) {
+          var parts = [];
+          if (phone && phone.value.trim()) parts.push('Mobile: ' + phone.value.trim());
+          if (sms && sms.checked) parts.push('SMS marketing: yes');
+          note.value = parts.join(' | ');
+        }
+      });
+    }
+  })();
 </script>
 
 {% schema %}

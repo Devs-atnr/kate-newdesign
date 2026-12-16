@@ -370,7 +370,9 @@ product-info.ks-pdp .breadcrumb {
   cursor: default;
 }
 
-.ks-pdp .ks-pdp-gallery-nav .slider-button .svg-wrapper {
+.ks-pdp .ks-pdp-gallery-nav .slider-button .svg-wrapper,
+.ks-pdp .ks-pdp-gallery-nav .slider-button--prev .svg-wrapper,
+.ks-pdp .ks-pdp-gallery-nav .slider-button--next .svg-wrapper {
   display: flex !important;
   align-items: center;
   justify-content: center;
@@ -379,31 +381,23 @@ product-info.ks-pdp .breadcrumb {
   transform: none !important;
 }
 
-.ks-pdp .ks-pdp-gallery-nav .slider-button svg {
+.ks-pdp .ks-pdp-gallery-nav .slider-button svg,
+.ks-pdp .ks-pdp-gallery-nav .slider-button--prev svg,
+.ks-pdp .ks-pdp-gallery-nav .slider-button--next svg {
   width: 20px !important;
   height: 20px !important;
-  display: block;
-}
-
-.ks-pdp .ks-pdp-gallery-nav .ks-gallery-arrow--desktop {
-  display: none !important;
-}
-
-.ks-pdp .ks-pdp-gallery-nav .ks-gallery-arrow--mobile {
   display: block !important;
-}
-
-.ks-pdp .ks-pdp-gallery-nav .slider-button--prev svg {
-  transform: scale(-1) !important;
-}
-
-.ks-pdp .ks-pdp-gallery-nav .slider-button--next svg {
   transform: none !important;
 }
 
-.ks-pdp .ks-pdp-gallery-nav .slider-button--prev .svg-wrapper,
-.ks-pdp .ks-pdp-gallery-nav .slider-button--next .svg-wrapper {
-  transform: none !important;
+.ks-pdp .ks-pdp-gallery-nav .slider-button path,
+.ks-pdp .ks-pdp-gallery-nav .slider-button--prev path,
+.ks-pdp .ks-pdp-gallery-nav .slider-button--next path {
+  fill: none !important;
+  stroke: #111 !important;
+  stroke-width: 1.5 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
 }
 
 @media screen and (min-width: 750px) {
@@ -415,37 +409,19 @@ product-info.ks-pdp .breadcrumb {
   .ks-pdp .ks-pdp-gallery-nav .slider-button,
   .ks-pdp .ks-pdp-gallery-nav .slider-button--prev,
   .ks-pdp .ks-pdp-gallery-nav .slider-button--next {
-    width: 52px !important;
-    height: 52px !important;
-    min-width: 52px !important;
-    min-height: 52px !important;
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
     border-radius: 50% !important;
     border: 0 !important;
     background: #ffffff !important;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1) !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12) !important;
   }
 
-  .ks-pdp .ks-pdp-gallery-nav .ks-gallery-arrow--mobile {
-    display: none !important;
-  }
-
-  .ks-pdp .ks-pdp-gallery-nav .ks-gallery-arrow--desktop {
-    display: block !important;
-    width: 20px !important;
-    height: 20px !important;
-  }
-
-  .ks-pdp .ks-pdp-gallery-nav .ks-gallery-arrow--desktop path {
-    stroke: #111 !important;
-    stroke-width: 2.2 !important;
-    stroke-linecap: round !important;
-    stroke-linejoin: round !important;
-  }
-
-  .ks-pdp .ks-pdp-gallery-nav .slider-button--prev .ks-gallery-arrow--desktop,
-  .ks-pdp .ks-pdp-gallery-nav .slider-button--next .ks-gallery-arrow--desktop {
-    width: 20px !important;
-    height: 20px !important;
+  .ks-pdp .ks-pdp-gallery-nav .slider-button svg,
+  .ks-pdp .ks-pdp-gallery-nav .slider-button path {
+    transform: none !important;
   }
 }
 
@@ -525,20 +501,33 @@ product-info.ks-pdp .breadcrumb {
     display: block !important;
   }
 
-  .ks-pdp .ks-pdp-gallery-nav .slider-button {
-    width: 44px !important;
-    height: 44px !important;
-    min-width: 44px !important;
-    min-height: 44px !important;
+  .ks-pdp .ks-pdp-gallery-nav .slider-button,
+  .ks-pdp .ks-pdp-gallery-nav .slider-button--prev,
+  .ks-pdp .ks-pdp-gallery-nav .slider-button--next {
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
     border-radius: 50% !important;
     border: 0 !important;
     background: #ffffff !important;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12) !important;
   }
 
-  .ks-pdp .ks-pdp-gallery-nav .slider-button svg {
+  .ks-pdp .ks-pdp-gallery-nav .slider-button svg,
+  .ks-pdp .ks-pdp-gallery-nav .slider-button--prev svg,
+  .ks-pdp .ks-pdp-gallery-nav .slider-button--next svg {
     width: 20px !important;
     height: 20px !important;
+    transform: none !important;
+  }
+
+  .ks-pdp .ks-pdp-gallery-nav .slider-button path,
+  .ks-pdp .ks-pdp-gallery-nav .slider-button--prev path,
+  .ks-pdp .ks-pdp-gallery-nav .slider-button--next path {
+    fill: none !important;
+    stroke: #111 !important;
+    stroke-width: 1.5 !important;
   }
 
   .ks-pdp .ks-pdp-gallery-nav .slider-button--prev {

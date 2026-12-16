@@ -309,6 +309,11 @@ product-info.ks-pdp .breadcrumb {
 }
 
 /* Gallery arrows — mobile-first, then tablet, then desktop */
+body:has(#Details-menu-drawer-container[open]) .ks-pdp-gallery-nav {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
 .ks-pdp .ks-pdp-gallery-nav {
   --ks-arrow-size: 38px;
   --ks-arrow-icon: 17px;

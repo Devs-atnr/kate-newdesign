@@ -657,25 +657,29 @@
     width: 100%;
   }
 
-  .ks-details__label {
-    flex: 0 0 44%;
-    max-width: 180px;
-    font-family: var(--ks-label);
-    font-size: 16px;
-    font-weight: 500;
-    letter-spacing: 0.4px;
-    line-height: 19px;
-    color: #000;
-  }
-
+  /* Left = product values, right = headings (Style Number, Measurements, …) */
   .ks-details__value {
     flex: 1 1 auto;
     min-width: 0;
+    order: 1;
     font-family: var(--ks-body);
     font-size: 14px;
     font-weight: 400;
     letter-spacing: 0.2px;
     line-height: 20px;
+    color: #000;
+  }
+
+  .ks-details__label {
+    flex: 0 0 44%;
+    max-width: 180px;
+    order: 2;
+    text-align: left;
+    font-family: var(--ks-label);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    line-height: 19px;
     color: #000;
   }
 
@@ -983,6 +987,11 @@
     .ks-details__label {
       flex-basis: auto;
       max-width: none;
+      order: 1;
+    }
+
+    .ks-details__value {
+      order: 2;
     }
   }
 {% endstylesheet %}
@@ -1222,18 +1231,82 @@
       });
     }
 
-    function appendSpecBlock(valueEl, heading, lines) {
-      if (!lines || !lines.length) return;
-      var sub = document.createElement('div');
-      sub.className = 'ks-details__subhead';
-      sub.textContent = heading;
-      valueEl.appendChild(sub);
-      lines.forEach(function (line) {
-        var div = document.createElement('div');
-        div.className = 'ks-details__spec-line';
-        div.textContent = line;
-        valueEl.appendChild(div);
+    function makeRow(label, lines, isNotes) {
+      var row = document.createElement('div');
+      row.className = 'ks-details__row' + (isNotes ? ' ks-details__row--notes' : '');
+      row.setAttribute('data-ks-details-row', '');
+      row.setAttribute('data-label', label);
+
+      /* Left = value (KM487, 2.9"…), right = heading (Style Number, …) */
+      var valueEl = document.createElement('div');
+      valueEl.className = 'ks-details__value' + (isNotes ? ' ks-details__notes-body ks-details__value--spec' : '');
+
+      var labelEl = document.createElement('div');
+      labelEl.className = 'ks-details__label';
+      labelEl.textContent = label;
+
+      if (isNotes) {
+        (lines || []).forEach(function (item) {
+          if (item && typeof item === 'object' && item.lines) {
+            if (item.heading) {
+              var sub = document.createElement('div');
+              sub.className = 'ks-details__subhead';
+              sub.textContent = item.heading;
+              valueEl.appendChild(sub);
+            }
+            (item.lines || []).forEach(function (line) {
+              var div = document.createElement('div');
+              div.className = 'ks-details__spec-line';
+              div.textContent = line;
+              valueEl.appendChild(div);
+            });
+          } else if (item) {
+            var div = document.createElement('div');
+            div.className = 'ks-details__spec-line';
+            div.textContent = typeof item === 'string' ? item : String(item);
+            valueEl.appendChild(div);
+          }
+        });
+      } else {
+        (lines || []).forEach(function (line) {
+          var div = document.createElement('div');
+          div.textContent = line;
+          valueEl.appendChild(div);
+        });
+      }
+
+      row.appendChild(valueEl);
+      row.appendChild(labelEl);
+      return row;
+    }
+
+    function buildCompleteNotes(map) {
+      var blocks = [];
+      var order = [
+        { key: 'style', label: 'Style Number' },
+        { key: 'measurements', label: 'Measurements' },
+        { key: 'materials', label: 'Materials' },
+        { key: 'features', label: 'Features' },
+        { key: 'additional', label: 'Additional Details' }
+      ];
+      order.forEach(function (item) {
+        if (!map[item.key] || !map[item.key].lines || !map[item.key].lines.length) return;
+        blocks.push({ heading: item.label, lines: map[item.key].lines.slice() });
       });
+      if (map.intro && map.intro.lines && map.intro.lines.length) {
+        blocks.unshift({ heading: '', lines: map.intro.lines.slice() });
+      }
+      if (map.notes && map.notes.lines && map.notes.lines.length) {
+        var notesText = map.notes.lines.join(' ').trim();
+        if (notesText && !/style\s*number/i.test(notesText.slice(0, 40))) {
+          blocks.push({ heading: '', lines: [notesText] });
+        }
+      }
+      if (!blocks.length) {
+        var plain = descriptionPlain();
+        if (plain) blocks.push({ heading: '', lines: plain.split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean) });
+      }
+      return blocks;
     }
 
     function hydrateDetails() {
@@ -1241,51 +1314,28 @@
       var map = parseDescriptionMap();
       clearRows();
 
+      var styleLabel = root.getAttribute('data-style-label') || 'Style Number';
       var notesLabel = root.getAttribute('data-notes-label') || "Editor's Notes";
-      var order = ['style', 'measurements', 'materials', 'features', 'additional'];
-      var hasSpec = order.some(function (key) {
-        return map[key] && map[key].lines && map[key].lines.length;
-      });
 
-      if (hasSpec) {
-        var row = document.createElement('div');
-        row.className = 'ks-details__row ks-details__row--notes';
-        row.setAttribute('data-ks-details-row', '');
-        row.setAttribute('data-label', notesLabel);
+      if (map.style && map.style.lines && map.style.lines.length) {
+        content.appendChild(makeRow(styleLabel, map.style.lines, false));
+      }
+      if (map.measurements && map.measurements.lines && map.measurements.lines.length) {
+        content.appendChild(makeRow('Measurements', map.measurements.lines, false));
+      }
+      if (map.materials && map.materials.lines && map.materials.lines.length) {
+        content.appendChild(makeRow('Materials', map.materials.lines, false));
+      }
+      if (map.features && map.features.lines && map.features.lines.length) {
+        content.appendChild(makeRow('Features', map.features.lines, false));
+      }
+      if (map.additional && map.additional.lines && map.additional.lines.length) {
+        content.appendChild(makeRow('Additional Details', map.additional.lines, false));
+      }
 
-        var labelEl = document.createElement('div');
-        labelEl.className = 'ks-details__label';
-        labelEl.textContent = notesLabel;
-
-        var valueEl = document.createElement('div');
-        valueEl.className = 'ks-details__value ks-details__value--spec';
-
-        order.forEach(function (key) {
-          if (!map[key] || !map[key].lines || !map[key].lines.length) return;
-          appendSpecBlock(valueEl, map[key].label, map[key].lines);
-        });
-
-        row.appendChild(labelEl);
-        row.appendChild(valueEl);
-        content.appendChild(row);
-      } else if (map.intro && map.intro.lines && map.intro.lines.length) {
-        var introRow = document.createElement('div');
-        introRow.className = 'ks-details__row ks-details__row--notes';
-        introRow.setAttribute('data-ks-details-row', '');
-        introRow.setAttribute('data-label', notesLabel);
-        var introLabel = document.createElement('div');
-        introLabel.className = 'ks-details__label';
-        introLabel.textContent = notesLabel;
-        var introValue = document.createElement('div');
-        introValue.className = 'ks-details__value ks-details__notes-body';
-        map.intro.lines.forEach(function (line) {
-          var div = document.createElement('div');
-          div.textContent = line;
-          introValue.appendChild(div);
-        });
-        introRow.appendChild(introLabel);
-        introRow.appendChild(introValue);
-        content.appendChild(introRow);
+      var complete = buildCompleteNotes(map);
+      if (complete.length) {
+        content.appendChild(makeRow(notesLabel, complete, true));
       }
 
       syncHotspotTip();
@@ -1319,23 +1369,16 @@
       return found;
     }
 
-    function materialFromSpecBlock() {
-      var subheads = content ? content.querySelectorAll('.ks-details__subhead') : [];
-      for (var i = 0; i < subheads.length; i++) {
-        if (!/material/i.test(subheads[i].textContent || '')) continue;
-        var line = subheads[i].nextElementSibling;
-        while (line && !line.classList.contains('ks-details__spec-line')) {
-          line = line.nextElementSibling;
-        }
-        if (line) return cleanMaterialTip(line.textContent || '');
-      }
-      return '';
-    }
-
     function syncHotspotTip() {
       if (root.getAttribute('data-hotspot-force-custom') === 'true') return;
 
-      var tipText = materialFromSpecBlock();
+      var tipText = '';
+      var materialsRow = findRow(/material/i);
+      if (materialsRow) {
+        var first = materialsRow.querySelector('.ks-details__value div');
+        if (!first) first = materialsRow.querySelector('.ks-details__value');
+        tipText = cleanMaterialTip(first ? first.textContent || '' : '');
+      }
       if (!tipText) tipText = cleanMaterialTip(root.getAttribute('data-materials-tip') || '');
       if (!tipText) tipText = materialFromDescription();
       if (!tipText) return;

@@ -148,6 +148,20 @@
       }
     }
 
+    function keepSwatchVisible(box) {
+      if (!box) return;
+      var row = box.closest(".ks-swatch-row");
+      if (!row) return;
+      var rowRect = row.getBoundingClientRect();
+      var boxRect = box.getBoundingClientRect();
+      var pad = 16;
+      if (boxRect.left < rowRect.left + 8) {
+        row.scrollBy({ left: boxRect.left - rowRect.left - pad, behavior: "smooth" });
+      } else if (boxRect.right > rowRect.right - 8) {
+        row.scrollBy({ left: boxRect.right - rowRect.right + pad, behavior: "smooth" });
+      }
+    }
+
     root.addEventListener("change", function (event) {
       var input = event.target;
       if (!input.matches || !input.matches('input[type="radio"]')) return;
@@ -163,6 +177,9 @@
         var pretty = raw.split("|").pop().trim();
         var selected = scope.querySelector(".ks-color-name") || scope.querySelector('[id^="selected-"]');
         if (selected && pretty) selected.textContent = pretty;
+        requestAnimationFrame(function () {
+          keepSwatchVisible(box);
+        });
       }
 
       var field = input.closest("[data-ks-size]");
@@ -339,9 +356,13 @@
     window.setTimeout(syncSaveButton, 400);
 
     cutoutMedia(root);
+    requestAnimationFrame(function () {
+      keepSwatchVisible(root.querySelector(".swatch_P_box.active"));
+    });
 
     window.addEventListener("resize", function () {
       updateSizeNav();
+      keepSwatchVisible(root.querySelector(".swatch_P_box.active"));
     });
   }
 

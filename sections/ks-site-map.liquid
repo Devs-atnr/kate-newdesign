@@ -67,21 +67,24 @@
     display: grid;
     grid-template-columns: repeat(var(--ks-sm-cols), minmax(0, 1fr));
     column-gap: {{ section.settings.column_gap }}px;
-    row-gap: {{ section.settings.row_gap }}px;
+    row-gap: 0;
     align-items: start;
   }
 
   #shopify-section-{{ section.id }} .ks-sitemap__col {
     min-width: 0;
     text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: {{ section.settings.group_gap }}px;
   }
 
   #shopify-section-{{ section.id }} .ks-sitemap__group {
-    margin: 0 0 {{ section.settings.group_gap }}px;
+    margin: 0;
   }
 
-  #shopify-section-{{ section.id }} .ks-sitemap__group:last-child {
-    margin-bottom: 0;
+  #shopify-section-{{ section.id }} .ks-sitemap__group + .ks-sitemap__group {
+    margin-top: 0;
   }
 
   #shopify-section-{{ section.id }} .ks-sitemap__heading {
@@ -181,94 +184,97 @@
     {%- endif -%}
 
     {%- if menu != blank and menu.links.size > 0 -%}
+      {%- comment -%}
+        Pack Level-1 items into N column stacks (round-robin):
+        1–5 across the first row, 6+ directly under with normal group gap (no tall-row empty space).
+      {%- endcomment -%}
       <div class="ks-sitemap__grid">
-        {%- for link in menu.links -%}
-          {%- comment -%} Each Level-1 item = one column. Extra items wrap under (max columns per row). {%- endcomment -%}
+        {%- for col_i in (1..columns) -%}
+          {%- assign col_zero = col_i | minus: 1 -%}
           <div class="ks-sitemap__col">
-            {%- liquid
-              assign has_nested_groups = false
-              for child in link.links
-                if child.links != blank and child.links.size > 0
-                  assign has_nested_groups = true
-                  break
-                endif
-              endfor
-            -%}
-
-            {%- if has_nested_groups -%}
-              {%- comment -%}
-                L1 is column wrapper (optional title).
-                L2 with children = group heading + L3 links
-                L2 without children = link list under L1 heading
-              {%- endcomment -%}
-              {%- unless link.title == blank or link.title == '-' or link.title == '—' -%}
-                <div class="ks-sitemap__group">
-                  <p class="ks-sitemap__heading">
-                    {%- if link.url == blank or link.url == '#' or link.url == '/#' -%}
-                      {{ link.title | escape }}
-                    {%- else -%}
-                      <a href="{{ link.url }}">{{ link.title | escape }}</a>
-                    {%- endif -%}
-                  </p>
-                  <ul class="ks-sitemap__list">
-                    {%- for child in link.links -%}
-                      {%- if child.links == blank or child.links.size == 0 -%}
-                        <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
-                      {%- endif -%}
-                    {%- endfor -%}
-                  </ul>
-                </div>
-              {%- endunless -%}
-
-              {%- for child in link.links -%}
-                {%- if child.links != blank and child.links.size > 0 -%}
-                  {%- liquid
-                    assign plain_heading = false
-                    assign title_down = child.title | downcase
-                    if title_down contains 'by price' or title_down contains 'price point' or title_down contains 'shop by'
-                      assign plain_heading = true
+            {%- for link in menu.links -%}
+              {%- assign bucket = forloop.index0 | modulo: columns -%}
+              {%- if bucket == col_zero -%}
+                {%- liquid
+                  assign has_nested_groups = false
+                  for child in link.links
+                    if child.links != blank and child.links.size > 0
+                      assign has_nested_groups = true
+                      break
                     endif
-                  -%}
+                  endfor
+                -%}
+
+                {%- if has_nested_groups -%}
+                  {%- unless link.title == blank or link.title == '-' or link.title == '—' -%}
+                    <div class="ks-sitemap__group">
+                      <p class="ks-sitemap__heading">
+                        {%- if link.url == blank or link.url == '#' or link.url == '/#' -%}
+                          {{ link.title | escape }}
+                        {%- else -%}
+                          <a href="{{ link.url }}">{{ link.title | escape }}</a>
+                        {%- endif -%}
+                      </p>
+                      <ul class="ks-sitemap__list">
+                        {%- for child in link.links -%}
+                          {%- if child.links == blank or child.links.size == 0 -%}
+                            <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      </ul>
+                    </div>
+                  {%- endunless -%}
+
+                  {%- for child in link.links -%}
+                    {%- if child.links != blank and child.links.size > 0 -%}
+                      {%- liquid
+                        assign plain_heading = false
+                        assign title_down = child.title | downcase
+                        if title_down contains 'by price' or title_down contains 'price point' or title_down contains 'shop by'
+                          assign plain_heading = true
+                        endif
+                      -%}
+                      <div class="ks-sitemap__group">
+                        <p class="ks-sitemap__heading{% if plain_heading %} ks-sitemap__heading--plain{% endif %}">
+                          {%- if child.url == blank or child.url == '#' or child.url == '/#' -%}
+                            {{ child.title | escape }}
+                          {%- else -%}
+                            <a href="{{ child.url }}">{{ child.title | escape }}</a>
+                          {%- endif -%}
+                        </p>
+                        <ul class="ks-sitemap__list">
+                          {%- for grandchild in child.links -%}
+                            <li><a href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a></li>
+                          {%- endfor -%}
+                        </ul>
+                      </div>
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- else -%}
                   <div class="ks-sitemap__group">
-                    <p class="ks-sitemap__heading{% if plain_heading %} ks-sitemap__heading--plain{% endif %}">
-                      {%- if child.url == blank or child.url == '#' or child.url == '/#' -%}
-                        {{ child.title | escape }}
+                    <p class="ks-sitemap__heading">
+                      {%- if link.url == blank or link.url == '#' or link.url == '/#' -%}
+                        {{ link.title | escape }}
                       {%- else -%}
-                        <a href="{{ child.url }}">{{ child.title | escape }}</a>
+                        <a href="{{ link.url }}">{{ link.title | escape }}</a>
                       {%- endif -%}
                     </p>
-                    <ul class="ks-sitemap__list">
-                      {%- for grandchild in child.links -%}
-                        <li><a href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a></li>
-                      {%- endfor -%}
-                    </ul>
+                    {%- if link.links != blank and link.links.size > 0 -%}
+                      <ul class="ks-sitemap__list">
+                        {%- for child in link.links -%}
+                          <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- endif -%}
                   </div>
                 {%- endif -%}
-              {%- endfor -%}
-            {%- else -%}
-              {%- comment -%} Simple column: L1 heading + L2 links {%- endcomment -%}
-              <div class="ks-sitemap__group">
-                <p class="ks-sitemap__heading">
-                  {%- if link.url == blank or link.url == '#' or link.url == '/#' -%}
-                    {{ link.title | escape }}
-                  {%- else -%}
-                    <a href="{{ link.url }}">{{ link.title | escape }}</a>
-                  {%- endif -%}
-                </p>
-                {%- if link.links != blank and link.links.size > 0 -%}
-                  <ul class="ks-sitemap__list">
-                    {%- for child in link.links -%}
-                      <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
-                    {%- endfor -%}
-                  </ul>
-                {%- endif -%}
-              </div>
-            {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
           </div>
         {%- endfor -%}
       </div>
     {%- else -%}
-      <p class="ks-sitemap__empty">Select a main menu in the section settings. Level 1 items become columns (max {{ columns }} per row, then wrap below).</p>
+      <p class="ks-sitemap__empty">Select a main menu in the section settings. Level 1 items fill up to {{ columns }} columns, then continue directly underneath (no large empty gap).</p>
     {%- endif -%}
   </div>
 </section>
@@ -289,7 +295,7 @@
       "type": "link_list",
       "id": "menu",
       "label": "Main menu",
-      "info": "Level 1 = column (NEW, WALLETS…). Level 2 = links. If Level 2 has children, it becomes a sub-heading with Level 3 links. Max columns per row, then next items start on the row below."
+      "info": "Level 1 items fill left-to-right (max columns). Extra items stack directly under the same columns with normal spacing — no large empty gap."
     },
     {
       "type": "range",
@@ -299,7 +305,7 @@
       "step": 1,
       "label": "Max columns per row",
       "default": 5,
-      "info": "Extra Level-1 items wrap to the next row."
+      "info": "Item 6+ goes under item 1, item 7 under item 2, and so on."
     },
     {
       "type": "range",
@@ -339,16 +345,6 @@
       "step": 4,
       "unit": "px",
       "label": "Column gap",
-      "default": 48
-    },
-    {
-      "type": "range",
-      "id": "row_gap",
-      "min": 24,
-      "max": 80,
-      "step": 4,
-      "unit": "px",
-      "label": "Row gap (when wrapping)",
       "default": 48
     },
     {
@@ -394,12 +390,13 @@
     {
       "type": "range",
       "id": "group_gap",
-      "min": 16,
+      "min": 12,
       "max": 48,
       "step": 2,
       "unit": "px",
-      "label": "Space between groups in a column",
-      "default": 32
+      "label": "Space between stacked groups",
+      "default": 24,
+      "info": "Gap between NEW → CLOTHING in the same column, etc."
     },
     {
       "type": "color",

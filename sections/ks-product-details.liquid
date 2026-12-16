@@ -295,6 +295,7 @@
   data-ks-details
   data-show-style-number="{% if section.settings.show_style_number %}true{% else %}false{% endif %}"
   data-style-label="{{ section.settings.style_label | default: 'Style Number' | escape }}"
+  data-notes-label="{{ section.settings.notes_label | default: "Editor's Notes" | escape }}"
   data-style-number="{{ style_number | escape }}"
   data-materials-tip="{{ materials_tip | escape }}"
   data-product-title="{{ product_ref.title | escape }}"
@@ -336,203 +337,30 @@
       <article class="ks-details__card ks-details__card--info">
         <div class="ks-details__scroll" data-ks-details-scroll>
           <div class="ks-details__rows" data-ks-details-content>
-            {%- if style_number != blank and section.settings.show_style_number -%}
-              <div class="ks-details__row" data-ks-details-row data-label="{{ section.settings.style_label | default: 'Style Number' | escape }}">
-                <div class="ks-details__label">{{ section.settings.style_label | default: 'Style Number' | escape }}</div>
-                <div class="ks-details__value">{{ style_number | escape }}</div>
-              </div>
-            {%- endif -%}
-
-            {%- for block in detail_blocks -%}
-              {%- assign row_label_down = block.settings.label | downcase -%}
-              {%- unless row_label_down contains 'additional' -%}
-                {%- liquid
-                  assign row_label = block.settings.label
-                  assign row_value = blank
-                  assign row_mf = blank
-                  if block.settings.metafield_key != blank and product_ref != blank
-                    assign row_mf = product_ref.metafields[ns][block.settings.metafield_key]
-                    if row_mf != blank
-                      assign row_value = row_mf.value | default: row_mf
-                    endif
-                  endif
-                  if row_value == blank
-                    if row_label_down contains 'material' and materials_raw != blank
-                      assign row_value = materials_raw
-                    elsif row_label_down contains 'measurement' and measurements_raw != blank
-                      assign row_value = measurements_raw
-                    endif
-                  endif
-                  if materials_tip == blank and row_label_down contains 'material' and row_value != blank
-                    if row_mf.type contains 'list.'
-                      for tip_item in row_value
-                        assign tip_clean = tip_item | append: '' | strip_html | strip
-                        if tip_clean != blank
-                          assign materials_tip = tip_clean
-                          break
-                        endif
-                      endfor
-                    else
-                      assign tip_fallback = row_value | newline_to_br | split: '<br />'
-                      for tip_line in tip_fallback
-                        assign tip_clean = tip_line | strip_html | strip
-                        if tip_clean != blank
-                          assign materials_tip = tip_clean
-                          break
-                        endif
-                      endfor
-                    endif
-                  endif
-                -%}
-                {%- if row_label != blank and row_value != blank -%}
-                  <div class="ks-details__row" data-ks-details-row data-label="{{ row_label | escape }}" {{ block.shopify_attributes }}>
-                    <div class="ks-details__label">{{ row_label | escape }}</div>
-                    <div class="ks-details__value">
-                      {%- if row_mf.type contains 'list.' -%}
-                        {%- for item in row_value -%}<div>{{ item }}</div>{%- endfor -%}
-                      {%- else -%}
-                        {%- assign value_text = row_value | append: '' -%}
-                        {%- if value_text contains '<' and value_text contains '>' -%}
-                          {{ row_value | strip_html | newline_to_br }}
-                        {%- else -%}
-                          {%- assign lines = value_text | newline_to_br | split: '<br />' -%}
-                          {%- for line in lines -%}
-                            {%- assign clean = line | strip_html | strip -%}
-                            {%- if clean != blank -%}<div>{{ clean | escape }}</div>{%- endif -%}
-                          {%- endfor -%}
-                        {%- endif -%}
-                      {%- endif -%}
-                    </div>
-                  </div>
-                {%- endif -%}
-              {%- endunless -%}
-            {%- endfor -%}
-
-            {%- if detail_blocks.size == 0 -%}
-              {%- if measurements_raw != blank -%}
-                <div class="ks-details__row" data-ks-details-row data-label="{{ section.settings.measurements_label | default: 'Measurements' | escape }}">
-                  <div class="ks-details__label">{{ section.settings.measurements_label | default: 'Measurements' | escape }}</div>
-                  <div class="ks-details__value">
-                    {%- if measurements_mf.type contains 'list.' -%}
-                      {%- for item in measurements_raw -%}<div>{{ item }}</div>{%- endfor -%}
-                    {%- else -%}
-                      {%- assign lines = measurements_raw | newline_to_br | split: '<br />' -%}
-                      {%- for line in lines -%}
-                        {%- assign clean = line | strip_html | strip -%}
-                        {%- if clean != blank -%}<div>{{ clean | escape }}</div>{%- endif -%}
-                      {%- endfor -%}
-                    {%- endif -%}
-                  </div>
-                </div>
-              {%- endif -%}
-
-              {%- if materials_raw != blank -%}
-                <div class="ks-details__row" data-ks-details-row data-label="{{ section.settings.materials_label | default: 'Materials' | escape }}">
-                  <div class="ks-details__label">{{ section.settings.materials_label | default: 'Materials' | escape }}</div>
-                  <div class="ks-details__value">
-                    {%- if materials_mf.type contains 'list.' -%}
-                      {%- for item in materials_raw -%}<div>{{ item }}</div>{%- endfor -%}
-                    {%- else -%}
-                      {%- assign lines = materials_raw | newline_to_br | split: '<br />' -%}
-                      {%- for line in lines -%}
-                        {%- assign clean = line | strip_html | strip -%}
-                        {%- if clean != blank -%}<div>{{ clean | escape }}</div>{%- endif -%}
-                      {%- endfor -%}
-                    {%- endif -%}
-                  </div>
-                </div>
-              {%- endif -%}
-            {%- endif -%}
-
-            {%- liquid
-              assign has_feature_text = false
-              for block in feature_blocks
-                if block.settings.text != blank
-                  assign has_feature_text = true
-                  break
-                endif
-              endfor
-            -%}
-            {%- if has_feature_text or features_raw != blank -%}
-              <div class="ks-details__row" data-ks-details-row data-label="{{ section.settings.features_label | default: 'Features' | escape }}">
-                <div class="ks-details__label">{{ section.settings.features_label | default: 'Features' | escape }}</div>
-                <div class="ks-details__value">
-                  {%- if has_feature_text -%}
-                    {%- for block in feature_blocks -%}
-                      {%- if block.settings.text != blank -%}
-                        <div {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</div>
-                      {%- endif -%}
-                    {%- endfor -%}
-                  {%- elsif features_mf.type contains 'list.' -%}
-                    {%- for item in features_raw -%}<div>{{ item }}</div>{%- endfor -%}
-                  {%- else -%}
-                    {%- assign lines = features_raw | newline_to_br | split: '<br />' -%}
-                    {%- for line in lines -%}
-                      {%- assign clean = line | strip_html | strip -%}
-                      {%- if clean != blank -%}<div>{{ clean | escape }}</div>{%- endif -%}
-                    {%- endfor -%}
-                  {%- endif -%}
-                </div>
-              </div>
-            {%- endif -%}
-
-            {%- for block in detail_blocks -%}
-              {%- assign row_label_down = block.settings.label | downcase -%}
-              {%- if row_label_down contains 'additional' -%}
-                {%- liquid
-                  assign row_label = block.settings.label
-                  assign row_value = blank
-                  if block.settings.metafield_key != blank and product_ref != blank
-                    assign row_mf = product_ref.metafields[ns][block.settings.metafield_key]
-                    if row_mf != blank
-                      assign row_value = row_mf.value | default: row_mf
-                    endif
-                  endif
-                  if row_value == blank and additional_raw != blank
-                    assign row_value = additional_raw
-                  endif
-                -%}
-                {%- if row_label != blank and row_value != blank -%}
-                  <div class="ks-details__row" data-ks-details-row data-label="{{ row_label | escape }}" {{ block.shopify_attributes }}>
-                    <div class="ks-details__label">{{ row_label | escape }}</div>
-                    <div class="ks-details__value">
-                      {%- assign lines = row_value | append: '' | newline_to_br | split: '<br />' -%}
-                      {%- for line in lines -%}
-                        {%- assign clean = line | strip_html | strip -%}
-                        {%- if clean != blank -%}<div>{{ clean | escape }}</div>{%- endif -%}
-                      {%- endfor -%}
-                    </div>
-                  </div>
-                {%- endif -%}
-              {%- endif -%}
-            {%- endfor -%}
-
-            {%- if has_additional_block == false and additional_raw != blank -%}
-              <div class="ks-details__row" data-ks-details-row data-label="{{ section.settings.additional_label | default: 'Additional Details' | escape }}">
-                <div class="ks-details__label">{{ section.settings.additional_label | default: 'Additional Details' | escape }}</div>
-                <div class="ks-details__value">
-                  {%- if additional_mf.type contains 'list.' -%}
-                    {%- for item in additional_raw -%}<div>{{ item }}</div>{%- endfor -%}
-                  {%- else -%}
-                    {%- assign lines = additional_raw | newline_to_br | split: '<br />' -%}
-                    {%- for line in lines -%}
-                      {%- assign clean = line | strip_html | strip -%}
-                      {%- if clean != blank -%}<div>{{ clean | escape }}</div>{%- endif -%}
-                    {%- endfor -%}
-                  {%- endif -%}
-                </div>
-              </div>
-            {%- endif -%}
-
-            {%- if editors_notes != blank and section.settings.show_editors_notes -%}
-              <div class="ks-details__row ks-details__row--notes" data-ks-details-row data-label="{{ section.settings.notes_label | default: "Editor's Notes" | escape }}">
-                <div class="ks-details__label">{{ section.settings.notes_label | default: "Editor's Notes" | escape }}</div>
-                <div class="ks-details__value ks-details__notes-body">{{ editors_notes | strip_html }}</div>
-              </div>
-            {%- endif -%}
-
+            {%- comment -%}
+              Rows are built from product description/metafields in JS so each product
+              shows its own Style Number, Measurements, Materials, etc. (ref layout).
+            {%- endcomment -%}
             {%- if desc_html != blank -%}
               <template data-ks-details-description>{{ desc_html }}</template>
+            {%- endif -%}
+            {%- if style_number != blank -%}
+              <script type="application/json" data-ks-details-style>{{ style_number | json }}</script>
+            {%- endif -%}
+            {%- if measurements_raw != blank -%}
+              <script type="application/json" data-ks-details-measurements>{{ measurements_raw | json }}</script>
+            {%- endif -%}
+            {%- if materials_raw != blank -%}
+              <script type="application/json" data-ks-details-materials>{{ materials_raw | json }}</script>
+            {%- endif -%}
+            {%- if features_raw != blank -%}
+              <script type="application/json" data-ks-details-features>{{ features_raw | json }}</script>
+            {%- endif -%}
+            {%- if additional_raw != blank -%}
+              <script type="application/json" data-ks-details-additional>{{ additional_raw | json }}</script>
+            {%- endif -%}
+            {%- if editors_notes != blank -%}
+              <script type="application/json" data-ks-details-notes>{{ editors_notes | strip_html | json }}</script>
             {%- endif -%}
           </div>
         </div>
@@ -866,6 +694,41 @@
     margin: 0;
   }
 
+  /* Ref layout: left label + right column with section headings + values */
+  .ks-details__value--spec {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .ks-details__subhead {
+    font-family: var(--ks-label);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    line-height: 20px;
+    color: #000;
+    margin: 0;
+  }
+
+  .ks-details__subhead:not(:first-child) {
+    margin-top: 14px;
+  }
+
+  .ks-details__spec-line {
+    font-family: var(--ks-body);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+    line-height: 20px;
+    color: #000;
+    margin: 0;
+  }
+
+  .ks-details__spec-line + .ks-details__spec-line {
+    margin-top: 2px;
+  }
+
   .ks-details__actions {
     flex: 0 0 auto;
     padding-top: 18px;
@@ -1146,40 +1009,16 @@
       return null;
     }
 
-    function makeRow(label, lines) {
-      var row = document.createElement('div');
-      row.className = 'ks-details__row';
-      row.setAttribute('data-ks-details-row', '');
-      row.setAttribute('data-label', label);
-      var labelEl = document.createElement('div');
-      labelEl.className = 'ks-details__label';
-      labelEl.textContent = label;
-      var valueEl = document.createElement('div');
-      valueEl.className = 'ks-details__value';
-      (lines || []).forEach(function (line) {
-        var div = document.createElement('div');
-        div.textContent = line;
-        valueEl.appendChild(div);
-      });
-      row.appendChild(labelEl);
-      row.appendChild(valueEl);
-      return row;
-    }
-
-    function insertRow(row, preferFirst) {
-      if (!content || !row) return;
-      if (preferFirst && content.firstChild) {
-        content.insertBefore(row, content.firstChild);
-      } else {
-        var notes = findRow(/editor/i);
-        if (notes) content.insertBefore(row, notes);
-        else content.appendChild(row);
-      }
-    }
-
     function extractStyleCode() {
       var fromAttr = (root.getAttribute('data-style-number') || '').trim();
       if (fromAttr) return fromAttr;
+      var styleJson = root.querySelector('[data-ks-details-style]');
+      if (styleJson) {
+        try {
+          var parsed = JSON.parse(styleJson.textContent || '""');
+          if (parsed) return String(parsed).trim();
+        } catch (e) {}
+      }
       var sku = (root.getAttribute('data-product-sku') || '').trim();
       var handle = (root.getAttribute('data-product-handle') || '').trim();
       var title = (root.getAttribute('data-product-title') || '').trim();
@@ -1200,6 +1039,35 @@
       { key: 'notes', re: /editor'?s?\s*notes?/i, label: "Editor's Notes" }
     ];
 
+    function readJsonBag(selector) {
+      var el = root.querySelector(selector);
+      if (!el) return null;
+      try {
+        return JSON.parse(el.textContent || 'null');
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function toLines(raw) {
+      if (raw == null || raw === '') return [];
+      if (Array.isArray(raw)) {
+        return raw
+          .map(function (item) {
+            return String(item == null ? '' : item).replace(/<[^>]+>/g, '').trim();
+          })
+          .filter(Boolean);
+      }
+      return String(raw)
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<[^>]+>/g, '\n')
+        .split(/\n|•/)
+        .map(function (s) {
+          return s.trim();
+        })
+        .filter(Boolean);
+    }
+
     function descriptionPlain() {
       var tpl = root.querySelector('[data-ks-details-description]');
       if (!tpl) return '';
@@ -1213,78 +1081,14 @@
         .trim();
     }
 
-    function parseDescriptionMap() {
-      var map = {};
-      var tpl = root.querySelector('[data-ks-details-description]');
-      if (!tpl) return map;
-      var html = tpl.innerHTML || '';
-      if (!html.trim()) return map;
-
-      var wrap = document.createElement('div');
-      wrap.innerHTML = html;
-      var headings = wrap.querySelectorAll('h1, h2, h3, h4, strong, b, p > strong, p > b');
-      var known = /style\s*number|measurement|material|feature|additional|editor/i;
-
-      function collectUntilNext(start) {
-        var parts = [];
-        var node = start.nextSibling;
-        while (node) {
-          if (node.nodeType === 1) {
-            var tag = node.tagName.toLowerCase();
-            if (/^h[1-4]$/.test(tag)) break;
-            if ((tag === 'strong' || tag === 'b') && known.test((node.textContent || '').trim())) break;
-            var strongChild = node.querySelector && node.querySelector('strong, b');
-            if (strongChild && known.test((strongChild.textContent || '').trim()) && (node.textContent || '').trim().length < 40) break;
-          }
-          if (node.nodeType === 1 || (node.nodeType === 3 && node.textContent.trim())) {
-            parts.push(node.textContent || '');
-          }
-          node = node.nextSibling;
-        }
-        return parts.join('\n').trim();
-      }
-
-      Array.prototype.forEach.call(headings, function (h) {
-        var label = (h.textContent || '').replace(/:$/, '').trim();
-        if (!label || !known.test(label)) return;
-        var body = collectUntilNext(h);
-        if (!body) return;
-        var lines = body
-          .split(/\n|•/)
-          .map(function (s) {
-            return s.trim();
-          })
-          .filter(Boolean)
-          .filter(function (line) {
-            return !SECTION_DEFS.some(function (def) {
-              return def.re.test(line) && line.length < 40;
-            });
-          });
-        if (!lines.length) return;
-        SECTION_DEFS.forEach(function (def) {
-          if (def.re.test(label) && !map[def.key]) {
-            map[def.key] = { label: def.label, lines: lines };
-          }
-        });
-      });
-
-      if (Object.keys(map).length < 2) {
-        var plain = descriptionPlain();
-        if (plain) Object.assign(map, parsePlainSections(plain));
-      }
-      return map;
-    }
-
     function parsePlainSections(plain) {
       var map = {};
       if (!plain) return map;
 
       var markerRe =
         /(style\s*number|measurements?|materials?|features?|additional\s*details?|editor'?s?\s*notes?)/gi;
-      var parts = [];
-      var match;
-      var lastIndex = 0;
       var matches = [];
+      var match;
       while ((match = markerRe.exec(plain)) !== null) {
         matches.push({ index: match.index, text: match[0], end: markerRe.lastIndex });
       }
@@ -1297,7 +1101,7 @@
       if (matches[0].index > 0) {
         var intro = plain.slice(0, matches[0].index).trim();
         if (intro && intro.length > 40) {
-          map.notes = { label: "Editor's Notes", lines: [intro] };
+          map.intro = { label: "Editor's Notes", lines: [intro] };
         }
       }
 
@@ -1329,69 +1133,159 @@
       return map;
     }
 
-    function setRowValue(row, lines) {
-      if (!row) return;
-      var valueEl = row.querySelector('.ks-details__value');
-      if (!valueEl) return;
-      valueEl.innerHTML = '';
-      valueEl.classList.remove('ks-details__notes-body');
-      (lines || []).forEach(function (line) {
+    function parseDescriptionMap() {
+      var map = {};
+      var tpl = root.querySelector('[data-ks-details-description]');
+      if (tpl) {
+        var html = tpl.innerHTML || '';
+        if (html.trim()) {
+          var wrap = document.createElement('div');
+          wrap.innerHTML = html;
+          var headings = wrap.querySelectorAll('h1, h2, h3, h4, strong, b');
+          var known = /style\s*number|measurement|material|feature|additional|editor/i;
+
+          function collectUntilNext(start) {
+            var parts = [];
+            var node = start.nextSibling;
+            while (node) {
+              if (node.nodeType === 1) {
+                var tag = node.tagName.toLowerCase();
+                if (/^h[1-4]$/.test(tag)) break;
+                if ((tag === 'strong' || tag === 'b') && known.test((node.textContent || '').trim())) break;
+              }
+              if (node.nodeType === 1 || (node.nodeType === 3 && node.textContent.trim())) {
+                parts.push(node.textContent || '');
+              }
+              node = node.nextSibling;
+            }
+            return parts.join('\n').trim();
+          }
+
+          Array.prototype.forEach.call(headings, function (h) {
+            var label = (h.textContent || '').replace(/:$/, '').trim();
+            if (!label || !known.test(label)) return;
+            var body = collectUntilNext(h);
+            if (!body) return;
+            var lines = body
+              .split(/\n|•/)
+              .map(function (s) {
+                return s.trim();
+              })
+              .filter(Boolean)
+              .filter(function (line) {
+                return !SECTION_DEFS.some(function (def) {
+                  return def.re.test(line) && line.length < 40;
+                });
+              });
+            if (!lines.length) return;
+            SECTION_DEFS.forEach(function (def) {
+              if (def.re.test(label) && !map[def.key]) {
+                map[def.key] = { label: def.label, lines: lines };
+              }
+            });
+          });
+        }
+      }
+
+      var plainMap = parsePlainSections(descriptionPlain());
+      Object.keys(plainMap).forEach(function (key) {
+        if (!map[key] || !map[key].lines || !map[key].lines.length) map[key] = plainMap[key];
+      });
+
+      var mfStyle = toLines(readJsonBag('[data-ks-details-style]'));
+      var mfMeas = toLines(readJsonBag('[data-ks-details-measurements]'));
+      var mfMat = toLines(readJsonBag('[data-ks-details-materials]'));
+      var mfFeat = toLines(readJsonBag('[data-ks-details-features]'));
+      var mfAdd = toLines(readJsonBag('[data-ks-details-additional]'));
+      var mfNotes = toLines(readJsonBag('[data-ks-details-notes]'));
+
+      if (mfStyle.length) map.style = { label: 'Style Number', lines: mfStyle };
+      if (mfMeas.length) map.measurements = { label: 'Measurements', lines: mfMeas };
+      if (mfMat.length) map.materials = { label: 'Materials', lines: mfMat };
+      if (mfFeat.length) map.features = { label: 'Features', lines: mfFeat };
+      if (mfAdd.length) map.additional = { label: 'Additional Details', lines: mfAdd };
+      if (mfNotes.length && !/style\s*number/i.test(mfNotes[0])) {
+        map.notes = { label: "Editor's Notes", lines: mfNotes };
+      }
+
+      if ((!map.style || !map.style.lines.length) && extractStyleCode()) {
+        map.style = { label: 'Style Number', lines: [extractStyleCode()] };
+      }
+
+      return map;
+    }
+
+    function clearRows() {
+      if (!content) return;
+      Array.prototype.slice.call(content.querySelectorAll('[data-ks-details-row]')).forEach(function (row) {
+        row.remove();
+      });
+    }
+
+    function appendSpecBlock(valueEl, heading, lines) {
+      if (!lines || !lines.length) return;
+      var sub = document.createElement('div');
+      sub.className = 'ks-details__subhead';
+      sub.textContent = heading;
+      valueEl.appendChild(sub);
+      lines.forEach(function (line) {
         var div = document.createElement('div');
+        div.className = 'ks-details__spec-line';
         div.textContent = line;
         valueEl.appendChild(div);
       });
     }
 
-    function upsertRow(label, lines, preferFirst) {
-      if (!lines || !lines.length) return null;
-      var existing = findRow(new RegExp('^' + label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$', 'i'));
-      if (!existing) {
-        SECTION_DEFS.forEach(function (def) {
-          if (def.label === label && !existing) existing = findRow(def.re);
-        });
-      }
-      if (existing) {
-        setRowValue(existing, lines);
-        return existing;
-      }
-      var row = makeRow(label, lines);
-      insertRow(row, preferFirst);
-      return row;
-    }
-
     function hydrateDetails() {
       if (!content) return;
       var map = parseDescriptionMap();
-      var showStyle = root.getAttribute('data-show-style-number') === 'true';
-      var styleLabel = root.getAttribute('data-style-label') || 'Style Number';
+      clearRows();
 
-      if (showStyle) {
-        var styleValue =
-          (map.style && map.style.lines[0]) ||
-          extractStyleCode();
-        if (styleValue) upsertRow(styleLabel, [styleValue], true);
-      }
+      var notesLabel = root.getAttribute('data-notes-label') || "Editor's Notes";
+      var order = ['style', 'measurements', 'materials', 'features', 'additional'];
+      var hasSpec = order.some(function (key) {
+        return map[key] && map[key].lines && map[key].lines.length;
+      });
 
-      if (map.measurements) upsertRow('Measurements', map.measurements.lines, false);
-      if (map.materials) upsertRow('Materials', map.materials.lines, false);
-      if (map.features) upsertRow('Features', map.features.lines, false);
-      if (map.additional) upsertRow('Additional Details', map.additional.lines, false);
-      if (map.notes && map.notes.lines && map.notes.lines[0] && map.notes.lines[0].length > 20) {
-        var notesText = map.notes.lines.join(' ').trim();
-        if (!/style\s*number|measurements?|materials?/i.test(notesText.slice(0, 80))) {
-          upsertRow("Editor's Notes", [notesText], false);
-        } else {
-          var notesRow = findRow(/editor/i);
-          if (notesRow) notesRow.remove();
-        }
-      } else {
-        var dumpNotes = findRow(/editor/i);
-        if (dumpNotes) {
-          var dumpText = (dumpNotes.textContent || '');
-          if (/style\s*number/i.test(dumpText) && /materials?/i.test(dumpText)) {
-            dumpNotes.remove();
-          }
-        }
+      if (hasSpec) {
+        var row = document.createElement('div');
+        row.className = 'ks-details__row ks-details__row--notes';
+        row.setAttribute('data-ks-details-row', '');
+        row.setAttribute('data-label', notesLabel);
+
+        var labelEl = document.createElement('div');
+        labelEl.className = 'ks-details__label';
+        labelEl.textContent = notesLabel;
+
+        var valueEl = document.createElement('div');
+        valueEl.className = 'ks-details__value ks-details__value--spec';
+
+        order.forEach(function (key) {
+          if (!map[key] || !map[key].lines || !map[key].lines.length) return;
+          appendSpecBlock(valueEl, map[key].label, map[key].lines);
+        });
+
+        row.appendChild(labelEl);
+        row.appendChild(valueEl);
+        content.appendChild(row);
+      } else if (map.intro && map.intro.lines && map.intro.lines.length) {
+        var introRow = document.createElement('div');
+        introRow.className = 'ks-details__row ks-details__row--notes';
+        introRow.setAttribute('data-ks-details-row', '');
+        introRow.setAttribute('data-label', notesLabel);
+        var introLabel = document.createElement('div');
+        introLabel.className = 'ks-details__label';
+        introLabel.textContent = notesLabel;
+        var introValue = document.createElement('div');
+        introValue.className = 'ks-details__value ks-details__notes-body';
+        map.intro.lines.forEach(function (line) {
+          var div = document.createElement('div');
+          div.textContent = line;
+          introValue.appendChild(div);
+        });
+        introRow.appendChild(introLabel);
+        introRow.appendChild(introValue);
+        content.appendChild(introRow);
       }
 
       syncHotspotTip();
@@ -1425,24 +1319,29 @@
       return found;
     }
 
+    function materialFromSpecBlock() {
+      var subheads = content ? content.querySelectorAll('.ks-details__subhead') : [];
+      for (var i = 0; i < subheads.length; i++) {
+        if (!/material/i.test(subheads[i].textContent || '')) continue;
+        var line = subheads[i].nextElementSibling;
+        while (line && !line.classList.contains('ks-details__spec-line')) {
+          line = line.nextElementSibling;
+        }
+        if (line) return cleanMaterialTip(line.textContent || '');
+      }
+      return '';
+    }
+
     function syncHotspotTip() {
       if (root.getAttribute('data-hotspot-force-custom') === 'true') return;
 
-      var tipText = '';
-      var materialsRow = findRow(/material/i);
-      if (materialsRow) {
-        var first = materialsRow.querySelector('.ks-details__value div');
-        if (!first) first = materialsRow.querySelector('.ks-details__value');
-        var text = first ? (first.textContent || '').trim() : '';
-        tipText = cleanMaterialTip(text);
-      }
+      var tipText = materialFromSpecBlock();
       if (!tipText) tipText = cleanMaterialTip(root.getAttribute('data-materials-tip') || '');
       if (!tipText) tipText = materialFromDescription();
       if (!tipText) return;
 
       Array.prototype.forEach.call(root.querySelectorAll('[data-ks-details-hotspot-tip]'), function (tip) {
         tip.textContent = tipText;
-        tip.hidden = tip.hidden;
       });
       Array.prototype.forEach.call(root.querySelectorAll('[data-ks-details-hotspot]'), function (btn) {
         btn.setAttribute('aria-label', tipText);

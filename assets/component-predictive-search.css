@@ -675,7 +675,7 @@ ul#predictive-search-results-products-list li {
   font-style: normal;
 }
 .ks-ask {
-  display: none !important;
+  display: none;
   background: var(--ks-ask-bg, #fff8ee);
   border: 1px solid var(--ks-ask-border, #d90804);
   border-radius: 8px;
@@ -687,6 +687,8 @@ ul#predictive-search-results-products-list li {
   align-items: flex-start;
   gap: 8px;
 }
+.ks-ask__spark { flex: 0 0 16px; margin-top: 2px; }
+.ks-ask__copy { min-width: 0; }
 .ks-ask__title {
   margin: 0;
   color: var(--ks-ask-border, #d90804);
@@ -772,7 +774,13 @@ ul#predictive-search-results-products-list li {
     padding: 12px 0 32px;
     background: var(--ks-search-mobile-bg, #f2f2f2);
   }
-  .ks-ask--mobile { margin-top: 4px; }
+  .ks-ask--mobile {
+    display: block !important;
+    margin-top: 4px;
+    border-color: #eadfce;
+    background: #fff8ee;
+  }
+  .ks-ask--mobile .ks-ask__title { color: #d90804; }
   ul#predictive-search-results-products-list {
     display: flex !important;
     gap: 16px;
@@ -787,6 +795,12 @@ ul#predictive-search-results-products-list li {
 /* Force mobile layout whenever the mobile search chrome is open (theme editor + phones). */
 .header.is-mobile-search .ks-search-empty__desktop { display: none !important; }
 .header.is-mobile-search .ks-search-empty__mobile { display: grid !important; gap: 28px; }
+.header.is-mobile-search .ks-ask--mobile {
+  display: block !important;
+  border-color: #eadfce;
+  background: #fff8ee;
+}
+.header.is-mobile-search .ks-ask--mobile .ks-ask__title { color: #d90804; }
 .header.is-mobile-search .ks-search-empty {
   min-height: 0;
   padding: 12px 0 32px;

@@ -1161,7 +1161,7 @@ transform: scale(1.03);
       margin: 0 !important;
       padding: 0 44px 0 40px !important;
       border: 0 !important;
-      border-bottom: 1px solid #d8d8d8 !important;
+      border-bottom: 0 !important;
       border-radius: 0 !important;
       box-shadow: none !important;
       background: transparent !important;
@@ -1177,8 +1177,15 @@ transform: scale(1.03);
       border: 0 !important;
       box-shadow: none !important;
       background: transparent !important;
-      font-size: 15px !important;
+      font-family: Helvetica, Arial, sans-serif !important;
+      font-size: 16px !important;
+      font-weight: 400 !important;
+      color: #222 !important;
       text-align: left !important;
+    }
+    #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search .search__input::placeholder {
+      color: #8d8d8d;
+      opacity: 1 !important;
     }
     #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search .field__label {
       display: none !important;
@@ -2308,8 +2315,8 @@ padding: 0;
           type="search"
           name="q"
           value="{{ search.terms | escape }}"
-          placeholder="What can we help you find?"
-          data-placeholder="What can we help you find?"
+          placeholder="What are you looking for?"
+          data-placeholder="What are you looking for?"
           {%- if settings.predictive_search_enabled -%}
             role="combobox"
             aria-expanded="false"

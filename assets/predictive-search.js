@@ -235,12 +235,14 @@ setupEventListeners() {
     let stored = [];
     try { stored = JSON.parse(localStorage.getItem('recently_viewed')) || []; } catch (e) { stored = []; }
     if (!Array.isArray(stored) || !stored.length) {
-      if (wrap) { wrap.setAttribute('hidden', ''); grid.innerHTML = ''; }
-      if (mobileWrap) { mobileWrap.setAttribute('hidden', ''); mobileGrid.innerHTML = ''; }
+      if (wrap) { wrap.setAttribute('hidden', ''); if (grid) grid.innerHTML = ''; }
+      if (mobileWrap && mobileGrid && !mobileGrid.querySelector('[data-ks-fallback-card]')) {
+        mobileWrap.setAttribute('hidden', '');
+      }
       return;
     }
 
-    const items = stored.slice(-4).reverse();
+    const items = stored.slice(-6).reverse();
     const paint = () => {
       const markup = items.map((item) => this.viewedCard(item)).join('');
       if (grid && wrap) {
@@ -249,7 +251,7 @@ setupEventListeners() {
         this.bindGalleries(grid);
       }
       if (mobileGrid && mobileWrap) {
-        mobileGrid.innerHTML = items.slice(0, 3).map((item) => this.viewedCard(item)).join('');
+        mobileGrid.innerHTML = items.slice(0, 6).map((item) => this.viewedCard(item)).join('');
         mobileWrap.removeAttribute('hidden');
         this.bindGalleries(mobileGrid);
       }

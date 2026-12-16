@@ -61,9 +61,48 @@
       </div>
     </div>
 
-    <div class="ks-search-mobile__foryou" data-ks-viewed-mobile hidden>
+    <div
+      class="ks-ask ks-ask--mobile"
+      style="--ks-ask-bg: {{ section.settings.ask_joy_bg | default: '#fff8ee' }}; --ks-ask-border: {{ section.settings.ask_joy_border | default: '#e7d7c4' }};"
+    >
+      <div class="ks-ask__head">
+        <svg class="ks-ask__spark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M8 1.2l1.05 3.15L12.2 5.4 9.05 6.45 8 9.6 6.95 6.45 3.8 5.4l3.15-1.05L8 1.2z" fill="{{ section.settings.ask_joy_border | default: '#d90804' }}"/>
+        </svg>
+        <div class="ks-ask__copy">
+          <p class="ks-ask__title">{{ section.settings.ask_joy_title | default: 'Ask Joy' | escape }}</p>
+          <p class="ks-ask__sub">{{ section.settings.ask_joy_subtitle | default: 'Your AI-powered shopping assistant.' | escape }}</p>
+        </div>
+        <svg class="ks-ask__chevron" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="ks-ask__chips">
+        <button type="button" data-popular-term="{{ section.settings.ask_joy_chip_1 | default: 'Totes for work' | escape }}">{{ section.settings.ask_joy_chip_1 | default: 'Totes for work' | escape }}</button>
+        <button type="button" data-popular-term="{{ section.settings.ask_joy_chip_2 | default: 'Something bold' | escape }}">{{ section.settings.ask_joy_chip_2 | default: 'Something bold' | escape }}</button>
+        <button type="button" data-popular-term="{{ section.settings.ask_joy_chip_3 | default: 'Going-out bag' | escape }}">{{ section.settings.ask_joy_chip_3 | default: 'Going-out bag' | escape }}</button>
+        <button type="button" data-popular-term="{{ section.settings.ask_joy_chip_4 | default: 'Everyday bag' | escape }}">{{ section.settings.ask_joy_chip_4 | default: 'Everyday bag' | escape }}</button>
+      </div>
+    </div>
+
+    {%- assign foryou_collection = collections['all'] -%}
+    <div class="ks-search-mobile__foryou" data-ks-viewed-mobile{% if foryou_collection == blank or foryou_collection.products_count == 0 %} hidden{% endif %}>
       <p class="ks-search-mobile__heading">{{ mobile_for_you_heading }}</p>
-      <div class="ks-search-mobile__grid" data-ks-viewed-grid-mobile></div>
+      <div class="ks-search-mobile__grid" data-ks-viewed-grid-mobile>
+        {%- if foryou_collection != blank and foryou_collection.products_count > 0 -%}
+          {%- for foryou_product in foryou_collection.products limit: 6 -%}
+            <a class="ks-search-card" data-ks-fallback-card href="{{ foryou_product.url }}">
+              <span class="ks-search-card__media">
+                {%- if foryou_product.featured_image -%}
+                  <img src="{{ foryou_product.featured_image | image_url: width: 480 }}" alt="{{ foryou_product.title | escape }}" loading="lazy" width="182" height="230">
+                {%- endif -%}
+              </span>
+              <span class="ks-search-card__title">{{ foryou_product.title | escape }}</span>
+              <span class="ks-search-card__price">{{ foryou_product.price | money_without_trailing_zeros }}</span>
+            </a>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
     </div>
   </div>
 </div>

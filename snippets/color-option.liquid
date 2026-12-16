@@ -203,7 +203,7 @@
             assign optionIndex = option.position | minus: 1
             for variant in product.variants
               if variant.options[optionIndex] == original_value
-                echo variant.image | image_url: width: 160
+                echo variant.image | image_url: width: 240
                 break
               endif
             endfor

@@ -333,7 +333,7 @@
       <h2 class="ks-details__heading">{{ section.settings.heading | escape }}</h2>
     {%- endif -%}
 
-    <div class="ks-details__stage">
+    <div class="ks-details__stage" data-ks-details-stage>
       <article class="ks-details__card ks-details__card--info">
         <div class="ks-details__scroll" data-ks-details-scroll>
           <div class="ks-details__rows" data-ks-details-content>
@@ -502,10 +502,10 @@
         </div>
       </div>
 
-      <div class="ks-details__pager" data-ks-details-pager hidden>
-        <div class="ks-details__pager-pill" role="tablist" aria-label="Product details panels"></div>
       </div>
-      </div>
+    </div>
+    <div class="ks-details__pager" data-ks-details-pager hidden>
+      <div class="ks-details__pager-pill" role="tablist" aria-label="Product details cards"></div>
     </div>
   </div>
 </section>
@@ -898,7 +898,8 @@
   .ks-details__pager {
     display: flex;
     justify-content: flex-end;
-    width: 100%;
+    width: 38%;
+    margin-left: auto;
     margin-top: 14px;
   }
 
@@ -934,38 +935,91 @@
   }
 
   @media screen and (max-width: 989px) {
+    .ks-details {
+      padding-left: 0;
+      padding-right: 0;
+      overflow: hidden;
+    }
+
     .ks-details__inner {
       width: 100%;
       max-width: 100%;
+      overflow: hidden;
     }
 
     .ks-details__heading {
       font-size: 24px;
       line-height: 29px;
+      padding: 0 16px;
     }
 
     .ks-details__stage {
-      grid-template-columns: 1fr;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: 12px;
+      grid-template-columns: none;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 16px;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      padding: 0 16px;
+      touch-action: pan-x;
+    }
+
+    .ks-details__stage::-webkit-scrollbar {
+      display: none;
     }
 
     .ks-details__card--info,
-    .ks-details__panels {
-      height: auto;
-      max-height: none;
+    .ks-details__aside {
+      flex: 0 0 calc(100% - 36px);
+      width: calc(100% - 36px);
+      max-width: calc(100% - 36px);
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      height: 560px;
+      min-height: 560px;
+      max-height: 560px;
+      box-sizing: border-box;
     }
 
     .ks-details__card--info {
-      min-height: 420px;
-      max-height: 560px;
-      padding: 24px 10px 18px 22px;
+      padding: 24px 18px 18px;
     }
 
-    .ks-details__panels {
-      height: 420px;
+    .ks-details__aside {
+      overflow: hidden;
+      border-radius: var(--ks-details-radius, 24px);
+    }
+
+    .ks-details__aside,
+    .ks-details__panels,
+    .ks-details__panels-track,
+    .ks-details__card--panel {
+      height: 100%;
+      min-height: 0;
+    }
+
+    .ks-details__panels-track {
+      overflow: hidden;
+      scroll-snap-type: none;
+    }
+
+    .ks-details__card--panel {
+      flex: 1 1 auto;
+      width: 100%;
+      max-width: 100%;
     }
 
     .ks-details__pager {
       justify-content: center;
+      width: 100%;
+      margin-top: 16px;
+      padding: 0 16px;
     }
 
     .ks-details__row {
@@ -1003,10 +1057,29 @@
     root.dataset.ready = 'true';
 
     var content = root.querySelector('[data-ks-details-content]');
+    var stage = root.querySelector('[data-ks-details-stage]');
     var track = root.querySelector('[data-ks-details-track]');
     var pager = root.querySelector('[data-ks-details-pager]');
     var pill = root.querySelector('.ks-details__pager-pill');
     var panels = track ? Array.prototype.slice.call(track.children) : [];
+    var mobileQuery = window.matchMedia('(max-width: 989px)');
+
+    function isMobileCarousel() {
+      return mobileQuery.matches;
+    }
+
+    function getScroller() {
+      return isMobileCarousel() ? stage : track;
+    }
+
+    function getSlides() {
+      if (isMobileCarousel() && stage) {
+        return Array.prototype.filter.call(stage.children, function (el) {
+          return el.classList.contains('ks-details__card') || el.classList.contains('ks-details__aside');
+        });
+      }
+      return panels;
+    }
 
     function findRow(labelRe) {
       if (!content) return null;
@@ -1455,8 +1528,14 @@
     hydrateDetails();
 
     function go(index) {
-      if (!track || !panels[index]) return;
-      panels[index].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+      var scroller = getScroller();
+      var slides = getSlides();
+      if (!scroller || !slides[index]) return;
+      var origin = slides[0] ? slides[0].offsetLeft : 0;
+      scroller.scrollTo({
+        left: slides[index].offsetLeft - origin,
+        behavior: 'smooth'
+      });
       updateDots(index);
     }
 
@@ -1468,12 +1547,15 @@
     }
 
     function currentIndex() {
-      if (!track || !panels.length) return 0;
-      var left = track.scrollLeft;
+      var scroller = getScroller();
+      var slides = getSlides();
+      if (!scroller || !slides.length) return 0;
+      var left = scroller.scrollLeft;
       var best = 0;
       var bestDist = Infinity;
-      panels.forEach(function (panel, i) {
-        var dist = Math.abs(panel.offsetLeft - left);
+      var origin = slides[0] ? slides[0].offsetLeft : 0;
+      slides.forEach(function (slide, i) {
+        var dist = Math.abs(slide.offsetLeft - origin - left);
         if (dist < bestDist) {
           bestDist = dist;
           best = i;
@@ -1482,31 +1564,46 @@
       return best;
     }
 
-    if (pager && pill) {
-      var count = Math.max(panels.length, 1);
-      pager.hidden = false;
+    function bindScroller(el) {
+      if (!el || el.dataset.ksPagerBound === 'true') return;
+      el.dataset.ksPagerBound = 'true';
+      el.addEventListener(
+        'scroll',
+        function () {
+          updateDots(currentIndex());
+        },
+        { passive: true }
+      );
+    }
+
+    function buildPager() {
+      if (!pager || !pill) return;
+      var slides = getSlides();
+      var count = Math.max(slides.length, 1);
+      pager.hidden = count < 2;
       pill.innerHTML = '';
       for (var i = 0; i < count; i++) {
         (function (index) {
           var btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'ks-details__dot' + (index === 0 ? ' is-active' : '');
-          btn.setAttribute('aria-label', 'Panel ' + (index + 1));
+          btn.setAttribute('aria-label', 'Card ' + (index + 1));
           btn.addEventListener('click', function () {
             go(index);
           });
           pill.appendChild(btn);
         })(i);
       }
-      if (track) {
-        track.addEventListener(
-          'scroll',
-          function () {
-            updateDots(currentIndex());
-          },
-          { passive: true }
-        );
-      }
+      bindScroller(stage);
+      bindScroller(track);
+      updateDots(currentIndex());
+    }
+
+    buildPager();
+    if (typeof mobileQuery.addEventListener === 'function') {
+      mobileQuery.addEventListener('change', buildPager);
+    } else if (typeof mobileQuery.addListener === 'function') {
+      mobileQuery.addListener(buildPager);
     }
 
     root.addEventListener('click', function (event) {

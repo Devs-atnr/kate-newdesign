@@ -67,12 +67,12 @@
   }
 
   #shopify-section-{{ section.id }} .ks-cu__l1 {
-    margin: 0 0 8px;
-    font-family: var(--ks-cu-serif);
+    margin: 0 0 6px;
+    font-family: "MaisonNeueBook", MaisonNeueBook, var(--ks-cu-sans);
     font-size: 16px;
-    font-weight: 400;
+    font-weight: 500;
     line-height: 1.25;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
   }
 
@@ -98,9 +98,9 @@
 
   #shopify-section-{{ section.id }} .ks-cu__l2 a {
     color: inherit;
-    font-family: var(--ks-cu-sans);
+    font-family: "MaisonNeueMedium", MaisonNeueMedium, var(--ks-cu-med);
     font-size: 14px;
-    font-weight: 400;
+    font-weight: 500;
     line-height: 1.4;
     text-decoration: none;
   }
@@ -113,11 +113,11 @@
 
   #shopify-section-{{ section.id }} .ks-cu__main {
     padding: {{ section.settings.content_pad_top }}px {{ section.settings.content_pad_x }}px {{ section.settings.content_pad_bottom }}px;
-    max-width: 720px;
+    min-width: 0;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__title {
-    margin: 0 0 16px;
+    margin: 0 0 12px;
     font-family: var(--ks-cu-serif);
     font-size: 36px;
     font-weight: 400;
@@ -125,7 +125,8 @@
   }
 
   #shopify-section-{{ section.id }} .ks-cu__intro {
-    margin: 0 0 36px;
+    margin: 0 0 28px;
+    max-width: 520px;
     font-family: var(--ks-cu-sans);
     font-size: 14px;
     font-weight: 400;
@@ -138,35 +139,54 @@
     text-underline-offset: 2px;
   }
 
-  #shopify-section-{{ section.id }} .ks-cu__method {
+  #shopify-section-{{ section.id }} .ks-cu__split {
     display: grid;
-    grid-template-columns: 48px minmax(0, 1fr);
-    gap: 16px 20px;
+    grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+    gap: 40px 48px;
     align-items: start;
-    margin: 0 0 36px;
-    padding: 0 0 36px;
-    border-bottom: 1px solid #e5e5e5;
   }
 
-  #shopify-section-{{ section.id }} .ks-cu__method:last-of-type {
+  #shopify-section-{{ section.id }} .ks-cu__methods {
+    min-width: 0;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__form-col {
+    min-width: 0;
+    max-width: 420px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__method {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 8px 16px;
+    align-items: start;
+    margin: 0;
+    padding: 20px 0;
+    border-bottom: 1px solid #e8e8e8;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__method:first-child {
+    padding-top: 0;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__method:last-child {
     border-bottom: 0;
-    margin-bottom: 24px;
     padding-bottom: 0;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__icon {
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
     object-fit: contain;
     display: block;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__method-title {
-    margin: 0 0 8px;
+    margin: 0 0 6px;
     font-family: var(--ks-cu-serif);
-    font-size: 28.8px;
+    font-size: 28px;
     font-weight: 400;
-    line-height: 1.2;
+    line-height: 1.15;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__method-body {
@@ -174,11 +194,11 @@
     font-family: var(--ks-cu-sans);
     font-size: 14px;
     font-weight: 400;
-    line-height: 1.5;
+    line-height: 1.45;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__method-body + .ks-cu__method-body {
-    margin-top: 8px;
+    margin-top: 6px;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__method-body a {
@@ -188,7 +208,7 @@
   }
 
   #shopify-section-{{ section.id }} .ks-cu__email-title {
-    margin: 8px 0 12px;
+    margin: 0 0 10px;
     font-family: var(--ks-cu-serif);
     font-size: 24px;
     font-weight: 400;
@@ -196,7 +216,7 @@
   }
 
   #shopify-section-{{ section.id }} .ks-cu__email-sub {
-    margin: 0 0 16px;
+    margin: 0 0 14px;
     font-family: var(--ks-cu-sans);
     font-size: 14px;
     font-weight: 400;
@@ -413,6 +433,17 @@
     font-size: 14px;
   }
 
+  @media screen and (max-width: 989px) {
+    #shopify-section-{{ section.id }} .ks-cu__split {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    #shopify-section-{{ section.id }} .ks-cu__form-col {
+      max-width: none;
+    }
+  }
+
   @media screen and (max-width: 767.98px) {
     #shopify-section-{{ section.id }} .ks-cu {
       grid-template-columns: 1fr;
@@ -427,7 +458,6 @@
     #shopify-section-{{ section.id }} .ks-cu__main {
       order: 1;
       padding: 28px 20px 40px;
-      max-width: none;
     }
 
     #shopify-section-{{ section.id }} .ks-cu__title {
@@ -485,126 +515,132 @@
       <div class="ks-cu__intro">{{ section.settings.intro }}</div>
     {%- endif -%}
 
-    {%- if section.settings.show_chat -%}
-      <div class="ks-cu__method">
-        <img class="ks-cu__icon" src="{{ 'ks-icon-chat.png' | asset_url }}" alt="" width="48" height="48" loading="lazy">
-        <div>
-          <h2 class="ks-cu__method-title">{{ section.settings.chat_title | default: 'Chat' | escape }}</h2>
-          <div class="ks-cu__method-body">{{ section.settings.chat_body }}</div>
-        </div>
-      </div>
-    {%- endif -%}
-
-    {%- if section.settings.show_call -%}
-      <div class="ks-cu__method">
-        <img class="ks-cu__icon" src="{{ 'ks-icon-call.png' | asset_url }}" alt="" width="48" height="48" loading="lazy">
-        <div>
-          <h2 class="ks-cu__method-title">{{ section.settings.call_title | default: 'Call Us' | escape }}</h2>
-          {%- if section.settings.call_hours != blank -%}
-            <p class="ks-cu__method-body">{{ section.settings.call_hours | escape }}</p>
-          {%- endif -%}
-          {%- if section.settings.call_body != blank -%}
-            <div class="ks-cu__method-body">{{ section.settings.call_body }}</div>
-          {%- endif -%}
-          {%- if section.settings.phone != blank -%}
-            <p class="ks-cu__method-body">
-              <a href="tel:{{ section.settings.phone | replace: ' ', '' | replace: '-', '' }}">{{ section.settings.phone | escape }}</a>
-            </p>
-          {%- endif -%}
-        </div>
-      </div>
-    {%- endif -%}
-
-    {%- if section.settings.show_feedback -%}
-      <div class="ks-cu__method">
-        <img class="ks-cu__icon" src="{{ 'ks-icon-feedback.png' | asset_url }}" alt="" width="48" height="48" loading="lazy">
-        <div>
-          <h2 class="ks-cu__method-title">{{ section.settings.feedback_title | default: 'Share Your Feedback' | escape }}</h2>
-          <div class="ks-cu__method-body">{{ section.settings.feedback_body }}</div>
-        </div>
-      </div>
-    {%- endif -%}
-
-    {%- if section.settings.show_email_form -%}
-      <h2 class="ks-cu__email-title">{{ section.settings.email_title | default: 'Email Us' | escape }}</h2>
-      <p class="ks-cu__email-sub">{{ section.settings.email_sub | default: 'What can we help you with?' | escape }}</p>
-
-      {%- form 'contact', id: 'ks-cu-contact-form' -%}
-        <div class="ks-cu__banner" data-ks-cu-banner role="alert">
-          <span class="ks-cu__banner-icon" aria-hidden="true">!</span>
-          <span>Please correct the fields below</span>
-        </div>
-
-        {%- if form.posted_successfully? -%}
-          <p class="ks-cu__success" role="status">{{ section.settings.success_message | default: 'Thanks — we received your message.' | escape }}</p>
-        {%- endif -%}
-
-        {%- if form.errors -%}
-          <div class="ks-cu__banner is-visible" role="alert">
-            <span class="ks-cu__banner-icon" aria-hidden="true">!</span>
-            <span>{{ form.errors | default_errors }}</span>
+    <div class="ks-cu__split">
+      <div class="ks-cu__methods">
+        {%- if section.settings.show_chat -%}
+          <div class="ks-cu__method">
+            <img class="ks-cu__icon" src="{{ 'ks-icon-chat.png' | asset_url }}" alt="" width="40" height="40" loading="lazy">
+            <div>
+              <h2 class="ks-cu__method-title">{{ section.settings.chat_title | default: 'Chat' | escape }}</h2>
+              <div class="ks-cu__method-body">{{ section.settings.chat_body }}</div>
+            </div>
           </div>
         {%- endif -%}
 
-        <div class="ks-cu__field" data-ks-cu-field data-ks-required="Please select a topic">
-          <select name="contact[topic]" id="KsCuTopic-{{ section.id }}" data-ks-cu-topic>
-            <option value="">Choose Your Topic</option>
-            {%- assign topics = section.settings.topics | newline_to_br | split: '<br />' -%}
-            {%- for topic in topics -%}
-              {%- assign t = topic | strip -%}
-              {%- if t != blank -%}
-                <option value="{{ t | escape }}">{{ t | escape }}</option>
+        {%- if section.settings.show_call -%}
+          <div class="ks-cu__method">
+            <img class="ks-cu__icon" src="{{ 'ks-icon-call.png' | asset_url }}" alt="" width="40" height="40" loading="lazy">
+            <div>
+              <h2 class="ks-cu__method-title">{{ section.settings.call_title | default: 'Call Us' | escape }}</h2>
+              {%- if section.settings.call_hours != blank -%}
+                <p class="ks-cu__method-body">{{ section.settings.call_hours | escape }}</p>
               {%- endif -%}
-            {%- endfor -%}
-          </select>
-          <p class="ks-cu__hint" data-ks-cu-hint></p>
-        </div>
-
-        <div class="ks-cu__field ks-cu__field--area" data-ks-cu-field data-ks-required="Please add your comments">
-          <textarea
-            name="contact[body]"
-            id="KsCuComments-{{ section.id }}"
-            rows="5"
-            placeholder="Comments"
-          ></textarea>
-          <label class="ks-cu__label" for="KsCuComments-{{ section.id }}">Comments</label>
-          <p class="ks-cu__hint" data-ks-cu-hint></p>
-        </div>
-
-        <p class="ks-cu__email-sub">{{ section.settings.contact_prompt | default: 'How can we contact you?' | escape }}</p>
-
-        <div class="ks-cu__field" data-ks-cu-field data-ks-required="Please enter your full name">
-          <input type="text" name="contact[name]" id="KsCuName-{{ section.id }}" autocomplete="name" placeholder="Full Name">
-          <label class="ks-cu__label" for="KsCuName-{{ section.id }}">Full Name</label>
-          <p class="ks-cu__hint" data-ks-cu-hint></p>
-        </div>
-
-        <div class="ks-cu__field" data-ks-cu-field data-ks-required="Please enter a valid email address" data-ks-email>
-          <input type="email" name="contact[email]" id="KsCuEmail-{{ section.id }}" autocomplete="email" placeholder="Email Address">
-          <label class="ks-cu__label" for="KsCuEmail-{{ section.id }}">Email Address</label>
-          <p class="ks-cu__hint" data-ks-cu-hint></p>
-        </div>
-
-        <div class="ks-cu__field" data-ks-cu-field data-ks-required="Please confirm your email address" data-ks-confirm-email>
-          <input type="email" name="contact[email_confirm]" id="KsCuEmail2-{{ section.id }}" autocomplete="email" placeholder="Confirm Email Address">
-          <label class="ks-cu__label" for="KsCuEmail2-{{ section.id }}">Confirm Email Address</label>
-          <p class="ks-cu__hint" data-ks-cu-hint></p>
-        </div>
-
-        <div class="ks-cu__field" data-ks-cu-field>
-          <input type="tel" name="contact[phone]" id="KsCuPhone-{{ section.id }}" autocomplete="tel" placeholder="Phone Number">
-          <label class="ks-cu__label" for="KsCuPhone-{{ section.id }}">Phone Number</label>
-        </div>
-
-        <button type="submit" class="ks-cu__submit" data-ks-cu-submit>
-          {{ section.settings.submit_label | default: 'Submit' | escape }}
-        </button>
-
-        {%- if section.settings.legal != blank -%}
-          <div class="ks-cu__legal">{{ section.settings.legal }}</div>
+              {%- if section.settings.call_body != blank -%}
+                <div class="ks-cu__method-body">{{ section.settings.call_body }}</div>
+              {%- endif -%}
+              {%- if section.settings.phone != blank -%}
+                <p class="ks-cu__method-body">
+                  <a href="tel:{{ section.settings.phone | replace: ' ', '' | replace: '-', '' }}">{{ section.settings.phone | escape }}</a>
+                </p>
+              {%- endif -%}
+            </div>
+          </div>
         {%- endif -%}
-      {%- endform -%}
-    {%- endif -%}
+
+        {%- if section.settings.show_feedback -%}
+          <div class="ks-cu__method">
+            <img class="ks-cu__icon" src="{{ 'ks-icon-feedback.png' | asset_url }}" alt="" width="40" height="40" loading="lazy">
+            <div>
+              <h2 class="ks-cu__method-title">{{ section.settings.feedback_title | default: 'Share Your Feedback' | escape }}</h2>
+              <div class="ks-cu__method-body">{{ section.settings.feedback_body }}</div>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_email_form -%}
+        <div class="ks-cu__form-col">
+          <h2 class="ks-cu__email-title">{{ section.settings.email_title | default: 'Email Us' | escape }}</h2>
+          <p class="ks-cu__email-sub">{{ section.settings.email_sub | default: 'What can we help you with?' | escape }}</p>
+
+          {%- form 'contact', id: 'ks-cu-contact-form' -%}
+            <div class="ks-cu__banner" data-ks-cu-banner role="alert">
+              <span class="ks-cu__banner-icon" aria-hidden="true">!</span>
+              <span>Please correct the fields below</span>
+            </div>
+
+            {%- if form.posted_successfully? -%}
+              <p class="ks-cu__success" role="status">{{ section.settings.success_message | default: 'Thanks — we received your message.' | escape }}</p>
+            {%- endif -%}
+
+            {%- if form.errors -%}
+              <div class="ks-cu__banner is-visible" role="alert">
+                <span class="ks-cu__banner-icon" aria-hidden="true">!</span>
+                <span>{{ form.errors | default_errors }}</span>
+              </div>
+            {%- endif -%}
+
+            <div class="ks-cu__field" data-ks-cu-field data-ks-required="Please select a topic">
+              <select name="contact[topic]" id="KsCuTopic-{{ section.id }}" data-ks-cu-topic>
+                <option value="">Choose Your Topic</option>
+                {%- assign topics = section.settings.topics | newline_to_br | split: '<br />' -%}
+                {%- for topic in topics -%}
+                  {%- assign t = topic | strip -%}
+                  {%- if t != blank -%}
+                    <option value="{{ t | escape }}">{{ t | escape }}</option>
+                  {%- endif -%}
+                {%- endfor -%}
+              </select>
+              <p class="ks-cu__hint" data-ks-cu-hint></p>
+            </div>
+
+            <div class="ks-cu__field ks-cu__field--area" data-ks-cu-field data-ks-required="Please add your comments">
+              <textarea
+                name="contact[body]"
+                id="KsCuComments-{{ section.id }}"
+                rows="5"
+                placeholder="Comments"
+              ></textarea>
+              <label class="ks-cu__label" for="KsCuComments-{{ section.id }}">Comments</label>
+              <p class="ks-cu__hint" data-ks-cu-hint></p>
+            </div>
+
+            <p class="ks-cu__email-sub">{{ section.settings.contact_prompt | default: 'How can we contact you?' | escape }}</p>
+
+            <div class="ks-cu__field" data-ks-cu-field data-ks-required="Please enter your full name">
+              <input type="text" name="contact[name]" id="KsCuName-{{ section.id }}" autocomplete="name" placeholder="Full Name">
+              <label class="ks-cu__label" for="KsCuName-{{ section.id }}">Full Name</label>
+              <p class="ks-cu__hint" data-ks-cu-hint></p>
+            </div>
+
+            <div class="ks-cu__field" data-ks-cu-field data-ks-required="Please enter a valid email address" data-ks-email>
+              <input type="email" name="contact[email]" id="KsCuEmail-{{ section.id }}" autocomplete="email" placeholder="Email Address">
+              <label class="ks-cu__label" for="KsCuEmail-{{ section.id }}">Email Address</label>
+              <p class="ks-cu__hint" data-ks-cu-hint></p>
+            </div>
+
+            <div class="ks-cu__field" data-ks-cu-field data-ks-required="Please confirm your email address" data-ks-confirm-email>
+              <input type="email" name="contact[email_confirm]" id="KsCuEmail2-{{ section.id }}" autocomplete="email" placeholder="Confirm Email Address">
+              <label class="ks-cu__label" for="KsCuEmail2-{{ section.id }}">Confirm Email Address</label>
+              <p class="ks-cu__hint" data-ks-cu-hint></p>
+            </div>
+
+            <div class="ks-cu__field" data-ks-cu-field>
+              <input type="tel" name="contact[phone]" id="KsCuPhone-{{ section.id }}" autocomplete="tel" placeholder="Phone Number">
+              <label class="ks-cu__label" for="KsCuPhone-{{ section.id }}">Phone Number</label>
+            </div>
+
+            <button type="submit" class="ks-cu__submit" data-ks-cu-submit>
+              {{ section.settings.submit_label | default: 'Submit' | escape }}
+            </button>
+
+            {%- if section.settings.legal != blank -%}
+              <div class="ks-cu__legal">{{ section.settings.legal }}</div>
+            {%- endif -%}
+          {%- endform -%}
+        </div>
+      {%- endif -%}
+    </div>
   </div>
 </div>
 

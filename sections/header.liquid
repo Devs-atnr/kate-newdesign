@@ -950,8 +950,9 @@ transform: scale(1.03);
     #shopify-section-{{ section.id }}.shopify-section-header-hidden {
       position: sticky !important;
       top: 0 !important;
-      z-index: {{ section.settings.header_z | default: 40 }};
+      z-index: 40 !important;
       transform: none !important;
+      background: #f7f7f7 !important;
     }
     .section-header.menu-open,
     #shopify-section-{{ section.id }}.menu-open,
@@ -969,13 +970,16 @@ transform: scale(1.03);
     #shopify-section-{{ section.id }} .header__heading-logo--dark { visibility: visible !important; display: block !important; }
     #shopify-section-{{ section.id }} .header {
       position: relative;
+      z-index: 2;
       display: flex !important;
       flex-direction: row !important;
       flex-wrap: nowrap !important;
       align-items: center;
-      min-height: 56px;
-      padding: 10px 16px;
-      column-gap: 12px;
+      min-height: 72px;
+      padding: 8px 16px;
+      column-gap: 14px;
+      background: #f7f7f7 !important;
+      overflow: visible;
     }
     #shopify-section-{{ section.id }} .header__icons {
       display: contents;
@@ -1003,15 +1007,15 @@ transform: scale(1.03);
     #shopify-section-{{ section.id }} .header__icon--menu,
     #shopify-section-{{ section.id }} .header__icon--account,
     #shopify-section-{{ section.id }} .header__icon--cart {
-      width: 24px !important;
-      height: 24px !important;
-      min-width: 24px !important;
-      min-height: 24px !important;
-      max-width: 24px !important;
-      max-height: 24px !important;
+      width: 22px !important;
+      height: 22px !important;
+      min-width: 22px !important;
+      min-height: 22px !important;
+      max-width: 22px !important;
+      max-height: 22px !important;
       padding: 0 !important;
       margin: 0 !important;
-      color: #111;
+      color: #000;
       display: inline-flex !important;
       align-items: center;
       justify-content: center;
@@ -1029,8 +1033,8 @@ transform: scale(1.03);
       overflow: visible;
     }
     #shopify-section-{{ section.id }} .header__icon--menu {
-      width: 24px !important;
-      height: 24px !important;
+      width: 22px !important;
+      height: 22px !important;
     }
     #shopify-section-{{ section.id }} .ks-mobile-search:focus,
     #shopify-section-{{ section.id }} .ks-mobile-search:focus-visible,
@@ -1048,20 +1052,25 @@ transform: scale(1.03);
     #shopify-section-{{ section.id }} .header__icon--menu svg,
     #shopify-section-{{ section.id }} .header__icon--account svg,
     #shopify-section-{{ section.id }} .header__icon--cart svg {
-      width: 24px !important;
-      height: 24px !important;
-      min-width: 24px !important;
-      min-height: 24px !important;
-      max-width: 24px !important;
-      max-height: 24px !important;
-      flex: 0 0 24px;
+      width: 22px !important;
+      height: 22px !important;
+      min-width: 22px !important;
+      min-height: 22px !important;
+      max-width: 22px !important;
+      max-height: 22px !important;
+      flex: 0 0 22px;
       display: block;
+      color: #000;
     }
     #shopify-section-{{ section.id }} .header__icon svg path,
-    #shopify-section-{{ section.id }} .ks-mobile-search svg path {
-      fill: currentColor !important;
-      fill-rule: evenodd;
+    #shopify-section-{{ section.id }} .ks-mobile-search svg path,
+    #shopify-section-{{ section.id }} .header__icon--menu svg path,
+    #shopify-section-{{ section.id }} .header__icon--account svg path,
+    #shopify-section-{{ section.id }} .header__icon--cart svg path {
+      fill: #000 !important;
       stroke: none !important;
+      stroke-width: 0 !important;
+      font-weight: 400;
     }
     #shopify-section-{{ section.id }} header-drawer { order: 1; }
     #shopify-section-{{ section.id }} .header__icon--account {
@@ -1252,9 +1261,16 @@ transform: scale(1.03);
       transform: translateY(-50%) !important;
       opacity: 1 !important;
     }
-    #shopify-section-{{ section.id }} .header__heading-logo {
-      width: var(--logo-w-m);
-      max-width: var(--logo-w-m);
+    #shopify-section-{{ section.id }} .header__heading-logo,
+    #shopify-section-{{ section.id }} .header__heading-logo--wordmark {
+      width: 108px !important;
+      max-width: 108px !important;
+      height: auto !important;
+      max-height: none !important;
+      display: block;
+    }
+    #shopify-section-{{ section.id }} .header__heading-logo--light {
+      display: none !important;
     }
     #shopify-section-{{ section.id }} .menu-drawer__menu-item,
     #shopify-section-{{ section.id }} .menu-drawer__account,

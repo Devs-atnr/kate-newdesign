@@ -339,6 +339,10 @@
   font-weight: 400;
 }
 
+.ks-vs__sale--on {
+  color: var(--ks-vs-sale, #007a55);
+}
+
 .ks-vs__compare {
   color: #9a9a9a;
   text-decoration: line-through;
@@ -605,7 +609,7 @@ html[dir="rtl"] .ks-vs__heading {
 
 {% schema %}
 {
-  "name": "Visually Similar",
+  "name": "KS Similar",
   "tag": "section",
   "class": "ks-visually-similar-section",
   "settings": [
@@ -680,7 +684,12 @@ html[dir="rtl"] .ks-vs__heading {
     { "type": "range", "id": "button_font_size_mobile", "min": 8, "max": 14, "step": 1, "unit": "px", "label": "Mobile button font", "default": 10 }
   ],
   "presets": [
-    { "name": "Visually Similar" }
+    {
+      "name": "ks similar",
+      "settings": {
+        "heading": "Visually Similar"
+      }
+    }
   ]
 }
 {% endschema %}

@@ -1,1 +1,30 @@
-{"sections":{"main":{"type":"main-page","disabled":true,"settings":{"padding_top":28,"padding_bottom":28}},"order_tracking_c6qJ3B":{"type":"order-tracking","name":"Order Tracking – Optimized","settings":{"heading":"Track Your Order","subheading":"Enter your phone number, email or tracking number to track your order.","hero_image_desktop":"shopify:\/\/shop_images\/25RET_11.1_CyberMonday_GR5_2.png","hero_image_mobile":"shopify:\/\/shop_images\/Rectangle_1134257909.png","api_url":"https:\/\/api2.moallimunited.com\/get_tracking_by_mobile","store_id":"COACH","call_phone":"+966501995607","storefront_token":"","search_placeholder":"Phone \/ Email \/ Tracking #","button_label":"Track"}}},"order":["main","order_tracking_c6qJ3B"]}
+{
+  "sections": {
+    "customer_care": {
+      "type": "ks-customer-care",
+      "blocks": {
+        "email": {
+          "type": "email_preferences",
+          "settings": {
+            "title": "Email Preferences",
+            "unsubscribe_label": "Unsubscribe",
+            "or_label": "Or",
+            "signup_label": "Sign Up",
+            "note": "<p>By providing your number, you agree to receive recurring automated promotional and personalized marketing text messages (e.g. cart reminders) from Kate Spade New York at the cell number used when signing up. Consent is not a condition of any purchase. Reply HELP for help and STOP to cancel. Message frequency varies. Message &amp; data rates may apply. View Terms &amp; Privacy. Manage preferences <a href=\"/account\">in your account</a>.</p>"
+          }
+        }
+      },
+      "block_order": ["email"],
+      "settings": {
+        "heading": "Customer Care",
+        "heading_size": 36,
+        "sidebar_bg": "#fdf8ed",
+        "sidebar_pad_top": 40,
+        "sidebar_pad_bottom": 48,
+        "content_pad_top": 48,
+        "content_pad_bottom": 64
+      }
+    }
+  },
+  "order": ["customer_care"]
+}

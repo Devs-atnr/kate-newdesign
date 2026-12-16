@@ -69,6 +69,14 @@
 
   #shopify-section-{{ section.id }} .ks-cc__group {
     margin: 0 0 22px;
+    padding: 6px 8px;
+    margin-left: -8px;
+    margin-right: -8px;
+    border-radius: 2px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__group.is-active {
+    background: rgba(16, 24, 32, 0.06);
   }
 
   #shopify-section-{{ section.id }} .ks-cc__group:last-child {
@@ -150,6 +158,10 @@
     margin: 0 0 16px;
   }
 
+  #shopify-section-{{ section.id }} .ks-cc__field.is-invalid {
+    margin-bottom: 28px;
+  }
+
   #shopify-section-{{ section.id }} .ks-cc__field input {
     width: 100%;
     height: 48px;
@@ -200,6 +212,30 @@
     background: #fff;
     font-size: 12px;
     transform: translateY(-50%);
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__field.is-invalid input {
+    border-color: #d50032;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__field.is-invalid .ks-cc__label {
+    color: #d50032;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__hint {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: calc(100% + 6px);
+    margin: 0;
+    color: #d50032;
+    font-family: var(--ks-cc-sans);
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__field.is-invalid .ks-cc__hint {
+    display: block;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__btn {
@@ -303,7 +339,18 @@
     <nav class="ks-cc__nav" aria-label="{{ heading | escape }}">
       {%- if menu != blank and menu.links.size > 0 -%}
         {%- for link in menu.links -%}
-          <div class="ks-cc__group">
+          {%- liquid
+            assign group_active = false
+            if link.active or link.child_active
+              assign group_active = true
+            endif
+            for child in link.links
+              if child.active or child.child_active
+                assign group_active = true
+              endif
+            endfor
+          -%}
+          <div class="ks-cc__group{% if group_active %} is-active{% endif %}">
             {%- if link.links != blank -%}
               <p class="ks-cc__l1">
                 {%- if link.url == blank or link.url == '#' or link.url == '/#' -%}
@@ -356,7 +403,7 @@
 
             {%- form 'customer', id: 'ks-cc-email-form' -%}
               <input type="hidden" name="contact[tags]" value="newsletter, email-preferences">
-              <div class="ks-cc__field">
+              <div class="ks-cc__field" data-ks-cc-field>
                 <input
                   type="email"
                   name="contact[email]"
@@ -364,18 +411,20 @@
                   autocomplete="email"
                   placeholder="Email Address"
                   required
+                  data-ks-required="Please enter a valid email address."
                   value="{% if customer %}{{ customer.email }}{% endif %}"
                 >
                 <label class="ks-cc__label" for="KsCcEmail-{{ block.id }}">Email Address</label>
+                <p class="ks-cc__hint" data-ks-cc-hint></p>
               </div>
 
-              <button type="submit" class="ks-cc__btn" name="commit" value="unsubscribe">
+              <button type="submit" class="ks-cc__btn" name="commit" value="unsubscribe" data-ks-cc-submit>
                 {{ block.settings.unsubscribe_label | default: 'Unsubscribe' | escape }}
               </button>
 
               <p class="ks-cc__or">{{ block.settings.or_label | default: 'Or' | escape }}</p>
 
-              <button type="submit" class="ks-cc__btn" name="commit" value="signup">
+              <button type="submit" class="ks-cc__btn" name="commit" value="signup" data-ks-cc-submit>
                 {{ block.settings.signup_label | default: 'Sign Up' | escape }}
               </button>
             {%- endform -%}
@@ -415,15 +464,61 @@
   (function () {
     var root = document.getElementById('shopify-section-{{ section.id }}');
     if (!root) return;
-    root.querySelectorAll('.ks-cc__field').forEach(function (field) {
+
+    function syncFilled(field) {
       var input = field.querySelector('input');
       if (!input) return;
-      function sync() {
-        field.classList.toggle('is-filled', Boolean(input.value && String(input.value).length));
+      field.classList.toggle('is-filled', Boolean(input.value && String(input.value).length));
+    }
+
+    function setInvalid(field, message) {
+      var hint = field.querySelector('[data-ks-cc-hint]');
+      field.classList.add('is-invalid');
+      if (hint) hint.textContent = message || '';
+    }
+
+    function clearInvalid(field) {
+      var hint = field.querySelector('[data-ks-cc-hint]');
+      field.classList.remove('is-invalid');
+      if (hint) hint.textContent = '';
+    }
+
+    function validateEmail(field) {
+      var input = field.querySelector('input');
+      if (!input) return true;
+      var value = (input.value || '').trim();
+      var msg = input.getAttribute('data-ks-required') || 'Please enter a valid email address.';
+      if (!value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        setInvalid(field, msg);
+        return false;
       }
-      sync();
-      input.addEventListener('input', sync);
-      input.addEventListener('blur', sync);
+      clearInvalid(field);
+      return true;
+    }
+
+    root.querySelectorAll('[data-ks-cc-field]').forEach(function (field) {
+      var input = field.querySelector('input');
+      if (!input) return;
+      syncFilled(field);
+      input.addEventListener('input', function () {
+        syncFilled(field);
+        if (field.classList.contains('is-invalid')) validateEmail(field);
+      });
+      input.addEventListener('blur', function () {
+        syncFilled(field);
+        if (input.value) validateEmail(field);
+      });
+    });
+
+    root.querySelectorAll('form').forEach(function (form) {
+      form.addEventListener('submit', function (event) {
+        var field = form.querySelector('[data-ks-cc-field]');
+        if (field && !validateEmail(field)) {
+          event.preventDefault();
+          var input = field.querySelector('input');
+          if (input) input.focus();
+        }
+      });
     });
   })();
 </script>

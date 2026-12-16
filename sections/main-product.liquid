@@ -705,6 +705,13 @@ h2#monogramPreviewText {
                       </h2>
                     </a>
                   </div>
+                {%- if product.metafields.reviews.rating.value != blank -%}
+                  <div class="ks-mobile-rating hide-on-desktop">
+                    <span class="ks-mobile-rating__star" aria-hidden="true">★</span>
+                    <span>{{ product.metafields.reviews.rating.value.rating | round: 1 }}</span>
+                    <span>({{ product.metafields.reviews.rating_count | default: 0 }})</span>
+                  </div>
+                {%- endif -%}
                 <div id="price-mobile-{{ section.id }}" role="status" {{ block.shopify_attributes }} class="hide-on-desktop">
                     {%- render 'price',
                       product: product,

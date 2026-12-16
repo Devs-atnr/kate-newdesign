@@ -1390,6 +1390,20 @@ transform: scale(1.03);
       background: rgba(0, 0, 0, 0.45);
       z-index: 90;
     }
+    #shopify-section-{{ section.id }} details#Details-menu-drawer-container:not(.menu-opening)::after,
+    #shopify-section-{{ section.id }} details#Details-menu-drawer-container:not([open])::after {
+      content: none !important;
+      display: none !important;
+    }
+    #shopify-section-{{ section.id }} menu-drawer > details > summary::before,
+    #shopify-section-{{ section.id }} menu-drawer > details[open] > summary::before,
+    #shopify-section-{{ section.id }} menu-drawer > details[open]:not(.menu-opening) > summary::before {
+      content: none !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      background: transparent !important;
+    }
     #shopify-section-{{ section.id }} .ks-drawer-x {
       display: flex;
       position: absolute;
@@ -3182,8 +3196,19 @@ document.addEventListener("DOMContentLoaded", function () {
     if (event.target.closest('[data-close-drawer]')) {
       var details = document.getElementById('Details-menu-drawer-container');
       if (!details) return;
+      event.preventDefault();
       details.classList.remove('menu-opening');
       details.removeAttribute('open');
+      details.querySelectorAll('details[open]').forEach(function (child) {
+        child.classList.remove('menu-opening');
+        child.removeAttribute('open');
+      });
+      var summary = details.querySelector('summary');
+      if (summary) summary.setAttribute('aria-expanded', 'false');
+      document.querySelectorAll('.section-header, .shopify-section-group-header-group').forEach(function (node) {
+        node.classList.remove('menu-open');
+      });
+      document.body.classList.remove('overflow-hidden-tablet', 'overflow-hidden-mobile', 'overflow-hidden-desktop');
     }
   });
 })();

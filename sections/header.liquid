@@ -834,7 +834,7 @@ transform: scale(1.03);
     --nav-gap: {{ section.settings.nav_gap }}px;
     --logo-w: {{ section.settings.logo_width_desktop }}px;
     --logo-w-m: {{ section.settings.logo_width_mobile }}px;
-    --icon-size: {{ section.settings.icon_size }}px;
+    --icon-size: 24px;
     --icon-gap: {{ section.settings.icon_gap | default: 18 }}px;
     --mega-image-w: {{ section.settings.mega_image_width | default: 540 }}px;
     --mega-image-h: {{ section.settings.mega_image_height | default: 340 }}px;
@@ -854,9 +854,14 @@ transform: scale(1.03);
       height: auto;
     }
     #shopify-section-{{ section.id }} .header__icon .icon,
+    #shopify-section-{{ section.id }} .header__icon .svg-wrapper,
     #shopify-section-{{ section.id }} .header__icon svg {
-      width: var(--icon-size);
-      height: var(--icon-size);
+      width: 24px !important;
+      height: 24px !important;
+      min-width: 24px !important;
+      min-height: 24px !important;
+      max-width: 24px !important;
+      max-height: 24px !important;
     }
     #shopify-section-{{ section.id }} .store_Locat_Txt,
     #shopify-section-{{ section.id }} .store_Locat_Txt a {
@@ -1013,13 +1018,20 @@ transform: scale(1.03);
       border: 0 !important;
     }
     #shopify-section-{{ section.id }} .header__icon .svg-wrapper,
+    #shopify-section-{{ section.id }} .header__icon .icon,
     #shopify-section-{{ section.id }} .header__icon svg,
+    #shopify-section-{{ section.id }} .ks-mobile-search .svg-wrapper,
     #shopify-section-{{ section.id }} .ks-mobile-search svg,
-    #shopify-section-{{ section.id }} .header__icon--menu svg {
+    #shopify-section-{{ section.id }} .header__icon--menu svg,
+    #shopify-section-{{ section.id }} .header__icon--account svg,
+    #shopify-section-{{ section.id }} .header__icon--cart svg {
       width: 24px !important;
       height: 24px !important;
-      max-width: 24px;
-      max-height: 24px;
+      min-width: 24px !important;
+      min-height: 24px !important;
+      max-width: 24px !important;
+      max-height: 24px !important;
+      flex: 0 0 24px;
     }
     #shopify-section-{{ section.id }} .header__icon svg path,
     #shopify-section-{{ section.id }} .ks-mobile-search svg path {

@@ -456,7 +456,12 @@
       margin-bottom: 18px;
     }
     .ks-auth__pane[hidden] { display: none !important; }
-    .ks-auth__pane { padding-bottom: 2.5rem; }
+    .ks-auth__pane { padding-top: 10px; padding-bottom: 2.5rem; }
+    .ks-auth__register.ks-auth__pane { padding-top: 10px; }
+    .ks-auth__register .ks-auth__field:first-child,
+    .ks-auth__register form > .ks-auth__field:first-of-type {
+      margin-top: 0;
+    }
   }
   @media screen and (min-width: 769px) {
     .ks-auth__tabs { display: none !important; }

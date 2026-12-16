@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -9,14 +18,17 @@
             "title": "Email Preferences",
             "unsubscribe_label": "Unsubscribe",
             "or_label": "Or",
-            "signup_label": "Sign Up"
+            "signup_label": "Sign Up",
+            "note": "<p>To unsubscribe from Kate Spade New York SMS marketing messages, reply STOP at any time to cancel. You can also manage your communication preferences <a href=\"/account\">in your account</a>.</p>"
           }
         }
       },
-      "block_order": ["email"],
+      "block_order": [
+        "email"
+      ],
       "settings": {
         "heading": "Customer Care",
-        "heading_size": 36,
+        "menu": "customer-care-1",
         "sidebar_bg": "#fdf8ed",
         "sidebar_pad_top": 40,
         "sidebar_pad_bottom": 48,
@@ -25,5 +37,7 @@
       }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }

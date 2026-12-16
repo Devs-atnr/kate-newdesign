@@ -68,7 +68,7 @@
   }
   .ks-auth__title {
     margin: 0 0 8px;
-    font-family: var(--ks-serif) !important;
+    font-family: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif !important;
     font-size: 36px !important;
     font-weight: 400;
     line-height: 1;
@@ -88,27 +88,27 @@
   .ks-auth__field input {
     width: 100%;
     max-height: 48px;
-    height: 44px;
+    height: 48px;
     margin: 0;
-    padding: 14px 16px;
+    padding: 0 16px;
     border: 1px solid var(--ks-border);
     border-radius: 2px;
     background: #fff;
     box-shadow: none;
     color: var(--ks-ink);
     caret-color: var(--ks-ink);
-    font-family: var(--ks-sans) !important;
-    font-size: 0.875rem !important;
-    line-height: 1.35 !important;
+    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
+    font-size: 16px !important;
+    line-height: 48px !important;
     letter-spacing: 0;
     transition: border-color 0.25s ease-in-out;
   }
   .ks-auth__field input::placeholder {
     color: transparent;
     opacity: 0;
-    font-family: var(--ks-sans);
-    font-size: 1rem;
-    line-height: 1.35;
+    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 48px;
   }
   .ks-auth__field input:focus {
     outline: none;
@@ -117,17 +117,20 @@
   }
   .ks-auth__label {
     position: absolute;
-    top: 10px;
+    top: 0;
+    bottom: 0;
     left: 16px;
     z-index: 1;
+    display: flex;
+    align-items: center;
     margin: 0;
     padding: 0;
     width: auto;
     white-space: nowrap;
     background: transparent;
     color: var(--ks-field);
-    font-family: var(--ks-sans) !important;
-    font-size: 1rem !important;
+    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
+    font-size: 16px !important;
     line-height: 1.35 !important;
     letter-spacing: 0;
     pointer-events: none;
@@ -137,13 +140,17 @@
   }
   .ks-auth__field:focus-within .ks-auth__label,
   .ks-auth__field.is-filled .ks-auth__label {
+    top: 0;
+    bottom: auto;
     left: 12px;
+    height: auto;
+    display: inline-block;
     padding: 0 0.25rem;
     background: #fff;
     color: var(--ks-field);
-    font-size: 0.75rem !important;
+    font-size: 12px !important;
     line-height: 1.35 !important;
-    transform: translateY(-18px);
+    transform: translateY(-50%);
   }
   .ks-auth__field--password input,
   .ks-auth__field--info input {
@@ -151,16 +158,16 @@
   }
   .ks-auth__show {
     position: absolute;
-    top: 14px;
+    top: 0;
     right: 16px;
-    height: auto;
+    height: 48px;
     border: 0;
     padding: 0;
     background: transparent;
     color: #949494;
-    font-family: var(--ks-sans) !important;
-    font-size: 0.75rem !important;
-    line-height: 1.35;
+    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
+    font-size: 12px !important;
+    line-height: 48px;
     letter-spacing: 0;
     text-decoration: underline;
     text-underline-offset: 2px;
@@ -169,7 +176,7 @@
   }
   .ks-auth__info {
     position: absolute;
-    top: 13px;
+    top: 16px;
     right: 8px;
     width: 16px;
     height: 16px;
@@ -247,8 +254,8 @@
     gap: 8px;
     margin: 0 0 6px;
     color: #000;
-    font-family: var(--ks-sans) !important;
-    font-size: 0.75rem !important;
+    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
+    font-size: 12px !important;
     line-height: 1.35;
     letter-spacing: 0;
   }
@@ -384,7 +391,9 @@
       padding-right: 0;
       border-right: 0;
     }
-    .ks-auth__title { font-size: 24px !important; line-height: 1; }
+    .ks-auth__title { font-size: 36px !important; line-height: 1; }
+    .ks-auth__label { font-size: 16px !important; }
+    .ks-auth__rules li { font-size: 12px !important; }
     .ks-auth__pane[hidden] { display: none !important; }
     .ks-auth__pane { padding-bottom: 3rem; }
   }
@@ -407,7 +416,7 @@
       column-gap: 32px;
     }
     .ks-auth__signin { padding-right: 24px; }
-    .ks-auth__title { font-size: 28px !important; }
+    .ks-auth__title { font-size: 36px !important; }
   }
 {%- endstyle -%}
 

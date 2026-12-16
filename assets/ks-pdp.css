@@ -1701,7 +1701,7 @@ product-info.ks-pdp .breadcrumb {
     transform: none !important;
     border-radius: 0 !important;
     overflow: visible !important;
-    margin: 16px 0 0 !important;
+    margin: 18px 0 0 !important;
     padding: 0 !important;
     z-index: 40;
   }
@@ -1712,7 +1712,7 @@ product-info.ks-pdp .breadcrumb {
     flex-direction: column !important;
     align-items: stretch !important;
     justify-content: flex-start !important;
-    gap: 8px;
+    gap: 4px;
     min-height: 0 !important;
     min-width: 0;
     position: static !important;
@@ -1772,7 +1772,7 @@ product-info.ks-pdp .breadcrumb {
   .ks-pdp [id^="price-mobile-"] {
     display: block !important;
     width: 100% !important;
-    margin: 0 0 4px !important;
+    margin: 0 !important;
     text-align: left !important;
     align-self: stretch !important;
     grid-column: 1 / -1 !important;
@@ -1811,7 +1811,7 @@ product-info.ks-pdp .breadcrumb {
   }
 
   .ks-pdp fieldset.product-form__input {
-    margin: 12px 0 0 !important;
+    margin: 18px 0 0 !important;
     width: 100%;
     max-width: 100%;
     min-width: 0;
@@ -1833,7 +1833,7 @@ product-info.ks-pdp .breadcrumb {
     min-width: 0;
     box-sizing: border-box;
     padding: 2px 16px 2px 2px;
-    margin: 0 0 8px !important;
+    margin: 0 0 4px !important;
     scroll-padding-inline: 4px 16px;
   }
 
@@ -1897,7 +1897,7 @@ product-info.ks-pdp .breadcrumb {
   .ks-pdp .ks-color-name,
   .ks-pdp .ks-color-name.hide-on-desktop {
     display: block !important;
-    margin: 4px 0 0 !important;
+    margin: 6px 0 0 !important;
     padding: 0;
     color: #111 !important;
     font-family: Helvetica, Arial, sans-serif !important;
@@ -2063,8 +2063,12 @@ product-info.ks-pdp .breadcrumb {
   }
 
   .ks-pdp .ks-size-meta {
-    margin-top: 10px;
+    margin-top: 8px;
     margin-bottom: 0;
+  }
+
+  .ks-pdp .variant_pdp legend.form__label {
+    margin: 0 !important;
   }
 }
 

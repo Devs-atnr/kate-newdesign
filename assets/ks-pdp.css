@@ -379,6 +379,8 @@ product-info.ks-pdp .breadcrumb {
   product-info.ks-pdp {
     background: #f5f5f5 !important;
     padding: 0 !important;
+    padding-right: 0 !important;
+    overflow-x: hidden !important;
   }
 
   .ks-pdp .product.grid {
@@ -1578,15 +1580,32 @@ product-info.ks-pdp .breadcrumb {
 }
 
 @media screen and (max-width: 989px) {
+  .shopify-section:has(> product-info.ks-pdp),
+  product-info.ks-pdp {
+    padding: 0 !important;
+    padding-right: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
   .ks-pdp .product.grid {
     display: flex !important;
     flex-direction: column;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   .ks-pdp .product__media-wrapper,
+  .ks-pdp media-gallery,
+  .ks-pdp slider-component.slider-mobile-gutter,
   .ks-pdp .product__info-wrapper {
     width: 100% !important;
     max-width: 100% !important;
+    margin-right: 0 !important;
   }
 
   .ks-pdp .product__info-wrapper {

@@ -4,6 +4,11 @@
     assign current_product = closest.product
   endif
 
+  assign current_id = 0
+  if current_product != blank
+    assign current_id = current_product.id
+  endif
+
   assign max_products = section.settings.products_to_show | default: 12
   assign rec_intent = section.settings.intent | default: 'related'
   assign heading = section.settings.heading | default: 'Visually Similar'
@@ -48,17 +53,17 @@
 
 <div
   id="KsVs-{{ section.id }}"
-  class="ks-vs"
-  {% unless request.design_mode %}hidden{% endunless %}
+  class="ks-vs{% if request.design_mode %} ks-vs--editor{% endif %}"
+  data-ks-vs-editor="{% if request.design_mode %}true{% else %}false{% endif %}"
 >
   <product-recommendations
     class="ks-vs__recs"
     data-url="{{ routes.product_recommendations_url }}?limit={{ max_products }}&intent={{ rec_intent }}"
     data-section-id="{{ section.id }}"
-    data-product-id="{{ current_product.id }}"
+    data-product-id="{{ current_id }}"
   >
     {%- liquid
-      assign seen = ',' | append: current_product.id | append: ','
+      assign seen = ',' | append: current_id | append: ','
       assign shown = 0
     -%}
 
@@ -154,7 +159,7 @@
             {{ ks_vs_cards }}
             {%- if shown == 0 and request.design_mode -%}
               {%- for i in (1..4) -%}
-                <article class="ks-vs__card" aria-hidden="true">
+                <article class="ks-vs__card ks-vs__card--placeholder" aria-hidden="true">
                   <div class="ks-vs__media"><div class="ks-vs__placeholder"></div></div>
                   <span class="ks-vs__title">Similar product</span>
                   <div class="ks-vs__price"><span class="ks-vs__sale">$199</span></div>
@@ -193,7 +198,7 @@
   </script>
 </div>
 
-{% stylesheet %}
+<style>
 @font-face {
   font-family: KateSerifRegular;
   font-style: normal;
@@ -211,6 +216,12 @@
 
 .ks-vs[hidden] {
   display: none !important;
+}
+
+.ks-vs.ks-vs--editor,
+.shopify-design-mode .ks-vs,
+.shopify-design-mode .ks-vs[hidden] {
+  display: block !important;
 }
 
 .ks-vs__inner {
@@ -462,9 +473,9 @@ html[dir="rtl"] .ks-vs__heading {
     text-align: center;
   }
 }
-{% endstylesheet %}
+</style>
 
-{% javascript %}
+<script>
 (function () {
   function trackOf(el) {
     var root = el.closest('[data-ks-vs-root], .ks-vs');
@@ -576,7 +587,11 @@ html[dir="rtl"] .ks-vs__heading {
       if (wrap) wrap.hidden = false;
       syncNav(root);
     } else if (wrap && wrap.classList && wrap.classList.contains('ks-vs')) {
-      if (!wrap.querySelector('.ks-vs__card')) wrap.hidden = true;
+      if (wrap.getAttribute('data-ks-vs-editor') === 'true' || wrap.classList.contains('ks-vs--editor')) {
+        wrap.hidden = false;
+      } else if (!wrap.querySelector('.ks-vs__card:not(.ks-vs__card--placeholder)')) {
+        wrap.hidden = true;
+      }
     }
   }
 
@@ -586,14 +601,13 @@ html[dir="rtl"] .ks-vs__heading {
     observer.observe(el, { childList: true, subtree: true });
   });
 })();
-{% endjavascript %}
+</script>
 
 {% schema %}
 {
   "name": "Visually Similar",
   "tag": "section",
   "class": "ks-visually-similar-section",
-  "enabled_on": { "templates": ["product"] },
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Visually Similar" },
     { "type": "text", "id": "heading_ar", "label": "Heading (Arabic)" },

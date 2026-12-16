@@ -1977,6 +1977,18 @@ customizeBtn.addEventListener("click", function (e) {
                   </product-recommendations>
                 {%- when 'icon-with-text' -%}
                   {% render 'icon-with-text', block: block %}
+                {%- when 'ks_product_highlights' -%}
+                  <div class="ks-pdp-customize-block" {{ block.shopify_attributes }}>
+                    {%- if request.design_mode -%}
+                      <p class="ks-pdp-customize-block__label">Product highlights</p>
+                    {%- endif -%}
+                  </div>
+                {%- when 'ks_visually_similar' -%}
+                  <div class="ks-pdp-customize-block" {{ block.shopify_attributes }}>
+                    {%- if request.design_mode -%}
+                      <p class="ks-pdp-customize-block__label">Visually Similar</p>
+                    {%- endif -%}
+                  </div>
               {%- endcase -%}
             {%- endfor -%}
             <a href="{{ product.url }}" class="link product__view-details animate-arrow">
@@ -2096,6 +2108,23 @@ customizeBtn.addEventListener("click", function (e) {
     #Badge-{{ section.id }}-{{ product.id }}{
       text-transform: uppercase;
       color: #000;
+    }
+    .ks-pdp-customize-block {
+      display: none;
+    }
+    .shopify-design-mode .ks-pdp-customize-block {
+      display: block;
+      margin: 12px 0 0;
+      padding: 12px 14px;
+      background: #f2f2f2;
+      border: 1px dashed #c8c8c8;
+      border-radius: 8px;
+    }
+    .ks-pdp-customize-block__label {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: #111;
     }
     {% endstyle %}
   {% schema %}
@@ -3458,6 +3487,28 @@ customizeBtn.addEventListener("click", function (e) {
             "default": "t:sections.main-product.blocks.icon_with_text.settings.heading_3.default",
             "label": "t:sections.main-product.blocks.icon_with_text.settings.heading_3.label",
             "info": "t:sections.main-product.blocks.icon_with_text.settings.heading.info"
+          }
+        ]
+      },
+      {
+        "type": "ks_product_highlights",
+        "name": "Product highlights",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "Adds Product highlights to this product template. Edit cards, images, and metafields in the Product highlights section below."
+          }
+        ]
+      },
+      {
+        "type": "ks_visually_similar",
+        "name": "Visually Similar",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "Adds Visually Similar products to this product template. Edit heading, products, and layout in the Visually Similar section below."
           }
         ]
       }

@@ -75,6 +75,14 @@
           "settings": {
             "share_label": "Share"
           }
+        },
+        "ks_product_highlights": {
+          "type": "ks_product_highlights",
+          "settings": {}
+        },
+        "ks_visually_similar": {
+          "type": "ks_visually_similar",
+          "settings": {}
         }
       },
       "block_order": [
@@ -88,7 +96,9 @@
         "buy_buttons",
         "description",
         "custom_liquid_DUmPDe",
-        "share"
+        "share",
+        "ks_product_highlights",
+        "ks_visually_similar"
       ],
       "custom_css": [
         "@media screen and (min-width: 750px) {#GalleryViewer-template--32750088519966__main {width: 100% !important; }}"
@@ -347,6 +357,7 @@
     "ks_visually_similar": {
       "type": "ks-visually-similar",
       "name": "Visually Similar",
+      "disabled": false,
       "settings": {
         "heading": "Visually Similar",
         "heading_ar": "",

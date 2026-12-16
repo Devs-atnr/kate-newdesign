@@ -156,13 +156,16 @@
   }
   #AnnBar-{{ section.id }} .pro-ann-arrow {
     position: absolute;
-    top: 0;
-    bottom: 0;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
     z-index: 5;
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     pointer-events: auto;
     width: calc(var(--ann-arrow-size) + 28px);
+    height: 100%;
     margin: 0;
     padding: 0;
     border: 0;
@@ -194,8 +197,35 @@
       #AnnBar-{{ section.id }} .pro-message { padding-left: 16px; padding-right: 16px; }
     }
   {%- endunless -%}
-  @media screen and (max-width: 749px) {
-    #AnnBar-{{ section.id }} .pro-message { font-size: var(--ann-size-m); }
+  @media screen and (max-width: 989px) {
+    #AnnBar-{{ section.id }} .pro-message {
+      font-size: var(--ann-size-m);
+      padding-left: 40px;
+      padding-right: 40px;
+      text-align: center;
+    }
+    #AnnBar-{{ section.id }} .pro-ann-arrow {
+      display: flex !important;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 100%;
+      min-height: var(--ann-height);
+    }
+    #AnnBar-{{ section.id }} .pro-ann-arrow svg {
+      width: 18px;
+      height: 18px;
+    }
+    #AnnBar-{{ section.id }} .pro-ann-arrow polyline {
+      stroke-width: 1.75;
+    }
+    #AnnBar-{{ section.id }} .pro-ann-arrow--prev { left: 0; }
+    #AnnBar-{{ section.id }} .pro-ann-arrow--next { right: 0; }
+    [dir="rtl"] #AnnBar-{{ section.id }} .pro-ann-arrow--prev { left: auto; right: 0; }
+    [dir="rtl"] #AnnBar-{{ section.id }} .pro-ann-arrow--next { right: auto; left: 0; }
+    [dir="rtl"] #AnnBar-{{ section.id }} .pro-ann-arrow svg {
+      transform: translateY(0) scaleX(-1);
+    }
   }
 </style>
 {%- endif -%}

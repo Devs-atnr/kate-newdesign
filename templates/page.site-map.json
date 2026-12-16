@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /*
  * ------------------------------------------------------------
  * IMPORTANT: The contents of this file are auto-generated.
@@ -22,10 +23,46 @@
             "success_message": "Thanks — your email preference was updated.",
             "account_link": "/account",
             "note": "<p>To unsubscribe from Kate Spade New York SMS marketing messages, reply STOP at any time to cancel. You can also manage your communication preferences <a href=\"/account\">in your account</a>.</p>"
+=======
+{
+  "sections": {
+    "site_map": {
+      "type": "ks-site-map",
+      "blocks": {
+        "col_1": {
+          "type": "column",
+          "settings": {
+            "plain_headings": false
+          }
+        },
+        "col_2": {
+          "type": "column",
+          "settings": {
+            "plain_headings": false
+          }
+        },
+        "col_3": {
+          "type": "column",
+          "settings": {
+            "plain_headings": false
+          }
+        },
+        "col_4": {
+          "type": "column",
+          "settings": {
+            "plain_headings": false
+          }
+        },
+        "col_5": {
+          "type": "column",
+          "settings": {
+            "plain_headings": false
+>>>>>>> 61fecac (Add KS Site Map section and page.site-map template.)
           }
         }
       },
       "block_order": [
+<<<<<<< HEAD
         "email"
       ],
       "settings": {
@@ -71,4 +108,37 @@
   "order": [
     "customer_care"
   ]
+=======
+        "col_1",
+        "col_2",
+        "col_3",
+        "col_4",
+        "col_5"
+      ],
+      "settings": {
+        "title": "Site Map",
+        "title_size": 40,
+        "title_size_mobile": 32,
+        "title_margin": 48,
+        "columns_desktop": 5,
+        "column_gap": 40,
+        "heading_size": 13,
+        "heading_margin": 12,
+        "link_size": 14,
+        "link_gap": 8,
+        "group_gap": 28,
+        "bg_color": "#FFFFFF",
+        "text_color": "#000000",
+        "max_width": 1400,
+        "pad_top": 48,
+        "pad_bottom": 64,
+        "pad_x": 40,
+        "pad_top_mobile": 32,
+        "pad_bottom_mobile": 40,
+        "pad_x_mobile": 20
+      }
+    }
+  },
+  "order": ["site_map"]
+>>>>>>> 61fecac (Add KS Site Map section and page.site-map template.)
 }

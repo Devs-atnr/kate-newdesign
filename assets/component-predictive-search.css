@@ -828,12 +828,35 @@ ul#predictive-search-results-products-list li {
   background: var(--ks-search-mobile-bg, #f2f2f2);
 }
 .header.is-mobile-search .afterOpen.page-width,
-.header.is-mobile-search .predictive-search__results-groups-wrapper.page-width {
+.header.is-mobile-search .predictive-search__results-groups-wrapper.page-width,
+html.ks-search-open .afterOpen.page-width,
+html.ks-search-open .predictive-search__results-groups-wrapper.page-width {
   max-width: none !important;
   width: 100% !important;
   margin: 0 !important;
   padding-left: 0 !important;
   padding-right: 0 !important;
+  box-sizing: border-box !important;
+}
+html.ks-search-open,
+html.ks-search-open body {
+  overflow-x: hidden !important;
+}
+.header.is-mobile-search .ks-search-mobile__grid,
+.header.is-mobile-search .ks-search-mobile__pills,
+html.ks-search-open .ks-search-mobile__grid {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+.header.is-mobile-search .ks-search-card,
+.header.is-mobile-search .ks-search-card__media,
+.header.is-mobile-search .ks-search-card img,
+html.ks-search-open .ks-result-card__media,
+html.ks-search-open .ks-result-card__media img {
+  max-width: 100% !important;
+  min-width: 0 !important;
 }
 .header.is-mobile-search .ks-search-none {
   margin: 4px 0 22px;

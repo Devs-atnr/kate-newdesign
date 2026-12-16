@@ -40,6 +40,7 @@ setupEventListeners() {
   const searchBtn = this.querySelector('.search__button');
   if (searchBtn) {
     searchBtn.addEventListener('click', (event) => {
+      if (window.matchMedia('(max-width: 989px)').matches) return;
       if (!this.getQuery().length && (this.hasAttribute('beforeopen') || this.hasAttribute('open'))) {
         event.preventDefault();
         this.hidePanel(true);
@@ -91,6 +92,7 @@ setupEventListeners() {
   }
 
   hidePanel(clearResults = false) {
+    if (window.__ksOpeningSearch) return;
     clearTimeout(this.closeTimer);
     this.removeAttribute('beforeopen');
     if (this.beforeOpenContainer) this.beforeOpenContainer.setAttribute('hidden', true);

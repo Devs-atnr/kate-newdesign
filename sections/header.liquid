@@ -1141,15 +1141,20 @@ transform: scale(1.03);
       display: flex !important;
       flex-direction: column !important;
       position: fixed !important;
-      inset: 0 !important;
-      width: 100vw !important;
-      max-width: 100vw !important;
-      height: 100dvh !important;
+      top: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      left: 0 !important;
+      width: auto !important;
+      max-width: none !important;
+      height: auto !important;
+      box-sizing: border-box !important;
       z-index: 100001 !important;
       margin: 0 !important;
-      padding: 12px 16px 0 !important;
+      padding: 12px 12px 0 !important;
       background: #f2f2f2 !important;
       overflow: hidden !important;
+      overflow-x: hidden !important;
       transform: translateX(-100%);
       visibility: hidden;
       pointer-events: none;
@@ -1160,11 +1165,14 @@ transform: scale(1.03);
     #shopify-section-{{ section.id }}:has(.header.is-mobile-search) {
       z-index: 100001 !important;
     }
-    #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search {
-      display: block !important;
-      transform: translateX(0);
-      visibility: visible;
-      pointer-events: auto;
+    #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search,
+    html.ks-search-open #shopify-section-{{ section.id }} .desktop-search {
+      display: flex !important;
+      transform: none !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+      opacity: 1 !important;
+      z-index: 100001 !important;
       transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0s linear 0s;
     }
     #shopify-section-{{ section.id }} .header.is-mobile-search predictive-search.frequentsearch {
@@ -1252,9 +1260,10 @@ transform: scale(1.03);
       flex-direction: row !important;
       align-items: center !important;
       flex: 0 0 auto !important;
-      width: calc(100% - 44px) !important;
-      max-width: none !important;
+      width: calc(100% - 36px) !important;
+      max-width: calc(100% - 36px) !important;
       min-width: 0 !important;
+      box-sizing: border-box !important;
       min-height: 46px !important;
       margin: 0 0 16px !important;
       position: sticky !important;
@@ -1268,7 +1277,7 @@ transform: scale(1.03);
       background: #ffffff !important;
     }
     #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search .field:focus-within {
-      width: calc(100% - 44px) !important;
+      width: calc(100% - 36px) !important;
     }
     #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search .search__input {
       position: static !important;
@@ -2510,7 +2519,7 @@ padding: 0;
             display: block;
           }
 
-          .desktop-search {
+          .header:not(.is-mobile-search) .desktop-search {
             display: none;
           }
         }
@@ -3193,9 +3202,11 @@ document.addEventListener("DOMContentLoaded", function () {
   window.__ksMobileBound = true;
 
   function openSearch() {
+    window.__ksOpeningSearch = true;
+    setTimeout(function () { window.__ksOpeningSearch = false; }, 500);
     var header = document.querySelector('.header');
     var details = document.getElementById('Details-menu-drawer-container');
-    if (details) {
+    if (details && details.open) {
       details.classList.remove('menu-opening');
       details.removeAttribute('open');
     }
@@ -3206,7 +3217,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var input = header.querySelector('.desktop-search .search__input');
     if (!input) return;
     input.setAttribute('placeholder', 'What are you looking for?');
-    setTimeout(function () { input.focus(); }, 40);
+    setTimeout(function () { input.focus({ preventScroll: true }); }, 60);
   }
 
   function closeSearch() {
@@ -3252,9 +3263,10 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   document.addEventListener('click', function (event) {
-    if (event.target.closest('[data-open-mobile-search], .menu-drawer .-search, .mega-menu .search, .mega-menu__search')) {
+    if (event.target.closest('[data-open-mobile-search], .ks-mobile-search, .menu-drawer .-search, .mega-menu .search, .mega-menu__search')) {
       if (window.matchMedia('(max-width: 989px)').matches) {
         event.preventDefault();
+        event.stopPropagation();
         openSearch();
       }
       return;

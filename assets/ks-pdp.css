@@ -105,7 +105,7 @@ product-info.ks-pdp .breadcrumb {
   margin-left: 0 !important;
   margin-right: 0 !important;
   max-width: none !important;
-  overflow: visible;
+  overflow: hidden;
 }
 
 .ks-pdp .product__media-wrapper,
@@ -114,9 +114,10 @@ product-info.ks-pdp .breadcrumb {
   display: block;
   width: 100%;
   height: 100%;
+  overflow: hidden;
 }
 
-/* Rounded outlined gallery card, matching katespade.com */
+/* Gallery card: center image + left/right peeks of adjacent photos */
 .ks-pdp slider-component.slider-mobile-gutter {
   position: relative;
   display: block;
@@ -128,25 +129,30 @@ product-info.ks-pdp .breadcrumb {
   background: #efefef !important;
   border: 1px solid #d8d8d8 !important;
   border-radius: 16px;
-  overflow: hidden;
+  overflow: hidden !important;
   box-shadow: none !important;
   box-sizing: border-box;
 }
 
 .ks-pdp .product__media-list,
-.ks-pdp .ks-pdp-gallery-track {
-  /* Side peeks of prev/next product photos */
+.ks-pdp .ks-pdp-gallery-track,
+.ks-pdp .product__media-list.slider,
+.ks-pdp .product__media-list.slider--mobile,
+.ks-pdp .product__media-list.slider--tablet-up {
   --ks-gallery-peek: 88px;
   display: flex !important;
   flex-direction: row !important;
   flex-wrap: nowrap !important;
   align-items: stretch;
   gap: 0 !important;
+  column-gap: 0 !important;
+  row-gap: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
   padding-inline: 0 !important;
   padding-inline-start: 0 !important;
   width: 100% !important;
+  max-width: 100% !important;
   height: 100% !important;
   overflow-x: auto !important;
   overflow-y: hidden !important;
@@ -167,6 +173,14 @@ product-info.ks-pdp .breadcrumb {
   box-sizing: border-box !important;
 }
 
+.ks-pdp .product__media-list::after,
+.ks-pdp .ks-pdp-gallery-track::after {
+  content: none !important;
+  display: none !important;
+  margin: 0 !important;
+  width: 0 !important;
+}
+
 .ks-pdp .product__media-list::-webkit-scrollbar {
   width: 0;
   height: 0;
@@ -179,11 +193,13 @@ product-info.ks-pdp .breadcrumb {
 .ks-pdp .product__media-item.is-active,
 .ks-pdp .product__media-item:not(.is-active),
 .ks-pdp.product--thumbnail_slider .product__media-item:not(.is-active),
-.ks-pdp.product--thumbnail .product__media-item:not(.is-active) {
+.ks-pdp.product--thumbnail .product__media-item:not(.is-active),
+.ks-pdp .grid--peek .product__media-item {
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
   flex: 0 0 calc(100% - (var(--ks-gallery-peek) * 2)) !important;
+  flex-basis: calc(100% - (var(--ks-gallery-peek) * 2)) !important;
   width: calc(100% - (var(--ks-gallery-peek) * 2)) !important;
   max-width: calc(100% - (var(--ks-gallery-peek) * 2)) !important;
   min-width: calc(100% - (var(--ks-gallery-peek) * 2)) !important;
@@ -251,11 +267,10 @@ product-info.ks-pdp .breadcrumb {
 .ks-pdp .deferred-media img {
   position: absolute !important;
   display: block !important;
-  /* Fill most of the slide so left/right peeks show real product photos */
-  width: min(620px, 94%) !important;
-  height: min(680px, 96%) !important;
-  max-width: min(620px, 94%) !important;
-  max-height: min(680px, 96%) !important;
+  width: min(640px, 92%) !important;
+  height: min(700px, 94%) !important;
+  max-width: min(640px, 92%) !important;
+  max-height: min(700px, 94%) !important;
   left: 50% !important;
   top: 50% !important;
   right: auto !important;
@@ -276,7 +291,7 @@ product-info.ks-pdp .breadcrumb {
   display: none !important;
 }
 
-/* White circular prev/next over the side peeks */
+/* White circular prev/next over the gallery */
 .ks-pdp .ks-pdp-gallery-nav {
   display: block !important;
   pointer-events: none;
@@ -375,14 +390,18 @@ product-info.ks-pdp .breadcrumb {
     padding-inline: 0 !important;
     padding-inline-start: 0 !important;
     scroll-padding-inline: var(--ks-gallery-peek) !important;
+    scroll-padding-left: var(--ks-gallery-peek) !important;
+    scroll-padding-right: var(--ks-gallery-peek) !important;
   }
 
   .ks-pdp .product__media-item,
   .ks-pdp .product__media-item.slider__slide {
+    flex: 0 0 calc(100% - (var(--ks-gallery-peek) * 2)) !important;
     flex-basis: calc(100% - (var(--ks-gallery-peek) * 2)) !important;
     width: calc(100% - (var(--ks-gallery-peek) * 2)) !important;
     max-width: calc(100% - (var(--ks-gallery-peek) * 2)) !important;
     min-width: calc(100% - (var(--ks-gallery-peek) * 2)) !important;
+    scroll-snap-align: center !important;
   }
 
   .ks-pdp .product__media img,

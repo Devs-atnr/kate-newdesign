@@ -116,7 +116,7 @@
           "type": "detail_line",
           "settings": {
             "label": "Measurements",
-            "text": "Heel Height: 2.5\"",
+            "text": "",
             "metafield_key": "measurements"
           }
         },
@@ -124,31 +124,15 @@
           "type": "detail_line",
           "settings": {
             "label": "Materials",
-            "text": "Leather\nLining: gomo sheep lining",
+            "text": "",
             "metafield_key": "materials"
           }
-        },
-        "feature_1": {
-          "type": "feature",
-          "settings": { "text": "Mid (2.5 inch)" }
-        },
-        "feature_2": {
-          "type": "feature",
-          "settings": { "text": "High heel" }
-        },
-        "feature_3": {
-          "type": "feature",
-          "settings": { "text": "Round toe" }
-        },
-        "feature_4": {
-          "type": "feature",
-          "settings": { "text": "Buckle closure" }
         },
         "detail_additional": {
           "type": "detail_line",
           "settings": {
             "label": "Additional Details",
-            "text": "Imported",
+            "text": "",
             "metafield_key": "additional_details"
           }
         },
@@ -160,7 +144,8 @@
             "show_hotspot": true,
             "hotspot_x": 50,
             "hotspot_y": 48,
-            "hotspot_label": "Leather",
+            "hotspot_force_custom": false,
+            "hotspot_label": "",
             "hotspot_text": ""
           }
         },
@@ -172,6 +157,7 @@
             "show_hotspot": false,
             "hotspot_x": 50,
             "hotspot_y": 48,
+            "hotspot_force_custom": false,
             "hotspot_label": "",
             "hotspot_text": ""
           }
@@ -180,10 +166,6 @@
       "block_order": [
         "detail_measurements",
         "detail_materials",
-        "feature_1",
-        "feature_2",
-        "feature_3",
-        "feature_4",
         "detail_additional",
         "panel_materials",
         "panel_details"
@@ -212,17 +194,26 @@
         "show_default_hotspot": true,
         "hotspot_x": 50,
         "hotspot_y": 48,
-        "hotspot_label": "Leather",
+        "hotspot_force_custom": false,
+        "hotspot_label": "",
         "hotspot_text": "",
+        "tip_font_size": 12,
+        "tip_font_family": "MaisonNeueBook, Arial, sans-serif",
+        "tip_letter_spacing": 0,
+        "tip_word_spacing": 0,
+        "tip_line_height": 16,
+        "tip_font_weight": "400",
+        "tip_text_align": "center",
+        "tip_text_color": "#000000",
         "background": "#f5f5f5",
         "card_background": "#ffffff",
         "media_background": "#ebebeb",
         "text_color": "#000000",
-        "muted_color": "#222222",
-        "heading_size": 36,
+        "muted_color": "#000000",
+        "heading_size": 24,
         "nav_size": 13,
-        "section_title_size": 18,
-        "body_size": 13,
+        "section_title_size": 16,
+        "body_size": 14,
         "card_radius": 24,
         "card_height": 560,
         "padding_top": 48,

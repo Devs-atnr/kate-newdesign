@@ -46,6 +46,10 @@
       endif
     endif
 
+    if style_number == blank and product_ref.metafields.custom.style != blank
+      assign style_number = product_ref.metafields.custom.style.value | default: product_ref.metafields.custom.style | append: '' | strip_html | strip
+    endif
+
     if style_number == blank
       assign sku_candidate = product_ref.selected_or_first_available_variant.sku | default: '' | strip
       if sku_candidate != blank
@@ -54,6 +58,21 @@
           assign style_number = sku_candidate
         endif
       endif
+    endif
+
+    if style_number == blank and product_ref.handle != blank
+      assign handle_parts = product_ref.handle | split: '-'
+      for part in handle_parts
+        assign part_up = part | upcase
+        if part_up.size >= 4 and part_up.size <= 8
+          assign part_letters = part_up | replace: '0', '' | replace: '1', '' | replace: '2', '' | replace: '3', '' | replace: '4', '' | replace: '5', '' | replace: '6', '' | replace: '7', '' | replace: '8', '' | replace: '9', ''
+          assign part_digits = part_up | replace: 'A', '' | replace: 'B', '' | replace: 'C', '' | replace: 'D', '' | replace: 'E', '' | replace: 'F', '' | replace: 'G', '' | replace: 'H', '' | replace: 'I', '' | replace: 'J', '' | replace: 'K', '' | replace: 'L', '' | replace: 'M', '' | replace: 'N', '' | replace: 'O', '' | replace: 'P', '' | replace: 'Q', '' | replace: 'R', '' | replace: 'S', '' | replace: 'T', '' | replace: 'U', '' | replace: 'V', '' | replace: 'W', '' | replace: 'X', '' | replace: 'Y', '' | replace: 'Z', ''
+          if part_letters != blank and part_digits != blank and part_letters.size <= 3
+            assign style_number = part_up
+            break
+          endif
+        endif
+      endfor
     endif
 
     if measurements_mf != blank
@@ -87,9 +106,9 @@
     if notes_mf != blank
       assign editors_notes = notes_mf.value | default: notes_mf
     endif
-    if editors_notes == blank and section.settings.show_editors_notes and product_ref.description != blank
-      assign editors_notes = product_ref.description
-    endif
+    comment
+      Do not dump full description into Editor's Notes — JS parses description into Style/Measurements/Materials/etc.
+    endcomment
 
     if materials_image_mf != blank
       assign materials_image = materials_image_mf.value | default: materials_image_mf
@@ -106,10 +125,68 @@
   assign panel_blocks = section.blocks | where: 'type', 'panel'
 
   comment
+    First materials line drives the hotspot tip so + click shows product material, not a hardcoded label.
+  endcomment
+  assign materials_tip = blank
+  if materials_raw != blank
+    if materials_mf.type contains 'list.'
+      for item in materials_raw
+        assign materials_tip = item | append: '' | strip_html | strip
+        if materials_tip != blank
+          break
+        endif
+      endfor
+    else
+      assign tip_lines = materials_raw | newline_to_br | split: '<br />'
+      for line in tip_lines
+        assign tip_clean = line | strip_html | strip
+        if tip_clean != blank
+          assign materials_tip = tip_clean
+          break
+        endif
+      endfor
+    endif
+  endif
+
+  if materials_tip == blank and product_ref != blank
+    if product_ref.metafields.custom.material != blank
+      assign materials_tip = product_ref.metafields.custom.material.value | default: product_ref.metafields.custom.material | append: '' | strip_html | strip
+    elsif product_ref.metafields.custom.fabric != blank
+      assign materials_tip = product_ref.metafields.custom.fabric.value | default: product_ref.metafields.custom.fabric | append: '' | strip_html | strip
+    elsif product_ref.metafields.custom.upper_material != blank
+      assign materials_tip = product_ref.metafields.custom.upper_material.value | default: product_ref.metafields.custom.upper_material | append: '' | strip_html | strip
+    endif
+  endif
+
+  comment
     Parse product.description HTML for Kate Spade detail headings when metafields/blocks are empty.
   endcomment
   if desc_html != blank
     assign desc_plain = desc_html | strip_html | strip
+  endif
+
+  if materials_tip == blank and desc_plain != blank
+    assign desc_lower = desc_plain | downcase
+    if desc_lower contains 'materials'
+      assign mat_parts = desc_plain | split: 'Materials'
+      if mat_parts.size < 2
+        assign mat_parts = desc_plain | split: 'materials'
+      endif
+      if mat_parts.size > 1
+        assign after_mat = mat_parts[1] | strip
+        assign after_mat = after_mat | replace: 'Features', '|' | replace: 'Additional', '|' | replace: "Editor's", '|' | replace: 'Measurements', '|'
+        assign after_chunks = after_mat | split: '|'
+        assign after_mat = after_chunks[0] | strip
+        assign tip_lines = after_mat | newline_to_br | split: '<br />'
+        for line in tip_lines
+          assign tip_clean = line | strip_html | strip | replace: ':', '' | strip
+          if tip_clean != blank and tip_clean.size < 80
+            assign materials_tip = tip_clean
+            break
+          endif
+        endfor
+      endif
+    endif
   endif
 -%}
 
@@ -126,7 +203,7 @@
   {%- liquid
     assign row_label = block.settings.label | strip
     assign row_label_down = row_label | downcase
-    assign row_value = block.settings.text
+    assign row_value = blank
     if block.settings.metafield_key != blank and product_ref != blank
       assign row_mf = product_ref.metafields[ns][block.settings.metafield_key]
       if row_mf != blank
@@ -135,6 +212,15 @@
         else
           assign row_value = row_mf.value | default: row_mf
         endif
+      endif
+    endif
+    if row_value == blank
+      if row_label_down contains 'material' and materials_raw != blank
+        assign row_value = materials_raw
+      elsif row_label_down contains 'measurement' and measurements_raw != blank
+        assign row_value = measurements_raw
+      elsif row_label_down contains 'additional' and additional_raw != blank
+        assign row_value = additional_raw
       endif
     endif
   -%}
@@ -199,9 +285,6 @@
   {%- unless first_section -%},{%- endunless -%}
   {"id":"notes","label":{{ section.settings.notes_label | default: "Editor's Notes" | json }},"html":{{ editors_notes | json }},"isNotes":true}
   {%- assign first_section = false -%}
-{%- elsif section.settings.show_editors_notes and desc_html != blank and editors_notes == blank and detail_blocks.size == 0 and measurements_raw == blank and materials_raw == blank -%}
-  {%- unless first_section -%},{%- endunless -%}
-  {"id":"notes","label":{{ section.settings.notes_label | default: "Editor's Notes" | json }},"html":{{ desc_html | json }},"isNotes":true}
 {%- endif -%}
 ]
 {%- endcapture -%}
@@ -210,6 +293,14 @@
   id="KsDetails-{{ section.id }}"
   class="ks-details"
   data-ks-details
+  data-show-style-number="{% if section.settings.show_style_number %}true{% else %}false{% endif %}"
+  data-style-label="{{ section.settings.style_label | default: 'Style Number' | escape }}"
+  data-style-number="{{ style_number | escape }}"
+  data-materials-tip="{{ materials_tip | escape }}"
+  data-product-title="{{ product_ref.title | escape }}"
+  data-product-handle="{{ product_ref.handle | escape }}"
+  data-product-sku="{{ product_ref.selected_or_first_available_variant.sku | escape }}"
+  data-hotspot-force-custom="{% if section.settings.hotspot_force_custom %}true{% else %}false{% endif %}"
   style="
     --ks-details-bg: {{ section.settings.background | default: '#f2f2f2' }};
     --ks-details-card: {{ section.settings.card_background | default: '#ffffff' }};
@@ -221,10 +312,19 @@
     --ks-details-pad-x: {{ section.settings.padding_x }}px;
     --ks-details-radius: {{ section.settings.card_radius }}px;
     --ks-details-card-h: {{ section.settings.card_height }}px;
-    --ks-details-heading-size: {{ section.settings.heading_size }}px;
+    --ks-details-heading-size: 24px;
     --ks-details-nav-size: {{ section.settings.nav_size }}px;
     --ks-details-section-size: {{ section.settings.section_title_size }}px;
-    --ks-details-body-size: {{ section.settings.body_size }}px;
+    --ks-details-body-size: 14px;
+    --ks-details-label-size: 16px;
+    --ks-tip-size: {{ section.settings.tip_font_size | default: 12 }}px;
+    --ks-tip-family: {{ section.settings.tip_font_family | default: 'MaisonNeueBook, Arial, sans-serif' }};
+    --ks-tip-letter: {{ section.settings.tip_letter_spacing | default: 0 }}px;
+    --ks-tip-word: {{ section.settings.tip_word_spacing | default: 0 }}px;
+    --ks-tip-line: {{ section.settings.tip_line_height | default: 16 }}px;
+    --ks-tip-weight: {{ section.settings.tip_font_weight | default: '400' }};
+    --ks-tip-align: {{ section.settings.tip_text_align | default: 'center' }};
+    --ks-tip-color: {{ section.settings.tip_text_color | default: '#000000' }};
   "
 >
   <div class="ks-details__inner">
@@ -248,11 +348,39 @@
               {%- unless row_label_down contains 'additional' -%}
                 {%- liquid
                   assign row_label = block.settings.label
-                  assign row_value = block.settings.text
+                  assign row_value = blank
+                  assign row_mf = blank
                   if block.settings.metafield_key != blank and product_ref != blank
                     assign row_mf = product_ref.metafields[ns][block.settings.metafield_key]
                     if row_mf != blank
                       assign row_value = row_mf.value | default: row_mf
+                    endif
+                  endif
+                  if row_value == blank
+                    if row_label_down contains 'material' and materials_raw != blank
+                      assign row_value = materials_raw
+                    elsif row_label_down contains 'measurement' and measurements_raw != blank
+                      assign row_value = measurements_raw
+                    endif
+                  endif
+                  if materials_tip == blank and row_label_down contains 'material' and row_value != blank
+                    if row_mf.type contains 'list.'
+                      for tip_item in row_value
+                        assign tip_clean = tip_item | append: '' | strip_html | strip
+                        if tip_clean != blank
+                          assign materials_tip = tip_clean
+                          break
+                        endif
+                      endfor
+                    else
+                      assign tip_fallback = row_value | newline_to_br | split: '<br />'
+                      for tip_line in tip_fallback
+                        assign tip_clean = tip_line | strip_html | strip
+                        if tip_clean != blank
+                          assign materials_tip = tip_clean
+                          break
+                        endif
+                      endfor
                     endif
                   endif
                 -%}
@@ -260,15 +388,19 @@
                   <div class="ks-details__row" data-ks-details-row data-label="{{ row_label | escape }}" {{ block.shopify_attributes }}>
                     <div class="ks-details__label">{{ row_label | escape }}</div>
                     <div class="ks-details__value">
-                      {%- assign value_text = row_value | append: '' -%}
-                      {%- if value_text contains '<' and value_text contains '>' -%}
-                        {{ row_value | strip_html | newline_to_br }}
+                      {%- if row_mf.type contains 'list.' -%}
+                        {%- for item in row_value -%}<div>{{ item }}</div>{%- endfor -%}
                       {%- else -%}
-                        {%- assign lines = value_text | newline_to_br | split: '<br />' -%}
-                        {%- for line in lines -%}
-                          {%- assign clean = line | strip_html | strip -%}
-                          {%- if clean != blank -%}<div>{{ clean | escape }}</div>{%- endif -%}
-                        {%- endfor -%}
+                        {%- assign value_text = row_value | append: '' -%}
+                        {%- if value_text contains '<' and value_text contains '>' -%}
+                          {{ row_value | strip_html | newline_to_br }}
+                        {%- else -%}
+                          {%- assign lines = value_text | newline_to_br | split: '<br />' -%}
+                          {%- for line in lines -%}
+                            {%- assign clean = line | strip_html | strip -%}
+                            {%- if clean != blank -%}<div>{{ clean | escape }}</div>{%- endif -%}
+                          {%- endfor -%}
+                        {%- endif -%}
                       {%- endif -%}
                     </div>
                   </div>
@@ -312,11 +444,20 @@
               {%- endif -%}
             {%- endif -%}
 
-            {%- if feature_blocks.size > 0 or features_raw != blank -%}
+            {%- liquid
+              assign has_feature_text = false
+              for block in feature_blocks
+                if block.settings.text != blank
+                  assign has_feature_text = true
+                  break
+                endif
+              endfor
+            -%}
+            {%- if has_feature_text or features_raw != blank -%}
               <div class="ks-details__row" data-ks-details-row data-label="{{ section.settings.features_label | default: 'Features' | escape }}">
                 <div class="ks-details__label">{{ section.settings.features_label | default: 'Features' | escape }}</div>
                 <div class="ks-details__value">
-                  {%- if feature_blocks.size > 0 -%}
+                  {%- if has_feature_text -%}
                     {%- for block in feature_blocks -%}
                       {%- if block.settings.text != blank -%}
                         <div {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</div>
@@ -340,12 +481,15 @@
               {%- if row_label_down contains 'additional' -%}
                 {%- liquid
                   assign row_label = block.settings.label
-                  assign row_value = block.settings.text
+                  assign row_value = blank
                   if block.settings.metafield_key != blank and product_ref != blank
                     assign row_mf = product_ref.metafields[ns][block.settings.metafield_key]
                     if row_mf != blank
                       assign row_value = row_mf.value | default: row_mf
                     endif
+                  endif
+                  if row_value == blank and additional_raw != blank
+                    assign row_value = additional_raw
                   endif
                 -%}
                 {%- if row_label != blank and row_value != blank -%}
@@ -446,9 +590,13 @@
                   {%- endif -%}
                   {%- if block.settings.show_hotspot -%}
                     {%- liquid
-                      assign tip_label = block.settings.hotspot_label
-                      if tip_label == blank
-                        assign tip_label = 'Leather'
+                      assign tip_label = blank
+                      if section.settings.hotspot_force_custom and section.settings.hotspot_label != blank
+                        assign tip_label = section.settings.hotspot_label
+                      elsif block.settings.hotspot_force_custom and block.settings.hotspot_label != blank
+                        assign tip_label = block.settings.hotspot_label
+                      else
+                        assign tip_label = materials_tip
                       endif
                     -%}
                     <div
@@ -460,11 +608,11 @@
                         class="ks-details__hotspot"
                         aria-expanded="false"
                         data-ks-details-hotspot
-                        aria-label="{{ tip_label | escape }}"
+                        aria-label="{{ tip_label | default: 'Material' | escape }}"
                       >
                         <span class="ks-details__hotspot-icon" aria-hidden="true">+</span>
                       </button>
-                      <div class="ks-details__hotspot-tip" hidden data-ks-details-hotspot-tip>{{ tip_label | escape }}</div>
+                      <div class="ks-details__hotspot-tip" hidden data-ks-details-hotspot-tip>{% if tip_label != blank %}{{ tip_label | escape }}{% endif %}</div>
                     </div>
                   {%- endif -%}
                 </div>
@@ -497,9 +645,11 @@
                 {%- endif -%}
                 {%- if section.settings.show_default_hotspot -%}
                   {%- liquid
-                    assign tip_label = section.settings.hotspot_label
-                    if tip_label == blank
-                      assign tip_label = 'Leather'
+                    assign tip_label = blank
+                    if section.settings.hotspot_force_custom and section.settings.hotspot_label != blank
+                      assign tip_label = section.settings.hotspot_label
+                    else
+                      assign tip_label = materials_tip
                     endif
                   -%}
                   <div
@@ -511,11 +661,11 @@
                       class="ks-details__hotspot"
                       aria-expanded="false"
                       data-ks-details-hotspot
-                      aria-label="{{ tip_label | escape }}"
+                      aria-label="{{ tip_label | default: 'Material' | escape }}"
                     >
                       <span class="ks-details__hotspot-icon" aria-hidden="true">+</span>
                     </button>
-                    <div class="ks-details__hotspot-tip" hidden data-ks-details-hotspot-tip>{{ tip_label | escape }}</div>
+                    <div class="ks-details__hotspot-tip" hidden data-ks-details-hotspot-tip>{% if tip_label != blank %}{{ tip_label | escape }}{% endif %}</div>
                   </div>
                 {%- endif -%}
               </div>
@@ -533,10 +683,37 @@
 </section>
 
 {% stylesheet %}
+  @font-face {
+    font-family: MaisonNeueBook;
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: local('Maison Neue Book'),
+      url('https://assets.katespade.com/na/fonts/MaisonNeueBook.woff2') format('woff2');
+  }
+
+  @font-face {
+    font-family: MaisonNeueMedium;
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: local('Maison Neue Medium'),
+      url('https://assets.katespade.com/na/fonts/MaisonNeueMedium.woff2') format('woff2');
+  }
+
+  @font-face {
+    font-family: KateSerifRegular;
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: local('Kate Serif Regular'),
+      url('https://assets.katespade.com/na/fonts/KateSerifRegular.woff2') format('woff2');
+  }
+
   .ks-details {
-    --ks-serif: KateSerifRegular, "Kate Serif", GaramondMTPro, Georgia, "Times New Roman", serif;
-    --ks-label: MaisonNeueMedium, "Maison Neue Medium", HelveticaNeueLTPro-BdEx, Helvetica, Arial, sans-serif;
-    --ks-body: MaisonNeueBook, "Maison Neue Book", HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    --ks-serif: KateSerifRegular, 'Kate Serif', GaramondMTPro, Georgia, 'Times New Roman', serif;
+    --ks-label: MaisonNeueMedium, 'Maison Neue Medium', Arial, sans-serif;
+    --ks-body: MaisonNeueBook, 'Maison Neue Book', Arial, sans-serif;
     background: var(--ks-details-bg, #f5f5f5);
     color: var(--ks-details-ink, #000);
     padding: var(--ks-details-pad-y, 48px) var(--ks-details-pad-x, 24px) var(--ks-details-pad-b, 40px);
@@ -554,13 +731,13 @@
   }
 
   .ks-details__heading {
-    margin: 0 0 24px;
-    font-family: var(--ks-serif);
-    font-size: var(--ks-details-heading-size, 36px);
+    margin: 0 0 28px;
+    font-family: var(--ks-body);
+    font-size: 24px;
     font-weight: 400;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-    color: #111;
+    letter-spacing: 0;
+    line-height: 29px;
+    color: #000;
   }
 
   /* Cards live only inside the left 50% container: 62% / 38% */
@@ -594,7 +771,7 @@
     flex-direction: column;
     height: var(--ks-details-card-h, 560px);
     max-height: var(--ks-details-card-h, 560px);
-    padding: 32px 14px 20px 28px;
+    padding: 36px 18px 22px 32px;
   }
 
   .ks-details__scroll {
@@ -602,18 +779,18 @@
     min-height: 0;
     overflow-y: auto;
     overflow-x: hidden;
-    padding-right: 16px;
+    padding-right: 18px;
     scrollbar-width: thin;
-    scrollbar-color: #9a9a9a #e8e8e8;
+    scrollbar-color: #9a9a9a transparent;
   }
 
   .ks-details__scroll::-webkit-scrollbar {
-    width: 4px;
-    height: 4px;
+    width: 2px;
+    height: 2px;
   }
 
   .ks-details__scroll::-webkit-scrollbar-track {
-    background: #e8e8e8;
+    background: transparent;
     border-radius: 999px;
   }
 
@@ -642,23 +819,24 @@
   .ks-details__rows {
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 32px;
   }
 
   .ks-details__row {
     display: flex;
     align-items: flex-start;
-    gap: 20px;
+    gap: 24px;
     width: 100%;
   }
 
   .ks-details__label {
     flex: 0 0 44%;
-    max-width: 170px;
+    max-width: 180px;
     font-family: var(--ks-label);
-    font-size: var(--ks-details-body-size, 13px);
+    font-size: 16px;
     font-weight: 500;
-    line-height: 1.45;
+    letter-spacing: 0.4px;
+    line-height: 19px;
     color: #000;
   }
 
@@ -666,22 +844,25 @@
     flex: 1 1 auto;
     min-width: 0;
     font-family: var(--ks-body);
-    font-size: var(--ks-details-body-size, 13px);
+    font-size: 14px;
     font-weight: 400;
-    line-height: 1.5;
-    color: var(--ks-details-muted, #222);
+    letter-spacing: 0.2px;
+    line-height: 20px;
+    color: #000;
   }
 
   .ks-details__value div + div {
-    margin-top: 2px;
+    margin-top: 4px;
   }
 
   .ks-details__notes-body,
   .ks-details__notes-body p {
     font-family: var(--ks-body);
-    font-size: var(--ks-details-body-size, 13px);
-    line-height: 1.5;
-    color: var(--ks-details-muted, #222);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+    line-height: 20px;
+    color: #000;
     margin: 0;
   }
 
@@ -751,7 +932,9 @@
     font-family: var(--ks-label);
     font-size: 16px;
     font-weight: 500;
-    color: #111;
+    letter-spacing: 0.4px;
+    line-height: 19px;
+    color: #000;
   }
 
   .ks-details__panel-media {
@@ -826,11 +1009,22 @@
     border-radius: 8px;
     background: #fff;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-    font-family: var(--ks-body);
-    font-size: 12px;
-    line-height: 1.3;
-    color: #111;
+    font-family: var(--ks-tip-family, var(--ks-body));
+    font-size: var(--ks-tip-size, 12px);
+    font-weight: var(--ks-tip-weight, 400);
+    letter-spacing: var(--ks-tip-letter, 0);
+    word-spacing: var(--ks-tip-word, 0);
+    line-height: var(--ks-tip-line, 16px);
+    text-align: var(--ks-tip-align, center);
+    color: var(--ks-tip-color, #000);
     white-space: nowrap;
+    max-width: min(220px, 70vw);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ks-details__hotspot-tip:empty {
+    display: none !important;
   }
 
   /* Pager sits under Materials card, right-aligned to that card */
@@ -879,7 +1073,8 @@
     }
 
     .ks-details__heading {
-      font-size: 28px;
+      font-size: 24px;
+      line-height: 29px;
     }
 
     .ks-details__stage {
@@ -941,17 +1136,93 @@
     var pill = root.querySelector('.ks-details__pager-pill');
     var panels = track ? Array.prototype.slice.call(track.children) : [];
 
-    function parseDescription() {
-      var tpl = root.querySelector('[data-ks-details-description]');
-      if (!tpl || !content) return;
-      if (content.querySelectorAll('[data-ks-details-row]').length) return;
+    function findRow(labelRe) {
+      if (!content) return null;
+      var rows = content.querySelectorAll('[data-ks-details-row]');
+      for (var i = 0; i < rows.length; i++) {
+        var label = rows[i].getAttribute('data-label') || '';
+        if (labelRe.test(label)) return rows[i];
+      }
+      return null;
+    }
 
+    function makeRow(label, lines) {
+      var row = document.createElement('div');
+      row.className = 'ks-details__row';
+      row.setAttribute('data-ks-details-row', '');
+      row.setAttribute('data-label', label);
+      var labelEl = document.createElement('div');
+      labelEl.className = 'ks-details__label';
+      labelEl.textContent = label;
+      var valueEl = document.createElement('div');
+      valueEl.className = 'ks-details__value';
+      (lines || []).forEach(function (line) {
+        var div = document.createElement('div');
+        div.textContent = line;
+        valueEl.appendChild(div);
+      });
+      row.appendChild(labelEl);
+      row.appendChild(valueEl);
+      return row;
+    }
+
+    function insertRow(row, preferFirst) {
+      if (!content || !row) return;
+      if (preferFirst && content.firstChild) {
+        content.insertBefore(row, content.firstChild);
+      } else {
+        var notes = findRow(/editor/i);
+        if (notes) content.insertBefore(row, notes);
+        else content.appendChild(row);
+      }
+    }
+
+    function extractStyleCode() {
+      var fromAttr = (root.getAttribute('data-style-number') || '').trim();
+      if (fromAttr) return fromAttr;
+      var sku = (root.getAttribute('data-product-sku') || '').trim();
+      var handle = (root.getAttribute('data-product-handle') || '').trim();
+      var title = (root.getAttribute('data-product-title') || '').trim();
+      var sources = [sku, handle.replace(/-/g, ' '), title];
+      for (var i = 0; i < sources.length; i++) {
+        var match = sources[i].match(/\b([A-Za-z]{1,3}\d{2,5})\b/);
+        if (match) return match[1].toUpperCase();
+      }
+      return '';
+    }
+
+    var SECTION_DEFS = [
+      { key: 'style', re: /style\s*number/i, label: 'Style Number' },
+      { key: 'measurements', re: /measurements?/i, label: 'Measurements' },
+      { key: 'materials', re: /materials?/i, label: 'Materials' },
+      { key: 'features', re: /features?/i, label: 'Features' },
+      { key: 'additional', re: /additional\s*details?/i, label: 'Additional Details' },
+      { key: 'notes', re: /editor'?s?\s*notes?/i, label: "Editor's Notes" }
+    ];
+
+    function descriptionPlain() {
+      var tpl = root.querySelector('[data-ks-details-description]');
+      if (!tpl) return '';
+      var wrap = document.createElement('div');
+      wrap.innerHTML = tpl.innerHTML || '';
+      return (wrap.textContent || '')
+        .replace(/\u00a0/g, ' ')
+        .replace(/\r/g, '')
+        .replace(/[ \t]+\n/g, '\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+    }
+
+    function parseDescriptionMap() {
+      var map = {};
+      var tpl = root.querySelector('[data-ks-details-description]');
+      if (!tpl) return map;
       var html = tpl.innerHTML || '';
-      if (!html.trim()) return;
+      if (!html.trim()) return map;
 
       var wrap = document.createElement('div');
       wrap.innerHTML = html;
-      var headings = wrap.querySelectorAll('h1, h2, h3, h4, strong, b');
+      var headings = wrap.querySelectorAll('h1, h2, h3, h4, strong, b, p > strong, p > b');
       var known = /style\s*number|measurement|material|feature|additional|editor/i;
 
       function collectUntilNext(start) {
@@ -962,6 +1233,8 @@
             var tag = node.tagName.toLowerCase();
             if (/^h[1-4]$/.test(tag)) break;
             if ((tag === 'strong' || tag === 'b') && known.test((node.textContent || '').trim())) break;
+            var strongChild = node.querySelector && node.querySelector('strong, b');
+            if (strongChild && known.test((strongChild.textContent || '').trim()) && (node.textContent || '').trim().length < 40) break;
           }
           if (node.nodeType === 1 || (node.nodeType === 3 && node.textContent.trim())) {
             parts.push(node.textContent || '');
@@ -981,28 +1254,202 @@
           .map(function (s) {
             return s.trim();
           })
-          .filter(Boolean);
-        var row = document.createElement('div');
-        row.className = 'ks-details__row';
-        row.setAttribute('data-ks-details-row', '');
-        row.setAttribute('data-label', label);
-        var labelEl = document.createElement('div');
-        labelEl.className = 'ks-details__label';
-        labelEl.textContent = label;
-        var valueEl = document.createElement('div');
-        valueEl.className = 'ks-details__value';
-        lines.forEach(function (line) {
-          var div = document.createElement('div');
-          div.textContent = line;
-          valueEl.appendChild(div);
+          .filter(Boolean)
+          .filter(function (line) {
+            return !SECTION_DEFS.some(function (def) {
+              return def.re.test(line) && line.length < 40;
+            });
+          });
+        if (!lines.length) return;
+        SECTION_DEFS.forEach(function (def) {
+          if (def.re.test(label) && !map[def.key]) {
+            map[def.key] = { label: def.label, lines: lines };
+          }
         });
-        row.appendChild(labelEl);
-        row.appendChild(valueEl);
-        content.appendChild(row);
+      });
+
+      if (Object.keys(map).length < 2) {
+        var plain = descriptionPlain();
+        if (plain) Object.assign(map, parsePlainSections(plain));
+      }
+      return map;
+    }
+
+    function parsePlainSections(plain) {
+      var map = {};
+      if (!plain) return map;
+
+      var markerRe =
+        /(style\s*number|measurements?|materials?|features?|additional\s*details?|editor'?s?\s*notes?)/gi;
+      var parts = [];
+      var match;
+      var lastIndex = 0;
+      var matches = [];
+      while ((match = markerRe.exec(plain)) !== null) {
+        matches.push({ index: match.index, text: match[0], end: markerRe.lastIndex });
+      }
+      if (!matches.length) {
+        var styleOnly = plain.match(/\b([A-Za-z]{1,3}\d{2,5})\b/);
+        if (styleOnly) map.style = { label: 'Style Number', lines: [styleOnly[1].toUpperCase()] };
+        return map;
+      }
+
+      if (matches[0].index > 0) {
+        var intro = plain.slice(0, matches[0].index).trim();
+        if (intro && intro.length > 40) {
+          map.notes = { label: "Editor's Notes", lines: [intro] };
+        }
+      }
+
+      matches.forEach(function (m, i) {
+        var start = m.end;
+        var end = i + 1 < matches.length ? matches[i + 1].index : plain.length;
+        var body = plain.slice(start, end).trim().replace(/^[:\-\s]+/, '');
+        var lines = body
+          .split(/\n|•|(?=\bLining:)|(?=\bTrim:)/)
+          .map(function (s) {
+            return s.trim();
+          })
+          .filter(Boolean);
+        if (!lines.length) return;
+        SECTION_DEFS.forEach(function (def) {
+          if (def.re.test(m.text) && !map[def.key]) {
+            if (def.key === 'style') {
+              var code = (lines[0].match(/\b([A-Za-z]{1,3}\d{2,5})\b/) || [])[1];
+              map[def.key] = { label: def.label, lines: [code ? code.toUpperCase() : lines[0]] };
+            } else if (def.key === 'notes') {
+              map[def.key] = { label: def.label, lines: [lines.join(' ')] };
+            } else {
+              map[def.key] = { label: def.label, lines: lines };
+            }
+          }
+        });
+      });
+
+      return map;
+    }
+
+    function setRowValue(row, lines) {
+      if (!row) return;
+      var valueEl = row.querySelector('.ks-details__value');
+      if (!valueEl) return;
+      valueEl.innerHTML = '';
+      valueEl.classList.remove('ks-details__notes-body');
+      (lines || []).forEach(function (line) {
+        var div = document.createElement('div');
+        div.textContent = line;
+        valueEl.appendChild(div);
       });
     }
 
-    parseDescription();
+    function upsertRow(label, lines, preferFirst) {
+      if (!lines || !lines.length) return null;
+      var existing = findRow(new RegExp('^' + label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$', 'i'));
+      if (!existing) {
+        SECTION_DEFS.forEach(function (def) {
+          if (def.label === label && !existing) existing = findRow(def.re);
+        });
+      }
+      if (existing) {
+        setRowValue(existing, lines);
+        return existing;
+      }
+      var row = makeRow(label, lines);
+      insertRow(row, preferFirst);
+      return row;
+    }
+
+    function hydrateDetails() {
+      if (!content) return;
+      var map = parseDescriptionMap();
+      var showStyle = root.getAttribute('data-show-style-number') === 'true';
+      var styleLabel = root.getAttribute('data-style-label') || 'Style Number';
+
+      if (showStyle) {
+        var styleValue =
+          (map.style && map.style.lines[0]) ||
+          extractStyleCode();
+        if (styleValue) upsertRow(styleLabel, [styleValue], true);
+      }
+
+      if (map.measurements) upsertRow('Measurements', map.measurements.lines, false);
+      if (map.materials) upsertRow('Materials', map.materials.lines, false);
+      if (map.features) upsertRow('Features', map.features.lines, false);
+      if (map.additional) upsertRow('Additional Details', map.additional.lines, false);
+      if (map.notes && map.notes.lines && map.notes.lines[0] && map.notes.lines[0].length > 20) {
+        var notesText = map.notes.lines.join(' ').trim();
+        if (!/style\s*number|measurements?|materials?/i.test(notesText.slice(0, 80))) {
+          upsertRow("Editor's Notes", [notesText], false);
+        } else {
+          var notesRow = findRow(/editor/i);
+          if (notesRow) notesRow.remove();
+        }
+      } else {
+        var dumpNotes = findRow(/editor/i);
+        if (dumpNotes) {
+          var dumpText = (dumpNotes.textContent || '');
+          if (/style\s*number/i.test(dumpText) && /materials?/i.test(dumpText)) {
+            dumpNotes.remove();
+          }
+        }
+      }
+
+      syncHotspotTip();
+    }
+
+    function cleanMaterialTip(raw) {
+      if (!raw) return '';
+      var text = String(raw)
+        .replace(/^materials?\s*:?\s*/i, '')
+        .split(/\n|•|;/)[0]
+        .replace(/^lining\s*:?\s*/i, '')
+        .trim();
+      if (!text) return '';
+      if (/^lining\b/i.test(text)) return '';
+      return text;
+    }
+
+    function materialFromDescription() {
+      var tpl = root.querySelector('[data-ks-details-description]');
+      if (!tpl) return '';
+      var plain = (tpl.textContent || tpl.innerHTML || '').replace(/<[^>]+>/g, '\n');
+      var match = plain.match(/materials?\s*[:\n]+\s*([^\n]+)/i);
+      if (match && match[1]) return cleanMaterialTip(match[1]);
+      var map = parseDescriptionMap();
+      var found = '';
+      Object.keys(map).forEach(function (key) {
+        if (/material/i.test(key) && map[key].lines && map[key].lines[0]) {
+          found = cleanMaterialTip(map[key].lines[0]);
+        }
+      });
+      return found;
+    }
+
+    function syncHotspotTip() {
+      if (root.getAttribute('data-hotspot-force-custom') === 'true') return;
+
+      var tipText = '';
+      var materialsRow = findRow(/material/i);
+      if (materialsRow) {
+        var first = materialsRow.querySelector('.ks-details__value div');
+        if (!first) first = materialsRow.querySelector('.ks-details__value');
+        var text = first ? (first.textContent || '').trim() : '';
+        tipText = cleanMaterialTip(text);
+      }
+      if (!tipText) tipText = cleanMaterialTip(root.getAttribute('data-materials-tip') || '');
+      if (!tipText) tipText = materialFromDescription();
+      if (!tipText) return;
+
+      Array.prototype.forEach.call(root.querySelectorAll('[data-ks-details-hotspot-tip]'), function (tip) {
+        tip.textContent = tipText;
+        tip.hidden = tip.hidden;
+      });
+      Array.prototype.forEach.call(root.querySelectorAll('[data-ks-details-hotspot]'), function (btn) {
+        btn.setAttribute('aria-label', tipText);
+      });
+    }
+
+    hydrateDetails();
 
     function go(index) {
       if (!track || !panels[index]) return;
@@ -1067,9 +1514,13 @@
         var icon = hotspot.querySelector('.ks-details__hotspot-icon');
         var open = hotspot.getAttribute('aria-expanded') === 'true';
         var nextOpen = !open;
+        if (nextOpen) syncHotspotTip();
         hotspot.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
         if (icon) icon.textContent = nextOpen ? '×' : '+';
-        if (tip) tip.hidden = !nextOpen;
+        if (tip) {
+          var hasText = (tip.textContent || '').trim().length > 0;
+          tip.hidden = !(nextOpen && hasText);
+        }
         return;
       }
 
@@ -1255,15 +1706,109 @@
       "default": 48
     },
     {
+      "type": "checkbox",
+      "id": "hotspot_force_custom",
+      "label": "Force custom hotspot label (ignore product materials)",
+      "default": false
+    },
+    {
       "type": "text",
       "id": "hotspot_label",
-      "label": "Hotspot title",
-      "default": "Leather"
+      "label": "Custom hotspot label",
+      "info": "Only used when “Force custom hotspot label” is on. Otherwise tip auto-fills from product materials.",
+      "default": ""
     },
     {
       "type": "textarea",
       "id": "hotspot_text",
-      "label": "Hotspot extra text (unused — tip shows title only)"
+      "label": "Hotspot extra text (unused)"
+    },
+    {
+      "type": "header",
+      "content": "Hotspot tip typography"
+    },
+    {
+      "type": "range",
+      "id": "tip_font_size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "tip_font_family",
+      "label": "Font family",
+      "options": [
+        { "value": "MaisonNeueBook, Arial, sans-serif", "label": "Maison Neue Book" },
+        { "value": "MaisonNeueMedium, Arial, sans-serif", "label": "Maison Neue Medium" },
+        { "value": "KateSerifRegular, Georgia, serif", "label": "Kate Serif" },
+        { "value": "Arial, Helvetica, sans-serif", "label": "Arial" },
+        { "value": "Helvetica, Arial, sans-serif", "label": "Helvetica" },
+        { "value": "Georgia, 'Times New Roman', serif", "label": "Georgia" }
+      ],
+      "default": "MaisonNeueBook, Arial, sans-serif"
+    },
+    {
+      "type": "range",
+      "id": "tip_letter_spacing",
+      "min": -2,
+      "max": 8,
+      "step": 1,
+      "unit": "px",
+      "label": "Letter spacing",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "tip_word_spacing",
+      "min": 0,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "label": "Word spacing",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "tip_line_height",
+      "min": 12,
+      "max": 36,
+      "step": 1,
+      "unit": "px",
+      "label": "Line height",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "tip_font_weight",
+      "label": "Font weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "tip_text_align",
+      "label": "Text alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color",
+      "id": "tip_text_color",
+      "label": "Text color",
+      "default": "#000000"
     },
     {
       "type": "header",
@@ -1307,7 +1852,7 @@
       "step": 1,
       "unit": "px",
       "label": "Heading size",
-      "default": 36
+      "default": 24
     },
     {
       "type": "range",
@@ -1337,7 +1882,7 @@
       "step": 1,
       "unit": "px",
       "label": "Body size",
-      "default": 13
+      "default": 14
     },
     {
       "type": "range",
@@ -1473,9 +2018,16 @@
           "default": 48
         },
         {
+          "type": "checkbox",
+          "id": "hotspot_force_custom",
+          "label": "Force custom hotspot label",
+          "default": false
+        },
+        {
           "type": "text",
           "id": "hotspot_label",
-          "label": "Hotspot title"
+          "label": "Custom hotspot label",
+          "info": "Only used when force custom is on. Default: product materials."
         },
         {
           "type": "textarea",
@@ -1493,7 +2045,7 @@
           "type": "detail_line",
           "settings": {
             "label": "Measurements",
-            "text": "Heel Height: 2.5\"",
+            "text": "",
             "metafield_key": "measurements"
           }
         },
@@ -1501,7 +2053,7 @@
           "type": "detail_line",
           "settings": {
             "label": "Materials",
-            "text": "Leather\nLining: gomo sheep lining",
+            "text": "",
             "metafield_key": "materials"
           }
         },

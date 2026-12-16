@@ -10,6 +10,8 @@
             "unsubscribe_label": "Unsubscribe",
             "or_label": "Or",
             "signup_label": "Sign Up",
+            "success_message": "Thanks — your email preference was updated.",
+            "account_link": "/account",
             "note": "<p>To unsubscribe from Kate Spade New York SMS marketing messages, reply STOP at any time to cancel. You can also manage your communication preferences <a href=\"/account\">in your account</a>.</p>"
           }
         }
@@ -17,11 +19,40 @@
       "block_order": ["email"],
       "settings": {
         "heading": "Customer Care",
-        "sidebar_bg": "#fdf8ed",
-        "sidebar_pad_top": 40,
+        "sidebar_bg": "#FCFAEA",
+        "sidebar_width": 32,
+        "sidebar_heading_size": 22,
+        "category_size": 18,
+        "link_size": 14,
+        "link_gap": 8,
+        "category_gap": 24,
+        "sidebar_pad_top": 48,
         "sidebar_pad_bottom": 48,
+        "sidebar_pad_x": 36,
+        "content_bg": "#FFFFFF",
+        "brand_name": "Kate Spade New York",
+        "form_width": 420,
+        "title_size": 34,
+        "title_size_mobile": 28,
+        "title_margin_bottom": 24,
         "content_pad_top": 48,
-        "content_pad_bottom": 64
+        "content_pad_left": 116,
+        "content_pad_right": 48,
+        "content_pad_bottom": 64,
+        "error_color": "#B50042",
+        "input_border": "#C8C8C8",
+        "placeholder_color": "#888888",
+        "input_height": 44,
+        "input_pad_x": 15,
+        "input_font_size": 14,
+        "btn_border": "#BEBEBE",
+        "btn_height": 50,
+        "btn_font_size": 13,
+        "btn_margin_top": 24,
+        "or_spacing": 26,
+        "note_margin_top": 24,
+        "mobile_pad_x": 24,
+        "mobile_pad_top": 28
       }
     }
   },

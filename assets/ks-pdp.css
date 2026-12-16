@@ -412,12 +412,15 @@ product-info.ks-pdp .breadcrumb {
     display: block !important;
   }
 
-  .ks-pdp .ks-pdp-gallery-nav .slider-button {
+  .ks-pdp .ks-pdp-gallery-nav .slider-button,
+  .ks-pdp .ks-pdp-gallery-nav .slider-button--prev,
+  .ks-pdp .ks-pdp-gallery-nav .slider-button--next {
     width: 52px !important;
     height: 52px !important;
     min-width: 52px !important;
     min-height: 52px !important;
     border-radius: 50% !important;
+    border: 0 !important;
     background: #ffffff !important;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1) !important;
   }
@@ -428,8 +431,21 @@ product-info.ks-pdp .breadcrumb {
 
   .ks-pdp .ks-pdp-gallery-nav .ks-gallery-arrow--desktop {
     display: block !important;
-    width: 18px !important;
-    height: 18px !important;
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .ks-pdp .ks-pdp-gallery-nav .ks-gallery-arrow--desktop path {
+    stroke: #111 !important;
+    stroke-width: 2.2 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+  }
+
+  .ks-pdp .ks-pdp-gallery-nav .slider-button--prev .ks-gallery-arrow--desktop,
+  .ks-pdp .ks-pdp-gallery-nav .slider-button--next .ks-gallery-arrow--desktop {
+    width: 20px !important;
+    height: 20px !important;
   }
 }
 

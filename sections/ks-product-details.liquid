@@ -536,7 +536,7 @@
       display: flex !important;
       flex-flow: row nowrap !important;
       align-items: stretch !important;
-      gap: 12px !important;
+      gap: 8px !important;
       width: auto !important;
       max-width: none !important;
       overflow-x: auto !important;
@@ -546,7 +546,7 @@
       scroll-padding-right: 16px;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-x: contain;
-      padding: 0 16px 4px !important;
+      padding: 0 16px 8px !important;
       scrollbar-width: none;
       touch-action: pan-x;
     }
@@ -555,16 +555,22 @@
       display: none;
     }
 
+    #KsDetails-{{ section.id }} .ks-details__aside,
+    #KsDetails-{{ section.id }} .ks-details__panels,
+    #KsDetails-{{ section.id }} .ks-details__panels-track {
+      display: contents !important;
+    }
+
     #KsDetails-{{ section.id }} .ks-details__card--info,
-    #KsDetails-{{ section.id }} .ks-details__aside {
-      flex: 0 0 86vw !important;
+    #KsDetails-{{ section.id }} .ks-details__card--panel {
+      flex: 0 0 calc(100vw - 128px) !important;
       flex-shrink: 0 !important;
-      width: 86vw !important;
-      min-width: 86vw !important;
-      max-width: 86vw !important;
-      height: 520px !important;
-      min-height: 520px !important;
-      max-height: 520px !important;
+      width: calc(100vw - 128px) !important;
+      min-width: calc(100vw - 128px) !important;
+      max-width: calc(100vw - 128px) !important;
+      height: 460px !important;
+      min-height: 460px !important;
+      max-height: 460px !important;
       scroll-snap-align: start !important;
       scroll-snap-stop: always;
       box-sizing: border-box !important;
@@ -572,23 +578,6 @@
 
     #KsDetails-{{ section.id }} .ks-details__card--info {
       padding: 22px 18px 16px !important;
-    }
-
-    #KsDetails-{{ section.id }} .ks-details__aside,
-    #KsDetails-{{ section.id }} .ks-details__panels,
-    #KsDetails-{{ section.id }} .ks-details__panels-track,
-    #KsDetails-{{ section.id }} .ks-details__card--panel {
-      height: 100% !important;
-      min-height: 0 !important;
-    }
-
-    #KsDetails-{{ section.id }} .ks-details__aside {
-      overflow: hidden !important;
-      border-radius: var(--ks-details-radius, 24px);
-    }
-
-    #KsDetails-{{ section.id }} .ks-details__panels-track {
-      overflow: hidden !important;
     }
 
     #KsDetails-{{ section.id }} .ks-details__pager {
@@ -1047,7 +1036,7 @@
       display: flex;
       flex-wrap: nowrap;
       align-items: stretch;
-      gap: 12px;
+      gap: 8px;
       grid-template-columns: none;
       overflow-x: auto;
       overflow-y: hidden;
@@ -1056,7 +1045,7 @@
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-x: contain;
       scrollbar-width: none;
-      padding: 0 16px;
+      padding: 0 16px 8px;
       touch-action: pan-x;
     }
 
@@ -1064,45 +1053,28 @@
       display: none;
     }
 
+    .ks-details__aside,
+    .ks-details__panels,
+    .ks-details__panels-track {
+      display: contents;
+    }
+
     .ks-details__card--info,
-    .ks-details__aside {
-      flex: 0 0 calc(100% - 36px);
-      width: calc(100% - 36px);
-      max-width: calc(100% - 36px);
+    .ks-details__card--panel {
+      flex: 0 0 calc(100vw - 128px);
+      width: calc(100vw - 128px);
+      min-width: calc(100vw - 128px);
+      max-width: calc(100vw - 128px);
       scroll-snap-align: start;
       scroll-snap-stop: always;
-      height: 560px;
-      min-height: 560px;
-      max-height: 560px;
+      height: 460px;
+      min-height: 460px;
+      max-height: 460px;
       box-sizing: border-box;
     }
 
     .ks-details__card--info {
       padding: 24px 18px 18px;
-    }
-
-    .ks-details__aside {
-      overflow: hidden;
-      border-radius: var(--ks-details-radius, 24px);
-    }
-
-    .ks-details__aside,
-    .ks-details__panels,
-    .ks-details__panels-track,
-    .ks-details__card--panel {
-      height: 100%;
-      min-height: 0;
-    }
-
-    .ks-details__panels-track {
-      overflow: hidden;
-      scroll-snap-type: none;
-    }
-
-    .ks-details__card--panel {
-      flex: 1 1 auto;
-      width: 100%;
-      max-width: 100%;
     }
 
     .ks-details__pager {
@@ -1177,9 +1149,7 @@
 
     function getSlides() {
       if (isMobileCarousel() && stage) {
-        return Array.prototype.filter.call(stage.children, function (el) {
-          return el.classList.contains('ks-details__card') || el.classList.contains('ks-details__aside');
-        });
+        return Array.prototype.slice.call(stage.querySelectorAll('.ks-details__card'));
       }
       return panels;
     }

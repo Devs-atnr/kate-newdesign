@@ -1023,7 +1023,8 @@ product-info.ks-pdp .breadcrumb {
   position: absolute !important;
   left: 0;
   top: 0;
-  bottom: 0;
+  bottom: auto !important;
+  height: 100%;
   z-index: 30;
   display: flex;
   align-items: center;
@@ -1084,9 +1085,13 @@ product-info.ks-pdp .breadcrumb {
 
 .ks-pdp .ks-qty__menu {
   position: absolute;
-  left: 0;
-  top: calc(100% + 4px);
-  bottom: auto;
+  left: 0 !important;
+  right: auto !important;
+  top: 100% !important;
+  bottom: auto !important;
+  inset: 100% auto auto 0 !important;
+  margin-top: 4px !important;
+  transform: none !important;
   z-index: 2147483647;
   width: 52px;
   min-width: 52px;
@@ -2052,8 +2057,12 @@ product-info.ks-pdp .breadcrumb {
     min-width: 52px !important;
     max-width: 52px !important;
     left: 0 !important;
-    top: calc(100% + 4px) !important;
+    right: auto !important;
+    top: 100% !important;
     bottom: auto !important;
+    inset: 100% auto auto 0 !important;
+    margin-top: 4px !important;
+    transform: none !important;
     z-index: 2147483647 !important;
   }
 

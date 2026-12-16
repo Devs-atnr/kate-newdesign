@@ -273,6 +273,11 @@
         menu.hidden = false;
         trigger.setAttribute("aria-expanded", "true");
         qty.classList.add("is-open");
+        menu.style.setProperty("top", "100%", "important");
+        menu.style.setProperty("bottom", "auto", "important");
+        menu.style.setProperty("inset", "100% auto auto 0", "important");
+        menu.style.setProperty("margin-top", "4px", "important");
+        menu.style.setProperty("transform", "none", "important");
       }
 
       function setValue(val) {

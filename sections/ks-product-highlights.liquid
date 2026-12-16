@@ -1,0 +1,510 @@
+{%- liquid
+  assign product_ref = product
+  if product_ref == blank and closest.product != blank
+    assign product_ref = closest.product
+  endif
+
+  assign ns = section.settings.metafield_namespace | default: 'custom' | strip
+  assign visible_cards = 0
+  if product_ref != blank
+    assign media_count = product_ref.media.size
+  else
+    assign media_count = 0
+  endif
+-%}
+
+{%- capture ks_hl_cards -%}
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign card_heading = block.settings.heading | strip
+      assign card_image = blank
+      assign card_image_alt = card_heading
+      assign mf_key = block.settings.metafield_key | strip
+      assign image_source = block.settings.image_source | default: 'auto'
+
+      if block.settings.image != blank
+        assign card_image = block.settings.image
+        assign card_image_alt = block.settings.image.alt | default: card_heading
+      endif
+
+      if card_image == blank and product_ref != blank and mf_key != blank
+        assign mf = product_ref.metafields[ns][mf_key]
+        if mf != blank
+          assign mf_val = mf.value | default: mf
+          if mf_val.preview_image != blank
+            assign card_image = mf_val.preview_image
+          elsif mf_val.image != blank
+            assign card_image = mf_val.image
+          elsif mf.type contains 'file_reference' or mf.type contains 'image'
+            assign card_image = mf_val
+          endif
+        endif
+      endif
+
+      if card_image == blank and product_ref != blank
+        if image_source == 'second' and media_count > 1
+          assign card_image = product_ref.media[1].preview_image
+        elsif image_source == 'variant' and product_ref.selected_or_first_available_variant.featured_image != blank
+          assign card_image = product_ref.selected_or_first_available_variant.featured_image
+        elsif image_source == 'featured' and product_ref.featured_image != blank
+          assign card_image = product_ref.featured_image
+        elsif image_source == 'auto'
+          if forloop.index == 1 and product_ref.featured_image != blank
+            assign card_image = product_ref.featured_image
+          elsif media_count > 1
+            assign card_image = product_ref.media[1].preview_image
+          elsif product_ref.featured_image != blank
+            assign card_image = product_ref.featured_image
+          endif
+        endif
+      endif
+
+      assign show_card = false
+      if card_image != blank or card_heading != blank and request.design_mode
+        assign show_card = true
+      endif
+      if card_image == blank and card_heading == blank
+        assign show_card = false
+      endif
+      unless card_image != blank or request.design_mode
+        assign show_card = false
+      endunless
+    -%}
+    {%- if show_card -%}
+      {%- assign visible_cards = visible_cards | plus: 1 -%}
+      <article
+        class="ks-hl__card{% if block.settings.show_button and block.settings.button_label != blank %} ks-hl__card--cta{% endif %}"
+        {{ block.shopify_attributes }}
+        data-ks-hl-card
+      >
+        {%- if card_heading != blank -%}
+          <h3 class="ks-hl__card-title">{{ card_heading | escape }}</h3>
+        {%- endif -%}
+        <div class="ks-hl__media">
+          {%- if card_image != blank -%}
+            {{
+              card_image
+              | image_url: width: 800
+              | image_tag:
+                loading: 'lazy',
+                widths: '208, 416, 624, 800',
+                sizes: '(max-width: 767px) 208px, 320px',
+                alt: card_image_alt,
+                class: 'ks-hl__img'
+            }}
+          {%- elsif request.design_mode -%}
+            <div class="ks-hl__placeholder">Add an image</div>
+          {%- endif -%}
+        </div>
+        {%- if block.settings.show_button and block.settings.button_label != blank -%}
+          {%- if block.settings.button_link != blank -%}
+            <a class="ks-hl__btn" href="{{ block.settings.button_link }}">{{ block.settings.button_label | escape }}</a>
+          {%- else -%}
+            <button type="button" class="ks-hl__btn" data-ks-hl-fit>{{ block.settings.button_label | escape }}</button>
+          {%- endif -%}
+        {%- endif -%}
+      </article>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if visible_cards > 0 or request.design_mode -%}
+  <section
+    id="KsHighlights-{{ section.id }}"
+    class="ks-hl{% if section.settings.show_on_desktop %} ks-hl--desktop-on{% endif %}"
+    style="
+      --ks-hl-bg: {{ section.settings.background | default: '#F2F2F2' }};
+      --ks-hl-pad-top: {{ section.settings.padding_top | default: 12 }}px;
+      --ks-hl-pad-left: {{ section.settings.padding_left | default: 8 }}px;
+      --ks-hl-title-gap: {{ section.settings.heading_spacing | default: 16 }}px;
+      --ks-hl-title-size: {{ section.settings.heading_size | default: 22 }}px;
+      --ks-hl-title-font: {{ section.settings.heading_font | default: 'KateSerifRegular, Georgia, serif' }};
+      --ks-hl-card-w: {{ section.settings.card_width | default: 255 }}px;
+      --ks-hl-card-h: {{ section.settings.card_height | default: 432 }}px;
+      --ks-hl-card-gap: {{ section.settings.card_gap | default: 8 }}px;
+      --ks-hl-card-bg: {{ section.settings.card_background | default: '#FFFFFF' }};
+      --ks-hl-card-radius: {{ section.settings.card_radius | default: 12 }}px;
+      --ks-hl-card-title-size: {{ section.settings.card_heading_size | default: 23 }}px;
+      --ks-hl-card-title-font: {{ section.settings.card_heading_font | default: 'KateSerifRegular, Georgia, serif' }};
+      --ks-hl-card-title-weight: {{ section.settings.card_heading_weight | default: '600' }};
+      --ks-hl-card-title-ls: {{ section.settings.card_heading_tracking | default: 0 }}px;
+      --ks-hl-card-title-top: {{ section.settings.card_heading_top | default: 28 }}px;
+      --ks-hl-img-w: {{ section.settings.image_width | default: 208 }}px;
+      --ks-hl-img-h: {{ section.settings.image_height | default: 260 }}px;
+      --ks-hl-img-fit: {{ section.settings.image_fit | default: 'cover' }};
+      --ks-hl-img-pos: {{ section.settings.image_position | default: 'center center' }};
+      --ks-hl-btn-w: {{ section.settings.button_width | default: 213 }}px;
+      --ks-hl-btn-h: {{ section.settings.button_height | default: 52 }}px;
+      --ks-hl-btn-bg: {{ section.settings.button_background | default: '#10191E' }};
+      --ks-hl-btn-color: {{ section.settings.button_color | default: '#FFFFFF' }};
+      --ks-hl-btn-size: {{ section.settings.button_font_size | default: 16 }}px;
+      --ks-hl-btn-weight: {{ section.settings.button_font_weight | default: '600' }};
+      --ks-hl-btn-radius: {{ section.settings.button_radius | default: 7 }}px;
+      --ks-hl-inner-x: {{ section.settings.card_padding_x | default: 16 }}px;
+      --ks-hl-inner-b: {{ section.settings.card_padding_bottom | default: 18 }}px;
+    "
+    aria-labelledby="KsHighlightsTitle-{{ section.id }}"
+  >
+    <h2 class="ks-hl__heading" id="KsHighlightsTitle-{{ section.id }}">
+      {{ section.settings.heading | default: 'Product highlights' | escape }}
+    </h2>
+    <div class="ks-hl__scroller" data-ks-hl-scroller>
+      {{ ks_hl_cards }}
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var root = document.getElementById('KsHighlights-{{ section.id }}');
+      if (!root) return;
+      var scroller = root.querySelector('[data-ks-hl-scroller]');
+      root.querySelectorAll('[data-ks-hl-fit]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = document.querySelector('.see-what-fits');
+          if (!target) return;
+          var details = target.querySelector('details');
+          if (details) details.open = true;
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+      if (scroller) {
+        scroller.addEventListener('wheel', function (event) {
+          if (Math.abs(event.deltaY) > Math.abs(event.deltaX) && Math.abs(event.deltaY) > 4) {
+            scroller.scrollLeft += event.deltaY;
+            event.preventDefault();
+          }
+        }, { passive: false });
+      }
+    })();
+  </script>
+{%- endif -%}
+
+<style>
+  @font-face {
+    font-family: KateSerifRegular;
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: local('Kate Serif Regular'),
+      url('https://assets.katespade.com/na/fonts/KateSerifRegular.woff2') format('woff2');
+  }
+
+  .ks-hl {
+    display: none;
+    background: var(--ks-hl-bg, #f2f2f2);
+    padding: var(--ks-hl-pad-top, 12px) 0 24px;
+    overflow: hidden;
+  }
+
+  @media screen and (max-width: 767px) {
+    .ks-hl {
+      display: block;
+    }
+  }
+
+  .ks-hl.ks-hl--desktop-on {
+    display: block;
+  }
+
+  .ks-hl__heading {
+    margin: 0 0 var(--ks-hl-title-gap, 16px);
+    padding: 0 var(--ks-hl-pad-left, 8px);
+    font-family: var(--ks-hl-title-font, KateSerifRegular, Georgia, serif);
+    font-size: var(--ks-hl-title-size, 22px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: #111;
+  }
+
+  .ks-hl__scroller {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--ks-hl-card-gap, 8px);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding: 0 var(--ks-hl-pad-left, 8px);
+  }
+
+  .ks-hl__scroller::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  .ks-hl__card {
+    flex: 0 0 var(--ks-hl-card-w, 255px);
+    width: var(--ks-hl-card-w, 255px);
+    max-width: var(--ks-hl-card-w, 255px);
+    height: var(--ks-hl-card-h, 432px);
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--ks-hl-card-bg, #fff);
+    border-radius: var(--ks-hl-card-radius, 12px);
+    box-shadow: none;
+    overflow: hidden;
+    padding: 0 var(--ks-hl-inner-x, 16px) var(--ks-hl-inner-b, 18px);
+    box-sizing: border-box;
+  }
+
+  .ks-hl__card-title {
+    margin: var(--ks-hl-card-title-top, 28px) 0 12px;
+    padding: 0 4px;
+    font-family: var(--ks-hl-card-title-font, KateSerifRegular, Georgia, serif);
+    font-size: var(--ks-hl-card-title-size, 23px);
+    font-weight: var(--ks-hl-card-title-weight, 600);
+    letter-spacing: var(--ks-hl-card-title-ls, 0px);
+    line-height: 1.15;
+    text-align: center;
+    color: #111;
+  }
+
+  .ks-hl__media {
+    width: var(--ks-hl-img-w, 208px);
+    height: var(--ks-hl-img-h, 260px);
+    max-width: 100%;
+    margin: 0 auto;
+    overflow: hidden;
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ks-hl__card--cta .ks-hl__media {
+    flex: 0 0 var(--ks-hl-img-h, 260px);
+    height: var(--ks-hl-img-h, 260px);
+  }
+
+  .ks-hl__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: var(--ks-hl-img-fit, cover);
+    object-position: var(--ks-hl-img-pos, center center);
+  }
+
+  .ks-hl__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eee;
+    color: #888;
+    font-size: 13px;
+  }
+
+  .ks-hl__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--ks-hl-btn-w, 213px);
+    max-width: 100%;
+    height: var(--ks-hl-btn-h, 52px);
+    margin-top: auto;
+    border: 0;
+    border-radius: var(--ks-hl-btn-radius, 7px);
+    background: var(--ks-hl-btn-bg, #10191e);
+    color: var(--ks-hl-btn-color, #fff);
+    font-family: MaisonNeueMedium, HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-size: var(--ks-hl-btn-size, 16px);
+    font-weight: var(--ks-hl-btn-weight, 600);
+    line-height: 1;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .ks-hl__btn:active {
+    opacity: 0.88;
+  }
+
+  html[dir="rtl"] .ks-hl__scroller {
+    flex-direction: row-reverse;
+  }
+
+  @media screen and (min-width: 768px) {
+    .ks-hl:not(.ks-hl--desktop-on) {
+      display: none !important;
+    }
+
+    .ks-hl.ks-hl--desktop-on .ks-hl__card {
+      flex-basis: 320px;
+      width: 320px;
+      max-width: 320px;
+      height: 480px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Product highlights",
+  "tag": "section",
+  "class": "ks-product-highlights-section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Section heading", "default": "Product highlights" },
+    { "type": "range", "id": "heading_size", "min": 16, "max": 36, "step": 1, "unit": "px", "label": "Heading font size", "default": 22 },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "Heading font family",
+      "options": [
+        { "value": "KateSerifRegular, Georgia, serif", "label": "Kate Serif" },
+        { "value": "GaramondMTPro, Georgia, serif", "label": "Garamond" },
+        { "value": "Georgia, 'Times New Roman', serif", "label": "Georgia" },
+        { "value": "MaisonNeueMedium, Arial, sans-serif", "label": "Maison Neue Medium" }
+      ],
+      "default": "KateSerifRegular, Georgia, serif"
+    },
+    { "type": "color", "id": "background", "label": "Section background", "default": "#F2F2F2" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 40, "step": 1, "unit": "px", "label": "Padding top", "default": 12 },
+    { "type": "range", "id": "padding_left", "min": 0, "max": 24, "step": 1, "unit": "px", "label": "Padding left", "default": 8 },
+    { "type": "range", "id": "heading_spacing", "min": 0, "max": 40, "step": 1, "unit": "px", "label": "Space below heading", "default": 16 },
+    { "type": "header", "content": "Cards" },
+    { "type": "range", "id": "card_width", "min": 200, "max": 320, "step": 1, "unit": "px", "label": "Card width", "default": 255 },
+    { "type": "range", "id": "card_height", "min": 320, "max": 520, "step": 2, "unit": "px", "label": "Card height", "default": 432 },
+    { "type": "range", "id": "card_gap", "min": 0, "max": 24, "step": 1, "unit": "px", "label": "Card gap", "default": 8 },
+    { "type": "color", "id": "card_background", "label": "Card background", "default": "#FFFFFF" },
+    { "type": "range", "id": "card_radius", "min": 0, "max": 24, "step": 1, "unit": "px", "label": "Card border radius", "default": 12 },
+    { "type": "range", "id": "card_padding_x", "min": 0, "max": 32, "step": 1, "unit": "px", "label": "Card inner padding", "default": 16 },
+    { "type": "range", "id": "card_padding_bottom", "min": 0, "max": 40, "step": 1, "unit": "px", "label": "Card bottom padding", "default": 18 },
+    { "type": "header", "content": "Card heading" },
+    { "type": "range", "id": "card_heading_size", "min": 16, "max": 32, "step": 1, "unit": "px", "label": "Card heading size", "default": 23 },
+    {
+      "type": "select",
+      "id": "card_heading_font",
+      "label": "Card heading font",
+      "options": [
+        { "value": "KateSerifRegular, Georgia, serif", "label": "Kate Serif" },
+        { "value": "GaramondMTPro, Georgia, serif", "label": "Garamond" },
+        { "value": "Georgia, 'Times New Roman', serif", "label": "Georgia" }
+      ],
+      "default": "KateSerifRegular, Georgia, serif"
+    },
+    {
+      "type": "select",
+      "id": "card_heading_weight",
+      "label": "Card heading weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    { "type": "range", "id": "card_heading_tracking", "min": -2, "max": 8, "step": 1, "unit": "px", "label": "Card heading letter spacing", "default": 0 },
+    { "type": "range", "id": "card_heading_top", "min": 8, "max": 48, "step": 1, "unit": "px", "label": "Card heading top spacing", "default": 28 },
+    { "type": "header", "content": "Image" },
+    { "type": "range", "id": "image_width", "min": 140, "max": 280, "step": 2, "unit": "px", "label": "Image width", "default": 208 },
+    { "type": "range", "id": "image_height", "min": 160, "max": 340, "step": 2, "unit": "px", "label": "Image height", "default": 260 },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image fit",
+      "options": [
+        { "value": "cover", "label": "Cover" },
+        { "value": "contain", "label": "Contain" }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "options": [
+        { "value": "center center", "label": "Center" },
+        { "value": "center top", "label": "Top" },
+        { "value": "center 20%", "label": "Upper center" },
+        { "value": "center bottom", "label": "Bottom" }
+      ],
+      "default": "center center"
+    },
+    { "type": "header", "content": "Button" },
+    { "type": "range", "id": "button_width", "min": 140, "max": 240, "step": 1, "unit": "px", "label": "Button width", "default": 213 },
+    { "type": "range", "id": "button_height", "min": 36, "max": 64, "step": 1, "unit": "px", "label": "Button height", "default": 52 },
+    { "type": "color", "id": "button_background", "label": "Button background", "default": "#10191E" },
+    { "type": "color", "id": "button_color", "label": "Button text color", "default": "#FFFFFF" },
+    { "type": "range", "id": "button_font_size", "min": 12, "max": 20, "step": 1, "unit": "px", "label": "Button font size", "default": 16 },
+    {
+      "type": "select",
+      "id": "button_font_weight",
+      "label": "Button font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    { "type": "range", "id": "button_radius", "min": 0, "max": 24, "step": 1, "unit": "px", "label": "Button radius", "default": 7 },
+    { "type": "header", "content": "Data" },
+    { "type": "text", "id": "metafield_namespace", "label": "Metafield namespace", "default": "custom" },
+    { "type": "checkbox", "id": "show_on_desktop", "label": "Also show on desktop / tablet", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Highlight card",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Card heading", "default": "See how it fits" },
+        { "type": "image_picker", "id": "image", "label": "Card image" },
+        {
+          "type": "select",
+          "id": "image_source",
+          "label": "Fallback image",
+          "options": [
+            { "value": "auto", "label": "Auto (product media)" },
+            { "value": "featured", "label": "Product featured image" },
+            { "value": "second", "label": "Second product image" },
+            { "value": "variant", "label": "Selected variant image" }
+          ],
+          "default": "auto"
+        },
+        { "type": "text", "id": "metafield_key", "label": "Product metafield key", "info": "Reads custom.[key] on the product. Example: how_it_fits or bag_space" },
+        { "type": "checkbox", "id": "show_button", "label": "Show button", "default": false },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "See how it fits me" },
+        { "type": "url", "id": "button_link", "label": "Button link", "info": "Leave empty to open See What Fits on the page" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product highlights",
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "heading": "See how it fits",
+            "image_source": "featured",
+            "metafield_key": "how_it_fits",
+            "show_button": true,
+            "button_label": "See how it fits me"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "heading": "Bag Space",
+            "image_source": "second",
+            "metafield_key": "bag_space",
+            "show_button": false
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

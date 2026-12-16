@@ -530,7 +530,7 @@ product-info.ks-pdp .breadcrumb {
   color: #111;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
   cursor: pointer;
-  font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+  font-family: MaisonNeueBook, Arial, sans-serif;
   font-size: 13px;
   line-height: 1;
   transition: box-shadow var(--ks-pdp-ease), background-color var(--ks-pdp-ease);
@@ -590,11 +590,11 @@ product-info.ks-pdp .breadcrumb {
 .ks-pdp .product__title,
 .ks-pdp .product__title h1,
 .ks-pdp .product__title h2 {
-  font-family: GaramondMTPro, "Iowan Old Style", Palatino, "Times New Roman", serif !important;
+  font-family: KateSerifRegular, Baskerville, Georgia, serif !important;
   font-size: 28px !important;
   font-weight: 400 !important;
-  line-height: 1.2 !important;
-  letter-spacing: -0.01em !important;
+  line-height: 28px !important;
+  letter-spacing: 0 !important;
   text-align: left !important;
   width: auto !important;
   white-space: normal !important;
@@ -607,12 +607,12 @@ product-info.ks-pdp .breadcrumb {
 .ks-pdp .price,
 .ks-pdp .price-item,
 .ks-pdp .price__container {
-  font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif !important;
+  font-family: MaisonNeueMedium, Arial, sans-serif !important;
   font-size: 20px !important;
-  font-weight: 600 !important;
+  font-weight: 500 !important;
   text-align: left !important;
   color: var(--ks-pdp-ink) !important;
-  letter-spacing: 0;
+  letter-spacing: 0.4px;
 }
 
 .ks-pdp .price--on-sale .price-item--sale {
@@ -628,7 +628,7 @@ product-info.ks-pdp .breadcrumb {
 
 .ks-pdp .product-form__input .form__label,
 .ks-pdp legend.form__label {
-  font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+  font-family: MaisonNeueBook, Arial, sans-serif;
   font-size: 14px;
   font-weight: 400;
   color: var(--ks-pdp-ink);
@@ -768,7 +768,7 @@ product-info.ks-pdp .breadcrumb {
   background: #fff !important;
   color: #10181b !important;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12) !important;
-  font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+  font-family: MaisonNeueBook, Arial, sans-serif;
   font-size: 14px;
   font-weight: 400;
   line-height: 1;
@@ -893,7 +893,7 @@ product-info.ks-pdp .breadcrumb {
   border-radius: 999px;
   background: #fff;
   color: #c4342d;
-  font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+  font-family: MaisonNeueBook, Arial, sans-serif;
   font-size: 13px;
   line-height: 1.2;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
@@ -923,9 +923,9 @@ product-info.ks-pdp .breadcrumb {
   margin: 0;
   border: 0 !important;
   outline: 0 !important;
-  border-radius: 999px;
-  overflow: visible;
-  background: #161616;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #111;
   box-shadow: none;
   transform: translateY(0);
   transition:
@@ -938,22 +938,17 @@ product-info.ks-pdp .breadcrumb {
 .ks-pdp .creator_Form:focus-within:hover,
 .ks-pdp .product-form form.form:hover,
 .ks-pdp .product-form form.form:focus-within:hover {
-  background: #007a55 !important;
+  background: #111 !important;
   border: 0 !important;
   outline: 0 !important;
-  transform: translateY(-2px);
-  box-shadow:
-    0 10px 18px rgba(0, 90, 60, 0.22),
-    0 18px 40px rgba(0, 122, 85, 0.34),
-    0 2px 6px rgba(0, 0, 0, 0.08) !important;
+  transform: none;
+  box-shadow: none !important;
 }
 
 .ks-pdp .creator_Form:active,
 .ks-pdp .product-form form.form:active {
-  transform: translateY(1px);
-  box-shadow:
-    0 4px 10px rgba(0, 122, 85, 0.22),
-    0 8px 18px rgba(0, 122, 85, 0.18) !important;
+  transform: none;
+  box-shadow: none !important;
 }
 
 .ks-pdp .creator_Form:focus,
@@ -966,11 +961,9 @@ product-info.ks-pdp .breadcrumb {
 
 .ks-pdp .creator_Form.is-loading,
 .ks-pdp .product-form form.form.is-loading {
-  background: #007a55 !important;
-  transform: translateY(0);
-  box-shadow:
-    0 10px 18px rgba(0, 90, 60, 0.22),
-    0 18px 40px rgba(0, 122, 85, 0.34) !important;
+  background: #111 !important;
+  transform: none;
+  box-shadow: none !important;
 }
 
 .ks-pdp .creator_Form .product-form__quantity,
@@ -1020,7 +1013,7 @@ product-info.ks-pdp .breadcrumb {
   outline: 0;
   background: transparent;
   color: #fff;
-  font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+  font-family: MaisonNeueBook, Arial, sans-serif;
   font-size: 15px;
   font-weight: 500;
   cursor: pointer;
@@ -1059,7 +1052,7 @@ product-info.ks-pdp .breadcrumb {
   display: block;
   padding: 10px 20px 10px 16px;
   color: #111;
-  font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+  font-family: MaisonNeueBook, Arial, sans-serif;
   font-size: 18px;
   font-weight: 600;
   line-height: 1.2;
@@ -1099,7 +1092,7 @@ product-info.ks-pdp .breadcrumb {
   margin: 0;
   max-width: none;
   background: transparent;
-  border-radius: 999px;
+  border-radius: 2px;
   overflow: hidden;
 }
 
@@ -1118,14 +1111,28 @@ product-info.ks-pdp .breadcrumb {
   border-radius: 0 !important;
   background: transparent !important;
   color: #fff !important;
-  font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif !important;
+  font-family: MaisonNeueBook, Arial, sans-serif !important;
   font-size: 16px !important;
-  font-weight: 600 !important;
+  font-weight: 500 !important;
   letter-spacing: 0.01em;
   text-transform: none;
   box-shadow: none !important;
   cursor: pointer;
   transition: color 250ms ease;
+}
+
+.ks-pdp .creator_Form:has(.product-form__submit:disabled),
+.ks-pdp .product-form form.form:has(.product-form__submit:disabled),
+.ks-pdp .creator_Form:has(.product-form__submit[aria-disabled="true"]),
+.ks-pdp .product-form form.form:has(.product-form__submit[aria-disabled="true"]) {
+  background: #e1e1e1 !important;
+}
+
+.ks-pdp .product-form__submit:disabled,
+.ks-pdp .product-form__submit[disabled],
+.ks-pdp .product-form__submit[aria-disabled="true"] {
+  color: #6d6d6d !important;
+  cursor: not-allowed;
 }
 
 .ks-pdp .product-form__submit:hover,
@@ -1216,7 +1223,7 @@ product-info.ks-pdp .breadcrumb {
   border: 1px solid #c4342d;
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+  font-family: MaisonNeueBook, Arial, sans-serif;
   font-size: 14px;
   line-height: 1.35;
   color: #222;
@@ -1255,7 +1262,7 @@ product-info.ks-pdp .breadcrumb {
 .ks-pdp .ks-availability__copy {
   flex: 1 1 auto;
   min-width: 0;
-  font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+  font-family: MaisonNeueBook, Arial, sans-serif;
   font-size: 14px;
   line-height: 1.35;
 }
@@ -1356,7 +1363,7 @@ product-info.ks-pdp .breadcrumb {
   align-items: center;
   gap: 8px;
   padding: 0 8px;
-  font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+  font-family: MaisonNeueBook, Arial, sans-serif;
   font-size: 11px;
   line-height: 1;
   white-space: nowrap;
@@ -1447,7 +1454,7 @@ product-info.ks-pdp .breadcrumb {
   border-radius: 16px;
   background: #fff;
   color: #10181b;
-  font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+  font-family: MaisonNeueBook, Arial, sans-serif;
 }
 
 .ks-pdp .ks-size-dialog {
@@ -1458,7 +1465,7 @@ product-info.ks-pdp .breadcrumb {
   border-radius: 8px;
   background: #fff;
   color: #1c1c1c;
-  font-family: HelveticaNeueLTPro-Roman, Helvetica, Arial, sans-serif;
+  font-family: MaisonNeueBook, Arial, sans-serif;
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.28);
 }
 
@@ -1475,7 +1482,7 @@ product-info.ks-pdp .breadcrumb {
 .ks-pdp .ks-location-dialog h2,
 .ks-pdp .ks-size-dialog h2 {
   margin: 0 0 12px;
-  font-family: GaramondMTPro, Palatino, "Times New Roman", serif;
+  font-family: KateSerifRegular, Baskerville, Georgia, serif;
   font-size: 28px;
   font-weight: 400;
 }
@@ -1636,11 +1643,11 @@ product-info.ks-pdp .breadcrumb {
     grid-column: 1;
     grid-row: 1;
     margin: 0 !important;
-    font-family: Helvetica, Arial, sans-serif !important;
-    font-size: 22px !important;
-    font-weight: 700 !important;
-    line-height: 1.25 !important;
-    letter-spacing: -0.02em !important;
+    font-family: KateSerifRegular, Baskerville, Georgia, serif !important;
+    font-size: 24px !important;
+    font-weight: 400 !important;
+    line-height: 28px !important;
+    letter-spacing: 0 !important;
     text-align: left !important;
     color: #111 !important;
   }
@@ -1652,7 +1659,7 @@ product-info.ks-pdp .breadcrumb {
     align-items: center;
     gap: 4px;
     margin-top: 4px;
-    font-family: Helvetica, Arial, sans-serif;
+    font-family: MaisonNeueBook, Arial, sans-serif;
     font-size: 13px;
     font-weight: 500;
     color: #111;
@@ -1673,7 +1680,7 @@ product-info.ks-pdp .breadcrumb {
   .ks-pdp .price,
   .ks-pdp .price-item,
   .ks-pdp .price__container {
-    font-family: Helvetica, Arial, sans-serif !important;
+    font-family: MaisonNeueMedium, Arial, sans-serif !important;
     font-size: 16px !important;
     font-weight: 500 !important;
     text-align: left !important;
@@ -1715,14 +1722,14 @@ product-info.ks-pdp .breadcrumb {
     display: block !important;
     margin: 0 0 18px !important;
     color: #222 !important;
-    font-family: Helvetica, Arial, sans-serif !important;
+    font-family: MaisonNeueBook, Arial, sans-serif !important;
     font-size: 14px !important;
     font-weight: 400 !important;
   }
 
   .ks-pdp .ks-size-legend {
     margin: 0 0 12px !important;
-    font-family: Helvetica, Arial, sans-serif;
+    font-family: MaisonNeueBook, Arial, sans-serif;
     font-size: 15px;
     color: #111;
   }
@@ -1766,7 +1773,7 @@ product-info.ks-pdp .breadcrumb {
   .ks-pdp .ks-size-guide {
     margin: 0 !important;
     padding: 0;
-    font-family: Helvetica, Arial, sans-serif;
+    font-family: MaisonNeueBook, Arial, sans-serif;
     font-size: 14px;
     font-weight: 600;
     text-decoration: underline;
@@ -1774,7 +1781,7 @@ product-info.ks-pdp .breadcrumb {
   }
 
   .ks-pdp .ks-size-fit {
-    font-family: Helvetica, Arial, sans-serif;
+    font-family: MaisonNeueBook, Arial, sans-serif;
     font-size: 14px;
     font-weight: 500;
     color: #111;

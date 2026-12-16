@@ -299,7 +299,7 @@
       }
       {% if request.locale.iso_code == 'en' %}
         body {
-          font-family: HelveticaLTW05-Roman;
+          font-family: MaisonNeueBook, Arial, sans-serif;
         }
       {% endif %}
 
@@ -307,10 +307,31 @@
         color: #1A202C;
         font-weight: 400;
       }
+      {% if request.locale.iso_code == 'en' %}
       #MainContent,
       #MainContent *:not(svg) {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif !important;
+        font-family: MaisonNeueBook, Arial, sans-serif !important;
       }
+      #MainContent h1,
+      #MainContent h2,
+      #MainContent .collection-hero__title,
+      #MainContent .product__title,
+      #MainContent .product__title h1,
+      #MainContent .product__title h2,
+      #MainContent .ks-col-banner__line,
+      #MainContent .ks-col-banner__offer,
+      #MainContent .ks-details__heading {
+        font-family: KateSerifRegular, Baskerville, Georgia, serif !important;
+        font-weight: 400;
+      }
+      #MainContent .price,
+      #MainContent .price-item,
+      #MainContent .card-product-price,
+      #MainContent .badge,
+      #MainContent .product-badge {
+        font-family: MaisonNeueMedium, Arial, sans-serif !important;
+      }
+      {% endif %}
       
       {% assign button_position = settings.floating_button-position | default: "middle-right" %}
       {% if button_position == "middle-left" %}
@@ -427,6 +448,41 @@
           font-weight: 400;
           font-display: swap;
           src: url('https://cdn.shopify.com/s/files/1/0360/3746/0012/files/neue_helvetica_53_extended-v1.1_5443b974-0104-49f9-8c7a-9b3920361d61.woff2?v=1774964316') format('woff2');
+        }
+        @font-face {
+          font-family: MaisonNeueBook;
+          font-style: normal;
+          font-weight: 400;
+          font-display: swap;
+          src: url('https://assets.katespade.com/na/fonts/MaisonNeueBook.woff2') format('woff2');
+        }
+        @font-face {
+          font-family: MaisonNeueMedium;
+          font-style: normal;
+          font-weight: 400;
+          font-display: swap;
+          src: url('https://assets.katespade.com/na/fonts/MaisonNeueMedium.woff2') format('woff2');
+        }
+        @font-face {
+          font-family: MaisonNeueLight;
+          font-style: normal;
+          font-weight: 400;
+          font-display: swap;
+          src: url('https://assets.katespade.com/na/fonts/MaisonNeueLight.woff2') format('woff2');
+        }
+        @font-face {
+          font-family: KateSerifRegular;
+          font-style: normal;
+          font-weight: 400;
+          font-display: swap;
+          src: url('https://assets.katespade.com/na/fonts/KateSerifRegular.woff2') format('woff2');
+        }
+        @font-face {
+          font-family: KateSerifItalic;
+          font-style: italic;
+          font-weight: 400;
+          font-display: swap;
+          src: url('https://assets.katespade.com/na/fonts/KateSerifItalic.woff2') format('woff2');
         }
       {% endstyle %}
       {{ 'custom-fonts-en.css' | asset_url | stylesheet_tag }}

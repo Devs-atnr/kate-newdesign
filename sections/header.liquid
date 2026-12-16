@@ -81,7 +81,7 @@
   cursor: pointer;
   background: #fff;
   font-size: 14px;
-  font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+  font-family: MaisonNeueBook, Arial, sans-serif;
   font-weight: 400;
   letter-spacing: 0.01em;
   line-height: 1.35;
@@ -90,7 +90,7 @@
 }
 
   .mega-menu__nested-item a {
-    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-family: MaisonNeueBook, Arial, sans-serif;
     font-size: 14px;
     color: #000;
     font-weight: 400;
@@ -505,7 +505,7 @@ button.mega-menu__tab.active {
     margin: 0 !important;
     padding: 0 20px 2px 0 !important;
     font-size: 13px !important;
-    font-family: Helvetica, Arial, sans-serif !important;
+    font-family: MaisonNeueBook, Arial, sans-serif !important;
     color: inherit !important;
     background: transparent !important;
     border: 0 !important;
@@ -765,7 +765,7 @@ transform: scale(1.03);
   .header--top-center .header__inline-menu summary.list-menu__item,
   .header--top-center .header__inline-menu .header__menu-item span {
     padding: 8px 0 !important;
-    font-family: var(--nav-font, HelveticaLTPro-Roman, Helvetica, Arial, sans-serif);
+    font-family: var(--nav-font, MaisonNeueBook, Arial, sans-serif);
     font-size: var(--nav-size, 11px);
     font-weight: var(--nav-weight, 500);
     letter-spacing: var(--nav-spacing, 0.12em);
@@ -3189,8 +3189,10 @@ document.addEventListener("DOMContentLoaded", function () {
       "type": "select",
       "id": "nav_font",
       "label": "Navigation font",
-      "default": "HelveticaLTPro-Roman, Helvetica, Arial, sans-serif",
+      "default": "MaisonNeueBook, Arial, sans-serif",
       "options": [
+        { "value": "MaisonNeueBook, Arial, sans-serif", "label": "Maison Neue Book" },
+        { "value": "MaisonNeueMedium, Arial, sans-serif", "label": "Maison Neue Medium" },
         { "value": "HelveticaLTPro-Roman, Helvetica, Arial, sans-serif", "label": "Helvetica LT Pro" },
         { "value": "Helvetica, Arial, sans-serif", "label": "Helvetica" },
         { "value": "Georgia, Times New Roman, serif", "label": "Georgia" },

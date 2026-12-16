@@ -61,21 +61,46 @@
     background: none !important;
   }
 
+  #shopify-section-{{ section.id }} .product-media-slider,
+  #shopify-section-{{ section.id }} .main-product-media,
+  #shopify-section-{{ section.id }} .main-product-media img {
+    background: #f0f0f0 !important;
+    background-color: #f0f0f0 !important;
+  }
+
+  #shopify-section-{{ section.id }} .card-product-info,
   #shopify-section-{{ section.id }} .card-information,
   #shopify-section-{{ section.id }} .card__content,
   #shopify-section-{{ section.id }} .card__heading,
-  #shopify-section-{{ section.id }} .price {
-    text-align: center;
+  #shopify-section-{{ section.id }} .price,
+  #shopify-section-{{ section.id }} .card-product-price {
+    text-align: left;
   }
 
-  #shopify-section-{{ section.id }} .card__heading {
-    font-size: 1.3rem;
-    line-height: 1.35;
+  #shopify-section-{{ section.id }} .card__heading,
+  #shopify-section-{{ section.id }} .card__heading a {
+    font-size: 16px;
+    line-height: 21.6px;
     font-weight: 400;
+    color: #000;
+    letter-spacing: 0;
+    text-decoration: none;
   }
 
-  #shopify-section-{{ section.id }} .price {
-    font-size: 1.3rem;
+  #shopify-section-{{ section.id }} .card-product-price,
+  #shopify-section-{{ section.id }} .card-product-price .price-item--regular {
+    font-size: 14px;
+    line-height: 18.9px;
+    font-weight: 500;
+    color: #000;
+    letter-spacing: 0;
+  }
+
+  #shopify-section-{{ section.id }} .card-product-price .price-item--sale {
+    margin-left: 8px;
+    color: #6d6d6d;
+    font-weight: 400;
+    text-decoration: line-through;
   }
 
   #shopify-section-{{ section.id }} .facets .product-count {

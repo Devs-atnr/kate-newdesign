@@ -215,7 +215,8 @@
   list-style: none;
   cursor: pointer;
   background: #fff !important;
-  color: #222;
+  color: #4a4a4a;
+  font-family: MaisonNeueBook, Arial, sans-serif;
   border: 1px solid #d4d4d4 !important;
   border-radius: 9999px !important;
   font-size: 14px !important;
@@ -298,9 +299,12 @@
 }
 
 .facets .facet-filters__sort {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: #111;
+  font-family: MaisonNeueBook, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 /* Hide Dawn native caret next to custom sort dropdown */

@@ -284,6 +284,17 @@ Product Card with Swiper Slider, Variant Image Filtering, Color + Sizes Swatches
       <a href="{{ card_product.url }}?variant={{ current_variant.id }}">{{ card_product.title }}</a>
     </h3>
 
+<div class="card-product-price" data-price-container>
+<div class="price__container">
+  <div class="price__regular">
+    <span class="price-item price-item--regular">{{ current_variant.price | money }}</span>
+    {% if current_variant.compare_at_price > current_variant.price %}
+      <span class="price-item price-item--sale">{{ current_variant.compare_at_price | money }}</span>
+    {% endif %}
+  </div>
+</div>
+</div>
+
     <!-- Color Swatches -->
     <div class="card-product-swatches">
       <div class="swiper-button-prev swatch-button-prev hide-on-mob">&nbsp;</div>
@@ -340,16 +351,6 @@ Product Card with Swiper Slider, Variant Image Filtering, Color + Sizes Swatches
       </div>
       <div class="swiper-button-next swatch-button-next hide-on-mob">&nbsp;</div>
     </div>
-<div class="card-product-price" data-price-container>
-<div class="price__container">
-  <div class="price__regular">
-    <span class="price-item price-item--regular">{{ current_variant.price | money }}</span>
-    {% if current_variant.compare_at_price > current_variant.price %}
-      <span class="price-item price-item--sale">{{ current_variant.compare_at_price | money }}</span>
-    {% endif %}
-  </div>
-</div>
-</div>
 <div class="hide-on-desktop">
 {% if has_size_option %}
                 <button

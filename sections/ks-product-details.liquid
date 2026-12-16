@@ -844,28 +844,32 @@
   .ks-details__pager-pill {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    min-height: 16px;
-    padding: 7px 12px;
+    justify-content: center;
+    gap: 6px;
+    min-height: 22px;
+    padding: 6px 10px;
     border-radius: 999px;
-    background: #fff;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    background: #ffffff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
   }
 
   .ks-details__dot {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     padding: 0;
     border: 0;
     border-radius: 999px;
-    background: #d5d5d5;
+    background: #c8c8c8;
     cursor: pointer;
-    transition: width 160ms ease, background-color 160ms ease;
+    flex: 0 0 auto;
+    transition: width 160ms ease, background-color 160ms ease, border-radius 160ms ease;
   }
 
   .ks-details__dot.is-active {
-    width: 22px;
-    background: #000;
+    width: 18px;
+    height: 6px;
+    background: #000000;
+    border-radius: 999px;
   }
 
   @media screen and (max-width: 989px) {
@@ -1028,25 +1032,31 @@
       return best;
     }
 
-    if (panels.length > 0 && pager && pill) {
+    if (pager && pill) {
+      var count = Math.max(panels.length, 1);
       pager.hidden = false;
-      panels.forEach(function (_, i) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'ks-details__dot' + (i === 0 ? ' is-active' : '');
-        btn.setAttribute('aria-label', 'Panel ' + (i + 1));
-        btn.addEventListener('click', function () {
-          go(i);
-        });
-        pill.appendChild(btn);
-      });
-      track.addEventListener(
-        'scroll',
-        function () {
-          updateDots(currentIndex());
-        },
-        { passive: true }
-      );
+      pill.innerHTML = '';
+      for (var i = 0; i < count; i++) {
+        (function (index) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ks-details__dot' + (index === 0 ? ' is-active' : '');
+          btn.setAttribute('aria-label', 'Panel ' + (index + 1));
+          btn.addEventListener('click', function () {
+            go(index);
+          });
+          pill.appendChild(btn);
+        })(i);
+      }
+      if (track) {
+        track.addEventListener(
+          'scroll',
+          function () {
+            updateDots(currentIndex());
+          },
+          { passive: true }
+        );
+      }
     }
 
     root.addEventListener('click', function (event) {

@@ -160,6 +160,18 @@
             "show_hotspot": true,
             "hotspot_x": 50,
             "hotspot_y": 48,
+            "hotspot_label": "Leather",
+            "hotspot_text": ""
+          }
+        },
+        "panel_details": {
+          "type": "panel",
+          "settings": {
+            "title": "Details",
+            "image_metafield_key": "",
+            "show_hotspot": false,
+            "hotspot_x": 50,
+            "hotspot_y": 48,
             "hotspot_label": "",
             "hotspot_text": ""
           }
@@ -173,7 +185,8 @@
         "feature_3",
         "feature_4",
         "detail_additional",
-        "panel_materials"
+        "panel_materials",
+        "panel_details"
       ],
       "settings": {
         "heading": "Product details",

@@ -219,25 +219,22 @@
     border-radius: 0;
     background: #111;
     color: #fff;
-    font-family: var(--ks-sans);
+    font-family: var(--ks-sans) !important;
     font-size: 13px;
     font-weight: 400;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  .ks-auth__submit:hover,
+  .ks-auth__submit:focus-visible {
+    background: #2f6b1f;
+    color: #fff;
   }
   .ks-auth__submit[hidden],
   .ks-auth__step[hidden],
   .ks-auth__panel[hidden] { display: none !important; }
-  .ks-auth__forgot {
-    display: inline-block;
-    margin-top: 12px;
-    color: #111;
-    font-family: var(--ks-sans);
-    font-size: 14px;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
   .ks-auth__rules {
     margin: -4px 0 16px;
     padding: 0;
@@ -245,10 +242,10 @@
   }
   .ks-auth__rules li {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 8px;
-    margin: 0 0 6px;
-    color: #757575;
+    margin: 0 0 8px;
+    color: #111;
     font-family: var(--ks-sans) !important;
     font-size: 12px !important;
     line-height: 1.35;
@@ -256,9 +253,10 @@
   .ks-auth__rule-icon {
     width: 16px;
     height: 16px;
-    margin-top: 1px;
+    margin-top: 0;
     flex: 0 0 16px;
-    color: #bdbdbd;
+    color: #c8c8c8;
+    transition: color 0.2s ease;
   }
   .ks-auth__rules li.is-met { color: #111; }
   .ks-auth__rules li.is-met .ks-auth__rule-icon { color: #111; }
@@ -335,7 +333,8 @@
 
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
   <symbol id="icon-form-check-16-outline" viewBox="0 0 16 16">
-    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.2 8.2 6.4 11.4 12.8 4.6"/>
+    <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1"/>
+    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" d="M4.6 8.15 6.9 10.4 11.5 5.5"/>
   </symbol>
 </svg>
 
@@ -394,30 +393,9 @@
 
             <button type="button" class="ks-auth__submit" data-ks-continue {% if form.errors %}hidden{% endif %}>Continue</button>
             <button type="submit" class="ks-auth__submit" data-ks-submit {% unless form.errors %}hidden{% endunless %}>Sign In</button>
-            <a class="ks-auth__forgot" href="#recover" data-ks-forgot>Forgot password?</a>
           {%- else -%}
             <button type="submit" class="ks-auth__submit">Continue</button>
           {%- endif -%}
-        {%- endform -%}
-      </div>
-
-      <div class="ks-auth__panel" id="recover" data-ks-recover-panel hidden>
-        <h2 class="ks-auth__title">Reset your password</h2>
-        <p class="ks-auth__lead">We will email you a link to choose a new password.</p>
-        {%- form 'recover_customer_password', novalidate: 'novalidate', id: 'ks-recover-form' -%}
-          <div class="ks-auth__form-error" data-ks-form-error {% unless form.errors %}hidden{% endunless %}>
-            {%- if form.errors -%}{{ form.errors | default_errors }}{%- endif -%}
-          </div>
-          {%- if form.posted_successfully? -%}
-            <p class="ks-auth__lead">Check your email for a reset link.</p>
-          {%- endif -%}
-          <div class="ks-auth__field" data-ks-field>
-            <input type="email" name="email" id="RecoverEmail" autocomplete="email" placeholder="Email Address" required data-ks-required="Email address is required." data-ks-email="Please enter a valid email address.">
-            <label class="ks-auth__label" for="RecoverEmail">Email Address</label>
-            <p class="ks-auth__hint" data-ks-hint></p>
-          </div>
-          <button type="submit" class="ks-auth__submit">Send reset link</button>
-          <a class="ks-auth__forgot" href="#login" data-ks-back>Back to sign in</a>
         {%- endform -%}
       </div>
     </div>
@@ -657,36 +635,6 @@
       loginForm.addEventListener('submit', function (event) {
         if (!validateForm(loginForm)) event.preventDefault();
       });
-    }
-
-    var recoverForm = document.getElementById('ks-recover-form');
-    if (recoverForm) {
-      recoverForm.addEventListener('submit', function (event) {
-        if (!validateForm(recoverForm)) event.preventDefault();
-      });
-    }
-
-    var loginPanel = document.querySelector('[data-ks-login-panel]');
-    var recoverPanel = document.querySelector('[data-ks-recover-panel]');
-    var forgot = document.querySelector('[data-ks-forgot]');
-    var back = document.querySelector('[data-ks-back]');
-    if (forgot && recoverPanel && loginPanel) {
-      forgot.addEventListener('click', function (event) {
-        event.preventDefault();
-        loginPanel.hidden = true;
-        recoverPanel.hidden = false;
-      });
-    }
-    if (back && recoverPanel && loginPanel) {
-      back.addEventListener('click', function (event) {
-        event.preventDefault();
-        recoverPanel.hidden = true;
-        loginPanel.hidden = false;
-      });
-    }
-    if (window.location.hash === '#recover' && recoverPanel && loginPanel) {
-      loginPanel.hidden = true;
-      recoverPanel.hidden = false;
     }
 
     var registerForm = document.getElementById('ks-register-form');

@@ -248,12 +248,33 @@
         return best;
       }
 
-      function scrollToIndex(index, behavior) {
+      function slideLeft(index) {
         var items = allSlides();
         var target = items[index];
-        if (!target) return;
-        var left = target.offsetLeft - (track.clientWidth - target.offsetWidth) / 2;
-        track.scrollTo({ left: Math.max(0, left), behavior: behavior || 'smooth' });
+        if (!target) return null;
+        return Math.max(0, target.offsetLeft - (track.clientWidth - target.offsetWidth) / 2);
+      }
+
+      function scrollToIndex(index) {
+        var left = slideLeft(index);
+        if (left == null) return;
+        track.style.scrollBehavior = 'smooth';
+        track.scrollTo({ left: left, behavior: 'smooth' });
+      }
+
+      function jumpTo(index) {
+        var left = slideLeft(index);
+        if (left == null) return;
+        jumping = true;
+        var snap = track.style.scrollSnapType;
+        track.style.scrollSnapType = 'none';
+        track.style.scrollBehavior = 'auto';
+        track.scrollLeft = left;
+        requestAnimationFrame(function () {
+          track.style.scrollSnapType = snap || '';
+          jumping = false;
+          enableArrows();
+        });
       }
 
       function enableArrows() {
@@ -271,16 +292,19 @@
       var jumping = false;
       var animTimer;
 
+      function realIndexForClone(index) {
+        var items = allSlides();
+        if (index <= 0) return items.length - 2;
+        return 1;
+      }
+
       function settleClones() {
         if (!looping || jumping) return;
         var items = allSlides();
         var i = currentIndex();
         var item = items[i];
         if (!item || !item.classList.contains('is-clone')) return;
-        jumping = true;
-        var to = i === 0 ? items.length - 2 : 1;
-        scrollToIndex(to, 'auto');
-        jumping = false;
+        jumpTo(realIndexForClone(i));
       }
 
       function go(dir) {
@@ -288,17 +312,23 @@
         var items = allSlides();
         if (items.length < 2) return;
         var from = currentIndex();
+        var current = items[from];
+        if (current && current.classList.contains('is-clone')) {
+          from = realIndexForClone(from);
+          jumpTo(from);
+        }
         var to = from + dir;
-        if (to < 0) to = items.length - 1;
-        if (to >= items.length) to = 0;
+        if (to < 0) to = 0;
+        if (to > items.length - 1) to = items.length - 1;
+        if (to === from) return;
         animating = true;
-        scrollToIndex(to, 'smooth');
+        scrollToIndex(to);
         clearTimeout(animTimer);
         animTimer = setTimeout(function () {
           animating = false;
           settleClones();
           enableArrows();
-        }, 420);
+        }, 480);
       }
 
       function onArrowClick(dir) {
@@ -329,13 +359,13 @@
         enableArrows();
       });
       window.addEventListener('resize', function () {
-        scrollToIndex(currentIndex(), 'auto');
+        jumpTo(currentIndex());
         enableArrows();
       });
 
       enableArrows();
       requestAnimationFrame(function () {
-        scrollToIndex(looping ? 1 : 0, 'auto');
+        jumpTo(looping ? 1 : 0);
         enableArrows();
       });
     })();

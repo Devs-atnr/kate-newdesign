@@ -165,7 +165,7 @@ product-info.ks-pdp .breadcrumb {
   scroll-padding-inline: 0 !important;
   scroll-padding-left: 0 !important;
   scroll-padding-right: 0 !important;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
@@ -491,7 +491,8 @@ product-info.ks-pdp .breadcrumb {
 
   .ks-pdp .product__media-list,
   .ks-pdp .ks-pdp-gallery-track {
-    --ks-gallery-peek: 15%;
+    --ks-gallery-peek: 20%;
+    scroll-behavior: auto !important;
   }
 
   .ks-pdp .product__media-item,
@@ -501,11 +502,11 @@ product-info.ks-pdp .breadcrumb {
   .ks-pdp.product--thumbnail_slider .product__media-item:not(.is-active),
   .ks-pdp.product--thumbnail .product__media-item:not(.is-active),
   .ks-pdp .grid--peek .product__media-item {
-    flex: 0 0 70% !important;
-    flex-basis: 70% !important;
-    width: 70% !important;
-    max-width: 70% !important;
-    min-width: 70% !important;
+    flex: 0 0 60% !important;
+    flex-basis: 60% !important;
+    width: 60% !important;
+    max-width: 60% !important;
+    min-width: 60% !important;
     scroll-snap-align: center !important;
   }
 

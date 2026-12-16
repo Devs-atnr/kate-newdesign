@@ -368,20 +368,33 @@ product-info.ks-pdp .breadcrumb {
 }
 
 @media screen and (max-width: 749px) {
+  .shopify-section:has(> product-info.ks-pdp),
+  product-info.ks-pdp {
+    background: #f5f5f5 !important;
+    padding: 0 !important;
+  }
+
   .ks-pdp .product.grid {
-    padding: 8px 12px 24px;
-    background: #fff;
+    padding: 0;
+    background: #f5f5f5;
+  }
+
+  .ks-pdp .product__media-wrapper,
+  .ks-pdp media-gallery {
+    width: 100%;
+    background: #f5f5f5 !important;
   }
 
   .ks-pdp slider-component.slider-mobile-gutter {
     margin: 0;
     width: 100%;
-    height: 390px;
+    height: min(72vw, 430px);
     min-height: 360px;
-    max-height: none;
-    background: #f3f3f3 !important;
+    max-height: 460px;
+    background: #f5f5f5 !important;
     border: 0 !important;
-    border-radius: 16px;
+    border-radius: 0;
+    overflow: hidden !important;
   }
 
   .ks-pdp .product__media-list,
@@ -392,6 +405,7 @@ product-info.ks-pdp .breadcrumb {
     padding-inline-start: 0 !important;
     scroll-padding: 0 !important;
     scroll-padding-inline: 0 !important;
+    background: #f5f5f5 !important;
   }
 
   .ks-pdp .product__media-item,
@@ -402,16 +416,17 @@ product-info.ks-pdp .breadcrumb {
     max-width: 100% !important;
     min-width: 100% !important;
     scroll-snap-align: start !important;
+    background: #f5f5f5 !important;
   }
 
   .ks-pdp .product__media img,
   .ks-pdp .media img,
   .ks-pdp .product-media-container img,
   .ks-pdp .deferred-media img {
-    width: min(320px, 86%) !important;
-    height: min(340px, 82%) !important;
-    max-width: min(320px, 86%) !important;
-    max-height: min(340px, 82%) !important;
+    width: 92% !important;
+    height: 88% !important;
+    max-width: 92% !important;
+    max-height: 88% !important;
   }
 
   .ks-pdp .ks-pdp-gallery-nav .slider-button {
@@ -419,15 +434,15 @@ product-info.ks-pdp .breadcrumb {
     height: 36px !important;
     min-width: 36px !important;
     min-height: 36px !important;
-    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.12);
   }
 
   .ks-pdp .ks-pdp-gallery-nav .slider-button--prev {
-    left: 10px;
+    left: 12px;
   }
 
   .ks-pdp .ks-pdp-gallery-nav .slider-button--next {
-    right: 10px;
+    right: 12px;
   }
 }
 
@@ -1556,7 +1571,7 @@ product-info.ks-pdp .breadcrumb {
 @media screen and (max-width: 749px) {
   .ks-pdp .product__info-wrapper {
     background: #fff !important;
-    padding: 18px 4px 28px !important;
+    padding: 18px 16px 28px !important;
   }
 
   .ks-pdp .top_elements,

@@ -1378,6 +1378,19 @@ transform: scale(1.03);
       transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0.4s ease !important;
       overflow: visible !important;
       background: #fff;
+      overscroll-behavior: none;
+    }
+    html:has(#Details-menu-drawer-container.menu-opening),
+    body:has(#Details-menu-drawer-container.menu-opening) {
+      overflow: hidden !important;
+      overscroll-behavior: none;
+    }
+    #shopify-section-{{ section.id }} .menu-drawer__inner-container {
+      height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
     }
     #shopify-section-{{ section.id }} details[open].menu-opening > .menu-drawer {
       transform: translateX(0) !important;
@@ -1557,15 +1570,43 @@ transform: scale(1.03);
     #shopify-section-{{ section.id }} .menu-drawer__navigation-container {
       display: flex;
       flex-direction: column;
+      min-height: 100%;
       padding-bottom: 0;
     }
     #shopify-section-{{ section.id }} .menu-drawer__navigation:first-of-type { flex: 1 1 auto; }
-    #shopify-section-{{ section.id }} .ks-drawer-extra { display: none !important; }
-    #shopify-section-{{ section.id }} .menu-drawer__utility-links {
-      background: #f8f4ea;
-      margin-top: auto;
-      padding: 8px 0 12px;
+    #shopify-section-{{ section.id }} .menu_bootem { display: contents; }
+    #shopify-section-{{ section.id }} .menu_bootem > .menu-drawer__account { display: none !important; }
+    #shopify-section-{{ section.id }} .menu-drawer__utility-links .svg-wrapper,
+    #shopify-section-{{ section.id }} .menu-drawer__utility-links svg,
+    #shopify-section-{{ section.id }} .wish-list-icon-header-mob svg {
+      width: 20px !important;
+      height: 20px !important;
+      min-width: 20px !important;
+      min-height: 20px !important;
+      max-width: 20px !important;
+      max-height: 20px !important;
     }
+    #shopify-section-{{ section.id }} .ks-drawer-extra {
+      display: block !important;
+      background: #fbf6ee;
+      border-top: 1px solid #eadfce;
+      margin: 0;
+      padding: 6px 0 28px;
+    }
+    #shopify-section-{{ section.id }} .ks-drawer-extra .menu-drawer__menu-item {
+      background: transparent !important;
+      padding: 16px 20px !important;
+    }
+    #shopify-section-{{ section.id }} .menu-drawer__utility-links {
+      display: flex;
+      flex-direction: column;
+      background: #fbf6ee;
+      margin-top: auto;
+      padding: 10px 0 4px;
+    }
+    #shopify-section-{{ section.id }} .menu-drawer__utility-links > .menu-drawer__account { order: 1; }
+    #shopify-section-{{ section.id }} .ks-drawer-country { order: 2; }
+    #shopify-section-{{ section.id }} .wish-list-icon-header-mob { order: 3; }
     #shopify-section-{{ section.id }} .menu-drawer__utility-links .menu-drawer__account,
     #shopify-section-{{ section.id }} .ks-drawer-country {
       display: flex;
@@ -2975,15 +3016,19 @@ padding: 0;
         <nav class="menu-drawer__navigation ks-drawer-extra">
   <ul class="menu-drawer__menu has-submenu list-menu" role="list">
 
-    {% assign menu_titles = "CUSTOMER CARE,SERVICES,STORES & SITES,ABOUT US" | split: "," %}
-    {% assign menu_handles = "customer-service,services,stores-sites,about-coach" | split: "," %}
+    {% assign menu_titles = "FEEDBACK,CUSTOMER CARE,SERVICES" | split: "," %}
+    {% assign menu_handles = "feedback,customer-service,services" | split: "," %}
 
-    {% for i in (0..menu_titles.size) %}
+    {% for i in (0..2) %}
       {% assign title = menu_titles[i] %}
       {% assign handle = menu_handles[i] %}
       {% assign submenu = linklists[handle] %}
 
-      {% if submenu and submenu.links != blank %}
+      {% if title == 'FEEDBACK' and submenu.links == blank %}
+        <li>
+          <a class="menu-drawer__menu-item list-menu__item link link--text focus-inset main_nav_Item" href="/pages/feedback">{{ title | escape }}</a>
+        </li>
+      {% elsif submenu and submenu.links != blank %}
         <li>
           <details id="Details-menu-drawer-menu-item-{{ handle }}" class="nav_Culture">
             <summary
@@ -3179,6 +3224,32 @@ document.addEventListener("DOMContentLoaded", function () {
     event.target.blur();
     openSearch();
   });
+
+  var menuDetails = document.getElementById('Details-menu-drawer-container');
+  var lockedScroll = 0;
+  function lockPage() {
+    lockedScroll = window.scrollY || document.documentElement.scrollTop || 0;
+    document.body.style.position = 'fixed';
+    document.body.style.top = '-' + lockedScroll + 'px';
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
+  }
+  function unlockPage() {
+    var top = document.body.style.top;
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+    if (top) window.scrollTo(0, lockedScroll);
+  }
+  if (menuDetails) {
+    menuDetails.addEventListener('toggle', function () {
+      if (menuDetails.open) lockPage();
+      else unlockPage();
+    });
+  }
 
   document.addEventListener('click', function (event) {
     if (event.target.closest('[data-open-mobile-search], .menu-drawer .-search, .mega-menu .search, .mega-menu__search')) {

@@ -36,6 +36,9 @@ class StickyHeader extends HTMLElement {
 
     setHeaderHeight() {
         document.documentElement.style.setProperty("--header-height", `${this.header.offsetHeight}px`);
+        const group = document.querySelector(".shopify-section-group-header-group");
+        const offset = group ? group.offsetHeight : this.header.offsetHeight;
+        document.documentElement.style.setProperty("--ks-header-offset", `${offset}px`);
         if (this.isMobileAlwaysSticky() && this.header) {
             this.header.classList.add("shopify-section-header-sticky");
             this.header.classList.remove("shopify-section-header-hidden");

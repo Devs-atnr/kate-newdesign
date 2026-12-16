@@ -6,12 +6,14 @@ class StickyHeader extends HTMLElement {
         this.header = document.querySelector(".section-header");
         this.headerIsAlwaysSticky = this.getAttribute("data-sticky-type") === "always" || this.getAttribute("data-sticky-type") === "reduce-logo-size";
         this.headerBounds = {};
+        this.mobileAlwaysStickyMq = window.matchMedia("(max-width: 989px)");
 
         this.setHeaderHeight();
 
+        this.mobileAlwaysStickyMq.addEventListener("change", this.setHeaderHeight.bind(this));
         window.matchMedia("(max-width: 990px)").addEventListener("change", this.setHeaderHeight.bind(this));
 
-        if (this.headerIsAlwaysSticky) {
+        if (this.headerIsAlwaysSticky || this.isMobileAlwaysSticky()) {
             this.header.classList.add("shopify-section-header-sticky");
         }
 
@@ -28,8 +30,16 @@ class StickyHeader extends HTMLElement {
         this.createObserver();
     }
 
+    isMobileAlwaysSticky() {
+        return this.mobileAlwaysStickyMq ? this.mobileAlwaysStickyMq.matches : window.matchMedia("(max-width: 989px)").matches;
+    }
+
     setHeaderHeight() {
         document.documentElement.style.setProperty("--header-height", `${this.header.offsetHeight}px`);
+        if (this.isMobileAlwaysSticky() && this.header) {
+            this.header.classList.add("shopify-section-header-sticky");
+            this.header.classList.remove("shopify-section-header-hidden");
+        }
     }
 
     disconnectedCallback() {
@@ -90,7 +100,7 @@ class StickyHeader extends HTMLElement {
     }
 
     hide() {
-        if (this.headerIsAlwaysSticky) return;
+        if (this.headerIsAlwaysSticky || this.isMobileAlwaysSticky()) return;
         if (this.isSearchPanelOpen()) return;
         this.header.classList.add("shopify-section-header-hidden", "shopify-section-header-sticky");
         this.closeMenuDisclosure();
@@ -98,13 +108,13 @@ class StickyHeader extends HTMLElement {
     }
 
     reveal() {
-        if (this.headerIsAlwaysSticky) return;
+        if (this.headerIsAlwaysSticky || this.isMobileAlwaysSticky()) return;
         this.header.classList.add("shopify-section-header-sticky", "animate");
         this.header.classList.remove("shopify-section-header-hidden");
     }
 
     reset() {
-        if (this.headerIsAlwaysSticky) return;
+        if (this.headerIsAlwaysSticky || this.isMobileAlwaysSticky()) return;
         this.header.classList.remove("shopify-section-header-hidden", "shopify-section-header-sticky", "animate");
     }
 

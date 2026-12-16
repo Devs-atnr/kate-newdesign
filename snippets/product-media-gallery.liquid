@@ -195,26 +195,50 @@
   <script>
     (function () {
       var root = document.getElementById('GalleryViewer-{{ section.id }}');
-      if (!root) return;
+      if (!root || root.dataset.ksGalleryInit === '1') return;
+      root.dataset.ksGalleryInit = '1';
+      root.enableSliderLooping = true;
+
       var track = root.querySelector('.product__media-list');
       var prev = root.querySelector('.slider-button--prev');
       var next = root.querySelector('.slider-button--next');
       if (!track) return;
 
-      function slides() {
+      function allSlides() {
         return Array.prototype.slice.call(track.querySelectorAll('.product__media-item'));
       }
 
+      function realSlides() {
+        return Array.prototype.slice.call(track.querySelectorAll('.product__media-item:not(.is-clone)'));
+      }
+
+      var looping = realSlides().length > 1;
+      if (looping && !track.dataset.ksCloned) {
+        var reals = realSlides();
+        var firstClone = reals[0].cloneNode(true);
+        var lastClone = reals[reals.length - 1].cloneNode(true);
+        [firstClone, lastClone].forEach(function (clone) {
+          clone.classList.add('is-clone');
+          clone.classList.remove('is-active');
+          clone.removeAttribute('id');
+          clone.setAttribute('aria-hidden', 'true');
+          clone.querySelectorAll('[id]').forEach(function (el) {
+            el.removeAttribute('id');
+          });
+        });
+        track.insertBefore(lastClone, reals[0]);
+        track.appendChild(firstClone);
+        track.dataset.ksCloned = '1';
+      }
+
       function currentIndex() {
-        var items = slides();
+        var items = allSlides();
         if (!items.length) return 0;
         var mid = track.scrollLeft + track.clientWidth / 2;
         var best = 0;
         var bestDist = Infinity;
         items.forEach(function (item, i) {
-          var box = item.getBoundingClientRect();
-          var trackBox = track.getBoundingClientRect();
-          var center = box.left - trackBox.left + track.scrollLeft + box.width / 2;
+          var center = item.offsetLeft + item.offsetWidth / 2;
           var dist = Math.abs(center - mid);
           if (dist < bestDist) {
             bestDist = dist;
@@ -225,66 +249,95 @@
       }
 
       function scrollToIndex(index, behavior) {
-        var items = slides();
+        var items = allSlides();
         var target = items[index];
         if (!target) return;
-        var trackBox = track.getBoundingClientRect();
-        var box = target.getBoundingClientRect();
-        var left = box.left - trackBox.left + track.scrollLeft - (track.clientWidth - box.width) / 2;
+        var left = target.offsetLeft - (track.clientWidth - target.offsetWidth) / 2;
         track.scrollTo({ left: Math.max(0, left), behavior: behavior || 'smooth' });
       }
 
+      function enableArrows() {
+        if (prev) {
+          prev.disabled = false;
+          prev.removeAttribute('disabled');
+        }
+        if (next) {
+          next.disabled = false;
+          next.removeAttribute('disabled');
+        }
+      }
+
       var animating = false;
+      var jumping = false;
       var animTimer;
 
-      function updateButtons() {
-        var items = slides();
+      function settleClones() {
+        if (!looping || jumping) return;
+        var items = allSlides();
         var i = currentIndex();
-        if (prev) prev.disabled = i <= 0;
-        if (next) next.disabled = i >= items.length - 1;
+        var item = items[i];
+        if (!item || !item.classList.contains('is-clone')) return;
+        jumping = true;
+        var to = i === 0 ? items.length - 2 : 1;
+        scrollToIndex(to, 'auto');
+        jumping = false;
       }
 
       function go(dir) {
         if (animating) return;
-        var items = slides();
+        var items = allSlides();
+        if (items.length < 2) return;
         var from = currentIndex();
-        var to = Math.max(0, Math.min(items.length - 1, from + dir));
-        if (to === from) return;
+        var to = from + dir;
+        if (to < 0) to = items.length - 1;
+        if (to >= items.length) to = 0;
         animating = true;
         scrollToIndex(to, 'smooth');
         clearTimeout(animTimer);
         animTimer = setTimeout(function () {
           animating = false;
-          updateButtons();
-        }, 380);
+          settleClones();
+          enableArrows();
+        }, 420);
       }
 
-      if (prev) {
-        prev.addEventListener('click', function (e) {
+      function onArrowClick(dir) {
+        return function (e) {
           e.preventDefault();
-          e.stopPropagation();
-          go(-1);
-        });
-      }
-      if (next) {
-        next.addEventListener('click', function (e) {
-          e.preventDefault();
-          e.stopPropagation();
-          go(1);
-        });
+          e.stopImmediatePropagation();
+          go(dir);
+        };
       }
 
-      track.addEventListener('scroll', updateButtons, { passive: true });
+      if (prev) prev.addEventListener('click', onArrowClick(-1), true);
+      if (next) next.addEventListener('click', onArrowClick(1), true);
+
+      var scrollTimer;
+      track.addEventListener(
+        'scroll',
+        function () {
+          enableArrows();
+          if (jumping || animating) return;
+          clearTimeout(scrollTimer);
+          scrollTimer = setTimeout(settleClones, 80);
+        },
+        { passive: true }
+      );
       track.addEventListener('scrollend', function () {
         animating = false;
-        updateButtons();
+        settleClones();
+        enableArrows();
       });
       window.addEventListener('resize', function () {
         scrollToIndex(currentIndex(), 'auto');
-        updateButtons();
+        enableArrows();
       });
-      scrollToIndex(0, 'auto');
-      updateButtons();
+
+      enableArrows();
+      requestAnimationFrame(function () {
+        scrollToIndex(looping ? 1 : 0, 'auto');
+        enableArrows();
+      });
     })();
   </script>
   {%- if first_3d_model -%}

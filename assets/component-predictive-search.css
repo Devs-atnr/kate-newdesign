@@ -806,11 +806,111 @@ ul#predictive-search-results-products-list li {
   border-color: #eadfce;
   background: #fff8ee;
 }
+.header.is-mobile-search .ks-ask--mobile[hidden],
+.header.is-mobile-search .ks-ask[hidden] {
+  display: none !important;
+}
 .header.is-mobile-search .ks-ask--mobile .ks-ask__title { color: #d90804; }
 .header.is-mobile-search .ks-search-empty {
   min-height: 0;
-  padding: 12px 0 32px;
+  padding: 4px 0 32px;
   background: var(--ks-search-mobile-bg, #f2f2f2);
+}
+.header.is-mobile-search .afterOpen.page-width,
+.header.is-mobile-search .predictive-search__results-groups-wrapper.page-width {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.header.is-mobile-search .ks-search-none {
+  margin: 4px 0 22px;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #111;
+}
+.header.is-mobile-search .predictive-search__result-group.suggestor {
+  display: block !important;
+  margin: 0 0 18px;
+}
+.header.is-mobile-search .suggestor .predictive-search__heading,
+.header.is-mobile-search .ks-search-results__all,
+.header.is-mobile-search .predictive-search__search-for-button {
+  display: none !important;
+}
+.header.is-mobile-search .suggestor .predictive-search__results-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.header.is-mobile-search .suggestor .predictive-search__item {
+  display: block !important;
+  flex-direction: row !important;
+  padding: 8px 0;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #111;
+  text-decoration: none;
+}
+.header.is-mobile-search .suggestor mark,
+.header.is-mobile-search .suggestor .predictive-search__item-heading {
+  background: none;
+  font-weight: 700;
+  font-size: 16px;
+  margin: 0;
+}
+.header.is-mobile-search .predictive-search__results-groups-wrapper {
+  display: block !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+.header.is-mobile-search .predictive-search__result-group.moreproductive {
+  width: 100% !important;
+  margin: 0 !important;
+}
+.header.is-mobile-search .ks-search-results__head {
+  margin: 0 0 14px;
+}
+.header.is-mobile-search .ks-search-results__head .predictive-search__heading {
+  font-family: "Palatino Linotype", Palatino, Georgia, serif !important;
+  font-size: 22px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  line-height: 1.2;
+}
+.header.is-mobile-search ul#predictive-search-results-products-list {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 16px 10px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+}
+.header.is-mobile-search ul#predictive-search-results-products-list li {
+  width: auto !important;
+  flex: none !important;
+}
+.header.is-mobile-search .predictive-search__item--link-with-thumbnail {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 8px;
+  text-align: center;
+}
+.header.is-mobile-search .predictive-search__item-content--centered,
+.header.is-mobile-search .ks-result-card__copy {
+  flex: none !important;
+  width: 100% !important;
+  text-align: center;
+}
+.header.is-mobile-search .ks-result-card__title,
+.header.is-mobile-search .ks-result-card__price {
+  text-align: center;
+  font-size: 12px;
 }
 @media screen and (min-width: 990px) {
   .ks-search-empty__mobile { display: none !important; }

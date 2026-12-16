@@ -288,6 +288,10 @@ setupEventListeners() {
   }
 
   placePanel() {
+    if (window.matchMedia('(max-width: 989px)').matches) {
+      if (this.beforeOpenContainer) this.beforeOpenContainer.style.top = '';
+      return;
+    }
     const header = document.querySelector('sticky-header, .header-wrapper, .header');
     if (!header || !this.beforeOpenContainer) return;
     const top = Math.max(0, Math.round(header.getBoundingClientRect().bottom));
@@ -481,6 +485,18 @@ setupEventListeners() {
     this.predictiveSearchResults.innerHTML = markup;
     this.bindGalleries(this.predictiveSearchResults);
     this.setAttribute('results', true);
+    const noResults = this.predictiveSearchResults.querySelector('.ks-search-none');
+    const mobile = window.matchMedia('(max-width: 989px)').matches;
+    if (noResults && mobile && this.beforeOpenContainer) {
+      this.beforeOpenContainer.hidden = false;
+      this.beforeOpenContainer.querySelectorAll('.ks-ask, .ks-ask--mobile').forEach((card) => {
+        card.hidden = true;
+      });
+    } else if (this.beforeOpenContainer) {
+      this.beforeOpenContainer.querySelectorAll('.ks-ask, .ks-ask--mobile').forEach((card) => {
+        card.hidden = false;
+      });
+    }
     this.setLiveRegionResults();
     this.open();
   }
@@ -547,7 +563,11 @@ setupEventListeners() {
   }
 
   open() {
-    this.predictiveSearchResults.style.maxHeight = this.resultsMaxHeight || `${this.getResultsMaxHeight()}px`;
+    if (window.matchMedia('(max-width: 989px)').matches) {
+      this.predictiveSearchResults.style.maxHeight = 'none';
+    } else {
+      this.predictiveSearchResults.style.maxHeight = this.resultsMaxHeight || `${this.getResultsMaxHeight()}px`;
+    }
     this.setAttribute('open', true);
     this.input.setAttribute('aria-expanded', true);
     this.isOpen = true;

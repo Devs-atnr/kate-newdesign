@@ -5,6 +5,11 @@
     | plus: predictive_search.resources.pages.size
     | plus: predictive_search.resources.articles.size
   %}
+  {%- if first_column_results_size == 0 and predictive_search.resources.products.size == 0 -%}
+    <div id="predictive-search-results" role="listbox">
+      <p class="ks-search-none">No results found</p>
+    </div>
+  {%- else -%}
   <div id="predictive-search-results" role="listbox">
     {%- if first_column_results_size > 0 or predictive_search.resources.products.size > 0 -%}
       <div
@@ -136,7 +141,7 @@
               role="group"
               aria-labelledby="predictive-search-products"
             >
-              {%- for product in predictive_search.resources.products limit: 4 -%}
+              {%- for product in predictive_search.resources.products limit: 9 -%}
                 <li
                   id="predictive-search-option-product-{{ forloop.index }}"
                   class="predictive-search__list-item"
@@ -271,7 +276,8 @@
         </span>
       </button>
     </div>
-  </div>
+    </div>
+  {%- endif -%}
 
   <span class="hidden" data-predictive-search-live-region-count-value>
     {% liquid

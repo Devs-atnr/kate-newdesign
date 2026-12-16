@@ -90,8 +90,8 @@
   #shopify-section-{{ section.id }} .ks-sitemap__heading {
     margin: 0 0 {{ section.settings.heading_margin }}px;
     color: var(--ks-sm-ink);
-    font-family: var(--ks-sm-med);
-    font-size: {{ section.settings.heading_size }}px;
+    font-family: "MaisonNeueBook", MaisonNeueBook, var(--ks-sm-sans);
+    font-size: 16px;
     font-weight: 500;
     line-height: 1.25;
     letter-spacing: 0.08em;
@@ -99,9 +99,9 @@
   }
 
   #shopify-section-{{ section.id }} .ks-sitemap__heading--plain {
-    font-family: var(--ks-sm-sans);
-    font-size: {{ section.settings.link_size }}px;
-    font-weight: 400;
+    font-family: "MaisonNeueBook", MaisonNeueBook, var(--ks-sm-sans);
+    font-size: 16px;
+    font-weight: 500;
     letter-spacing: 0;
     text-transform: none;
   }
@@ -133,9 +133,9 @@
   #shopify-section-{{ section.id }} .ks-sitemap__list a {
     display: inline-block;
     color: var(--ks-sm-ink);
-    font-family: var(--ks-sm-sans);
-    font-size: {{ section.settings.link_size }}px;
-    font-weight: 400;
+    font-family: "MaisonNeueMedium", MaisonNeueMedium, var(--ks-sm-med);
+    font-size: 14px;
+    font-weight: 500;
     line-height: 1.5;
     text-decoration: none;
   }
@@ -349,32 +349,12 @@
     },
     {
       "type": "range",
-      "id": "heading_size",
-      "min": 12,
-      "max": 22,
-      "step": 1,
-      "unit": "px",
-      "label": "Category heading size",
-      "default": 14
-    },
-    {
-      "type": "range",
       "id": "heading_margin",
       "min": 4,
       "max": 20,
       "step": 1,
       "unit": "px",
       "label": "Category heading bottom margin",
-      "default": 14
-    },
-    {
-      "type": "range",
-      "id": "link_size",
-      "min": 12,
-      "max": 16,
-      "step": 1,
-      "unit": "px",
-      "label": "Link size",
       "default": 14
     },
     {

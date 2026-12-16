@@ -85,6 +85,9 @@
     position: relative;
     margin: 0 0 16px;
   }
+  .ks-auth__field.is-invalid {
+    margin-bottom: 28px;
+  }
   .ks-auth__field input {
     width: 100%;
     max-height: 48px;
@@ -164,7 +167,7 @@
     border: 0;
     padding: 0;
     background: transparent;
-    color: #949494;
+    color: #101820;
     font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
     font-size: 12px !important;
     line-height: 48px;
@@ -177,12 +180,12 @@
   .ks-auth__info {
     position: absolute;
     top: 16px;
-    right: 8px;
+    right: 12px;
     width: 16px;
     height: 16px;
-    border: 1px solid #000;
+    border: 1px solid #949494;
     border-radius: 50%;
-    color: #000;
+    color: #949494;
     font-size: 11px;
     line-height: 14px;
     text-align: center;
@@ -191,10 +194,14 @@
   }
   .ks-auth__hint {
     display: none;
-    margin: 8px 0 0;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    margin: 0;
     color: var(--ks-berry);
-    font-family: var(--ks-sans) !important;
-    font-size: 0.75rem !important;
+    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
+    font-size: 12px !important;
     line-height: 1.35;
     letter-spacing: 0;
   }
@@ -354,7 +361,7 @@
     border-radius: 0;
     background: #fcf7e6;
     color: #949494;
-    font-family: var(--ks-sans) !important;
+    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
     font-size: 14px !important;
     font-weight: 400;
     letter-spacing: 0.4px;
@@ -362,40 +369,80 @@
     text-transform: uppercase;
     cursor: pointer;
   }
+  .ks-auth__tab + .ks-auth__tab {
+    border-left: 0;
+  }
   .ks-auth__tab.is-active {
     background: #101820;
     border-color: #101820;
     color: #fff;
   }
   .ks-auth__heading {
-    padding: 24px 0;
+    padding: 24px 0 0;
+  }
+  .ks-auth__heading .ks-auth__lead {
+    margin-bottom: 20px;
   }
   @media screen and (max-width: 768.98px) {
-    .ks-auth { padding: 0 12px 48px; }
+    .ks-auth {
+      padding: 0 0 48px !important;
+      max-width: none !important;
+    }
     .ks-auth__banner {
-      max-width: none;
-      margin: 0 -12px 0;
-      width: calc(100% + 24px);
+      max-width: none !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 16px 12px !important;
+      box-sizing: border-box;
     }
     .ks-auth__tabs {
-      display: flex;
+      display: flex !important;
       width: 100%;
-      margin: 0 0 0;
+      margin: 0;
+      box-sizing: border-box;
     }
     .ks-auth__grid {
-      grid-template-columns: 1fr;
-      max-width: none;
-      column-gap: 0;
+      display: block !important;
+      max-width: none !important;
+      width: 100%;
+      margin: 0;
+      padding: 0 12px;
+      box-sizing: border-box;
     }
-    .ks-auth__signin {
-      padding-right: 0;
-      border-right: 0;
+    .ks-auth__signin,
+    .ks-auth__register {
+      padding: 0 !important;
+      border: 0 !important;
+      width: 100%;
     }
-    .ks-auth__title { font-size: 36px !important; line-height: 1; }
+    .ks-auth__heading {
+      padding: 28px 0 0;
+    }
+    .ks-auth__title {
+      font-size: 36px !important;
+      line-height: 1.05 !important;
+      max-width: 12ch;
+    }
+    .ks-auth__lead {
+      font-size: 14px !important;
+      margin: 8px 0 20px !important;
+    }
     .ks-auth__label { font-size: 16px !important; }
+    .ks-auth__field { margin-bottom: 14px; }
+    .ks-auth__field.is-invalid { margin-bottom: 32px; }
+    .ks-auth__rules {
+      margin: 4px 0 18px;
+    }
     .ks-auth__rules li { font-size: 12px !important; }
+    .ks-auth__submit {
+      margin-top: 8px;
+      min-height: 50px;
+    }
+    .ks-auth__check {
+      margin-bottom: 18px;
+    }
     .ks-auth__pane[hidden] { display: none !important; }
-    .ks-auth__pane { padding-bottom: 3rem; }
+    .ks-auth__pane { padding-bottom: 2.5rem; }
   }
   @media screen and (min-width: 769px) {
     .ks-auth__tabs { display: none !important; }

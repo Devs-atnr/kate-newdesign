@@ -322,10 +322,10 @@ product-info.ks-pdp .breadcrumb {
   top: 50%;
   transform: translateY(-50%);
   z-index: 6;
-  width: 48px !important;
-  height: 48px !important;
-  min-width: 48px !important;
-  min-height: 48px !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
   padding: 0 !important;
   margin: 0 !important;
   border-radius: 50% !important;
@@ -392,9 +392,9 @@ product-info.ks-pdp .breadcrumb {
   .ks-pdp slider-component.slider-mobile-gutter {
     margin: 0;
     width: 100%;
-    height: min(72vw, 430px);
-    min-height: 360px;
-    max-height: 460px;
+    height: 550px !important;
+    min-height: 550px !important;
+    max-height: 550px !important;
     background: #f5f5f5 !important;
     border: 0 !important;
     border-radius: 0;
@@ -419,7 +419,8 @@ product-info.ks-pdp .breadcrumb {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 100% !important;
-    scroll-snap-align: start !important;
+    height: 550px !important;
+    scroll-snap-align: center !important;
     background: #f5f5f5 !important;
   }
 
@@ -428,29 +429,43 @@ product-info.ks-pdp .breadcrumb {
   .ks-pdp .product-media-container img,
   .ks-pdp .deferred-media img {
     width: auto !important;
-    height: auto !important;
-    max-width: 94% !important;
-    max-height: 90% !important;
+    height: 550px !important;
+    max-width: 100% !important;
+    max-height: 550px !important;
+    object-fit: contain !important;
+    object-position: center center !important;
   }
 
   .ks-pdp .overlay_active {
     display: none !important;
   }
 
+  .ks-pdp .ks-pdp-gallery-nav .slider-buttons,
+  .ks-pdp .ks-pdp-gallery-nav .slider-buttons.small-hide {
+    display: block !important;
+  }
+
   .ks-pdp .ks-pdp-gallery-nav .slider-button {
-    width: 36px !important;
-    height: 36px !important;
-    min-width: 36px !important;
-    min-height: 36px !important;
-    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.12);
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    background: #fff !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+  }
+
+  .ks-pdp .ks-pdp-gallery-nav .slider-button svg {
+    width: 16px !important;
+    height: 16px !important;
+    stroke: #111 !important;
   }
 
   .ks-pdp .ks-pdp-gallery-nav .slider-button--prev {
-    left: 12px;
+    left: 16px;
   }
 
   .ks-pdp .ks-pdp-gallery-nav .slider-button--next {
-    right: 12px;
+    right: 16px;
   }
 }
 

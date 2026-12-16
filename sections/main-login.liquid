@@ -1,465 +1,407 @@
 {{ 'customer.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
-  .section-{{ section.id }}-padding {
-    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  .ks-auth {
+    background: #fff;
+    color: #111;
+    padding: 28px 20px 72px;
+    font-family: Helvetica, Arial, sans-serif;
   }
-.new-cls {
-    display: none;
-}
-  @media screen and (min-width: 750px) {
-    .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top }}px;
-      padding-bottom: {{ section.settings.padding_bottom }}px;
-    }
-    .customer.login{
-          
-              {% if request.locale.iso_code == 'en' %}
-    border-right: solid 1px #d8d8d8 !important;
-                text-align: left !important;
-      {% else %}
-    border-left: solid 1px #d8d8d8 !important;
-      {% endif %}
-    }
-    
-      .customer .field label, .field__label{
-        {% if request.locale.iso_code == 'en' %}
-      left: calc(var(--inputs-border-width) + 2rem);
-            {% else %}
-     right: calc(var(--inputs-border-width) + 2rem);
-      {% endif %}
-      }
-    .toggle-password{
-      {% if request.locale.iso_code == 'en' %}
-      right: 10px;
-      {% else %}
-      left: 10px;
-       {% endif %}
-    }
+  .ks-auth__banner {
+    max-width: 920px;
+    margin: 0 auto 48px;
+    padding: 14px 20px;
+    background: #f6edd4;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.4;
   }
-  .customer.register{
-     {% if request.locale.iso_code == 'en' %}
-        text-align: left !important;
-     {% endif %}
+  .ks-auth__banner a {
+    color: #111;
+    text-underline-offset: 2px;
   }
-  .customer .field input, .field__input{
-     {% if request.locale.iso_code == 'ar' %}
-            text-align: right;
-     {% endif %}
+  .ks-auth__grid {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 72px;
+  }
+  .ks-auth__signin {
+    padding-right: 56px;
+    border-right: 1px solid #e6e6e6;
+  }
+  .ks-auth__title {
+    margin: 0 0 8px;
+    font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: 0;
+  }
+  .ks-auth__lead {
+    margin: 0 0 22px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .ks-auth__field {
+    position: relative;
+    margin: 0 0 14px;
+  }
+  .ks-auth__field input {
+    width: 100%;
+    height: 46px;
+    margin: 0;
+    padding: 0 14px;
+    border: 1px solid #cfcfcf;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+    color: #111;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 46px;
+  }
+  .ks-auth__field input::placeholder { color: #8a8a8a; opacity: 1; }
+  .ks-auth__field input:focus {
+    outline: 1px solid #111;
+    outline-offset: 0;
+    box-shadow: none;
+  }
+  .ks-auth__field--password input { padding-right: 64px; }
+  .ks-auth__show {
+    position: absolute;
+    top: 0;
+    right: 12px;
+    height: 46px;
+    border: 0;
+    background: transparent;
+    color: #222;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .ks-auth__info {
+    position: absolute;
+    top: 13px;
+    right: 12px;
+    width: 18px;
+    height: 18px;
+    border: 1px solid #111;
+    border-radius: 50%;
+    color: #111;
+    font-size: 12px;
+    line-height: 16px;
+    text-align: center;
+    cursor: help;
+  }
+  .ks-auth__submit {
+    display: block;
+    width: 100%;
+    height: 48px;
+    margin: 8px 0 0;
+    border: 0;
+    border-radius: 0;
+    background: #111;
+    color: #fff;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .ks-auth__submit[hidden],
+  .ks-auth__step[hidden],
+  .ks-auth__panel[hidden] { display: none !important; }
+  .ks-auth__forgot {
+    display: inline-block;
+    margin-top: 12px;
+    color: #111;
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .ks-auth__error {
+    margin: 0 0 12px;
+    color: #9b1c1c;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .ks-auth__rules {
+    margin: 2px 0 16px;
+    padding: 0;
+    list-style: none;
+  }
+  .ks-auth__rules li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 6px;
+    color: #666;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .ks-auth__rules li::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border: 1px solid #bdbdbd;
+    border-radius: 50%;
+    flex: 0 0 14px;
+  }
+  .ks-auth__rules li.is-met { color: #111; }
+  .ks-auth__rules li.is-met::before {
+    border-color: #111;
+    background: radial-gradient(circle, #111 0 3px, transparent 4px);
+  }
+  .ks-auth__check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0 0 16px;
+    color: #222;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .ks-auth__check input {
+    width: 16px;
+    height: 16px;
+    margin: 2px 0 0;
+    flex: 0 0 16px;
+    accent-color: #111;
+  }
+  .ks-auth__check a { color: #111; }
+  .ks-auth__fine {
+    margin: 14px 0 0;
+    color: #333;
+    font-size: 11px;
+    line-height: 1.45;
+    letter-spacing: 0.01em;
+  }
+  @media screen and (max-width: 749px) {
+    .ks-auth { padding: 16px 16px 48px; }
+    .ks-auth__banner { margin-bottom: 28px; font-size: 13px; }
+    .ks-auth__grid { grid-template-columns: 1fr; row-gap: 36px; }
+    .ks-auth__signin { padding-right: 0; border-right: 0; }
+    .ks-auth__title { font-size: 28px; }
   }
 {%- endstyle -%}
 
-{%- if section.settings.enable_shop_login_button == false -%}
-  {%- assign hide_shop_login_button = true -%}
-{%- endif -%}
+<div class="ks-auth">
+  <p class="ks-auth__banner">
+    Checking on the status of your order?
+    <a href="https://www.aramex.com/sa/en/track/shipments" target="_blank" rel="noopener">Look it up here.</a>
+  </p>
 
-<div class="msg page page-width"><p> Checking on the status of your order? <a href="https://www.aramex.com/sa/en/track/shipments" target="_blank"> Look it up here.</a>  </p></div> 
+  <div class="ks-auth__grid">
+    <div class="ks-auth__signin">
+      <div class="ks-auth__panel" data-ks-login-panel>
+        <h1 class="ks-auth__title" id="login">Sign In To Your Account</h1>
+        <p class="ks-auth__lead">Already have an account? Welcome back!</p>
 
-<!-- main-con  -->
-<div class="main-con page-width"> 
-  
-<div class="customer login section-{{ section.id }}-padding">
+        {%- form 'customer_login', novalidate: 'novalidate', id: 'ks-login-form' -%}
+          {%- if form.errors -%}
+            <div class="ks-auth__error" tabindex="-1" autofocus>
+              {{ form.errors | default_errors }}
+            </div>
+          {%- endif -%}
 
+          <div class="ks-auth__field">
+            <input
+              type="email"
+              name="customer[email]"
+              id="CustomerEmail"
+              autocomplete="email"
+              autocorrect="off"
+              autocapitalize="off"
+              placeholder="Email Address"
+              required
+              {% if form.errors contains 'form' %}aria-invalid="true"{% endif %}
+            >
+          </div>
 
-  <h2 id="login" tabindex="-1">
-    <!-- {{ 'customer.login_page.title' | t }} -->
-       Sign In To Your Account
-  </h2>
-  <div>
-    {%- if recover_success == true -%}
-      <h3 class="form__message" tabindex="-1" autofocus>
-        <span class="svg-wrapper">
-          {{- 'icon-success.svg' | inline_asset_content -}}
-        </span>
-        {{ 'customer.recover_password.success' | t }}
-      </h3>
-    {%- endif -%}
-    
-{%- form 'customer_login', novalidate: 'novalidate' -%}
-      {%- if form.errors -%}
-        <h2 class="form__message" tabindex="-1" autofocus>
-          <span class="visually-hidden">{{ 'accessibility.error' | t }} </span>
-          <span class="svg-wrapper">
-            {{- 'icon-error.svg' | inline_asset_content -}}
-          </span>
-          {{ 'templates.contact.form.error_heading' | t }}
-        </h2>
-        {{ form.errors | default_errors }}
-      {%- endif -%}
-    
+          {%- if form.password_needed -%}
+            <div class="ks-auth__step" data-ks-password-step {% unless form.errors %}hidden{% endunless %}>
+              <div class="ks-auth__field ks-auth__field--password">
+                <input
+                  type="password"
+                  name="customer[password]"
+                  id="CustomerPassword"
+                  autocomplete="current-password"
+                  placeholder="Password"
+                  {% if form.errors %}required{% endif %}
+                >
+                <button type="button" class="ks-auth__show" data-ks-show="CustomerPassword">Show</button>
+              </div>
+            </div>
 
-      {%- if shop.features.login_with_shop_classic_customer_accounts? -%}
-        <section name="sign-in-with-shop-provider">
-          {{ shop | login_button: hide_button: hide_shop_login_button }}
-
-          {%- unless hide_shop_login_button -%}
-            <p>
-              {{ 'customer.login_page.alternate_provider_separator' | t }}
-            </p>
-          {%- endunless -%}
-        </section>
-      {%- endif -%}
-
-      <div class="field">
-        <input
-          type="email"
-          name="customer[email]"
-          id="CustomerEmail"
-          autocomplete="email"
-          autocorrect="off"
-          autocapitalize="off"
-          {% if form.errors contains 'form' %}
-            aria-invalid="true"
-          {% endif %}
-          placeholder="{{ 'customer.login_page.email' | t }}"
-        >
-        <label for="CustomerEmail">
-          {{ 'customer.login_page.email' | t }}
-        </label>
-        <span class="error-message" id="emailError"></span>
+            <button type="button" class="ks-auth__submit" data-ks-continue {% if form.errors %}hidden{% endif %}>Continue</button>
+            <button type="submit" class="ks-auth__submit" data-ks-submit {% unless form.errors %}hidden{% endunless %}>Sign In</button>
+            <a class="ks-auth__forgot" href="#recover" data-ks-forgot>Forgot password?</a>
+          {%- else -%}
+            <button type="submit" class="ks-auth__submit">Continue</button>
+          {%- endif -%}
+        {%- endform -%}
       </div>
 
-      {%- if form.password_needed -%}
-        <div class="field password-container">
-          <input
-            type="password"
-            value=""
-            name="customer[password]"
-            id="CustomerPassword"
-            autocomplete="current-password"
-            {% if form.errors contains 'form' %}
-              aria-invalid="true"
-            {% endif %}
-            placeholder="{{ 'customer.login_page.password' | t }}"
-          >
-          <label for="CustomerPassword">
-            {{ 'customer.login_page.password' | t }}
-          </label>
+      <div class="ks-auth__panel" id="recover" data-ks-recover-panel hidden>
+        <h2 class="ks-auth__title">Reset your password</h2>
+        <p class="ks-auth__lead">We will email you a link to choose a new password.</p>
+        {%- form 'recover_customer_password' -%}
+          {%- if form.errors -%}
+            <div class="ks-auth__error">{{ form.errors | default_errors }}</div>
+          {%- endif -%}
+          {%- if form.posted_successfully? -%}
+            <p class="ks-auth__lead">Check your email for a reset link.</p>
+          {%- endif -%}
+          <div class="ks-auth__field">
+            <input type="email" name="email" id="RecoverEmail" autocomplete="email" placeholder="Email Address" required>
+          </div>
+          <button type="submit" class="ks-auth__submit">Send reset link</button>
+          <a class="ks-auth__forgot" href="#login" data-ks-back>Back to sign in</a>
+        {%- endform -%}
+      </div>
+    </div>
 
-          <span id="togglePassword" class="toggle-password">Show</span>
-          
+    <div class="ks-auth__register">
+      {%- form 'create_customer', novalidate: 'novalidate', id: 'ks-register-form' -%}
+        {%- if form.errors -%}
+          <div class="ks-auth__error" tabindex="-1">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+
+        <div class="ks-auth__field">
+          <input type="text" name="customer[first_name]" id="RegisterForm-FirstName" autocomplete="given-name" placeholder="First Name" value="{{ form.first_name }}" required>
         </div>
+        <div class="ks-auth__field">
+          <input type="text" name="customer[last_name]" id="RegisterForm-LastName" autocomplete="family-name" placeholder="Last Name" value="{{ form.last_name }}" required>
+        </div>
+        <div class="ks-auth__field">
+          <input type="email" name="customer[email]" id="RegisterForm-email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Email Address" value="{{ form.email }}" required>
+        </div>
+        <div class="ks-auth__field ks-auth__field--password">
+          <input type="password" name="customer[password]" id="RegisterForm-password" autocomplete="new-password" placeholder="Password" required>
+          <button type="button" class="ks-auth__show" data-ks-show="RegisterForm-password">Show</button>
+        </div>
+        <ul class="ks-auth__rules" aria-live="polite">
+          <li data-ks-rule="length">Must be 8 or more characters</li>
+          <li data-ks-rule="mix">Must include at least one number and letter</li>
+        </ul>
+        <div class="ks-auth__field">
+          <input type="tel" id="Register-Number" autocomplete="tel" placeholder="Mobile Number" inputmode="tel">
+          <span class="ks-auth__info" title="Used for order updates and optional text messages.">i</span>
+        </div>
+        <input type="hidden" name="customer[note]" id="Register-Note" value="">
 
-
-
-
-
-        <a href="https://coach.sa/account/register" style="text-align:{% if request.locale.iso_code == 'en' %}right{% else %}left{% endif %}; width: unset;">
-          {{ 'customer.login_page.forgot_password' | t }}
-        </a>
-      {%- endif -%}
-
-      <button>
-        {{ 'customer.login_page.sign_in' | t }}
-      </button>
-
-      <!-- <a href="{{ routes.account_register_url }}">
-        {{ 'customer.login_page.create_account' | t }}
-      </a> -->
-    {%- endform -%}
-  </div>
-
-  {%- if shop.checkout.guest_login -%}
-    <div>
-      <hr>
-      <h2>{{ 'customer.login_page.guest_title' | t }}</h2>
-
-      {%- form 'guest_login' -%}
-        <button>
-          {{ 'customer.login_page.guest_continue' | t }}
-        </button>
+        <label class="ks-auth__check">
+          <input type="checkbox" id="Register-Sms">
+          <span>By checking this box, you agree to receive recurring automated promotional and personalized marketing text messages (e.g. cart reminders) from Kate Spade at the cell number used when signing up. Consent is not a condition of any purchase. Reply HELP for help and STOP to cancel. Message frequency varies. Message &amp; data rates may apply. View <a href="{{ shop.terms_of_service.url | default: '/policies/terms-of-service' }}">Terms</a> &amp; <a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}">Privacy</a>.</span>
+        </label>
+        <label class="ks-auth__check">
+          <input type="checkbox" name="customer[accepts_marketing]" value="true" checked>
+          <span>Sign up to receive Kate Spade emails, you can withdraw your consent at any time. Read our <a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}"><strong>Privacy Policy</strong></a> and <a href="{{ shop.terms_of_service.url | default: '/policies/terms-of-service' }}"><strong>Contact Us</strong></a> for more details.</span>
+        </label>
+        <button type="submit" class="ks-auth__submit">Create Account</button>
+        <p class="ks-auth__fine">By clicking Create Account, you agree to the Terms and Conditions. Read the Privacy Policy for more details.</p>
       {%- endform -%}
     </div>
-  {%- endif -%}
-</div>
-
-                     <!-- register form -->
-  <div class="customer register section-{{ section.id }}-padding">
-  <h1>
-    <!-- {{ 'customer.register.title' | t }} -->
-    Create An Account
-
-  </h1>
-    <p style="font-size: 18px; line-height: 28px; color: black; font-family: GaramondMTProRegular, Times, serif;">Register now to access faster checkout, save your order history and manage your Wishlist. </p>
-
- {%- form 'create_customer', novalidate: 'novalidate', id: 'signup-form' -%}
-   
-   
-    <div class="field">
-      <input
-        type="text"
-        name="customer[first_name]"
-        id="RegisterForm-FirstName"
-        {% if form.first_name %}
-          value="{{ form.first_name }}"
-        {% endif %}
-        autocomplete="given-name"
-        placeholder="{{ 'customer.register.first_name' | t }}"
-      >
-      <label for="RegisterForm-FirstName">
-        {{ 'customer.register.first_name' | t }}
-      </label>
-    </div>
-    <div class="field">
-      <input
-        type="text"
-        name="customer[last_name]"
-        id="RegisterForm-LastName"
-        {% if form.last_name %}
-          value="{{ form.last_name }}"
-        {% endif %}
-        autocomplete="family-name"
-        placeholder="{{ 'customer.register.last_name' | t }}"
-      >
-      <label for="RegisterForm-LastName">
-        {{ 'customer.register.last_name' | t }}
-      </label>
-    </div>
-    <div class="field">
-      <input
-        type="email"
-        name="customer[email]"
-        id="RegisterForm-email"
-        {% if form.email %}
-          value="{{ form.email }}"
-        {% endif %}
-        spellcheck="false"
-        autocapitalize="off"
-        autocomplete="email"
-        aria-required="true"
-        {% if form.errors contains 'email' %}
-          aria-invalid="true"
-          aria-describedby="RegisterForm-email-error"
-        {% endif %}
-        placeholder="{{ 'customer.register.email' | t }}"
-      >
-      <label for="RegisterForm-email">
-        {{ 'customer.register.email' | t }}
-      </label>
-    </div>
-    {%- if form.errors contains 'email' -%}
-      <span id="RegisterForm-email-error" class="form__message">
-        <span class="svg-wrapper">
-          {{- 'icon-error.svg' | inline_asset_content -}}
-        </span>
-        {{ form.errors.translated_fields.email | capitalize }}
-        {{ form.errors.messages.email }}.
-      </span>
-    {%- endif -%}
-   
-    <div class="field">
-      <input
-        type="password"
-        name="customer[password]"
-        id="RegisterForm-password"
-        aria-required="true"
-        {% if form.errors contains 'password' %}
-          aria-invalid="true"
-          aria-describedby="RegisterForm-password-error"
-        {% endif %}
-        placeholder="{{ 'customer.register.password' | t }}"
-      >
-      <label for="RegisterForm-password">
-        {{ 'customer.register.password' | t }}
-      </label>
-    </div>
-    
-    {%- if form.errors contains 'password' -%}
-      <span id="RegisterForm-password-error" class="form__message">
-        <span class="svg-wrapper">
-          {{- 'icon-error.svg' | inline_asset_content -}}
-        </span>
-        {{ form.errors.translated_fields.password | capitalize }}
-        {{ form.errors.messages.password }}.
-      </span>
-    {%- endif -%}
-
-  <div class="field">
-    <input type="text" name="customer[note][Mobile Number]" id="Register-Number" placeholder="Mobile Number" required />
-    <label for="Register-Number">
-       Mobile Number
-      </label>
-   </div>
-
-    <br>
-      
-<label class="msggg"><input type="checkbox" name="marketing_opt_in" /> By checking this box, you agree to receive recurring automated promotional and personalised marketing text messages (e.g. cart reminders) from Coach at the phone number used when signing up. We may use information collected about you on our site to suggest other products and offers. Consent is not a condition of any purchase. Reply HELP for help and STOP to cancel. Message frequency varies. Message & data rates may apply. View Terms & Privacy. </label>
-  <br>
-    <br>
-<div class="birthday-field">
-  <label style="color: black !important;" for="signup_birthday_year">Birthday (Optional)</label>
-  <div class="birthday-dropdowns">
-    <select id="signup_birthday_year" name="birthday_year">
-      <option value="">Year</option>
-      {% assign current_year = 'now' | date: '%Y' %}
-      {% for i in (0..100) %}
-        {% assign year = current_year | minus: i %}
-        <option value="{{ year }}">{{ year }}</option>
-      {% endfor %}
-    </select>
-
-    <select id="signup_birthday_month" name="birthday_month">
-      <option value="">Month</option>
-      <option value="1">January</option>
-      <option value="2">February</option>
-      <option value="3">March</option>
-      <option value="4">April</option>
-      <option value="5">May</option>
-      <option value="6">June</option>
-      <option value="7">July</option>
-      <option value="8">August</option>
-      <option value="9">September</option>
-      <option value="10">October</option>
-      <option value="11">November</option>
-      <option value="12">December</option>
-    </select>
-
-    <select id="signup_birthday_day" name="birthday_day">
-      <option value="">Day</option>
-      {% for day in (1..31) %}
-        <option value="{{ day }}">{{ day }}</option>
-      {% endfor %}
-    </select>
   </div>
 </div>
 
-<!-- Hidden iframe for birthday submission -->
-<iframe name="signup-birthday-iframe" id="signup-birthday-iframe" style="display:none;"></iframe>
-
-    <label class="msggg"><input type="checkbox" name="marketing_opt_in" />By checking the box, you consent to receive emails about Coach latest collections, offers and news, as well as information on how to participate in Coach events, competitions or promotions. You have certain rights under applicable privacy laws, and can withdraw your consent at any time. See our Privacy Policy for more information.</label>
-    
-    <button>
-      <!-- {{ 'customer.register.submit' | t }} -->
-      CREATE ACCOUNT
-    </button>
-  {%- endform -%}
-  
-  <p style="font-size: 10px; line-height: 14px; color: #333333;">COACH USES YOUR INFORMATION TO CREATE AND ADMINISTER YOUR ACCOUNT. BY CLICKING CREATE ACCOUNT, YOU AGREE TO ABIDE BY COACH TERMS AND CONDITIONS. READ OUR PRIVACY POLICY FOR MORE DETAILS.</p>
-</div>
-  
-  <div>  <!-- main-con  -->
-
-  <script>
-    document.getElementById('togglePassword').addEventListener('click', function() {
-      const passwordField = document.getElementById('CustomerPassword');
-      if (passwordField.type === 'password') {
-        passwordField.type = 'text';
-        this.textContent = 'Hide';
-      } else {
-        passwordField.type = 'password';
-        this.textContent = 'Show';
-      }
+<script>
+  document.querySelectorAll('[data-ks-show]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var input = document.getElementById(button.getAttribute('data-ks-show'));
+      if (!input) return;
+      var showing = input.type === 'text';
+      input.type = showing ? 'password' : 'text';
+      button.textContent = showing ? 'Show' : 'Hide';
     });
-  </script>
+  });
 
-  <script>
-// Handle signup form submission with birthday
-document.addEventListener('DOMContentLoaded', function() {
-  const signupForm = document.getElementById('signup-form');
-  
-  if (signupForm) {
-    signupForm.addEventListener('submit', function(e) {
-      const email = document.getElementById('RegisterForm-email').value;
-      const day = document.getElementById('signup_birthday_day').value;
-      const month = document.getElementById('signup_birthday_month').value;
-      const year = document.getElementById('signup_birthday_year').value;
-      
-      // If birthday is provided, submit it
-      if (day && month && year && email) {
-        submitSignupBirthday(email, day, month, year);
+  var loginForm = document.getElementById('ks-login-form');
+  var continueButton = document.querySelector('[data-ks-continue]');
+  var submitButton = document.querySelector('[data-ks-submit]');
+  var passwordStep = document.querySelector('[data-ks-password-step]');
+  if (continueButton && passwordStep && loginForm) {
+    loginForm.addEventListener('submit', function (event) {
+      if (!passwordStep.hidden) return;
+      event.preventDefault();
+      continueButton.click();
+    });
+    continueButton.addEventListener('click', function () {
+      var email = document.getElementById('CustomerEmail');
+      if (!email.checkValidity()) {
+        email.reportValidity();
+        return;
+      }
+      passwordStep.hidden = false;
+      continueButton.hidden = true;
+      if (submitButton) submitButton.hidden = false;
+      var password = document.getElementById('CustomerPassword');
+      if (password) {
+        password.required = true;
+        password.focus();
       }
     });
   }
-});
 
-function submitSignupBirthday(email, day, month, year) {
-  // Create a hidden form to submit birthday data
-  const form = document.createElement('form');
-  form.method = 'POST';
-  form.action = 'https://script.google.com/macros/s/AKfycbyMLOIX1S2R0yDCYFHwqm_VoJMem7i5M92T4XiyYvALhLp8OFsnZ1_8Ui3ROLbGF5DI/exec';
-  form.target = 'signup-birthday-iframe';
-  form.style.display = 'none';
-  
-  // Add form fields
-  const fields = {
-    email: email,
-    dob_day: day,
-    dob_month: month,
-    dob_year: year
-  };
-  
-  for (const [name, value] of Object.entries(fields)) {
-    const input = document.createElement('input');
-    input.type = 'hidden';
-    input.name = name;
-    input.value = value;
-    form.appendChild(input);
+  var loginPanel = document.querySelector('[data-ks-login-panel]');
+  var recoverPanel = document.querySelector('[data-ks-recover-panel]');
+  var forgot = document.querySelector('[data-ks-forgot]');
+  var back = document.querySelector('[data-ks-back]');
+  if (forgot && recoverPanel && loginPanel) {
+    forgot.addEventListener('click', function (event) {
+      event.preventDefault();
+      loginPanel.hidden = true;
+      recoverPanel.hidden = false;
+    });
   }
-  
-  document.body.appendChild(form);
-  form.submit();
-  document.body.removeChild(form);
-}
-
-// Listen for birthday submission response
-window.addEventListener('message', function(event) {
-  if (event.data.success) {
-    console.log('Birthday will be applied to account after creation');
-  } else if (event.data.error) {
-    console.error('Birthday submission error:', event.data.error);
+  if (back && recoverPanel && loginPanel) {
+    back.addEventListener('click', function (event) {
+      event.preventDefault();
+      recoverPanel.hidden = true;
+      loginPanel.hidden = false;
+    });
   }
-});
-  </script>
+  if (window.location.hash === '#recover' && recoverPanel && loginPanel) {
+    loginPanel.hidden = true;
+    recoverPanel.hidden = false;
+  }
 
-  <script>
-// document.getElementById('loginForm').addEventListener('submit', function(e) {
-//   e.preventDefault(); // Form submit nahi hoga
-  
-//   const email = document.getElementById('CustomerEmail');
-//   const password = document.getElementById('CustomerPassword');
-//   const emailError = document.getElementById('emailError');
-//   const passwordError = document.getElementById('passwordError');
-  
-//   let isValid = true;
+  var registerForm = document.getElementById('ks-register-form');
+  var registerPassword = document.getElementById('RegisterForm-password');
+  function paintRules() {
+    if (!registerPassword) return;
+    var value = registerPassword.value || '';
+    var lengthRule = document.querySelector('[data-ks-rule="length"]');
+    var mixRule = document.querySelector('[data-ks-rule="mix"]');
+    if (lengthRule) lengthRule.classList.toggle('is-met', value.length >= 8);
+    if (mixRule) mixRule.classList.toggle('is-met', /[A-Za-z]/.test(value) && /\d/.test(value));
+  }
+  if (registerPassword) registerPassword.addEventListener('input', paintRules);
+  if (registerForm) {
+    registerForm.addEventListener('submit', function (event) {
+      paintRules();
+      var value = registerPassword ? registerPassword.value : '';
+      if (value.length < 8 || !/[A-Za-z]/.test(value) || !/\d/.test(value)) {
+        event.preventDefault();
+        if (registerPassword) registerPassword.focus();
+        return;
+      }
+      var phone = document.getElementById('Register-Number');
+      var sms = document.getElementById('Register-Sms');
+      var note = document.getElementById('Register-Note');
+      if (note) {
+        var parts = [];
+        if (phone && phone.value.trim()) parts.push('Mobile: ' + phone.value.trim());
+        if (sms && sms.checked) parts.push('SMS marketing: yes');
+        note.value = parts.join(' | ');
+      }
+    });
+  }
+</script>
 
-//   // Email Validation
-//   if (!email.value.trim()) {
-//     email.classList.add('error');
-//     emailError.textContent = 'Email is required';
-//     emailError.style.display = 'block';
-//     isValid = false;
-//   } else {
-//     email.classList.remove('error');
-//     emailError.style.display = 'none';
-//   }
-
-//   // Password Validation
-//   if (!password.value.trim()) {
-//     password.classList.add('error');
-//     passwordError.textContent = 'Password is required';
-//     passwordError.style.display = 'block';
-//     isValid = false;
-//   } else if (password.value.length < 8 || !/\d/.test(password.value) || !/[a-zA-Z]/.test(password.value)) {
-//     password.classList.add('error');
-//     passwordError.textContent = 'Password must be 8+ characters with at least one letter and number';
-//     passwordError.style.display = 'block';
-//     isValid = false;
-//   } else {
-//     password.classList.remove('error');
-//     passwordError.style.display = 'none';
-//   }
-
-//   // If valid, submit the form
-//   if (isValid) {
-//     alert('Form submitted successfully!');
-//     // this.submit(); // Uncomment for real form submission
-//   }
-// });
-  </script>
-
-
-    
 {% schema %}
 {
   "name": "t:sections.main-login.name",
@@ -468,7 +410,7 @@ window.addEventListener('message', function(event) {
       "type": "checkbox",
       "id": "enable_shop_login_button",
       "label": "t:sections.main-login.shop_login_button.enable",
-      "default": true
+      "default": false
     },
     {
       "type": "header",

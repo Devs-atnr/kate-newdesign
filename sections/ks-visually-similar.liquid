@@ -26,7 +26,7 @@
     --ks-vs-pad-bottom-m: {{ section.settings.padding_bottom_mobile | default: 20 }}px;
     --ks-vs-heading-size: {{ section.settings.heading_size | default: 48 }}px;
     --ks-vs-heading-size-m: {{ section.settings.heading_size_mobile | default: 20 }}px;
-    --ks-vs-heading-font: {{ section.settings.heading_font | default: 'KateSerifRegular, Georgia, serif' }};
+    --ks-vs-heading-font: {{ section.settings.heading_font | default: "KateSerifRegular, GaramondMTPro, GaramondMTProRegular, Georgia, serif" }};
     --ks-vs-heading-weight: {{ section.settings.heading_weight | default: '400' }};
     --ks-vs-heading-ls: {{ section.settings.heading_tracking | default: 0 }}px;
     --ks-vs-heading-pad: {{ section.settings.heading_pad_left_mobile | default: 3 }}px;
@@ -230,15 +230,16 @@
 }
 
 .ks-vs__heading {
-  margin: 0 0 36px;
+  margin: 0 0 40px;
   padding: 0 16px;
   text-align: center;
-  font-family: var(--ks-vs-heading-font, KateSerifRegular, Georgia, serif);
+  font-family: var(--ks-vs-heading-font, KateSerifRegular, GaramondMTPro, GaramondMTProRegular, Georgia, serif);
   font-size: var(--ks-vs-heading-size, 48px);
   font-weight: var(--ks-vs-heading-weight, 400);
   letter-spacing: var(--ks-vs-heading-ls, 0px);
   line-height: 1.15;
   color: #111;
+  text-transform: none;
 }
 
 .ks-vs__viewport {
@@ -308,9 +309,9 @@
   display: block;
   width: 100%;
   max-width: 100%;
-  margin: 0 0 6px;
-  padding: 0 6px;
-  font-family: MaisonNeueBook, HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+  margin: 0 0 8px;
+  padding: 0 8px;
+  font-family: HelveticaLTPro-Roman, MaisonNeueBook, Helvetica, Arial, sans-serif;
   font-size: var(--ks-vs-title-size, 15px);
   font-weight: 400;
   line-height: 1.3;
@@ -327,8 +328,8 @@
   align-items: baseline;
   justify-content: center;
   gap: 6px;
-  margin: 0 0 14px;
-  font-family: MaisonNeueBook, HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+  margin: 0 0 16px;
+  font-family: HelveticaLTPro-Roman, MaisonNeueBook, Helvetica, Arial, sans-serif;
   font-size: var(--ks-vs-price-size, 15px);
   line-height: 1.2;
   color: #111;
@@ -336,15 +337,12 @@
 
 .ks-vs__sale {
   color: #111;
-  font-weight: 400;
-}
-
-.ks-vs__sale--on {
-  color: var(--ks-vs-sale, #007a55);
+  font-weight: 700;
 }
 
 .ks-vs__compare {
   color: #9a9a9a;
+  font-weight: 400;
   text-decoration: line-through;
 }
 
@@ -357,26 +355,28 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 108px;
+  min-width: 118px;
   height: var(--ks-vs-btn-h, 36px);
-  padding: 0 18px;
-  border: 0;
+  padding: 0 20px;
+  border: 1px solid #e0e0e0;
   border-radius: var(--ks-vs-btn-radius, 20px);
   background: var(--ks-vs-btn-bg, #fff);
   color: var(--ks-vs-btn-color, #111);
-  font-family: MaisonNeueMedium, HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+  font-family: HelveticaLTPro-Bold, MaisonNeueMedium, Helvetica, Arial, sans-serif;
   font-size: var(--ks-vs-btn-size, 12px);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1;
+  letter-spacing: 0.02em;
   cursor: pointer;
   appearance: none;
   -webkit-appearance: none;
-  transition: background-color 160ms ease, color 160ms ease;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
 .ks-vs__atc:hover,
 .ks-vs__atc.is-added {
   background: #111;
+  border-color: #111;
   color: #fff;
 }
 
@@ -622,11 +622,11 @@ html[dir="rtl"] .ks-vs__heading {
       "id": "heading_font",
       "label": "Heading font",
       "options": [
-        { "value": "KateSerifRegular, Georgia, serif", "label": "Kate Serif" },
-        { "value": "GaramondMTPro, Georgia, serif", "label": "Garamond" },
+        { "value": "KateSerifRegular, GaramondMTPro, GaramondMTProRegular, Georgia, serif", "label": "Kate Serif / Garamond" },
+        { "value": "GaramondMTPro, GaramondMTProRegular, Georgia, serif", "label": "Garamond" },
         { "value": "Georgia, 'Times New Roman', serif", "label": "Georgia" }
       ],
-      "default": "KateSerifRegular, Georgia, serif"
+      "default": "KateSerifRegular, GaramondMTPro, GaramondMTProRegular, Georgia, serif"
     },
     {
       "type": "select",

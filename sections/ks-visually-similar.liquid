@@ -49,7 +49,7 @@
 <div
   id="KsVs-{{ section.id }}"
   class="ks-vs"
-  hidden
+  {% unless request.design_mode %}hidden{% endunless %}
 >
   <product-recommendations
     class="ks-vs__recs"
@@ -146,12 +146,22 @@
       {%- endif -%}
     {%- endcapture -%}
 
-    {%- if shown > 0 or ks_vs_cards contains 'ks-vs__card' -%}
+    {%- if shown > 0 or request.design_mode -%}
       <div class="ks-vs__inner" data-ks-vs-root>
         <h2 class="ks-vs__heading">{{ heading | escape }}</h2>
         <div class="ks-vs__viewport">
           <div class="ks-vs__track" data-ks-vs-track>
             {{ ks_vs_cards }}
+            {%- if shown == 0 and request.design_mode -%}
+              {%- for i in (1..4) -%}
+                <article class="ks-vs__card" aria-hidden="true">
+                  <div class="ks-vs__media"><div class="ks-vs__placeholder"></div></div>
+                  <span class="ks-vs__title">Similar product</span>
+                  <div class="ks-vs__price"><span class="ks-vs__sale">$199</span></div>
+                  <span class="ks-vs__atc">Add to Bag</span>
+                </article>
+              {%- endfor -%}
+            {%- endif -%}
           </div>
           <button type="button" class="ks-vs__nav ks-vs__nav--prev" data-ks-vs-prev aria-label="Previous products" hidden>
             <svg viewBox="0 0 12 20" width="12" height="20" aria-hidden="true" focusable="false">
@@ -167,6 +177,20 @@
       </div>
     {%- endif -%}
   </product-recommendations>
+  <script>
+    (function () {
+      var wrap = document.getElementById('KsVs-{{ section.id }}');
+      if (!wrap) return;
+      var recs = wrap.querySelector('product-recommendations');
+      function sync() {
+        if (wrap.querySelector('.ks-vs__card')) wrap.hidden = false;
+      }
+      sync();
+      if (recs && window.MutationObserver) {
+        new MutationObserver(sync).observe(recs, { childList: true, subtree: true });
+      }
+    })();
+  </script>
 </div>
 
 {% stylesheet %}
@@ -254,13 +278,19 @@
   text-decoration: none;
 }
 
-.ks-vs__media img {
+.ks-vs__media img,
+.ks-vs__placeholder {
   display: block;
   width: 100%;
   height: 100%;
   max-width: 100%;
   object-fit: contain;
   object-position: center center;
+}
+
+.ks-vs__placeholder {
+  background: #e6e6e6;
+  border-radius: 4px;
 }
 
 .ks-vs__title {

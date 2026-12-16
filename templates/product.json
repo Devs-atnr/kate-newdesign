@@ -259,6 +259,7 @@
     },
     "ks_product_highlights": {
       "type": "ks-product-highlights",
+      "name": "Product highlights",
       "blocks": {
         "fit": {
           "type": "card",
@@ -345,6 +346,7 @@
     },
     "ks_visually_similar": {
       "type": "ks-visually-similar",
+      "name": "Visually Similar",
       "settings": {
         "heading": "Visually Similar",
         "heading_ar": "",

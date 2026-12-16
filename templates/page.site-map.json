@@ -11,6 +11,7 @@
   "sections": {
     "site_map": {
       "type": "ks-site-map",
+<<<<<<< HEAD
       "blocks": {
         "column_3hnrpf": {
           "type": "column",
@@ -23,13 +24,16 @@
       "block_order": [
         "column_3hnrpf"
       ],
+=======
+>>>>>>> 0b4972f (Site Map uses one main menu: L1 columns, max 5 per row then wrap.)
       "settings": {
         "title": "Site Map",
+        "columns_desktop": 5,
         "title_size": 42,
         "title_size_mobile": 32,
         "title_margin": 56,
-        "columns_desktop": 5,
         "column_gap": 48,
+        "row_gap": 48,
         "heading_size": 14,
         "heading_margin": 14,
         "link_size": 14,

@@ -1,11 +1,15 @@
 {%- comment -%}
-  Kate Spade Site Map — multi-column link layout.
-  Each column block uses a multilevel menu: L1 = category heading, L2 = links.
+  Kate Spade Site Map
+  One main menu:
+  - Level 1 = column (NEW, WALLETS, SALE…)
+  - Level 2 = links, or sub-heading if it has Level 3 children
+  - Max N columns per row, then wrap to the next row
 {%- endcomment -%}
 
 {%- liquid
   assign title = section.settings.title | default: 'Site Map'
   assign columns = section.settings.columns_desktop | default: 5
+  assign menu = section.settings.menu
 -%}
 
 {%- style -%}
@@ -36,6 +40,7 @@
     --ks-sm-sans: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif;
     --ks-sm-med: "MaisonNeueMedium", MaisonNeueMedium, "MaisonNeueBook", Arial, sans-serif;
     --ks-sm-ink: {{ section.settings.text_color }};
+    --ks-sm-cols: {{ columns }};
     background: {{ section.settings.bg_color }};
     color: var(--ks-sm-ink);
     padding: {{ section.settings.pad_top }}px {{ section.settings.pad_x }}px {{ section.settings.pad_bottom }}px;
@@ -60,9 +65,9 @@
 
   #shopify-section-{{ section.id }} .ks-sitemap__grid {
     display: grid;
-    grid-template-columns: repeat({{ columns }}, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--ks-sm-cols), minmax(0, 1fr));
     column-gap: {{ section.settings.column_gap }}px;
-    row-gap: 36px;
+    row-gap: {{ section.settings.row_gap }}px;
     align-items: start;
   }
 
@@ -145,14 +150,14 @@
   }
 
   @media screen and (max-width: 989px) {
-    #shopify-section-{{ section.id }} .ks-sitemap__grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 32px 24px;
+    #shopify-section-{{ section.id }} .ks-sitemap {
+      --ks-sm-cols: 3;
     }
   }
 
   @media screen and (max-width: 749px) {
     #shopify-section-{{ section.id }} .ks-sitemap {
+      --ks-sm-cols: 2;
       padding: {{ section.settings.pad_top_mobile }}px {{ section.settings.pad_x_mobile }}px {{ section.settings.pad_bottom_mobile }}px;
     }
 
@@ -160,17 +165,11 @@
       font-size: {{ section.settings.title_size_mobile }}px;
       margin-bottom: 28px;
     }
-
-    #shopify-section-{{ section.id }} .ks-sitemap__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px 20px;
-    }
   }
 
   @media screen and (max-width: 549px) {
-    #shopify-section-{{ section.id }} .ks-sitemap__grid {
-      grid-template-columns: 1fr;
-      gap: 28px;
+    #shopify-section-{{ section.id }} .ks-sitemap {
+      --ks-sm-cols: 1;
     }
   }
 {%- endstyle -%}
@@ -181,50 +180,95 @@
       <h1 class="ks-sitemap__title">{{ title | escape }}</h1>
     {%- endif -%}
 
-    {%- if section.blocks.size > 0 -%}
+    {%- if menu != blank and menu.links.size > 0 -%}
       <div class="ks-sitemap__grid">
-        {%- for block in section.blocks -%}
-          {%- assign col_menu = block.settings.menu -%}
-          <div class="ks-sitemap__col" {{ block.shopify_attributes }}>
-            {%- if col_menu != blank and col_menu.links.size > 0 -%}
-              {%- for link in col_menu.links -%}
-                {%- liquid
-                  assign plain_heading = false
-                  assign title_down = link.title | downcase
-                  if title_down contains 'by price' or title_down contains 'price point'
-                    assign plain_heading = true
-                  endif
-                  if block.settings.plain_headings
-                    assign plain_heading = true
-                  endif
-                -%}
+        {%- for link in menu.links -%}
+          {%- comment -%} Each Level-1 item = one column. Extra items wrap under (max columns per row). {%- endcomment -%}
+          <div class="ks-sitemap__col">
+            {%- liquid
+              assign has_nested_groups = false
+              for child in link.links
+                if child.links != blank and child.links.size > 0
+                  assign has_nested_groups = true
+                  break
+                endif
+              endfor
+            -%}
+
+            {%- if has_nested_groups -%}
+              {%- comment -%}
+                L1 is column wrapper (optional title).
+                L2 with children = group heading + L3 links
+                L2 without children = link list under L1 heading
+              {%- endcomment -%}
+              {%- unless link.title == blank or link.title == '-' or link.title == '—' -%}
                 <div class="ks-sitemap__group">
-                  <p class="ks-sitemap__heading{% if plain_heading %} ks-sitemap__heading--plain{% endif %}">
+                  <p class="ks-sitemap__heading">
                     {%- if link.url == blank or link.url == '#' or link.url == '/#' -%}
                       {{ link.title | escape }}
                     {%- else -%}
                       <a href="{{ link.url }}">{{ link.title | escape }}</a>
                     {%- endif -%}
                   </p>
-                  {%- if link.links != blank -%}
+                  <ul class="ks-sitemap__list">
+                    {%- for child in link.links -%}
+                      {%- if child.links == blank or child.links.size == 0 -%}
+                        <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              {%- endunless -%}
+
+              {%- for child in link.links -%}
+                {%- if child.links != blank and child.links.size > 0 -%}
+                  {%- liquid
+                    assign plain_heading = false
+                    assign title_down = child.title | downcase
+                    if title_down contains 'by price' or title_down contains 'price point' or title_down contains 'shop by'
+                      assign plain_heading = true
+                    endif
+                  -%}
+                  <div class="ks-sitemap__group">
+                    <p class="ks-sitemap__heading{% if plain_heading %} ks-sitemap__heading--plain{% endif %}">
+                      {%- if child.url == blank or child.url == '#' or child.url == '/#' -%}
+                        {{ child.title | escape }}
+                      {%- else -%}
+                        <a href="{{ child.url }}">{{ child.title | escape }}</a>
+                      {%- endif -%}
+                    </p>
                     <ul class="ks-sitemap__list">
-                      {%- for child in link.links -%}
-                        <li>
-                          <a href="{{ child.url }}">{{ child.title | escape }}</a>
-                        </li>
+                      {%- for grandchild in child.links -%}
+                        <li><a href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a></li>
                       {%- endfor -%}
                     </ul>
-                  {%- endif -%}
-                </div>
+                  </div>
+                {%- endif -%}
               {%- endfor -%}
             {%- else -%}
-              <p class="ks-sitemap__empty">Assign a menu to this column.</p>
+              {%- comment -%} Simple column: L1 heading + L2 links {%- endcomment -%}
+              <div class="ks-sitemap__group">
+                <p class="ks-sitemap__heading">
+                  {%- if link.url == blank or link.url == '#' or link.url == '/#' -%}
+                    {{ link.title | escape }}
+                  {%- else -%}
+                    <a href="{{ link.url }}">{{ link.title | escape }}</a>
+                  {%- endif -%}
+                </p>
+                {%- if link.links != blank and link.links.size > 0 -%}
+                  <ul class="ks-sitemap__list">
+                    {%- for child in link.links -%}
+                      <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </div>
             {%- endif -%}
           </div>
         {%- endfor -%}
       </div>
     {%- else -%}
-      <p class="ks-sitemap__empty">Add column blocks and assign a multilevel menu to each.</p>
+      <p class="ks-sitemap__empty">Select a main menu in the section settings. Level 1 items become columns (max {{ columns }} per row, then wrap below).</p>
     {%- endif -%}
   </div>
 </section>
@@ -240,6 +284,22 @@
       "id": "title",
       "label": "Heading",
       "default": "Site Map"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main menu",
+      "info": "Level 1 = column (NEW, WALLETS…). Level 2 = links. If Level 2 has children, it becomes a sub-heading with Level 3 links. Max columns per row, then next items start on the row below."
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 3,
+      "max": 5,
+      "step": 1,
+      "label": "Max columns per row",
+      "default": 5,
+      "info": "Extra Level-1 items wrap to the next row."
     },
     {
       "type": "range",
@@ -273,15 +333,6 @@
     },
     {
       "type": "range",
-      "id": "columns_desktop",
-      "min": 3,
-      "max": 6,
-      "step": 1,
-      "label": "Columns (desktop)",
-      "default": 5
-    },
-    {
-      "type": "range",
       "id": "column_gap",
       "min": 16,
       "max": 80,
@@ -292,14 +343,23 @@
     },
     {
       "type": "range",
+      "id": "row_gap",
+      "min": 24,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Row gap (when wrapping)",
+      "default": 48
+    },
+    {
+      "type": "range",
       "id": "heading_size",
       "min": 12,
       "max": 22,
       "step": 1,
       "unit": "px",
       "label": "Category heading size",
-      "default": 14,
-      "info": "MaisonNeueMedium uppercase (NEW, WALLETS, SALE…)"
+      "default": 14
     },
     {
       "type": "range",
@@ -319,8 +379,7 @@
       "step": 1,
       "unit": "px",
       "label": "Link size",
-      "default": 14,
-      "info": "MaisonNeueBook"
+      "default": 14
     },
     {
       "type": "range",
@@ -425,37 +484,9 @@
       "default": 20
     }
   ],
-  "blocks": [
-    {
-      "type": "column",
-      "name": "Column",
-      "settings": [
-        {
-          "type": "link_list",
-          "id": "menu",
-          "label": "Column menu",
-          "info": "Create a Shopify menu for this column. Level 1 = NEW / WALLETS / GIFTS… Level 2 = View all, Handbags… Add multiple Level 1 items in one menu to stack groups (e.g. WALLETS + JEWELRY & WATCHES)."
-        },
-        {
-          "type": "checkbox",
-          "id": "plain_headings",
-          "label": "Title-case headings (no uppercase)",
-          "default": false,
-          "info": "Turn on for a column that only has headings like “Gifts by Price Point” / “Shop by Price”."
-        }
-      ]
-    }
-  ],
   "presets": [
     {
-      "name": "KS Site Map",
-      "blocks": [
-        { "type": "column" },
-        { "type": "column" },
-        { "type": "column" },
-        { "type": "column" },
-        { "type": "column" }
-      ]
+      "name": "KS Site Map"
     }
   ]
 }

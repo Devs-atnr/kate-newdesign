@@ -91,21 +91,21 @@
         "share"
       ],
       "custom_css": [
-        "@media screen and (min-width: 750px) {#GalleryViewer-template--32750088519966__main {width: 99% !important; }}"
+        "@media screen and (min-width: 750px) {#GalleryViewer-template--32750088519966__main {width: 100% !important; }}"
       ],
       "settings": {
         "enable_sticky_info": true,
         "color_scheme": "",
         "media_size": "large",
         "constrain_to_viewport": true,
-        "media_fit": "cover",
+        "media_fit": "contain",
         "gallery_layout": "thumbnail_slider",
         "mobile_thumbnails": "hide",
         "media_position": "left",
         "image_zoom": "none",
         "hide_variants": true,
         "enable_video_looping": true,
-        "padding_top": 20,
+        "padding_top": 0,
         "padding_bottom": 12
       }
     },

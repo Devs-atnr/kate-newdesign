@@ -546,9 +546,9 @@ h2#monogramPreviewText {
           margin-right: 0 !important;
         }
         #MainProduct-{{ section.id }} slider-component.slider-mobile-gutter {
-          min-height: 660px !important;
-          height: 100% !important;
-          max-height: none !important;
+          min-height: 0 !important;
+          height: var(--ks-gallery-height) !important;
+          max-height: var(--ks-gallery-height) !important;
         }
       }
     {%- endstyle -%}

@@ -1,0 +1,68 @@
+{%- liquid
+  assign variant = rec.selected_or_first_available_variant
+  assign rec_image = variant.featured_image
+  if rec_image == blank
+    assign rec_image = rec.featured_image
+  endif
+  if rec_image == blank and rec.featured_media != blank
+    assign rec_image = rec.featured_media.preview_image | default: rec.featured_media
+  endif
+  if rec_image == blank and rec.media.size > 0
+    assign rec_image = rec.media.first.preview_image | default: rec.media.first
+  endif
+
+  assign price = variant.price | default: rec.price
+  assign compare = variant.compare_at_price | default: rec.compare_at_price
+  assign on_sale = false
+  assign discount = 0
+  if compare != blank and compare > price
+    assign on_sale = true
+    assign discount = compare | minus: price | times: 100.0 | divided_by: compare | round
+  endif
+
+  assign needs_options = true
+  if rec.has_only_default_variant
+    assign needs_options = false
+  endif
+
+  assign atc_label = section.settings.button_label | default: 'Add to Bag'
+  assign img_alt = rec.title
+  if rec_image != blank and rec_image.alt != blank
+    assign img_alt = rec_image.alt
+  endif
+-%}
+
+{%- if rec_image != blank -%}
+  <article class="mp-card">
+    <a class="mp-card__media" href="{{ rec.url }}" aria-label="{{ rec.title | escape }}">
+      {{
+        rec_image
+        | image_url: width: 900
+        | image_tag:
+          loading: 'lazy',
+          widths: '240, 360, 480, 640, 800, 900',
+          sizes: '(max-width: 767px) 46vw, 22vw',
+          alt: img_alt
+      }}
+    </a>
+    <a class="mp-card__title" href="{{ rec.url }}">{{ rec.title | escape }}</a>
+    <div class="mp-card__price">
+      <span class="mp-card__current">{{ price | money_without_trailing_zeros }}</span>
+      {%- if on_sale -%}
+        <span class="mp-card__compare">{{ compare | money_without_trailing_zeros }}</span>
+        {%- if discount > 0 -%}
+          <span class="mp-card__off">({{ discount }}%)</span>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+    <button
+      type="button"
+      class="mp-card__atc"
+      data-mp-add="{{ variant.id }}"
+      data-mp-url="{{ rec.url }}"
+      data-mp-options="{% if needs_options %}true{% else %}false{% endif %}"
+    >
+      {{ atc_label | escape }}
+    </button>
+  </article>
+{%- endif -%}

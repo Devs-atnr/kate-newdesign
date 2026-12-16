@@ -1,0 +1,687 @@
+{%- liquid
+  assign current_product = product
+  if current_product == blank and closest.product != blank
+    assign current_product = closest.product
+  endif
+
+  assign current_id = 0
+  if current_product != blank
+    assign current_id = current_product.id
+  endif
+
+  assign max_products = section.settings.products_to_show | default: 8
+  assign rec_intent = section.settings.intent | default: 'related'
+  assign heading = section.settings.heading | default: 'Match Product'
+  assign hide_unavailable = section.settings.hide_unavailable
+  assign prefer_type = section.settings.prefer_same_type
+-%}
+
+{%- style -%}
+  #MatchProduct-{{ section.id }} {
+    --mp-bg: {{ section.settings.background | default: '#F2F2F2' }};
+    --mp-pad-top: {{ section.settings.padding_top | default: 60 }}px;
+    --mp-pad-bottom: {{ section.settings.padding_bottom | default: 56 }}px;
+    --mp-pad-x: {{ section.settings.padding_x | default: 48 }}px;
+    --mp-pad-top-m: {{ section.settings.padding_top_mobile | default: 28 }}px;
+    --mp-pad-bottom-m: {{ section.settings.padding_bottom_mobile | default: 32 }}px;
+    --mp-pad-x-m: {{ section.settings.padding_x_mobile | default: 16 }}px;
+    --mp-heading-font: {{ section.settings.heading_font | default: "GaramondMTPro, GaramondMTProRegular, Georgia, 'Times New Roman', serif" }};
+    --mp-heading-size: {{ section.settings.heading_size | default: 48 }}px;
+    --mp-heading-size-m: {{ section.settings.heading_size_mobile | default: 28 }}px;
+    --mp-heading-weight: {{ section.settings.heading_weight | default: '400' }};
+    --mp-heading-ls: {{ section.settings.heading_tracking | default: 0 }}px;
+    --mp-heading-mb: {{ section.settings.heading_spacing | default: 40 }}px;
+    --mp-heading-mb-m: {{ section.settings.heading_spacing_mobile | default: 18 }}px;
+    --mp-gap: {{ section.settings.card_gap | default: 28 }}px;
+    --mp-gap-m: {{ section.settings.card_gap_mobile | default: 12 }}px;
+    --mp-img-h: {{ section.settings.image_height | default: 280 }}px;
+    --mp-img-h-m: {{ section.settings.image_height_mobile | default: 170 }}px;
+    --mp-img-fit: {{ section.settings.image_fit | default: 'contain' }};
+    --mp-title-size: {{ section.settings.title_size | default: 14 }}px;
+    --mp-title-size-m: {{ section.settings.title_size_mobile | default: 12 }}px;
+    --mp-price-size: {{ section.settings.price_size | default: 14 }}px;
+    --mp-price-size-m: {{ section.settings.price_size_mobile | default: 12 }}px;
+    --mp-sale: {{ section.settings.sale_color | default: '#007A55' }};
+    --mp-price: {{ section.settings.price_color | default: '#111111' }};
+    --mp-compare: {{ section.settings.compare_color | default: '#9A9A9A' }};
+    --mp-btn-bg: {{ section.settings.button_background | default: '#FFFFFF' }};
+    --mp-btn-color: {{ section.settings.button_text | default: '#111111' }};
+    --mp-btn-border: {{ section.settings.button_border | default: '#E0E0E0' }};
+    --mp-btn-h: {{ section.settings.button_height | default: 34 }}px;
+    --mp-btn-h-m: {{ section.settings.button_height_mobile | default: 28 }}px;
+    --mp-btn-radius: {{ section.settings.button_radius | default: 999 }}px;
+    --mp-btn-size: {{ section.settings.button_font_size | default: 12 }}px;
+    --mp-btn-size-m: {{ section.settings.button_font_size_mobile | default: 11 }}px;
+    --mp-speed: {{ section.settings.carousel_speed | default: 450 }}ms;
+  }
+{%- endstyle -%}
+
+<section
+  id="MatchProduct-{{ section.id }}"
+  class="mp-section"
+  data-mp-root
+  {{ section.shopify_attributes }}
+>
+  <product-recommendations
+    class="mp-recs"
+    data-url="{{ routes.product_recommendations_url }}?limit={{ max_products }}&intent={{ rec_intent }}"
+    data-section-id="{{ section.id }}"
+    data-product-id="{{ current_id }}"
+  >
+    {%- liquid
+      assign seen = ',' | append: current_id | append: ','
+      assign shown = 0
+    -%}
+
+    {%- capture mp_cards -%}
+      {%- if section.settings.manual_products != blank -%}
+        {%- for rec in section.settings.manual_products -%}
+          {%- liquid
+            assign rec_key = ',' | append: rec.id | append: ','
+            if rec.id == current_id or seen contains rec_key
+              continue
+            endif
+            if rec.available == false and hide_unavailable
+              continue
+            endif
+            if rec.featured_image == blank and rec.featured_media == blank and rec.media.size == 0
+              continue
+            endif
+            assign seen = seen | append: rec.id | append: ','
+            assign shown = shown | plus: 1
+          -%}
+          {%- if shown > max_products -%}{%- break -%}{%- endif -%}
+          {% render 'match-product-card', rec: rec, section: section %}
+        {%- endfor -%}
+      {%- endif -%}
+
+      {%- if recommendations.performed and recommendations.products_count > 0 -%}
+        {%- for rec in recommendations.products -%}
+          {%- liquid
+            assign rec_key = ',' | append: rec.id | append: ','
+            if rec.id == current_id or seen contains rec_key
+              continue
+            endif
+            if rec.available == false and hide_unavailable
+              continue
+            endif
+            if rec.featured_image == blank and rec.featured_media == blank and rec.media.size == 0
+              continue
+            endif
+            if prefer_type and current_product.type != blank and rec.type != current_product.type
+              continue
+            endif
+            assign seen = seen | append: rec.id | append: ','
+            assign shown = shown | plus: 1
+          -%}
+          {%- if shown > max_products -%}{%- break -%}{%- endif -%}
+          {% render 'match-product-card', rec: rec, section: section %}
+        {%- endfor -%}
+      {%- endif -%}
+
+      {%- if shown < max_products and current_product != blank -%}
+        {%- for col in current_product.collections -%}
+          {%- if shown > max_products -%}{%- break -%}{%- endif -%}
+          {%- for rec in col.products -%}
+            {%- liquid
+              assign rec_key = ',' | append: rec.id | append: ','
+              if rec.id == current_id or seen contains rec_key
+                continue
+              endif
+              if rec.available == false and hide_unavailable
+                continue
+              endif
+              if rec.featured_image == blank and rec.featured_media == blank and rec.media.size == 0
+                continue
+              endif
+              if prefer_type and current_product.type != blank and rec.type != current_product.type
+                continue
+              endif
+              assign seen = seen | append: rec.id | append: ','
+              assign shown = shown | plus: 1
+            -%}
+            {%- if shown > max_products -%}{%- break -%}{%- endif -%}
+            {% render 'match-product-card', rec: rec, section: section %}
+          {%- endfor -%}
+        {%- endfor -%}
+      {%- endif -%}
+
+      {%- if shown < max_products -%}
+        {%- liquid
+          assign fallback_source = section.settings.fallback_collection
+          if fallback_source == blank
+            assign fallback_source = collections.all
+          endif
+        -%}
+        {%- if fallback_source != blank -%}
+          {%- for rec in fallback_source.products -%}
+            {%- liquid
+              assign rec_key = ',' | append: rec.id | append: ','
+              if rec.id == current_id or seen contains rec_key
+                continue
+              endif
+              if rec.available == false and hide_unavailable
+                continue
+              endif
+              if rec.featured_image == blank and rec.featured_media == blank and rec.media.size == 0
+                continue
+              endif
+              assign seen = seen | append: rec.id | append: ','
+              assign shown = shown | plus: 1
+            -%}
+            {%- if shown > max_products -%}{%- break -%}{%- endif -%}
+            {% render 'match-product-card', rec: rec, section: section %}
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endcapture -%}
+
+    {%- if shown > 0 or request.design_mode -%}
+      <div class="mp-inner">
+        {%- if heading != blank -%}
+          <h2 class="mp-heading">{{ heading | escape }}</h2>
+        {%- endif -%}
+        <div class="mp-viewport">
+          <button type="button" class="mp-nav mp-nav--prev" data-mp-prev aria-label="Previous products" hidden>
+            <svg viewBox="0 0 12 20" width="14" height="22" aria-hidden="true" focusable="false">
+              <path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="mp-track" data-mp-track>
+            {{ mp_cards }}
+            {%- if shown == 0 and request.design_mode -%}
+              {%- for i in (1..4) -%}
+                <article class="mp-card mp-card--placeholder" aria-hidden="true">
+                  <div class="mp-card__media"><span class="mp-card__ph"></span></div>
+                  <span class="mp-card__title">Match product</span>
+                  <div class="mp-card__price"><span class="mp-card__current">$198</span></div>
+                  <span class="mp-card__atc">Add to Bag</span>
+                </article>
+              {%- endfor -%}
+            {%- endif -%}
+          </div>
+          <button type="button" class="mp-nav mp-nav--next" data-mp-next aria-label="Next products">
+            <svg viewBox="0 0 12 20" width="14" height="22" aria-hidden="true" focusable="false">
+              <path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    {%- endif -%}
+  </product-recommendations>
+</section>
+
+<style>
+  .mp-section {
+    background: var(--mp-bg, #f2f2f2);
+    padding: var(--mp-pad-top, 60px) var(--mp-pad-x, 48px) var(--mp-pad-bottom, 56px);
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .mp-recs {
+    display: block;
+    width: 100%;
+  }
+
+  .mp-inner {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .mp-heading {
+    margin: 0 0 var(--mp-heading-mb, 40px);
+    padding: 0;
+    text-align: center;
+    font-family: var(--mp-heading-font);
+    font-size: var(--mp-heading-size, 48px);
+    font-weight: var(--mp-heading-weight, 400);
+    letter-spacing: var(--mp-heading-ls, 0px);
+    line-height: 1.15;
+    color: #111;
+    text-transform: none;
+  }
+
+  .mp-viewport {
+    position: relative;
+  }
+
+  .mp-track {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: var(--mp-gap, 28px);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding: 0 8px;
+  }
+
+  .mp-track::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  .mp-card {
+    flex: 0 0 calc((100% - (var(--mp-gap, 28px) * 3)) / 4);
+    width: calc((100% - (var(--mp-gap, 28px) * 3)) / 4);
+    max-width: calc((100% - (var(--mp-gap, 28px) * 3)) / 4);
+    min-width: 0;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .mp-card__media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: var(--mp-img-h, 280px);
+    margin: 0 0 16px;
+    text-decoration: none;
+    background: transparent;
+  }
+
+  .mp-card__media img,
+  .mp-card__ph {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: var(--mp-img-fit, contain);
+    object-position: center center;
+  }
+
+  .mp-card__ph {
+    background: #e8e8e8;
+    border-radius: 4px;
+  }
+
+  .mp-card__title {
+    display: block;
+    width: 100%;
+    margin: 0 0 8px;
+    padding: 0 4px;
+    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-size: var(--mp-title-size, 14px);
+    font-weight: 400;
+    line-height: 1.3;
+    color: #111;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mp-card__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    margin: 0 0 14px;
+    font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
+    font-size: var(--mp-price-size, 14px);
+    line-height: 1.2;
+    color: var(--mp-price, #111);
+  }
+
+  .mp-card__current {
+    color: var(--mp-price, #111);
+    font-weight: 700;
+  }
+
+  .mp-card__compare {
+    color: var(--mp-compare, #9a9a9a);
+    font-weight: 400;
+    text-decoration: line-through;
+  }
+
+  .mp-card__off {
+    color: var(--mp-sale, #007a55);
+    font-weight: 400;
+  }
+
+  .mp-card__atc {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 108px;
+    height: var(--mp-btn-h, 34px);
+    padding: 0 18px;
+    border: 1px solid var(--mp-btn-border, #e0e0e0);
+    border-radius: var(--mp-btn-radius, 999px);
+    background: var(--mp-btn-bg, #fff);
+    color: var(--mp-btn-color, #111);
+    font-family: HelveticaLTPro-Bold, Helvetica, Arial, sans-serif;
+    font-size: var(--mp-btn-size, 12px);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .mp-card__atc:hover,
+  .mp-card__atc.is-added {
+    background: #111;
+    border-color: #111;
+    color: #fff;
+  }
+
+  .mp-card__atc.is-loading {
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .mp-nav {
+    position: absolute;
+    top: calc(var(--mp-img-h, 280px) / 2);
+    transform: translateY(-50%);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #111;
+    cursor: pointer;
+  }
+
+  .mp-nav[hidden] {
+    display: none !important;
+  }
+
+  .mp-nav--prev { left: -8px; }
+  .mp-nav--next { right: -8px; }
+
+  @media screen and (max-width: 1023px) and (min-width: 768px) {
+    .mp-card {
+      flex-basis: calc((100% - (var(--mp-gap, 28px) * 2)) / 3);
+      width: calc((100% - (var(--mp-gap, 28px) * 2)) / 3);
+      max-width: calc((100% - (var(--mp-gap, 28px) * 2)) / 3);
+    }
+  }
+
+  @media screen and (max-width: 767px) {
+    .mp-section {
+      padding: var(--mp-pad-top-m, 28px) var(--mp-pad-x-m, 16px) var(--mp-pad-bottom-m, 32px);
+    }
+
+    .mp-heading {
+      margin-bottom: var(--mp-heading-mb-m, 18px);
+      text-align: left;
+      font-size: var(--mp-heading-size-m, 28px);
+    }
+
+    .mp-track {
+      gap: var(--mp-gap-m, 12px);
+      padding: 0;
+    }
+
+    .mp-card {
+      flex-basis: calc((100% - var(--mp-gap-m, 12px)) / 2);
+      width: calc((100% - var(--mp-gap-m, 12px)) / 2);
+      max-width: calc((100% - var(--mp-gap-m, 12px)) / 2);
+    }
+
+    .mp-card__media {
+      height: var(--mp-img-h-m, 170px);
+      margin-bottom: 10px;
+    }
+
+    .mp-card__title {
+      font-size: var(--mp-title-size-m, 12px);
+      margin-bottom: 4px;
+    }
+
+    .mp-card__price {
+      font-size: var(--mp-price-size-m, 12px);
+      margin-bottom: 10px;
+    }
+
+    .mp-card__atc {
+      min-width: 88px;
+      height: var(--mp-btn-h-m, 28px);
+      padding: 0 12px;
+      font-size: var(--mp-btn-size-m, 11px);
+    }
+
+    .mp-nav {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+(function () {
+  var root = document.getElementById('MatchProduct-{{ section.id }}');
+  if (!root || root.dataset.mpReady === 'true') return;
+  root.dataset.mpReady = 'true';
+
+  var speed = parseInt(getComputedStyle(root).getPropertyValue('--mp-speed'), 10) || 450;
+
+  function trackEl() {
+    return root.querySelector('[data-mp-track]');
+  }
+
+  function pageWidth(track) {
+    var card = track.querySelector('.mp-card');
+    if (!card) return track.clientWidth;
+    var styles = window.getComputedStyle(track);
+    var gap = parseFloat(styles.columnGap || styles.gap) || 0;
+    return card.getBoundingClientRect().width + gap;
+  }
+
+  function syncNav() {
+    var track = trackEl();
+    var prev = root.querySelector('[data-mp-prev]');
+    var next = root.querySelector('[data-mp-next]');
+    if (!track || !next) return;
+    var max = track.scrollWidth - track.clientWidth - 4;
+    if (max <= 8) {
+      if (prev) prev.hidden = true;
+      next.hidden = true;
+      return;
+    }
+    if (prev) prev.hidden = track.scrollLeft <= 8;
+    next.hidden = track.scrollLeft >= max;
+  }
+
+  root.addEventListener('click', function (event) {
+    var next = event.target.closest('[data-mp-next]');
+    var prev = event.target.closest('[data-mp-prev]');
+    if (next || prev) {
+      event.preventDefault();
+      var track = trackEl();
+      if (!track) return;
+      track.scrollBy({ left: pageWidth(track) * (next ? 1 : -1), behavior: 'smooth' });
+      return;
+    }
+
+    var btn = event.target.closest('[data-mp-add]');
+    if (!btn || btn.disabled) return;
+    event.preventDefault();
+
+    var needsOptions = btn.getAttribute('data-mp-options') === 'true';
+    var url = btn.getAttribute('data-mp-url') || '';
+    if (needsOptions) {
+      if (url) window.location.href = url;
+      return;
+    }
+
+    var id = btn.getAttribute('data-mp-add');
+    if (!id) {
+      if (url) window.location.href = url;
+      return;
+    }
+
+    var addUrl = (window.routes && window.routes.cart_add_url) || '/cart/add.js';
+    var label = btn.textContent;
+    btn.classList.add('is-loading');
+    btn.disabled = true;
+    btn.textContent = 'Adding...';
+
+    fetch(addUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ id: Number(id), quantity: 1 })
+    })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (data && data.status) throw new Error(data.description || 'Unable to add');
+        if (typeof publish === 'function' && typeof PUB_SUB_EVENTS !== 'undefined') {
+          publish(PUB_SUB_EVENTS.cartUpdate, { source: 'match-product', productVariantId: id, cartData: data });
+        }
+        document.dispatchEvent(new CustomEvent('cart:updated', { detail: data }));
+        btn.classList.remove('is-loading');
+        btn.classList.add('is-added');
+        btn.textContent = 'Added';
+        setTimeout(function () {
+          btn.classList.remove('is-added');
+          btn.disabled = false;
+          btn.textContent = label;
+        }, 1400);
+      })
+      .catch(function () {
+        if (url) window.location.href = url;
+        else {
+          btn.classList.remove('is-loading');
+          btn.disabled = false;
+          btn.textContent = label;
+        }
+      });
+  });
+
+  var track = trackEl();
+  if (track) {
+    track.addEventListener('scroll', syncNav, { passive: true });
+    window.addEventListener('resize', syncNav);
+    syncNav();
+    setTimeout(syncNav, speed);
+  }
+
+  var recs = root.querySelector('product-recommendations');
+  if (recs && window.MutationObserver) {
+    new MutationObserver(function () { syncNav(); }).observe(recs, { childList: true, subtree: true });
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Match Product",
+  "tag": "section",
+  "class": "section-match-product",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Match Product" },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "Heading font",
+      "options": [
+        { "value": "GaramondMTPro, GaramondMTProRegular, Georgia, 'Times New Roman', serif", "label": "Garamond / Serif" },
+        { "value": "Georgia, 'Times New Roman', serif", "label": "Georgia" },
+        { "value": "HelveticaLTPro-Roman, Helvetica, Arial, sans-serif", "label": "Helvetica" }
+      ],
+      "default": "GaramondMTPro, GaramondMTProRegular, Georgia, 'Times New Roman', serif"
+    },
+    { "type": "select", "id": "heading_weight", "label": "Heading weight", "options": [
+      { "value": "400", "label": "Regular" },
+      { "value": "500", "label": "Medium" },
+      { "value": "600", "label": "Semibold" }
+    ], "default": "400" },
+    { "type": "range", "id": "heading_size", "min": 24, "max": 64, "step": 1, "unit": "px", "label": "Desktop heading size", "default": 48 },
+    { "type": "range", "id": "heading_size_mobile", "min": 16, "max": 36, "step": 1, "unit": "px", "label": "Mobile heading size", "default": 28 },
+    { "type": "range", "id": "heading_tracking", "min": -2, "max": 8, "step": 1, "unit": "px", "label": "Heading letter spacing", "default": 0 },
+    { "type": "range", "id": "heading_spacing", "min": 8, "max": 72, "step": 2, "unit": "px", "label": "Heading spacing desktop", "default": 40 },
+    { "type": "range", "id": "heading_spacing_mobile", "min": 8, "max": 40, "step": 2, "unit": "px", "label": "Heading spacing mobile", "default": 18 },
+    { "type": "color", "id": "background", "label": "Background", "default": "#F2F2F2" },
+    { "type": "header", "content": "Products" },
+    { "type": "product_list", "id": "manual_products", "label": "Manual products", "limit": 12 },
+    { "type": "collection", "id": "fallback_collection", "label": "Fallback collection" },
+    { "type": "range", "id": "products_to_show", "min": 4, "max": 12, "step": 1, "label": "Maximum products", "default": 8 },
+    {
+      "type": "select",
+      "id": "intent",
+      "label": "Recommendation type",
+      "options": [
+        { "value": "related", "label": "Related" },
+        { "value": "complementary", "label": "Complementary" }
+      ],
+      "default": "related"
+    },
+    { "type": "checkbox", "id": "prefer_same_type", "label": "Prefer same product type", "default": true },
+    { "type": "checkbox", "id": "hide_unavailable", "label": "Hide out-of-stock products", "default": true },
+    { "type": "header", "content": "Cards" },
+    { "type": "range", "id": "card_gap", "min": 8, "max": 48, "step": 1, "unit": "px", "label": "Desktop gap", "default": 28 },
+    { "type": "range", "id": "card_gap_mobile", "min": 4, "max": 20, "step": 1, "unit": "px", "label": "Mobile gap", "default": 12 },
+    { "type": "range", "id": "image_height", "min": 180, "max": 420, "step": 2, "unit": "px", "label": "Desktop image height", "default": 280 },
+    { "type": "range", "id": "image_height_mobile", "min": 120, "max": 240, "step": 2, "unit": "px", "label": "Mobile image height", "default": 170 },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image fit",
+      "options": [
+        { "value": "contain", "label": "Contain (no crop)" },
+        { "value": "cover", "label": "Cover" }
+      ],
+      "default": "contain"
+    },
+    { "type": "range", "id": "title_size", "min": 11, "max": 20, "step": 1, "unit": "px", "label": "Desktop title size", "default": 14 },
+    { "type": "range", "id": "title_size_mobile", "min": 10, "max": 16, "step": 1, "unit": "px", "label": "Mobile title size", "default": 12 },
+    { "type": "range", "id": "price_size", "min": 11, "max": 20, "step": 1, "unit": "px", "label": "Desktop price size", "default": 14 },
+    { "type": "range", "id": "price_size_mobile", "min": 10, "max": 16, "step": 1, "unit": "px", "label": "Mobile price size", "default": 12 },
+    { "type": "color", "id": "price_color", "label": "Price color", "default": "#111111" },
+    { "type": "color", "id": "compare_color", "label": "Compare price color", "default": "#9A9A9A" },
+    { "type": "color", "id": "sale_color", "label": "Discount color", "default": "#007A55" },
+    { "type": "header", "content": "Add to Bag" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Add to Bag" },
+    { "type": "color", "id": "button_background", "label": "Button background", "default": "#FFFFFF" },
+    { "type": "color", "id": "button_text", "label": "Button text", "default": "#111111" },
+    { "type": "color", "id": "button_border", "label": "Button border", "default": "#E0E0E0" },
+    { "type": "range", "id": "button_height", "min": 28, "max": 48, "step": 1, "unit": "px", "label": "Desktop button height", "default": 34 },
+    { "type": "range", "id": "button_height_mobile", "min": 22, "max": 36, "step": 1, "unit": "px", "label": "Mobile button height", "default": 28 },
+    { "type": "range", "id": "button_radius", "min": 0, "max": 24, "step": 1, "unit": "px", "label": "Button radius", "default": 20 },
+    { "type": "range", "id": "button_font_size", "min": 10, "max": 16, "step": 1, "unit": "px", "label": "Desktop button font", "default": 12 },
+    { "type": "range", "id": "button_font_size_mobile", "min": 8, "max": 14, "step": 1, "unit": "px", "label": "Mobile button font", "default": 11 },
+    { "type": "header", "content": "Carousel" },
+    { "type": "range", "id": "carousel_speed", "min": 200, "max": 800, "step": 50, "unit": "ms", "label": "Carousel speed", "default": 450 },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Desktop padding top", "default": 60 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Desktop padding bottom", "default": 56 },
+    { "type": "range", "id": "padding_x", "min": 8, "max": 80, "step": 4, "unit": "px", "label": "Desktop side padding", "default": 48 },
+    { "type": "range", "id": "padding_top_mobile", "min": 0, "max": 60, "step": 2, "unit": "px", "label": "Mobile padding top", "default": 28 },
+    { "type": "range", "id": "padding_bottom_mobile", "min": 0, "max": 60, "step": 2, "unit": "px", "label": "Mobile padding bottom", "default": 32 },
+    { "type": "range", "id": "padding_x_mobile", "min": 8, "max": 32, "step": 2, "unit": "px", "label": "Mobile side padding", "default": 16 }
+  ],
+  "presets": [
+    {
+      "name": "Match Product",
+      "settings": {
+        "heading": "Match Product"
+      }
+    }
+  ]
+}
+{% endschema %}

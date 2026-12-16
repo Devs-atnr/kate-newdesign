@@ -17,7 +17,6 @@
       "block_order": ["email"],
       "settings": {
         "heading": "Customer Care",
-        "heading_size": 36,
         "sidebar_bg": "#fdf8ed",
         "sidebar_pad_top": 40,
         "sidebar_pad_bottom": 48,

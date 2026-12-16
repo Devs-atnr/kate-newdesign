@@ -129,7 +129,7 @@ product-info.ks-pdp .breadcrumb {
   background: #efefef !important;
   border: 1px solid #d8d8d8 !important;
   border-radius: 16px;
-  overflow: hidden !important;
+  overflow: visible !important;
   box-shadow: none !important;
   box-sizing: border-box;
 }
@@ -298,7 +298,7 @@ product-info.ks-pdp .breadcrumb {
   display: none !important;
 }
 
-/* White circular prev/next over the gallery */
+/* White circular prev/next — solid disc + chevron + shadow */
 .ks-pdp .ks-pdp-gallery-nav {
   display: block !important;
   pointer-events: none;
@@ -323,8 +323,8 @@ product-info.ks-pdp .breadcrumb {
   justify-content: center;
   position: absolute !important;
   top: 50%;
-  transform: translateY(-50%);
-  z-index: 6;
+  transform: translateY(-50%) !important;
+  z-index: 8;
   width: 40px !important;
   height: 40px !important;
   min-width: 40px !important;
@@ -333,24 +333,33 @@ product-info.ks-pdp .breadcrumb {
   margin: 0 !important;
   border-radius: 50% !important;
   border: 0 !important;
-  background: #fff !important;
-  color: #111 !important;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+  background: #ffffff !important;
+  color: #111111 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16) !important;
   opacity: 1 !important;
   visibility: visible !important;
   cursor: pointer;
+  overflow: visible !important;
+}
+
+.ks-pdp .ks-pdp-gallery-nav .slider-button::before,
+.ks-pdp .ks-pdp-gallery-nav .slider-button::after {
+  content: none !important;
+  display: none !important;
 }
 
 .ks-pdp .ks-pdp-gallery-nav .slider-button:hover {
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2) !important;
 }
 
 .ks-pdp .ks-pdp-gallery-nav .slider-button--prev {
-  left: 18px;
+  left: 12px !important;
+  right: auto !important;
 }
 
 .ks-pdp .ks-pdp-gallery-nav .slider-button--next {
-  right: 18px;
+  right: 12px !important;
+  left: auto !important;
 }
 
 .ks-pdp .ks-pdp-gallery-nav .slider-button[disabled] {
@@ -359,18 +368,25 @@ product-info.ks-pdp .breadcrumb {
 }
 
 .ks-pdp .ks-pdp-gallery-nav .slider-button .svg-wrapper {
-  display: flex;
-  width: 18px;
-  height: 18px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 14px !important;
+  height: 14px !important;
+  transform: none !important;
 }
 
 .ks-pdp .ks-pdp-gallery-nav .slider-button svg {
-  width: 18px !important;
-  height: 18px !important;
+  width: 14px !important;
+  height: 14px !important;
+  display: block;
+  transform: none !important;
 }
 
 .ks-pdp .ks-pdp-gallery-nav .slider-button--prev .svg-wrapper,
-.ks-pdp .ks-pdp-gallery-nav .slider-button--next .svg-wrapper {
+.ks-pdp .ks-pdp-gallery-nav .slider-button--next .svg-wrapper,
+.ks-pdp .ks-pdp-gallery-nav .slider-button--prev svg,
+.ks-pdp .ks-pdp-gallery-nav .slider-button--next svg {
   transform: none !important;
 }
 
@@ -403,7 +419,7 @@ product-info.ks-pdp .breadcrumb {
     background: #f5f5f5 !important;
     border: 0 !important;
     border-radius: 0;
-    overflow: hidden !important;
+    overflow: visible !important;
   }
 
   .ks-pdp .product__media-list,
@@ -455,22 +471,21 @@ product-info.ks-pdp .breadcrumb {
     height: 40px !important;
     min-width: 40px !important;
     min-height: 40px !important;
-    background: #fff !important;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+    background: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16) !important;
   }
 
   .ks-pdp .ks-pdp-gallery-nav .slider-button svg {
-    width: 16px !important;
-    height: 16px !important;
-    stroke: #111 !important;
+    width: 14px !important;
+    height: 14px !important;
   }
 
   .ks-pdp .ks-pdp-gallery-nav .slider-button--prev {
-    left: 16px;
+    left: 12px !important;
   }
 
   .ks-pdp .ks-pdp-gallery-nav .slider-button--next {
-    right: 16px;
+    right: 12px !important;
   }
 }
 

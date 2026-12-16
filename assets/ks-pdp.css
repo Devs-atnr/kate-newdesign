@@ -668,13 +668,32 @@ product-info.ks-pdp .breadcrumb {
   display: none !important;
 }
 
+.ks-pdp .ks-swatch-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ks-pdp .ks-swatch-row::-webkit-scrollbar {
+  display: none;
+}
+
+.ks-pdp .ks-color-name {
+  display: none;
+}
+
 .ks-pdp .swatch_P_box {
   position: relative;
   display: inline-flex;
   flex-direction: column;
   align-items: stretch;
+  flex: 0 0 auto;
   vertical-align: top;
-  margin: 0 12px 0 0;
+  margin: 0;
 }
 
 .ks-pdp .swatch_P_box input[type="radio"] {
@@ -1661,11 +1680,11 @@ product-info.ks-pdp .breadcrumb {
     grid-column: 1;
     grid-row: 1;
     margin: 0 !important;
-    font-family: Helvetica, Arial, sans-serif !important;
-    font-size: 22px !important;
+    font-family: GaramondMTPro, "Iowan Old Style", Palatino, "Times New Roman", serif !important;
+    font-size: 24px !important;
     font-weight: 700 !important;
-    line-height: 1.25 !important;
-    letter-spacing: -0.02em !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.01em !important;
     text-align: left !important;
     color: #111 !important;
   }
@@ -1692,7 +1711,7 @@ product-info.ks-pdp .breadcrumb {
   .ks-pdp [id^="price-mobile-"] {
     grid-column: 1 / -1;
     grid-row: 2;
-    margin: 6px 0 16px !important;
+    margin: 6px 0 18px !important;
   }
 
   .ks-pdp .price,
@@ -1705,23 +1724,61 @@ product-info.ks-pdp .breadcrumb {
     color: #111 !important;
   }
 
-  .ks-pdp .swatch_over {
+  .ks-pdp .price--on-sale .price-item--sale {
+    color: #c21b32 !important;
+    font-size: 20px !important;
+    font-weight: 600 !important;
+    order: -1;
+    margin-left: 0 !important;
+  }
+
+  .ks-pdp .price--on-sale .price-item--regular {
+    color: #111 !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    text-decoration: line-through;
+  }
+
+  .ks-pdp .ks-swatch-row {
     display: flex !important;
     flex-wrap: nowrap;
-    gap: 14px;
+    gap: 12px;
     overflow-x: auto;
     scrollbar-width: none;
+    padding: 1px 0 4px;
     margin: 0 0 8px !important;
+  }
+
+  .ks-pdp .swatch_over {
+    display: block !important;
+    overflow: visible !important;
+    margin: 0 !important;
+  }
+
+  .ks-pdp .swatch_P_box {
+    padding: 0 !important;
+    margin: 0 !important;
   }
 
   .ks-pdp .swatch_P_box label.shoeas.color-swatch,
   .ks-pdp .swatch_P_box label.color-swatch {
-    width: 56px !important;
-    height: 56px !important;
-    min-width: 56px !important;
-    min-height: 56px !important;
+    width: 76px !important;
+    height: 76px !important;
+    min-width: 76px !important;
+    min-height: 76px !important;
     border: 1px solid transparent !important;
+    border-radius: 0 !important;
     box-sizing: border-box !important;
+    background-color: #fff !important;
+    background-size: contain !important;
+    background-position: center !important;
+    mix-blend-mode: normal;
+  }
+
+  .ks-pdp .swatch_P_box label::before,
+  .ks-pdp .swatch_P_box label::after {
+    content: none !important;
+    display: none !important;
   }
 
   .ks-pdp .swatch_P_box.active label.color-swatch,
@@ -1729,20 +1786,28 @@ product-info.ks-pdp .breadcrumb {
   .ks-pdp .swatch_P_box input:checked + label.color-swatch {
     border: 1px solid #111 !important;
     outline: 0 !important;
+    box-shadow: none !important;
   }
 
   .ks-pdp .swatch_P_box.active::after {
     display: none !important;
   }
 
-  .ks-pdp legend.form__label.sadaqa,
-  .ks-pdp legend.form__label.sadaqa.hide-on-desktop {
+  .ks-pdp .ks-color-name,
+  .ks-pdp .ks-color-name.hide-on-desktop {
     display: block !important;
-    margin: 0 0 18px !important;
-    color: #222 !important;
+    margin: 2px 0 0 !important;
+    padding: 0;
+    color: #111 !important;
     font-family: Helvetica, Arial, sans-serif !important;
     font-size: 14px !important;
     font-weight: 400 !important;
+    line-height: 1.3;
+  }
+
+  .ks-pdp legend.form__label.sadaqa,
+  .ks-pdp legend.form__label.sadaqa.hide-on-desktop {
+    display: none !important;
   }
 
   .ks-pdp .ks-size-legend {
@@ -2006,53 +2071,55 @@ product-info.ks-pdp .breadcrumb {
   margin-left: 8px;
 }
 
-.ks-pdp .swatch_P_box {
-  background: transparent !important;
-  border: 0 !important;
-  padding: 0 0 10px !important;
-}
+@media screen and (min-width: 750px) {
+  .ks-pdp .swatch_P_box {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 0 10px !important;
+  }
 
-.ks-pdp .swatch_P_box,
-.ks-pdp .swatch_P_box label,
-.ks-pdp .swatch_over {
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-  background-color: transparent !important;
-}
+  .ks-pdp .swatch_P_box,
+  .ks-pdp .swatch_P_box label,
+  .ks-pdp .swatch_over {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background-color: transparent !important;
+  }
 
-.ks-pdp .swatch_P_box label::before,
-.ks-pdp .swatch_P_box label::after {
-  content: none !important;
-  display: none !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
+  .ks-pdp .swatch_P_box label::before,
+  .ks-pdp .swatch_P_box label::after {
+    content: none !important;
+    display: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
 
-.ks-pdp .swatch_P_box label.shoeas.color-swatch,
-.ks-pdp .swatch_P_box label.color-swatch {
-  mix-blend-mode: normal;
-  background-color: transparent !important;
-  background-size: contain !important;
-  width: 48px !important;
-  height: 48px !important;
-  min-width: 48px !important;
-  min-height: 48px !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
+  .ks-pdp .swatch_P_box label.shoeas.color-swatch,
+  .ks-pdp .swatch_P_box label.color-swatch {
+    mix-blend-mode: normal;
+    background-color: transparent !important;
+    background-size: contain !important;
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
 
-.ks-pdp .swatch_P_box.active::after {
-  content: "" !important;
-  display: block !important;
-  position: absolute;
-  left: 4px;
-  right: 4px;
-  bottom: 0;
-  width: auto;
-  height: 2px;
-  margin: 0;
-  background: #111 !important;
+  .ks-pdp .swatch_P_box.active::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    bottom: 0;
+    width: auto;
+    height: 2px;
+    margin: 0;
+    background: #111 !important;
+  }
 }
 
 .ks-pdp img.is-cutout,

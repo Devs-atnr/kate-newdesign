@@ -110,6 +110,7 @@
     border: 2px solid black;
 }</style>
 
+<div class="ks-swatch-row">
 {%- for value in option.values -%}
   {%- assign original_value = original_values[forloop.index0] -%}
   {%- liquid
@@ -136,18 +137,6 @@
   -%}
   {%- unless option_disabled -%}
   <div class="swatch_P_box {% if option.selected_value == value %}active{% endif %}">
-    {%- if option.selected_value == value %} 
-      <legend class="form__label sadaqa hide-on-desktop">
-        <span class="hide-on-mob">{{ translated_option_name }}</span>
-        <span id="selected-{{ option.name }}">
-          {%- if option.name == 'Color' -%}
-            {{ option.selected_value | split: '|' | last | strip }}
-          {%- else -%}
-            {{ option.selected_value }}
-          {%- endif -%}
-        </span>
-      </legend>
-    {%- endif -%}
   <div class="swatch_over">
 
     {%- if block.settings.picker_type == 'button' -%}
@@ -238,6 +227,10 @@
   </div>
   {%- endunless -%}
 {%- endfor -%}
+</div>
+<p class="ks-color-name hide-on-desktop" id="selected-{{ option.name }}">
+  {{ option.selected_value | split: '|' | last | strip }}
+</p>
 
 <script>
   document.querySelectorAll('input+label[data-{{ option.name | downcase }}]').forEach(el=>{

@@ -161,8 +161,8 @@
         box.classList.add("active");
         var raw = input.value || "";
         var pretty = raw.split("|").pop().trim();
-        var selected = scope.querySelector('[id^="selected-"]');
-        if (selected && pretty) selected.textContent = " " + pretty;
+        var selected = scope.querySelector(".ks-color-name") || scope.querySelector('[id^="selected-"]');
+        if (selected && pretty) selected.textContent = pretty;
       }
 
       var field = input.closest("[data-ks-size]");
@@ -482,6 +482,7 @@
 
   function cutoutMedia(root) {
     if (!root) return;
+    if (window.matchMedia && window.matchMedia("(max-width: 749px)").matches) return;
     root.querySelectorAll(".swatch_P_box label.shoeas, .swatch_P_box label.color-swatch").forEach(function (label) {
       if (label.dataset.ksCutout === "1") return;
       var match = (label.style.backgroundImage || "").match(/url\((['"]?)(.*?)\1\)/);

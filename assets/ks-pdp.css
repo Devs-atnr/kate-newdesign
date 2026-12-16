@@ -491,7 +491,7 @@ product-info.ks-pdp .breadcrumb {
 
   .ks-pdp .product__media-list,
   .ks-pdp .ks-pdp-gallery-track {
-    --ks-gallery-peek: 10%;
+    --ks-gallery-peek: 13%;
     scroll-behavior: auto !important;
   }
 
@@ -502,11 +502,11 @@ product-info.ks-pdp .breadcrumb {
   .ks-pdp.product--thumbnail_slider .product__media-item:not(.is-active),
   .ks-pdp.product--thumbnail .product__media-item:not(.is-active),
   .ks-pdp .grid--peek .product__media-item {
-    flex: 0 0 80% !important;
-    flex-basis: 80% !important;
-    width: 80% !important;
-    max-width: 80% !important;
-    min-width: 80% !important;
+    flex: 0 0 74% !important;
+    flex-basis: 74% !important;
+    width: 74% !important;
+    max-width: 74% !important;
+    min-width: 74% !important;
     scroll-snap-align: center !important;
   }
 

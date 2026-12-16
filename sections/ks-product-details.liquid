@@ -510,6 +510,96 @@
   </div>
 </section>
 
+{% style %}
+  @media screen and (max-width: 989px) {
+    #shopify-section-{{ section.id }} {
+      overflow: visible;
+    }
+
+    #KsDetails-{{ section.id }} {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      overflow: visible !important;
+    }
+
+    #KsDetails-{{ section.id }} .ks-details__inner {
+      width: 100% !important;
+      max-width: none !important;
+      overflow: visible !important;
+    }
+
+    #KsDetails-{{ section.id }} .ks-details__heading {
+      padding: 0 16px;
+    }
+
+    #KsDetails-{{ section.id }} .ks-details__stage {
+      display: flex !important;
+      flex-flow: row nowrap !important;
+      align-items: stretch !important;
+      gap: 12px !important;
+      width: auto !important;
+      max-width: none !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      scroll-snap-type: x mandatory !important;
+      scroll-padding-left: 16px;
+      scroll-padding-right: 16px;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      padding: 0 16px 4px !important;
+      scrollbar-width: none;
+      touch-action: pan-x;
+    }
+
+    #KsDetails-{{ section.id }} .ks-details__stage::-webkit-scrollbar {
+      display: none;
+    }
+
+    #KsDetails-{{ section.id }} .ks-details__card--info,
+    #KsDetails-{{ section.id }} .ks-details__aside {
+      flex: 0 0 86vw !important;
+      flex-shrink: 0 !important;
+      width: 86vw !important;
+      min-width: 86vw !important;
+      max-width: 86vw !important;
+      height: 520px !important;
+      min-height: 520px !important;
+      max-height: 520px !important;
+      scroll-snap-align: start !important;
+      scroll-snap-stop: always;
+      box-sizing: border-box !important;
+    }
+
+    #KsDetails-{{ section.id }} .ks-details__card--info {
+      padding: 22px 18px 16px !important;
+    }
+
+    #KsDetails-{{ section.id }} .ks-details__aside,
+    #KsDetails-{{ section.id }} .ks-details__panels,
+    #KsDetails-{{ section.id }} .ks-details__panels-track,
+    #KsDetails-{{ section.id }} .ks-details__card--panel {
+      height: 100% !important;
+      min-height: 0 !important;
+    }
+
+    #KsDetails-{{ section.id }} .ks-details__aside {
+      overflow: hidden !important;
+      border-radius: var(--ks-details-radius, 24px);
+    }
+
+    #KsDetails-{{ section.id }} .ks-details__panels-track {
+      overflow: hidden !important;
+    }
+
+    #KsDetails-{{ section.id }} .ks-details__pager {
+      display: flex !important;
+      justify-content: center !important;
+      width: 100% !important;
+      margin: 14px 0 0 !important;
+    }
+  }
+{% endstyle %}
+
 {% stylesheet %}
   @font-face {
     font-family: MaisonNeueBook;
@@ -938,13 +1028,13 @@
     .ks-details {
       padding-left: 0;
       padding-right: 0;
-      overflow: hidden;
+      overflow: visible;
     }
 
     .ks-details__inner {
       width: 100%;
       max-width: 100%;
-      overflow: hidden;
+      overflow: visible;
     }
 
     .ks-details__heading {
@@ -1066,6 +1156,19 @@
 
     function isMobileCarousel() {
       return mobileQuery.matches;
+    }
+
+    function applyMobileCarouselClass() {
+      root.classList.toggle('ks-details--mobile', isMobileCarousel());
+      if (stage) {
+        stage.classList.toggle('ks-details__stage--swipe', isMobileCarousel());
+      }
+    }
+    applyMobileCarouselClass();
+    if (typeof mobileQuery.addEventListener === 'function') {
+      mobileQuery.addEventListener('change', applyMobileCarouselClass);
+    } else if (typeof mobileQuery.addListener === 'function') {
+      mobileQuery.addListener(applyMobileCarouselClass);
     }
 
     function getScroller() {

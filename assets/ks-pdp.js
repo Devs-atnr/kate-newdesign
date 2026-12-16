@@ -482,18 +482,6 @@
 
   function cutoutMedia(root) {
     if (!root) return;
-    root.querySelectorAll(".product__media img, .media img").forEach(function (img) {
-      if (img.dataset.ksCutout === "1") return;
-      var url = img.currentSrc || img.src;
-      if (!url) return;
-      img.dataset.ksCutout = "1";
-      cutoutUrl(url).then(function (png) {
-        if (!png) return;
-        img.src = png;
-        img.removeAttribute("srcset");
-        img.classList.add("is-cutout");
-      });
-    });
     root.querySelectorAll(".swatch_P_box label.shoeas, .swatch_P_box label.color-swatch").forEach(function (label) {
       if (label.dataset.ksCutout === "1") return;
       var match = (label.style.backgroundImage || "").match(/url\((['"]?)(.*?)\1\)/);

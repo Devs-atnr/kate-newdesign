@@ -226,10 +226,13 @@ product-info.ks-pdp .breadcrumb {
 .ks-pdp .media,
 .ks-pdp .deferred-media {
   position: relative !important;
-  display: block !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   width: 100% !important;
   max-width: 100% !important;
   height: 100% !important;
+  min-height: 100% !important;
   max-height: none !important;
   aspect-ratio: auto;
   margin: 0 auto !important;
@@ -265,20 +268,20 @@ product-info.ks-pdp .breadcrumb {
 .ks-pdp .media img,
 .ks-pdp .product-media-container img,
 .ks-pdp .deferred-media img {
-  position: absolute !important;
+  position: static !important;
   display: block !important;
-  width: min(640px, 92%) !important;
-  height: min(700px, 94%) !important;
-  max-width: min(640px, 92%) !important;
-  max-height: min(700px, 94%) !important;
-  left: 50% !important;
-  top: 50% !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 92% !important;
+  max-height: 92% !important;
+  left: auto !important;
+  top: auto !important;
   right: auto !important;
   bottom: auto !important;
   object-fit: contain !important;
   object-position: center center !important;
-  transform: translate(-50%, -50%) !important;
-  mix-blend-mode: normal;
+  transform: none !important;
+  mix-blend-mode: normal !important;
   background: transparent !important;
   border: 0 !important;
   opacity: 1 !important;
@@ -287,7 +290,8 @@ product-info.ks-pdp .breadcrumb {
 
 .ks-pdp .thumbnail-slider,
 .ks-pdp .slider-indicators,
-.ks-pdp .product__xr-button {
+.ks-pdp .product__xr-button,
+.ks-pdp .overlay_active {
   display: none !important;
 }
 
@@ -423,10 +427,14 @@ product-info.ks-pdp .breadcrumb {
   .ks-pdp .media img,
   .ks-pdp .product-media-container img,
   .ks-pdp .deferred-media img {
-    width: 92% !important;
-    height: 88% !important;
-    max-width: 92% !important;
-    max-height: 88% !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: 94% !important;
+    max-height: 90% !important;
+  }
+
+  .ks-pdp .overlay_active {
+    display: none !important;
   }
 
   .ks-pdp .ks-pdp-gallery-nav .slider-button {

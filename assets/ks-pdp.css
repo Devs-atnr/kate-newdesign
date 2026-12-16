@@ -304,7 +304,9 @@ product-info.ks-pdp .breadcrumb {
   pointer-events: none;
 }
 
-.ks-pdp .ks-pdp-gallery-nav .slider-buttons {
+.ks-pdp .ks-pdp-gallery-nav .slider-buttons,
+.ks-pdp .ks-pdp-gallery-nav .slider-buttons.small-hide,
+.ks-pdp .product__media-container .ks-pdp-gallery-nav .slider-buttons {
   display: block !important;
   position: static !important;
   width: 0;
@@ -325,19 +327,17 @@ product-info.ks-pdp .breadcrumb {
   top: 50%;
   transform: translateY(-50%) !important;
   z-index: 8;
-  width: 44px !important;
-  height: 34px !important;
-  min-width: 44px !important;
-  min-height: 34px !important;
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
   padding: 0 !important;
   margin: 0 !important;
-  border-radius: 9999px !important;
-  border: 1px solid #ffffff !important;
-  background: rgba(250, 250, 250, 0.95) !important;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  border-radius: 50% !important;
+  border: 0 !important;
+  background: #ffffff !important;
   color: #000 !important;
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12) !important;
   opacity: 1 !important;
   visibility: visible !important;
   cursor: pointer;
@@ -396,6 +396,20 @@ product-info.ks-pdp .breadcrumb {
 .ks-pdp .ks-pdp-gallery-nav .slider-button--prev .svg-wrapper,
 .ks-pdp .ks-pdp-gallery-nav .slider-button--next .svg-wrapper {
   transform: none !important;
+}
+
+@media screen and (min-width: 750px) {
+  .ks-pdp .product__media-container .slider-buttons,
+  .ks-pdp .ks-pdp-gallery-nav .slider-buttons {
+    display: block !important;
+  }
+
+  .ks-pdp .ks-pdp-gallery-nav .slider-button {
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 50% !important;
+    background: #ffffff !important;
+  }
 }
 
 @media screen and (max-width: 749px) {
@@ -475,14 +489,14 @@ product-info.ks-pdp .breadcrumb {
   }
 
   .ks-pdp .ks-pdp-gallery-nav .slider-button {
-    width: 44px !important;
-    height: 34px !important;
-    min-width: 44px !important;
-    min-height: 34px !important;
-    border-radius: 9999px !important;
-    border: 1px solid #ffffff !important;
-    background: rgba(250, 250, 250, 0.95) !important;
-    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1) !important;
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+    border-radius: 50% !important;
+    border: 0 !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12) !important;
   }
 
   .ks-pdp .ks-pdp-gallery-nav .slider-button svg {

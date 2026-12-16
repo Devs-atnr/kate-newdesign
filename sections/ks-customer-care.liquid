@@ -320,9 +320,9 @@
   #shopify-section-{{ section.id }} .ks-cc__btn:active {
     background: #fff;
     color: var(--ks-cc-black);
-    border-color: #000;
-    outline: 1px solid #c4c4c4;
-    outline-offset: 2px;
+    border-color: {{ section.settings.btn_border }};
+    box-shadow: none;
+    outline: none;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__btn.is-busy,

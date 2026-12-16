@@ -1,6 +1,8 @@
 {%- comment -%}
-  Kate Spade Contact Us — cream Customer Care sidebar + contact methods + email form
-  Icons from katespade.com CMS (bundled in assets/)
+  Kate Spade Contact Us — matches www.katespade.com/contact-us
+  Fonts: KateSerifRegular / MaisonNeueBook / MaisonNeueMedium
+    https://assets.katespade.com/na/fonts/*.woff2
+  Icons (22px): https://cms.katespade.com/i/katespade/{chat|call|feedback}-black-icon
 {%- endcomment -%}
 
 {%- liquid
@@ -16,19 +18,21 @@
     font-style: normal;
     font-weight: 400;
     font-display: swap;
-    src: url("{{ 'KateSerifRegular.woff2' | asset_url }}") format("woff2");
+    src: url("{{ 'KateSerifRegular.woff2' | asset_url }}") format("woff2"),
+         url("https://assets.katespade.com/na/fonts/KateSerifRegular.woff2") format("woff2");
   }
   @font-face {
     font-family: "MaisonNeueBook";
     font-style: normal;
     font-weight: 400;
     font-display: swap;
-    src: url("{{ 'MaisonNeueBook.woff2' | asset_url }}") format("woff2");
+    src: url("{{ 'MaisonNeueBook.woff2' | asset_url }}") format("woff2"),
+         url("https://assets.katespade.com/na/fonts/MaisonNeueBook.woff2") format("woff2");
   }
   @font-face {
     font-family: "MaisonNeueMedium";
     font-style: normal;
-    font-weight: 500;
+    font-weight: 400;
     font-display: swap;
     src: url("https://assets.katespade.com/na/fonts/MaisonNeueMedium.woff2") format("woff2");
   }
@@ -55,24 +59,24 @@
   }
 
   #shopify-section-{{ section.id }} .ks-cu__side-heading {
-    margin: 0 0 28px;
+    margin: 0 0 24px;
     font-family: var(--ks-cu-serif);
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 400;
-    line-height: 1.25;
+    line-height: 1.2;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__group {
-    margin: 0 0 24px;
+    margin: 0 0 22px;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__l1 {
     margin: 0 0 6px;
-    font-family: "MaisonNeueBook", MaisonNeueBook, var(--ks-cu-sans);
-    font-size: 16px;
-    font-weight: 500;
+    font-family: var(--ks-cu-serif);
+    font-size: 20px;
+    font-weight: 400;
     line-height: 1.25;
-    letter-spacing: 0.06em;
+    letter-spacing: 0;
     text-transform: uppercase;
   }
 
@@ -93,14 +97,14 @@
   }
 
   #shopify-section-{{ section.id }} .ks-cu__l2 li {
-    margin: 0 0 8px;
+    margin: 0 0 4px;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__l2 a {
     color: inherit;
-    font-family: "MaisonNeueMedium", MaisonNeueMedium, var(--ks-cu-med);
+    font-family: var(--ks-cu-sans);
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 400;
     line-height: 1.4;
     text-decoration: none;
   }
@@ -121,16 +125,16 @@
     font-family: var(--ks-cu-serif);
     font-size: 36px;
     font-weight: 400;
-    line-height: 1.15;
+    line-height: 36px;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__intro {
-    margin: 0 0 28px;
+    margin: 0 0 8px;
     max-width: 520px;
     font-family: var(--ks-cu-sans);
     font-size: 14px;
     font-weight: 400;
-    line-height: 1.5;
+    line-height: 19.6px;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__intro a {
@@ -156,49 +160,49 @@
   }
 
   #shopify-section-{{ section.id }} .ks-cu__method {
-    display: grid;
-    grid-template-columns: 40px minmax(0, 1fr);
-    gap: 8px 16px;
-    align-items: start;
     margin: 0;
-    padding: 20px 0;
-    border-bottom: 1px solid #e8e8e8;
+    padding: 0;
   }
 
-  #shopify-section-{{ section.id }} .ks-cu__method:first-child {
-    padding-top: 0;
-  }
-
-  #shopify-section-{{ section.id }} .ks-cu__method:last-child {
-    border-bottom: 0;
-    padding-bottom: 0;
+  #shopify-section-{{ section.id }} .ks-cu__method + .ks-cu__method {
+    margin-top: 8px;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__icon {
-    width: 40px;
-    height: 40px;
+    width: 22px;
+    height: 22px;
+    margin-right: 12px;
     object-fit: contain;
+    flex: 0 0 22px;
     display: block;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__method-title {
-    margin: 0 0 6px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin: 32px 0 8px;
     font-family: var(--ks-cu-serif);
-    font-size: 28px;
+    font-size: 1.8rem;
     font-weight: 400;
-    line-height: 1.15;
+    line-height: 1.8rem;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__method:first-child .ks-cu__method-title {
+    margin-top: 16px;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__method-body {
-    margin: 0;
+    margin: 0.5rem 0 0;
+    padding-left: 34px;
     font-family: var(--ks-cu-sans);
     font-size: 14px;
     font-weight: 400;
-    line-height: 1.45;
+    line-height: 19.6px;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__method-body + .ks-cu__method-body {
-    margin-top: 6px;
+    margin-top: 0.5rem;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__method-body a {
@@ -212,7 +216,7 @@
     font-family: var(--ks-cu-serif);
     font-size: 24px;
     font-weight: 400;
-    line-height: 1.2;
+    line-height: 24px;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__email-sub {
@@ -465,7 +469,12 @@
     }
 
     #shopify-section-{{ section.id }} .ks-cu__method-title {
-      font-size: 24px;
+      font-size: 1.5rem;
+      line-height: 1.5rem;
+    }
+
+    #shopify-section-{{ section.id }} .ks-cu__method-body {
+      padding-left: 0;
     }
   }
 {%- endstyle -%}
@@ -473,7 +482,7 @@
 <div class="ks-cu">
   <aside class="ks-cu__side">
     {%- if heading != blank -%}
-      <h2 class="ks-cu__side-heading">{{ heading | escape }}</h2>
+      <p class="ks-cu__side-heading">{{ heading | escape }}</p>
     {%- endif -%}
     <nav class="ks-cu__nav" aria-label="{{ heading | escape }}">
       {%- if menu != blank and menu.links.size > 0 -%}
@@ -519,41 +528,62 @@
       <div class="ks-cu__methods">
         {%- if section.settings.show_chat -%}
           <div class="ks-cu__method">
-            <img class="ks-cu__icon" src="{{ 'ks-icon-chat.png' | asset_url }}" alt="" width="40" height="40" loading="lazy">
-            <div>
-              <h2 class="ks-cu__method-title">{{ section.settings.chat_title | default: 'Chat' | escape }}</h2>
-              <div class="ks-cu__method-body">{{ section.settings.chat_body }}</div>
-            </div>
+            <h2 class="ks-cu__method-title">
+              <img
+                class="ks-cu__icon"
+                src="https://cms.katespade.com/i/katespade/chat-black-icon"
+                alt=""
+                width="22"
+                height="22"
+                loading="lazy"
+              >
+              {{ section.settings.chat_title | default: 'Chat' | escape }}
+            </h2>
+            <div class="ks-cu__method-body">{{ section.settings.chat_body }}</div>
           </div>
         {%- endif -%}
 
         {%- if section.settings.show_call -%}
           <div class="ks-cu__method">
-            <img class="ks-cu__icon" src="{{ 'ks-icon-call.png' | asset_url }}" alt="" width="40" height="40" loading="lazy">
-            <div>
-              <h2 class="ks-cu__method-title">{{ section.settings.call_title | default: 'Call Us' | escape }}</h2>
-              {%- if section.settings.call_hours != blank -%}
-                <p class="ks-cu__method-body">{{ section.settings.call_hours | escape }}</p>
-              {%- endif -%}
-              {%- if section.settings.call_body != blank -%}
-                <div class="ks-cu__method-body">{{ section.settings.call_body }}</div>
-              {%- endif -%}
-              {%- if section.settings.phone != blank -%}
-                <p class="ks-cu__method-body">
-                  <a href="tel:{{ section.settings.phone | replace: ' ', '' | replace: '-', '' }}">{{ section.settings.phone | escape }}</a>
-                </p>
-              {%- endif -%}
-            </div>
+            <h2 class="ks-cu__method-title">
+              <img
+                class="ks-cu__icon"
+                src="https://cms.katespade.com/i/katespade/call-black-icon"
+                alt=""
+                width="22"
+                height="22"
+                loading="lazy"
+              >
+              {{ section.settings.call_title | default: 'Call Us' | escape }}
+            </h2>
+            {%- if section.settings.call_hours != blank -%}
+              <p class="ks-cu__method-body">{{ section.settings.call_hours | escape }}</p>
+            {%- endif -%}
+            {%- if section.settings.call_body != blank -%}
+              <div class="ks-cu__method-body">{{ section.settings.call_body }}</div>
+            {%- endif -%}
+            {%- if section.settings.phone != blank -%}
+              <p class="ks-cu__method-body">
+                <a href="tel:{{ section.settings.phone | replace: ' ', '' | replace: '-', '' }}">{{ section.settings.phone | escape }}</a>
+              </p>
+            {%- endif -%}
           </div>
         {%- endif -%}
 
         {%- if section.settings.show_feedback -%}
           <div class="ks-cu__method">
-            <img class="ks-cu__icon" src="{{ 'ks-icon-feedback.png' | asset_url }}" alt="" width="40" height="40" loading="lazy">
-            <div>
-              <h2 class="ks-cu__method-title">{{ section.settings.feedback_title | default: 'Share Your Feedback' | escape }}</h2>
-              <div class="ks-cu__method-body">{{ section.settings.feedback_body }}</div>
-            </div>
+            <h2 class="ks-cu__method-title">
+              <img
+                class="ks-cu__icon"
+                src="https://cms.katespade.com/i/katespade/feedback-black-icon"
+                alt=""
+                width="22"
+                height="22"
+                loading="lazy"
+              >
+              {{ section.settings.feedback_title | default: 'Share Your Feedback' | escape }}
+            </h2>
+            <div class="ks-cu__method-body">{{ section.settings.feedback_body }}</div>
           </div>
         {%- endif -%}
       </div>
@@ -605,6 +635,11 @@
               <p class="ks-cu__hint" data-ks-cu-hint></p>
             </div>
 
+            <div class="ks-cu__field" data-ks-cu-field>
+              <input type="text" name="contact[order_number]" id="KsCuOrder-{{ section.id }}" autocomplete="off" placeholder="Order Number (Optional)">
+              <label class="ks-cu__label" for="KsCuOrder-{{ section.id }}">Order Number (Optional)</label>
+            </div>
+
             <p class="ks-cu__email-sub">{{ section.settings.contact_prompt | default: 'How can we contact you?' | escape }}</p>
 
             <div class="ks-cu__field" data-ks-cu-field data-ks-required="Please enter your full name">
@@ -625,9 +660,10 @@
               <p class="ks-cu__hint" data-ks-cu-hint></p>
             </div>
 
-            <div class="ks-cu__field" data-ks-cu-field>
+            <div class="ks-cu__field" data-ks-cu-field data-ks-required="Please enter your phone number">
               <input type="tel" name="contact[phone]" id="KsCuPhone-{{ section.id }}" autocomplete="tel" placeholder="Phone Number">
               <label class="ks-cu__label" for="KsCuPhone-{{ section.id }}">Phone Number</label>
+              <p class="ks-cu__hint" data-ks-cu-hint></p>
             </div>
 
             <button type="submit" class="ks-cu__submit" data-ks-cu-submit>

@@ -1,0 +1,60 @@
+{%- liquid
+  assign rec = rec
+  assign variant = rec.selected_or_first_available_variant
+  assign rec_image = variant.featured_image | default: rec.featured_image
+  assign price = variant.price | default: rec.price
+  assign compare = variant.compare_at_price | default: rec.compare_at_price
+  assign on_sale = false
+  assign discount = 0
+  if compare != blank and compare > price
+    assign on_sale = true
+    assign discount = compare | minus: price | times: 100.0 | divided_by: compare | round
+  endif
+  assign needs_options = true
+  if rec.has_only_default_variant
+    assign needs_options = false
+  endif
+  assign atc_label = 'Add to Bag'
+  if request.locale.iso_code == 'ar'
+    assign atc_label = 'أضيفي إلى الحقيبة'
+  endif
+  assign img_alt = rec.title
+  if rec_image.alt != blank
+    assign img_alt = rec_image.alt
+  endif
+-%}
+
+<article class="ks-vs__card">
+  <a class="ks-vs__media" href="{{ rec.url }}" aria-label="{{ rec.title | escape }}">
+    {%- if rec_image != blank -%}
+      {{
+        rec_image
+        | image_url: width: 800
+        | image_tag:
+          loading: 'lazy',
+          widths: '200, 320, 480, 640, 800',
+          sizes: '(max-width: 767px) 45vw, 22vw',
+          alt: img_alt
+      }}
+    {%- endif -%}
+  </a>
+  <a class="ks-vs__title" href="{{ rec.url }}">{{ rec.title | escape }}</a>
+  <div class="ks-vs__price">
+    <span class="ks-vs__sale">{{ price | money }}</span>
+    {%- if on_sale -%}
+      <span class="ks-vs__compare">{{ compare | money }}</span>
+      {%- if discount > 0 -%}
+        <span class="ks-vs__off">({{ discount }}%)</span>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+  <button
+    type="button"
+    class="ks-vs__atc"
+    data-ks-vs-add="{{ variant.id }}"
+    data-ks-vs-url="{{ rec.url }}"
+    data-ks-vs-options="{% if needs_options %}true{% else %}false{% endif %}"
+  >
+    {{ atc_label }}
+  </button>
+</article>

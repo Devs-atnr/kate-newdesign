@@ -343,6 +343,46 @@
         "heading": "See What Fits"
       }
     },
+    "ks_visually_similar": {
+      "type": "ks-visually-similar",
+      "settings": {
+        "heading": "Visually Similar",
+        "heading_ar": "",
+        "heading_size": 48,
+        "heading_size_mobile": 20,
+        "heading_font": "KateSerifRegular, Georgia, serif",
+        "heading_weight": "400",
+        "heading_tracking": 0,
+        "heading_pad_left_mobile": 3,
+        "background": "#F2F2F2",
+        "padding_top": 60,
+        "padding_bottom": 55,
+        "padding_top_mobile": 8,
+        "padding_bottom_mobile": 20,
+        "products_to_show": 8,
+        "intent": "related",
+        "prefer_same_type": true,
+        "hide_unavailable": true,
+        "card_gap": 24,
+        "card_gap_mobile": 8,
+        "image_height": 300,
+        "image_height_mobile": 158,
+        "title_size": 15,
+        "title_size_mobile": 11,
+        "price_size": 15,
+        "price_size_mobile": 11,
+        "sale_color": "#007A55",
+        "button_background": "#FFFFFF",
+        "button_text": "#111111",
+        "button_height": 36,
+        "button_height_mobile": 27,
+        "button_width_mobile": 80,
+        "button_radius": 20,
+        "button_radius_mobile": 3,
+        "button_font_size": 12,
+        "button_font_size_mobile": 10
+      }
+    },
     "related-products": {
       "type": "related-products",
       "settings": {
@@ -389,6 +429,7 @@
     "tabs_information_HxyCNi",
     "pdp-video-banner",
     "see-what-fits",
+    "ks_visually_similar",
     "related-products",
     "174792158983d96b47"
   ]

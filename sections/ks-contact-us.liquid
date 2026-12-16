@@ -1,0 +1,963 @@
+{%- comment -%}
+  Kate Spade Contact Us — cream Customer Care sidebar + contact methods + email form
+  Icons from katespade.com CMS (bundled in assets/)
+{%- endcomment -%}
+
+{%- liquid
+  assign menu = section.settings.menu
+  assign heading = section.settings.heading | default: 'Customer Care'
+  assign sidebar_bg = section.settings.sidebar_bg | default: '#FCFAEA'
+  assign error_color = section.settings.error_color | default: '#B50042'
+-%}
+
+{%- style -%}
+  @font-face {
+    font-family: "KateSerifRegular";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("{{ 'KateSerifRegular.woff2' | asset_url }}") format("woff2");
+  }
+  @font-face {
+    font-family: "MaisonNeueBook";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("{{ 'MaisonNeueBook.woff2' | asset_url }}") format("woff2");
+  }
+  @font-face {
+    font-family: "MaisonNeueMedium";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("https://assets.katespade.com/na/fonts/MaisonNeueMedium.woff2") format("woff2");
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu {
+    --ks-cu-serif: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif;
+    --ks-cu-sans: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif;
+    --ks-cu-med: "MaisonNeueMedium", MaisonNeueMedium, "MaisonNeueBook", Arial, sans-serif;
+    --ks-cu-ink: #000;
+    --ks-cu-error: {{ error_color }};
+    --ks-cu-side: {{ sidebar_bg }};
+    display: grid;
+    grid-template-columns: minmax(0, {{ section.settings.sidebar_width }}%) minmax(0, 1fr);
+    align-items: stretch;
+    min-height: 70vh;
+    background: #fff;
+    color: var(--ks-cu-ink);
+    overflow-x: hidden;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__side {
+    background: var(--ks-cu-side);
+    padding: {{ section.settings.sidebar_pad_top }}px {{ section.settings.sidebar_pad_x }}px {{ section.settings.sidebar_pad_bottom }}px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__side-heading {
+    margin: 0 0 28px;
+    font-family: var(--ks-cu-serif);
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.25;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__group {
+    margin: 0 0 24px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__l1 {
+    margin: 0 0 8px;
+    font-family: var(--ks-cu-serif);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__l1 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__l1 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__l2 {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__l2 li {
+    margin: 0 0 8px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__l2 a {
+    color: inherit;
+    font-family: var(--ks-cu-sans);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__l2 a:hover,
+  #shopify-section-{{ section.id }} .ks-cu__l2 a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__main {
+    padding: {{ section.settings.content_pad_top }}px {{ section.settings.content_pad_x }}px {{ section.settings.content_pad_bottom }}px;
+    max-width: 720px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__title {
+    margin: 0 0 16px;
+    font-family: var(--ks-cu-serif);
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.15;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__intro {
+    margin: 0 0 36px;
+    font-family: var(--ks-cu-sans);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__intro a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__method {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 16px 20px;
+    align-items: start;
+    margin: 0 0 36px;
+    padding: 0 0 36px;
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__method:last-of-type {
+    border-bottom: 0;
+    margin-bottom: 24px;
+    padding-bottom: 0;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__icon {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    display: block;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__method-title {
+    margin: 0 0 8px;
+    font-family: var(--ks-cu-serif);
+    font-size: 28.8px;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__method-body {
+    margin: 0;
+    font-family: var(--ks-cu-sans);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__method-body + .ks-cu__method-body {
+    margin-top: 8px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__method-body a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__email-title {
+    margin: 8px 0 12px;
+    font-family: var(--ks-cu-serif);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__email-sub {
+    margin: 0 0 16px;
+    font-family: var(--ks-cu-sans);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__banner {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    background: #fdf8ed;
+    font-family: var(--ks-cu-sans);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__banner.is-visible {
+    display: flex;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__banner-icon {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--ks-cu-error);
+    color: #fff;
+    font-family: var(--ks-cu-med);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+    text-align: center;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__field {
+    position: relative;
+    margin: 0 0 16px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__field.is-invalid {
+    margin-bottom: 28px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__field input,
+  #shopify-section-{{ section.id }} .ks-cu__field select,
+  #shopify-section-{{ section.id }} .ks-cu__field textarea {
+    width: 100%;
+    margin: 0;
+    border: 1px solid #c8c8c8;
+    border-radius: 0;
+    background: #fff;
+    color: #000;
+    font-family: var(--ks-cu-sans);
+    font-size: 16px;
+    font-weight: 400;
+    box-shadow: none;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__field input,
+  #shopify-section-{{ section.id }} .ks-cu__field select {
+    height: 48px;
+    padding: 0 16px;
+    line-height: 48px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__field select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23000' d='M6 8 0 0h12z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 10px 6px;
+    padding-right: 40px;
+    color: #888;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__field select.is-selected {
+    color: #000;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__field textarea {
+    min-height: 120px;
+    padding: 16px;
+    line-height: 1.45;
+    resize: vertical;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__field input::placeholder,
+  #shopify-section-{{ section.id }} .ks-cu__field textarea::placeholder {
+    color: transparent;
+    opacity: 0;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__field input:focus,
+  #shopify-section-{{ section.id }} .ks-cu__field select:focus,
+  #shopify-section-{{ section.id }} .ks-cu__field textarea:focus {
+    outline: none;
+    border-color: #000;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__label {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 16px;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    color: #888;
+    font-family: var(--ks-cu-sans);
+    font-size: 16px;
+    font-weight: 400;
+    pointer-events: none;
+    transition: 0.2s ease;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__field--area .ks-cu__label {
+    top: 16px;
+    bottom: auto;
+    align-items: flex-start;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__field:focus-within .ks-cu__label,
+  #shopify-section-{{ section.id }} .ks-cu__field.is-filled .ks-cu__label,
+  #shopify-section-{{ section.id }} .ks-cu__field.is-invalid .ks-cu__label {
+    top: 0;
+    bottom: auto;
+    left: 12px;
+    padding: 0 4px;
+    background: #fff;
+    font-size: 12px;
+    transform: translateY(-50%);
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__field.is-invalid input,
+  #shopify-section-{{ section.id }} .ks-cu__field.is-invalid select,
+  #shopify-section-{{ section.id }} .ks-cu__field.is-invalid textarea {
+    border-color: var(--ks-cu-error);
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__field.is-invalid .ks-cu__label {
+    color: var(--ks-cu-error);
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__hint {
+    display: none;
+    margin: 8px 0 0;
+    color: var(--ks-cu-error);
+    font-family: var(--ks-cu-sans);
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__field.is-invalid .ks-cu__hint {
+    display: block;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__submit {
+    display: block;
+    width: 100%;
+    height: 50px;
+    margin: 8px 0 16px;
+    border: 0;
+    border-radius: 0;
+    background: #9a9a9a;
+    color: #fff;
+    font-family: var(--ks-cu-med);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__submit:hover {
+    background: #101820;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__submit:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__legal {
+    margin: 0;
+    color: #888;
+    font-family: var(--ks-cu-sans);
+    font-size: 11px;
+    line-height: 1.45;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__legal a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__success {
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    background: #f3f8f1;
+    color: #2f6b1f;
+    font-family: var(--ks-cu-sans);
+    font-size: 14px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__empty {
+    margin: 0;
+    color: #888;
+    font-family: var(--ks-cu-sans);
+    font-size: 14px;
+  }
+
+  @media screen and (max-width: 767.98px) {
+    #shopify-section-{{ section.id }} .ks-cu {
+      grid-template-columns: 1fr;
+    }
+
+    #shopify-section-{{ section.id }} .ks-cu__side {
+      order: 2;
+      padding: 28px 20px 40px;
+      border-top: 1px solid #ebe6dc;
+    }
+
+    #shopify-section-{{ section.id }} .ks-cu__main {
+      order: 1;
+      padding: 28px 20px 40px;
+      max-width: none;
+    }
+
+    #shopify-section-{{ section.id }} .ks-cu__title {
+      font-size: 32px;
+    }
+
+    #shopify-section-{{ section.id }} .ks-cu__method-title {
+      font-size: 24px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="ks-cu">
+  <aside class="ks-cu__side">
+    {%- if heading != blank -%}
+      <h2 class="ks-cu__side-heading">{{ heading | escape }}</h2>
+    {%- endif -%}
+    <nav class="ks-cu__nav" aria-label="{{ heading | escape }}">
+      {%- if menu != blank and menu.links.size > 0 -%}
+        {%- for link in menu.links -%}
+          <div class="ks-cu__group">
+            {%- if link.links != blank -%}
+              <p class="ks-cu__l1">
+                {%- if link.url == blank or link.url == '#' or link.url == '/#' -%}
+                  {{ link.title | escape }}
+                {%- else -%}
+                  <a href="{{ link.url }}">{{ link.title | escape }}</a>
+                {%- endif -%}
+              </p>
+              <ul class="ks-cu__l2">
+                {%- for child in link.links -%}
+                  <li>
+                    <a href="{{ child.url }}" {% if child.active %}aria-current="page"{% endif %}>
+                      {{ child.title | escape }}
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- else -%}
+              <p class="ks-cu__l1">
+                <a href="{{ link.url }}" {% if link.active %}aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+              </p>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        <p class="ks-cu__empty">Select the Customer Care menu.</p>
+      {%- endif -%}
+    </nav>
+  </aside>
+
+  <div class="ks-cu__main">
+    <h1 class="ks-cu__title">{{ section.settings.title | default: 'Contact Us' | escape }}</h1>
+    {%- if section.settings.intro != blank -%}
+      <div class="ks-cu__intro">{{ section.settings.intro }}</div>
+    {%- endif -%}
+
+    {%- if section.settings.show_chat -%}
+      <div class="ks-cu__method">
+        <img class="ks-cu__icon" src="{{ 'ks-icon-chat.png' | asset_url }}" alt="" width="48" height="48" loading="lazy">
+        <div>
+          <h2 class="ks-cu__method-title">{{ section.settings.chat_title | default: 'Chat' | escape }}</h2>
+          <div class="ks-cu__method-body">{{ section.settings.chat_body }}</div>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.show_call -%}
+      <div class="ks-cu__method">
+        <img class="ks-cu__icon" src="{{ 'ks-icon-call.png' | asset_url }}" alt="" width="48" height="48" loading="lazy">
+        <div>
+          <h2 class="ks-cu__method-title">{{ section.settings.call_title | default: 'Call Us' | escape }}</h2>
+          {%- if section.settings.call_hours != blank -%}
+            <p class="ks-cu__method-body">{{ section.settings.call_hours | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.call_body != blank -%}
+            <div class="ks-cu__method-body">{{ section.settings.call_body }}</div>
+          {%- endif -%}
+          {%- if section.settings.phone != blank -%}
+            <p class="ks-cu__method-body">
+              <a href="tel:{{ section.settings.phone | replace: ' ', '' | replace: '-', '' }}">{{ section.settings.phone | escape }}</a>
+            </p>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.show_feedback -%}
+      <div class="ks-cu__method">
+        <img class="ks-cu__icon" src="{{ 'ks-icon-feedback.png' | asset_url }}" alt="" width="48" height="48" loading="lazy">
+        <div>
+          <h2 class="ks-cu__method-title">{{ section.settings.feedback_title | default: 'Share Your Feedback' | escape }}</h2>
+          <div class="ks-cu__method-body">{{ section.settings.feedback_body }}</div>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.show_email_form -%}
+      <h2 class="ks-cu__email-title">{{ section.settings.email_title | default: 'Email Us' | escape }}</h2>
+      <p class="ks-cu__email-sub">{{ section.settings.email_sub | default: 'What can we help you with?' | escape }}</p>
+
+      {%- form 'contact', id: 'ks-cu-contact-form' -%}
+        <div class="ks-cu__banner" data-ks-cu-banner role="alert">
+          <span class="ks-cu__banner-icon" aria-hidden="true">!</span>
+          <span>Please correct the fields below</span>
+        </div>
+
+        {%- if form.posted_successfully? -%}
+          <p class="ks-cu__success" role="status">{{ section.settings.success_message | default: 'Thanks — we received your message.' | escape }}</p>
+        {%- endif -%}
+
+        {%- if form.errors -%}
+          <div class="ks-cu__banner is-visible" role="alert">
+            <span class="ks-cu__banner-icon" aria-hidden="true">!</span>
+            <span>{{ form.errors | default_errors }}</span>
+          </div>
+        {%- endif -%}
+
+        <div class="ks-cu__field" data-ks-cu-field data-ks-required="Please select a topic">
+          <select name="contact[topic]" id="KsCuTopic-{{ section.id }}" data-ks-cu-topic>
+            <option value="">Choose Your Topic</option>
+            {%- assign topics = section.settings.topics | newline_to_br | split: '<br />' -%}
+            {%- for topic in topics -%}
+              {%- assign t = topic | strip -%}
+              {%- if t != blank -%}
+                <option value="{{ t | escape }}">{{ t | escape }}</option>
+              {%- endif -%}
+            {%- endfor -%}
+          </select>
+          <p class="ks-cu__hint" data-ks-cu-hint></p>
+        </div>
+
+        <div class="ks-cu__field ks-cu__field--area" data-ks-cu-field data-ks-required="Please add your comments">
+          <textarea
+            name="contact[body]"
+            id="KsCuComments-{{ section.id }}"
+            rows="5"
+            placeholder="Comments"
+          ></textarea>
+          <label class="ks-cu__label" for="KsCuComments-{{ section.id }}">Comments</label>
+          <p class="ks-cu__hint" data-ks-cu-hint></p>
+        </div>
+
+        <p class="ks-cu__email-sub">{{ section.settings.contact_prompt | default: 'How can we contact you?' | escape }}</p>
+
+        <div class="ks-cu__field" data-ks-cu-field data-ks-required="Please enter your full name">
+          <input type="text" name="contact[name]" id="KsCuName-{{ section.id }}" autocomplete="name" placeholder="Full Name">
+          <label class="ks-cu__label" for="KsCuName-{{ section.id }}">Full Name</label>
+          <p class="ks-cu__hint" data-ks-cu-hint></p>
+        </div>
+
+        <div class="ks-cu__field" data-ks-cu-field data-ks-required="Please enter a valid email address" data-ks-email>
+          <input type="email" name="contact[email]" id="KsCuEmail-{{ section.id }}" autocomplete="email" placeholder="Email Address">
+          <label class="ks-cu__label" for="KsCuEmail-{{ section.id }}">Email Address</label>
+          <p class="ks-cu__hint" data-ks-cu-hint></p>
+        </div>
+
+        <div class="ks-cu__field" data-ks-cu-field data-ks-required="Please confirm your email address" data-ks-confirm-email>
+          <input type="email" name="contact[email_confirm]" id="KsCuEmail2-{{ section.id }}" autocomplete="email" placeholder="Confirm Email Address">
+          <label class="ks-cu__label" for="KsCuEmail2-{{ section.id }}">Confirm Email Address</label>
+          <p class="ks-cu__hint" data-ks-cu-hint></p>
+        </div>
+
+        <div class="ks-cu__field" data-ks-cu-field>
+          <input type="tel" name="contact[phone]" id="KsCuPhone-{{ section.id }}" autocomplete="tel" placeholder="Phone Number">
+          <label class="ks-cu__label" for="KsCuPhone-{{ section.id }}">Phone Number</label>
+        </div>
+
+        <button type="submit" class="ks-cu__submit" data-ks-cu-submit>
+          {{ section.settings.submit_label | default: 'Submit' | escape }}
+        </button>
+
+        {%- if section.settings.legal != blank -%}
+          <div class="ks-cu__legal">{{ section.settings.legal }}</div>
+        {%- endif -%}
+      {%- endform -%}
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('shopify-section-{{ section.id }}');
+    if (!root) return;
+    var form = root.querySelector('#ks-cu-contact-form');
+    if (!form) return;
+    var banner = root.querySelector('[data-ks-cu-banner]');
+    var topic = root.querySelector('[data-ks-cu-topic]');
+    var submitting = false;
+
+    function syncFilled(field) {
+      var el = field.querySelector('input, textarea, select');
+      if (!el) return;
+      var filled = el.tagName === 'SELECT' ? Boolean(el.value) : Boolean((el.value || '').trim());
+      field.classList.toggle('is-filled', filled);
+      if (el.tagName === 'SELECT') el.classList.toggle('is-selected', Boolean(el.value));
+    }
+
+    function setInvalid(field, msg) {
+      var hint = field.querySelector('[data-ks-cu-hint]');
+      field.classList.add('is-invalid');
+      if (hint) hint.textContent = msg || field.getAttribute('data-ks-required') || '';
+    }
+
+    function clearInvalid(field) {
+      var hint = field.querySelector('[data-ks-cu-hint]');
+      field.classList.remove('is-invalid');
+      if (hint) hint.textContent = '';
+    }
+
+    function validateField(field) {
+      var el = field.querySelector('input, textarea, select');
+      if (!el) return true;
+      var requiredMsg = field.getAttribute('data-ks-required');
+      if (!requiredMsg && el.tagName !== 'SELECT') {
+        clearInvalid(field);
+        return true;
+      }
+      var value = (el.value || '').trim();
+      if (el.tagName === 'SELECT' || field.hasAttribute('data-ks-required')) {
+        if (!value) {
+          setInvalid(field, requiredMsg);
+          return false;
+        }
+      }
+      if (field.hasAttribute('data-ks-email') && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        setInvalid(field, 'Please enter a valid email address');
+        return false;
+      }
+      if (field.hasAttribute('data-ks-confirm-email')) {
+        var email = form.querySelector('[data-ks-email] input');
+        if (email && value !== (email.value || '').trim()) {
+          setInvalid(field, 'Email addresses must match');
+          return false;
+        }
+      }
+      clearInvalid(field);
+      return true;
+    }
+
+    root.querySelectorAll('[data-ks-cu-field]').forEach(function (field) {
+      var el = field.querySelector('input, textarea, select');
+      if (!el) return;
+      syncFilled(field);
+      el.addEventListener('input', function () {
+        syncFilled(field);
+        if (field.classList.contains('is-invalid')) validateField(field);
+      });
+      el.addEventListener('change', function () {
+        syncFilled(field);
+        if (field.classList.contains('is-invalid')) validateField(field);
+      });
+    });
+
+    form.addEventListener('submit', function (event) {
+      var ok = true;
+      root.querySelectorAll('[data-ks-cu-field]').forEach(function (field) {
+        if (!validateField(field)) ok = false;
+      });
+      if (!ok) {
+        event.preventDefault();
+        if (banner) banner.classList.add('is-visible');
+        return;
+      }
+      if (submitting) {
+        event.preventDefault();
+        return;
+      }
+      submitting = true;
+      var btn = form.querySelector('[data-ks-cu-submit]');
+      if (btn) btn.disabled = true;
+      if (banner) banner.classList.remove('is-visible');
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "KS Contact Us",
+  "tag": "section",
+  "class": "section-ks-contact-us",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Sidebar"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Sidebar heading",
+      "default": "Customer Care"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Customer Care menu"
+    },
+    {
+      "type": "color",
+      "id": "sidebar_bg",
+      "label": "Sidebar background",
+      "default": "#FCFAEA"
+    },
+    {
+      "type": "range",
+      "id": "sidebar_width",
+      "min": 24,
+      "max": 40,
+      "step": 1,
+      "unit": "%",
+      "label": "Sidebar width",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "sidebar_pad_top",
+      "min": 24,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Sidebar padding top",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "sidebar_pad_bottom",
+      "min": 24,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Sidebar padding bottom",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "sidebar_pad_x",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Sidebar horizontal padding",
+      "default": 36
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Page title",
+      "default": "Contact Us"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Intro",
+      "default": "<p>You may also find the answer to your question here. <a href=\"/pages/track-your-order\">Track Your Order</a> Click here for <a href=\"/pages/return-policy\">return information</a></p>"
+    },
+    {
+      "type": "range",
+      "id": "content_pad_top",
+      "min": 24,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Content padding top",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "content_pad_bottom",
+      "min": 24,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Content padding bottom",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "content_pad_x",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Content horizontal padding",
+      "default": 56
+    },
+    {
+      "type": "header",
+      "content": "Chat"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_chat",
+      "label": "Show Chat",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "chat_title",
+      "label": "Chat title",
+      "default": "Chat"
+    },
+    {
+      "type": "richtext",
+      "id": "chat_body",
+      "label": "Chat body",
+      "default": "<p>Chat with our customer care team in real time. Click the chat icon located in the lower right corner of this page to get started.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Call Us"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_call",
+      "label": "Show Call Us",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "call_title",
+      "label": "Call title",
+      "default": "Call Us"
+    },
+    {
+      "type": "text",
+      "id": "call_hours",
+      "label": "Hours",
+      "default": "Available 7AM - 2AM EST"
+    },
+    {
+      "type": "richtext",
+      "id": "call_body",
+      "label": "Call body",
+      "default": "<p>For general inquiries and questions about your order status, give us a ring. We're always happy to hear from you.</p>"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone number",
+      "default": "1-866-999-5283"
+    },
+    {
+      "type": "header",
+      "content": "Feedback"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_feedback",
+      "label": "Show Feedback",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "feedback_title",
+      "label": "Feedback title",
+      "default": "Share Your Feedback"
+    },
+    {
+      "type": "richtext",
+      "id": "feedback_body",
+      "label": "Feedback body",
+      "default": "<p>Make our site even better by leaving us feedback <a href=\"#\">here</a>.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Email form"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_email_form",
+      "label": "Show Email Us form",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "email_title",
+      "label": "Email section title",
+      "default": "Email Us"
+    },
+    {
+      "type": "text",
+      "id": "email_sub",
+      "label": "Email subtitle",
+      "default": "What can we help you with?"
+    },
+    {
+      "type": "text",
+      "id": "contact_prompt",
+      "label": "Contact details prompt",
+      "default": "How can we contact you?"
+    },
+    {
+      "type": "textarea",
+      "id": "topics",
+      "label": "Topics (one per line)",
+      "default": "Order Status / Inquiry\nCancel / Change Order\nProduct Information\nPrice Adjustment\nReturns / Exchanges\nProduct Warranty\nWebsite Feedback"
+    },
+    {
+      "type": "text",
+      "id": "submit_label",
+      "label": "Submit button",
+      "default": "Submit"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Thanks — we received your message."
+    },
+    {
+      "type": "richtext",
+      "id": "legal",
+      "label": "Legal note",
+      "default": "<p>We use your personal information to respond to your query. Read our <a href=\"/policies/privacy-policy\">Privacy Policy</a> for more details.</p>"
+    },
+    {
+      "type": "color",
+      "id": "error_color",
+      "label": "Error color",
+      "default": "#B50042"
+    }
+  ],
+  "presets": [
+    {
+      "name": "KS Contact Us"
+    }
+  ]
+}
+{% endschema %}

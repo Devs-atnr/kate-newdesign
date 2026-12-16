@@ -289,8 +289,8 @@
         "padding_bottom_mobile": 20,
         "products_to_show": 8,
         "intent": "related",
-        "prefer_same_type": true,
-        "hide_unavailable": true,
+        "prefer_same_type": false,
+        "hide_unavailable": false,
         "card_gap": 24,
         "card_gap_mobile": 8,
         "image_height": 300,
@@ -354,10 +354,10 @@
   "order": [
     "main",
     "ks_product_details",
+    "ks_similar_products",
     "tabs_information_HxyCNi",
     "pdp-video-banner",
     "see-what-fits",
-    "ks_similar_products",
     "related-products",
     "174792158983d96b47"
   ]

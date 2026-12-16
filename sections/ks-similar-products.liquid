@@ -129,35 +129,39 @@
         {%- endif -%}
       {%- endif -%}
 
-      {%- if shown < 2 and section.settings.fallback_collection != blank -%}
-        {%- for rec in section.settings.fallback_collection.products -%}
-          {%- liquid
-            assign rec_key = ',' | append: rec.id | append: ','
-            if rec.id == current_product.id or seen contains rec_key
-              continue
-            endif
-            if rec.available == false and section.settings.hide_unavailable
-              continue
-            endif
-            if section.settings.prefer_same_type and current_product.type != blank and rec.type != current_product.type
-              continue
-            endif
-            assign seen = seen | append: rec.id | append: ','
-            assign shown = shown | plus: 1
-          -%}
-          {%- if shown > max_products -%}{%- break -%}{%- endif -%}
-          {% render 'ks-visually-similar-card', rec: rec, section: section %}
-        {%- endfor -%}
+      {%- if shown < max_products -%}
+        {%- liquid
+          assign fallback_source = section.settings.fallback_collection
+          if fallback_source == blank
+            assign fallback_source = collections.all
+          endif
+        -%}
+        {%- if fallback_source != blank -%}
+          {%- for rec in fallback_source.products -%}
+            {%- liquid
+              assign rec_key = ',' | append: rec.id | append: ','
+              if rec.id == current_product.id or seen contains rec_key
+                continue
+              endif
+              if rec.available == false and section.settings.hide_unavailable
+                continue
+              endif
+              assign seen = seen | append: rec.id | append: ','
+              assign shown = shown | plus: 1
+            -%}
+            {%- if shown > max_products -%}{%- break -%}{%- endif -%}
+            {% render 'ks-visually-similar-card', rec: rec, section: section %}
+          {%- endfor -%}
+        {%- endif -%}
       {%- endif -%}
     {%- endcapture -%}
 
-    {%- if shown > 0 or request.design_mode -%}
-      <div class="ks-vs__inner" data-ks-vs-root>
+    <div class="ks-vs__inner" data-ks-vs-root>
         <h2 class="ks-vs__heading">{{ heading | escape }}</h2>
         <div class="ks-vs__viewport">
           <div class="ks-vs__track" data-ks-vs-track>
             {{ ks_vs_cards }}
-            {%- if shown == 0 and request.design_mode -%}
+            {%- if shown == 0 -%}
               {%- for i in (1..4) -%}
                 <article class="ks-vs__card ks-vs__card--placeholder" aria-hidden="true">
                   <div class="ks-vs__media"><div class="ks-vs__placeholder"></div></div>
@@ -180,7 +184,6 @@
           </button>
         </div>
       </div>
-    {%- endif -%}
   </product-recommendations>
   <script>
     (function () {
@@ -593,8 +596,8 @@ html[dir="rtl"] .ks-vs__heading {
     } else if (wrap && wrap.classList && wrap.classList.contains('ks-vs')) {
       if (wrap.getAttribute('data-ks-vs-editor') === 'true' || wrap.classList.contains('ks-vs--editor')) {
         wrap.hidden = false;
-      } else if (!wrap.querySelector('.ks-vs__card:not(.ks-vs__card--placeholder)')) {
-        wrap.hidden = true;
+      } else {
+        wrap.hidden = false;
       }
     }
   }
@@ -660,8 +663,8 @@ html[dir="rtl"] .ks-vs__heading {
       ],
       "default": "related"
     },
-    { "type": "checkbox", "id": "prefer_same_type", "label": "Prefer the same product type", "default": true },
-    { "type": "checkbox", "id": "hide_unavailable", "label": "Hide out-of-stock products", "default": true },
+    { "type": "checkbox", "id": "prefer_same_type", "label": "Prefer the same product type", "default": false },
+    { "type": "checkbox", "id": "hide_unavailable", "label": "Hide out-of-stock products", "default": false },
     { "type": "header", "content": "Cards" },
     { "type": "range", "id": "card_gap", "min": 8, "max": 48, "step": 1, "unit": "px", "label": "Desktop card gap", "default": 24 },
     { "type": "range", "id": "card_gap_mobile", "min": 4, "max": 20, "step": 1, "unit": "px", "label": "Mobile card gap", "default": 8 },

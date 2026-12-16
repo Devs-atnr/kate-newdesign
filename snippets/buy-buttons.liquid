@@ -405,6 +405,96 @@
         <div class="ks-pay-fade ks-pay-fade--right" aria-hidden="true"></div>
       </section>
 
+      {%- liquid
+        assign ks_bnpl_href = pages['tabby-your-way'].url | default: routes.root_url
+        assign ks_ship_href = shop.shipping_policy.url | default: routes.root_url
+        if request.locale.iso_code == 'ar'
+          assign ks_info_bnpl_title = 'اشترِ الآن وادفع لاحقًا'
+          assign ks_info_bnpl_sub = 'ابتداءً من '
+          assign ks_info_bnpl_sub_end = ' على أقساط'
+          assign ks_info_learn = 'اعرف المزيد'
+          assign ks_info_ship_title = 'شحن مجاني'
+          assign ks_info_ship_sub = 'للطلبات بقيمة 75$+'
+          assign ks_info_pickup_title = 'الاستلام من المتجر'
+          assign ks_info_pickup_pre = 'احصل عليه من '
+          assign ks_info_change = 'تغيير'
+          assign ks_info_pickup = 'استلام'
+        else
+          assign ks_info_bnpl_title = 'Buy now, pay later'
+          assign ks_info_bnpl_sub = 'As low as '
+          assign ks_info_bnpl_sub_end = ' in installments'
+          assign ks_info_learn = 'Learn more'
+          assign ks_info_ship_title = 'Free shipping'
+          assign ks_info_ship_sub = 'On orders $75 +'
+          assign ks_info_pickup_title = 'Pick up in-store'
+          assign ks_info_pickup_pre = 'Get it at '
+          assign ks_info_change = 'Change'
+          assign ks_info_pickup = 'Pickup'
+        endif
+      -%}
+      <div class="ks-mobile-info" aria-label="{{ ks_info_bnpl_title }}">
+        <a class="ks-mobile-info__row" href="{{ ks_bnpl_href }}">
+          <span class="ks-mobile-info__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" focusable="false">
+              <rect x="3.5" y="5.5" width="17" height="15" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M3.5 10h17" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="ks-mobile-info__copy">
+            <span class="ks-mobile-info__title">{{ ks_info_bnpl_title }}</span>
+            <span class="ks-mobile-info__sub">{{ ks_info_bnpl_sub }}{{ ks_pay_quarter | money }}{{ ks_info_bnpl_sub_end }}</span>
+          </span>
+          <span class="ks-mobile-info__action">
+            {{ ks_info_learn }}
+            <svg viewBox="0 0 8 12" width="7" height="11" fill="none" aria-hidden="true" focusable="false">
+              <path d="M1.5 1.5L6 6 1.5 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+        <a class="ks-mobile-info__row" href="{{ ks_ship_href }}">
+          <span class="ks-mobile-info__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" focusable="false">
+              <path d="M3 7.5h11.5V16H3V7.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M14.5 10.5H19l2.5 3V16h-7" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="7.25" cy="17.75" r="1.75" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="17.25" cy="17.75" r="1.75" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </span>
+          <span class="ks-mobile-info__copy">
+            <span class="ks-mobile-info__title">{{ ks_info_ship_title }}</span>
+            <span class="ks-mobile-info__sub">{{ ks_info_ship_sub }}</span>
+          </span>
+          <span class="ks-mobile-info__action">
+            {{ ks_info_learn }}
+            <svg viewBox="0 0 8 12" width="7" height="11" fill="none" aria-hidden="true" focusable="false">
+              <path d="M1.5 1.5L6 6 1.5 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+        <button type="button" class="ks-mobile-info__row" data-ks-change-location>
+          <span class="ks-mobile-info__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" focusable="false">
+              <path d="M12 21s7-6.2 7-11.2A7 7 0 1 0 5 9.8C5 14.8 12 21 12 21z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="12" cy="9.8" r="2.2" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </span>
+          <span class="ks-mobile-info__copy">
+            <span class="ks-mobile-info__title">{{ ks_info_pickup_title }}</span>
+            <span class="ks-mobile-info__sub">
+              {{ ks_info_pickup_pre }}<span data-ks-store-name>Tyson's Corner</span>
+              <span class="ks-mobile-info__change">{{ ks_info_change }}</span>
+            </span>
+          </span>
+          <span class="ks-mobile-info__action">
+            {{ ks_info_pickup }}
+            <svg viewBox="0 0 8 12" width="7" height="11" fill="none" aria-hidden="true" focusable="false">
+              <path d="M1.5 1.5L6 6 1.5 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+
       <dialog class="ks-location-dialog" data-ks-location-dialog aria-labelledby="ks-location-title-{{ section.id }}">
         <form method="dialog" data-ks-location-form>
           <h2 id="ks-location-title-{{ section.id }}">Change location</h2>

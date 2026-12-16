@@ -1161,6 +1161,13 @@ transform: scale(1.03);
       transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0s linear 0.4s;
       -webkit-overflow-scrolling: touch;
     }
+    /* Account pages: never show a half-open search strip over the form */
+    html.ks-auth-page #shopify-section-{{ section.id }} .header:not(.is-mobile-search) .desktop-search {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      opacity: 0 !important;
+    }
     .section-header:has(.header.is-mobile-search),
     #shopify-section-{{ section.id }}:has(.header.is-mobile-search) {
       z-index: 100001 !important;

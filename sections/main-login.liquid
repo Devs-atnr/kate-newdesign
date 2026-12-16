@@ -1,6 +1,20 @@
-{{ 'customer.css' | asset_url | stylesheet_tag }}
-
 {%- style -%}
+  /* Keep header search from painting over the account forms */
+  html.ks-auth-page .desktop-search {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translateX(-100%) !important;
+    opacity: 0 !important;
+  }
+  html.ks-auth-page.ks-search-open .header.is-mobile-search .desktop-search {
+    display: flex !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
   @font-face {
     font-family: "KateSerifRegular";
     font-style: normal;
@@ -656,7 +670,21 @@
 </div>
 
 <script>
+  document.documentElement.classList.add('ks-auth-page');
+</script>
+<script>
   (function () {
+    /* Close any leaked header search overlay on account pages */
+    document.documentElement.classList.add('ks-auth-page');
+    document.documentElement.classList.remove('ks-search-open');
+    document.body.classList.remove('ks-search-open');
+    var headerEl = document.querySelector('.header');
+    if (headerEl) headerEl.classList.remove('is-mobile-search');
+    document.querySelectorAll('.desktop-search').forEach(function (el) {
+      el.style.removeProperty('transform');
+      el.style.removeProperty('visibility');
+    });
+
     var auth = document.querySelector('[data-ks-auth]');
     function setTab(name) {
       if (!auth) return;

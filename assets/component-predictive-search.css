@@ -799,15 +799,16 @@ ul#predictive-search-results-products-list li {
   }
   .ks-ask--mobile .ks-ask__title { color: #d90804; }
   ul#predictive-search-results-products-list {
-    display: flex !important;
-    gap: 16px;
-    overflow-x: auto;
-    grid-template-columns: none;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 12px;
+    overflow: visible;
+    width: 100%;
   }
   .ks-search-card__media,
-  .ks-result-card__media { max-width: none; width: 100%; aspect-ratio: 182 / 230; height: auto; }
+  .ks-result-card__media { max-width: none; width: 100%; aspect-ratio: 1 / 1.15; height: auto; background: transparent; }
   .ks-search-mobile__grid .ks-search-card { width: auto; }
-  ul#predictive-search-results-products-list li { width: 132px; flex: 0 0 132px; }
+  ul#predictive-search-results-products-list li { width: auto; flex: none; min-width: 0; }
 }
 /* Force mobile layout whenever the mobile search chrome is open (theme editor + phones). */
 .header.is-mobile-search .ks-search-empty__desktop { display: none !important; }
@@ -867,7 +868,7 @@ html.ks-search-open .ks-result-card__media img {
 }
 .header.is-mobile-search .predictive-search__result-group.suggestor {
   display: block !important;
-  margin: 0 0 18px;
+  margin: 0 0 8px;
 }
 .header.is-mobile-search .suggestor .predictive-search__heading,
 .header.is-mobile-search .ks-search-results__all,
@@ -906,20 +907,21 @@ html.ks-search-open .ks-result-card__media img {
   margin: 0 !important;
 }
 .header.is-mobile-search .ks-search-results__head {
-  margin: 0 0 14px;
+  margin: 8px 0 18px;
 }
 .header.is-mobile-search .ks-search-results__head .predictive-search__heading {
   font-family: "Palatino Linotype", Palatino, Georgia, serif !important;
-  font-size: 22px !important;
-  font-weight: 600 !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
   line-height: 1.2;
+  color: #111 !important;
 }
 .header.is-mobile-search ul#predictive-search-results-products-list {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 16px 10px !important;
+  gap: 28px 12px !important;
   width: 100% !important;
   max-width: 100% !important;
   overflow: visible !important;
@@ -927,24 +929,71 @@ html.ks-search-open .ks-result-card__media img {
 .header.is-mobile-search ul#predictive-search-results-products-list li {
   width: auto !important;
   flex: none !important;
+  min-width: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
 }
+.header.is-mobile-search .predictive-search__item,
 .header.is-mobile-search .predictive-search__item--link-with-thumbnail {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
-  gap: 8px;
+  gap: 10px !important;
+  padding: 0 !important;
+  width: 100% !important;
   text-align: center;
+  background: transparent !important;
+}
+.header.is-mobile-search .ks-result-card__media {
+  width: 100% !important;
+  aspect-ratio: 1 / 1.15;
+  background: transparent !important;
+  border: 0 !important;
+}
+.header.is-mobile-search .ks-result-card__media .predictive-search__image,
+.header.is-mobile-search .ks-result-card__media img {
+  object-fit: contain !important;
+  background: transparent !important;
 }
 .header.is-mobile-search .predictive-search__item-content--centered,
 .header.is-mobile-search .ks-result-card__copy {
+  display: grid !important;
+  gap: 4px !important;
   flex: none !important;
   width: 100% !important;
   text-align: center;
+  background: transparent !important;
 }
 .header.is-mobile-search .ks-result-card__title,
+.header.is-mobile-search .predictive-search__item-heading.ks-result-card__title {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden !important;
+  min-height: 2.6em;
+  margin: 0 !important;
+  font-family: Helvetica, Arial, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.3 !important;
+  text-align: center !important;
+  color: #111 !important;
+}
 .header.is-mobile-search .ks-result-card__price {
-  text-align: center;
-  font-size: 12px;
+  margin: 0 !important;
+  font-family: Helvetica, Arial, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  color: #111 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+.header.is-mobile-search .ks-result-card__price s {
+  display: none !important;
+}
+.header.is-mobile-search .ks-result-card__sale {
+  color: #111 !important;
 }
 @media screen and (min-width: 990px) {
   .ks-search-empty__mobile { display: none !important; }

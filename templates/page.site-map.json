@@ -1,45 +1,27 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "site_map": {
       "type": "ks-site-map",
       "blocks": {
-        "col_1": {
+        "column_3hnrpf": {
           "type": "column",
           "settings": {
-            "plain_headings": false
-          }
-        },
-        "col_2": {
-          "type": "column",
-          "settings": {
-            "plain_headings": false
-          }
-        },
-        "col_3": {
-          "type": "column",
-          "settings": {
-            "plain_headings": false
-          }
-        },
-        "col_4": {
-          "type": "column",
-          "settings": {
-            "plain_headings": false
-          }
-        },
-        "col_5": {
-          "type": "column",
-          "settings": {
+            "menu": "main-menu-2-0-copy",
             "plain_headings": false
           }
         }
       },
       "block_order": [
-        "col_1",
-        "col_2",
-        "col_3",
-        "col_4",
-        "col_5"
+        "column_3hnrpf"
       ],
       "settings": {
         "title": "Site Map",
@@ -53,7 +35,7 @@
         "link_size": 14,
         "link_gap": 10,
         "group_gap": 32,
-        "bg_color": "#FFFFFF",
+        "bg_color": "#ffffff",
         "text_color": "#000000",
         "max_width": 1400,
         "pad_top": 48,
@@ -65,5 +47,7 @@
       }
     }
   },
-  "order": ["site_map"]
+  "order": [
+    "site_map"
+  ]
 }

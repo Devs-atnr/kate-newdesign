@@ -25,7 +25,7 @@
     --mp-pad-top-m: {{ section.settings.padding_top_mobile | default: 28 }}px;
     --mp-pad-bottom-m: {{ section.settings.padding_bottom_mobile | default: 32 }}px;
     --mp-pad-x-m: {{ section.settings.padding_x_mobile | default: 16 }}px;
-    --mp-heading-font: {{ section.settings.heading_font | default: "GaramondMTPro, GaramondMTProRegular, Georgia, 'Times New Roman', serif" }};
+    --mp-heading-font: {% if section.settings.heading_font == 'georgia' %}Georgia, "Times New Roman", serif{% elsif section.settings.heading_font == 'helvetica' %}HelveticaLTPro-Roman, Helvetica, Arial, sans-serif{% else %}GaramondMTPro, GaramondMTProRegular, Georgia, "Times New Roman", serif{% endif %};
     --mp-heading-size: {{ section.settings.heading_size | default: 48 }}px;
     --mp-heading-size-m: {{ section.settings.heading_size_mobile | default: 28 }}px;
     --mp-heading-weight: {{ section.settings.heading_weight | default: '400' }};
@@ -590,8 +590,7 @@
 
 {% schema %}
 {
-  "name": "Match Product",
-  "tag": "section",
+  "name": "KS Match Product",
   "class": "section-match-product",
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Match Product" },
@@ -600,11 +599,11 @@
       "id": "heading_font",
       "label": "Heading font",
       "options": [
-        { "value": "GaramondMTPro, GaramondMTProRegular, Georgia, Times New Roman, serif", "label": "Garamond / Serif" },
-        { "value": "Georgia, Times New Roman, serif", "label": "Georgia" },
-        { "value": "HelveticaLTPro-Roman, Helvetica, Arial, sans-serif", "label": "Helvetica" }
+        { "value": "garamond", "label": "Garamond / Serif" },
+        { "value": "georgia", "label": "Georgia" },
+        { "value": "helvetica", "label": "Helvetica" }
       ],
-      "default": "GaramondMTPro, GaramondMTProRegular, Georgia, Times New Roman, serif"
+      "default": "garamond"
     },
     { "type": "select", "id": "heading_weight", "label": "Heading weight", "options": [
       { "value": "400", "label": "Regular" },
@@ -613,7 +612,7 @@
     ], "default": "400" },
     { "type": "range", "id": "heading_size", "min": 24, "max": 64, "step": 1, "unit": "px", "label": "Desktop heading size", "default": 48 },
     { "type": "range", "id": "heading_size_mobile", "min": 16, "max": 36, "step": 1, "unit": "px", "label": "Mobile heading size", "default": 28 },
-    { "type": "range", "id": "heading_tracking", "min": -2, "max": 8, "step": 1, "unit": "px", "label": "Heading letter spacing", "default": 0 },
+    { "type": "range", "id": "heading_tracking", "min": 0, "max": 8, "step": 1, "unit": "px", "label": "Heading letter spacing", "default": 0 },
     { "type": "range", "id": "heading_spacing", "min": 8, "max": 72, "step": 2, "unit": "px", "label": "Heading spacing desktop", "default": 40 },
     { "type": "range", "id": "heading_spacing_mobile", "min": 8, "max": 40, "step": 2, "unit": "px", "label": "Heading spacing mobile", "default": 18 },
     { "type": "color", "id": "background", "label": "Background", "default": "#F2F2F2" },
@@ -677,8 +676,11 @@
   ],
   "presets": [
     {
-      "name": "Match Product"
+      "name": "KS Match Product"
     }
-  ]
+  ],
+  "enabled_on": {
+    "templates": ["product"]
+  }
 }
 {% endschema %}

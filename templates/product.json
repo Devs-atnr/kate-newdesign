@@ -313,11 +313,11 @@
     },
     "match_product": {
       "type": "match-product",
-      "name": "Match Product",
+      "name": "KS Match Product",
       "disabled": false,
       "settings": {
         "heading": "Match Product",
-        "heading_font": "GaramondMTPro, GaramondMTProRegular, Georgia, Times New Roman, serif",
+        "heading_font": "garamond",
         "heading_weight": "400",
         "heading_size": 48,
         "heading_size_mobile": 28,

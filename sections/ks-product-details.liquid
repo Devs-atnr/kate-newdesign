@@ -208,10 +208,10 @@
   class="ks-details"
   data-ks-details
   style="
-    --ks-details-bg: {{ section.settings.background | default: '#f5f5f5' }};
+    --ks-details-bg: {{ section.settings.background | default: '#f2f2f2' }};
     --ks-details-card: {{ section.settings.card_background | default: '#ffffff' }};
     --ks-details-ink: {{ section.settings.text_color | default: '#000000' }};
-    --ks-details-muted: {{ section.settings.muted_color | default: '#111111' }};
+    --ks-details-muted: {{ section.settings.muted_color | default: '#222222' }};
     --ks-details-media: {{ section.settings.media_background | default: '#ebebeb' }};
     --ks-details-pad-y: {{ section.settings.padding_top }}px;
     --ks-details-pad-b: {{ section.settings.padding_bottom }}px;
@@ -229,7 +229,7 @@
       <h2 class="ks-details__heading">{{ section.settings.heading | escape }}</h2>
     {%- endif -%}
 
-    <div class="ks-details__grid">
+    <div class="ks-details__stage">
       <article class="ks-details__card ks-details__card--info">
         <div class="ks-details__scroll" data-ks-details-scroll>
           <div class="ks-details__rows" data-ks-details-content>
@@ -399,6 +399,7 @@
         {%- endif -%}
       </article>
 
+      <div class="ks-details__aside">
       <div class="ks-details__panels" data-ks-details-panels>
         <div class="ks-details__panels-track" data-ks-details-track>
           {%- if panel_blocks.size > 0 -%}
@@ -509,52 +510,66 @@
           {%- endif -%}
         </div>
       </div>
-    </div>
 
-    <div class="ks-details__pager" data-ks-details-pager hidden>
-      <div class="ks-details__pager-pill" role="tablist" aria-label="Product details panels"></div>
+      <div class="ks-details__pager" data-ks-details-pager hidden>
+        <div class="ks-details__pager-pill" role="tablist" aria-label="Product details panels"></div>
+      </div>
+      </div>
     </div>
   </div>
 </section>
 
 {% stylesheet %}
   .ks-details {
+    --ks-serif: Georgia, "Times New Roman", Times, serif;
     --ks-sans: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
     --ks-sans-bold: HelveticaNeueLTPro-BdEx, HelveticaLTPro-Bold, Helvetica, Arial, sans-serif;
-    background: var(--ks-details-bg, #f5f5f5);
+    background: var(--ks-details-bg, #f2f2f2);
     color: var(--ks-details-ink, #000);
-    padding: var(--ks-details-pad-y, 40px) var(--ks-details-pad-x, 24px) var(--ks-details-pad-b, 36px);
+    padding: var(--ks-details-pad-y, 48px) var(--ks-details-pad-x, 24px) var(--ks-details-pad-b, 40px);
     box-sizing: border-box;
     width: 100%;
   }
 
+  /* Desktop: entire content block = left 50% of screen; right 50% stays empty */
   .ks-details__inner {
-    width: 100%;
-    max-width: none;
+    width: 50%;
+    max-width: 50%;
     margin: 0;
+    margin-right: auto;
+    box-sizing: border-box;
   }
 
   .ks-details__heading {
-    margin: 0 0 20px;
-    font-family: var(--ks-sans-bold);
-    font-size: var(--ks-details-heading-size, 26px);
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1.15;
-    color: #000;
+    margin: 0 0 22px;
+    font-family: var(--ks-serif);
+    font-size: var(--ks-details-heading-size, 36px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: #111;
   }
 
-  .ks-details__grid {
+  /* Cards live only inside the left 50% container: 62% / 38% */
+  .ks-details__stage {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 62%) minmax(0, 38%);
     gap: 16px;
-    align-items: stretch;
+    align-items: start;
+    width: 100%;
+  }
+
+  .ks-details__aside {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
     width: 100%;
   }
 
   .ks-details__card {
     background: var(--ks-details-card, #fff);
-    border-radius: var(--ks-details-radius, 14px);
+    border-radius: var(--ks-details-radius, 24px);
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.04);
     box-sizing: border-box;
     min-width: 0;
     width: 100%;
@@ -563,9 +578,9 @@
   .ks-details__card--info {
     display: flex;
     flex-direction: column;
-    height: var(--ks-details-card-h, 540px);
-    max-height: var(--ks-details-card-h, 540px);
-    padding: 36px 10px 24px 36px;
+    height: var(--ks-details-card-h, 560px);
+    max-height: var(--ks-details-card-h, 560px);
+    padding: 32px 12px 22px 28px;
   }
 
   .ks-details__scroll {
@@ -573,9 +588,9 @@
     min-height: 0;
     overflow-y: auto;
     overflow-x: hidden;
-    padding-right: 22px;
+    padding-right: 18px;
     scrollbar-width: thin;
-    scrollbar-color: #bdbdbd transparent;
+    scrollbar-color: #b5b5b5 transparent;
   }
 
   .ks-details__scroll::-webkit-scrollbar {
@@ -588,7 +603,7 @@
   }
 
   .ks-details__scroll::-webkit-scrollbar-thumb {
-    background: #bdbdbd;
+    background: #b5b5b5;
     border-radius: 0;
   }
 
@@ -612,23 +627,23 @@
   .ks-details__rows {
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 26px;
   }
 
   .ks-details__row {
     display: flex;
     align-items: flex-start;
-    gap: 24px;
+    gap: 18px;
     width: 100%;
   }
 
   .ks-details__label {
-    flex: 0 0 42%;
-    max-width: 210px;
+    flex: 0 0 44%;
+    max-width: 170px;
     font-family: var(--ks-sans-bold);
-    font-size: var(--ks-details-body-size, 14px);
+    font-size: var(--ks-details-body-size, 13px);
     font-weight: 700;
-    line-height: 1.5;
+    line-height: 1.45;
     color: #000;
   }
 
@@ -636,10 +651,10 @@
     flex: 1 1 auto;
     min-width: 0;
     font-family: var(--ks-sans);
-    font-size: var(--ks-details-body-size, 14px);
+    font-size: var(--ks-details-body-size, 13px);
     font-weight: 400;
-    line-height: 1.55;
-    color: var(--ks-details-muted, #111);
+    line-height: 1.5;
+    color: var(--ks-details-muted, #222);
   }
 
   .ks-details__value div + div {
@@ -649,15 +664,15 @@
   .ks-details__notes-body,
   .ks-details__notes-body p {
     font-family: var(--ks-sans);
-    font-size: var(--ks-details-body-size, 14px);
-    line-height: 1.55;
-    color: var(--ks-details-muted, #111);
+    font-size: var(--ks-details-body-size, 13px);
+    line-height: 1.5;
+    color: var(--ks-details-muted, #222);
     margin: 0;
   }
 
   .ks-details__actions {
     flex: 0 0 auto;
-    padding-top: 20px;
+    padding-top: 18px;
   }
 
   .ks-details__size-guide {
@@ -683,7 +698,7 @@
   .ks-details__panels {
     min-width: 0;
     width: 100%;
-    height: var(--ks-details-card-h, 540px);
+    height: var(--ks-details-card-h, 560px);
   }
 
   .ks-details__panels-track {
@@ -704,40 +719,49 @@
     width: 100%;
     height: 100%;
     scroll-snap-align: start;
-    padding: 24px;
+    padding: 22px 20px 20px;
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
   }
 
   .ks-details__panel-title {
-    margin: 0 0 16px;
+    margin: 0 0 14px;
     text-align: center;
     font-family: var(--ks-sans);
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 500;
-    color: #000;
+    color: #111;
   }
 
   .ks-details__panel-media {
     position: relative;
     flex: 1 1 auto;
     min-height: 0;
-    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
     overflow: hidden;
     background: var(--ks-details-media, #ebebeb);
+    padding: 18px;
+    box-sizing: border-box;
   }
 
-  .ks-details__panel-media img,
-  .ks-details__panel-placeholder {
+  .ks-details__panel-media img {
     display: block;
-    width: 100%;
-    height: 100%;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
     object-fit: contain;
     object-position: center center;
   }
 
   .ks-details__panel-placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
     background: linear-gradient(135deg, #e8e8e8, #f5f5f5);
   }
 
@@ -788,10 +812,12 @@
     color: #555;
   }
 
+  /* Pager sits under Materials card, right-aligned to that card */
   .ks-details__pager {
     display: flex;
-    justify-content: center;
-    margin-top: 20px;
+    justify-content: flex-end;
+    width: 100%;
+    margin-top: 14px;
   }
 
   .ks-details__pager-pill {
@@ -802,7 +828,7 @@
     padding: 7px 12px;
     border-radius: 999px;
     background: #fff;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
   }
 
   .ks-details__dot {
@@ -822,11 +848,16 @@
   }
 
   @media screen and (max-width: 989px) {
-    .ks-details__heading {
-      font-size: 24px;
+    .ks-details__inner {
+      width: 100%;
+      max-width: 100%;
     }
 
-    .ks-details__grid {
+    .ks-details__heading {
+      font-size: 28px;
+    }
+
+    .ks-details__stage {
       grid-template-columns: 1fr;
     }
 
@@ -837,22 +868,26 @@
     }
 
     .ks-details__card--info {
-      min-height: 460px;
-      max-height: 620px;
+      min-height: 420px;
+      max-height: 560px;
       padding: 24px 10px 18px 22px;
     }
 
     .ks-details__panels {
-      height: 460px;
+      height: 420px;
+    }
+
+    .ks-details__pager {
+      justify-content: center;
     }
 
     .ks-details__row {
-      gap: 16px;
+      gap: 14px;
     }
 
     .ks-details__label {
       flex-basis: 38%;
-      max-width: 160px;
+      max-width: 150px;
     }
   }
 
@@ -1204,7 +1239,7 @@
       "type": "color",
       "id": "background",
       "label": "Background",
-      "default": "#f5f5f5"
+      "default": "#f2f2f2"
     },
     {
       "type": "color",
@@ -1228,17 +1263,17 @@
       "type": "color",
       "id": "muted_color",
       "label": "Body text",
-      "default": "#111111"
+      "default": "#222222"
     },
     {
       "type": "range",
       "id": "heading_size",
-      "min": 20,
-      "max": 40,
+      "min": 24,
+      "max": 48,
       "step": 1,
       "unit": "px",
       "label": "Heading size",
-      "default": 26
+      "default": 36
     },
     {
       "type": "range",
@@ -1268,7 +1303,7 @@
       "step": 1,
       "unit": "px",
       "label": "Body size",
-      "default": 14
+      "default": 13
     },
     {
       "type": "range",
@@ -1278,7 +1313,7 @@
       "step": 2,
       "unit": "px",
       "label": "Card radius",
-      "default": 14
+      "default": 24
     },
     {
       "type": "range",
@@ -1288,7 +1323,7 @@
       "step": 10,
       "unit": "px",
       "label": "Card height",
-      "default": 540
+      "default": 560
     },
     {
       "type": "range",
@@ -1298,7 +1333,7 @@
       "step": 4,
       "unit": "px",
       "label": "Padding top",
-      "default": 40
+      "default": 48
     },
     {
       "type": "range",
@@ -1308,7 +1343,7 @@
       "step": 4,
       "unit": "px",
       "label": "Padding bottom",
-      "default": 36
+      "default": 40
     },
     {
       "type": "range",

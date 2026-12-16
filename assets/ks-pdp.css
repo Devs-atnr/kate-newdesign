@@ -1695,6 +1695,8 @@ product-info.ks-pdp .breadcrumb {
     transform: none !important;
     border-radius: 0 !important;
     overflow: visible !important;
+    margin: 16px 0 0 !important;
+    padding: 0 !important;
   }
 
   .ks-pdp .top_elements,
@@ -1968,19 +1970,68 @@ product-info.ks-pdp .breadcrumb {
   .ks-pdp .creator_Form {
     width: 100% !important;
     max-width: 100% !important;
-    margin-top: 16px !important;
   }
 
-  .ks-pdp .product-form__buttons,
+  .ks-pdp .product-form,
+  .ks-pdp .buy_Block .product-form,
+  .ks-pdp product-form.product-form,
+  .ks-pdp .creator_Form {
+    margin: 0 !important;
+  }
+
+  .ks-pdp .creator_Form,
+  .ks-pdp .product-form form.form {
+    height: 52px !important;
+    min-height: 52px !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    background: #111 !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .ks-pdp .creator_Form:hover,
+  .ks-pdp .creator_Form:focus-within,
+  .ks-pdp .creator_Form:active,
+  .ks-pdp .product-form form.form:hover,
+  .ks-pdp .product-form form.form:focus-within,
+  .ks-pdp .product-form form.form:active {
+    background: #111 !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .ks-pdp .product-form__buttons {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 52px !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    background: transparent !important;
+  }
+
   .ks-pdp .product-form__submit {
     width: 100% !important;
     max-width: 100% !important;
+    height: 52px !important;
+    min-height: 52px !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.02em;
   }
 
   .ks-pdp .ks-qty,
   .ks-pdp .creator_Form .product-form__quantity {
     width: 58px !important;
     max-width: 58px !important;
+    height: 52px !important;
+    padding: 0 0 0 14px !important;
+  }
+
+  .ks-pdp .ks-qty__trigger {
+    height: 52px !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
   }
 
   .ks-pdp .ks-qty__menu {
@@ -1988,6 +2039,16 @@ product-info.ks-pdp .breadcrumb {
     min-width: 52px !important;
     max-width: 52px !important;
     left: 0 !important;
+  }
+
+  .ks-pdp .ks-color-name,
+  .ks-pdp .ks-color-name.hide-on-desktop {
+    margin-bottom: 0 !important;
+  }
+
+  .ks-pdp .ks-size-meta {
+    margin-top: 10px;
+    margin-bottom: 0;
   }
 }
 

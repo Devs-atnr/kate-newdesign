@@ -657,29 +657,29 @@
     width: 100%;
   }
 
-  /* Left = headings, right = values (KM487, 2.9" W x 7.9" H, …) */
+  /* Left = values (KM487…), right = headings (Style Number, Measurements…) */
+  .ks-details__value {
+    flex: 1 1 auto;
+    min-width: 0;
+    order: 1;
+    font-family: var(--ks-body);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+    line-height: 20px;
+    color: #000;
+  }
+
   .ks-details__label {
     flex: 0 0 44%;
     max-width: 180px;
-    order: 1;
+    order: 2;
     text-align: left;
     font-family: var(--ks-label);
     font-size: 16px;
     font-weight: 500;
     letter-spacing: 0.4px;
     line-height: 19px;
-    color: #000;
-  }
-
-  .ks-details__value {
-    flex: 1 1 auto;
-    min-width: 0;
-    order: 2;
-    font-family: var(--ks-body);
-    font-size: 14px;
-    font-weight: 400;
-    letter-spacing: 0.2px;
-    line-height: 20px;
     color: #000;
   }
 
@@ -987,6 +987,11 @@
     .ks-details__label {
       flex-basis: auto;
       max-width: none;
+      order: 1;
+    }
+
+    .ks-details__value {
+      order: 2;
     }
   }
 {% endstylesheet %}
@@ -1232,13 +1237,13 @@
       row.setAttribute('data-ks-details-row', '');
       row.setAttribute('data-label', label);
 
-      /* Left = heading, right = value */
+      /* Left = value, right = heading */
+      var valueEl = document.createElement('div');
+      valueEl.className = 'ks-details__value' + (isNotes ? ' ks-details__notes-body ks-details__value--spec' : '');
+
       var labelEl = document.createElement('div');
       labelEl.className = 'ks-details__label';
       labelEl.textContent = label;
-
-      var valueEl = document.createElement('div');
-      valueEl.className = 'ks-details__value' + (isNotes ? ' ks-details__notes-body ks-details__value--spec' : '');
 
       if (isNotes) {
         (lines || []).forEach(function (item) {
@@ -1270,8 +1275,8 @@
         });
       }
 
-      row.appendChild(labelEl);
       row.appendChild(valueEl);
+      row.appendChild(labelEl);
       return row;
     }
 

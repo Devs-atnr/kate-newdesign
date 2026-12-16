@@ -132,13 +132,16 @@
   }
 
   #shopify-section-{{ section.id }} .ks-cc__main {
-    padding: {{ section.settings.content_pad_top }}px 48px {{ section.settings.content_pad_bottom }}px;
+    padding: {{ section.settings.content_pad_top }}px 48px {{ section.settings.content_pad_bottom }}px 48px;
     background: #fff;
+    text-align: left;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__block {
-    max-width: 520px;
-    margin: 0 auto;
+    max-width: 560px;
+    width: 100%;
+    margin: 0;
+    text-align: left;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__block + .ks-cc__block {
@@ -147,7 +150,7 @@
 
   #shopify-section-{{ section.id }} .ks-cc__block-title {
     margin: 0 0 28px;
-    text-align: center;
+    text-align: left;
     color: #000;
     font-family: var(--ks-cc-serif);
     font-size: 36px;
@@ -177,6 +180,7 @@
     font-family: var(--ks-cc-sans);
     font-size: 16px;
     line-height: 48px;
+    text-align: left;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__field input::placeholder {
@@ -193,13 +197,17 @@
     top: 0;
     bottom: 0;
     left: 16px;
+    right: auto;
     display: flex;
     align-items: center;
+    justify-content: flex-start;
     margin: 0;
     color: #949494;
     font-family: var(--ks-cc-sans);
     font-size: 16px;
+    font-weight: 400;
     line-height: 1.35;
+    text-align: left;
     pointer-events: none;
     transition: 0.2s;
   }
@@ -233,7 +241,9 @@
     color: #d50032;
     font-family: var(--ks-cc-sans);
     font-size: 12px;
+    font-weight: 400;
     line-height: 1.35;
+    text-align: left;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__field.is-invalid .ks-cc__hint {
@@ -291,6 +301,11 @@
     font-family: var(--ks-cc-sans);
     font-size: 12px;
     line-height: 1.45;
+    text-align: left;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__note p {
+    margin: 0;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__note a {
@@ -320,11 +335,52 @@
     #shopify-section-{{ section.id }} .ks-cc {
       grid-template-columns: 1fr;
     }
+
     #shopify-section-{{ section.id }} .ks-cc__side {
-      padding: 28px 20px 24px;
+      order: 2;
+      padding: 28px 20px 40px;
+      border-top: 1px solid #ebe6dc;
     }
+
     #shopify-section-{{ section.id }} .ks-cc__main {
-      padding: 32px 20px 48px;
+      order: 1;
+      padding: 28px 20px 40px;
+    }
+
+    #shopify-section-{{ section.id }} .ks-cc__block {
+      max-width: none;
+    }
+
+    #shopify-section-{{ section.id }} .ks-cc__block-title {
+      margin-bottom: 24px;
+      font-size: 36px;
+      text-align: left;
+    }
+
+    #shopify-section-{{ section.id }} .ks-cc__field {
+      margin-bottom: 16px;
+    }
+
+    #shopify-section-{{ section.id }} .ks-cc__btn {
+      margin-bottom: 16px;
+    }
+
+    #shopify-section-{{ section.id }} .ks-cc__or {
+      margin: 4px 0 20px;
+    }
+
+    #shopify-section-{{ section.id }} .ks-cc__note {
+      margin-top: 12px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .ks-cc__side {
+      display: none;
+    }
+
+    #shopify-section-{{ section.id }} .ks-cc__main {
+      padding: 24px 16px 48px;
     }
   }
 {%- endstyle -%}
@@ -621,7 +677,7 @@
           "type": "richtext",
           "id": "note",
           "label": "Footer note",
-          "default": "<p>By providing your number, you agree to receive recurring automated promotional and personalized marketing text messages (e.g. cart reminders) from Kate Spade at the cell number used when signing up. Consent is not a condition of any purchase. Reply HELP for help and STOP to cancel. Message frequency varies. Message &amp; data rates may apply. View Terms &amp; Privacy. Manage preferences in <a href=\"/account\">your account</a>.</p>"
+          "default": "<p>To unsubscribe from Kate Spade New York SMS marketing messages, reply STOP at any time to cancel. You can also manage your communication preferences <a href=\"/account\">in your account</a>.</p>"
         }
       ]
     },

@@ -118,6 +118,7 @@
         "menu": "customer-care-1",
         "sidebar_bg": "#fcfaea",
         "sidebar_width": 32,
+        "sidebar_align": "right",
         "sidebar_heading_size": 22,
         "category_size": 18,
         "link_size": 14,

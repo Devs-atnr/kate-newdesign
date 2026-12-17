@@ -12,6 +12,7 @@
   assign form_max = section.settings.form_width | default: 420
   assign error_color = section.settings.error_color | default: '#B50042'
   assign brand_name = section.settings.brand_name | default: 'Kate Spade New York'
+  assign side_align = section.settings.sidebar_align | default: 'right'
 -%}
 
 {%- style -%}
@@ -62,15 +63,46 @@
   #shopify-section-{{ section.id }} .ks-cc__side {
     background: var(--ks-cc-side);
     padding: {{ section.settings.sidebar_pad_top }}px {{ section.settings.sidebar_pad_x }}px {{ section.settings.sidebar_pad_bottom }}px;
-    text-align: left !important;
     direction: ltr;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__side-inner {
     max-width: 320px;
     width: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-left {
+    text-align: left;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-left .ks-cc__side-inner {
     margin: 0 auto 0 0;
-    text-align: left !important;
+    text-align: left;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-right {
+    text-align: right;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-right .ks-cc__side-inner {
+    margin: 0 0 0 auto;
+    text-align: right;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-right .ks-cc__heading,
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-right .ks-cc__l1,
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-right .ks-cc__l2,
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-right .ks-cc__l2 li,
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-right .ks-cc__l2 a {
+    text-align: right;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-left .ks-cc__heading,
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-left .ks-cc__l1,
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-left .ks-cc__l2,
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-left .ks-cc__l2 li,
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-left .ks-cc__l2 a {
+    text-align: left;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__side-head {
@@ -155,14 +187,6 @@
     padding: {{ section.settings.content_pad_top }}px {{ section.settings.content_pad_right }}px {{ section.settings.content_pad_bottom }}px {{ section.settings.content_pad_left }}px;
     text-align: left !important;
     direction: ltr;
-  }
-
-  #shopify-section-{{ section.id }} .ks-cc__heading,
-  #shopify-section-{{ section.id }} .ks-cc__l1,
-  #shopify-section-{{ section.id }} .ks-cc__l2,
-  #shopify-section-{{ section.id }} .ks-cc__l2 li,
-  #shopify-section-{{ section.id }} .ks-cc__l2 a {
-    text-align: left !important;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__block {
@@ -634,7 +658,7 @@
 {%- endstyle -%}
 
 <div class="ks-cc" data-ks-cc>
-  <aside class="ks-cc__side">
+  <aside class="ks-cc__side is-align-{{ side_align }}">
     <div class="ks-cc__side-inner">
       {%- if heading != blank -%}
         <div class="ks-cc__side-head">
@@ -1052,6 +1076,17 @@
       "unit": "%",
       "label": "Sidebar width (desktop)",
       "default": 32
+    },
+    {
+      "type": "select",
+      "id": "sidebar_align",
+      "label": "Sidebar content alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "right",
+      "info": "Align Customer Care menu text inside the cream panel."
     },
     {
       "type": "range",

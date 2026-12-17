@@ -15,7 +15,7 @@
         "heading_qHHgWe": {
           "type": "heading",
           "settings": {
-            "text": "Shipping Information",
+            "text": "warranty",
             "html_tag": "h1",
             "font_family": "sans",
             "font_size": 36,
@@ -28,16 +28,16 @@
             "margin_bottom": 20
           }
         },
-        "accordion_bitpaQ": {
+        "accordion_kK3Qj4": {
           "type": "accordion",
           "settings": {
             "title": "Shipping Information",
             "title_size": 14,
             "title_weight": "400",
-            "table_caption": "Saudi Arabia",
-            "caption_size": 20,
-            "caption_weight": "500",
-            "table_html": "<div style=\"\n  width:100%;\n  max-width:100%;\n  overflow-x:auto;\n  background:#ffffff;\n  box-sizing:border-box;\n\">\n\n  <table style=\"\n    width:100%;\n    max-width:100%;\n    border-collapse:collapse !important;\n    border-spacing:0 !important;\n    table-layout:fixed;\n    border:1px solid #C6C6C6 !important;\n    background:#ffffff;\n    margin:0;\n    box-sizing:border-box;\n  \">\n\n    <colgroup>\n      <col style=\"width:38%;\">\n      <col style=\"width:22%;\">\n      <col style=\"width:40%;\">\n    </colgroup>\n\n    <thead>\n      <tr style=\"background:#FAF8E9;\">\n\n        <th style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#FAF8E9;\n          padding:clamp(12px,2vw,20px) clamp(6px,1.5vw,12px);\n          font-family:Georgia,'Times New Roman',serif;\n          font-size:clamp(12px,2.9vw,17px);\n          font-weight:400;\n          line-height:1.3;\n          color:#000000;\n          text-align:center;\n          vertical-align:middle;\n          overflow-wrap:break-word;\n        \">\n          Order Limit\n        </th>\n\n        <th style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#FAF8E9;\n          padding:clamp(12px,2vw,20px) clamp(6px,1.5vw,12px);\n          font-family:Georgia,'Times New Roman',serif;\n          font-size:clamp(12px,2.9vw,17px);\n          font-weight:400;\n          line-height:1.3;\n          color:#000000;\n          text-align:center;\n          vertical-align:middle;\n        \">\n          Price\n        </th>\n\n        <th style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#FAF8E9;\n          padding:clamp(12px,2vw,20px) clamp(6px,1.5vw,12px);\n          font-family:Georgia,'Times New Roman',serif;\n          font-size:clamp(12px,2.9vw,17px);\n          font-weight:400;\n          line-height:1.3;\n          color:#000000;\n          text-align:center;\n          vertical-align:middle;\n          overflow-wrap:break-word;\n        \">\n          Delivery Time\n        </th>\n\n      </tr>\n    </thead>\n\n    <tbody style=\"\n      font-family:Arial,Helvetica,sans-serif;\n      font-size:clamp(10px,2.5vw,12px);\n      font-weight:400;\n      color:#000000;\n    \">\n\n      <tr>\n        <td style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#ffffff;\n          padding:clamp(10px,2.2vw,22px) clamp(7px,1.5vw,18px);\n          vertical-align:middle;\n          line-height:1.4;\n          text-align:left;\n          overflow-wrap:break-word;\n        \">\n          Orders More Than 500 Sr\n        </td>\n\n        <td style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#ffffff;\n          padding:clamp(10px,2.2vw,22px) clamp(7px,1.5vw,18px);\n          vertical-align:middle;\n          line-height:1.4;\n          text-align:left;\n          overflow-wrap:break-word;\n        \">\n          free\n        </td>\n\n        <td style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#ffffff;\n          padding:clamp(10px,2.2vw,22px) clamp(7px,1.5vw,18px);\n          vertical-align:middle;\n          line-height:1.4;\n          text-align:left;\n          overflow-wrap:break-word;\n        \">\n          3-4 business days\n        </td>\n      </tr>\n\n      <tr>\n        <td style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#ffffff;\n          padding:clamp(10px,2.2vw,22px) clamp(7px,1.5vw,18px);\n          vertical-align:middle;\n          line-height:1.4;\n          text-align:left;\n          overflow-wrap:break-word;\n        \">\n          Orders Less Than 500 Sr\n        </td>\n\n        <td style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#ffffff;\n          padding:clamp(10px,2.2vw,22px) clamp(7px,1.5vw,18px);\n          vertical-align:middle;\n          line-height:1.4;\n          text-align:left;\n          overflow-wrap:break-word;\n        \">\n          50 sar\n        </td>\n\n        <td style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#ffffff;\n          padding:clamp(10px,2.2vw,22px) clamp(7px,1.5vw,18px);\n          vertical-align:middle;\n          line-height:1.4;\n          text-align:left;\n          overflow-wrap:break-word;\n        \">\n          3-4 business days\n        </td>\n      </tr>\n\n    </tbody>\n  </table>\n</div>",
+            "table_caption": "",
+            "caption_size": 18,
+            "caption_weight": "400",
+            "table_html": "",
             "table_head_size": 20,
             "table_head_weight": "400",
             "table_cell_size": 12,
@@ -46,71 +46,11 @@
             "body_size": 14,
             "body_weight": "400"
           }
-        },
-        "accordion_wbQ3Pr": {
-          "type": "accordion",
-          "settings": {
-            "title": "shipping rules & restrictions",
-            "title_size": 14,
-            "title_weight": "400",
-            "table_caption": "",
-            "caption_size": 17,
-            "caption_weight": "400",
-            "table_html": "",
-            "table_head_size": 20,
-            "table_head_weight": "400",
-            "table_cell_size": 12,
-            "table_cell_weight": "400",
-            "body": "<p>you complete your order, you will receive an email with all the information related to shipment against your order. delivery for orders value above 800 sr are completely free, while for orders value below 800 sr are subject to a charge of 50 sr only.all delivery times are expressed in days /weekdays. orders will be sent upon receipt of payment, provided that the payment is confirmed and that we have stock on hand. stock problems could cause delays in delivery time and cancellations. in case of any unavailability of the stock at the time of the request, we shall be delighted to entertain every inquiry of yours in no more than 48 hours’ time period. all deliveries in saudi arabia are to be completed within 3-4 business days.</p><p>once we receive your order we make all attempts to deliver the item in the shortest possible time, however, it might take longer than expected in some far to reach areas, small towns or rural areas, due to weaker logistics connectivity that is beyond our control. we shall appreciate your kind patience under such circumstances and in the mean time we shall stay connected with you for all information regarding your order. these delivery times are approximated, and delays can occur due to problems with the parcel company.</p><p>during any special promotions or sale period, the delivery could suffer delays up to 10 working days. item availability product availability is not guaranteed until items are purchased.</p>",
-            "body_size": 14,
-            "body_weight": "400"
-          }
-        },
-        "accordion_anCBQG": {
-          "type": "accordion",
-          "settings": {
-            "title": "item availability",
-            "title_size": 14,
-            "title_weight": "400",
-            "table_caption": "",
-            "caption_size": 17,
-            "caption_weight": "400",
-            "table_html": "",
-            "table_head_size": 20,
-            "table_head_weight": "400",
-            "table_cell_size": 14,
-            "table_cell_weight": "400",
-            "body": "<p>product availability is not guaranteed until items are purchased. fulfillment for most orders begin as soon as your purchase is completed. your items are shipped once payment is approved, your shipping address is verified, and the item is located.</p>",
-            "body_size": 14,
-            "body_weight": "400"
-          }
-        },
-        "accordion_MdqH7q": {
-          "type": "accordion",
-          "settings": {
-            "title": "in-store pickup",
-            "title_size": 14,
-            "title_weight": "400",
-            "table_caption": "",
-            "caption_size": 17,
-            "caption_weight": "400",
-            "table_html": "",
-            "table_head_size": 20,
-            "table_head_weight": "400",
-            "table_cell_size": 14,
-            "table_cell_weight": "400",
-            "body": "<p>Right when you need it. Buy it now,&nbsp;</p><p>pick it up in store.GET YOUR ORDER IN 3 HOURS WHEN YOU ORDER BEFORE 1 PM ON BUSINESS DAYS (Mon - Thursday). here’s how it works:Step 1: Select a store near you, then check out online.Step 2: As soon as your order is ready our customer services will inform you by Email/SMS.Step 3: Pick it up. enjoy!<strong>When can I pick up my purchase?</strong>You will receive an email/sms when your order is ready for pickup, typically within 3 hours in business days (Mon - Thursday). If you ordered before 1 pm, your order will be ready for pick up the same day on business days (Mon - Thursday). If not, your order will be ready the next morning after store opening.<strong>What information do I need to pick up my order?</strong>A copy of your order confirmation (on your phone is fine) and one of the following: a valid ID.<strong>Where do I go when I arrive?</strong>Once you get into our store, let any available associate know you are picking up an online order. Your items will be brought to you.<strong>How long will the store hold my order for?</strong>You have up to 72 hours to pick up your order. You can reach out to the store directly if you need to request an extension.<strong>I can’t pickup my order right away. Can I request an extension?</strong>Yes, you can reach out to the customer services email to let them know what day and time is best for you to pick up your order. If you can’t make it at all, our team can offer you other delivery options.<strong>How can I cancel or return my order?</strong>If you would like to cancel or return your order, please refer to our return policy.<strong>Can my items be personalized or customized in store?</strong>Yes, If the service is offered at that store location.</p>",
-            "body_size": 14,
-            "body_weight": "400"
-          }
         }
       },
       "block_order": [
         "heading_qHHgWe",
-        "accordion_bitpaQ",
-        "accordion_wbQ3Pr",
-        "accordion_anCBQG",
-        "accordion_MdqH7q"
+        "accordion_kK3Qj4"
       ],
       "settings": {
         "heading": "Customer Care",
@@ -152,100 +92,9 @@
         "mobile_pad_x": 24,
         "mobile_pad_top": 28
       }
-    },
-    "contact_strip": {
-      "type": "ks-contact-strip",
-      "blocks": {
-        "track": {
-          "type": "column",
-          "settings": {
-            "icon_key": "track",
-            "icon_url": "",
-            "heading": "Track Your Order",
-            "link_label": "Customer Care",
-            "link_url": "/pages/track-your-order",
-            "line_1": "",
-            "line_1_url": "",
-            "line_2": "",
-            "richtext": ""
-          }
-        },
-        "call": {
-          "type": "column",
-          "settings": {
-            "icon_key": "call",
-            "icon_url": "",
-            "heading": "Give Us A Call",
-            "link_label": "",
-            "link_url": "",
-            "line_1": "866-999-5283",
-            "line_1_url": "tel:+18669995283",
-            "line_2": "7AM - 2AM EST",
-            "richtext": ""
-          }
-        },
-        "chat": {
-          "type": "column",
-          "settings": {
-            "icon_key": "chat",
-            "icon_url": "",
-            "heading": "Live Chat",
-            "link_label": "",
-            "link_url": "",
-            "line_1": "Chat With Us",
-            "line_1_url": "",
-            "line_2": "7AM - 2AM EST",
-            "richtext": ""
-          }
-        },
-        "email": {
-          "type": "column",
-          "settings": {
-            "icon_key": "email",
-            "icon_url": "",
-            "heading": "Contact Us",
-            "link_label": "Email Us",
-            "link_url": "/pages/contact-us",
-            "line_1": "",
-            "line_1_url": "",
-            "line_2": "",
-            "richtext": ""
-          }
-        },
-        "feedback": {
-          "type": "column",
-          "settings": {
-            "icon_key": "feedback",
-            "icon_url": "",
-            "heading": "Share Your Feedback",
-            "link_label": "",
-            "link_url": "",
-            "line_1": "",
-            "line_1_url": "",
-            "line_2": "",
-            "richtext": "<p>Make katespade.com even better by telling us about your experience <a href=\"#\">here</a>.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "track",
-        "call",
-        "chat",
-        "email",
-        "feedback"
-      ],
-      "settings": {
-        "aria_label": "Customer care",
-        "bg": "#fcf7e6",
-        "pad_y": 48,
-        "pad_x": 48,
-        "col_gap": 16,
-        "max_width": 1280
-      }
     }
   },
   "order": [
-    "customer_care",
-    "contact_strip"
+    "customer_care"
   ]
 }

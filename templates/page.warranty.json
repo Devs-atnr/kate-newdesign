@@ -88,7 +88,7 @@
         "accordion_NKwGna": {
           "type": "accordion",
           "settings": {
-            "title": "caring for watches",
+            "title": "smartwatch set-up",
             "title_size": 14,
             "title_weight": "400",
             "table_caption": "",
@@ -103,6 +103,44 @@
             "body_size": 14,
             "body_weight": "400"
           }
+        },
+        "accordion_qGgr4w": {
+          "type": "accordion",
+          "settings": {
+            "title": "clothing warranty",
+            "title_size": 14,
+            "title_weight": "400",
+            "table_caption": "",
+            "caption_size": 18,
+            "caption_weight": "400",
+            "table_html": "",
+            "table_head_size": 20,
+            "table_head_weight": "400",
+            "table_cell_size": 12,
+            "table_cell_weight": "400",
+            "body": "<p>all of our apparel is seasonal, and we provide you with extra buttons or beads in case any go missing (be sure to keep them safely stored!). due to the delicate nature of our designs, we are unable to repair damage caused by regular wear and tear. however, for any manufacturing defects within one year of purchase, please contact the shop where you purchased the item and we will be happy to assist you. please have your original proof of purchase when you call, email or stop by.</p>",
+            "body_size": 14,
+            "body_weight": "400"
+          }
+        },
+        "accordion_NVFjKE": {
+          "type": "accordion",
+          "settings": {
+            "title": "handbags, baby bags, and wallet warranty",
+            "title_size": 14,
+            "title_weight": "400",
+            "table_caption": "",
+            "caption_size": 18,
+            "caption_weight": "400",
+            "table_html": "",
+            "table_head_size": 20,
+            "table_head_weight": "400",
+            "table_cell_size": 12,
+            "table_cell_weight": "400",
+            "body": "<ul><li>enjoy a one year warranty on our handbags, baby bags, and small goods. for any manufacturing defects within this timeframe, we are happy to assist! we invite you to bring your item back to one of our shops. if you do not have a shop near you, please contact our customer service team in your region. if you choose to contact customer service via e-mail, please include:</li><li>style number (can be found on the white tag inside the product)</li><li>&nbsp; photos of the item clearly showing the problem&nbsp;</li><li>a copy of the proof of purchase (original receipt, pack slip, or credit card statement)</li></ul><p></p>",
+            "body_size": 14,
+            "body_weight": "400"
+          }
         }
       },
       "block_order": [
@@ -110,7 +148,9 @@
         "accordion_kK3Qj4",
         "accordion_GMccxU",
         "accordion_AMGECQ",
-        "accordion_NKwGna"
+        "accordion_NKwGna",
+        "accordion_qGgr4w",
+        "accordion_NVFjKE"
       ],
       "settings": {
         "heading": "Customer Care",

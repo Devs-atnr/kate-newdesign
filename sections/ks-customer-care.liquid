@@ -214,9 +214,9 @@
     cursor: pointer;
     text-align: left;
     font-family: var(--ks-cc-sans);
-    font-size: 14px;
+    font-size: var(--ks-acc-title-size, 14px);
     font-weight: 400;
-    line-height: 19.6px;
+    line-height: 1.4;
     letter-spacing: normal;
     text-transform: uppercase;
   }
@@ -242,7 +242,7 @@
     padding: 0 0 24px;
     color: #000;
     font-family: var(--ks-cc-sans);
-    font-size: 14px;
+    font-size: var(--ks-acc-body-size, 14px);
     font-weight: 400;
     line-height: 1.4;
   }
@@ -266,13 +266,13 @@
   }
 
   #shopify-section-{{ section.id }} .ks-cc__acc-caption {
-    margin: 0 0 12px;
+    margin: 0 0 14px;
     color: #000;
-    font-family: var(--ks-cc-serif);
-    font-size: 20px;
+    font-family: var(--ks-cc-sans);
+    font-size: var(--ks-acc-caption-size, 18px);
     font-weight: 400;
-    line-height: 20px;
-    text-transform: capitalize;
+    line-height: 1.25;
+    text-transform: none;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__table-wrap {
@@ -297,15 +297,15 @@
 
   #shopify-section-{{ section.id }} .ks-cc__table th {
     font-family: var(--ks-cc-serif);
-    font-size: 20px;
+    font-size: var(--ks-acc-th-size, 20px);
     font-weight: 400;
-    line-height: 20px;
+    line-height: 1.2;
     text-transform: capitalize;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__table td {
     font-family: var(--ks-cc-sans);
-    font-size: 12px;
+    font-size: var(--ks-acc-td-size, 12px);
     font-weight: 400;
     line-height: 1.35;
     text-transform: capitalize;
@@ -330,7 +330,7 @@
 
   #shopify-section-{{ section.id }} .ks-cc__table-wrap th {
     font-family: var(--ks-cc-serif) !important;
-    font-size: 20px !important;
+    font-size: var(--ks-acc-th-size, 20px) !important;
     font-weight: 400 !important;
     line-height: 1.2 !important;
     text-align: center !important;
@@ -340,7 +340,7 @@
 
   #shopify-section-{{ section.id }} .ks-cc__table-wrap td {
     font-family: var(--ks-cc-sans) !important;
-    font-size: 12px !important;
+    font-size: var(--ks-acc-td-size, 12px) !important;
     font-weight: 400 !important;
     line-height: 1.4 !important;
     text-align: left !important;
@@ -703,7 +703,18 @@
           {%- for block in section.blocks -%}
             {%- if block.type == 'accordion' -%}
               {%- assign ks_cc_acc_index = ks_cc_acc_index | plus: 1 -%}
-              <div class="ks-cc__acc-item{% if ks_cc_acc_index == 1 %} is-open{% endif %}" {{ block.shopify_attributes }} data-ks-cc-acc>
+              <div
+                class="ks-cc__acc-item{% if ks_cc_acc_index == 1 %} is-open{% endif %}"
+                {{ block.shopify_attributes }}
+                data-ks-cc-acc
+                style="
+                  --ks-acc-title-size: {{ block.settings.title_size | default: 14 }}px;
+                  --ks-acc-caption-size: {{ block.settings.caption_size | default: 18 }}px;
+                  --ks-acc-th-size: {{ block.settings.table_head_size | default: 20 }}px;
+                  --ks-acc-td-size: {{ block.settings.table_cell_size | default: 12 }}px;
+                  --ks-acc-body-size: {{ block.settings.body_size | default: 14 }}px;
+                "
+              >
                 <button
                   type="button"
                   class="ks-cc__acc-trigger"
@@ -1379,9 +1390,29 @@
           "default": "Shipping Information"
         },
         {
+          "type": "range",
+          "id": "title_size",
+          "min": 10,
+          "max": 28,
+          "step": 1,
+          "unit": "px",
+          "label": "Title font size",
+          "default": 14
+        },
+        {
           "type": "text",
           "id": "table_caption",
-          "label": "Table caption"
+          "label": "Caption (e.g. Saudi Arabia)"
+        },
+        {
+          "type": "range",
+          "id": "caption_size",
+          "min": 12,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "label": "Caption font size",
+          "default": 18
         },
         {
           "type": "html",
@@ -1389,9 +1420,39 @@
           "label": "Table HTML"
         },
         {
+          "type": "range",
+          "id": "table_head_size",
+          "min": 12,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "label": "Table header font size",
+          "default": 20
+        },
+        {
+          "type": "range",
+          "id": "table_cell_size",
+          "min": 10,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "label": "Table cell font size",
+          "default": 12
+        },
+        {
           "type": "richtext",
           "id": "body",
           "label": "Body"
+        },
+        {
+          "type": "range",
+          "id": "body_size",
+          "min": 10,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "label": "Body font size",
+          "default": 14
         }
       ]
     },

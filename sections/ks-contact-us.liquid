@@ -58,12 +58,50 @@
     padding: {{ section.settings.sidebar_pad_top }}px {{ section.settings.sidebar_pad_x }}px {{ section.settings.sidebar_pad_bottom }}px;
   }
 
-  #shopify-section-{{ section.id }} .ks-cu__side-heading {
+  #shopify-section-{{ section.id }} .ks-cu__side-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
     margin: 0 0 24px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__side-heading {
+    margin: 0;
     font-family: var(--ks-cu-serif);
     font-size: 24px;
     font-weight: 400;
     line-height: 1.2;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__toggle {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font-family: var(--ks-cu-sans);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__toggle:hover {
+    opacity: 0.7;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu.is-side-collapsed .ks-cu__nav {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu.is-side-collapsed .ks-cu__side-head {
+    margin-bottom: 0;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__group {
@@ -465,13 +503,10 @@
     }
 
     #shopify-section-{{ section.id }} .ks-cu__side {
-      order: 2;
-      padding: 28px 20px 40px;
-      border-top: 1px solid #ebe6dc;
+      display: none;
     }
 
     #shopify-section-{{ section.id }} .ks-cu__main {
-      order: 1;
       padding: 28px 20px 40px;
     }
 
@@ -490,12 +525,23 @@
   }
 {%- endstyle -%}
 
-<div class="ks-cu">
+<div class="ks-cu" data-ks-cu>
   <aside class="ks-cu__side">
-    {%- if heading != blank -%}
-      <p class="ks-cu__side-heading">{{ heading | escape }}</p>
-    {%- endif -%}
-    <nav class="ks-cu__nav" aria-label="{{ heading | escape }}">
+    <div class="ks-cu__side-head">
+      {%- if heading != blank -%}
+        <p class="ks-cu__side-heading">{{ heading | escape }}</p>
+      {%- endif -%}
+      <button
+        type="button"
+        class="ks-cu__toggle"
+        data-ks-cu-toggle
+        aria-expanded="true"
+        aria-controls="KsCuNav-{{ section.id }}"
+      >
+        Hide
+      </button>
+    </div>
+    <nav class="ks-cu__nav" id="KsCuNav-{{ section.id }}" aria-label="{{ heading | escape }}">
       {%- if menu != blank and menu.links.size > 0 -%}
         {%- for link in menu.links -%}
           <div class="ks-cu__group">
@@ -697,6 +743,17 @@
   (function () {
     var root = document.getElementById('shopify-section-{{ section.id }}');
     if (!root) return;
+
+    var layout = root.querySelector('[data-ks-cu]');
+    var toggle = root.querySelector('[data-ks-cu-toggle]');
+    if (layout && toggle) {
+      toggle.addEventListener('click', function () {
+        var collapsed = layout.classList.toggle('is-side-collapsed');
+        toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        toggle.textContent = collapsed ? 'Show' : 'Hide';
+      });
+    }
+
     var form = root.querySelector('#ks-cu-contact-form');
     if (!form) return;
     var banner = root.querySelector('[data-ks-cu-banner]');

@@ -63,11 +63,11 @@
     .ks-stores__panel {
       position: absolute;
       z-index: 6;
-      top: 20px;
-      left: 20px;
+      top: 24px;
+      left: 35px;
       width: 400px;
-      max-width: calc(100% - 40px);
-      max-height: calc(100% - 40px);
+      max-width: calc(100% - 70px);
+      max-height: calc(100% - 48px);
       display: flex;
       flex-direction: column;
       background: #fff;
@@ -75,7 +75,7 @@
     }
     .ks-stores__panel-top {
       flex: 0 0 auto;
-      padding: 20px 20px 0;
+      padding: 24px 24px 0 35px;
     }
     .ks-stores__title {
       margin: 0 0 14px;
@@ -164,7 +164,7 @@
     .ks-stores__empty {
       display: none;
       margin: 0;
-      padding: 4px 20px 20px;
+      padding: 4px 24px 20px 35px;
       font-size: 14px;
       line-height: 1.45;
       color: #333;
@@ -175,7 +175,7 @@
       display: block;
       width: 100%;
       margin: 0;
-      padding: 18px 20px 20px;
+      padding: 18px 24px 20px 35px;
       border: 0;
       border-top: 1px solid var(--ks-line);
       background: #fff;
@@ -292,14 +292,14 @@
     .ks-stores__hours[hidden] { display: none; }
 
     .ks-stores__pin {
-      width: 30px;
-      height: 38px;
-      margin-left: -15px;
-      margin-top: -38px;
+      width: 28px;
+      height: 36px;
+      margin-left: -14px;
+      margin-top: -36px;
       background: transparent;
       border: 0;
     }
-    .ks-stores__pin svg { display: block; width: 30px; height: 38px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+    .ks-stores__pin svg { display: block; width: 28px; height: 36px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
     .ks-stores__popup {
       font-size: 12px;
       line-height: 1.35;
@@ -335,6 +335,12 @@
         max-height: none;
         box-shadow: none;
         border-top: 1px solid var(--ks-line);
+      }
+      .ks-stores__panel-top,
+      .ks-stores__card,
+      .ks-stores__empty {
+        padding-left: 20px;
+        padding-right: 20px;
       }
       .ks-stores__results { overflow: visible; }
     }
@@ -522,14 +528,14 @@
     var userMarker = null;
     var userOrigin = null;
 
-    function numberedIcon(num, active) {
+    function pinIcon(active) {
       var fill = active ? '#c41e3a' : '#111';
       return L.divIcon({
         className: 'ks-stores__pin',
-        html: '<svg viewBox="0 0 30 38" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15 0C6.7 0 0 6.7 0 15c0 11.2 15 23 15 23s15-11.8 15-23C30 6.7 23.3 0 15 0z" fill="' + fill + '"/><text x="15" y="17.5" text-anchor="middle" fill="#fff" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">' + num + '</text></svg>',
-        iconSize: [30, 38],
-        iconAnchor: [15, 38],
-        popupAnchor: [0, -32]
+        html: '<svg viewBox="0 0 28 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14 0C6.268 0 0 6.268 0 14c0 10.5 14 22 14 22s14-11.5 14-22C28 6.268 21.732 0 14 0z" fill="' + fill + '"/><circle cx="14" cy="14" r="5" fill="#fff"/></svg>',
+        iconSize: [28, 36],
+        iconAnchor: [14, 36],
+        popupAnchor: [0, -30]
       });
     }
 
@@ -542,15 +548,12 @@
       if (meta) meta.innerHTML = 'Found <span data-ks-stores-count">' + n + '</span> location' + (n === 1 ? '' : 's');
     }
 
-    function reindexPins() {
-      var shown = visibleCards();
-      shown.forEach(function (card, i) {
-        var n = i + 1;
-        card.setAttribute('data-index', String(n));
+    function refreshPins() {
+      visibleCards().forEach(function (card, i) {
         var id = card.getAttribute('data-store-id');
         if (markers[id]) {
-          markers[id].setIcon(numberedIcon(n, card.classList.contains('is-active')));
-          markers[id].setZIndexOffset(card.classList.contains('is-active') ? 1000 : n);
+          markers[id].setIcon(pinIcon(card.classList.contains('is-active')));
+          markers[id].setZIndexOffset(card.classList.contains('is-active') ? 1000 : i);
         }
       });
     }
@@ -579,11 +582,11 @@
     function activateCard(card, fromMap) {
       cards.forEach(function (c) { c.classList.remove('is-active'); });
       if (!card) {
-        reindexPins();
+        refreshPins();
         return;
       }
       card.classList.add('is-active');
-      reindexPins();
+      refreshPins();
       var id = card.getAttribute('data-store-id');
       var marker = markers[id];
       if (marker && map) {
@@ -614,7 +617,7 @@
       });
       if (empty) empty.classList.toggle('is-visible', shown === 0);
       updateCount(shown);
-      reindexPins();
+      refreshPins();
       fitVisible();
     }
 
@@ -764,14 +767,13 @@
         attribution: '&copy; OpenStreetMap'
       }).addTo(map);
 
-      cards.forEach(function (card, i) {
+      cards.forEach(function (card) {
         var lat = parseFloat(card.getAttribute('data-lat'));
         var lng = parseFloat(card.getAttribute('data-lng'));
         if (isNaN(lat) || isNaN(lng)) return;
         var id = card.getAttribute('data-store-id');
         var name = card.getAttribute('data-name') || 'Kate Spade';
-        var num = i + 1;
-        var marker = L.marker([lat, lng], { icon: numberedIcon(num, false) }).addTo(map);
+        var marker = L.marker([lat, lng], { icon: pinIcon(false) }).addTo(map);
         marker.bindPopup('<div class="ks-stores__popup"><strong>' + name + '</strong></div>');
         marker.on('click', function () { activateCard(card, true); });
         markers[id] = marker;

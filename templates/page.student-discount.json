@@ -1,0 +1,32 @@
+{
+  "sections": {
+    "student_discount": {
+      "type": "ks-klaviyo-form",
+      "settings": {
+        "heading": "student discount",
+        "heading_size": 36,
+        "heading_size_mobile": 28,
+        "intro": "<p>please fill in the information below to register for the kate spade student discount.</p>",
+        "intro_size": 14,
+        "company_id": "Yv6JMs",
+        "form_id": "Rv4HTr",
+        "open_on_load": true,
+        "show_open_button": true,
+        "button_label": "Register",
+        "text_align": "center",
+        "bg_color": "#FFFFFF",
+        "text_color": "#101820",
+        "btn_bg": "#373F47",
+        "btn_text": "#FFFFFF",
+        "max_width": 640,
+        "min_height": 80,
+        "pad_top": 48,
+        "pad_bottom": 64,
+        "pad_x": 24,
+        "pad_top_mobile": 32,
+        "pad_bottom_mobile": 40
+      }
+    }
+  },
+  "order": ["student_discount"]
+}

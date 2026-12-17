@@ -1,0 +1,363 @@
+{%- liquid
+  assign company_id = section.settings.company_id | default: 'Yv6JMs' | strip
+  assign form_id = section.settings.form_id | default: 'Rv4HTr' | strip
+  assign open_on_load = section.settings.open_on_load
+  assign heading = section.settings.heading
+  assign intro = section.settings.intro
+-%}
+
+<style>
+  #shopify-section-{{ section.id }} .ks-kl {
+    --ks-kl-ink: {{ section.settings.text_color }};
+    --ks-kl-bg: {{ section.settings.bg_color }};
+    background: var(--ks-kl-bg);
+    color: var(--ks-kl-ink);
+    padding: {{ section.settings.pad_top }}px {{ section.settings.pad_x }}px {{ section.settings.pad_bottom }}px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-kl__inner {
+    max-width: {{ section.settings.max_width }}px;
+    margin: 0 auto;
+    text-align: {{ section.settings.text_align }};
+  }
+
+  #shopify-section-{{ section.id }} .ks-kl__heading {
+    margin: 0 0 12px;
+    font-family: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif;
+    font-size: {{ section.settings.heading_size }}px;
+    font-weight: 400;
+    line-height: 1.15;
+    text-transform: lowercase;
+    color: var(--ks-kl-ink);
+  }
+
+  #shopify-section-{{ section.id }} .ks-kl__intro {
+    margin: 0 0 28px;
+    font-family: "MaisonNeueBook", MaisonNeueBook, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: {{ section.settings.intro_size }}px;
+    line-height: 1.5;
+    color: var(--ks-kl-ink);
+  }
+
+  #shopify-section-{{ section.id }} .ks-kl__intro p {
+    margin: 0 0 0.75em;
+  }
+
+  #shopify-section-{{ section.id }} .ks-kl__intro p:last-child {
+    margin-bottom: 0;
+  }
+
+  #shopify-section-{{ section.id }} .ks-kl__embed {
+    min-height: {{ section.settings.min_height }}px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-kl__embed .klaviyo-form,
+  #shopify-section-{{ section.id }} .ks-kl__embed [class*="klaviyo-form"] {
+    margin: 0 auto;
+  }
+
+  #shopify-section-{{ section.id }} .ks-kl__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    margin-top: 8px;
+    padding: 12px 28px;
+    border: 0;
+    background: {{ section.settings.btn_bg }};
+    color: {{ section.settings.btn_text }};
+    font-family: "MaisonNeueBook", MaisonNeueBook, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  #shopify-section-{{ section.id }} .ks-kl__cta:hover {
+    opacity: 0.9;
+  }
+
+  @media (max-width: 749px) {
+    #shopify-section-{{ section.id }} .ks-kl {
+      padding: {{ section.settings.pad_top_mobile }}px 20px {{ section.settings.pad_bottom_mobile }}px;
+    }
+
+    #shopify-section-{{ section.id }} .ks-kl__heading {
+      font-size: {{ section.settings.heading_size_mobile }}px;
+    }
+  }
+</style>
+
+<section class="ks-kl" data-ks-klavio data-company-id="{{ company_id | escape }}" data-form-id="{{ form_id | escape }}" data-open-on-load="{% if open_on_load %}true{% else %}false{% endif %}">
+  <div class="ks-kl__inner">
+    {%- if heading != blank -%}
+      <h1 class="ks-kl__heading">{{ heading | escape }}</h1>
+    {%- endif -%}
+
+    {%- if intro != blank -%}
+      <div class="ks-kl__intro">{{ intro }}</div>
+    {%- endif -%}
+
+    <div class="ks-kl__embed">
+      <div class="klaviyo-form-{{ form_id }}"></div>
+    </div>
+
+    {%- if section.settings.show_open_button -%}
+      <button type="button" class="ks-kl__cta" data-ks-klavio-open>
+        {{ section.settings.button_label | default: 'Register' | escape }}
+      </button>
+    {%- endif -%}
+  </div>
+</section>
+
+<script src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id={{ company_id | url_encode }}" async></script>
+<script>
+  (function () {
+    var root = document.querySelector('#shopify-section-{{ section.id }} [data-ks-klavio]');
+    if (!root) return;
+
+    var formId = root.getAttribute('data-form-id');
+    var openOnLoad = root.getAttribute('data-open-on-load') === 'true';
+    var opened = false;
+
+    function openForm() {
+      if (!formId || opened) return;
+      try {
+        if (window.klaviyo && typeof window.klaviyo.openForm === 'function') {
+          window.klaviyo.openForm(formId);
+          opened = true;
+          return;
+        }
+      } catch (e) {}
+
+      window._klOnsite = window._klOnsite || [];
+      window._klOnsite.push(['openForm', formId]);
+      opened = true;
+    }
+
+    function whenReady(cb) {
+      if (window.klaviyo && typeof window.klaviyo.openForm === 'function') {
+        cb();
+        return;
+      }
+      var tries = 0;
+      var timer = setInterval(function () {
+        tries += 1;
+        if (window.klaviyo && typeof window.klaviyo.openForm === 'function') {
+          clearInterval(timer);
+          cb();
+        } else if (tries > 40) {
+          clearInterval(timer);
+          cb();
+        }
+      }, 250);
+    }
+
+    if (openOnLoad) {
+      whenReady(openForm);
+    }
+
+    var btn = root.querySelector('[data-ks-klavio-open]');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        opened = false;
+        whenReady(openForm);
+      });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "KS Klaviyo form",
+  "tag": "section",
+  "class": "section-ks-klaviyo-form",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "student discount"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 20,
+      "max": 56,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading size",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 18,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading size (mobile)",
+      "default": 28
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Intro",
+      "default": "<p>please fill in the information below to register for the kate spade student discount.</p>"
+    },
+    {
+      "type": "range",
+      "id": "intro_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Intro size",
+      "default": 14
+    },
+    {
+      "type": "text",
+      "id": "company_id",
+      "label": "Klaviyo company ID",
+      "default": "Yv6JMs",
+      "info": "From Klaviyo account / onsite script."
+    },
+    {
+      "type": "text",
+      "id": "form_id",
+      "label": "Klaviyo form ID",
+      "default": "Rv4HTr",
+      "info": "Student discount form ID from katespade.sa (klaviyo-form-Rv4HTr)."
+    },
+    {
+      "type": "checkbox",
+      "id": "open_on_load",
+      "label": "Open Klaviyo form on page load",
+      "default": true,
+      "info": "Matches the live fullscreen student-discount popup."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_open_button",
+      "label": "Show register button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Register button label",
+      "default": "Register"
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Text alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#101820"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg",
+      "label": "Button background",
+      "default": "#373F47"
+    },
+    {
+      "type": "color",
+      "id": "btn_text",
+      "label": "Button text",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 400,
+      "max": 900,
+      "step": 20,
+      "unit": "px",
+      "label": "Content max width",
+      "default": 640
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "min": 0,
+      "max": 600,
+      "step": 20,
+      "unit": "px",
+      "label": "Embed min height",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "pad_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "pad_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "pad_x",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding sides",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "pad_top_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top (mobile)",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "pad_bottom_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom (mobile)",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "KS Klaviyo form"
+    }
+  ]
+}
+{% endschema %}

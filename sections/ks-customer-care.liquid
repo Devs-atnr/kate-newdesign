@@ -269,53 +269,15 @@
 
   #shopify-section-{{ section.id }} .ks-cc__acc-body {
     text-align: left;
-    direction: ltr;
   }
 
-  /* Nested care lists: square bullets + hanging indent (FAQ ref) */
   #shopify-section-{{ section.id }} .ks-cc__acc-body ul {
-    margin: 0;
-    padding: 0;
-    list-style: none !important;
+    margin: 0 0 1em;
+    padding-left: 1.25em;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__acc-body li {
-    position: relative;
-    margin: 0 0 1.15em;
-    padding-left: 1.15em;
-    line-height: 1.55;
-    list-style: none !important;
-  }
-
-  #shopify-section-{{ section.id }} .ks-cc__acc-body li::before {
-    content: "";
-    position: absolute;
-    top: 0.55em;
-    left: 0;
-    width: 0.38em;
-    height: 0.38em;
-    background: currentColor;
-  }
-
-  #shopify-section-{{ section.id }} .ks-cc__acc-body > ul > li {
-    font-weight: 700;
-    text-transform: lowercase;
-  }
-
-  #shopify-section-{{ section.id }} .ks-cc__acc-body > ul > li > ul {
-    margin: 0.4em 0 0;
-    padding-left: 1.35em;
-  }
-
-  #shopify-section-{{ section.id }} .ks-cc__acc-body > ul > li > ul > li {
     margin: 0 0 0.35em;
-    font-weight: 400;
-    text-transform: none;
-  }
-
-  #shopify-section-{{ section.id }} .ks-cc__acc-body ul ul ul {
-    margin-top: 0.35em;
-    padding-left: 1.25em;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__acc-panel p,
@@ -1742,10 +1704,9 @@
           "default": "400"
         },
         {
-          "type": "html",
+          "type": "richtext",
           "id": "body",
-          "label": "Body",
-          "info": "Supports nested lists for care sections (title + indented square bullets)."
+          "label": "Body"
         },
         {
           "type": "range",

@@ -90,10 +90,8 @@
         "store_solitaire"
       ],
       "settings": {
-        "heading": "Store Locator",
-        "intro": "Find a Kate Spade store near you in Saudi Arabia.",
-        "search_placeholder": "Enter city or mall name",
-        "hours_label": "STORE HOURS",
+        "heading": "Find a store",
+        "search_placeholder": "Enter city, state, or ZIP",
         "email_label": "EMAIL",
         "map_lat": "23.8859",
         "map_lng": "45.0792",

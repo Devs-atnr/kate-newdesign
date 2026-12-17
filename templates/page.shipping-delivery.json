@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "customer_care": {
@@ -15,9 +6,9 @@
         "accordion_bitpaQ": {
           "type": "accordion",
           "settings": {
-            "title": "Shipping Information",
+            "title": "Shipping Rates",
             "table_caption": "",
-            "table_html": "<div style=\"\n  width:100%;\n  max-width:100%;\n  overflow-x:auto;\n  background:#ffffff;\n  box-sizing:border-box;\n\">\n\n  <table style=\"\n    width:100%;\n    max-width:100%;\n    border-collapse:collapse !important;\n    border-spacing:0 !important;\n    table-layout:fixed;\n    border:1px solid #C6C6C6 !important;\n    background:#ffffff;\n    margin:0;\n    box-sizing:border-box;\n  \">\n\n    <colgroup>\n      <col style=\"width:38%;\">\n      <col style=\"width:22%;\">\n      <col style=\"width:40%;\">\n    </colgroup>\n\n    <thead>\n      <tr style=\"background:#FAF8E9;\">\n\n        <th style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#FAF8E9;\n          padding:clamp(12px,2vw,20px) clamp(6px,1.5vw,12px);\n          font-family:Georgia,'Times New Roman',serif;\n          font-size:clamp(12px,2.9vw,17px);\n          font-weight:400;\n          line-height:1.3;\n          color:#000000;\n          text-align:center;\n          vertical-align:middle;\n          overflow-wrap:break-word;\n        \">\n          Order Limit\n        </th>\n\n        <th style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#FAF8E9;\n          padding:clamp(12px,2vw,20px) clamp(6px,1.5vw,12px);\n          font-family:Georgia,'Times New Roman',serif;\n          font-size:clamp(12px,2.9vw,17px);\n          font-weight:400;\n          line-height:1.3;\n          color:#000000;\n          text-align:center;\n          vertical-align:middle;\n        \">\n          Price\n        </th>\n\n        <th style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#FAF8E9;\n          padding:clamp(12px,2vw,20px) clamp(6px,1.5vw,12px);\n          font-family:Georgia,'Times New Roman',serif;\n          font-size:clamp(12px,2.9vw,17px);\n          font-weight:400;\n          line-height:1.3;\n          color:#000000;\n          text-align:center;\n          vertical-align:middle;\n          overflow-wrap:break-word;\n        \">\n          Delivery Time\n        </th>\n\n      </tr>\n    </thead>\n\n    <tbody style=\"\n      font-family:Arial,Helvetica,sans-serif;\n      font-size:clamp(10px,2.5vw,12px);\n      font-weight:400;\n      color:#000000;\n    \">\n\n      <tr>\n        <td style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#ffffff;\n          padding:clamp(10px,2.2vw,22px) clamp(7px,1.5vw,18px);\n          vertical-align:middle;\n          line-height:1.4;\n          text-align:left;\n          overflow-wrap:break-word;\n        \">\n          Orders More Than 500 Sr\n        </td>\n\n        <td style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#ffffff;\n          padding:clamp(10px,2.2vw,22px) clamp(7px,1.5vw,18px);\n          vertical-align:middle;\n          line-height:1.4;\n          text-align:left;\n          overflow-wrap:break-word;\n        \">\n          free\n        </td>\n\n        <td style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#ffffff;\n          padding:clamp(10px,2.2vw,22px) clamp(7px,1.5vw,18px);\n          vertical-align:middle;\n          line-height:1.4;\n          text-align:left;\n          overflow-wrap:break-word;\n        \">\n          3-4 business days\n        </td>\n      </tr>\n\n      <tr>\n        <td style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#ffffff;\n          padding:clamp(10px,2.2vw,22px) clamp(7px,1.5vw,18px);\n          vertical-align:middle;\n          line-height:1.4;\n          text-align:left;\n          overflow-wrap:break-word;\n        \">\n          Orders Less Than 500 Sr\n        </td>\n\n        <td style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#ffffff;\n          padding:clamp(10px,2.2vw,22px) clamp(7px,1.5vw,18px);\n          vertical-align:middle;\n          line-height:1.4;\n          text-align:left;\n          overflow-wrap:break-word;\n        \">\n          50 sar\n        </td>\n\n        <td style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#ffffff;\n          padding:clamp(10px,2.2vw,22px) clamp(7px,1.5vw,18px);\n          vertical-align:middle;\n          line-height:1.4;\n          text-align:left;\n          overflow-wrap:break-word;\n        \">\n          3-4 business days\n        </td>\n      </tr>\n\n    </tbody>\n  </table>\n</div>",
+            "table_html": "<div class=\"ks-ship-table\"><table><colgroup><col style=\"width:38%\"><col style=\"width:22%\"><col style=\"width:40%\"></colgroup><thead><tr><th>Order Limit</th><th>Price</th><th>Delivery Time</th></tr></thead><tbody><tr><td>Orders More Than 500 SR</td><td>Free</td><td>3-4 business days</td></tr><tr><td>Orders Less Than 500 SR</td><td>50 SAR</td><td>3-4 business days</td></tr></tbody></table></div>",
             "body": ""
           }
         }
@@ -27,35 +18,35 @@
       ],
       "settings": {
         "heading": "Customer Care",
-        "content_title": "",
+        "content_title": "Shipping Information",
         "menu": "customer-care-1",
-        "sidebar_bg": "#fcfaea",
+        "sidebar_bg": "#FCFAEA",
         "sidebar_width": 32,
-        "sidebar_heading_size": 22,
-        "category_size": 18,
+        "sidebar_heading_size": 24,
+        "category_size": 20,
         "link_size": 14,
-        "link_gap": 8,
-        "category_gap": 24,
+        "link_gap": 4,
+        "category_gap": 22,
         "sidebar_pad_top": 48,
         "sidebar_pad_bottom": 48,
         "sidebar_pad_x": 36,
-        "content_bg": "#ffffff",
+        "content_bg": "#FFFFFF",
         "brand_name": "Kate Spade New York",
-        "form_width": 420,
-        "title_size": 34,
-        "title_size_mobile": 28,
-        "title_margin_bottom": 24,
+        "form_width": 760,
+        "title_size": 24,
+        "title_size_mobile": 24,
+        "title_margin_bottom": 20,
         "content_pad_top": 48,
-        "content_pad_left": 116,
+        "content_pad_left": 48,
         "content_pad_right": 48,
         "content_pad_bottom": 64,
-        "error_color": "#b50042",
-        "input_border": "#c8c8c8",
+        "error_color": "#B50042",
+        "input_border": "#C8C8C8",
         "placeholder_color": "#888888",
         "input_height": 44,
         "input_pad_x": 15,
         "input_font_size": 14,
-        "btn_border": "#bebebe",
+        "btn_border": "#BEBEBE",
         "btn_height": 50,
         "btn_font_size": 13,
         "btn_margin_top": 24,
@@ -148,7 +139,7 @@
       ],
       "settings": {
         "aria_label": "Customer care",
-        "bg": "#fcf7e6",
+        "bg": "#FCF7E6",
         "pad_y": 48,
         "pad_x": 48,
         "col_gap": 16,

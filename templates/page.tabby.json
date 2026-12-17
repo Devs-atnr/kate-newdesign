@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "tabby": {
+      "type": "ks-tabby",
+      "settings": {}
+    }
+  },
+  "order": ["tabby"]
+}

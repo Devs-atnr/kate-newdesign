@@ -1,68 +1,149 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "customer_care": {
       "type": "ks-customer-care",
       "blocks": {
-        "heading_main": {
+        "heading_qHHgWe": {
           "type": "heading",
           "settings": {
-            "text": "Brand Protection",
+            "text": "returns & exchanges",
             "html_tag": "h1",
-            "font_family": "serif",
-            "font_size": 24,
-            "font_weight": "400",
+            "font_family": "sans",
+            "font_size": 36,
+            "font_weight": "500",
             "color": "#101820",
             "text_align": "left",
-            "text_transform": "none",
+            "text_transform": "capitalize",
             "line_height": "1",
             "letter_spacing": 0,
             "margin_bottom": 20
           }
         },
-        "content_main": {
-          "type": "richtext",
+        "accordion_bitpaQ": {
+          "type": "accordion",
           "settings": {
-            "title": "",
-            "body": "<h2>Our Commitment Against Counterfeiting</h2><p>kate spade and its parent company Tapestry, Inc. care about the quality, workmanship and authenticity of every product we sell. Counterfeiting is illegal. Counterfeit products do not undergo inspection processes and often do not adhere to safety, health and wage regulations, including child labor and human rights laws. Counterfeiting has been linked to organized crime, child labor, and terrorism. Counterfeits can also harm the economy, including through lost revenues, jobs and taxes. It is estimated that counterfeiting costs the United States economy 250 to 500 billion dollars a year.</p><h2>Our Brand Protection and Anti-Counterfeiting Efforts</h2><p>To help protect our kate spade brand and consumers from counterfeits, we work with law enforcement and customs officials in the United States and around the world to stop the shipment and sale of counterfeit goods. We also monitor online and offline channels for counterfeit merchandise.</p><h2>Authorized Channels</h2><p>Authentic kate spade products are sold by kate spade online at <a href=\"https://www.katespade.sa\">www.katespade.sa</a>.</p><p>We do not respond to requests to authenticate product or identify authorized distributors. Please note that if a deal or price sounds too good to be true, it probably is. We do not sell our products at flea markets, through street vendors, or in kiosks in malls.</p><p>Be wary of counterfeit websites which claim to be “official.” Websites offering counterfeit product often use misspellings of the actual word “kate spade” in the URL. They may also imitate the layout and overall appearance of katespade.com. These websites may also appear on search engine results. Auction websites may have counterfeit goods available for purchase despite language on the product’s listing claiming that it is “authentic.”</p><h2>Reporting Counterfeits</h2><p>You can report infringing and counterfeit listings through our <strong>counterfeit reporting form</strong>, which you can access <a href=\"/pages/contact-us\" title=\"counterfeit form\"><strong>here</strong></a>. We work to combat the unauthorized production and sale of counterfeit kate spade merchandise, and appreciate any information you could share to assist us in our efforts. Please provide as much information as possible, including, for example, the location of the merchandise and the type and number of products being offered for sale. Providing as much information is helpful to our anti-counterfeiting efforts.</p><p>Counterfeits can be reported using the form. We only use your email address to file and investigate your report. You have certain rights under applicable privacy laws. Please see the applicable privacy policy at the footer of each of our brand websites in the country in which you live for more information on our data handling practices.</p>"
+            "title": "warranty",
+            "title_size": 14,
+            "title_weight": "400",
+            "table_caption": "warranty",
+            "caption_size": 20,
+            "caption_weight": "500",
+            "table_html": "<div style=\"\n  width:100%;\n  max-width:100%;\n  overflow-x:auto;\n  -webkit-overflow-scrolling:touch;\n  background:#ffffff;\n  box-sizing:border-box;\n\">\n\n<table style=\"\n  width:100%;\n  min-width:680px;\n  border-collapse:collapse !important;\n  border-spacing:0 !important;\n  table-layout:fixed;\n  border:1px solid #C6C6C6 !important;\n  background:#ffffff;\n  color:#111111;\n  margin:0;\n\">\n\n  <colgroup>\n    <col style=\"width:16%;\">\n    <col style=\"width:36%;\">\n    <col style=\"width:48%;\">\n  </colgroup>\n\n  <thead>\n    <tr style=\"background:#FAF8E9;\">\n\n      <th style=\"\n        border:1px solid #C6C6C6 !important;\n        padding:18px 12px;\n        background:#FAF8E9;\n        font-family:Georgia,'Times New Roman',serif;\n        font-size:17px;\n        font-weight:400;\n        line-height:1.3;\n        text-align:center;\n        vertical-align:middle;\n      \">\n        T&amp;C\n      </th>\n\n      <th style=\"\n        border:1px solid #C6C6C6 !important;\n        padding:18px 12px;\n        background:#FAF8E9;\n        font-family:Georgia,'Times New Roman',serif;\n        font-size:17px;\n        font-weight:400;\n        line-height:1.3;\n        text-align:center;\n        vertical-align:middle;\n      \">\n        Legit Return(s)\n      </th>\n\n      <th style=\"\n        border:1px solid #C6C6C6 !important;\n        padding:18px 12px;\n        background:#FAF8E9;\n        font-family:Georgia,'Times New Roman',serif;\n        font-size:17px;\n        font-weight:400;\n        line-height:1.3;\n        text-align:center;\n        vertical-align:middle;\n      \">\n        Non-Legit Return(s)\n      </th>\n\n    </tr>\n  </thead>\n\n  <tbody style=\"\n    font-family:Arial,Helvetica,sans-serif;\n    font-size:13px;\n    font-weight:400;\n    line-height:1.6;\n    color:#182B22;\n  \">\n\n    <!-- PRODUCT CONDITION -->\n    <tr>\n      <td style=\"\n        border:1px solid #C6C6C6 !important;\n        padding:18px 12px;\n        vertical-align:top;\n        background:#ffffff;\n      \">\n        Product Condition\n      </td>\n\n      <td style=\"\n        border:1px solid #C6C6C6 !important;\n        padding:18px 12px;\n        vertical-align:top;\n        background:#ffffff;\n      \">\n        <ul style=\"\n          margin:0;\n          padding-left:20px;\n          list-style-type:circle;\n        \">\n          <li style=\"margin-bottom:30px;\">\n            Wrong deliveries\n          </li>\n\n          <li style=\"margin-bottom:30px;\">\n            Manufacturing defects\n          </li>\n\n          <li style=\"margin-bottom:30px;\">\n            Incorrectly fulfilled orders\n          </li>\n\n          <li>\n            Item(s) found damaged at the time of delivery.\n          </li>\n        </ul>\n      </td>\n\n      <td style=\"\n        border:1px solid #C6C6C6 !important;\n        padding:18px 12px;\n        vertical-align:top;\n        background:#ffffff;\n      \">\n        <ul style=\"\n          margin:0;\n          padding-left:20px;\n          list-style-type:circle;\n        \">\n          <li style=\"margin-bottom:24px;\">\n            Un-wanted item(s)\n          </li>\n\n          <li style=\"margin-bottom:24px;\">\n            Un-pleasant item(s)\n          </li>\n\n          <li style=\"margin-bottom:24px;\">\n            Damaged item(s) but return request\n            made after 2 days of delivery\n          </li>\n\n          <li style=\"margin-bottom:24px;\">\n            Discounted item(s) with minor\n            imperfection &amp; scratches\n          </li>\n\n          <li>\n            All accessory products aren't\n            applicable such as: Jewelry,\n            fragrances, watches, sunglasses etc.\n          </li>\n        </ul>\n      </td>\n    </tr>\n\n    <!-- RETURN SHIPPING CHARGES -->\n    <tr>\n      <td style=\"\n        border:1px solid #C6C6C6 !important;\n        padding:18px 12px;\n        vertical-align:middle;\n        background:#ffffff;\n      \">\n        Return Shipping Charges (SR)\n      </td>\n\n      <td style=\"\n        border:1px solid #C6C6C6 !important;\n        padding:18px 12px;\n        vertical-align:middle;\n        background:#ffffff;\n      \">\n        Free\n      </td>\n\n      <td style=\"\n        border:1px solid #C6C6C6 !important;\n        padding:18px 12px;\n        vertical-align:middle;\n        background:#ffffff;\n      \">\n        55 SR\n      </td>\n    </tr>\n\n    <!-- RETURN REQUEST TIME LIMIT -->\n    <tr>\n      <td style=\"\n        border:1px solid #C6C6C6 !important;\n        padding:18px 12px;\n        vertical-align:middle;\n        background:#ffffff;\n      \">\n        Return Request Time Limit\n      </td>\n\n      <td style=\"\n        border:1px solid #C6C6C6 !important;\n        padding:18px 12px;\n        vertical-align:middle;\n        background:#ffffff;\n      \">\n        2 days from the date of receipt\n      </td>\n\n      <td style=\"\n        border:1px solid #C6C6C6 !important;\n        padding:18px 12px;\n        vertical-align:middle;\n        background:#ffffff;\n      \">\n        14 days from the date of receipt\n      </td>\n    </tr>\n\n    <!-- REFUNDS -->\n    <tr>\n      <td style=\"\n        border:1px solid #C6C6C6 !important;\n        padding:18px 12px;\n        vertical-align:middle;\n        background:#ffffff;\n      \">\n        Refunds\n      </td>\n\n      <td style=\"\n        border:1px solid #C6C6C6 !important;\n        padding:18px 12px;\n        vertical-align:middle;\n        background:#ffffff;\n      \">\n        Full refund including the shipping\n        charges &amp; any cash handling fee on COD\n      </td>\n\n      <td style=\"\n        border:1px solid #C6C6C6 !important;\n        padding:18px 12px;\n        vertical-align:middle;\n        background:#ffffff;\n      \">\n        Product face value only / excluding\n        the initial shipping charges &amp;\n        cash handling fee on COD*\n      </td>\n    </tr>\n\n  </tbody>\n</table>\n</div>",
+            "table_head_size": 20,
+            "table_head_weight": "400",
+            "table_cell_size": 12,
+            "table_cell_weight": "400",
+            "body": "<p><strong>Order Pickup & Cancellation Policy</strong></p><p>If a customer does not collect his/her order within&nbsp;<strong>3 days</strong>&nbsp;of receiving the pickup notification, the order will be&nbsp;<strong>automatically cancelled and refunded</strong>.<br/><br/>A&nbsp;<strong>service fee of 55 SAR</strong> will be deducted from the refund amount to cover processing and handling charges.<br/>If a customer requests to cancel the order after receiving the pickup notification, a service fee of&nbsp;30 SAR&nbsp;will be applied.</p><p>&nbsp;</p><p><strong>POLICY CLAUSE</strong></p><p>Products bought on our website at a promotional or discounted prices, cannot be returned, exchanged, or refunded at physical stores. Any eligible returns must follow the online returns procedure outlined on the website.</p><p>EXCEPTION / NON-RETURNABLE ITEMS</p><p>Certain types of items cannot be returned. We regret to inform that returns for all accessory products arenâ€™t applicable such as: Jewelry, fragrances, watches, sunglasses etc. Please get in touch if you have questions or concerns about your specific item.<br/><br/>*Please ensure that any requests made for damaged items after the period of 2 days from the date of the receipt, shall not be entertained as a Legit return shall be charged as a Non-Legit return accordingly*<br/><br/>we have a fourteen (14) return policy, which means you have 14 days after receiving your item to request a return.<br/><br/>to be eligible for a return, your item must be in the same condition that you received it, unworn, unused, undamaged and in perfect condition with all tags, and in its original packaging, branded boxes, dust bag (if applicable), protective outer box (if placed inside a for shipping etc.). youâ€™ll also need the receipt or proof of purchase and any other related information that may be required to understand and ensure the validity of such return.<br/><br/>there is a period of 2 days for any legit return, such as if the item(s) is/are found to be damaged upon delivery, having a manufacturing fault or whether the item(s) is/are not what you ordered originally from the website.<br/><br/>no shipping fee is required for legit returns.<br/><br/>no return or exchange is allowed for items that are discounted at 70% or more.<br/><br/>items that are discounted from 30% to 70% will be subject to a charge of sar 100 on returned and/or exchanged.<br/><br/>items that are discounted below 30% will be subject to a charge of sar 55 on returned and/or exchanged.<br/><br/>gift wraps will be subject to a charge of sar 75 on all discounted items.<br/><br/>please expect minor scratches and/or imperfections on discounted items that will be dealt with policy mentioned above.<br/><br/>exchange is allowed only for footwear products and within two (2) days form the day of the receipt.<br/><br/>Exchange is only eligible for the same purchased value or higher.</p><p>we have a fourteen (14) return policy, which means you have 14 days after receiving your item to request a return.<br/><br/>to be eligible for a return, your item must be in the same condition that you received it, unworn, unused, undamaged and in perfect condition with all tags, and in its original packaging, branded boxes, dust bag (if applicable), protective outer box (if placed inside a for shipping etc.). you’ll also need the receipt or proof of purchase and any other related information that may be required to understand and ensure the validity of such return.there is a period of 2 days for any legit return, such as if the item(s) is/are found to be damaged upon delivery, in a defective packaging, having a manufacturing fault or whether the item(s) is/are not what you ordered originally from the website.no shipping fee is required for legit returns.no return or exchange is allowed for items that are discounted at 70% or more.items that are discounted from 30% to 70% will be subject to a charge of sar 100 on returned and/or exchanged.items that are discounted below 30% will be subject to a charge of sar 55 on returned and/or exchanged.gift wraps will be subject to a charge of sar 75 on all discounted items.please expect minor scratches and/or imperfections on discounted items that will be dealt with policy mentioned above.exchange is allowed only for footwear products and within two (2) days form the day of the receipt.</p>",
+            "body_size": 14,
+            "body_weight": "400"
+          }
+        },
+        "accordion_MdqH7q": {
+          "type": "accordion",
+          "settings": {
+            "title": "damaged or defective items",
+            "title_size": 14,
+            "title_weight": "400",
+            "table_caption": "",
+            "caption_size": 17,
+            "caption_weight": "400",
+            "table_html": "",
+            "table_head_size": 20,
+            "table_head_weight": "400",
+            "table_cell_size": 14,
+            "table_cell_weight": "400",
+            "body": "<p>we advise customer to inspect every order upon receipt, and if customer found defective and/or damaged item(s) and/or wrong item (not ordered) , customer is advised to contact us immediately by sending email at customercare@katespade.sa with pictures/images evidencing the claim so that we can evaluate the issue and take necessary actions to satisfy customer's request.claims related to orders not receivedif after the stipulated time of delivery the customer has not received the order, he/she must inform katespade.sa about it by sending an email to customercare@katespade.sa, in order to contact the carrier to resolve the backlog.</p><ul><li></li></ul>",
+            "body_size": 14,
+            "body_weight": "400"
+          }
+        },
+        "accordion_wbQ3Pr": {
+          "type": "accordion",
+          "settings": {
+            "title": "price adjustments",
+            "title_size": 14,
+            "title_weight": "400",
+            "table_caption": "",
+            "caption_size": 17,
+            "caption_weight": "400",
+            "table_html": "",
+            "table_head_size": 20,
+            "table_head_weight": "400",
+            "table_cell_size": 12,
+            "table_cell_weight": "400",
+            "body": "<p>we are committed to offering you the best price possible, so if you find the same item priced for less within the next 21 days of your purchase date, we will refund you the difference with a gift voucher redeemable online.<strong>how we price match</strong>we only price match with identical items, variations such as colour, size and style are not accepted. the item must be full price (discounted, promotional and sale items are not eligible for price guarantee). we will only price match an item once it has been purchased from katespade.sa operated under almoallim group and it must be claimed within 21 days of your order date.<strong>how to claim your price guarantee</strong>contact our customer care team by email, phone or using the online form, with your original purchase receipt, purchase date, old price & new price.once our customer care team has agreed that your claim fits the above outlined criteria, you will receive a gift voucher with the difference.the voucher will be applicable to redeem on full priced items only within 21 days.voucher can be used only for 1 item and can not be used along with any other promotion. (2 vouchers cannot be used in a single transaction)<strong>price difference</strong>if an item you purchased goes on sale within 21 days of your purchase, your item qualifies for the discounted price. please note, the item must be in the same size and colour that was purchased.sale items with further reductions do not qualify for price guarantee.the difference between the purchase price and the sale price will be provided through a voucher redeemable with full priced items only within 21 days.once an item has been accepted for price difference, it will no longer be eligible for return/exchange.note: lost vouchers cannot be re-issued or re-printed.</p>",
+            "body_size": 14,
+            "body_weight": "400"
+          }
+        },
+        "accordion_anCBQG": {
+          "type": "accordion",
+          "settings": {
+            "title": "refunds & credits",
+            "title_size": 14,
+            "title_weight": "400",
+            "table_caption": "",
+            "caption_size": 17,
+            "caption_weight": "400",
+            "table_html": "",
+            "table_head_size": 20,
+            "table_head_weight": "400",
+            "table_cell_size": 14,
+            "table_cell_weight": "400",
+            "body": "<p>in case of a return, customer is advised to make a request for a return by sending us an email at customercare@katespade.sa once received our customer care team will contact the customer via email/contact numbers provided by customer within 24 to 48 hours of receiving of such return request. if the return request is accepted by the company’s relevant department (the company reserves the rights not to accept any return), we shall generate a return label for our shipping company to be notified with the return order information. upon receiving the return label, our shipping company will get in touch with the customer to ensure a time for the collection of the item(s). once the item is collected, it shall be delivered to us and the customer shall be notified of the successful return.*it is important to note that non-availability or delayed responses/action from customer side sometimes may make this process longer than expected. we therefore request our customers to ensure their prompt response and availability on the agreed date & time with our customer care and/or with the courier/logistic company.upon receiving acceptance/rejection of customers’ return request our customer care will get in touch with customer and will inform to the customer regarding the status of refund. if approved, the customer will be automatically refunded the full face value of undamaged returned items less any delivery charges and cash handling fees where applicable on the original payment method used for any purchases. please remember it can take some time for customer’s bank or credit card company to process and post the refund too.please note this policy is applicable on the purchases done at katespade.sa only. any claims, changes or refunds related to the products purchased in kate spade chain stores or from distributors of kate spade brand, will not be the responsibility of the online store. therefore, the customer must address to brick and mortar stores or agents in order to deal with the claims or questions related to them.for further questions, please send an email to: customercare@katespade.sagift cards are non-returnable / non-refundable</p>",
+            "body_size": 14,
+            "body_weight": "400"
           }
         }
       },
       "block_order": [
-        "heading_main",
-        "content_main"
+        "heading_qHHgWe",
+        "accordion_bitpaQ",
+        "accordion_MdqH7q",
+        "accordion_wbQ3Pr",
+        "accordion_anCBQG"
       ],
       "settings": {
         "heading": "Customer Care",
         "content_title": "",
         "menu": "customer-care-1",
-        "sidebar_bg": "#FCFAEA",
+        "sidebar_bg": "#fcfaea",
         "sidebar_width": 32,
         "sidebar_align": "right",
-        "sidebar_heading_size": 24,
-        "category_size": 20,
+        "sidebar_heading_size": 22,
+        "category_size": 18,
         "link_size": 14,
-        "link_gap": 4,
-        "category_gap": 22,
+        "link_gap": 8,
+        "category_gap": 24,
         "sidebar_pad_top": 48,
         "sidebar_pad_bottom": 48,
         "sidebar_pad_x": 36,
-        "content_bg": "#FFFFFF",
+        "content_bg": "#ffffff",
         "brand_name": "Kate Spade New York",
-        "form_width": 760,
-        "title_size": 24,
-        "title_size_mobile": 24,
-        "title_margin_bottom": 20,
+        "form_width": 420,
+        "title_size": 34,
+        "title_size_mobile": 28,
+        "title_margin_bottom": 24,
         "content_pad_top": 48,
-        "content_pad_left": 48,
+        "content_pad_left": 116,
         "content_pad_right": 48,
         "content_pad_bottom": 64,
-        "error_color": "#B50042",
-        "input_border": "#C8C8C8",
+        "error_color": "#b50042",
+        "input_border": "#c8c8c8",
         "placeholder_color": "#888888",
         "input_height": 44,
         "input_pad_x": 15,
         "input_font_size": 14,
-        "btn_border": "#BEBEBE",
+        "btn_border": "#bebebe",
         "btn_height": 50,
         "btn_font_size": 13,
         "btn_margin_top": 24,
@@ -97,9 +178,9 @@
             "heading": "Give Us A Call",
             "link_label": "",
             "link_url": "",
-            "line_1": "customercare@katespade.sa",
-            "line_1_url": "mailto:customercare@katespade.sa",
-            "line_2": "",
+            "line_1": "866-999-5283",
+            "line_1_url": "tel:+18669995283",
+            "line_2": "7AM - 2AM EST",
             "richtext": ""
           }
         },
@@ -113,7 +194,7 @@
             "link_url": "",
             "line_1": "Chat With Us",
             "line_1_url": "",
-            "line_2": "",
+            "line_2": "7AM - 2AM EST",
             "richtext": ""
           }
         },
@@ -142,7 +223,7 @@
             "line_1": "",
             "line_1_url": "",
             "line_2": "",
-            "richtext": "<p>Make katespade.sa even better by telling us about your experience <a href=\"/pages/contact-us\">here</a>.</p>"
+            "richtext": "<p>Make katespade.com even better by telling us about your experience <a href=\"#\">here</a>.</p>"
           }
         }
       },
@@ -155,7 +236,7 @@
       ],
       "settings": {
         "aria_label": "Customer care",
-        "bg": "#FCF7E6",
+        "bg": "#fcf7e6",
         "pad_y": 48,
         "pad_x": 48,
         "col_gap": 16,

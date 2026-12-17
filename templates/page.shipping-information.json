@@ -1,0 +1,122 @@
+{
+  "sections": {
+    "support": {
+      "type": "ks-support-page",
+      "blocks": {
+        "continental": {
+          "type": "accordion",
+          "settings": {
+            "title": "CONTINENTAL U.S.",
+            "note": "",
+            "body": "",
+            "table_html": "<table class=\"ks-sp__table\"><thead><tr><th>Shipping Option</th><th>Cost</th><th>Approximate Delivery Time</th><th>Please Note</th></tr></thead><tbody><tr><td><p>Standard Ground</p></td><td><p>Free</p></td><td><p>3-7 business days<br>if received and authorized by 12pm EST</p></td><td><p>Orders are shipped on business days only, excluding federal holidays within the United States. We do not ship on Saturdays and Sundays.</p></td></tr><tr><td><p>Two-Day</p></td><td><p>$20</p></td><td><p>2 business day<br>if received and authorized by 12pm EST</p></td><td><p>^</p></td></tr><tr><td><p>Next Day</p></td><td><p>$30</p></td><td><p>1 business day<br>if received and authorized by 12pm EST</p></td><td><p>^</p></td></tr></tbody></table>"
+          }
+        },
+        "alaska": {
+          "type": "accordion",
+          "settings": {
+            "title": "ALASKA / HAWAII",
+            "note": "",
+            "body": "",
+            "table_html": "<table class=\"ks-sp__table\"><thead><tr><th>Shipping Option</th><th>Cost</th><th>Approximate Delivery Time</th><th>Please Note</th></tr></thead><tbody><tr><td><p>Standard</p></td><td><p>Free</p></td><td><p>5-10 business days<br>if received and authorized by 12pm EST</p></td><td><p>Orders are shipped on business days only, excluding federal holidays within the United States. We do not ship on Saturdays and Sundays.</p></td></tr><tr><td><p>Two-Day</p></td><td><p>$20</p></td><td><p>2 business days<br>if received and authorized by 12pm EST</p></td><td><p>^</p></td></tr><tr><td><p>Next Day</p></td><td><p>$30</p></td><td><p>1 business day<br>if received and authorized by 12pm EST</p></td><td><p>^</p></td></tr></tbody></table>"
+          }
+        },
+        "po_boxes": {
+          "type": "accordion",
+          "settings": {
+            "title": "P.O., APO & FPO BOXES",
+            "note": "",
+            "body": "",
+            "table_html": "<table class=\"ks-sp__table\"><thead><tr><th>Shipping Option</th><th>Cost</th><th>Approximate Delivery Time</th><th>Please Note</th></tr></thead><tbody><tr><td><p>Standard Ground</p></td><td><p>Free</p></td><td><p>3-10 business days<br>if received and authorized by 12pm EST</p></td><td><p>Orders are shipped on business days only, excluding federal holidays within the United States. We do not ship on Saturdays and Sundays.</p></td></tr></tbody></table>"
+          }
+        },
+        "territories": {
+          "type": "accordion",
+          "settings": {
+            "title": "U.S. TERRITORIES",
+            "note": "*Puerto Rico, Virgin Islands, Guam, Marshall Islands, American Samoa, and Micronesia.",
+            "body": "",
+            "table_html": "<table class=\"ks-sp__table\"><thead><tr><th>Shipping Option</th><th>Cost</th><th>Approximate Delivery Time</th><th>Please Note</th></tr></thead><tbody><tr><td><p>Standard Ground</p></td><td><p>$20</p></td><td><p>3-8 business days<br>if received and authorized by 12pm EST</p></td><td><p>Orders are shipped on business days only, excluding federal holidays within the United States. We do not ship on Saturdays and Sundays.</p></td></tr></tbody></table>"
+          }
+        }
+      },
+      "block_order": ["continental", "alaska", "po_boxes", "territories"],
+      "settings": {
+        "heading": "Customer Care",
+        "menu": "customer-care-1",
+        "sidebar_bg": "#FCFAEA",
+        "sidebar_width": 28,
+        "sidebar_pad_top": 48,
+        "sidebar_pad_bottom": 48,
+        "sidebar_pad_x": 36,
+        "title": "Shipping Information",
+        "title_size": 36,
+        "title_size_mobile": 28,
+        "footer_note": "<p>Visit our <a href=\"/pages/return-policy\">Returns</a> page for more details.</p>",
+        "content_max": 760,
+        "content_pad_top": 48,
+        "content_pad_bottom": 64,
+        "content_pad_x": 48
+      }
+    },
+    "contact_strip": {
+      "type": "ks-contact-strip",
+      "blocks": {
+        "track": {
+          "type": "column",
+          "settings": {
+            "icon_key": "track",
+            "heading": "Track Your Order",
+            "link_label": "Customer Care",
+            "link_url": "/pages/track-your-order"
+          }
+        },
+        "call": {
+          "type": "column",
+          "settings": {
+            "icon_key": "call",
+            "heading": "Give Us A Call",
+            "line_1": "866-999-5283",
+            "line_1_url": "tel:+18669995283",
+            "line_2": "7AM - 2AM EST"
+          }
+        },
+        "chat": {
+          "type": "column",
+          "settings": {
+            "icon_key": "chat",
+            "heading": "Live Chat",
+            "line_1": "Chat With Us",
+            "line_2": "7AM - 2AM EST"
+          }
+        },
+        "email": {
+          "type": "column",
+          "settings": {
+            "icon_key": "email",
+            "heading": "Contact Us",
+            "link_label": "Email Us",
+            "link_url": "/pages/contact-us"
+          }
+        },
+        "feedback": {
+          "type": "column",
+          "settings": {
+            "icon_key": "feedback",
+            "heading": "Share Your Feedback",
+            "richtext": "<p>Make katespade.com even better by telling us about your experience <a href=\"#\">here</a>.</p>"
+          }
+        }
+      },
+      "block_order": ["track", "call", "chat", "email", "feedback"],
+      "settings": {
+        "bg": "#FCF7E6",
+        "pad_y": 48,
+        "pad_x": 48,
+        "col_gap": 16,
+        "max_width": 1280
+      }
+    }
+  },
+  "order": ["support", "contact_strip"]
+}

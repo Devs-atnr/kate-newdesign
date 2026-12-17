@@ -1,0 +1,358 @@
+{%- comment -%}
+  Kate Spade customer-care strip (matches www.katespade.com footer-cart-container)
+  Icons: https://cms.katespade.com/i/katespade/{track|call|chat|email|feedback}-black-icon @ 32px
+  BG: #FCF7E6
+{%- endcomment -%}
+
+{%- style -%}
+  @font-face {
+    font-family: "KateSerifRegular";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("{{ 'KateSerifRegular.woff2' | asset_url }}") format("woff2"),
+         url("https://assets.katespade.com/na/fonts/KateSerifRegular.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "MaisonNeueBook";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("{{ 'MaisonNeueBook.woff2' | asset_url }}") format("woff2"),
+         url("https://assets.katespade.com/na/fonts/MaisonNeueBook.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "MaisonNeueMedium";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("https://assets.katespade.com/na/fonts/MaisonNeueMedium.woff2") format("woff2");
+  }
+
+  #shopify-section-{{ section.id }} .ks-cs {
+    --ks-cs-serif: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif;
+    --ks-cs-sans: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif;
+    --ks-cs-med: "MaisonNeueMedium", MaisonNeueMedium, Helvetica, Arial, sans-serif;
+    background: {{ section.settings.bg | default: '#FCF7E6' }};
+    color: #000;
+    padding: {{ section.settings.pad_y }}px {{ section.settings.pad_x }}px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cs__inner {
+    display: grid;
+    grid-template-columns: repeat({{ section.blocks.size | at_most: 5 }}, minmax(0, 1fr));
+    gap: {{ section.settings.col_gap }}px;
+    max-width: {{ section.settings.max_width }}px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cs__item {
+    text-align: center;
+    min-width: 0;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cs__icon-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 8px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cs__icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    display: block;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cs__heading {
+    margin: 0;
+    font-family: var(--ks-cs-med);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cs__body {
+    margin: 0;
+    font-family: var(--ks-cs-serif);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.2px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cs__body a,
+  #shopify-section-{{ section.id }} .ks-cs__rich a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cs__line {
+    display: block;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cs__rich {
+    margin: 0;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cs__rich p {
+    margin: 0;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  @media screen and (max-width: 989px) {
+    #shopify-section-{{ section.id }} .ks-cs {
+      padding: 32px 20px;
+    }
+
+    #shopify-section-{{ section.id }} .ks-cs__inner {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 16px;
+    }
+  }
+
+  @media screen and (max-width: 549px) {
+    #shopify-section-{{ section.id }} .ks-cs__inner {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="ks-cs" aria-label="{{ section.settings.aria_label | default: 'Customer care' | escape }}">
+  <div class="ks-cs__inner">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign icon_url = block.settings.icon_url
+        if icon_url == blank
+          case block.settings.icon_key
+            when 'track'
+              assign icon_url = 'https://cms.katespade.com/i/katespade/track-black-icon'
+            when 'call'
+              assign icon_url = 'https://cms.katespade.com/i/katespade/call-black-icon'
+            when 'chat'
+              assign icon_url = 'https://cms.katespade.com/i/katespade/chat-black-icon'
+            when 'email'
+              assign icon_url = 'https://cms.katespade.com/i/katespade/email-black-icon'
+            when 'feedback'
+              assign icon_url = 'https://cms.katespade.com/i/katespade/feedback-black-icon'
+          endcase
+        endif
+      -%}
+      <div class="ks-cs__item" {{ block.shopify_attributes }}>
+        <div class="ks-cs__icon-wrap">
+          {%- if icon_url != blank -%}
+            <img class="ks-cs__icon" src="{{ icon_url }}" alt="" width="32" height="32" loading="lazy">
+          {%- endif -%}
+          {%- if block.settings.heading != blank -%}
+            <p class="ks-cs__heading">{{ block.settings.heading | escape }}</p>
+          {%- endif -%}
+        </div>
+        <div class="ks-cs__body">
+          {%- if block.settings.link_label != blank -%}
+            <a href="{{ block.settings.link_url | default: '#' }}">{{ block.settings.link_label | escape }}</a>
+          {%- endif -%}
+          {%- if block.settings.line_1 != blank -%}
+            {%- if block.settings.line_1_url != blank -%}
+              <a class="ks-cs__line" href="{{ block.settings.line_1_url }}">{{ block.settings.line_1 | escape }}</a>
+            {%- else -%}
+              <span class="ks-cs__line">{{ block.settings.line_1 | escape }}</span>
+            {%- endif -%}
+          {%- endif -%}
+          {%- if block.settings.line_2 != blank -%}
+            <span class="ks-cs__line">{{ block.settings.line_2 | escape }}</span>
+          {%- endif -%}
+          {%- if block.settings.richtext != blank -%}
+            <div class="ks-cs__rich">{{ block.settings.richtext }}</div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "KS Contact Strip",
+  "tag": "section",
+  "class": "section-ks-contact-strip",
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "text",
+      "id": "aria_label",
+      "label": "Accessibility label",
+      "default": "Customer care"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#FCF7E6"
+    },
+    {
+      "type": "range",
+      "id": "pad_y",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding vertical",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "pad_x",
+      "min": 8,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding horizontal",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "col_gap",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "label": "Column gap",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 900,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "label": "Max width",
+      "default": 1280
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon_key",
+          "label": "CMS icon",
+          "default": "track",
+          "options": [
+            { "value": "track", "label": "Track" },
+            { "value": "call", "label": "Call" },
+            { "value": "chat", "label": "Chat" },
+            { "value": "email", "label": "Email" },
+            { "value": "feedback", "label": "Feedback" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "icon_url",
+          "label": "Custom icon URL",
+          "info": "Optional override. Default uses cms.katespade.com icons."
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Track Your Order"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Underlined link label"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Underlined link URL"
+        },
+        {
+          "type": "text",
+          "id": "line_1",
+          "label": "Line 1 text"
+        },
+        {
+          "type": "url",
+          "id": "line_1_url",
+          "label": "Line 1 link (optional)"
+        },
+        {
+          "type": "text",
+          "id": "line_2",
+          "label": "Line 2 text"
+        },
+        {
+          "type": "richtext",
+          "id": "richtext",
+          "label": "Rich text (feedback column)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KS Contact Strip",
+      "blocks": [
+        {
+          "type": "column",
+          "settings": {
+            "icon_key": "track",
+            "heading": "Track Your Order",
+            "link_label": "Customer Care",
+            "link_url": "/pages/track-your-order"
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "icon_key": "call",
+            "heading": "Give Us A Call",
+            "line_1": "866-999-5283",
+            "line_1_url": "tel:+18669995283",
+            "line_2": "7AM - 2AM EST"
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "icon_key": "chat",
+            "heading": "Live Chat",
+            "line_1": "Chat With Us",
+            "line_2": "7AM - 2AM EST"
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "icon_key": "email",
+            "heading": "Contact Us",
+            "link_label": "Email Us",
+            "link_url": "/pages/contact-us"
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "icon_key": "feedback",
+            "heading": "Share Your Feedback",
+            "richtext": "<p>Make katespade.com even better by telling us about your experience <a href=\"#\">here</a>.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

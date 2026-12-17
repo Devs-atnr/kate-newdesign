@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "customer_care": {
@@ -25,9 +16,7 @@
           }
         }
       },
-      "block_order": [
-        "email"
-      ],
+      "block_order": ["email"],
       "settings": {
         "heading": "Customer Care",
         "menu": "customer-care-1",
@@ -66,9 +55,65 @@
         "mobile_pad_x": 24,
         "mobile_pad_top": 28
       }
+    },
+    "contact_strip": {
+      "type": "ks-contact-strip",
+      "blocks": {
+        "track": {
+          "type": "column",
+          "settings": {
+            "icon_key": "track",
+            "heading": "Track Your Order",
+            "link_label": "Customer Care",
+            "link_url": "/pages/track-your-order"
+          }
+        },
+        "call": {
+          "type": "column",
+          "settings": {
+            "icon_key": "call",
+            "heading": "Give Us A Call",
+            "line_1": "866-999-5283",
+            "line_1_url": "tel:+18669995283",
+            "line_2": "7AM - 2AM EST"
+          }
+        },
+        "chat": {
+          "type": "column",
+          "settings": {
+            "icon_key": "chat",
+            "heading": "Live Chat",
+            "line_1": "Chat With Us",
+            "line_2": "7AM - 2AM EST"
+          }
+        },
+        "email": {
+          "type": "column",
+          "settings": {
+            "icon_key": "email",
+            "heading": "Contact Us",
+            "link_label": "Email Us",
+            "link_url": "/pages/contact-us"
+          }
+        },
+        "feedback": {
+          "type": "column",
+          "settings": {
+            "icon_key": "feedback",
+            "heading": "Share Your Feedback",
+            "richtext": "<p>Make katespade.com even better by telling us about your experience <a href=\"#\">here</a>.</p>"
+          }
+        }
+      },
+      "block_order": ["track", "call", "chat", "email", "feedback"],
+      "settings": {
+        "bg": "#FCF7E6",
+        "pad_y": 48,
+        "pad_x": 48,
+        "col_gap": 16,
+        "max_width": 1280
+      }
     }
   },
-  "order": [
-    "customer_care"
-  ]
+  "order": ["customer_care", "contact_strip"]
 }

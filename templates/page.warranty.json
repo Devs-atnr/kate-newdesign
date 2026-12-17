@@ -141,6 +141,63 @@
             "body_size": 14,
             "body_weight": "400"
           }
+        },
+        "accordion_QCVnHm": {
+          "type": "accordion",
+          "settings": {
+            "title": "shoe warranty",
+            "title_size": 14,
+            "title_weight": "400",
+            "table_caption": "",
+            "caption_size": 18,
+            "caption_weight": "400",
+            "table_html": "",
+            "table_head_size": 20,
+            "table_head_weight": "400",
+            "table_cell_size": 12,
+            "table_cell_weight": "400",
+            "body": "<p>enjoy a one year warranty on our footwear. for any manufacturing defects within this timeframe, we are happy to assist! please contact the shop where you purchased the item. please have your original proof of purchase when you call, email or stop by. please note we are unable to repair damage caused by regular wear and tear.</p><p></p>",
+            "body_size": 14,
+            "body_weight": "400"
+          }
+        },
+        "accordion_6DU6iN": {
+          "type": "accordion",
+          "settings": {
+            "title": "jewelry warranty",
+            "title_size": 14,
+            "title_weight": "400",
+            "table_caption": "",
+            "caption_size": 18,
+            "caption_weight": "400",
+            "table_html": "",
+            "table_head_size": 20,
+            "table_head_weight": "400",
+            "table_cell_size": 12,
+            "table_cell_weight": "400",
+            "body": "<p>we offer a one year warranty on all of our jewelry for damage caused by manufacturing defects. please contact the shop where you purchased the item and we will be happy to assist you. due to the delicate nature of our pieces, it’s best to store jewelry in their dust bags. please have your original proof of purchase when you call, email, or stop by.</p>",
+            "body_size": 14,
+            "body_weight": "400"
+          }
+        },
+        "accordion_GgM3ez": {
+          "type": "accordion",
+          "settings": {
+            "title": "watch warranty",
+            "title_size": 14,
+            "title_weight": "400",
+            "table_caption": "",
+            "caption_size": 18,
+            "caption_weight": "400",
+            "table_html": "",
+            "table_head_size": 20,
+            "table_head_weight": "400",
+            "table_cell_size": 12,
+            "table_cell_weight": "400",
+            "body": "<p>kate spade new york timepiece is warranted to you, the original consumer, by kate spade new york to be free of defects in materials and workmanship under normal use for a period of two (2) years from the date of purchase.</p><p><strong>in saudi arabia:</strong></p><p>our warranty covers only material and manufacturing defects including the hands, dial, and watch movement. if the watch proves to be defective in material or workmanship under normal use, it will be repaired or replaced free of charge at the discretion of fossil group services.</p><p>the limited warranty does not cover batteries, case, crystal, straps, gold-plating, scratches or any damages arising from normal wear, accidents, or water damage (unless marked water-resistant.) in addition, it does not cover issues from any alteration, service or repair performed by any party other than a kate spade new york authorized service center.</p><p>include completed repair form (please include one form per timepiece and keep a copy for your records).</p><p>include timepiece for repair.</p><p>include copy of proof of purchase or the completed warranty card for all warranty repairs. failure to include proof of purchase or warranty card will result in non-warranty repair costs.</p><p>we suggest you send your timepiece by insured, traceable means and properly packaged to protect against damage during transit. please do not send the product in the original packaging as the packaging will not be returned with the item. please be aware that kate spade is not responsible for any impact / shipping damage or lost items that may occur during transit. please allow 2-4 weeks from the date your package is received.</p><p>for questions please contact our customer care representatives at <a href=\"mailto:customercare@katespade.sa\">customercare@katespade.sa</a></p>",
+            "body_size": 14,
+            "body_weight": "400"
+          }
         }
       },
       "block_order": [
@@ -150,7 +207,10 @@
         "accordion_AMGECQ",
         "accordion_NKwGna",
         "accordion_qGgr4w",
-        "accordion_NVFjKE"
+        "accordion_NVFjKE",
+        "accordion_QCVnHm",
+        "accordion_6DU6iN",
+        "accordion_GgM3ez"
       ],
       "settings": {
         "heading": "Customer Care",

@@ -847,6 +847,39 @@ transform: scale(1.03);
   .shopify-section-group-header-group {
     z-index: {{ section.settings.header_z }};
   }
+  /* Desktop search open: ID-level z-index so the header stays above the fixed panel */
+  @media screen and (min-width: 990px) {
+    html.ks-search-open #shopify-section-{{ section.id }},
+    html.ks-search-open .shopify-section-group-header-group {
+      z-index: 60 !important;
+      position: sticky !important;
+      top: 0 !important;
+      transform: none !important;
+    }
+    html.ks-search-open #shopify-section-{{ section.id }} .header-wrapper,
+    html.ks-search-open #shopify-section-{{ section.id }} .header-wrapper.is-overlay,
+    html.ks-search-open #shopify-section-{{ section.id }} .header-wrapper.is-overlay:focus-within {
+      background: #ffffff !important;
+      border-bottom-color: rgba(0, 0, 0, 0.08) !important;
+      box-shadow: 0 5px 4px -3px rgb(0 0 0 / 10%) !important;
+    }
+    html.ks-search-open #shopify-section-{{ section.id }} .desktop-search,
+    html.ks-search-open #shopify-section-{{ section.id }} .desktop-search .field,
+    html.ks-search-open #shopify-section-{{ section.id }} .desktop-search .search__input,
+    html.ks-search-open #shopify-section-{{ section.id }} .desktop-search .search__input::placeholder {
+      color: #111111 !important;
+      -webkit-text-fill-color: #111111 !important;
+    }
+    html.ks-search-open #shopify-section-{{ section.id }} .desktop-search .field {
+      border-bottom: 1px solid #111111 !important;
+      position: relative;
+      z-index: 70;
+    }
+    html.ks-search-open #shopify-section-{{ section.id }} .desktop-search {
+      position: relative;
+      z-index: 70;
+    }
+  }
   @media screen and (min-width: 990px) {
     #shopify-section-{{ section.id }} .header__heading-logo {
       width: var(--logo-w);

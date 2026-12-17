@@ -98,8 +98,9 @@ input[aria-expanded="true"] ~ .reset__button.field__button{
         left: 0;
         transform: translateX(0%);
         width: 100%;
-        height: 100vh;
-        background: #000000b8;
+        height: auto;
+        max-height: min(70vh, 720px);
+        background: #fff;
     }  
   div#predictive-search-results {
     background: #fff;
@@ -109,13 +110,18 @@ input[aria-expanded="true"] ~ .reset__button.field__button{
     text-align: left;
             line-height: 1.1;
 }
+  /* Desktop before-open panel sits under the header — never cover the search field */
   predictive-search[beforeopen=true] .whenBeforeOpen{
-        background: #000000c7;
-    height: 100vh;
+        background: transparent !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
   }
     predictive-search[beforeopen=true] .whenBeforeOpen .under_search_R {
         background: #fff;
-        height: 46vh;
+        height: auto;
+        min-height: 0;
+        max-height: none;
     }
   .predictive-search {
   position: absolute;
@@ -340,12 +346,69 @@ predictive-search[loading] .predictive-search__results-groups-wrapper ~ .predict
 
 
 html.ks-search-open .section-header.shopify-section-header-hidden {
-  transform: translateY(0) !important;
+  transform: none !important;
+  top: 0 !important;
 }
 html.ks-search-open .section-header {
   position: sticky;
   top: 0;
   z-index: 40;
+}
+/* Keep the header chrome (logo / nav / search input) above the dropdown panel */
+@media screen and (min-width: 990px) {
+  html.ks-search-open .section-header,
+  html.ks-search-open .shopify-section-group-header-group,
+  html.ks-search-open .section-header.shopify-section-header-sticky,
+  html.ks-search-open .section-header.shopify-section-header-hidden {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 60 !important;
+    transform: none !important;
+  }
+  html.ks-search-open .header-wrapper,
+  html.ks-search-open .header-wrapper.is-overlay,
+  html.ks-search-open .header-wrapper.is-overlay:hover,
+  html.ks-search-open .header-wrapper.is-overlay:focus-within {
+    background: #ffffff !important;
+    border-bottom-color: rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 5px 4px -3px rgb(0 0 0 / 10%) !important;
+  }
+  html.ks-search-open .header__heading-logo--light {
+    display: none !important;
+  }
+  html.ks-search-open .header__heading-logo--dark {
+    visibility: visible !important;
+  }
+  html.ks-search-open .header,
+  html.ks-search-open .header__menu-item,
+  html.ks-search-open .header__menu-item span,
+  html.ks-search-open .header__icon,
+  html.ks-search-open .desktop-search,
+  html.ks-search-open .desktop-search .field,
+  html.ks-search-open .desktop-search .search__input,
+  html.ks-search-open .desktop-search .search__input::placeholder {
+    color: #111111 !important;
+    -webkit-text-fill-color: #111111;
+  }
+  html.ks-search-open .desktop-search .field {
+    border-bottom-color: #111111 !important;
+  }
+  html.ks-search-open .header svg path,
+  html.ks-search-open .header svg g {
+    fill: #111111 !important;
+    stroke: #111111 !important;
+  }
+  /* Search field stays clickable/visible above the fixed panel */
+  html.ks-search-open .desktop-search,
+  html.ks-search-open .desktop-search .search.search-modal__form > .field {
+    position: relative;
+    z-index: 70;
+  }
+  predictive-search[beforeopen="true"] .whenBeforeOpen,
+  predictive-search[open] .predictive-search--header {
+    top: var(--ks-search-panel-top, var(--header-height, 100px));
+    z-index: 40;
+  }
 }
 predictive-search[beforeopen="true"] .whenBeforeOpen {
     position: fixed;
@@ -829,9 +892,7 @@ ul#predictive-search-results-products-list li {
   background: var(--ks-search-mobile-bg, #f2f2f2);
 }
 .header.is-mobile-search .afterOpen.page-width,
-.header.is-mobile-search .predictive-search__results-groups-wrapper.page-width,
-html.ks-search-open .afterOpen.page-width,
-html.ks-search-open .predictive-search__results-groups-wrapper.page-width {
+.header.is-mobile-search .predictive-search__results-groups-wrapper.page-width {
   max-width: none !important;
   width: 100% !important;
   margin: 0 !important;
@@ -839,25 +900,48 @@ html.ks-search-open .predictive-search__results-groups-wrapper.page-width {
   padding-right: 0 !important;
   box-sizing: border-box !important;
 }
+@media screen and (max-width: 989px) {
+  html.ks-search-open .afterOpen.page-width,
+  html.ks-search-open .predictive-search__results-groups-wrapper.page-width {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
 html.ks-search-open,
 html.ks-search-open body {
   overflow-x: hidden !important;
 }
 .header.is-mobile-search .ks-search-mobile__grid,
-.header.is-mobile-search .ks-search-mobile__pills,
-html.ks-search-open .ks-search-mobile__grid {
+.header.is-mobile-search .ks-search-mobile__pills {
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
   box-sizing: border-box !important;
 }
+@media screen and (max-width: 989px) {
+  html.ks-search-open .ks-search-mobile__grid {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
 .header.is-mobile-search .ks-search-card,
 .header.is-mobile-search .ks-search-card__media,
-.header.is-mobile-search .ks-search-card img,
-html.ks-search-open .ks-result-card__media,
-html.ks-search-open .ks-result-card__media img {
+.header.is-mobile-search .ks-search-card img {
   max-width: 100% !important;
   min-width: 0 !important;
+}
+@media screen and (max-width: 989px) {
+  html.ks-search-open .ks-result-card__media,
+  html.ks-search-open .ks-result-card__media img {
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
 }
 .header.is-mobile-search .ks-search-none {
   margin: 4px 0 22px;

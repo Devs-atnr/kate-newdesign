@@ -95,7 +95,13 @@ setupEventListeners() {
     if (window.__ksOpeningSearch) return;
     clearTimeout(this.closeTimer);
     this.removeAttribute('beforeopen');
-    if (this.beforeOpenContainer) this.beforeOpenContainer.setAttribute('hidden', true);
+    if (this.beforeOpenContainer) {
+      this.beforeOpenContainer.setAttribute('hidden', true);
+      this.beforeOpenContainer.style.top = '';
+    }
+    const results = this.querySelector('.predictive-search--header');
+    if (results) results.style.top = '';
+    document.documentElement.style.removeProperty('--ks-search-panel-top');
     this.close(clearResults);
     this.isOpen = false;
     document.documentElement.classList.remove('ks-search-open');
@@ -196,15 +202,26 @@ setupEventListeners() {
     return 'SAR ' + text;
   }
 
+  normalizeImageUrl(src) {
+    if (!src) return '';
+    let url = String(src).trim();
+    if (!url) return '';
+    if (url.indexOf('//') === 0) url = window.location.protocol + url;
+    else if (url.indexOf('/') === 0) url = window.location.origin + url;
+    return url;
+  }
+
   viewedCard(item) {
     const title = this.escapeHtml(item.productTitle || '');
     const url = this.escapeHtml(item.productUrl || '#');
-    const frames = Array.isArray(item.productImages) && item.productImages.length
+    const frames = (Array.isArray(item.productImages) && item.productImages.length
       ? item.productImages
-      : (item.productImg ? [item.productImg] : []);
+      : (item.productImg ? [item.productImg] : []))
+      .map((src) => this.normalizeImageUrl(src))
+      .filter(Boolean);
     const img = '<span class="ks-search-card__media">'
       + (frames[0]
-        ? '<img src="' + this.escapeHtml(frames[0]) + '" alt="" onerror="this.remove()">'
+        ? '<img src="' + this.escapeHtml(frames[0]) + '" alt="" loading="lazy" onerror="this.style.opacity=0">'
         : '')
       + '</span>';
     let price = '<span>' + this.escapeHtml(this.toSar(item.productPrice)) + '</span>';
@@ -268,14 +285,11 @@ setupEventListeners() {
       .then((product) => {
         item.productTitle = item.productTitle || product.title;
         item.productUrl = item.productUrl || product.url;
-        const urls = (product.images || []).slice(0, 6).map((src) => (
-          src && src.indexOf('//') === -1 ? window.location.origin + src : src
-        )).filter(Boolean);
+        const urls = (product.images || []).slice(0, 6)
+          .map((src) => this.normalizeImageUrl(src))
+          .filter(Boolean);
         item.productImages = urls;
-        item.productImg = item.productImg || product.featured_image || urls[0] || '';
-        if (item.productImg && item.productImg.indexOf('//') === -1) {
-          item.productImg = window.location.origin + item.productImg;
-        }
+        item.productImg = this.normalizeImageUrl(item.productImg || product.featured_image || urls[0] || '');
         item.productPrice = this.formatStoredMoney(product.price);
         if (product.compare_at_price && product.compare_at_price > product.price) {
           item.productCompare = this.formatStoredMoney(product.compare_at_price);
@@ -290,13 +304,26 @@ setupEventListeners() {
 
   placePanel() {
     if (window.matchMedia('(max-width: 989px)').matches) {
-      if (this.beforeOpenContainer) this.beforeOpenContainer.style.top = '';
+      if (this.beforeOpenContainer) {
+        this.beforeOpenContainer.style.top = '';
+        document.documentElement.style.removeProperty('--ks-search-panel-top');
+      }
       return;
     }
-    const header = document.querySelector('sticky-header, .header-wrapper, .header');
-    if (!header || !this.beforeOpenContainer) return;
-    const top = Math.max(0, Math.round(header.getBoundingClientRect().bottom));
+    const section = document.querySelector('.section-header');
+    const bar = document.querySelector('.header');
+    const wrap = document.querySelector('sticky-header, .header-wrapper');
+    if (!this.beforeOpenContainer) return;
+    // Prefer the visible header bar; never let the panel start at 0 over the search field.
+    const bottoms = [bar, wrap, section]
+      .filter(Boolean)
+      .map((el) => Math.round(el.getBoundingClientRect().bottom));
+    const cssHeader = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-height'), 10) || 0;
+    const top = Math.max(cssHeader, ...bottoms, 72);
     this.beforeOpenContainer.style.top = top + 'px';
+    document.documentElement.style.setProperty('--ks-search-panel-top', top + 'px');
+    const results = this.querySelector('.predictive-search--header');
+    if (results) results.style.top = top + 'px';
     const empty = this.beforeOpenContainer.querySelector('.ks-search-empty');
     if (!empty || !this.input) return;
     const emptyBox = empty.getBoundingClientRect();
@@ -358,17 +385,20 @@ setupEventListeners() {
   renderRecentSearches() {
     this.setAttribute('beforeopen', 'true');
     this.isOpen = true;
-    this.bindPanelScroll();
-    this.placePanel();
-    if (this.beforeOpenContainer) this.beforeOpenContainer.removeAttribute('hidden');
     document.documentElement.classList.add('ks-search-open');
     document.body.classList.add('ks-search-open');
-    const sticky = document.querySelector('sticky-header');
     const section = document.querySelector('.section-header');
     if (section) {
-      section.classList.add('shopify-section-header-sticky');
+      section.classList.add('shopify-section-header-sticky', 'scrolled-past-header');
       section.classList.remove('shopify-section-header-hidden');
     }
+    this.bindPanelScroll();
+    if (this.beforeOpenContainer) this.beforeOpenContainer.removeAttribute('hidden');
+    // Measure after the solid header styles apply so the panel sits under the search field.
+    requestAnimationFrame(() => {
+      this.placePanel();
+      requestAnimationFrame(() => this.placePanel());
+    });
     this.renderRecentProducts();
     this.fillRecentList();
     this.beforeOpenContainer?.querySelectorAll('[data-popular-term]').forEach((btn) => {
@@ -564,9 +594,17 @@ setupEventListeners() {
   }
 
   open() {
+    document.documentElement.classList.add('ks-search-open');
+    document.body.classList.add('ks-search-open');
+    const section = document.querySelector('.section-header');
+    if (section) {
+      section.classList.add('shopify-section-header-sticky', 'scrolled-past-header');
+      section.classList.remove('shopify-section-header-hidden');
+    }
     if (window.matchMedia('(max-width: 989px)').matches) {
       this.predictiveSearchResults.style.maxHeight = 'none';
     } else {
+      this.placePanel();
       this.predictiveSearchResults.style.maxHeight = this.resultsMaxHeight || `${this.getResultsMaxHeight()}px`;
     }
     this.setAttribute('open', true);

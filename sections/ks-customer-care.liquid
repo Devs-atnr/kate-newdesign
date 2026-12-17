@@ -31,6 +31,13 @@
     src: url("{{ 'MaisonNeueBook.woff2' | asset_url }}") format("woff2"),
          url("https://assets.katespade.com/na/fonts/MaisonNeueBook.woff2") format("woff2");
   }
+  @font-face {
+    font-family: "MaisonNeueMedium";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("https://assets.katespade.com/na/fonts/MaisonNeueMedium.woff2") format("woff2");
+  }
 
   #shopify-section-{{ section.id }} .ks-cc {
     --ks-cc-serif: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif;
@@ -361,13 +368,24 @@
   #shopify-section-{{ section.id }} .ks-cc__heading-block {
     margin: 0 0 var(--ks-hd-margin, 20px);
     color: var(--ks-hd-color, #101820);
-    font-family: var(--ks-hd-font, var(--ks-cc-serif));
     font-size: var(--ks-hd-size, 24px);
     font-weight: var(--ks-hd-weight, 400);
     line-height: var(--ks-hd-lh, 1);
     letter-spacing: var(--ks-hd-tracking, 0);
     text-align: var(--ks-hd-align, left);
     text-transform: var(--ks-hd-transform, none);
+  }
+
+  #shopify-section-{{ section.id }} h1.ks-cc__heading-block,
+  #shopify-section-{{ section.id }} h2.ks-cc__heading-block,
+  #shopify-section-{{ section.id }} h3.ks-cc__heading-block,
+  #shopify-section-{{ section.id }} p.ks-cc__heading-block,
+  #shopify-section-{{ section.id }} .ks-cc__heading-block--serif {
+    font-family: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif !important;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__heading-block--sans {
+    font-family: "MaisonNeueBook", "MaisonNeueMedium", MaisonNeueBook, Arial, Helvetica, sans-serif !important;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__status {
@@ -712,17 +730,16 @@
       {%- if block.type == 'heading' and block.settings.text != blank -%}
         {%- liquid
           if block.settings.font_family == 'sans'
-            assign hd_font = 'var(--ks-cc-sans)'
+            assign hd_font_class = 'ks-cc__heading-block--sans'
           else
-            assign hd_font = 'var(--ks-cc-serif)'
+            assign hd_font_class = 'ks-cc__heading-block--serif'
           endif
           assign hd_tag = block.settings.html_tag | default: 'h1'
         -%}
         <div class="ks-cc__block ks-cc__block--wide" {{ block.shopify_attributes }}>
           <{{ hd_tag }}
-            class="ks-cc__heading-block"
+            class="ks-cc__heading-block {{ hd_font_class }}"
             style="
-              --ks-hd-font: {{ hd_font }};
               --ks-hd-size: {{ block.settings.font_size | default: 24 }}px;
               --ks-hd-weight: {{ block.settings.font_weight | default: 400 }};
               --ks-hd-color: {{ block.settings.color | default: '#101820' }};

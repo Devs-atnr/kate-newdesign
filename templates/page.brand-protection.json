@@ -1,0 +1,170 @@
+{
+  "sections": {
+    "customer_care": {
+      "type": "ks-customer-care",
+      "blocks": {
+        "heading_main": {
+          "type": "heading",
+          "settings": {
+            "text": "Brand Protection",
+            "html_tag": "h1",
+            "font_family": "serif",
+            "font_size": 24,
+            "font_weight": "400",
+            "color": "#101820",
+            "text_align": "left",
+            "text_transform": "none",
+            "line_height": "1",
+            "letter_spacing": 0,
+            "margin_bottom": 20
+          }
+        },
+        "content_main": {
+          "type": "richtext",
+          "settings": {
+            "title": "",
+            "body": "<h2>Our Commitment Against Counterfeiting</h2><p>kate spade and its parent company Tapestry, Inc. care about the quality, workmanship and authenticity of every product we sell. Counterfeiting is illegal. Counterfeit products do not undergo inspection processes and often do not adhere to safety, health and wage regulations, including child labor and human rights laws. Counterfeiting has been linked to organized crime, child labor, and terrorism. Counterfeits can also harm the economy, including through lost revenues, jobs and taxes. It is estimated that counterfeiting costs the United States economy 250 to 500 billion dollars a year.</p><h2>Our Brand Protection and Anti-Counterfeiting Efforts</h2><p>To help protect our kate spade brand and consumers from counterfeits, we work with law enforcement and customs officials in the United States and around the world to stop the shipment and sale of counterfeit goods. We also monitor online and offline channels for counterfeit merchandise.</p><h2>Authorized Channels</h2><p>Authentic kate spade products are sold by kate spade online at <a href=\"https://www.katespade.sa\">www.katespade.sa</a>.</p><p>We do not respond to requests to authenticate product or identify authorized distributors. Please note that if a deal or price sounds too good to be true, it probably is. We do not sell our products at flea markets, through street vendors, or in kiosks in malls.</p><p>Be wary of counterfeit websites which claim to be “official.” Websites offering counterfeit product often use misspellings of the actual word “kate spade” in the URL. They may also imitate the layout and overall appearance of katespade.com. These websites may also appear on search engine results. Auction websites may have counterfeit goods available for purchase despite language on the product’s listing claiming that it is “authentic.”</p><h2>Reporting Counterfeits</h2><p>You can report infringing and counterfeit listings through our <strong>counterfeit reporting form</strong>, which you can access <a href=\"/pages/contact-us\" title=\"counterfeit form\"><strong>here</strong></a>. We work to combat the unauthorized production and sale of counterfeit kate spade merchandise, and appreciate any information you could share to assist us in our efforts. Please provide as much information as possible, including, for example, the location of the merchandise and the type and number of products being offered for sale. Providing as much information is helpful to our anti-counterfeiting efforts.</p><p>Counterfeits can be reported using the form. We only use your email address to file and investigate your report. You have certain rights under applicable privacy laws. Please see the applicable privacy policy at the footer of each of our brand websites in the country in which you live for more information on our data handling practices.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_main",
+        "content_main"
+      ],
+      "settings": {
+        "heading": "Customer Care",
+        "content_title": "",
+        "menu": "customer-care-1",
+        "sidebar_bg": "#FCFAEA",
+        "sidebar_width": 32,
+        "sidebar_align": "right",
+        "sidebar_heading_size": 24,
+        "category_size": 20,
+        "link_size": 14,
+        "link_gap": 4,
+        "category_gap": 22,
+        "sidebar_pad_top": 48,
+        "sidebar_pad_bottom": 48,
+        "sidebar_pad_x": 36,
+        "content_bg": "#FFFFFF",
+        "brand_name": "Kate Spade New York",
+        "form_width": 760,
+        "title_size": 24,
+        "title_size_mobile": 24,
+        "title_margin_bottom": 20,
+        "content_pad_top": 48,
+        "content_pad_left": 48,
+        "content_pad_right": 48,
+        "content_pad_bottom": 64,
+        "error_color": "#B50042",
+        "input_border": "#C8C8C8",
+        "placeholder_color": "#888888",
+        "input_height": 44,
+        "input_pad_x": 15,
+        "input_font_size": 14,
+        "btn_border": "#BEBEBE",
+        "btn_height": 50,
+        "btn_font_size": 13,
+        "btn_margin_top": 24,
+        "or_spacing": 26,
+        "note_margin_top": 24,
+        "mobile_pad_x": 24,
+        "mobile_pad_top": 28
+      }
+    },
+    "contact_strip": {
+      "type": "ks-contact-strip",
+      "blocks": {
+        "track": {
+          "type": "column",
+          "settings": {
+            "icon_key": "track",
+            "icon_url": "",
+            "heading": "Track Your Order",
+            "link_label": "Customer Care",
+            "link_url": "/pages/track-your-order",
+            "line_1": "",
+            "line_1_url": "",
+            "line_2": "",
+            "richtext": ""
+          }
+        },
+        "call": {
+          "type": "column",
+          "settings": {
+            "icon_key": "call",
+            "icon_url": "",
+            "heading": "Give Us A Call",
+            "link_label": "",
+            "link_url": "",
+            "line_1": "customercare@katespade.sa",
+            "line_1_url": "mailto:customercare@katespade.sa",
+            "line_2": "",
+            "richtext": ""
+          }
+        },
+        "chat": {
+          "type": "column",
+          "settings": {
+            "icon_key": "chat",
+            "icon_url": "",
+            "heading": "Live Chat",
+            "link_label": "",
+            "link_url": "",
+            "line_1": "Chat With Us",
+            "line_1_url": "",
+            "line_2": "",
+            "richtext": ""
+          }
+        },
+        "email": {
+          "type": "column",
+          "settings": {
+            "icon_key": "email",
+            "icon_url": "",
+            "heading": "Contact Us",
+            "link_label": "Email Us",
+            "link_url": "/pages/contact-us",
+            "line_1": "",
+            "line_1_url": "",
+            "line_2": "",
+            "richtext": ""
+          }
+        },
+        "feedback": {
+          "type": "column",
+          "settings": {
+            "icon_key": "feedback",
+            "icon_url": "",
+            "heading": "Share Your Feedback",
+            "link_label": "",
+            "link_url": "",
+            "line_1": "",
+            "line_1_url": "",
+            "line_2": "",
+            "richtext": "<p>Make katespade.sa even better by telling us about your experience <a href=\"/pages/contact-us\">here</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "track",
+        "call",
+        "chat",
+        "email",
+        "feedback"
+      ],
+      "settings": {
+        "aria_label": "Customer care",
+        "bg": "#FCF7E6",
+        "pad_y": 48,
+        "pad_x": 48,
+        "col_gap": 16,
+        "max_width": 1280
+      }
+    }
+  },
+  "order": [
+    "customer_care",
+    "contact_strip"
+  ]
+}

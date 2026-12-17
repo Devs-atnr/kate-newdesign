@@ -185,6 +185,118 @@
     margin-top: 40px;
   }
 
+  #shopify-section-{{ section.id }} .ks-cc__block--wide {
+    max-width: 760px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__accordion {
+    border-top: 1px solid #c4c4c4;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__acc-item {
+    border-bottom: 1px solid #c4c4c4;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__acc-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    margin: 0;
+    padding: 20px 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--ks-cc-sans);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__acc-chevron {
+    flex: 0 0 auto;
+    width: 12px;
+    height: 12px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+    margin-top: -4px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__acc-item.is-open .ks-cc__acc-chevron {
+    transform: rotate(-135deg);
+    margin-top: 4px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__acc-panel {
+    display: none;
+    padding: 0 0 24px;
+    font-family: var(--ks-cc-sans);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.55;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__acc-item.is-open .ks-cc__acc-panel {
+    display: block;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__acc-panel p {
+    margin: 0 0 0.9em;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__acc-panel p:last-child {
+    margin-bottom: 0;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__acc-panel strong {
+    display: block;
+    margin: 1em 0 0.35em;
+    font-weight: 500;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__acc-caption {
+    margin: 0 0 12px;
+    font-family: var(--ks-cc-serif);
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.25;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: 12px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__table {
+    width: 100%;
+    min-width: 420px;
+    border-collapse: collapse;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__table th,
+  #shopify-section-{{ section.id }} .ks-cc__table td {
+    vertical-align: top;
+    padding: 10px 12px 10px 0;
+    text-align: left;
+    font-family: var(--ks-cc-sans);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.45;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__table th {
+    font-family: var(--ks-cc-serif);
+    font-size: 18px;
+  }
+
   #shopify-section-{{ section.id }} .ks-cc__block-title {
     margin: 0 0 {{ section.settings.title_margin_bottom }}px;
     color: var(--ks-cc-black);
@@ -516,12 +628,68 @@
   <div class="ks-cc__main">
     {%- if section.blocks.size == 0 -%}
       <div class="ks-cc__block">
-        <p class="ks-cc__empty">Add an Email preferences block.</p>
+        <p class="ks-cc__empty">Add an Email preferences or Accordion block.</p>
+      </div>
+    {%- endif -%}
+
+    {%- liquid
+      assign has_accordion = false
+      for block in section.blocks
+        if block.type == 'accordion'
+          assign has_accordion = true
+          break
+        endif
+      endfor
+    -%}
+
+    {%- if has_accordion -%}
+      <div class="ks-cc__block ks-cc__block--wide">
+        {%- if section.settings.content_title != blank -%}
+          <h1 class="ks-cc__block-title">{{ section.settings.content_title | escape }}</h1>
+        {%- endif -%}
+        <div class="ks-cc__accordion">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'accordion' -%}
+              <div class="ks-cc__acc-item" {{ block.shopify_attributes }} data-ks-cc-acc>
+                <button
+                  type="button"
+                  class="ks-cc__acc-trigger"
+                  data-ks-cc-acc-trigger
+                  aria-expanded="false"
+                  id="KsCcAccTrigger-{{ section.id }}-{{ block.id }}"
+                  aria-controls="KsCcAccPanel-{{ section.id }}-{{ block.id }}"
+                >
+                  <span>{{ block.settings.title | escape }}</span>
+                  <span class="ks-cc__acc-chevron" aria-hidden="true"></span>
+                </button>
+                <div
+                  class="ks-cc__acc-panel"
+                  id="KsCcAccPanel-{{ section.id }}-{{ block.id }}"
+                  role="region"
+                  aria-labelledby="KsCcAccTrigger-{{ section.id }}-{{ block.id }}"
+                  hidden
+                >
+                  {%- if block.settings.table_caption != blank -%}
+                    <p class="ks-cc__acc-caption">{{ block.settings.table_caption | escape }}</p>
+                  {%- endif -%}
+                  {%- if block.settings.table_html != blank -%}
+                    <div class="ks-cc__table-wrap">{{ block.settings.table_html }}</div>
+                  {%- endif -%}
+                  {%- if block.settings.body != blank -%}
+                    {{ block.settings.body }}
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
       </div>
     {%- endif -%}
 
     {%- for block in section.blocks -%}
       {%- case block.type -%}
+        {%- when 'accordion' -%}
+          {%- comment -%} Rendered above in accordion group {%- endcomment -%}
         {%- when 'email_preferences' -%}
           <div class="ks-cc__block" {{ block.shopify_attributes }} data-ks-cc-email>
             {%- if block.settings.title != blank -%}
@@ -638,6 +806,18 @@
       });
     }
 
+    root.querySelectorAll('[data-ks-cc-acc]').forEach(function (item) {
+      var btn = item.querySelector('[data-ks-cc-acc-trigger]');
+      var panel = item.querySelector('.ks-cc__acc-panel');
+      if (!btn || !panel) return;
+      btn.addEventListener('click', function () {
+        var open = item.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) panel.removeAttribute('hidden');
+        else panel.setAttribute('hidden', '');
+      });
+    });
+
     function syncFilled(field) {
       var input = field.querySelector('input');
       if (!input) return;
@@ -748,6 +928,12 @@
       "id": "heading",
       "label": "Sidebar heading",
       "default": "Customer Care"
+    },
+    {
+      "type": "text",
+      "id": "content_title",
+      "label": "Content title",
+      "info": "Shown above accordion blocks (e.g. Shipping & Delivery)."
     },
     {
       "type": "link_list",
@@ -1126,6 +1312,33 @@
           "id": "note",
           "label": "Footer note",
           "default": "<p>To unsubscribe from Kate Spade New York SMS marketing messages, reply STOP at any time to cancel. You can also manage your communication preferences <a href=\"/account\">in your account</a>.</p>"
+        }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "Accordion",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Shipping Information"
+        },
+        {
+          "type": "text",
+          "id": "table_caption",
+          "label": "Table caption"
+        },
+        {
+          "type": "html",
+          "id": "table_html",
+          "label": "Table HTML"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Body"
         }
       ]
     },

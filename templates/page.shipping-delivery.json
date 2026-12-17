@@ -1,20 +1,45 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "customer_care": {
       "type": "ks-customer-care",
+      "blocks": {
+        "shipping_info": {
+          "type": "accordion",
+          "settings": {
+            "title": "SHIPPING INFORMATION",
+            "table_caption": "Saudi Arabia",
+            "table_html": "<table class=\"ks-cc__table\"><thead><tr><th>Order Limit</th><th>Price</th><th>Delivery Time</th></tr></thead><tbody><tr><td>Orders more than 500 SR</td><td>Free</td><td>3-4 business days</td></tr><tr><td>Orders less than 500 SR</td><td>50 SAR</td><td>3-4 business days</td></tr></tbody></table>",
+            "body": ""
+          }
+        },
+        "rules": {
+          "type": "accordion",
+          "settings": {
+            "title": "SHIPPING RULES & RESTRICTIONS",
+            "body": "<p>When you complete your order, you will receive an email with all the information related to shipment against your order. Delivery for orders value above 800 SR are completely free, while for orders value below 800 SR are subject to a charge of 50 SR only.</p><p>All delivery times are expressed in days / weekdays. Orders will be sent upon receipt of payment, provided that the payment is confirmed and that we have stock on hand. Stock problems could cause delays in delivery time and cancellations. In case of any unavailability of the stock at the time of the request, we shall be delighted to entertain every inquiry of yours in no more than 48 hours’ time period. All deliveries in Saudi Arabia are to be completed within 3-4 business days.</p><p>Once we receive your order we make all attempts to deliver the item in the shortest possible time, however, it might take longer than expected in some far to reach areas, small towns or rural areas, due to weaker logistics connectivity that is beyond our control. We shall appreciate your kind patience under such circumstances and in the mean time we shall stay connected with you for all information regarding your order. These delivery times are approximated, and delays can occur due to problems with the parcel company.</p><p>During any special promotions or sale period, the delivery could suffer delays up to 10 working days. Product availability is not guaranteed until items are purchased.</p>"
+          }
+        },
+        "availability": {
+          "type": "accordion",
+          "settings": {
+            "title": "ITEM AVAILABILITY",
+            "body": "<p>Product availability is not guaranteed until items are purchased. Fulfillment for most orders begin as soon as your purchase is completed. Your items are shipped once payment is approved, your shipping address is verified, and the item is located.</p>"
+          }
+        },
+        "pickup": {
+          "type": "accordion",
+          "settings": {
+            "title": "IN-STORE PICKUP",
+            "body": "<p>Right when you need it. Buy it now, pick it up in store.</p><p>GET YOUR ORDER IN 3 HOURS WHEN YOU ORDER BEFORE 1 PM ON BUSINESS DAYS (Mon - Thursday). Here’s how it works:</p><p>Step 1: Select a store near you, then check out online.</p><p>Step 2: As soon as your order is ready our customer services will inform you by Email/SMS.</p><p>Step 3: Pick it up. Enjoy!</p><p><strong>When can I pick up my purchase?</strong></p><p>You will receive an email/sms when your order is ready for pickup, typically within 3 hours in business days (Mon - Thursday). If you ordered before 1 pm, your order will be ready for pick up the same day on business days (Mon - Thursday). If not, your order will be ready the next morning after store opening.</p><p><strong>What information do I need to pick up my order?</strong></p><p>A copy of your order confirmation (on your phone is fine) and one of the following: a valid ID.</p><p><strong>Where do I go when I arrive?</strong></p><p>Once you get into our store, let any available associate know you are picking up an online order. Your items will be brought to you.</p><p><strong>How long will the store hold my order for?</strong></p><p>You have up to 72 hours to pick up your order. You can reach out to the store directly if you need to request an extension.</p><p><strong>I can’t pickup my order right away. Can I request an extension?</strong></p><p>Yes, you can reach out to the customer services email to let them know what day and time is best for you to pick up your order. If you can’t make it at all, our team can offer you other delivery options.</p><p><strong>How can I cancel or return my order?</strong></p><p>If you would like to cancel or return your order, please refer to our return policy.</p><p><strong>Can my items be personalized or customized in store?</strong></p><p>Yes, if the service is offered at that store location.</p>"
+          }
+        }
+      },
+      "block_order": ["shipping_info", "rules", "availability", "pickup"],
       "settings": {
         "heading": "Customer Care",
+        "content_title": "Shipping & Delivery",
         "menu": "customer-care-1",
-        "sidebar_bg": "#fcfaea",
+        "sidebar_bg": "#FCFAEA",
         "sidebar_width": 32,
         "sidebar_heading_size": 22,
         "category_size": 18,
@@ -24,23 +49,23 @@
         "sidebar_pad_top": 48,
         "sidebar_pad_bottom": 48,
         "sidebar_pad_x": 36,
-        "content_bg": "#ffffff",
+        "content_bg": "#FFFFFF",
         "brand_name": "Kate Spade New York",
-        "form_width": 420,
-        "title_size": 34,
+        "form_width": 760,
+        "title_size": 36,
         "title_size_mobile": 28,
         "title_margin_bottom": 24,
         "content_pad_top": 48,
-        "content_pad_left": 116,
+        "content_pad_left": 48,
         "content_pad_right": 48,
         "content_pad_bottom": 64,
-        "error_color": "#b50042",
-        "input_border": "#c8c8c8",
+        "error_color": "#B50042",
+        "input_border": "#C8C8C8",
         "placeholder_color": "#888888",
         "input_height": 44,
         "input_pad_x": 15,
         "input_font_size": 14,
-        "btn_border": "#bebebe",
+        "btn_border": "#BEBEBE",
         "btn_height": 50,
         "btn_font_size": 13,
         "btn_margin_top": 24,
@@ -57,83 +82,51 @@
           "type": "column",
           "settings": {
             "icon_key": "track",
-            "icon_url": "",
             "heading": "Track Your Order",
             "link_label": "Customer Care",
-            "link_url": "/pages/track-your-order",
-            "line_1": "",
-            "line_1_url": "",
-            "line_2": "",
-            "richtext": ""
+            "link_url": "/pages/track-your-order"
           }
         },
         "call": {
           "type": "column",
           "settings": {
             "icon_key": "call",
-            "icon_url": "",
             "heading": "Give Us A Call",
-            "link_label": "",
-            "link_url": "",
             "line_1": "866-999-5283",
             "line_1_url": "tel:+18669995283",
-            "line_2": "7AM - 2AM EST",
-            "richtext": ""
+            "line_2": "7AM - 2AM EST"
           }
         },
         "chat": {
           "type": "column",
           "settings": {
             "icon_key": "chat",
-            "icon_url": "",
             "heading": "Live Chat",
-            "link_label": "",
-            "link_url": "",
             "line_1": "Chat With Us",
-            "line_1_url": "",
-            "line_2": "7AM - 2AM EST",
-            "richtext": ""
+            "line_2": "7AM - 2AM EST"
           }
         },
         "email": {
           "type": "column",
           "settings": {
             "icon_key": "email",
-            "icon_url": "",
             "heading": "Contact Us",
             "link_label": "Email Us",
-            "link_url": "/pages/contact-us",
-            "line_1": "",
-            "line_1_url": "",
-            "line_2": "",
-            "richtext": ""
+            "link_url": "/pages/contact-us"
           }
         },
         "feedback": {
           "type": "column",
           "settings": {
             "icon_key": "feedback",
-            "icon_url": "",
             "heading": "Share Your Feedback",
-            "link_label": "",
-            "link_url": "",
-            "line_1": "",
-            "line_1_url": "",
-            "line_2": "",
             "richtext": "<p>Make katespade.com even better by telling us about your experience <a href=\"#\">here</a>.</p>"
           }
         }
       },
-      "block_order": [
-        "track",
-        "call",
-        "chat",
-        "email",
-        "feedback"
-      ],
+      "block_order": ["track", "call", "chat", "email", "feedback"],
       "settings": {
-        "aria_label": "Customer care",
-        "bg": "#fcf7e6",
+        "bg": "#FCF7E6",
         "pad_y": 48,
         "pad_x": 48,
         "col_gap": 16,
@@ -141,8 +134,5 @@
       }
     }
   },
-  "order": [
-    "customer_care",
-    "contact_strip"
-  ]
+  "order": ["customer_care", "contact_strip"]
 }

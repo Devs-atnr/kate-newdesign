@@ -142,7 +142,7 @@
         "search_placeholder": "Enter city, state, or ZIP",
         "map_lat": "23.8859",
         "map_lng": "45.0792",
-        "map_zoom": 6
+        "map_zoom": 8
       }
     }
   },

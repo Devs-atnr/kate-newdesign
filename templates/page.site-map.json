@@ -23,7 +23,65 @@
         "pad_bottom_mobile": 40,
         "pad_x_mobile": 20
       }
+    },
+    "contact_strip": {
+      "type": "ks-contact-strip",
+      "blocks": {
+        "track": {
+          "type": "column",
+          "settings": {
+            "icon_key": "track",
+            "heading": "Track Your Order",
+            "link_label": "Customer Care",
+            "link_url": "/pages/track-your-order"
+          }
+        },
+        "call": {
+          "type": "column",
+          "settings": {
+            "icon_key": "call",
+            "heading": "Give Us A Call",
+            "line_1": "866-999-5283",
+            "line_1_url": "tel:+18669995283",
+            "line_2": "7AM - 2AM EST"
+          }
+        },
+        "chat": {
+          "type": "column",
+          "settings": {
+            "icon_key": "chat",
+            "heading": "Live Chat",
+            "line_1": "Chat With Us",
+            "line_2": "7AM - 2AM EST"
+          }
+        },
+        "email": {
+          "type": "column",
+          "settings": {
+            "icon_key": "email",
+            "heading": "Contact Us",
+            "link_label": "Email Us",
+            "link_url": "/pages/contact-us"
+          }
+        },
+        "feedback": {
+          "type": "column",
+          "settings": {
+            "icon_key": "feedback",
+            "heading": "Share Your Feedback",
+            "richtext": "<p>Make katespade.com even better by telling us about your experience <a href=\"#\">here</a>.</p>"
+          }
+        }
+      },
+      "block_order": ["track", "call", "chat", "email", "feedback"],
+      "settings": {
+        "bg": "#FCF7E6",
+        "pad_y": 48,
+        "pad_x": 48,
+        "col_gap": 16,
+        "max_width": 1280
+      }
     }
   },
-  "order": ["site_map"]
+  "order": ["site_map", "contact_strip"]
 }

@@ -272,12 +272,37 @@
   }
 
   #shopify-section-{{ section.id }} .ks-cc__acc-body ul {
-    margin: 0 0 1em;
-    padding-left: 1.25em;
+    margin: 0 0 0.5em;
+    padding-left: 1.15em;
+    list-style-type: square;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__acc-body li {
+    margin: 0 0 0.85em;
+    padding-left: 0.15em;
+    line-height: 1.55;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__acc-body > ul > li {
+    font-weight: 700;
+    text-transform: lowercase;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__acc-body > ul > li > ul {
+    margin: 0.45em 0 1.1em;
+    padding-left: 1.35em;
+    list-style-type: square;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__acc-body > ul > li > ul > li {
     margin: 0 0 0.35em;
+    font-weight: 400;
+    text-transform: none;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__acc-body ul ul ul {
+    margin-top: 0.35em;
+    padding-left: 1.25em;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__acc-panel p,

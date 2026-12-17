@@ -9,6 +9,7 @@
  */
 {
   "current": {
+    "prefer_english_locale": true,
     "swatchType": "color",
     "swatchStyle": "round",
     "page_width": 1600,
@@ -133,3 +134,4 @@
     }
   }
 }
+

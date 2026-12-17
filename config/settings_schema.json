@@ -7,6 +7,18 @@
     "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
     "theme_support_url": "https://support.shopify.com/"
   },
+  {
+    "name": "Language / Locale",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "prefer_english_locale",
+        "label": "Open Saudi English (/en) by default",
+        "default": true,
+        "info": "When on, Arabic root URLs redirect to /en (Saudi English). Turn off to keep Arabic as the default entry."
+      }
+    ]
+  },
    {
         "name":"Wishlist",
         "settings":[

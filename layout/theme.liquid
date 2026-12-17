@@ -7,6 +7,23 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="">
 
+    {%- comment -%}
+      Prefer Saudi English (/en) over Arabic root when enabled.
+      Skips theme editor (design_mode) so the admin language picker still works.
+    {%- endcomment -%}
+    {%- if settings.prefer_english_locale and request.locale.iso_code == 'ar' and request.design_mode == false -%}
+      <script>
+        (function () {
+          var path = {{ request.path | json }};
+          var search = window.location.search || '';
+          var hash = window.location.hash || '';
+          if (!path || path.indexOf('/en') === 0) return;
+          var enPath = '/en' + (path === '/' ? '' : path);
+          window.location.replace(enPath + search + hash);
+        })();
+      </script>
+    {%- endif -%}
+
     {%- comment -%} LCP hero preload only — no content-hiding overlay CSS {%- endcomment -%}
     <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
     {%- if template.name == 'index' -%}

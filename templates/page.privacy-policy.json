@@ -15,7 +15,7 @@
         "heading_qHHgWe": {
           "type": "heading",
           "settings": {
-            "text": "Brand Protection",
+            "text": "PRIVACY POLICY",
             "html_tag": "h1",
             "font_family": "serif",
             "font_size": 34,
@@ -31,8 +31,8 @@
         "richtext_fAiqLr": {
           "type": "richtext",
           "settings": {
-            "title": "Our Commitment Against Counterfeiting",
-            "body": "<p>kate spade and its parent company Tapestry, Inc. care about the quality, workmanship and authenticity of every product we sell. Counterfeiting is illegal. Counterfeit products do not undergo inspection processes and often do not adhere to safety, health and wage regulations, including child labor and human rights laws. Counterfeiting has been linked to organized crime, child labor, and terrorism. Counterfeits can also harm the economy, including through lost revenues, jobs and taxes. It is estimated that counterfeiting costs the United States economy 250 to 500 billion dollars a year.</p>",
+            "title": "",
+            "body": "<p>the present privacy policy informs how katespade.sa (hereinafter, katespade saudi arabia, ‘we’ or ‘us’) manages the personal data you give or will give us during the navigation in our site, and the privacy policy that will apply over them, so that the users determine freely and voluntarily if they wish to provide them, continuing browsing the site. please keep in mind that the privacy policy is applicable to all katespade.sa customer facing platforms.</p>",
             "body_size": 14,
             "body_weight": "400",
             "text_align": "left"
@@ -41,8 +41,8 @@
         "richtext_i3yxJP": {
           "type": "richtext",
           "settings": {
-            "title": "Our Brand Protection and Anti-Counterfeiting Efforts",
-            "body": "<p>To help protect our kate spade brand and consumers from counterfeits, we work with law enforcement and customs officials in the United States and around the world to stop the shipment and sale of counterfeit goods. We also monitor online and offline channels for counterfeit merchandise.</p>",
+            "title": "data treatment authorization",
+            "body": "<p>katespade saudi arabia informs that the provided data and its treatment is documented in the company’s activity records. we have adopted all the technic and organization measures to guarantee the safety and integrity of the personal data we manage, as well as to avoid the data loss, alteration and/or access of unauthorized third parts. however, the user must be aware that the internet security measures are not impregnable. all the information requested through the site marked as required (*) are necessary for providing an optimum service. in case you don’t provide this data, we can’t guarantee that the information and services requested will be completely adjusted to your needs. when the user accepts the present privacy policy, he does it in a freely, informed and unmistakable way, in order to allow katespade to manage them for the following purposes:</p><p>referral of commercial communications by email, sms or any other electronic or physical means, present or future, that allows commercial communications. these communications will be related to products or services we offer, now or in the future, as well as from our partners. in this case, third parts will never have access to the personal data. processing orders, demands, or whichever kind of request you place through any of the contact forms available in our site.</p><p><strong>data conservation</strong></p><p>katespade saudi arabia informs and expressly guarantees users that their personal data will not be transferred in any case to third parties. any exception to this rule will require your express, informed and unambiguous consent.</p><p><strong>no data transfer</strong></p><p>katespade saudi arabia informs and expressly guarantees users that their personal data will not be transferred in any case to third parties. any exception to this rule will require your express, informed and unambiguous consent.</p><p><strong>social media</strong></p><p>katespade saudi arabia has profiles in these social media platforms: facebook, you-tube, pinterest, twitter, snapchat and instagram. we will process our follower’s data consequently with the social network allowance for corporate profiles. thus, katespade saudi arabia may inform its followers, by any means allowed by the social network, about its activities and offers. in no case we will extract data from social networks, if it has not previously been authorized by the user.</p><p><strong>traffic data information. ip addresses.</strong></p><p>traffic data such as access provider name, ip address, access date and time, links used for access and any other likely information that you may provide in your browser by the site, will be treated anonymously and with visit statistics purposes only. a way to obtain additional information of your visits in our site is registering ip address or protocol of your computer. this ip protocol is automatically assigned to your system every time you browse the internet. any web site you access, detects immediately your terminal presence by the ip address. when you access our site, your ip address is automatically stored. the only purpose of this storage is the elaboration of a visit statistics for our site that allows us to comprehend and upgrade our service.</p><p><strong>security</strong></p><p>we use a variety of security measures, including sophisticated encryption and authentication tools to maintain the safety of your personal information. your personal information is contained behind secure networks and is only accessible to a limited number of officials who have special access rights to such systems and are required to keep the information confidential. when you place orders or access your personal information, it is possible that third parties could see your information. katespade saudi arabia is committed to respecting the privacy and security of your personal information but we have no control over these linked websites where you access at your own risk.</p><p><strong>duration and modification</strong></p><p>katespade saudi arabia reserves the right to modify, totally or partially, the present privacy policy, publishing the changes on the site. it may also make without notice the changes it deems appropriate on the website, may change, delete or add both the content and services provided, and the way in which they are presented or located. as a result, we will understand as valid the general terms and conditions published at the time you enter the site, so you should read them periodically.</p><p>regardless of the information provided, katespade saudi arabia may terminate, suspend or interrupt, at any time without prior notice, access to the contents of the page, without the user's ability to demand compensation of any kind.</p><p><strong>agreement</strong></p><p>all the users that have access to the website are subject to the following terms and conditions and other applicable law. if you do not agree to these terms and conditions, please do not use this website.</p>",
             "body_size": 14,
             "body_weight": "400",
             "text_align": "left"
@@ -67,18 +67,6 @@
             "body_weight": "400",
             "text_align": "left"
           }
-        },
-        "counterfeit_form_GCk6YB": {
-          "type": "counterfeit_form",
-          "settings": {
-            "send_to_email": "customercare@katespade.sa",
-            "heading": "form to report counterfeits",
-            "location_heading": "where did you see the suspected counterfeit good?",
-            "details_heading": "additional information",
-            "details_sub": "please provide any details that will help us follow up on your report.",
-            "submit_label": "SUBMIT",
-            "success_message": "Thank you. Your counterfeit report was submitted."
-          }
         }
       },
       "block_order": [
@@ -86,8 +74,7 @@
         "richtext_fAiqLr",
         "richtext_i3yxJP",
         "richtext_8AG6AY",
-        "richtext_QQefAA",
-        "counterfeit_form_GCk6YB"
+        "richtext_QQefAA"
       ],
       "settings": {
         "heading": "Customer Care",

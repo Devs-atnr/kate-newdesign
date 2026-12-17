@@ -19,6 +19,17 @@
       }
     ]
   },
+  {
+    "name": "Maps",
+    "settings": [
+      {
+        "type": "text",
+        "id": "google_maps_api_key",
+        "label": "Google Maps API key",
+        "info": "Used by Store Locator when the section key is empty. Enable Maps JavaScript API, Places API, and Maps Embed API."
+      }
+    ]
+  },
    {
         "name":"Wishlist",
         "settings":[

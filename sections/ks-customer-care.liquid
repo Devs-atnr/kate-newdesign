@@ -358,6 +358,18 @@
     text-align: left;
   }
 
+  #shopify-section-{{ section.id }} .ks-cc__heading-block {
+    margin: 0 0 var(--ks-hd-margin, 20px);
+    color: var(--ks-hd-color, #101820);
+    font-family: var(--ks-hd-font, var(--ks-cc-serif));
+    font-size: var(--ks-hd-size, 24px);
+    font-weight: var(--ks-hd-weight, 400);
+    line-height: var(--ks-hd-lh, 1);
+    letter-spacing: var(--ks-hd-tracking, 0);
+    text-align: var(--ks-hd-align, left);
+    text-transform: var(--ks-hd-transform, none);
+  }
+
   #shopify-section-{{ section.id }} .ks-cc__status {
     display: none;
     margin: 0 0 16px;
@@ -679,23 +691,55 @@
   <div class="ks-cc__main">
     {%- if section.blocks.size == 0 -%}
       <div class="ks-cc__block">
-        <p class="ks-cc__empty">Add an Email preferences or Accordion block.</p>
+        <p class="ks-cc__empty">Add a Heading, Accordion, or Email preferences block.</p>
       </div>
     {%- endif -%}
 
     {%- liquid
       assign has_accordion = false
+      assign has_heading_block = false
       for block in section.blocks
         if block.type == 'accordion'
           assign has_accordion = true
-          break
+        endif
+        if block.type == 'heading'
+          assign has_heading_block = true
         endif
       endfor
     -%}
 
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'heading' and block.settings.text != blank -%}
+        {%- liquid
+          if block.settings.font_family == 'sans'
+            assign hd_font = 'var(--ks-cc-sans)'
+          else
+            assign hd_font = 'var(--ks-cc-serif)'
+          endif
+          assign hd_tag = block.settings.html_tag | default: 'h1'
+        -%}
+        <div class="ks-cc__block ks-cc__block--wide" {{ block.shopify_attributes }}>
+          <{{ hd_tag }}
+            class="ks-cc__heading-block"
+            style="
+              --ks-hd-font: {{ hd_font }};
+              --ks-hd-size: {{ block.settings.font_size | default: 24 }}px;
+              --ks-hd-weight: {{ block.settings.font_weight | default: 400 }};
+              --ks-hd-color: {{ block.settings.color | default: '#101820' }};
+              --ks-hd-align: {{ block.settings.text_align | default: 'left' }};
+              --ks-hd-transform: {{ block.settings.text_transform | default: 'none' }};
+              --ks-hd-margin: {{ block.settings.margin_bottom | default: 20 }}px;
+              --ks-hd-lh: {{ block.settings.line_height | default: '1' }};
+              --ks-hd-tracking: {{ block.settings.letter_spacing | default: 0 }}px;
+            "
+          >{{ block.settings.text | escape }}</{{ hd_tag }}>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+
     {%- if has_accordion -%}
       <div class="ks-cc__block ks-cc__block--wide">
-        {%- if section.settings.content_title != blank -%}
+        {%- if section.settings.content_title != blank and has_heading_block == false -%}
           <h1 class="ks-cc__block-title">{{ section.settings.content_title | escape }}</h1>
         {%- endif -%}
         <div class="ks-cc__accordion">
@@ -757,8 +801,8 @@
 
     {%- for block in section.blocks -%}
       {%- case block.type -%}
-        {%- when 'accordion' -%}
-          {%- comment -%} Rendered above in accordion group {%- endcomment -%}
+        {%- when 'heading', 'accordion' -%}
+          {%- comment -%} Heading rendered above; accordion in group above {%- endcomment -%}
         {%- when 'email_preferences' -%}
           <div class="ks-cc__block" {{ block.shopify_attributes }} data-ks-cc-email>
             {%- if block.settings.title != blank -%}
@@ -1381,6 +1425,125 @@
           "id": "note",
           "label": "Footer note",
           "default": "<p>To unsubscribe from Kate Spade New York SMS marketing messages, reply STOP at any time to cancel. You can also manage your communication preferences <a href=\"/account\">in your account</a>.</p>"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "name": "Heading",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Heading text",
+          "default": "Shipping Information"
+        },
+        {
+          "type": "select",
+          "id": "html_tag",
+          "label": "HTML tag",
+          "options": [
+            { "value": "h1", "label": "H1" },
+            { "value": "h2", "label": "H2" },
+            { "value": "h3", "label": "H3" },
+            { "value": "p", "label": "Paragraph" }
+          ],
+          "default": "h1"
+        },
+        {
+          "type": "select",
+          "id": "font_family",
+          "label": "Font family",
+          "options": [
+            { "value": "serif", "label": "Kate Serif" },
+            { "value": "sans", "label": "Maison Neue" }
+          ],
+          "default": "serif"
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "min": 14,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 24
+        },
+        {
+          "type": "select",
+          "id": "font_weight",
+          "label": "Font weight",
+          "options": [
+            { "value": "300", "label": "Light (300)" },
+            { "value": "400", "label": "Regular (400)" },
+            { "value": "500", "label": "Medium (500)" },
+            { "value": "600", "label": "Semibold (600)" },
+            { "value": "700", "label": "Bold (700)" }
+          ],
+          "default": "400"
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Color",
+          "default": "#101820"
+        },
+        {
+          "type": "select",
+          "id": "text_align",
+          "label": "Alignment",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "select",
+          "id": "text_transform",
+          "label": "Text transform",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "uppercase", "label": "Uppercase" },
+            { "value": "capitalize", "label": "Capitalize" },
+            { "value": "lowercase", "label": "Lowercase" }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "select",
+          "id": "line_height",
+          "label": "Line height",
+          "options": [
+            { "value": "1", "label": "1" },
+            { "value": "1.15", "label": "1.15" },
+            { "value": "1.25", "label": "1.25" },
+            { "value": "1.4", "label": "1.4" },
+            { "value": "1.5", "label": "1.5" }
+          ],
+          "default": "1"
+        },
+        {
+          "type": "range",
+          "id": "letter_spacing",
+          "min": 0,
+          "max": 4,
+          "step": 1,
+          "unit": "px",
+          "label": "Letter spacing",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "min": 0,
+          "max": 48,
+          "step": 2,
+          "unit": "px",
+          "label": "Bottom spacing",
+          "default": 20
         }
       ]
     },

@@ -120,12 +120,43 @@
     min-width: 0;
   }
 
+  #shopify-section-{{ section.id }} .ks-cu__split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+    gap: 40px 48px;
+    align-items: start;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__left,
+  #shopify-section-{{ section.id }} .ks-cu__form-col {
+    min-width: 0;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__form-col {
+    max-width: 420px;
+  }
+
+  /* Contact Us + Email Us share the same top edge / guideline */
+  #shopify-section-{{ section.id }} .ks-cu__title,
+  #shopify-section-{{ section.id }} .ks-cu__email-title {
+    margin: 0;
+    padding: 0;
+  }
+
   #shopify-section-{{ section.id }} .ks-cu__title {
-    margin: 0 0 12px;
+    margin-bottom: 12px;
     font-family: var(--ks-cu-serif);
     font-size: 36px;
     font-weight: 400;
     line-height: 36px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__email-title {
+    margin-bottom: 10px;
+    font-family: var(--ks-cu-serif);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 36px; /* same line-box height as Contact Us so tops align */
   }
 
   #shopify-section-{{ section.id }} .ks-cu__intro {
@@ -143,20 +174,8 @@
     text-underline-offset: 2px;
   }
 
-  #shopify-section-{{ section.id }} .ks-cu__split {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
-    gap: 40px 48px;
-    align-items: start;
-  }
-
   #shopify-section-{{ section.id }} .ks-cu__methods {
     min-width: 0;
-  }
-
-  #shopify-section-{{ section.id }} .ks-cu__form-col {
-    min-width: 0;
-    max-width: 420px;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__method {
@@ -209,14 +228,6 @@
     color: inherit;
     text-decoration: underline;
     text-underline-offset: 2px;
-  }
-
-  #shopify-section-{{ section.id }} .ks-cu__email-title {
-    margin: 0 0 10px;
-    font-family: var(--ks-cu-serif);
-    font-size: 24px;
-    font-weight: 400;
-    line-height: 24px;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__email-sub {
@@ -519,73 +530,75 @@
   </aside>
 
   <div class="ks-cu__main">
-    <h1 class="ks-cu__title">{{ section.settings.title | default: 'Contact Us' | escape }}</h1>
-    {%- if section.settings.intro != blank -%}
-      <div class="ks-cu__intro">{{ section.settings.intro }}</div>
-    {%- endif -%}
-
     <div class="ks-cu__split">
-      <div class="ks-cu__methods">
-        {%- if section.settings.show_chat -%}
-          <div class="ks-cu__method">
-            <h2 class="ks-cu__method-title">
-              <img
-                class="ks-cu__icon"
-                src="https://cms.katespade.com/i/katespade/chat-black-icon"
-                alt=""
-                width="22"
-                height="22"
-                loading="lazy"
-              >
-              {{ section.settings.chat_title | default: 'Chat' | escape }}
-            </h2>
-            <div class="ks-cu__method-body">{{ section.settings.chat_body }}</div>
-          </div>
+      <div class="ks-cu__left">
+        <h1 class="ks-cu__title">{{ section.settings.title | default: 'Contact Us' | escape }}</h1>
+        {%- if section.settings.intro != blank -%}
+          <div class="ks-cu__intro">{{ section.settings.intro }}</div>
         {%- endif -%}
 
-        {%- if section.settings.show_call -%}
-          <div class="ks-cu__method">
-            <h2 class="ks-cu__method-title">
-              <img
-                class="ks-cu__icon"
-                src="https://cms.katespade.com/i/katespade/call-black-icon"
-                alt=""
-                width="22"
-                height="22"
-                loading="lazy"
-              >
-              {{ section.settings.call_title | default: 'Call Us' | escape }}
-            </h2>
-            {%- if section.settings.call_hours != blank -%}
-              <p class="ks-cu__method-body">{{ section.settings.call_hours | escape }}</p>
-            {%- endif -%}
-            {%- if section.settings.call_body != blank -%}
-              <div class="ks-cu__method-body">{{ section.settings.call_body }}</div>
-            {%- endif -%}
-            {%- if section.settings.phone != blank -%}
-              <p class="ks-cu__method-body">
-                <a href="tel:{{ section.settings.phone | replace: ' ', '' | replace: '-', '' }}">{{ section.settings.phone | escape }}</a>
-              </p>
-            {%- endif -%}
-          </div>
-        {%- endif -%}
+        <div class="ks-cu__methods">
+          {%- if section.settings.show_chat -%}
+            <div class="ks-cu__method">
+              <h2 class="ks-cu__method-title">
+                <img
+                  class="ks-cu__icon"
+                  src="https://cms.katespade.com/i/katespade/chat-black-icon"
+                  alt=""
+                  width="22"
+                  height="22"
+                  loading="lazy"
+                >
+                {{ section.settings.chat_title | default: 'Chat' | escape }}
+              </h2>
+              <div class="ks-cu__method-body">{{ section.settings.chat_body }}</div>
+            </div>
+          {%- endif -%}
 
-        {%- if section.settings.show_feedback -%}
-          <div class="ks-cu__method">
-            <h2 class="ks-cu__method-title">
-              <img
-                class="ks-cu__icon"
-                src="https://cms.katespade.com/i/katespade/feedback-black-icon"
-                alt=""
-                width="22"
-                height="22"
-                loading="lazy"
-              >
-              {{ section.settings.feedback_title | default: 'Share Your Feedback' | escape }}
-            </h2>
-            <div class="ks-cu__method-body">{{ section.settings.feedback_body }}</div>
-          </div>
-        {%- endif -%}
+          {%- if section.settings.show_call -%}
+            <div class="ks-cu__method">
+              <h2 class="ks-cu__method-title">
+                <img
+                  class="ks-cu__icon"
+                  src="https://cms.katespade.com/i/katespade/call-black-icon"
+                  alt=""
+                  width="22"
+                  height="22"
+                  loading="lazy"
+                >
+                {{ section.settings.call_title | default: 'Call Us' | escape }}
+              </h2>
+              {%- if section.settings.call_hours != blank -%}
+                <p class="ks-cu__method-body">{{ section.settings.call_hours | escape }}</p>
+              {%- endif -%}
+              {%- if section.settings.call_body != blank -%}
+                <div class="ks-cu__method-body">{{ section.settings.call_body }}</div>
+              {%- endif -%}
+              {%- if section.settings.phone != blank -%}
+                <p class="ks-cu__method-body">
+                  <a href="tel:{{ section.settings.phone | replace: ' ', '' | replace: '-', '' }}">{{ section.settings.phone | escape }}</a>
+                </p>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.show_feedback -%}
+            <div class="ks-cu__method">
+              <h2 class="ks-cu__method-title">
+                <img
+                  class="ks-cu__icon"
+                  src="https://cms.katespade.com/i/katespade/feedback-black-icon"
+                  alt=""
+                  width="22"
+                  height="22"
+                  loading="lazy"
+                >
+                {{ section.settings.feedback_title | default: 'Share Your Feedback' | escape }}
+              </h2>
+              <div class="ks-cu__method-body">{{ section.settings.feedback_body }}</div>
+            </div>
+          {%- endif -%}
+        </div>
       </div>
 
       {%- if section.settings.show_email_form -%}

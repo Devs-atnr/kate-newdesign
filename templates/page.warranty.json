@@ -1,25 +1,34 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "customer_care": {
       "type": "ks-customer-care",
       "blocks": {
-        "heading_main": {
+        "heading_qHHgWe": {
           "type": "heading",
           "settings": {
-            "text": "Warranty",
+            "text": "item care & warranty",
             "html_tag": "h1",
-            "font_family": "serif",
-            "font_size": 24,
-            "font_weight": "400",
+            "font_family": "sans",
+            "font_size": 36,
+            "font_weight": "500",
             "color": "#101820",
             "text_align": "left",
-            "text_transform": "none",
+            "text_transform": "capitalize",
             "line_height": "1",
             "letter_spacing": 0,
             "margin_bottom": 20
           }
         },
-        "acc_handbags_care": {
+        "accordion_kK3Qj4": {
           "type": "accordion",
           "settings": {
             "title": "caring for handbags & small goods",
@@ -28,17 +37,17 @@
             "table_caption": "",
             "caption_size": 18,
             "caption_weight": "400",
-            "table_html": "",
+            "table_html": "<div style=\"font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; color: #293b32; padding: 15px 30px;\">\n\n    <p style=\"margin: 0 0 20px;\">\n        keep your favorite kate spade saudi arabia handbag in tip-top condition with the right care.\n    </p>\n\n    <!-- Classic Nylon -->\n    <details open=\"\" style=\"margin-bottom: 30px;\">\n        <summary style=\"display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-size: 16px; font-weight: 500; list-style: none;\">\n            <span>\n                <span style=\"font-size: 10px; margin-right: 10px;\">▪</span>\n                classic nylon\n            </span>\n            <span style=\"display: inline-block; width: 8px; height: 8px; border-right: 1px solid #293b32; border-bottom: 1px solid #293b32; transform: rotate(45deg); margin-right: 3px;\"></span>\n        </summary>\n\n        <ul style=\"list-style-type: square; padding-left: 50px; margin: 14px 0 0;\">\n            <li>\n                a damp cloth and mild soap such as ivory soap or woolite should work to remove most dirt and stains simply by wiping. once the dirt has been lifted, be sure to wipe down the entire bag quickly in order to avoid getting water spots on the fabric. never immerse your fabric handbag in water since it will delaminate the inner lining, causing it to pucker. leather trim can also erode when immersed in water.\n            </li>\n        </ul>\n    </details>\n\n    <!-- Fabric -->\n    <details open=\"\" style=\"margin-bottom: 30px;\">\n        <summary style=\"display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-size: 16px; font-weight: 500; list-style: none;\">\n            <span>\n                <span style=\"font-size: 10px; margin-right: 10px;\">▪</span>\n                fabric\n            </span>\n            <span style=\"display: inline-block; width: 8px; height: 8px; border-right: 1px solid #293b32; border-bottom: 1px solid #293b32; transform: rotate(45deg); margin-right: 3px;\"></span>\n        </summary>\n\n        <ul style=\"list-style-type: square; padding-left: 50px; margin: 14px 0 0;\">\n            <li>\n                each fabric used in the design of kate spade new york handbags is carefully selected for its color, texture, durability, and beauty. please treat these fabrics with care to extend the life of your bag. we recommend warm water and mild soap on a clean cloth for removing most common stains. please be certain to thoroughly test an inconspicuous area prior to actual stain removal to avoid uncontrollable variations in material reaction. evening bags should be treated with extra special care as delicate fabrics should only be cleaned by dry cleaning specialists. never immerse your fabric handbag in water since it will delaminate the inner lining causing it to pucker. leather trim can also erode when immersed in water.\n            </li>\n        </ul>\n    </details>\n\n    <!-- Straw -->\n    <details open=\"\" style=\"margin-bottom: 30px;\">\n        <summary style=\"display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-size: 16px; font-weight: 500; list-style: none;\">\n            <span>\n                <span style=\"font-size: 10px; margin-right: 10px;\">▪</span>\n                straw\n            </span>\n            <span style=\"display: inline-block; width: 8px; height: 8px; border-right: 1px solid #293b32; border-bottom: 1px solid #293b32; transform: rotate(45deg); margin-right: 3px;\"></span>\n        </summary>\n\n        <ul style=\"list-style-type: square; padding-left: 50px; margin: 14px 0 0;\">\n            <li>\n                our fabric and straw handbags are considered seasonal and do tend to wear more quickly. please refer to the care tag enclosed to help you keep it in tip-top condition. we suggest stowing your handbag away from direct sunlight and heat, stuffed with tissue and stored in its dust bag when not in use. try to avoid crowding your handbag when it is in storage to help maintain its shape, and to prevent delicate straws from breaking.\n            </li>\n        </ul>\n    </details>\n\n    <!-- Leather Care -->\n    <details open=\"\" style=\"margin-bottom: 15px;\">\n        <summary style=\"display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-size: 16px; font-weight: 500; list-style: none;\">\n            <span>\n                <span style=\"font-size: 10px; margin-right: 10px;\">▪</span>\n                leather care\n            </span>\n            <span style=\"display: inline-block; width: 8px; height: 8px; border-right: 1px solid #293b32; border-bottom: 1px solid #293b32; transform: rotate(45deg); margin-right: 3px;\"></span>\n        </summary>\n\n        <ul style=\"list-style-type: square; padding-left: 50px; margin: 14px 0 0;\">\n            <li>\n                the leather used in the design of kate spade new york handbags is specially chosen from the finest tanneries in italy and asia. most of our leathers have been treated and are water and scratch resistant. should your handbag become wet, wipe gently dry with a soft cloth. for regular cleaning, a damp cloth and mild leather cream may be applied.\n            </li>\n        </ul>\n    </details>\n\n</div>",
             "table_head_size": 20,
             "table_head_weight": "400",
             "table_cell_size": 12,
             "table_cell_weight": "400",
-            "body": "<p>Keep your favorite kate spade Saudi Arabia handbag in tip-top condition with the right care.</p><p><strong>Classic nylon</strong></p><p>A damp cloth and mild soap such as Ivory soap or Woolite should work to remove most dirt and stains simply by wiping. Once the dirt has been lifted, be sure to wipe down the entire bag quickly in order to avoid getting water spots on the fabric. Never immerse your fabric handbag in water since it will delaminate the inner lining, causing it to pucker. Leather trim can also erode when immersed in water.</p><p><strong>Fabric</strong></p><p>Each fabric used in the design of kate spade new york handbags is carefully selected for its color, texture, durability, and beauty. Please treat these fabrics with care to extend the life of your bag. We recommend warm water and mild soap on a clean cloth for removing most common stains. Please be certain to thoroughly test an inconspicuous area prior to actual stain removal to avoid uncontrollable variations in material reaction. Evening bags should be treated with extra special care as delicate fabrics should only be cleaned by dry cleaning specialists. Never immerse your fabric handbag in water since it will delaminate the inner lining causing it to pucker. Leather trim can also erode when immersed in water.</p><p><strong>Straw</strong></p><p>Our fabric and straw handbags are considered seasonal and do tend to wear more quickly. Please refer to the care tag enclosed to help you keep it in tip-top condition. We suggest stowing your handbag away from direct sunlight and heat, stuffed with tissue and stored in its dust bag when not in use. Try to avoid crowding your handbag when it is in storage to help maintain its shape, and to prevent delicate straws from breaking.</p><p><strong>Leather care</strong></p><p>The leather used in the design of kate spade new york handbags is specially chosen from the finest tanneries in Italy and Asia. Most of our leathers have been treated and are water and scratch resistant. Should your handbag become wet, wipe gently dry with a soft cloth. For regular cleaning, a damp cloth and mild leather cream may be applied.</p>",
+            "body": "",
             "body_size": 14,
             "body_weight": "400"
           }
         },
-        "acc_shoes_care": {
+        "accordion_GMccxU": {
           "type": "accordion",
           "settings": {
             "title": "caring for shoes",
@@ -47,17 +56,17 @@
             "table_caption": "",
             "caption_size": 18,
             "caption_weight": "400",
-            "table_html": "",
+            "table_html": "<div style=\"font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; color: #293b32; padding: 15px 30px;\">\n\n    <p style=\"margin: 0 0 18px;\">\n        keep your kate spade new york shoes looking new with these care instructions.\n    </p>\n\n    <p style=\"margin: 0 0 18px;\">\n        always store your footwear away from light and heat and protect them from rain and humidity.\n    </p>\n\n    <!-- Leather -->\n    <details open=\"\" style=\"margin-bottom: 30px;\">\n        <summary style=\"display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-size: 16px; font-weight: 500; list-style: none;\">\n            <span>\n                <span style=\"font-size: 10px; margin-right: 10px;\">▪</span>\n                leather\n            </span>\n            <span style=\"display: inline-block; width: 8px; height: 8px; border-right: 1px solid #293b32; border-bottom: 1px solid #293b32; transform: rotate(45deg); margin-right: 3px;\"></span>\n        </summary>\n\n        <ul style=\"list-style-type: square; padding-left: 50px; margin: 14px 0 0;\">\n            <li>\n                depending on the type of leather, specific sprays or creams can be used but we do not recommend any particular brands. customers should consult a local shoe repair shop or technician. however, for most leathers wiping (without undue pressure) with a dry cloth is sufficient\n            </li>\n        </ul>\n    </details>\n\n    <!-- Suede -->\n    <details open=\"\" style=\"margin-bottom: 15px;\">\n        <summary style=\"display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-size: 16px; font-weight: 500; list-style: none;\">\n            <span>\n                <span style=\"font-size: 10px; margin-right: 10px;\">▪</span>\n                suede\n            </span>\n            <span style=\"display: inline-block; width: 8px; height: 8px; border-right: 1px solid #293b32; border-bottom: 1px solid #293b32; transform: rotate(45deg); margin-right: 3px;\"></span>\n        </summary>\n\n        <ul style=\"list-style-type: square; padding-left: 50px; margin: 14px 0 0;\">\n            <li>\n                suede requires specific sprays to clean and project a soft (suede) brush is enough to eliminate dust or dirt.\n            </li>\n        </ul>\n    </details>\n\n</div>",
             "table_head_size": 20,
             "table_head_weight": "400",
             "table_cell_size": 12,
             "table_cell_weight": "400",
-            "body": "<p>Keep your kate spade new york shoes looking new with these care instructions.</p><p>Always store your footwear away from light and heat and protect them from rain and humidity.</p><p><strong>Leather</strong></p><p>Depending on the type of leather, specific sprays or creams can be used but we do not recommend any particular brands. Customers should consult a local shoe repair shop or technician. However, for most leathers wiping (without undue pressure) with a dry cloth is sufficient.</p><p><strong>Suede</strong></p><p>Suede requires specific sprays to clean and protect; a soft (suede) brush is enough to eliminate dust or dirt.</p>",
+            "body": "",
             "body_size": 14,
             "body_weight": "400"
           }
         },
-        "acc_watches_care": {
+        "accordion_AMGECQ": {
           "type": "accordion",
           "settings": {
             "title": "caring for watches",
@@ -66,235 +75,75 @@
             "table_caption": "",
             "caption_size": 18,
             "caption_weight": "400",
-            "table_html": "",
+            "table_html": "<div style=\"font-family: Arial, sans-serif; font-size: 14px; line-height: 1.8; color: #293b32; padding: 15px 25px;\">\n\n    <!-- Caring for Watches -->\n    <details open=\"\" style=\"margin-bottom: 30px;\">\n        <summary style=\"display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-size: 16px; font-weight: 500; list-style: none;\">\n            <span>caring for watches</span>\n            <span style=\"display: inline-block; width: 8px; height: 8px; border-right: 1px solid #293b32; border-bottom: 1px solid #293b32; transform: rotate(45deg); margin-right: 3px;\"></span>\n        </summary>\n\n        <ul style=\"list-style-type: square; padding-left: 25px; margin: 14px 0 0;\">\n            <li>\n                kate spade new york watches are made of 100% solid stainless steel. stainless steel is hypoallergenic and a most durable material. the battery in your kate spade new york watch should last approximately 2 years.\n            </li>\n        </ul>\n    </details>\n\n    <!-- Battery Replacement -->\n    <details open=\"\" style=\"margin-bottom: 30px;\">\n        <summary style=\"display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-size: 16px; font-weight: 500; list-style: none;\">\n            <span>battery replacement</span>\n            <span style=\"display: inline-block; width: 8px; height: 8px; border-right: 1px solid #293b32; border-bottom: 1px solid #293b32; transform: rotate(45deg); margin-right: 3px;\"></span>\n        </summary>\n\n        <ul style=\"list-style-type: square; padding-left: 25px; margin: 14px 0 0;\">\n            <li>\n                when the battery expires, replace it as soon as possible to prevent any malfunction. in order to maintain the original pressure for water resistance, it is recommended that you do not attempt to change the watch battery yourself. doing so may reduce your water resistance and void your warranty. going to an unauthorized watch dealer may also void your warranty if changes are made. it is recommended to have your battery changed by metro service center.\n            </li>\n        </ul>\n    </details>\n\n    <!-- Metal Watchband -->\n    <details open=\"\" style=\"margin-bottom: 15px;\">\n        <summary style=\"display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-size: 16px; font-weight: 500; list-style: none;\">\n            <span>can i adjust my metal watchband?</span>\n            <span style=\"display: inline-block; width: 8px; height: 8px; border-right: 1px solid #293b32; border-bottom: 1px solid #293b32; transform: rotate(45deg); margin-right: 3px;\"></span>\n        </summary>\n\n        <ul style=\"list-style-type: square; padding-left: 25px; margin: 14px 0 0;\">\n            <li>\n                for all metal bracelets, special tools are required for proper removal of links to avoid damage to the pins that hold the links together. it is recommended that you visit your local jewelry and/or watch store to adjust your bracelet.\n            </li>\n        </ul>\n    </details>\n\n</div>",
             "table_head_size": 20,
             "table_head_weight": "400",
             "table_cell_size": 12,
             "table_cell_weight": "400",
-            "body": "<p>Kate spade new york watches are made of 100% solid stainless steel. Stainless steel is hypoallergenic and a most durable material. The battery in your kate spade new york watch should last approximately 2 years.</p><p><strong>Battery replacement</strong></p><p>When the battery expires, replace it as soon as possible to prevent any malfunction. In order to maintain the original pressure for water resistance, it is recommended that you do not attempt to change the watch battery yourself. Doing so may reduce your water resistance and void your warranty. Going to an unauthorized watch dealer may also void your warranty if changes are made. It is recommended to have your battery changed by Metro Service Center.</p><p><strong>Can I adjust my metal watchband?</strong></p><p>For all metal bracelets, special tools are required for proper removal of links to avoid damage to the pins that hold the links together. It is recommended that you visit your local jewelry and/or watch store to adjust your bracelet.</p>",
+            "body": "",
             "body_size": 14,
             "body_weight": "400"
           }
         },
-        "acc_smartwatch": {
+        "accordion_NKwGna": {
           "type": "accordion",
           "settings": {
-            "title": "smartwatch set-up",
+            "title": "caring for watches",
             "title_size": 14,
             "title_weight": "400",
             "table_caption": "",
             "caption_size": 18,
             "caption_weight": "400",
-            "table_html": "",
+            "table_html": "<style>\n    .smartwatch-setup img {\n        display: block;\n        max-width: 100%;\n        height: auto;\n        margin: 0 auto;\n    }\n</style>\n\n<div class=\"smartwatch-setup\">\n    <img src=\"https://assets.katespade.com/na/images/main/landing-pages/customer-care/smartwatch-set-up-app_01.jpeg\" alt=\"Smartwatch setup step 1\">\n\n    <img src=\"https://assets.katespade.com/na/images/main/landing-pages/customer-care/smartwatch-set-up-app_02.jpeg\" alt=\"Smartwatch setup step 2\">\n</div>",
             "table_head_size": 20,
             "table_head_weight": "400",
             "table_cell_size": 12,
             "table_cell_weight": "400",
-            "body": "<p><a href=\"https://assets.katespade.com/na/images/main/landing-pages/customer-care/smartwatch-set-up-app.pdf\" target=\"_blank\" rel=\"noopener\">Download PDF</a></p>",
-            "body_size": 14,
-            "body_weight": "400"
-          }
-        },
-        "acc_clothing": {
-          "type": "accordion",
-          "settings": {
-            "title": "clothing warranty",
-            "title_size": 14,
-            "title_weight": "400",
-            "table_caption": "",
-            "caption_size": 18,
-            "caption_weight": "400",
-            "table_html": "",
-            "table_head_size": 20,
-            "table_head_weight": "400",
-            "table_cell_size": 12,
-            "table_cell_weight": "400",
-            "body": "<p>All of our apparel is seasonal, and we provide you with extra buttons or beads in case any go missing (be sure to keep them safely stored!). Due to the delicate nature of our designs, we are unable to repair damage caused by regular wear and tear. However, for any manufacturing defects within one year of purchase, please contact the shop where you purchased the item and we will be happy to assist you. Please have your original proof of purchase when you call, email or stop by.</p>",
-            "body_size": 14,
-            "body_weight": "400"
-          }
-        },
-        "acc_handbags_warranty": {
-          "type": "accordion",
-          "settings": {
-            "title": "handbags, baby bags, and wallet warranty",
-            "title_size": 14,
-            "title_weight": "400",
-            "table_caption": "",
-            "caption_size": 18,
-            "caption_weight": "400",
-            "table_html": "",
-            "table_head_size": 20,
-            "table_head_weight": "400",
-            "table_cell_size": 12,
-            "table_cell_weight": "400",
-            "body": "<p>Enjoy a one year warranty on our handbags, baby bags, and small goods. For any manufacturing defects within this timeframe, we are happy to assist! We invite you to bring your item back to one of our shops. If you do not have a shop near you, please contact our customer service team in your region. If you choose to contact customer service via e-mail, please include:</p><ul><li>Style number (can be found on the white tag inside the product)</li><li>Photos of the item clearly showing the problem</li><li>A copy of the proof of purchase (original receipt, pack slip, or credit card statement)</li></ul>",
-            "body_size": 14,
-            "body_weight": "400"
-          }
-        },
-        "acc_shoe_warranty": {
-          "type": "accordion",
-          "settings": {
-            "title": "shoe warranty",
-            "title_size": 14,
-            "title_weight": "400",
-            "table_caption": "",
-            "caption_size": 18,
-            "caption_weight": "400",
-            "table_html": "",
-            "table_head_size": 20,
-            "table_head_weight": "400",
-            "table_cell_size": 12,
-            "table_cell_weight": "400",
-            "body": "<p>Enjoy a one year warranty on our footwear. For any manufacturing defects within this timeframe, we are happy to assist! Please contact the shop where you purchased the item. Please have your original proof of purchase when you call, email or stop by. Please note we are unable to repair damage caused by regular wear and tear.</p>",
-            "body_size": 14,
-            "body_weight": "400"
-          }
-        },
-        "acc_jewelry": {
-          "type": "accordion",
-          "settings": {
-            "title": "jewelry warranty",
-            "title_size": 14,
-            "title_weight": "400",
-            "table_caption": "",
-            "caption_size": 18,
-            "caption_weight": "400",
-            "table_html": "",
-            "table_head_size": 20,
-            "table_head_weight": "400",
-            "table_cell_size": 12,
-            "table_cell_weight": "400",
-            "body": "<p>We offer a one year warranty on all of our jewelry for damage caused by manufacturing defects. Please contact the shop where you purchased the item and we will be happy to assist you. Due to the delicate nature of our pieces, it's best to store jewelry in their dust bags. Please have your original proof of purchase when you call, email, or stop by.</p>",
-            "body_size": 14,
-            "body_weight": "400"
-          }
-        },
-        "acc_watch_warranty": {
-          "type": "accordion",
-          "settings": {
-            "title": "watch warranty",
-            "title_size": 14,
-            "title_weight": "400",
-            "table_caption": "",
-            "caption_size": 18,
-            "caption_weight": "400",
-            "table_html": "",
-            "table_head_size": 20,
-            "table_head_weight": "400",
-            "table_cell_size": 12,
-            "table_cell_weight": "400",
-            "body": "<p>Kate spade new york timepiece is warranted to you, the original consumer, by kate spade new york to be free of defects in materials and workmanship under normal use for a period of two (2) years from the date of purchase.</p><p><strong>In Saudi Arabia:</strong></p><p>Our warranty covers only material and manufacturing defects including the hands, dial, and watch movement. If the watch proves to be defective in material or workmanship under normal use, it will be repaired or replaced free of charge at the discretion of Fossil Group Services.</p><p>The limited warranty does not cover batteries, case, crystal, straps, gold-plating, scratches or any damages arising from normal wear, accidents, or water damage (unless marked water-resistant.) In addition, it does not cover issues from any alteration, service or repair performed by any party other than a kate spade new york authorized service center.</p><p>Include completed repair form (please include one form per timepiece and keep a copy for your records).</p><p>Include timepiece for repair.</p><p>Include copy of proof of purchase or the completed warranty card for all warranty repairs. Failure to include proof of purchase or warranty card will result in non-warranty repair costs.</p><p>We suggest you send your timepiece by insured, traceable means and properly packaged to protect against damage during transit. Please do not send the product in the original packaging as the packaging will not be returned with the item. Please be aware that kate spade is not responsible for any impact / shipping damage or lost items that may occur during transit. Please allow 2-4 weeks from the date your package is received.</p><p>For questions please contact our customer care representatives at <a href=\"mailto:customercare@katespade.sa\">customercare@katespade.sa</a></p>",
-            "body_size": 14,
-            "body_weight": "400"
-          }
-        },
-        "acc_eyewear": {
-          "type": "accordion",
-          "settings": {
-            "title": "eyewear warranty",
-            "title_size": 14,
-            "title_weight": "400",
-            "table_caption": "",
-            "caption_size": 18,
-            "caption_weight": "400",
-            "table_html": "",
-            "table_head_size": 20,
-            "table_head_weight": "400",
-            "table_cell_size": 12,
-            "table_cell_weight": "400",
-            "body": "<p>We are happy to assist with any manufacturing defects in materials or workmanship, as long as the frame is available. Please contact us for assistance at 0501995607</p>",
-            "body_size": 14,
-            "body_weight": "400"
-          }
-        },
-        "acc_lighting": {
-          "type": "accordion",
-          "settings": {
-            "title": "lighting warranty",
-            "title_size": 14,
-            "title_weight": "400",
-            "table_caption": "",
-            "caption_size": 18,
-            "caption_weight": "400",
-            "table_html": "",
-            "table_head_size": 20,
-            "table_head_weight": "400",
-            "table_cell_size": 12,
-            "table_cell_weight": "400",
-            "body": "<p>We offer a one year manufacture defect warranty with intended use and proper care. Please contact us for assistance at 0501995607</p>",
-            "body_size": 14,
-            "body_weight": "400"
-          }
-        },
-        "acc_regional": {
-          "type": "accordion",
-          "settings": {
-            "title": "regional customer service centers",
-            "title_size": 14,
-            "title_weight": "400",
-            "table_caption": "",
-            "caption_size": 18,
-            "caption_weight": "400",
-            "table_html": "",
-            "table_head_size": 20,
-            "table_head_weight": "400",
-            "table_cell_size": 12,
-            "table_cell_weight": "400",
-            "body": "<p>If you have any questions about our product warranties, please contact our regional centers below to answer any questions!</p><p>Saudi Arabia<br><a href=\"mailto:customercare@katespade.sa\">customercare@katespade.sa</a></p><p>United States &amp; Canada<br><a href=\"mailto:customer_care@katespade.com\">customer_care@katespade.com</a></p><p>China<br><a href=\"mailto:customerservicechina@katespade.com\">customerservicechina@katespade.com</a></p><p>Hong Kong<br><a href=\"mailto:customerservicehongkong@katespade.com\">customerservicehongkong@katespade.com</a></p><p>Indonesia<br><a href=\"mailto:customerserviceindonesia@katespade.com\">customerserviceindonesia@katespade.com</a></p><p>Japan<br><a href=\"mailto:customerservicejapan@katespade.jp\">customerservicejapan@katespade.jp</a></p><p>Malaysia<br><a href=\"mailto:customerservicemalaysia@katespade.com\">customerservicemalaysia@katespade.com</a></p><p>Singapore<br><a href=\"mailto:rchadwick@tapestry.com\">rchadwick@tapestry.com</a></p><p>The Middle East<br><a href=\"mailto:customerservicemiddleeast@katespade.com\">customerservicemiddleeast@katespade.com</a></p><p>UK &amp; Europe<br><a href=\"mailto:customer_care@katespade.co.uk\">customer_care@katespade.co.uk</a></p>",
+            "body": "<p><a href=\"https://assets.katespade.com/na/images/main/landing-pages/customer-care/smartwatch-set-up-app.pdf\" target=\"_blank\">Download PDF</a></p>",
             "body_size": 14,
             "body_weight": "400"
           }
         }
       },
       "block_order": [
-        "heading_main",
-        "acc_handbags_care",
-        "acc_shoes_care",
-        "acc_watches_care",
-        "acc_smartwatch",
-        "acc_clothing",
-        "acc_handbags_warranty",
-        "acc_shoe_warranty",
-        "acc_jewelry",
-        "acc_watch_warranty",
-        "acc_eyewear",
-        "acc_lighting",
-        "acc_regional"
+        "heading_qHHgWe",
+        "accordion_kK3Qj4",
+        "accordion_GMccxU",
+        "accordion_AMGECQ",
+        "accordion_NKwGna"
       ],
       "settings": {
         "heading": "Customer Care",
         "content_title": "",
         "menu": "customer-care-1",
-        "sidebar_bg": "#FCFAEA",
+        "sidebar_bg": "#fcfaea",
         "sidebar_width": 32,
         "sidebar_align": "right",
-        "sidebar_heading_size": 24,
-        "category_size": 20,
+        "sidebar_heading_size": 22,
+        "category_size": 18,
         "link_size": 14,
-        "link_gap": 4,
-        "category_gap": 22,
+        "link_gap": 8,
+        "category_gap": 24,
         "sidebar_pad_top": 48,
         "sidebar_pad_bottom": 48,
         "sidebar_pad_x": 36,
-        "content_bg": "#FFFFFF",
+        "content_bg": "#ffffff",
         "brand_name": "Kate Spade New York",
-        "form_width": 760,
-        "title_size": 24,
-        "title_size_mobile": 24,
-        "title_margin_bottom": 20,
+        "form_width": 420,
+        "title_size": 34,
+        "title_size_mobile": 28,
+        "title_margin_bottom": 24,
         "content_pad_top": 48,
-        "content_pad_left": 48,
+        "content_pad_left": 116,
         "content_pad_right": 48,
         "content_pad_bottom": 64,
-        "error_color": "#B50042",
-        "input_border": "#C8C8C8",
+        "error_color": "#b50042",
+        "input_border": "#c8c8c8",
         "placeholder_color": "#888888",
         "input_height": 44,
         "input_pad_x": 15,
         "input_font_size": 14,
-        "btn_border": "#BEBEBE",
+        "btn_border": "#bebebe",
         "btn_height": 50,
         "btn_font_size": 13,
         "btn_margin_top": 24,

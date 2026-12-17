@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /*
  * ------------------------------------------------------------
  * IMPORTANT: The contents of this file are auto-generated.
@@ -28,10 +29,50 @@
       "block_order": [
         "email"
       ],
+=======
+{
+  "sections": {
+    "support": {
+      "type": "ks-support-page",
+      "blocks": {
+        "shipping_info": {
+          "type": "accordion",
+          "settings": {
+            "title": "SHIPPING INFORMATION",
+            "table_caption": "Saudi Arabia",
+            "table_html": "<table class=\"ks-sp__table\"><thead><tr><th>Order Limit</th><th>Price</th><th>Delivery Time</th></tr></thead><tbody><tr><td>Orders more than 500 SR</td><td>Free</td><td>3-4 business days</td></tr><tr><td>Orders less than 500 SR</td><td>50 SAR</td><td>3-4 business days</td></tr></tbody></table>",
+            "body": ""
+          }
+        },
+        "rules": {
+          "type": "accordion",
+          "settings": {
+            "title": "SHIPPING RULES & RESTRICTIONS",
+            "body": "<p>When you complete your order, you will receive an email with all the information related to shipment against your order. Delivery for orders value above 800 SR are completely free, while for orders value below 800 SR are subject to a charge of 50 SR only.</p><p>All delivery times are expressed in days / weekdays. Orders will be sent upon receipt of payment, provided that the payment is confirmed and that we have stock on hand. Stock problems could cause delays in delivery time and cancellations. In case of any unavailability of the stock at the time of the request, we shall be delighted to entertain every inquiry of yours in no more than 48 hours’ time period. All deliveries in Saudi Arabia are to be completed within 3-4 business days.</p><p>Once we receive your order we make all attempts to deliver the item in the shortest possible time, however, it might take longer than expected in some far to reach areas, small towns or rural areas, due to weaker logistics connectivity that is beyond our control. We shall appreciate your kind patience under such circumstances and in the mean time we shall stay connected with you for all information regarding your order. These delivery times are approximated, and delays can occur due to problems with the parcel company.</p><p>During any special promotions or sale period, the delivery could suffer delays up to 10 working days. Product availability is not guaranteed until items are purchased.</p>"
+          }
+        },
+        "availability": {
+          "type": "accordion",
+          "settings": {
+            "title": "ITEM AVAILABILITY",
+            "body": "<p>Product availability is not guaranteed until items are purchased. Fulfillment for most orders begin as soon as your purchase is completed. Your items are shipped once payment is approved, your shipping address is verified, and the item is located.</p>"
+          }
+        },
+        "pickup": {
+          "type": "accordion",
+          "settings": {
+            "title": "IN-STORE PICKUP",
+            "body": "<p>Right when you need it. Buy it now, pick it up in store.</p><p>GET YOUR ORDER IN 3 HOURS WHEN YOU ORDER BEFORE 1 PM ON BUSINESS DAYS (Mon - Thursday). Here’s how it works:</p><p>Step 1: Select a store near you, then check out online.</p><p>Step 2: As soon as your order is ready our customer services will inform you by Email/SMS.</p><p>Step 3: Pick it up. Enjoy!</p><p><strong>When can I pick up my purchase?</strong></p><p>You will receive an email/sms when your order is ready for pickup, typically within 3 hours in business days (Mon - Thursday). If you ordered before 1 pm, your order will be ready for pick up the same day on business days (Mon - Thursday). If not, your order will be ready the next morning after store opening.</p><p><strong>What information do I need to pick up my order?</strong></p><p>A copy of your order confirmation (on your phone is fine) and one of the following: a valid ID.</p><p><strong>Where do I go when I arrive?</strong></p><p>Once you get into our store, let any available associate know you are picking up an online order. Your items will be brought to you.</p><p><strong>How long will the store hold my order for?</strong></p><p>You have up to 72 hours to pick up your order. You can reach out to the store directly if you need to request an extension.</p><p><strong>I can’t pickup my order right away. Can I request an extension?</strong></p><p>Yes, you can reach out to the customer services email to let them know what day and time is best for you to pick up your order. If you can’t make it at all, our team can offer you other delivery options.</p><p><strong>How can I cancel or return my order?</strong></p><p>If you would like to cancel or return your order, please refer to our return policy.</p><p><strong>Can my items be personalized or customized in store?</strong></p><p>Yes, if the service is offered at that store location.</p>"
+          }
+        }
+      },
+      "block_order": ["shipping_info", "rules", "availability", "pickup"],
+>>>>>>> 8647909 (Add Shipping & Delivery page with SA FAQ content and .com support layout.)
       "settings": {
         "heading": "Customer Care",
         "menu": "customer-care-1",
         "sidebar_bg": "#FCFAEA",
+<<<<<<< HEAD
         "sidebar_width": 32,
         "sidebar_heading_size": 22,
         "category_size": 18,
@@ -65,6 +106,20 @@
         "note_margin_top": 24,
         "mobile_pad_x": 24,
         "mobile_pad_top": 28
+=======
+        "sidebar_width": 28,
+        "sidebar_pad_top": 48,
+        "sidebar_pad_bottom": 48,
+        "sidebar_pad_x": 36,
+        "title": "Shipping & Delivery",
+        "title_size": 36,
+        "title_size_mobile": 28,
+        "footer_note": "",
+        "content_max": 760,
+        "content_pad_top": 48,
+        "content_pad_bottom": 64,
+        "content_pad_x": 48
+>>>>>>> 8647909 (Add Shipping & Delivery page with SA FAQ content and .com support layout.)
       }
     },
     "contact_strip": {
@@ -116,6 +171,7 @@
           }
         }
       },
+<<<<<<< HEAD
       "block_order": [
         "track",
         "call",
@@ -123,6 +179,9 @@
         "email",
         "feedback"
       ],
+=======
+      "block_order": ["track", "call", "chat", "email", "feedback"],
+>>>>>>> 8647909 (Add Shipping & Delivery page with SA FAQ content and .com support layout.)
       "settings": {
         "bg": "#FCF7E6",
         "pad_y": 48,
@@ -132,8 +191,12 @@
       }
     }
   },
+<<<<<<< HEAD
   "order": [
     "customer_care",
     "contact_strip"
   ]
+=======
+  "order": ["support", "contact_strip"]
+>>>>>>> 8647909 (Add Shipping & Delivery page with SA FAQ content and .com support layout.)
 }

@@ -697,6 +697,180 @@
     font-weight: 400;
   }
 
+  #shopify-section-{{ section.id }} .ks-cc__report {
+    max-width: {{ section.settings.form_width | default: 760 }}px;
+    margin: 8px 0 0;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__report-title {
+    margin: 0 0 20px;
+    font-family: var(--ks-cc-sans);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.3;
+    text-transform: lowercase;
+    color: #101820;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__report-section {
+    margin: 0 0 22px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__report-heading {
+    margin: 0 0 14px;
+    font-family: var(--ks-cc-sans);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.35;
+    text-transform: lowercase;
+    color: #101820;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__report-sub {
+    margin: -6px 0 12px;
+    font-family: var(--ks-cc-sans);
+    font-size: 13px;
+    line-height: 1.4;
+    color: #555;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__report-grid {
+    display: grid;
+    gap: 14px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__rf {
+    position: relative;
+    margin: 0;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__rf input,
+  #shopify-section-{{ section.id }} .ks-cc__rf textarea {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 18px 12px 10px;
+    border: 1px solid #111;
+    border-radius: 0;
+    background: #fff;
+    color: #111;
+    font-family: var(--ks-cc-sans);
+    font-size: 14px;
+    line-height: 1.35;
+    outline: none;
+    box-shadow: none;
+    appearance: none;
+    resize: vertical;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__rf textarea {
+    min-height: 140px;
+    padding-top: 22px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__rf label {
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    z-index: 1;
+    font-family: var(--ks-cc-med);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #111;
+    pointer-events: none;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__rf-hint {
+    margin: 4px 0 0 12px;
+    font-family: var(--ks-cc-sans);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #767676;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__rf-count {
+    margin: 6px 0 0;
+    font-family: var(--ks-cc-sans);
+    font-size: 12px;
+    color: #767676;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__rf-drop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 120px;
+    margin: 0 0 18px;
+    padding: 24px 16px;
+    border: 1.5px dashed #bdbdbd;
+    background: #f3f3f3;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__rf-drop svg {
+    width: 28px;
+    height: 28px;
+    color: #666;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__rf-drop span {
+    font-family: var(--ks-cc-sans);
+    font-size: 13px;
+    color: #444;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__rf-drop a {
+    color: #2b6cb0;
+    text-decoration: underline;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__rf-drop input[type="file"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__rf-files {
+    margin: 0 0 16px;
+    font-family: var(--ks-cc-sans);
+    font-size: 12px;
+    color: #555;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__rf-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    margin: 8px 0 0;
+    padding: 12px 20px;
+    border: 1px solid #111;
+    background: {{ section.settings.report_btn_bg | default: '#ff8da1' }};
+    color: {{ section.settings.report_btn_color | default: '#111111' }};
+    font-family: var(--ks-cc-med);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__rf-submit:hover {
+    filter: brightness(0.97);
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__rf-submit.is-busy {
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
   #shopify-section-{{ section.id }} .ks-cc__empty {
     margin: 0;
     color: #888888;
@@ -974,8 +1148,214 @@
               <h1 class="ks-cc__block-title">{{ block.settings.title | escape }}</h1>
             {%- endif -%}
             {%- if block.settings.body != blank -%}
-              <div class="ks-cc__rte">{{ block.settings.body }}</div>
+              <div
+                class="ks-cc__rte"
+                style="font-size: {{ block.settings.body_size | default: 14 }}px;"
+              >{{ block.settings.body }}</div>
             {%- endif -%}
+          </div>
+
+        {%- when 'counterfeit_form' -%}
+          {%- liquid
+            assign report_email = block.settings.send_to_email | strip
+            if report_email == blank
+              assign report_email = section.settings.report_email | strip
+            endif
+            assign report_ok = false
+            if canonical_url contains 'report=sent'
+              assign report_ok = true
+            endif
+          -%}
+          <div
+            class="ks-cc__block ks-cc__block--wide"
+            id="ks-cc-report-form"
+            {{ block.shopify_attributes }}
+            data-ks-cc-report
+          >
+            <div class="ks-cc__report">
+              <h2 class="ks-cc__report-title">{{ block.settings.heading | default: 'form to report counterfeits' | escape }}</h2>
+
+              {%- if report_ok -%}
+                <div class="ks-cc__status is-success" role="status" style="display:block">
+                  {{ block.settings.success_message | default: 'Thank you. Your counterfeit report was submitted.' | escape }}
+                </div>
+              {%- endif -%}
+
+              {%- if report_email == blank -%}
+                {%- capture ks_cc_report_form_id -%}ks-cc-report-{{ block.id }}{%- endcapture -%}
+                {%- form 'contact', id: ks_cc_report_form_id -%}
+                  <input type="hidden" name="contact[subject]" value="Counterfeit report — {{ shop.name | escape }}">
+                  {%- if form.posted_successfully? -%}
+                    <div class="ks-cc__status is-success" role="status" style="display:block">
+                      {{ block.settings.success_message | default: 'Thank you. Your counterfeit report was submitted.' | escape }}
+                    </div>
+                  {%- endif -%}
+                  {%- if form.errors -%}
+                    <div class="ks-cc__status is-error" role="alert" style="display:block">{{ form.errors | default_errors }}</div>
+                  {%- endif -%}
+
+                  <div class="ks-cc__report-section ks-cc__report-grid">
+                    <div class="ks-cc__rf">
+                      <label for="KsCcRepEmail-{{ block.id }}">Email *</label>
+                      <input id="KsCcRepEmail-{{ block.id }}" type="email" name="contact[email]" required autocomplete="email">
+                    </div>
+                    <div class="ks-cc__rf">
+                      <label for="KsCcRepFirst-{{ block.id }}">First name</label>
+                      <input id="KsCcRepFirst-{{ block.id }}" type="text" name="contact[first_name]" autocomplete="given-name">
+                    </div>
+                    <div class="ks-cc__rf">
+                      <label for="KsCcRepLast-{{ block.id }}">Last name</label>
+                      <input id="KsCcRepLast-{{ block.id }}" type="text" name="contact[last_name]" autocomplete="family-name">
+                    </div>
+                    <div class="ks-cc__rf">
+                      <label for="KsCcRepPhone-{{ block.id }}">Phone number</label>
+                      <input id="KsCcRepPhone-{{ block.id }}" type="tel" name="contact[phone]" autocomplete="tel">
+                    </div>
+                  </div>
+
+                  <div class="ks-cc__report-section">
+                    <h3 class="ks-cc__report-heading">{{ block.settings.location_heading | default: 'where did you see the suspected counterfeit good?' | escape }}</h3>
+                    <div class="ks-cc__report-grid">
+                      <div class="ks-cc__rf">
+                        <label for="KsCcRepOnline-{{ block.id }}">Online marketing listing (i.e. ebay, amazon, etc.)</label>
+                        <input id="KsCcRepOnline-{{ block.id }}" type="url" name="contact[online_listing]" placeholder=" ">
+                        <p class="ks-cc__rf-hint">Shopping site address</p>
+                      </div>
+                      <div class="ks-cc__rf">
+                        <label for="KsCcRepSocial-{{ block.id }}">Social media site</label>
+                        <input id="KsCcRepSocial-{{ block.id }}" type="url" name="contact[social_site]" placeholder=" ">
+                        <p class="ks-cc__rf-hint">Site address</p>
+                      </div>
+                      <div class="ks-cc__rf">
+                        <label for="KsCcRepWeb-{{ block.id }}">Website either pretending to be an official site or otherwise selling counterfeit product</label>
+                        <input id="KsCcRepWeb-{{ block.id }}" type="url" name="contact[fake_website]" placeholder=" ">
+                        <p class="ks-cc__rf-hint">Site address</p>
+                      </div>
+                      <div class="ks-cc__rf">
+                        <label for="KsCcRepStore-{{ block.id }}">Brick and mortar (a store, kiosk, or flea market offering product)</label>
+                        <input id="KsCcRepStore-{{ block.id }}" type="text" name="contact[brick_mortar]" placeholder=" ">
+                        <p class="ks-cc__rf-hint">Address</p>
+                      </div>
+                      <div class="ks-cc__rf">
+                        <label for="KsCcRepOther-{{ block.id }}">Other</label>
+                        <input id="KsCcRepOther-{{ block.id }}" type="text" name="contact[other_location]" placeholder=" ">
+                        <p class="ks-cc__rf-hint">Describe</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ks-cc__report-section">
+                    <h3 class="ks-cc__report-heading">{{ block.settings.details_heading | default: 'additional information' | escape }}</h3>
+                    <p class="ks-cc__report-sub">{{ block.settings.details_sub | default: 'please provide any details that will help us follow up on your report.' | escape }}</p>
+                    <div class="ks-cc__rf">
+                      <label for="KsCcRepBody-{{ block.id }}">Details</label>
+                      <textarea
+                        id="KsCcRepBody-{{ block.id }}"
+                        name="contact[body]"
+                        maxlength="800"
+                        data-ks-cc-report-body
+                      ></textarea>
+                    </div>
+                    <p class="ks-cc__rf-count">maximum of 800 characters allowed. <span data-ks-cc-report-count>0</span>/800</p>
+                  </div>
+
+                  <button type="submit" class="ks-cc__rf-submit">{{ block.settings.submit_label | default: 'SUBMIT' | escape }}</button>
+                {%- endform -%}
+              {%- else -%}
+                <form
+                  class="ks-cc__report-form"
+                  action="https://formsubmit.co/{{ report_email | escape }}"
+                  method="POST"
+                  enctype="multipart/form-data"
+                  data-ks-cc-report-form
+                >
+                  <input type="hidden" name="_subject" value="Counterfeit report — {{ shop.name | escape }}">
+                  <input type="hidden" name="_template" value="table">
+                  <input type="hidden" name="_captcha" value="false">
+                  <input type="hidden" name="_next" value="{{ request.origin }}{{ request.path }}?report=sent#ks-cc-report-form">
+                  <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+                  <div class="ks-cc__report-section ks-cc__report-grid">
+                    <div class="ks-cc__rf">
+                      <label for="KsCcRepEmail-{{ block.id }}">Email *</label>
+                      <input id="KsCcRepEmail-{{ block.id }}" type="email" name="email" required autocomplete="email">
+                    </div>
+                    <div class="ks-cc__rf">
+                      <label for="KsCcRepFirst-{{ block.id }}">First name</label>
+                      <input id="KsCcRepFirst-{{ block.id }}" type="text" name="first_name" autocomplete="given-name">
+                    </div>
+                    <div class="ks-cc__rf">
+                      <label for="KsCcRepLast-{{ block.id }}">Last name</label>
+                      <input id="KsCcRepLast-{{ block.id }}" type="text" name="last_name" autocomplete="family-name">
+                    </div>
+                    <div class="ks-cc__rf">
+                      <label for="KsCcRepPhone-{{ block.id }}">Phone number</label>
+                      <input id="KsCcRepPhone-{{ block.id }}" type="tel" name="phone" autocomplete="tel">
+                    </div>
+                  </div>
+
+                  <div class="ks-cc__report-section">
+                    <h3 class="ks-cc__report-heading">{{ block.settings.location_heading | default: 'where did you see the suspected counterfeit good?' | escape }}</h3>
+                    <div class="ks-cc__report-grid">
+                      <div class="ks-cc__rf">
+                        <label for="KsCcRepOnline-{{ block.id }}">Online marketing listing (i.e. ebay, amazon, etc.)</label>
+                        <input id="KsCcRepOnline-{{ block.id }}" type="url" name="online_listing" placeholder=" ">
+                        <p class="ks-cc__rf-hint">Shopping site address</p>
+                      </div>
+                      <div class="ks-cc__rf">
+                        <label for="KsCcRepSocial-{{ block.id }}">Social media site</label>
+                        <input id="KsCcRepSocial-{{ block.id }}" type="url" name="social_site" placeholder=" ">
+                        <p class="ks-cc__rf-hint">Site address</p>
+                      </div>
+                      <div class="ks-cc__rf">
+                        <label for="KsCcRepWeb-{{ block.id }}">Website either pretending to be an official site or otherwise selling counterfeit product</label>
+                        <input id="KsCcRepWeb-{{ block.id }}" type="url" name="fake_website" placeholder=" ">
+                        <p class="ks-cc__rf-hint">Site address</p>
+                      </div>
+                      <div class="ks-cc__rf">
+                        <label for="KsCcRepStore-{{ block.id }}">Brick and mortar (a store, kiosk, or flea market offering product)</label>
+                        <input id="KsCcRepStore-{{ block.id }}" type="text" name="brick_mortar" placeholder=" ">
+                        <p class="ks-cc__rf-hint">Address</p>
+                      </div>
+                      <div class="ks-cc__rf">
+                        <label for="KsCcRepOther-{{ block.id }}">Other</label>
+                        <input id="KsCcRepOther-{{ block.id }}" type="text" name="other_location" placeholder=" ">
+                        <p class="ks-cc__rf-hint">Describe</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ks-cc__report-section">
+                    <h3 class="ks-cc__report-heading">{{ block.settings.details_heading | default: 'additional information' | escape }}</h3>
+                    <p class="ks-cc__report-sub">{{ block.settings.details_sub | default: 'please provide any details that will help us follow up on your report.' | escape }}</p>
+                    <div class="ks-cc__rf">
+                      <label for="KsCcRepBody-{{ block.id }}">Details</label>
+                      <textarea
+                        id="KsCcRepBody-{{ block.id }}"
+                        name="message"
+                        maxlength="800"
+                        data-ks-cc-report-body
+                      ></textarea>
+                    </div>
+                    <p class="ks-cc__rf-count">maximum of 800 characters allowed. <span data-ks-cc-report-count>0</span>/800</p>
+                  </div>
+
+                  <label class="ks-cc__rf-drop" for="KsCcRepFiles-{{ block.id }}" data-ks-cc-report-drop>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 16V7M12 7l-3.5 3.5M12 7l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M5 16.5V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                    <span>Drop files here or <a href="#" data-ks-cc-report-browse>browse files</a></span>
+                    <input id="KsCcRepFiles-{{ block.id }}" type="file" name="attachment" multiple accept="image/*,.pdf">
+                  </label>
+                  <p class="ks-cc__rf-files" data-ks-cc-report-files></p>
+
+                  <button type="submit" class="ks-cc__rf-submit" data-ks-cc-report-submit>
+                    {{ block.settings.submit_label | default: 'SUBMIT' | escape }}
+                  </button>
+                </form>
+              {%- endif -%}
+            </div>
           </div>
 
         {%- when 'page' -%}
@@ -1061,6 +1441,7 @@
     });
 
     root.querySelectorAll('form').forEach(function (form) {
+      if (form.hasAttribute('data-ks-cc-report-form')) return;
       var submitting = false;
       var tagsInput = form.querySelector('[data-ks-cc-tags]');
       var marketingInput = form.querySelector('[data-ks-cc-marketing]');
@@ -1103,8 +1484,69 @@
         });
       });
     });
+
+    root.querySelectorAll('[data-ks-cc-report]').forEach(function (wrap) {
+      var body = wrap.querySelector('[data-ks-cc-report-body]');
+      var count = wrap.querySelector('[data-ks-cc-report-count]');
+      if (body && count) {
+        var syncCount = function () {
+          count.textContent = String((body.value || '').length);
+        };
+        body.addEventListener('input', syncCount);
+        syncCount();
+      }
+
+      var fileInput = wrap.querySelector('input[type="file"]');
+      var filesLabel = wrap.querySelector('[data-ks-cc-report-files]');
+      var browse = wrap.querySelector('[data-ks-cc-report-browse]');
+      var drop = wrap.querySelector('[data-ks-cc-report-drop]');
+      var submit = wrap.querySelector('[data-ks-cc-report-submit]');
+
+      if (browse && fileInput) {
+        browse.addEventListener('click', function (event) {
+          event.preventDefault();
+          fileInput.click();
+        });
+      }
+
+      function listFiles() {
+        if (!filesLabel || !fileInput || !fileInput.files) return;
+        var names = Array.prototype.map.call(fileInput.files, function (f) { return f.name; });
+        filesLabel.textContent = names.length ? names.join(', ') : '';
+      }
+
+      if (fileInput) fileInput.addEventListener('change', listFiles);
+
+      if (drop && fileInput) {
+        ['dragenter', 'dragover'].forEach(function (evt) {
+          drop.addEventListener(evt, function (event) {
+            event.preventDefault();
+            drop.style.borderColor = '#111';
+          });
+        });
+        ['dragleave', 'drop'].forEach(function (evt) {
+          drop.addEventListener(evt, function (event) {
+            event.preventDefault();
+            drop.style.borderColor = '#bdbdbd';
+          });
+        });
+        drop.addEventListener('drop', function (event) {
+          if (!event.dataTransfer || !event.dataTransfer.files || !event.dataTransfer.files.length) return;
+          fileInput.files = event.dataTransfer.files;
+          listFiles();
+        });
+      }
+
+      var form = wrap.querySelector('[data-ks-cc-report-form]');
+      if (form && submit) {
+        form.addEventListener('submit', function () {
+          submit.classList.add('is-busy');
+          submit.disabled = true;
+        });
+      }
+    });
   })();
-</script>
+  </script>
 
 {% schema %}
 {
@@ -1444,6 +1886,28 @@
       "unit": "px",
       "label": "Disclaimer top margin",
       "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Counterfeit report form"
+    },
+    {
+      "type": "text",
+      "id": "report_email",
+      "label": "Send reports to email (default)",
+      "info": "Used when a Counterfeit form block has no email set. FormSubmit delivers to this address. Leave blank to use Shopify contact form (store email)."
+    },
+    {
+      "type": "color",
+      "id": "report_btn_bg",
+      "label": "Report submit button background",
+      "default": "#ff8da1"
+    },
+    {
+      "type": "color",
+      "id": "report_btn_color",
+      "label": "Report submit button text",
+      "default": "#111111"
     },
     {
       "type": "header",
@@ -1792,7 +2256,67 @@
         {
           "type": "richtext",
           "id": "body",
-          "label": "Body"
+          "label": "Body / paragraph"
+        },
+        {
+          "type": "range",
+          "id": "body_size",
+          "min": 12,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "label": "Paragraph font size",
+          "default": 14
+        }
+      ]
+    },
+    {
+      "type": "counterfeit_form",
+      "name": "Counterfeit report form",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "send_to_email",
+          "label": "Send reports to email",
+          "info": "Dynamic recipient. Example: customercare@katespade.sa. Uses FormSubmit. Confirm the address once via FormSubmit email. Leave blank to fall back to section default / Shopify contact form.",
+          "default": "customercare@katespade.sa"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Form heading",
+          "default": "form to report counterfeits"
+        },
+        {
+          "type": "text",
+          "id": "location_heading",
+          "label": "Location heading",
+          "default": "where did you see the suspected counterfeit good?"
+        },
+        {
+          "type": "text",
+          "id": "details_heading",
+          "label": "Details heading",
+          "default": "additional information"
+        },
+        {
+          "type": "text",
+          "id": "details_sub",
+          "label": "Details subheading",
+          "default": "please provide any details that will help us follow up on your report."
+        },
+        {
+          "type": "text",
+          "id": "submit_label",
+          "label": "Submit button",
+          "default": "SUBMIT"
+        },
+        {
+          "type": "text",
+          "id": "success_message",
+          "label": "Success message",
+          "default": "Thank you. Your counterfeit report was submitted."
         }
       ]
     },

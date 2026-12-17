@@ -27,10 +27,32 @@
             "letter_spacing": 0,
             "margin_bottom": 20
           }
+        },
+        "content_main": {
+          "type": "richtext",
+          "settings": {
+            "title": "",
+            "body": "<h2>Our Commitment Against Counterfeiting</h2><p>kate spade and its parent company Tapestry, Inc. care about the quality, workmanship and authenticity of every product we sell. Counterfeiting is illegal. Counterfeit products do not undergo inspection processes and often do not adhere to safety, health and wage regulations, including child labor and human rights laws. Counterfeiting has been linked to organized crime, child labor, and terrorism. Counterfeits can also harm the economy, including through lost revenues, jobs and taxes. It is estimated that counterfeiting costs the United States economy 250 to 500 billion dollars a year.</p><h2>Our Brand Protection and Anti-Counterfeiting Efforts</h2><p>To help protect our kate spade brand and consumers from counterfeits, we work with law enforcement and customs officials in the United States and around the world to stop the shipment and sale of counterfeit goods. We also monitor online and offline channels for counterfeit merchandise.</p><h2>Authorized Channels</h2><p>Authentic kate spade products are sold by kate spade online at <a href=\"https://www.katespade.sa\">www.katespade.sa</a>.</p><p>We do not respond to requests to authenticate product or identify authorized distributors. Please note that if a deal or price sounds too good to be true, it probably is. We do not sell our products at flea markets, through street vendors, or in kiosks in malls.</p><p>Be wary of counterfeit websites which claim to be “official.” Websites offering counterfeit product often use misspellings of the actual word “kate spade” in the URL. They may also imitate the layout and overall appearance of katespade.com. These websites may also appear on search engine results. Auction websites may have counterfeit goods available for purchase despite language on the product’s listing claiming that it is “authentic.”</p><h2>Reporting Counterfeits</h2><p>You can report infringing and counterfeit listings through our <strong>counterfeit reporting form</strong>, which you can access <a href=\"#ks-cc-report-form\" title=\"counterfeit form\"><strong>here</strong></a>. We work to combat the unauthorized production and sale of counterfeit kate spade merchandise, and appreciate any information you could share to assist us in our efforts. Please provide as much information as possible, including, for example, the location of the merchandise and the type and number of products being offered for sale. Providing as much information is helpful to our anti-counterfeiting efforts.</p><p>Counterfeits can be reported using the form below. We only use your email address to file and investigate your report. You have certain rights under applicable privacy laws. Please see the applicable privacy policy at the footer of each of our brand websites in the country in which you live for more information on our data handling practices.</p>",
+            "body_size": 14
+          }
+        },
+        "report_form": {
+          "type": "counterfeit_form",
+          "settings": {
+            "send_to_email": "customercare@katespade.sa",
+            "heading": "form to report counterfeits",
+            "location_heading": "where did you see the suspected counterfeit good?",
+            "details_heading": "additional information",
+            "details_sub": "please provide any details that will help us follow up on your report.",
+            "submit_label": "SUBMIT",
+            "success_message": "Thank you. Your counterfeit report was submitted."
+          }
         }
       },
       "block_order": [
-        "heading_qHHgWe"
+        "heading_qHHgWe",
+        "content_main",
+        "report_form"
       ],
       "settings": {
         "heading": "Customer Care",
@@ -49,7 +71,7 @@
         "sidebar_pad_x": 36,
         "content_bg": "#ffffff",
         "brand_name": "Kate Spade New York",
-        "form_width": 420,
+        "form_width": 760,
         "title_size": 34,
         "title_size_mobile": 28,
         "title_margin_bottom": 24,
@@ -69,6 +91,9 @@
         "btn_margin_top": 24,
         "or_spacing": 26,
         "note_margin_top": 24,
+        "report_email": "customercare@katespade.sa",
+        "report_btn_bg": "#ff8da1",
+        "report_btn_color": "#111111",
         "mobile_pad_x": 24,
         "mobile_pad_top": 28
       }
@@ -98,9 +123,9 @@
             "heading": "Give Us A Call",
             "link_label": "",
             "link_url": "",
-            "line_1": "866-999-5283",
-            "line_1_url": "tel:+18669995283",
-            "line_2": "7AM - 2AM EST",
+            "line_1": "customercare@katespade.sa",
+            "line_1_url": "mailto:customercare@katespade.sa",
+            "line_2": "",
             "richtext": ""
           }
         },
@@ -114,7 +139,7 @@
             "link_url": "",
             "line_1": "Chat With Us",
             "line_1_url": "",
-            "line_2": "7AM - 2AM EST",
+            "line_2": "",
             "richtext": ""
           }
         },
@@ -143,7 +168,7 @@
             "line_1": "",
             "line_1_url": "",
             "line_2": "",
-            "richtext": "<p>Make katespade.com even better by telling us about your experience <a href=\"#\">here</a>.</p>"
+            "richtext": "<p>Make katespade.sa even better by telling us about your experience <a href=\"/pages/contact-us\">here</a>.</p>"
           }
         }
       },

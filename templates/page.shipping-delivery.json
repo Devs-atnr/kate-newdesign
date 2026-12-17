@@ -1,4 +1,4 @@
-﻿/*
+/*
  * ------------------------------------------------------------
  * IMPORTANT: The contents of this file are auto-generated.
  *
@@ -12,27 +12,11 @@
     "customer_care": {
       "type": "ks-customer-care",
       "blocks": {
-        "heading_main": {
-          "type": "heading",
-          "settings": {
-            "text": "Shipping Information",
-            "html_tag": "h1",
-            "font_family": "serif",
-            "font_size": 24,
-            "font_weight": "400",
-            "color": "#101820",
-            "text_align": "left",
-            "text_transform": "none",
-            "line_height": "1",
-            "letter_spacing": 0,
-            "margin_bottom": 20
-          }
-        },
         "accordion_bitpaQ": {
           "type": "accordion",
           "settings": {
             "title": "Shipping Information",
-            "title_size": 16,
+            "title_size": 14,
             "title_weight": "500",
             "table_caption": "Saudi Arabia",
             "caption_size": 20,
@@ -51,7 +35,7 @@
           "type": "accordion",
           "settings": {
             "title": "shipping rules & restrictions",
-            "title_size": 16,
+            "title_size": 14,
             "title_weight": "500",
             "table_caption": "",
             "caption_size": 17,
@@ -70,7 +54,7 @@
           "type": "accordion",
           "settings": {
             "title": "item availability",
-            "title_size": 16,
+            "title_size": 14,
             "title_weight": "500",
             "table_caption": "",
             "caption_size": 17,
@@ -89,7 +73,7 @@
           "type": "accordion",
           "settings": {
             "title": "in-store pickup",
-            "title_size": 16,
+            "title_size": 14,
             "title_weight": "500",
             "table_caption": "",
             "caption_size": 17,
@@ -106,7 +90,6 @@
         }
       },
       "block_order": [
-        "heading_main",
         "accordion_bitpaQ",
         "accordion_wbQ3Pr",
         "accordion_anCBQG",

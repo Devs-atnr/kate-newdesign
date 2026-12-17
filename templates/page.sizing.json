@@ -1,0 +1,111 @@
+{
+  "sections": {
+    "customer_care": {
+      "type": "ks-customer-care",
+      "blocks": {
+        "heading_main": {
+          "type": "heading",
+          "settings": {
+            "text": "Sizing",
+            "html_tag": "h1",
+            "font_family": "serif",
+            "font_size": 24,
+            "font_weight": "400",
+            "color": "#101820",
+            "text_align": "left",
+            "text_transform": "none",
+            "line_height": "1",
+            "letter_spacing": 0,
+            "margin_bottom": 20
+          }
+        },
+        "acc_clothing": {
+          "type": "accordion",
+          "settings": {
+            "title": "women's clothing sizes",
+            "title_size": 14,
+            "title_weight": "400",
+            "table_caption": "",
+            "caption_size": 18,
+            "caption_weight": "400",
+            "table_html": "",
+            "table_head_size": 20,
+            "table_head_weight": "400",
+            "table_cell_size": 12,
+            "table_cell_weight": "400",
+            "body": "<p>Use our clothing size chart to help determine your best fit.</p><p>To determine your size, take measurements of the following areas:</p><p><strong>Bust</strong><br>The fullest part of your bust. Keep the measuring tape horizontal.</p><p><strong>Hip</strong><br>The fullest part of your hip. Approximately nine inches below your waistline.</p><p><strong>Waist</strong><br>The slimmest part of your waistline, above your naval and below your ribcage.</p>",
+            "body_size": 14,
+            "body_weight": "400"
+          }
+        },
+        "acc_shoes": {
+          "type": "accordion",
+          "settings": {
+            "title": "shoe sizes",
+            "title_size": 14,
+            "title_weight": "400",
+            "table_caption": "",
+            "caption_size": 18,
+            "caption_weight": "400",
+            "table_html": "",
+            "table_head_size": 20,
+            "table_head_weight": "400",
+            "table_cell_size": 12,
+            "table_cell_weight": "400",
+            "body": "<p>Use our shoe size chart to help determine your best fit.</p>",
+            "body_size": 14,
+            "body_weight": "400"
+          }
+        }
+      },
+      "block_order": [
+        "heading_main",
+        "acc_clothing",
+        "acc_shoes"
+      ],
+      "settings": {
+        "heading": "Customer Care",
+        "content_title": "",
+        "menu": "customer-care-1",
+        "sidebar_bg": "#FCFAEA",
+        "sidebar_width": 32,
+        "sidebar_align": "right",
+        "sidebar_heading_size": 24,
+        "category_size": 20,
+        "link_size": 14,
+        "link_gap": 4,
+        "category_gap": 22,
+        "sidebar_pad_top": 48,
+        "sidebar_pad_bottom": 48,
+        "sidebar_pad_x": 36,
+        "content_bg": "#FFFFFF",
+        "brand_name": "Kate Spade New York",
+        "form_width": 760,
+        "title_size": 24,
+        "title_size_mobile": 24,
+        "title_margin_bottom": 20,
+        "content_pad_top": 48,
+        "content_pad_left": 48,
+        "content_pad_right": 48,
+        "content_pad_bottom": 64,
+        "error_color": "#B50042",
+        "input_border": "#C8C8C8",
+        "placeholder_color": "#888888",
+        "input_height": 44,
+        "input_pad_x": 15,
+        "input_font_size": 14,
+        "btn_border": "#BEBEBE",
+        "btn_height": 50,
+        "btn_font_size": 13,
+        "btn_margin_top": 24,
+        "or_spacing": 26,
+        "note_margin_top": 24,
+        "mobile_pad_x": 24,
+        "mobile_pad_top": 28
+      }
+    }
+  },
+  "order": [
+    "customer_care"
+  ]
+}

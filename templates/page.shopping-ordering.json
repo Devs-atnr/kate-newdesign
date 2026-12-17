@@ -1,0 +1,171 @@
+{
+  "sections": {
+    "customer_care": {
+      "type": "ks-customer-care",
+      "blocks": {
+        "heading_main": {
+          "type": "heading",
+          "settings": {
+            "text": "Shopping & Ordering",
+            "html_tag": "h1",
+            "font_family": "serif",
+            "font_size": 24,
+            "font_weight": "400",
+            "color": "#101820",
+            "text_align": "left",
+            "text_transform": "none",
+            "line_height": "1",
+            "letter_spacing": 0,
+            "margin_bottom": 20
+          }
+        },
+        "acc_account": {
+          "type": "accordion",
+          "settings": {
+            "title": "create your account",
+            "title_size": 14,
+            "title_weight": "400",
+            "table_caption": "",
+            "caption_size": 18,
+            "caption_weight": "400",
+            "table_html": "",
+            "table_head_size": 20,
+            "table_head_weight": "400",
+            "table_cell_size": 12,
+            "table_cell_weight": "400",
+            "body": "<p>Opening an account at katespade.sa is easy. Simply click “Join” at the top of our page or create an account during the checkout process.</p><p><a href=\"/account/register\">Create an account</a></p><p>Securely save your addresses and billing information for super-fast checkout.</p><p>Using one of our preferred social networks, signing into your account is as easy as clicking a button. Once you've linked your katespade.sa account to one of our preferred social networks, you can choose that network to sign in.</p><p>Receive important information regarding your purchase and track your order up to the moment it arrives. You may also view or print the details of all your past orders.</p><p>On katespade.sa you can save items to your wish list or gift registry to keep track of the kate spade items you can’t wait to have. Gather together the items you want to remember for later or share with friends.</p><p>Sign up to receive email updates on new product announcements, gift ideas, special promotions, sales, and more.</p><p>We'll email you a temporary password and instructions to reset your password.<br><a href=\"/account/login#recover\">Reset your password</a></p><p>To view our privacy policy and terms of use, <a href=\"/pages/privacy-policy\">click here</a>.</p>",
+            "body_size": 14,
+            "body_weight": "400"
+          }
+        },
+        "acc_cancel": {
+          "type": "accordion",
+          "settings": {
+            "title": "canceling or changing an order",
+            "title_size": 14,
+            "title_weight": "400",
+            "table_caption": "",
+            "caption_size": 18,
+            "caption_weight": "400",
+            "table_html": "",
+            "table_head_size": 20,
+            "table_head_weight": "400",
+            "table_cell_size": 12,
+            "table_cell_weight": "400",
+            "body": "<p>You can cancel the order within 24 hours after processing the order by sending email at <a href=\"mailto:customercare@katespade.sa\">customercare@katespade.sa</a></p>",
+            "body_size": 14,
+            "body_weight": "400"
+          }
+        },
+        "acc_payment": {
+          "type": "accordion",
+          "settings": {
+            "title": "paying with a credit or debit card",
+            "title_size": 14,
+            "title_weight": "400",
+            "table_caption": "",
+            "caption_size": 18,
+            "caption_weight": "400",
+            "table_html": "",
+            "table_head_size": 20,
+            "table_head_weight": "400",
+            "table_cell_size": 12,
+            "table_cell_weight": "400",
+            "body": "<p>We accept the following credit cards issued: Visa, Mastercard, mada Pay, stc Pay, Apple Pay as well as COD (Cash on Delivery). We also provide option to buy now and pay later via Tabby payment method in 4 equal instalments.</p>",
+            "body_size": 14,
+            "body_weight": "400"
+          }
+        },
+        "acc_promo": {
+          "type": "accordion",
+          "settings": {
+            "title": "how to use a promo code",
+            "title_size": 14,
+            "title_weight": "400",
+            "table_caption": "",
+            "caption_size": 18,
+            "caption_weight": "400",
+            "table_html": "",
+            "table_head_size": 20,
+            "table_head_weight": "400",
+            "table_cell_size": 12,
+            "table_cell_weight": "400",
+            "body": "<p>Add items to your bag and view your bag.</p><p>Open the cart page and click on proceed to checkout.</p><p>Proceed to checkout to complete your order.</p><p>You can apply a promo code during checkout. In the payment section, check the \"apply a gift card or promo code\" box. Then enter your promo code and select \"Apply.\"</p>",
+            "body_size": 14,
+            "body_weight": "400"
+          }
+        },
+        "acc_tax": {
+          "type": "accordion",
+          "settings": {
+            "title": "sales tax",
+            "title_size": 14,
+            "title_weight": "400",
+            "table_caption": "",
+            "caption_size": 18,
+            "caption_weight": "400",
+            "table_html": "",
+            "table_head_size": 20,
+            "table_head_weight": "400",
+            "table_cell_size": 12,
+            "table_cell_weight": "400",
+            "body": "<p>Tax charges are based on Saudi Arabian law and rates for your delivery address and is calculated at checkout on total order value.</p>",
+            "body_size": 14,
+            "body_weight": "400"
+          }
+        }
+      },
+      "block_order": [
+        "heading_main",
+        "acc_account",
+        "acc_cancel",
+        "acc_payment",
+        "acc_promo",
+        "acc_tax"
+      ],
+      "settings": {
+        "heading": "Customer Care",
+        "content_title": "",
+        "menu": "customer-care-1",
+        "sidebar_bg": "#FCFAEA",
+        "sidebar_width": 32,
+        "sidebar_align": "right",
+        "sidebar_heading_size": 24,
+        "category_size": 20,
+        "link_size": 14,
+        "link_gap": 4,
+        "category_gap": 22,
+        "sidebar_pad_top": 48,
+        "sidebar_pad_bottom": 48,
+        "sidebar_pad_x": 36,
+        "content_bg": "#FFFFFF",
+        "brand_name": "Kate Spade New York",
+        "form_width": 760,
+        "title_size": 24,
+        "title_size_mobile": 24,
+        "title_margin_bottom": 20,
+        "content_pad_top": 48,
+        "content_pad_left": 48,
+        "content_pad_right": 48,
+        "content_pad_bottom": 64,
+        "error_color": "#B50042",
+        "input_border": "#C8C8C8",
+        "placeholder_color": "#888888",
+        "input_height": 44,
+        "input_pad_x": 15,
+        "input_font_size": 14,
+        "btn_border": "#BEBEBE",
+        "btn_height": 50,
+        "btn_font_size": 13,
+        "btn_margin_top": 24,
+        "or_spacing": 26,
+        "note_margin_top": 24,
+        "mobile_pad_x": 24,
+        "mobile_pad_top": 28
+      }
+    }
+  },
+  "order": [
+    "customer_care"
+  ]
+}

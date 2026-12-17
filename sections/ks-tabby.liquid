@@ -1,7 +1,52 @@
 ﻿{%- comment -%}
-  Tabby pay-later info page — content mirrored from katespade.sa/pages/tabby
+  Tabby pay-later info page — editable in theme editor (text + image replace).
 {%- endcomment -%}
-<div class="ks-tabby-page"><style>
+{%- liquid
+  assign logo_fallback = 'https://cdn.shopify.com/s/files/1/0578/5924/4216/files/tabby-logo-en.svg?v=1652910403'
+  assign hero_fallback = 'https://cdn.shopify.com/s/files/1/0578/5924/4216/files/Hero-Banner-EN.png?v=1652910404'
+  assign payments_fallback = 'https://cdn.shopify.com/s/files/1/0578/5924/4216/files/Upcoming-Payments-Banner-EN.png?v=1652910403'
+  assign ios_fallback = 'https://cdn.shopify.com/s/files/1/0578/5924/4216/files/get-app-ios.svg?v=1652910403'
+  assign android_fallback = 'https://cdn.shopify.com/s/files/1/0578/5924/4216/files/get-app-android.svg?v=1652910403'
+  assign chevron_fallback = 'https://cdn.shopify.com/s/files/1/0578/5924/4216/files/chevron-right.svg?v=1652910403'
+
+  if section.settings.logo != blank
+    assign logo_src = section.settings.logo | image_url: width: 240
+  else
+    assign logo_src = section.settings.logo_url | default: logo_fallback
+  endif
+
+  if section.settings.hero_image != blank
+    assign hero_src = section.settings.hero_image | image_url: width: 1400
+  else
+    assign hero_src = section.settings.hero_image_url | default: hero_fallback
+  endif
+
+  if section.settings.payments_image != blank
+    assign payments_src = section.settings.payments_image | image_url: width: 1200
+  else
+    assign payments_src = section.settings.payments_image_url | default: payments_fallback
+  endif
+
+  if section.settings.ios_badge != blank
+    assign ios_src = section.settings.ios_badge | image_url: width: 300
+  else
+    assign ios_src = section.settings.ios_badge_url | default: ios_fallback
+  endif
+
+  if section.settings.android_badge != blank
+    assign android_src = section.settings.android_badge | image_url: width: 300
+  else
+    assign android_src = section.settings.android_badge_url | default: android_fallback
+  endif
+
+  if section.settings.chevron_icon != blank
+    assign chevron_src = section.settings.chevron_icon | image_url: width: 48
+  else
+    assign chevron_src = section.settings.chevron_icon_url | default: chevron_fallback
+  endif
+-%}
+<div class="ks-tabby-page" {{ section.shopify_attributes }}>
+<style>
   /*
     TABBY PAGE — SCOPED CSS
     All rules are limited to .tabby-promo so header/footer are unaffected.
@@ -87,193 +132,51 @@
     margin-bottom: 24px;
   }
 
-  /* Scoped utility classes used by existing Tabby HTML */
-  .tabby-promo .block {
-    display: block;
-  }
-
-  .tabby-promo .inline-block {
-    display: inline-block;
-  }
-
-  .tabby-promo .flex {
-    display: flex;
-  }
-
-  .tabby-promo .flex-row {
-    flex-direction: row;
-  }
-
-  .tabby-promo .flex-col {
-    flex-direction: column;
-  }
-
-  .tabby-promo .flex-wrap {
-    flex-wrap: wrap;
-  }
-
-  .tabby-promo .items-center {
-    align-items: center;
-  }
-
-  .tabby-promo .justify-between {
-    justify-content: space-between;
-  }
-
-  .tabby-promo .justify-end {
-    justify-content: flex-end;
-  }
-
-  .tabby-promo .m-auto {
-    margin: auto;
-  }
-
-  .tabby-promo .w-full {
-    width: 100%;
-  }
-
-  .tabby-promo .w-16 {
-    width: 64px;
-  }
-
-  .tabby-promo .w-4\/5 {
-    width: 80%;
-  }
-
-  .tabby-promo .max-w-full {
-    max-width: 100%;
-  }
-
-  .tabby-promo .max-w-77 {
-    max-width: 1232px;
-  }
-
-  .tabby-promo .mx-2 {
-    margin-right: 8px;
-    margin-left: 8px;
-  }
-
-  .tabby-promo .mt-9 {
-    margin-top: 36px;
-  }
-
-  .tabby-promo .mt-7 {
-    margin-top: 28px;
-  }
-
-  .tabby-promo .mb-0 {
-    margin-bottom: 0;
-  }
-
-  .tabby-promo .mb-2 {
-    margin-bottom: 8px;
-  }
-
-  .tabby-promo .mb-4 {
-    margin-bottom: 16px;
-  }
-
-  .tabby-promo .mb-7 {
-    margin-bottom: 28px;
-  }
-
-  .tabby-promo .mb-10 {
-    margin-bottom: 40px;
-  }
-
-  .tabby-promo .mb-12 {
-    margin-bottom: 48px;
-  }
-
-  .tabby-promo .mb-13 {
-    margin-bottom: 54px;
-  }
-
-  .tabby-promo .pt-3 {
-    padding-top: 12px;
-  }
-
-  .tabby-promo .pt-5 {
-    padding-top: 20px;
-  }
-
-  .tabby-promo .pb-4 {
-    padding-bottom: 16px;
-  }
-
-  .tabby-promo .p-1 {
-    padding: 4px;
-  }
-
-  .tabby-promo .p-1\.5 {
-    padding: 6px;
-  }
-
-  .tabby-promo .rounded-md {
-    border-radius: 6px;
-  }
-
-  .tabby-promo .bg-brand-green {
-    background: #3eedbf;
-  }
-
-  .tabby-promo .font-bold {
-    font-weight: 700;
-  }
-
-  .tabby-promo .uppercase {
-    text-transform: uppercase;
-  }
-
-  .tabby-promo .cursor-pointer {
-    cursor: pointer;
-  }
-
-  .tabby-promo .text-section-title {
-    color: #292929;
-    font-size: 32px;
-    font-weight: 700;
-  }
-
-  .tabby-promo .leading-section-title {
-    line-height: 1.25;
-  }
-
-  .tabby-promo .text-working-step {
-    font-size: 13px;
-  }
-
-  .tabby-promo .leading-working-step {
-    line-height: 1.1;
-  }
-
-  .tabby-promo .text-pine {
-    color: #0e8282;
-  }
-
-  .tabby-promo .logo-sm {
-    width: 88px;
-    height: 30px;
-  }
-
-  .tabby-promo .badge-logo-sm {
-    width: 58px;
-  }
-
-  .tabby-promo .space-s-4 > * + * {
-    margin-inline-start: 16px;
-  }
-
-  .tabby-promo .lists-disc {
-    margin-inline-start: 20px;
-    list-style: disc;
-  }
-
-  .tabby-promo .lists-dec {
-    margin-inline-start: 20px;
-    list-style: decimal;
-  }
-
+  .tabby-promo .block { display: block; }
+  .tabby-promo .inline-block { display: inline-block; }
+  .tabby-promo .flex { display: flex; }
+  .tabby-promo .flex-row { flex-direction: row; }
+  .tabby-promo .flex-col { flex-direction: column; }
+  .tabby-promo .flex-wrap { flex-wrap: wrap; }
+  .tabby-promo .items-center { align-items: center; }
+  .tabby-promo .justify-between { justify-content: space-between; }
+  .tabby-promo .justify-end { justify-content: flex-end; }
+  .tabby-promo .m-auto { margin: auto; }
+  .tabby-promo .w-full { width: 100%; }
+  .tabby-promo .w-16 { width: 64px; }
+  .tabby-promo .w-4\/5 { width: 80%; }
+  .tabby-promo .max-w-full { max-width: 100%; }
+  .tabby-promo .max-w-77 { max-width: 1232px; }
+  .tabby-promo .mx-2 { margin-right: 8px; margin-left: 8px; }
+  .tabby-promo .mt-9 { margin-top: 36px; }
+  .tabby-promo .mt-7 { margin-top: 28px; }
+  .tabby-promo .mb-0 { margin-bottom: 0; }
+  .tabby-promo .mb-2 { margin-bottom: 8px; }
+  .tabby-promo .mb-4 { margin-bottom: 16px; }
+  .tabby-promo .mb-7 { margin-bottom: 28px; }
+  .tabby-promo .mb-10 { margin-bottom: 40px; }
+  .tabby-promo .mb-12 { margin-bottom: 48px; }
+  .tabby-promo .mb-13 { margin-bottom: 54px; }
+  .tabby-promo .pt-3 { padding-top: 12px; }
+  .tabby-promo .pt-5 { padding-top: 20px; }
+  .tabby-promo .pb-4 { padding-bottom: 16px; }
+  .tabby-promo .p-1 { padding: 4px; }
+  .tabby-promo .p-1\.5 { padding: 6px; }
+  .tabby-promo .rounded-md { border-radius: 6px; }
+  .tabby-promo .bg-brand-green { background: #3eedbf; }
+  .tabby-promo .font-bold { font-weight: 700; }
+  .tabby-promo .uppercase { text-transform: uppercase; }
+  .tabby-promo .cursor-pointer { cursor: pointer; }
+  .tabby-promo .text-section-title { color: #292929; font-size: 32px; font-weight: 700; }
+  .tabby-promo .leading-section-title { line-height: 1.25; }
+  .tabby-promo .text-working-step { font-size: 13px; }
+  .tabby-promo .leading-working-step { line-height: 1.1; }
+  .tabby-promo .text-pine { color: #0e8282; }
+  .tabby-promo .logo-sm { width: 88px; height: 30px; }
+  .tabby-promo .badge-logo-sm { width: 58px; }
+  .tabby-promo .space-s-4 > * + * { margin-inline-start: 16px; }
+  .tabby-promo .lists-disc { margin-inline-start: 20px; list-style: disc; }
+  .tabby-promo .lists-dec { margin-inline-start: 20px; list-style: decimal; }
   .tabby-promo .lists-disc li,
   .tabby-promo .lists-dec li {
     margin-bottom: 8px;
@@ -281,37 +184,20 @@
     font-size: 16px;
     line-height: 1.6;
   }
-
-  .tabby-promo .last\:mb-0:last-child {
-    margin-bottom: 0;
-  }
-
-  /* Tabby FAQ */
-  .tabby-promo .accordion {
-    padding-bottom: 32px;
-  }
-
-  .tabby-promo .accordion-item {
-    border-bottom: 1px solid #e6e5e9;
-    padding-top: 16px;
-  }
-
+  .tabby-promo .last\:mb-0:last-child { margin-bottom: 0; }
+  .tabby-promo .accordion { padding-bottom: 32px; }
+  .tabby-promo .accordion-item { border-bottom: 1px solid #e6e5e9; padding-top: 16px; }
   .tabby-promo .nav__list,
-  .tabby-promo .accordion-title > div > ul {
+  .tabby-promo .faq-list {
     margin: 0;
     padding: 0;
     list-style: none;
   }
-
   .tabby-promo .outer_list {
     list-style: none;
     border-bottom: 1px solid #e6e5e9;
   }
-
-  .tabby-promo .outer_list:last-child {
-    border-bottom: 0;
-  }
-
+  .tabby-promo .outer_list:last-child { border-bottom: 0; }
   .tabby-promo .outer_list > input {
     position: absolute;
     width: 1px;
@@ -320,7 +206,6 @@
     opacity: 0;
     pointer-events: none;
   }
-
   .tabby-promo .outer_list > label {
     display: flex;
     align-items: center;
@@ -335,7 +220,6 @@
     line-height: 1.4;
     cursor: pointer;
   }
-
   .tabby-promo .outer_list > label img.rotate {
     order: 2;
     flex: 0 0 auto;
@@ -343,482 +227,286 @@
     height: 18px;
     transition: transform 180ms ease;
   }
-
   .tabby-promo .outer_list:has(> input:checked) > label img.rotate {
     transform: rotate(90deg);
   }
-
   .tabby-promo .group-list {
     display: none;
     margin: 0;
     padding: 0 0 22px;
     list-style: none;
   }
-
-  .tabby-promo .outer_list > input:checked + .group-list {
-    display: block;
-  }
-
-  .tabby-promo .group-list p {
+  .tabby-promo .outer_list > input:checked + .group-list { display: block; }
+  .tabby-promo .group-list p,
+  .tabby-promo .group-list .rte {
     margin: 0 0 16px;
     font-size: 14px;
     line-height: 1.65;
   }
-
-  .tabby-promo .group-list .dot-list {
+  .tabby-promo .group-list .rte p { margin: 0 0 12px; font-size: 14px; line-height: 1.65; }
+  .tabby-promo .group-list .rte ul {
     margin: 0 0 16px 20px;
     list-style: disc;
   }
-
-  .tabby-promo .group-list .dot-list li {
+  .tabby-promo .group-list .rte li {
     margin-bottom: 8px;
     list-style: disc;
     font-size: 14px;
     line-height: 1.6;
   }
 
-  /* RTL Tabby page */
-  .tabby-promo.rtl {
-    direction: rtl;
-    text-align: right;
-    font-family: "Tajawal medium", Tajawal, Arial, sans-serif;
-  }
-
-  .tabby-promo.rtl .outer_list > label img.rotate {
-    order: 0;
-  }
-
-  .tabby-promo.rtl .lists-disc,
-  .tabby-promo.rtl .lists-dec,
-  .tabby-promo.rtl .group-list .dot-list {
-    margin-right: 20px;
-    margin-left: 0;
-  }
-
   @media (min-width: 768px) {
-    .tabby-promo .md\:flex-row {
-      flex-direction: row;
-    }
+    .tabby-promo .md\:flex-row { flex-direction: row; }
   }
 
   @media (min-width: 1024px) {
-    .tabby-promo section {
-      margin-bottom: 152px;
-    }
-
-    .tabby-promo .section-about {
-      padding-top: 128px;
-      padding-bottom: 128px;
-    }
-
-    .tabby-promo .lg\:flex {
-      display: flex;
-    }
-
+    .tabby-promo section { margin-bottom: 152px; }
+    .tabby-promo .section-about { padding-top: 128px; padding-bottom: 128px; }
+    .tabby-promo .lg\:flex { display: flex; }
     .tabby-promo .lg\:grid {
       display: grid;
-    }
-
-    .tabby-promo .lg\:flex-row {
-      flex-direction: row;
-    }
-
-    .tabby-promo .lg\:order-first {
-      order: -1;
-    }
-
-    .tabby-promo .lg\:w-1\/3 {
-      width: 33.333%;
-    }
-
-    .tabby-promo .lg\:w-2\/5 {
-      width: 40%;
-    }
-
-    .tabby-promo .lg\:w-3\/5 {
-      width: 60%;
-    }
-
-    .tabby-promo .lg\:max-w-hero-text-block {
-      max-width: 464px;
-    }
-
-    .tabby-promo .lg\:max-w-hero-image {
-      max-width: 686px;
-    }
-
-    .tabby-promo .lg\:max-w-lg {
-      max-width: 512px;
-    }
-
-    .tabby-promo .lg\:max-w-about-text-block {
-      max-width: 850px;
-    }
-
-    .tabby-promo .lg\:grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-rows: auto 1fr;
     }
-
-    .tabby-promo .col-start-1 {
-      grid-column-start: 1;
-    }
-
-    .tabby-promo .col-span-1 {
-      grid-column: span 1 / span 1;
-    }
-
-    .tabby-promo .row-span-2 {
-      grid-row: span 2 / span 2;
-    }
-
-    .tabby-promo .row-span-1 {
-      grid-row: span 1 / span 1;
-    }
-
-    .tabby-promo .row-start-2 {
-      grid-row-start: 2;
-    }
-
-    .tabby-promo .lg\:-mx-13 {
-      margin-right: -54px;
-      margin-left: -54px;
-    }
-
-    .tabby-promo .lg\:mx-13 {
-      margin-right: 54px;
-      margin-left: 54px;
-    }
-
-    .tabby-promo .lg\:mb-0 {
-      margin-bottom: 0;
-    }
-
-    .tabby-promo .lg\:mb-10 {
-      margin-bottom: 40px;
-    }
-
-    .tabby-promo .lg\:mt-7 {
-      margin-top: 28px;
-    }
-
-    .tabby-promo .lg\:pt-18 {
-      padding-top: 72px;
-    }
-
-    .tabby-promo .lg\:pb-8 {
-      padding-bottom: 32px;
-    }
-
-    .tabby-promo .lg\:pr-3 {
-      padding-right: 12px;
-    }
-
-    .tabby-promo .lg\:text-5xl {
-      font-size: 48px;
-      line-height: 1.15;
-    }
-
-    .tabby-promo .lg\:text-2xl {
-      font-size: 24px;
-      line-height: 1.5;
-    }
-
-    .tabby-promo .lg\:text-lg {
-      font-size: 18px;
-      line-height: 1.5;
-    }
-
-    .tabby-promo .lg\:leading-11 {
-      line-height: 1.3;
-    }
-
-    .tabby-promo .lg\:logo-lg {
-      width: 120px;
-      height: 40px;
-    }
-
-    .tabby-promo .lg\:badge-logo-lg {
-      width: 64px;
-    }
-
-    .tabby-promo .accordion-item {
-      padding-top: 32px;
-    }
-
-    .tabby-promo .accordion {
-      padding-bottom: 32px;
-    }
+    .tabby-promo .lg\:flex-row { flex-direction: row; }
+    .tabby-promo .lg\:order-first { order: -1; }
+    .tabby-promo .lg\:w-1\/3 { width: 33.333%; }
+    .tabby-promo .lg\:w-2\/5 { width: 40%; }
+    .tabby-promo .lg\:w-3\/5 { width: 60%; }
+    .tabby-promo .lg\:max-w-hero-text-block { max-width: 464px; }
+    .tabby-promo .lg\:max-w-hero-image { max-width: 686px; }
+    .tabby-promo .lg\:max-w-lg { max-width: 512px; }
+    .tabby-promo .lg\:max-w-about-text-block { max-width: 850px; }
+    .tabby-promo .col-start-1 { grid-column-start: 1; }
+    .tabby-promo .col-span-1 { grid-column: span 1 / span 1; }
+    .tabby-promo .row-span-2 { grid-row: span 2 / span 2; }
+    .tabby-promo .row-span-1 { grid-row: span 1 / span 1; }
+    .tabby-promo .row-start-2 { grid-row-start: 2; }
+    .tabby-promo .lg\:-mx-13 { margin-right: -54px; margin-left: -54px; }
+    .tabby-promo .lg\:mx-13 { margin-right: 54px; margin-left: 54px; }
+    .tabby-promo .lg\:mb-0 { margin-bottom: 0; }
+    .tabby-promo .lg\:mb-10 { margin-bottom: 40px; }
+    .tabby-promo .lg\:mt-7 { margin-top: 28px; }
+    .tabby-promo .lg\:pt-18 { padding-top: 72px; }
+    .tabby-promo .lg\:pb-8 { padding-bottom: 32px; }
+    .tabby-promo .lg\:pr-3 { padding-right: 12px; }
+    .tabby-promo .lg\:text-5xl { font-size: 48px; line-height: 1.15; }
+    .tabby-promo .lg\:text-2xl { font-size: 24px; line-height: 1.5; }
+    .tabby-promo .lg\:text-lg { font-size: 18px; line-height: 1.5; }
+    .tabby-promo .lg\:leading-11 { line-height: 1.3; }
+    .tabby-promo .lg\:logo-lg { width: 120px; height: 40px; }
+    .tabby-promo .lg\:badge-logo-lg { width: 64px; }
+    .tabby-promo .accordion-item { padding-top: 32px; }
+    .tabby-promo .accordion { padding-bottom: 32px; }
   }
 
   @media (max-width: 767px) {
-    .tabby-promo section {
-      margin-bottom: 54px;
-    }
-
-    .tabby-promo .text-section-title {
-      font-size: 28px;
-    }
-
-    .tabby-promo .outer_list > label {
-      min-height: 52px;
-      font-size: 16px;
-    }
+    .tabby-promo section { margin-bottom: 54px; }
+    .tabby-promo .text-section-title { font-size: 28px; }
+    .tabby-promo .outer_list > label { min-height: 52px; font-size: 16px; }
   }
 
-    /* TABBY TYPOGRAPHY */
-.tabby-promo,
-.tabby-promo p,
-.tabby-promo a,
-.tabby-promo span,
-.tabby-promo li,
-.tabby-promo label,
-.tabby-promo strong,
-.tabby-promo em,
-.tabby-promo small,
-.tabby-promo button,
-.tabby-promo input,
-.tabby-promo textarea,
-.tabby-promo .outer_list > label,
-.tabby-promo .text-working-step,
-.tabby-promo .accordion-title,
-.tabby-promo .accordion-content {
-  font-family: "MaisonNeueBook", MaisonNeueBook, "Helvetica Neue", Helvetica, Arial, sans-serif !important;
-}
+  .tabby-promo,
+  .tabby-promo p,
+  .tabby-promo a,
+  .tabby-promo span,
+  .tabby-promo li,
+  .tabby-promo label,
+  .tabby-promo strong,
+  .tabby-promo em,
+  .tabby-promo .outer_list > label,
+  .tabby-promo .text-working-step {
+    font-family: "MaisonNeueBook", MaisonNeueBook, "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  }
 
-/* Headings */
-.tabby-promo h1,
-.tabby-promo h2,
-.tabby-promo h3,
-.tabby-promo h4,
-.tabby-promo h5,
-.tabby-promo h6,
-.tabby-promo h1 *,
-.tabby-promo h2 *,
-.tabby-promo h3 *,
-.tabby-promo h4 *,
-.tabby-promo h5 *,
-.tabby-promo h6 *,
-.tabby-promo .text-section-title,
-.tabby-promo .text-section-title *,
-.tabby-promo .title-about,
-.tabby-promo .title-about * {
-  font-family: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif !important;
-}
+  .tabby-promo h1,
+  .tabby-promo h2,
+  .tabby-promo h3,
+  .tabby-promo .text-section-title,
+  .tabby-promo .title-about {
+    font-family: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif !important;
+  }
 </style>
-<main class="tabby-promo">
-    <!-- Hero Section -->
+
+<main class="tabby-promo{% if request.locale.iso_code == 'ar' %} rtl{% endif %}">
+  {%- if section.settings.show_hero -%}
     <section>
       <div class="w-full lg:pt-18">
         <div class="flex flex-col md:flex-row flex-wrap justify-between items-center">
           <div class="lg:w-2/5">
             <div class="mt-9 mb-4 lg:mb-10">
-              <a class="inline-block" href="https://tabby.ai" target="_blank">
-                <img class="block w-full max-w-full logo-sm lg:logo-lg" src="https://cdn.shopify.com/s/files/1/0578/5924/4216/files/tabby-logo-en.svg?v=1652910403" alt="tabby">
+              <a class="inline-block" href="{{ section.settings.logo_link | default: 'https://tabby.ai' }}" target="_blank" rel="noopener">
+                <img class="block w-full max-w-full logo-sm lg:logo-lg" src="{{ logo_src }}" alt="{{ section.settings.logo_alt | default: 'tabby' | escape }}" width="120" height="40" loading="lazy">
               </a>
             </div>
             <div class="mb-10 lg:max-w-hero-text-block">
-              <h1 class="text-section-title leading-section-title lg:text-5xl lg:leading-11">Shop now. Pay later with
-                tabby.</h1>
-              <p>We've partnered with tabby to bring you a more rewarding way to shop. tabby lets you split your
-                purchases
-                into 4 interest-free payments with no fees.</p>
+              {%- if section.settings.hero_heading != blank -%}
+                <h1 class="text-section-title leading-section-title lg:text-5xl lg:leading-11">{{ section.settings.hero_heading | escape }}</h1>
+              {%- endif -%}
+              {%- if section.settings.hero_body != blank -%}
+                <div class="rte">{{ section.settings.hero_body }}</div>
+              {%- endif -%}
             </div>
           </div>
           <div class="lg:w-3/5 lg:flex flex-row justify-end">
-            <img class="block w-full lg:max-w-hero-image" src="https://cdn.shopify.com/s/files/1/0578/5924/4216/files/Hero-Banner-EN.png?v=1652910404" alt="Shop now. Pay later with tabby.">
+            <img
+              class="block w-full lg:max-w-hero-image"
+              src="{{ hero_src }}"
+              alt="{{ section.settings.hero_image_alt | default: section.settings.hero_heading | escape }}"
+              width="1400"
+              height="870"
+              loading="lazy"
+            >
           </div>
         </div>
       </div>
     </section>
-    <!-- Hero Section END -->
-    <!-- How it works -->
+  {%- endif -%}
+
+  {%- if section.settings.show_steps -%}
     <section>
       <div class="w-full">
-        <h2 class="text-section-title leading-section-title mb-4 lg:mb-10">Here's how it works</h2>
+        {%- if section.settings.steps_heading != blank -%}
+          <h2 class="text-section-title leading-section-title mb-4 lg:mb-10">{{ section.settings.steps_heading | escape }}</h2>
+        {%- endif -%}
         <div class="flex flex-col lg:flex-row justify-between lg:-mx-13">
-          <div class="flex flex-col w-full lg:w-1/3 mb-12 lg:mb-0 last:mb-0 lg:mx-13">
-            <div class="mb-4 lg:mb-0">
-              <div class="lg:mt-7 mb-2 text-working-step leading-working-step uppercase font-bold text-pine">
-                Step One
-              </div>
-              <div class="pt-3 flex flex-row items-center">
-                <p class="mb-0 ">Choose </p>
-                <div class="w-16 mx-2 p-1.5 rounded-md bg-brand-green badge-logo-sm lg:badge-logo-lg">
-                  <img class="w-full" src="https://cdn.shopify.com/s/files/1/0578/5924/4216/files/tabby-logo-en.svg?v=1652910403" alt="tabby">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'step' -%}
+              {%- liquid
+                if block.settings.image != blank
+                  assign step_img = block.settings.image | image_url: width: 1000
+                else
+                  assign step_img = block.settings.image_url
+                endif
+              -%}
+              <div class="flex flex-col w-full lg:w-1/3 mb-12 lg:mb-0 last:mb-0 lg:mx-13" {{ block.shopify_attributes }}>
+                <div class="mb-4 lg:mb-0">
+                  {%- if block.settings.label != blank -%}
+                    <div class="lg:mt-7 mb-2 text-working-step leading-working-step uppercase font-bold text-pine">
+                      {{ block.settings.label | escape }}
+                    </div>
+                  {%- endif -%}
+                  {%- if block.settings.show_logo_inline -%}
+                    <div class="pt-3 flex flex-row items-center">
+                      {%- if block.settings.text_before != blank -%}
+                        <p class="mb-0">{{ block.settings.text_before | escape }}</p>
+                      {%- endif -%}
+                      <div class="w-16 mx-2 p-1.5 rounded-md bg-brand-green badge-logo-sm lg:badge-logo-lg">
+                        <img class="w-full" src="{{ logo_src }}" alt="{{ section.settings.logo_alt | default: 'tabby' | escape }}" width="64" height="22" loading="lazy">
+                      </div>
+                      {%- if block.settings.text_after != blank -%}
+                        <p class="mb-0">{{ block.settings.text_after | escape }}</p>
+                      {%- endif -%}
+                    </div>
+                  {%- elsif block.settings.body != blank -%}
+                    <div class="rte">{{ block.settings.body }}</div>
+                  {%- endif -%}
                 </div>
-                <p class="mb-0 "> at checkout.</p>
+                {%- if step_img != blank -%}
+                  <img class="lg:order-first block w-full rounded-md" src="{{ step_img }}" alt="{{ block.settings.label | default: block.settings.text_before | escape }}" width="981" height="781" loading="lazy">
+                {%- endif -%}
               </div>
-            </div>
-            <img class="lg:order-first block w-full rounded-md" src="https://cdn.shopify.com/s/files/1/0578/5924/4216/files/Howitworks-EN-1.png?v=1652910404" alt="Step One">
-          </div>
-          <div class="flex flex-col w-full lg:w-1/3 mb-12 lg:mb-0 last:mb-0 lg:mx-13">
-            <div class="mb-4 lg:mb-0">
-              <div class="lg:mt-7 mb-2 text-working-step leading-working-step uppercase font-bold text-pine">
-                Step Two
-              </div>
-              <p class="mb-0">Link any debit or credit card and get instant approval.</p>
-            </div>
-            <img class="lg:order-first block w-full rounded-md" src="https://cdn.shopify.com/s/files/1/0578/5924/4216/files/Howitworks-EN-2.png?v=1652910403" alt="Step Two">
-          </div>
-          <div class="flex flex-col w-full lg:w-1/3 mb-12 lg:mb-0 last:mb-0 lg:mx-13">
-            <div class="mb-4 lg:mb-0">
-              <div class="lg:mt-7 mb-2 text-working-step leading-working-step uppercase font-bold text-pine">
-                Step Three
-              </div>
-              <p class="mb-0">Complete checkout and tabby will remind you when it's time to pay.</p>
-            </div>
-            <img class="lg:order-first block w-full rounded-md" src="https://cdn.shopify.com/s/files/1/0578/5924/4216/files/Howitworks-EN-3.png?v=1652910404" alt="Step Three">
-          </div>
+            {%- endif -%}
+          {%- endfor -%}
         </div>
       </div>
     </section>
-    <!-- How it works END -->
-    <!-- Get the app -->
+  {%- endif -%}
+
+  {%- if section.settings.show_payments -%}
     <section>
       <div class="w-full">
         <div class="lg:grid grid-rows-height-auto grid-cols-2">
           <div class="col-start-1">
-            <h2 class="text-section-title leading-section-title">Making upcoming payments</h2>
-            <p>The best way to track your purchases and upcoming bills is by getting the tabby app.</p>
+            {%- if section.settings.payments_heading != blank -%}
+              <h2 class="text-section-title leading-section-title">{{ section.settings.payments_heading | escape }}</h2>
+            {%- endif -%}
+            {%- if section.settings.payments_intro != blank -%}
+              <div class="rte">{{ section.settings.payments_intro }}</div>
+            {%- endif -%}
           </div>
           <div class="row-span-2 col-span-1 mb-7 lg:mb-0">
-            <img class="block w-full" src="https://cdn.shopify.com/s/files/1/0578/5924/4216/files/Upcoming-Payments-Banner-EN.png?v=1652910403" alt="Get tabby app">
+            <img class="block w-full" src="{{ payments_src }}" alt="{{ section.settings.payments_image_alt | default: section.settings.payments_heading | escape }}" width="1176" height="882" loading="lazy">
           </div>
           <div class="row-start-2 row-span-1 col-start-1 col-span-1">
             <div class="w-full lg:max-w-lg mb-13 lg:pr-3">
-              <p>When you use Visa and Mastercard cards to shop with tabby,
-                your payments are automatically charged.</p>
-              <p>If you paid with a <strong>MADA card</strong>, please follow the steps below:</p>
-              <ol class="lists-dec">
-                <li>Log in to the app or tabby.ai</li>
-                <li>Select the ‘My Payments’ tab</li>
-                <li>Choose the order you want to pay for and follow the steps to make your payment</li>
-              </ol>
+              {%- if section.settings.payments_body != blank -%}
+                <div class="rte">{{ section.settings.payments_body }}</div>
+              {%- endif -%}
             </div>
             <div class="flex flex-row items-center space-s-4">
-              <a class="inline-block" href="https://tabby.onelink.me/J7ue/5b94fa1" target="_blank">
-                <img class="" src="https://cdn.shopify.com/s/files/1/0578/5924/4216/files/get-app-ios.svg?v=1652910403" alt="iOS">
-              </a>
-              <a class="inline-block" href="https://tabby.ai/account/?shortlink=5b94fa1&amp;c=tabby_cashback&amp;pid=website_get_the_app&amp;source_caller=ui" target="_blank">
-                <img class="" src="https://cdn.shopify.com/s/files/1/0578/5924/4216/files/get-app-android.svg?v=1652910403" alt="Android">
-              </a>
+              {%- if section.settings.ios_link != blank -%}
+                <a class="inline-block" href="{{ section.settings.ios_link }}" target="_blank" rel="noopener">
+                  <img src="{{ ios_src }}" alt="{{ section.settings.ios_alt | default: 'iOS' | escape }}" width="145" height="45" loading="lazy">
+                </a>
+              {%- endif -%}
+              {%- if section.settings.android_link != blank -%}
+                <a class="inline-block" href="{{ section.settings.android_link }}" target="_blank" rel="noopener">
+                  <img src="{{ android_src }}" alt="{{ section.settings.android_alt | default: 'Android' | escape }}" width="145" height="44" loading="lazy">
+                </a>
+              {%- endif -%}
             </div>
           </div>
         </div>
       </div>
     </section>
-    <!-- Get the app END -->
-    <!-- FAQ -->
+  {%- endif -%}
+
+  {%- if section.settings.show_faq -%}
     <section>
       <div class="w-full">
-        <h2 class="text-section-title leading-section-title">Frequently asked questions</h2>
+        {%- if section.settings.faq_heading != blank -%}
+          <h2 class="text-section-title leading-section-title">{{ section.settings.faq_heading | escape }}</h2>
+        {%- endif -%}
         <div class="accordion pb-4 lg:pb-8">
           <div class="accordion-item">
-            <div class="accordion-title flex flex-row items-center justify-between lg:text-lg cursor-pointer">
-              <div style="width: 100%;">
-
-                <ul>
-                  <li class="outer_list" id="list1">
-                    <label class="click-label" for="group-1">
-                      <img class="rotate" src="https://cdn.shopify.com/s/files/1/0578/5924/4216/files/chevron-right.svg?v=1652910403">
-                      Who can use tabby?</label>
-                    <input id="group-1" type="checkbox" hidden="">
-
-                    <ul class="group-list">
-                      <p>Any resident of the UAE and KSA that's over the age of 18 can use tabby.</p>
-
-                    </ul>
+            <ul class="faq-list">
+              {%- assign faq_index = 0 -%}
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'faq' -%}
+                  {%- assign faq_index = faq_index | plus: 1 -%}
+                  {%- assign faq_id = 'tabby-faq-' | append: section.id | append: '-' | append: block.id -%}
+                  <li class="outer_list" {{ block.shopify_attributes }}>
+                    <label class="click-label" for="{{ faq_id }}">
+                      <img class="rotate" src="{{ chevron_src }}" alt="" width="18" height="18" loading="lazy">
+                      {{ block.settings.question | escape }}
+                    </label>
+                    <input id="{{ faq_id }}" type="checkbox" hidden>
+                    <div class="group-list">
+                      {%- if block.settings.answer != blank -%}
+                        <div class="rte">{{ block.settings.answer }}</div>
+                      {%- endif -%}
+                    </div>
                   </li>
-                </ul>
-
-                <ul class="nav__list">
-                  <li class="outer_list" id="list2">
-                    <label class="click-label" for="group-2">
-                      <img class="rotate" src="https://cdn.shopify.com/s/files/1/0578/5924/4216/files/chevron-right.svg?v=1652910403">
-                      How much can I spend with tabby?</label>
-                    <input id="group-2" type="checkbox" hidden="">
-
-                    <ul class="group-list">
-                      <p>To keep shopping safe, spending limits are based on a number of factors including the type of
-                        products you're
-                        buying,
-                        the store you're buying from and your history with tabby.</p>
-
-                    </ul>
-                </li>
-</ul>
-
-                <ul class="nav__list">
-                  <li class="outer_list" id="list3">
-                    <label class="click-label" for="group-3">
-                      <img class="rotate" src="https://cdn.shopify.com/s/files/1/0578/5924/4216/files/chevron-right.svg?v=1652910403">
-                      Is tabby free to use?</label>
-                    <input id="group-3" type="checkbox" hidden="">
-
-                    <ul class="group-list">
-                      <p>It is! tabby does not charge interest or fees for any payments that are made on time.</p>
-                    </ul>
-                </li>
-</ul>
-
-                <ul class="nav__list">
-                  <li class="outer_list" id="list4">
-                    <label class="click-label" for="group-4">
-                      <img class="rotate" src="https://cdn.shopify.com/s/files/1/0578/5924/4216/files/chevron-right.svg?v=1652910403">
-                      How do refunds work with tabby?</label>
-                    <input id="group-4" type="checkbox" hidden="">
-
-                    <ul class="group-list">
-                      <p>All refunds will be issued according to the store’s policy for returns and cancellations. Once
-                        the store has
-                        registered
-                        your return or cancellation with tabby, your refund will be processed. Here’s what you can
-                        expect with your
-                        refund:</p>
-
-                      <ul class="dot-list">
-                        <li>If the refunded amount is less than the remaining payments, then the remaining payments will
-                          be
-                          adjusted against
-                          accordingly.</li>
-                        <li>If the refunded amount is more than the remaining payments, then the remaining payments will
-                          be
-                          cancelled and the rest
-                          will be refunded.</li>
-                      </ul>
-                    </ul>
-                </li>
-</ul>
-
-              </div>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+          {%- if section.settings.faq_footer != blank -%}
+            <div class="pt-5">
+              <div class="lg:text-2xl rte">{{ section.settings.faq_footer }}</div>
             </div>
-          </div>
-          <div class="pt-5">
-            <p class="lg:text-2xl">Visit <a href="https://tabby.ai/en-AE/help" target="_blank">tabby's help
-                center</a> to find out more.</p>
-          </div>
+          {%- endif -%}
         </div>
       </div>
     </section>
-    <!-- FAQ END -->
-    <!-- About -->
+  {%- endif -%}
+
+  {%- if section.settings.show_about -%}
     <section class="section-about">
       <div class="w-full max-w-77 m-auto">
         <div class="lg:max-w-about-text-block">
-          <h2 class="text-section-title leading-section-title title-about">About tabby</h2>
-          <p>
-            tabby empowers you with the flexibility and freedom to choose how and when to pay for the things you love.
-            tabby
-            lets you to shop now, pay later and earn cash – without the interest, fees or debt traps.</p>
-          <p>tabby is permitted by Saudi Central Bank, Shari’ah-compliant and PCI DSS certified. <a href="https://tabby.ai" target="_blank">Learn more
-              about tabby.</a>
-          </p>
+          {%- if section.settings.about_heading != blank -%}
+            <h2 class="text-section-title leading-section-title title-about">{{ section.settings.about_heading | escape }}</h2>
+          {%- endif -%}
+          {%- if section.settings.about_body != blank -%}
+            <div class="rte">{{ section.settings.about_body }}</div>
+          {%- endif -%}
         </div>
       </div>
     </section>
-    <!-- About END -->
-  </main>
+  {%- endif -%}
+</main>
 </div>
 
 {% schema %}
@@ -826,7 +514,356 @@
   "name": "KS Tabby",
   "tag": "section",
   "class": "section-ks-tabby",
-  "settings": [],
-  "presets": [{ "name": "KS Tabby" }]
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_hero",
+      "label": "Show hero",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Tabby logo (replace)"
+    },
+    {
+      "type": "text",
+      "id": "logo_url",
+      "label": "Logo URL fallback",
+      "default": "https://cdn.shopify.com/s/files/1/0578/5924/4216/files/tabby-logo-en.svg?v=1652910403"
+    },
+    {
+      "type": "text",
+      "id": "logo_alt",
+      "label": "Logo alt",
+      "default": "tabby"
+    },
+    {
+      "type": "url",
+      "id": "logo_link",
+      "label": "Logo link"
+    },
+    {
+      "type": "text",
+      "id": "hero_heading",
+      "label": "Hero heading",
+      "default": "Shop now. Pay later with tabby."
+    },
+    {
+      "type": "richtext",
+      "id": "hero_body",
+      "label": "Hero body",
+      "default": "<p>We've partnered with tabby to bring you a more rewarding way to shop. tabby lets you split your purchases into 4 interest-free payments with no fees.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image (replace)"
+    },
+    {
+      "type": "text",
+      "id": "hero_image_url",
+      "label": "Hero image URL fallback",
+      "default": "https://cdn.shopify.com/s/files/1/0578/5924/4216/files/Hero-Banner-EN.png?v=1652910404"
+    },
+    {
+      "type": "text",
+      "id": "hero_image_alt",
+      "label": "Hero image alt",
+      "default": "Shop now. Pay later with tabby."
+    },
+    {
+      "type": "header",
+      "content": "How it works"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_steps",
+      "label": "Show how it works",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "steps_heading",
+      "label": "Steps heading",
+      "default": "Here's how it works"
+    },
+    {
+      "type": "header",
+      "content": "Upcoming payments"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payments",
+      "label": "Show payments section",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "payments_heading",
+      "label": "Payments heading",
+      "default": "Making upcoming payments"
+    },
+    {
+      "type": "richtext",
+      "id": "payments_intro",
+      "label": "Payments intro",
+      "default": "<p>The best way to track your purchases and upcoming bills is by getting the tabby app.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "payments_body",
+      "label": "Payments body",
+      "default": "<p>When you use Visa and Mastercard cards to shop with tabby, your payments are automatically charged.</p><p>If you paid with a <strong>MADA card</strong>, please follow the steps below:</p><ol><li>Log in to the app or tabby.ai</li><li>Select the ‘My Payments’ tab</li><li>Choose the order you want to pay for and follow the steps to make your payment</li></ol>"
+    },
+    {
+      "type": "image_picker",
+      "id": "payments_image",
+      "label": "Payments image (replace)"
+    },
+    {
+      "type": "text",
+      "id": "payments_image_url",
+      "label": "Payments image URL fallback",
+      "default": "https://cdn.shopify.com/s/files/1/0578/5924/4216/files/Upcoming-Payments-Banner-EN.png?v=1652910403"
+    },
+    {
+      "type": "text",
+      "id": "payments_image_alt",
+      "label": "Payments image alt",
+      "default": "Get tabby app"
+    },
+    {
+      "type": "image_picker",
+      "id": "ios_badge",
+      "label": "iOS badge (replace)"
+    },
+    {
+      "type": "text",
+      "id": "ios_badge_url",
+      "label": "iOS badge URL fallback",
+      "default": "https://cdn.shopify.com/s/files/1/0578/5924/4216/files/get-app-ios.svg?v=1652910403"
+    },
+    {
+      "type": "url",
+      "id": "ios_link",
+      "label": "iOS app link"
+    },
+    {
+      "type": "text",
+      "id": "ios_alt",
+      "label": "iOS badge alt",
+      "default": "iOS"
+    },
+    {
+      "type": "image_picker",
+      "id": "android_badge",
+      "label": "Android badge (replace)"
+    },
+    {
+      "type": "text",
+      "id": "android_badge_url",
+      "label": "Android badge URL fallback",
+      "default": "https://cdn.shopify.com/s/files/1/0578/5924/4216/files/get-app-android.svg?v=1652910403"
+    },
+    {
+      "type": "url",
+      "id": "android_link",
+      "label": "Android app link"
+    },
+    {
+      "type": "text",
+      "id": "android_alt",
+      "label": "Android badge alt",
+      "default": "Android"
+    },
+    {
+      "type": "header",
+      "content": "FAQ"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_faq",
+      "label": "Show FAQ",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "faq_heading",
+      "label": "FAQ heading",
+      "default": "Frequently asked questions"
+    },
+    {
+      "type": "richtext",
+      "id": "faq_footer",
+      "label": "FAQ footer",
+      "default": "<p>Visit <a href=\"https://tabby.ai/en-AE/help\" target=\"_blank\">tabby's help center</a> to find out more.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "chevron_icon",
+      "label": "FAQ chevron (replace)"
+    },
+    {
+      "type": "text",
+      "id": "chevron_icon_url",
+      "label": "FAQ chevron URL fallback",
+      "default": "https://cdn.shopify.com/s/files/1/0578/5924/4216/files/chevron-right.svg?v=1652910403"
+    },
+    {
+      "type": "header",
+      "content": "About"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_about",
+      "label": "Show about",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "about_heading",
+      "label": "About heading",
+      "default": "About tabby"
+    },
+    {
+      "type": "richtext",
+      "id": "about_body",
+      "label": "About body",
+      "default": "<p>tabby empowers you with the flexibility and freedom to choose how and when to pay for the things you love. tabby lets you to shop now, pay later and earn cash – without the interest, fees or debt traps.</p><p>tabby is permitted by Saudi Central Bank, Shari’ah-compliant and PCI DSS certified. <a href=\"https://tabby.ai\" target=\"_blank\">Learn more about tabby.</a></p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "How-it-works step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Step label",
+          "default": "Step One"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_logo_inline",
+          "label": "Show logo inline (Choose … at checkout)",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "text_before",
+          "label": "Text before logo",
+          "default": "Choose"
+        },
+        {
+          "type": "text",
+          "id": "text_after",
+          "label": "Text after logo",
+          "default": "at checkout."
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Step body"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Step image (replace)"
+        },
+        {
+          "type": "text",
+          "id": "image_url",
+          "label": "Step image URL fallback"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "FAQ item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Who can use tabby?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Any resident of the UAE and KSA that's over the age of 18 can use tabby.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KS Tabby",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "label": "Step One",
+            "show_logo_inline": true,
+            "text_before": "Choose",
+            "text_after": "at checkout.",
+            "image_url": "https://cdn.shopify.com/s/files/1/0578/5924/4216/files/Howitworks-EN-1.png?v=1652910404"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "label": "Step Two",
+            "show_logo_inline": false,
+            "body": "<p>Link any debit or credit card and get instant approval.</p>",
+            "image_url": "https://cdn.shopify.com/s/files/1/0578/5924/4216/files/Howitworks-EN-2.png?v=1652910403"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "label": "Step Three",
+            "show_logo_inline": false,
+            "body": "<p>Complete checkout and tabby will remind you when it's time to pay.</p>",
+            "image_url": "https://cdn.shopify.com/s/files/1/0578/5924/4216/files/Howitworks-EN-3.png?v=1652910404"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Who can use tabby?",
+            "answer": "<p>Any resident of the UAE and KSA that's over the age of 18 can use tabby.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How much can I spend with tabby?",
+            "answer": "<p>To keep shopping safe, spending limits are based on a number of factors including the type of products you're buying, the store you're buying from and your history with tabby.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Is tabby free to use?",
+            "answer": "<p>It is! tabby does not charge interest or fees for any payments that are made on time.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How do refunds work with tabby?",
+            "answer": "<p>All refunds will be issued according to the store’s policy for returns and cancellations. Once the store has registered your return or cancellation with tabby, your refund will be processed. Here’s what you can expect with your refund:</p><ul><li>If the refunded amount is less than the remaining payments, then the remaining payments will be adjusted against accordingly.</li><li>If the refunded amount is more than the remaining payments, then the remaining payments will be cancelled and the rest will be refunded.</li></ul>"
+          }
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}

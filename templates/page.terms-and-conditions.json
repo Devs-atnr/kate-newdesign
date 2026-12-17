@@ -12,27 +12,53 @@
     "customer_care": {
       "type": "ks-customer-care",
       "blocks": {
-        "email": {
-          "type": "email_preferences",
+        "heading_VC4cxM": {
+          "type": "heading",
           "settings": {
-            "title": "Email Preferences",
-            "unsubscribe_label": "Unsubscribe",
-            "or_label": "Or",
-            "signup_label": "Sign Up",
-            "success_message": "Thanks — your email preference was updated.",
-            "account_link": "/account",
-            "note": "<p>To unsubscribe from Kate Spade New York SMS marketing messages, reply STOP at any time to cancel. You can also manage your communication preferences <a href=\"/account\">in your account</a>.</p>"
+            "text": "terms and conditions",
+            "html_tag": "h1",
+            "font_family": "serif",
+            "font_size": 24,
+            "font_weight": "400",
+            "color": "#101820",
+            "text_align": "left",
+            "text_transform": "none",
+            "line_height": "1",
+            "letter_spacing": 0,
+            "margin_bottom": 20
+          }
+        },
+        "accordion_gzBFmz": {
+          "type": "accordion",
+          "settings": {
+            "title": "terms and conditions",
+            "title_size": 14,
+            "title_weight": "400",
+            "table_caption": "",
+            "caption_size": 18,
+            "caption_weight": "400",
+            "table_html": "",
+            "table_head_size": 20,
+            "table_head_weight": "400",
+            "table_cell_size": 12,
+            "table_cell_weight": "400",
+            "body": "<p>welcome to katespade.sa!</p><p>these terms and conditions outline the rules and regulations for the use of katespade.sa website.</p><p>by accessing this website we assume you accept these terms and conditions. do not continue to use katespade.sa if you do not agree to take all of the terms and conditions stated on this page.</p><p>the following terminology applies to these terms and conditions, privacy statement and disclaimer notice and all agreements: \"client\", \"you\" and \"your\" refers to you, the person log on this website and compliant to the company’s terms and conditions. \"the company\", \"ourselves\", \"we\", \"our\" and \"us\", refers to our company. \"party\", \"parties\", or \"us\", refers to both the client and ourselves. all terms refer to the offer, acceptance and consideration of payment necessary to undertake the process of our assistance to the client in the most appropriate manner for the express purpose of meeting the client’s needs in respect of provision of the company’s stated services, in accordance with and subject to, prevailing law of kingdom of saudi arabia. any use of the above terminology or other words in the singular, plural, capitalization and/or he/she or they, are taken as interchangeable and therefore as referring to same.</p><p><strong>cookies</strong></p><p>a cookie is a small removable data file that is stored by your web browser on your computer. cookies allow you to place an order on our website and allow us to enhance and personalize your online browsing and shopping experience. for example, we use cookies to recognize you when you return to our website, to allow us to know your preferences, etc. cookies also allow us to know the bought products. most interactive websites use cookies to let us retrieve the user’s details for each visit. cookies are used by our website to enable the functionality of certain areas to make it easier for people visiting our website. some of our affiliate/advertising partners may also use cookies.</p><p>you can choose to turn off all cookies and to have your computer warn you each time a cookie is being sent. you do this through your browser settings and you could have to modify it. nevertheless, note that if you turn cookies off, you won't have access to many features that make your site experience more efficient and some of our services will not function properly.</p><p>we employ the use of cookies. by accessing katespade.sa, you agreed to use cookies in agreement with the katespade.sa’s privacy policy.</p><p><strong>iframes</strong></p><p>without prior approval and written permission, you may not create frames around our webpages that alter in any way the visual presentation or appearance of our website.</p><p><strong>content liabilities</strong></p><p>we shall not be hold responsible for any content that appears on your website. you agree to protect and defend us against all claims that is rising on your website. no link(s) should appear on any website that may be interpreted as libellous, obscene or criminal, or which infringes, otherwise violates, or advocates the infringement or other violation of, any third party rights.</p><p><strong>our privacy</strong></p><p>please read privacy policy</p><p><strong>reservation of rights</strong></p><p>we reserve the right to request that you remove all links or any particular link to our website. you approve to immediately remove all links to our website upon request. we also reserve the right to amen these terms and conditions and it’s linking policy at any time. by continuously linking to our website, you agree to be bound to and follow these linking terms and conditions.</p><p><strong>removal of link from our website</strong></p><p>if you find any link on our website that is offensive for any reason, you are free to contact and inform us any moment at customercare@katespade.sa . we will consider your request to remove such links but we are not obligated to or to respond to you directly. however, our website may contain misprint.</p><p><strong>disclaimer</strong></p><p>to the maximum extent permitted by applicable law, we exclude all representations, warranties and conditions relating to our website and the use of this website. nothing in this disclaimer will:</p>",
+            "body_size": 14,
+            "body_weight": "400"
           }
         }
       },
       "block_order": [
-        "email"
+        "heading_VC4cxM",
+        "accordion_gzBFmz"
       ],
       "settings": {
         "heading": "Customer Care",
+        "content_title": "",
         "menu": "customer-care-1",
-        "sidebar_bg": "#FCFAEA",
+        "sidebar_bg": "#fcfaea",
         "sidebar_width": 32,
+        "sidebar_align": "right",
         "sidebar_heading_size": 22,
         "category_size": 18,
         "link_size": 14,
@@ -41,7 +67,7 @@
         "sidebar_pad_top": 48,
         "sidebar_pad_bottom": 48,
         "sidebar_pad_x": 36,
-        "content_bg": "#FFFFFF",
+        "content_bg": "#ffffff",
         "brand_name": "Kate Spade New York",
         "form_width": 420,
         "title_size": 34,
@@ -51,13 +77,13 @@
         "content_pad_left": 116,
         "content_pad_right": 48,
         "content_pad_bottom": 64,
-        "error_color": "#B50042",
-        "input_border": "#C8C8C8",
+        "error_color": "#b50042",
+        "input_border": "#c8c8c8",
         "placeholder_color": "#888888",
         "input_height": 44,
         "input_pad_x": 15,
         "input_font_size": 14,
-        "btn_border": "#BEBEBE",
+        "btn_border": "#bebebe",
         "btn_height": 50,
         "btn_font_size": 13,
         "btn_margin_top": 24,
@@ -74,44 +100,69 @@
           "type": "column",
           "settings": {
             "icon_key": "track",
+            "icon_url": "",
             "heading": "Track Your Order",
             "link_label": "Customer Care",
-            "link_url": "/pages/track-your-order"
+            "link_url": "/pages/track-your-order",
+            "line_1": "",
+            "line_1_url": "",
+            "line_2": "",
+            "richtext": ""
           }
         },
         "call": {
           "type": "column",
           "settings": {
             "icon_key": "call",
+            "icon_url": "",
             "heading": "Give Us A Call",
+            "link_label": "",
+            "link_url": "",
             "line_1": "866-999-5283",
             "line_1_url": "tel:+18669995283",
-            "line_2": "7AM - 2AM EST"
+            "line_2": "7AM - 2AM EST",
+            "richtext": ""
           }
         },
         "chat": {
           "type": "column",
           "settings": {
             "icon_key": "chat",
+            "icon_url": "",
             "heading": "Live Chat",
+            "link_label": "",
+            "link_url": "",
             "line_1": "Chat With Us",
-            "line_2": "7AM - 2AM EST"
+            "line_1_url": "",
+            "line_2": "7AM - 2AM EST",
+            "richtext": ""
           }
         },
         "email": {
           "type": "column",
           "settings": {
             "icon_key": "email",
+            "icon_url": "",
             "heading": "Contact Us",
             "link_label": "Email Us",
-            "link_url": "/pages/contact-us"
+            "link_url": "/pages/contact-us",
+            "line_1": "",
+            "line_1_url": "",
+            "line_2": "",
+            "richtext": ""
           }
         },
         "feedback": {
           "type": "column",
           "settings": {
             "icon_key": "feedback",
+            "icon_url": "",
             "heading": "Share Your Feedback",
+            "link_label": "",
+            "link_url": "",
+            "line_1": "",
+            "line_1_url": "",
+            "line_2": "",
             "richtext": "<p>Make katespade.com even better by telling us about your experience <a href=\"#\">here</a>.</p>"
           }
         }
@@ -124,7 +175,8 @@
         "feedback"
       ],
       "settings": {
-        "bg": "#FCF7E6",
+        "aria_label": "Customer care",
+        "bg": "#fcf7e6",
         "pad_y": 48,
         "pad_x": 48,
         "col_gap": 16,

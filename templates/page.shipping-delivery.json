@@ -3,18 +3,52 @@
     "customer_care": {
       "type": "ks-customer-care",
       "blocks": {
-        "accordion_bitpaQ": {
+        "accordion_shipping": {
           "type": "accordion",
           "settings": {
-            "title": "Shipping Rates",
+            "title": "Shipping Information",
             "table_caption": "",
-            "table_html": "<div class=\"ks-ship-table\"><table><colgroup><col style=\"width:38%\"><col style=\"width:22%\"><col style=\"width:40%\"></colgroup><thead><tr><th>Order Limit</th><th>Price</th><th>Delivery Time</th></tr></thead><tbody><tr><td>Orders More Than 500 SR</td><td>Free</td><td>3-4 business days</td></tr><tr><td>Orders Less Than 500 SR</td><td>50 SAR</td><td>3-4 business days</td></tr></tbody></table></div>",
-            "body": ""
+            "body": "",
+            "table_html": ""
+          }
+        },
+        "table_rates": {
+          "type": "table",
+          "settings": {
+            "caption": "",
+            "col_1": "Order Limit",
+            "col_2": "Price",
+            "col_3": "Delivery Time",
+            "col_4": "",
+            "col_5": ""
+          }
+        },
+        "row_1": {
+          "type": "table_row",
+          "settings": {
+            "cell_1": "Orders More Than 500 SR",
+            "cell_2": "Free",
+            "cell_3": "3-4 business days",
+            "cell_4": "",
+            "cell_5": ""
+          }
+        },
+        "row_2": {
+          "type": "table_row",
+          "settings": {
+            "cell_1": "Orders Less Than 500 SR",
+            "cell_2": "50 SAR",
+            "cell_3": "3-4 business days",
+            "cell_4": "",
+            "cell_5": ""
           }
         }
       },
       "block_order": [
-        "accordion_bitpaQ"
+        "accordion_shipping",
+        "table_rates",
+        "row_1",
+        "row_2"
       ],
       "settings": {
         "heading": "Customer Care",

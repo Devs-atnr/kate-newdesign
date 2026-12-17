@@ -328,7 +328,8 @@
     color: #000 !important;
   }
 
-  #shopify-section-{{ section.id }} .ks-cc__table-wrap th {
+  #shopify-section-{{ section.id }} .ks-cc__table-wrap th,
+  #shopify-section-{{ section.id }} .ks-cc__dyn-table th {
     font-family: var(--ks-cc-serif) !important;
     font-size: 20px !important;
     font-weight: 400 !important;
@@ -338,7 +339,8 @@
     text-transform: none !important;
   }
 
-  #shopify-section-{{ section.id }} .ks-cc__table-wrap td {
+  #shopify-section-{{ section.id }} .ks-cc__table-wrap td,
+  #shopify-section-{{ section.id }} .ks-cc__dyn-table td {
     font-family: var(--ks-cc-sans) !important;
     font-size: 12px !important;
     font-weight: 400 !important;
@@ -346,6 +348,12 @@
     text-align: left !important;
     background: #fff !important;
     text-transform: none !important;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__dyn-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__block-title {
@@ -679,7 +687,7 @@
   <div class="ks-cc__main">
     {%- if section.blocks.size == 0 -%}
       <div class="ks-cc__block">
-        <p class="ks-cc__empty">Add an Email preferences or Accordion block.</p>
+        <p class="ks-cc__empty">Add an Email preferences or Accordion block. For tables: Accordion → Table → Table row.</p>
       </div>
     {%- endif -%}
 
@@ -725,11 +733,105 @@
                   {%- if block.settings.table_caption != blank -%}
                     <p class="ks-cc__acc-caption">{{ block.settings.table_caption | escape }}</p>
                   {%- endif -%}
-                  {%- if block.settings.table_html != blank -%}
-                    <div class="ks-cc__table-wrap">{{ block.settings.table_html }}</div>
-                  {%- endif -%}
                   {%- if block.settings.body != blank -%}
                     {{ block.settings.body }}
+                  {%- endif -%}
+
+                  {%- comment -%} Child blocks until next Accordion: Table, Table row, Text {%- endcomment -%}
+                  {%- assign ks_cc_after = false -%}
+                  {%- assign ks_cc_in_table = false -%}
+                  {%- for child in section.blocks -%}
+                    {%- if child.id == block.id -%}
+                      {%- assign ks_cc_after = true -%}
+                      {%- continue -%}
+                    {%- endif -%}
+                    {%- unless ks_cc_after -%}
+                      {%- continue -%}
+                    {%- endunless -%}
+                    {%- if child.type == 'accordion' or child.type == 'email_preferences' or child.type == 'page' -%}
+                      {%- break -%}
+                    {%- endif -%}
+
+                    {%- case child.type -%}
+                      {%- when 'table' -%}
+                        {%- if ks_cc_in_table -%}
+                          </tbody></table></div>
+                          {%- assign ks_cc_in_table = false -%}
+                        {%- endif -%}
+                        {%- liquid
+                          assign col_count = 0
+                          if child.settings.col_1 != blank
+                            assign col_count = col_count | plus: 1
+                          endif
+                          if child.settings.col_2 != blank
+                            assign col_count = col_count | plus: 1
+                          endif
+                          if child.settings.col_3 != blank
+                            assign col_count = col_count | plus: 1
+                          endif
+                          if child.settings.col_4 != blank
+                            assign col_count = col_count | plus: 1
+                          endif
+                          if child.settings.col_5 != blank
+                            assign col_count = col_count | plus: 1
+                          endif
+                        -%}
+                        {%- if child.settings.caption != blank -%}
+                          <p class="ks-cc__acc-caption">{{ child.settings.caption | escape }}</p>
+                        {%- endif -%}
+                        {%- if col_count > 0 -%}
+                          <div class="ks-cc__table-wrap" {{ child.shopify_attributes }}>
+                            <table class="ks-cc__dyn-table">
+                              <thead>
+                                <tr>
+                                  {%- if child.settings.col_1 != blank -%}<th>{{ child.settings.col_1 | escape }}</th>{%- endif -%}
+                                  {%- if child.settings.col_2 != blank -%}<th>{{ child.settings.col_2 | escape }}</th>{%- endif -%}
+                                  {%- if child.settings.col_3 != blank -%}<th>{{ child.settings.col_3 | escape }}</th>{%- endif -%}
+                                  {%- if child.settings.col_4 != blank -%}<th>{{ child.settings.col_4 | escape }}</th>{%- endif -%}
+                                  {%- if child.settings.col_5 != blank -%}<th>{{ child.settings.col_5 | escape }}</th>{%- endif -%}
+                                </tr>
+                              </thead>
+                              <tbody>
+                          {%- assign ks_cc_in_table = true -%}
+                          {%- assign ks_cc_table_col1 = child.settings.col_1 -%}
+                          {%- assign ks_cc_table_col2 = child.settings.col_2 -%}
+                          {%- assign ks_cc_table_col3 = child.settings.col_3 -%}
+                          {%- assign ks_cc_table_col4 = child.settings.col_4 -%}
+                          {%- assign ks_cc_table_col5 = child.settings.col_5 -%}
+                        {%- endif -%}
+
+                      {%- when 'table_row' -%}
+                        {%- if ks_cc_in_table -%}
+                          <tr {{ child.shopify_attributes }}>
+                            {%- if ks_cc_table_col1 != blank -%}<td>{{ child.settings.cell_1 | escape }}</td>{%- endif -%}
+                            {%- if ks_cc_table_col2 != blank -%}<td>{{ child.settings.cell_2 | escape }}</td>{%- endif -%}
+                            {%- if ks_cc_table_col3 != blank -%}<td>{{ child.settings.cell_3 | escape }}</td>{%- endif -%}
+                            {%- if ks_cc_table_col4 != blank -%}<td>{{ child.settings.cell_4 | escape }}</td>{%- endif -%}
+                            {%- if ks_cc_table_col5 != blank -%}<td>{{ child.settings.cell_5 | escape }}</td>{%- endif -%}
+                          </tr>
+                        {%- endif -%}
+
+                      {%- when 'richtext' -%}
+                        {%- if ks_cc_in_table -%}
+                          </tbody></table></div>
+                          {%- assign ks_cc_in_table = false -%}
+                        {%- endif -%}
+                        <div class="ks-cc__acc-text" {{ child.shopify_attributes }}>
+                          {%- if child.settings.title != blank -%}
+                            <p class="ks-cc__acc-caption">{{ child.settings.title | escape }}</p>
+                          {%- endif -%}
+                          {%- if child.settings.body != blank -%}
+                            {{ child.settings.body }}
+                          {%- endif -%}
+                        </div>
+                    {%- endcase -%}
+                  {%- endfor -%}
+                  {%- if ks_cc_in_table -%}
+                    </tbody></table></div>
+                  {%- endif -%}
+
+                  {%- if block.settings.table_html != blank -%}
+                    <div class="ks-cc__table-wrap">{{ block.settings.table_html }}</div>
                   {%- endif -%}
                 </div>
               </div>
@@ -741,8 +843,8 @@
 
     {%- for block in section.blocks -%}
       {%- case block.type -%}
-        {%- when 'accordion' -%}
-          {%- comment -%} Rendered above in accordion group {%- endcomment -%}
+        {%- when 'accordion', 'table', 'table_row' -%}
+          {%- comment -%} Rendered inside accordion group above {%- endcomment -%}
         {%- when 'email_preferences' -%}
           <div class="ks-cc__block" {{ block.shopify_attributes }} data-ks-cc-email>
             {%- if block.settings.title != blank -%}
@@ -819,14 +921,32 @@
           </div>
 
         {%- when 'richtext' -%}
-          <div class="ks-cc__block" {{ block.shopify_attributes }}>
-            {%- if block.settings.title != blank -%}
-              <h1 class="ks-cc__block-title">{{ block.settings.title | escape }}</h1>
-            {%- endif -%}
-            {%- if block.settings.body != blank -%}
-              <div class="ks-cc__rte">{{ block.settings.body }}</div>
-            {%- endif -%}
-          </div>
+          {%- liquid
+            assign ks_cc_skip_rte = false
+            assign ks_cc_in_acc_group = false
+            for b in section.blocks
+              if b.type == 'accordion'
+                assign ks_cc_in_acc_group = true
+              elsif b.type == 'email_preferences' or b.type == 'page'
+                assign ks_cc_in_acc_group = false
+              elsif b.id == block.id
+                if ks_cc_in_acc_group
+                  assign ks_cc_skip_rte = true
+                endif
+                break
+              endif
+            endfor
+          -%}
+          {%- unless ks_cc_skip_rte -%}
+            <div class="ks-cc__block" {{ block.shopify_attributes }}>
+              {%- if block.settings.title != blank -%}
+                <h1 class="ks-cc__block-title">{{ block.settings.title | escape }}</h1>
+              {%- endif -%}
+              {%- if block.settings.body != blank -%}
+                <div class="ks-cc__rte">{{ block.settings.body }}</div>
+              {%- endif -%}
+            </div>
+          {%- endunless -%}
 
         {%- when 'page' -%}
           <div class="ks-cc__block" {{ block.shopify_attributes }}>
@@ -1373,6 +1493,10 @@
       "name": "Accordion",
       "settings": [
         {
+          "type": "paragraph",
+          "content": "Add a Table block under this accordion, then add Table row blocks for each row."
+        },
+        {
           "type": "text",
           "id": "title",
           "label": "Title",
@@ -1381,17 +1505,95 @@
         {
           "type": "text",
           "id": "table_caption",
-          "label": "Table caption"
-        },
-        {
-          "type": "html",
-          "id": "table_html",
-          "label": "Table HTML"
+          "label": "Caption (optional)"
         },
         {
           "type": "richtext",
           "id": "body",
           "label": "Body"
+        },
+        {
+          "type": "html",
+          "id": "table_html",
+          "label": "Advanced: Table HTML override"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "name": "Table",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Place under an Accordion. Fill only the columns you need (leave blank to hide). Then add Table row blocks below."
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption (optional)"
+        },
+        {
+          "type": "text",
+          "id": "col_1",
+          "label": "Column 1 header",
+          "default": "Column 1"
+        },
+        {
+          "type": "text",
+          "id": "col_2",
+          "label": "Column 2 header",
+          "default": "Column 2"
+        },
+        {
+          "type": "text",
+          "id": "col_3",
+          "label": "Column 3 header"
+        },
+        {
+          "type": "text",
+          "id": "col_4",
+          "label": "Column 4 header"
+        },
+        {
+          "type": "text",
+          "id": "col_5",
+          "label": "Column 5 header"
+        }
+      ]
+    },
+    {
+      "type": "table_row",
+      "name": "Table row",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Place directly under a Table block. Match cells to the table columns."
+        },
+        {
+          "type": "text",
+          "id": "cell_1",
+          "label": "Column 1 cell",
+          "default": "Row value"
+        },
+        {
+          "type": "text",
+          "id": "cell_2",
+          "label": "Column 2 cell"
+        },
+        {
+          "type": "text",
+          "id": "cell_3",
+          "label": "Column 3 cell"
+        },
+        {
+          "type": "text",
+          "id": "cell_4",
+          "label": "Column 4 cell"
+        },
+        {
+          "type": "text",
+          "id": "cell_5",
+          "label": "Column 5 cell"
         }
       ]
     },

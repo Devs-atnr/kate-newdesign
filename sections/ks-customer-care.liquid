@@ -267,18 +267,35 @@
     display: block;
   }
 
-  #shopify-section-{{ section.id }} .ks-cc__acc-panel p {
-    margin: 0 0 0.9em;
+  #shopify-section-{{ section.id }} .ks-cc__acc-body {
+    text-align: left;
   }
 
-  #shopify-section-{{ section.id }} .ks-cc__acc-panel p:last-child {
+  #shopify-section-{{ section.id }} .ks-cc__acc-panel p,
+  #shopify-section-{{ section.id }} .ks-cc__acc-body p {
+    margin: 0 0 1em;
+    text-align: left;
+    line-height: 1.55;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__acc-panel p:last-child,
+  #shopify-section-{{ section.id }} .ks-cc__acc-body p:last-child {
     margin-bottom: 0;
   }
 
-  #shopify-section-{{ section.id }} .ks-cc__acc-panel strong {
+  #shopify-section-{{ section.id }} .ks-cc__acc-panel strong,
+  #shopify-section-{{ section.id }} .ks-cc__acc-body strong {
+    display: inline;
+    font-weight: 700;
+  }
+
+  /* Standalone bold line = subheading (e.g. POLICY CLAUSE) */
+  #shopify-section-{{ section.id }} .ks-cc__acc-panel p > strong:only-child,
+  #shopify-section-{{ section.id }} .ks-cc__acc-body p > strong:only-child {
     display: block;
-    margin: 1em 0 0.35em;
-    font-weight: 500;
+    margin: 0;
+    font-weight: 700;
+    line-height: 1.35;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__acc-caption {
@@ -806,7 +823,7 @@
                     <div class="ks-cc__table-wrap">{{ block.settings.table_html }}</div>
                   {%- endif -%}
                   {%- if block.settings.body != blank -%}
-                    {{ block.settings.body }}
+                    <div class="ks-cc__acc-body">{{ block.settings.body }}</div>
                   {%- endif -%}
                 </div>
               </div>

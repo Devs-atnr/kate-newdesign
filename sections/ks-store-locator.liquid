@@ -137,8 +137,13 @@
       color: #fff;
       cursor: pointer;
     }
-    .ks-stores__filter {
+    .ks-stores__filter-wrap {
+      position: relative;
       flex: 0 0 42px;
+    }
+    .ks-stores__filter {
+      width: 42px;
+      height: 42px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -146,6 +151,76 @@
       background: #fff;
       color: #111;
       cursor: pointer;
+    }
+    .ks-stores__filter.is-open,
+    .ks-stores__filter:hover { border-color: #111; }
+    .ks-stores__filter-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      z-index: 20;
+      width: 260px;
+      padding: 18px 18px 14px;
+      background: #fff;
+      box-shadow: 0 4px 18px rgba(0,0,0,.18);
+      border: 1px solid #eee;
+    }
+    .ks-stores__filter-menu.is-open { display: block; }
+    .ks-stores__filter-group + .ks-stores__filter-group {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--ks-line);
+    }
+    .ks-stores__filter-heading {
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--ks-line);
+      font-size: 14px;
+      font-weight: 700;
+      color: #000;
+    }
+    .ks-stores__filter-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .ks-stores__filter-list label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: #222;
+      cursor: pointer;
+      user-select: none;
+    }
+    .ks-stores__filter-list input {
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      border: 1px solid #bdbdbd;
+      background: #fff;
+      position: relative;
+      flex: 0 0 16px;
+      cursor: pointer;
+    }
+    .ks-stores__filter-list input:checked {
+      background: #000;
+      border-color: #000;
+    }
+    .ks-stores__filter-list input:checked::after {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 1px;
+      width: 5px;
+      height: 9px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
     }
     .ks-stores__meta {
       margin: 14px 0 0;
@@ -292,14 +367,14 @@
     .ks-stores__hours[hidden] { display: none; }
 
     .ks-stores__pin {
-      width: 28px;
-      height: 36px;
-      margin-left: -14px;
-      margin-top: -36px;
+      width: 30px;
+      height: 38px;
+      margin-left: -15px;
+      margin-top: -38px;
       background: transparent;
       border: 0;
     }
-    .ks-stores__pin svg { display: block; width: 28px; height: 36px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+    .ks-stores__pin svg { display: block; width: 30px; height: 38px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
     .ks-stores__popup {
       font-size: 12px;
       line-height: 1.35;
@@ -383,14 +458,36 @@
             </svg>
           </button>
         </form>
-        <button type="button" class="ks-stores__filter" data-ks-stores-filter aria-label="Filter" title="Filter" hidden>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 7h16M7 12h10M10 17h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            <circle cx="8" cy="7" r="1.6" fill="currentColor"/>
-            <circle cx="15" cy="12" r="1.6" fill="currentColor"/>
-            <circle cx="12" cy="17" r="1.6" fill="currentColor"/>
-          </svg>
-        </button>
+        <div class="ks-stores__filter-wrap">
+          <button type="button" class="ks-stores__filter" data-ks-stores-filter aria-label="Filter" title="Filter" aria-expanded="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M7 12h10M10 17h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="8" cy="7" r="1.6" fill="currentColor"/>
+              <circle cx="15" cy="12" r="1.6" fill="currentColor"/>
+              <circle cx="12" cy="17" r="1.6" fill="currentColor"/>
+            </svg>
+          </button>
+          <div class="ks-stores__filter-menu" data-ks-stores-filter-menu hidden>
+            <div class="ks-stores__filter-group">
+              <h3 class="ks-stores__filter-heading">Store Types</h3>
+              <ul class="ks-stores__filter-list">
+                <li><label><input type="checkbox" name="store-type" value="outlet" checked data-ks-filter-type> Kate Spade Outlet</label></li>
+                <li><label><input type="checkbox" name="store-type" value="kate-spade" checked data-ks-filter-type> Kate Spade</label></li>
+              </ul>
+            </div>
+            <div class="ks-stores__filter-group">
+              <h3 class="ks-stores__filter-heading">Products</h3>
+              <ul class="ks-stores__filter-list">
+                <li><label><input type="checkbox" name="product" value="clothing" checked data-ks-filter-product> Clothing</label></li>
+                <li><label><input type="checkbox" name="product" value="jewelry" checked data-ks-filter-product> Jewelry</label></li>
+                <li><label><input type="checkbox" name="product" value="handbag" checked data-ks-filter-product> Handbag</label></li>
+                <li><label><input type="checkbox" name="product" value="accessories" checked data-ks-filter-product> Accessories</label></li>
+                <li><label><input type="checkbox" name="product" value="tech" checked data-ks-filter-product> Tech</label></li>
+                <li><label><input type="checkbox" name="product" value="shoes" checked data-ks-filter-product> Shoes</label></li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
       <p class="ks-stores__meta">Found <span data-ks-stores-count>{{ store_count }}</span> location{% if store_count != 1 %}s{% endif %}</p>
     </div>
@@ -446,6 +543,8 @@
           data-lat="{{ lat }}"
           data-lng="{{ lng }}"
           data-name="{{ block.settings.name | escape }}"
+          data-store-type="{{ block.settings.store_type | default: 'kate-spade' }}"
+          data-products="{{ block.settings.products | default: 'clothing,jewelry,handbag,accessories,tech,shoes' | strip | downcase | replace: ', ', ',' }}"
           data-times='{{ times_json }}'
           data-timezone="{{ block.settings.timezone | default: 'Asia/Riyadh' }}"
           data-search="{{ block.settings.name | append: ' ' | append: block.settings.subline | append: ' ' | append: block.settings.address | append: ' ' | append: block.settings.city | downcase | escape }}"
@@ -523,19 +622,24 @@
     var form = root.querySelector('[data-ks-stores-search]');
     var input = form && form.querySelector('input');
     var locateBtn = root.querySelector('[data-ks-stores-locate]');
+    var filterBtn = root.querySelector('[data-ks-stores-filter]');
+    var filterMenu = root.querySelector('[data-ks-stores-filter-menu]');
     var map = null;
     var markers = {};
     var userMarker = null;
-    var userOrigin = null;
+    var userOrigin = {
+      lat: parseFloat(mapEl && mapEl.getAttribute('data-lat')) || 24.7568,
+      lng: parseFloat(mapEl && mapEl.getAttribute('data-lng')) || 46.6300
+    };
 
-    function pinIcon(active) {
+    function numberedIcon(num, active) {
       var fill = active ? '#c41e3a' : '#111';
       return L.divIcon({
         className: 'ks-stores__pin',
-        html: '<svg viewBox="0 0 28 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14 0C6.268 0 0 6.268 0 14c0 10.5 14 22 14 22s14-11.5 14-22C28 6.268 21.732 0 14 0z" fill="' + fill + '"/><circle cx="14" cy="14" r="5" fill="#fff"/></svg>',
-        iconSize: [28, 36],
-        iconAnchor: [14, 36],
-        popupAnchor: [0, -30]
+        html: '<svg viewBox="0 0 30 38" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15 0C6.7 0 0 6.7 0 15c0 11.2 15 23 15 23s15-11.8 15-23C30 6.7 23.3 0 15 0z" fill="' + fill + '"/><text x="15" y="17.5" text-anchor="middle" fill="#fff" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">' + num + '</text></svg>',
+        iconSize: [30, 38],
+        iconAnchor: [15, 38],
+        popupAnchor: [0, -32]
       });
     }
 
@@ -548,13 +652,34 @@
       if (meta) meta.innerHTML = 'Found <span data-ks-stores-count">' + n + '</span> location' + (n === 1 ? '' : 's');
     }
 
+    function selectedValues(selector) {
+      return Array.prototype.slice.call(root.querySelectorAll(selector + ':checked')).map(function (el) {
+        return el.value;
+      });
+    }
+
     function refreshPins() {
       visibleCards().forEach(function (card, i) {
+        var n = i + 1;
+        card.setAttribute('data-index', String(n));
         var id = card.getAttribute('data-store-id');
         if (markers[id]) {
-          markers[id].setIcon(pinIcon(card.classList.contains('is-active')));
-          markers[id].setZIndexOffset(card.classList.contains('is-active') ? 1000 : i);
+          markers[id].setIcon(numberedIcon(n, card.classList.contains('is-active')));
+          markers[id].setZIndexOffset(card.classList.contains('is-active') ? 1000 : n);
         }
+      });
+    }
+
+    function updateDistances(origin) {
+      if (!origin) return;
+      userOrigin = origin;
+      cards.forEach(function (card) {
+        var lat = parseFloat(card.getAttribute('data-lat'));
+        var lng = parseFloat(card.getAttribute('data-lng'));
+        var distEl = card.querySelector('[data-ks-distance]');
+        if (!distEl || isNaN(lat) || isNaN(lng)) return;
+        distEl.textContent = formatDistance(distanceKm(origin, { lat: lat, lng: lng }));
+        distEl.hidden = false;
       });
     }
 
@@ -598,10 +723,23 @@
 
     function filterStores(query) {
       var q = (query || '').trim().toLowerCase();
+      var types = selectedValues('[data-ks-filter-type]');
+      var products = selectedValues('[data-ks-filter-product]');
       var shown = 0;
       cards.forEach(function (card) {
         var hay = (card.getAttribute('data-search') || '').toLowerCase();
-        var match = !q || hay.indexOf(q) !== -1;
+        var type = (card.getAttribute('data-store-type') || 'kate-spade').toLowerCase();
+        var storeProducts = (card.getAttribute('data-products') || '')
+          .toLowerCase()
+          .split(',')
+          .map(function (p) { return p.trim(); })
+          .filter(Boolean);
+        var matchQuery = !q || hay.indexOf(q) !== -1;
+        var matchType = !types.length || types.indexOf(type) !== -1;
+        var matchProduct = !products.length || storeProducts.some(function (p) {
+          return products.indexOf(p) !== -1;
+        });
+        var match = matchQuery && matchType && matchProduct;
         if (match) {
           card.removeAttribute('hidden');
           shown += 1;
@@ -621,6 +759,16 @@
       fitVisible();
     }
 
+    function toggleFilterMenu(force) {
+      if (!filterBtn || !filterMenu) return;
+      var open = typeof force === 'boolean' ? force : !filterMenu.classList.contains('is-open');
+      filterMenu.classList.toggle('is-open', open);
+      filterBtn.classList.toggle('is-open', open);
+      filterBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) filterMenu.removeAttribute('hidden');
+      else filterMenu.setAttribute('hidden', '');
+    }
+
     function distanceKm(a, b) {
       var toRad = Math.PI / 180;
       var dLat = (b.lat - a.lat) * toRad;
@@ -638,7 +786,7 @@
     }
 
     function sortByDistance(origin) {
-      userOrigin = origin;
+      updateDistances(origin);
       cards.sort(function (a, b) {
         var la = parseFloat(a.getAttribute('data-lat'));
         var ln = parseFloat(a.getAttribute('data-lng'));
@@ -648,16 +796,7 @@
         var db = isNaN(lb) || isNaN(lnb) ? 1e9 : distanceKm(origin, { lat: lb, lng: lnb });
         return da - db;
       });
-      cards.forEach(function (card) {
-        list.appendChild(card);
-        var lat = parseFloat(card.getAttribute('data-lat'));
-        var lng = parseFloat(card.getAttribute('data-lng'));
-        var distEl = card.querySelector('[data-ks-distance]');
-        if (distEl && !isNaN(lat) && !isNaN(lng)) {
-          distEl.textContent = formatDistance(distanceKm(origin, { lat: lat, lng: lng }));
-          distEl.hidden = false;
-        }
-      });
+      cards.forEach(function (card) { list.appendChild(card); });
     }
 
     function parseClock(str) {
@@ -767,19 +906,20 @@
         attribution: '&copy; OpenStreetMap'
       }).addTo(map);
 
-      cards.forEach(function (card) {
+      cards.forEach(function (card, i) {
         var lat = parseFloat(card.getAttribute('data-lat'));
         var lng = parseFloat(card.getAttribute('data-lng'));
         if (isNaN(lat) || isNaN(lng)) return;
         var id = card.getAttribute('data-store-id');
         var name = card.getAttribute('data-name') || 'Kate Spade';
-        var marker = L.marker([lat, lng], { icon: pinIcon(false) }).addTo(map);
+        var marker = L.marker([lat, lng], { icon: numberedIcon(i + 1, false) }).addTo(map);
         marker.bindPopup('<div class="ks-stores__popup"><strong>' + name + '</strong></div>');
         marker.on('click', function () { activateCard(card, true); });
         markers[id] = marker;
         updateStatus(card);
       });
 
+      updateDistances(userOrigin);
       fitVisible();
       setTimeout(function () { map.invalidateSize(); fitVisible(); }, 150);
     }
@@ -803,7 +943,20 @@
     if (input) input.addEventListener('input', function () { filterStores(input.value); });
     if (locateBtn) locateBtn.addEventListener('click', locateMe);
 
+    if (filterBtn && filterMenu) {
+      filterBtn.addEventListener('click', function (event) {
+        event.stopPropagation();
+        toggleFilterMenu();
+      });
+      filterMenu.addEventListener('click', function (event) { event.stopPropagation(); });
+      filterMenu.addEventListener('change', function () {
+        filterStores(input && input.value);
+      });
+      document.addEventListener('click', function () { toggleFilterMenu(false); });
+    }
+
     updateCount(cards.length);
+    updateDistances(userOrigin);
     if (document.readyState === 'complete') initMap();
     else window.addEventListener('load', initMap);
   })();
@@ -863,6 +1016,23 @@
         { "type": "text", "id": "subline", "label": "Floor / gate detail" },
         { "type": "text", "id": "city", "label": "City", "default": "Riyadh" },
         { "type": "textarea", "id": "address", "label": "Full address" },
+        {
+          "type": "select",
+          "id": "store_type",
+          "label": "Store type",
+          "default": "kate-spade",
+          "options": [
+            { "value": "kate-spade", "label": "Kate Spade" },
+            { "value": "outlet", "label": "Kate Spade Outlet" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "products",
+          "label": "Products (comma-separated)",
+          "info": "clothing, jewelry, handbag, accessories, tech, shoes",
+          "default": "clothing,jewelry,handbag,accessories,tech,shoes"
+        },
         { "type": "url", "id": "store_url", "label": "Explore This Shop URL" },
         { "type": "text", "id": "hours_1", "label": "Hours line 1" },
         { "type": "text", "id": "hours_2", "label": "Hours line 2" },

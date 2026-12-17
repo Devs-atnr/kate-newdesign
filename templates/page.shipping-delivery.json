@@ -1,4 +1,4 @@
-﻿/*
+/*
  * ------------------------------------------------------------
  * IMPORTANT: The contents of this file are auto-generated.
  *
@@ -16,19 +16,24 @@
           "type": "accordion",
           "settings": {
             "title": "Shipping Information",
-            "title_size": 14,
             "table_caption": "Saudi Arabia",
-            "caption_size": 18,
             "table_html": "<div style=\"\n  width:100%;\n  max-width:100%;\n  overflow-x:auto;\n  background:#ffffff;\n  box-sizing:border-box;\n\">\n\n  <table style=\"\n    width:100%;\n    max-width:100%;\n    border-collapse:collapse !important;\n    border-spacing:0 !important;\n    table-layout:fixed;\n    border:1px solid #C6C6C6 !important;\n    background:#ffffff;\n    margin:0;\n    box-sizing:border-box;\n  \">\n\n    <colgroup>\n      <col style=\"width:38%;\">\n      <col style=\"width:22%;\">\n      <col style=\"width:40%;\">\n    </colgroup>\n\n    <thead>\n      <tr style=\"background:#FAF8E9;\">\n\n        <th style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#FAF8E9;\n          padding:clamp(12px,2vw,20px) clamp(6px,1.5vw,12px);\n          font-family:Georgia,'Times New Roman',serif;\n          font-size:clamp(12px,2.9vw,17px);\n          font-weight:400;\n          line-height:1.3;\n          color:#000000;\n          text-align:center;\n          vertical-align:middle;\n          overflow-wrap:break-word;\n        \">\n          Order Limit\n        </th>\n\n        <th style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#FAF8E9;\n          padding:clamp(12px,2vw,20px) clamp(6px,1.5vw,12px);\n          font-family:Georgia,'Times New Roman',serif;\n          font-size:clamp(12px,2.9vw,17px);\n          font-weight:400;\n          line-height:1.3;\n          color:#000000;\n          text-align:center;\n          vertical-align:middle;\n        \">\n          Price\n        </th>\n\n        <th style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#FAF8E9;\n          padding:clamp(12px,2vw,20px) clamp(6px,1.5vw,12px);\n          font-family:Georgia,'Times New Roman',serif;\n          font-size:clamp(12px,2.9vw,17px);\n          font-weight:400;\n          line-height:1.3;\n          color:#000000;\n          text-align:center;\n          vertical-align:middle;\n          overflow-wrap:break-word;\n        \">\n          Delivery Time\n        </th>\n\n      </tr>\n    </thead>\n\n    <tbody style=\"\n      font-family:Arial,Helvetica,sans-serif;\n      font-size:clamp(10px,2.5vw,12px);\n      font-weight:400;\n      color:#000000;\n    \">\n\n      <tr>\n        <td style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#ffffff;\n          padding:clamp(10px,2.2vw,22px) clamp(7px,1.5vw,18px);\n          vertical-align:middle;\n          line-height:1.4;\n          text-align:left;\n          overflow-wrap:break-word;\n        \">\n          Orders More Than 500 Sr\n        </td>\n\n        <td style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#ffffff;\n          padding:clamp(10px,2.2vw,22px) clamp(7px,1.5vw,18px);\n          vertical-align:middle;\n          line-height:1.4;\n          text-align:left;\n          overflow-wrap:break-word;\n        \">\n          free\n        </td>\n\n        <td style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#ffffff;\n          padding:clamp(10px,2.2vw,22px) clamp(7px,1.5vw,18px);\n          vertical-align:middle;\n          line-height:1.4;\n          text-align:left;\n          overflow-wrap:break-word;\n        \">\n          3-4 business days\n        </td>\n      </tr>\n\n      <tr>\n        <td style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#ffffff;\n          padding:clamp(10px,2.2vw,22px) clamp(7px,1.5vw,18px);\n          vertical-align:middle;\n          line-height:1.4;\n          text-align:left;\n          overflow-wrap:break-word;\n        \">\n          Orders Less Than 500 Sr\n        </td>\n\n        <td style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#ffffff;\n          padding:clamp(10px,2.2vw,22px) clamp(7px,1.5vw,18px);\n          vertical-align:middle;\n          line-height:1.4;\n          text-align:left;\n          overflow-wrap:break-word;\n        \">\n          50 sar\n        </td>\n\n        <td style=\"\n          border:1px solid #C6C6C6 !important;\n          background:#ffffff;\n          padding:clamp(10px,2.2vw,22px) clamp(7px,1.5vw,18px);\n          vertical-align:middle;\n          line-height:1.4;\n          text-align:left;\n          overflow-wrap:break-word;\n        \">\n          3-4 business days\n        </td>\n      </tr>\n\n    </tbody>\n  </table>\n</div>",
-            "table_head_size": 20,
-            "table_cell_size": 12,
-            "body": "",
-            "body_size": 14
+            "body": ""
+          }
+        },
+        "accordion_wbQ3Pr": {
+          "type": "accordion",
+          "settings": {
+            "title": "shipping rules & restrictions",
+            "table_caption": "",
+            "table_html": "",
+            "body": "<p>you complete your order, you will receive an email with all the information related to shipment against your order. delivery for orders value above 800 sr are completely free, while for orders value below 800 sr are subject to a charge of 50 sr only.all delivery times are expressed in days /weekdays. orders will be sent upon receipt of payment, provided that the payment is confirmed and that we have stock on hand. stock problems could cause delays in delivery time and cancellations. in case of any unavailability of the stock at the time of the request, we shall be delighted to entertain every inquiry of yours in no more than 48 hours’ time period. all deliveries in saudi arabia are to be completed within 3-4 business days.</p><p>once we receive your order we make all attempts to deliver the item in the shortest possible time, however, it might take longer than expected in some far to reach areas, small towns or rural areas, due to weaker logistics connectivity that is beyond our control. we shall appreciate your kind patience under such circumstances and in the mean time we shall stay connected with you for all information regarding your order. these delivery times are approximated, and delays can occur due to problems with the parcel company.</p><p>during any special promotions or sale period, the delivery could suffer delays up to 10 working days. item availability product availability is not guaranteed until items are purchased.</p>"
           }
         }
       },
       "block_order": [
-        "accordion_bitpaQ"
+        "accordion_bitpaQ",
+        "accordion_wbQ3Pr"
       ],
       "settings": {
         "heading": "Customer Care",

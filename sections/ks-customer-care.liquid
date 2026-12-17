@@ -311,6 +311,43 @@
     text-transform: capitalize;
   }
 
+  /* Raw HTML tables in accordion (match .com shipping table) */
+  #shopify-section-{{ section.id }} .ks-cc__table-wrap table {
+    width: 100%;
+    max-width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: #fff;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__table-wrap th,
+  #shopify-section-{{ section.id }} .ks-cc__table-wrap td {
+    border: 1px solid #c4c4c4 !important;
+    vertical-align: middle;
+    padding: 16px 12px !important;
+    color: #000 !important;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__table-wrap th {
+    font-family: var(--ks-cc-serif) !important;
+    font-size: 20px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    background: #faf8e9 !important;
+    text-transform: none !important;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__table-wrap td {
+    font-family: var(--ks-cc-sans) !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+    text-align: left !important;
+    background: #fff !important;
+    text-transform: none !important;
+  }
+
   #shopify-section-{{ section.id }} .ks-cc__block-title {
     margin: 0 0 {{ section.settings.title_margin_bottom }}px;
     color: #101820;
@@ -662,14 +699,16 @@
           <h1 class="ks-cc__block-title">{{ section.settings.content_title | escape }}</h1>
         {%- endif -%}
         <div class="ks-cc__accordion">
+          {%- assign ks_cc_acc_index = 0 -%}
           {%- for block in section.blocks -%}
             {%- if block.type == 'accordion' -%}
-              <div class="ks-cc__acc-item" {{ block.shopify_attributes }} data-ks-cc-acc>
+              {%- assign ks_cc_acc_index = ks_cc_acc_index | plus: 1 -%}
+              <div class="ks-cc__acc-item{% if ks_cc_acc_index == 1 %} is-open{% endif %}" {{ block.shopify_attributes }} data-ks-cc-acc>
                 <button
                   type="button"
                   class="ks-cc__acc-trigger"
                   data-ks-cc-acc-trigger
-                  aria-expanded="false"
+                  aria-expanded="{% if ks_cc_acc_index == 1 %}true{% else %}false{% endif %}"
                   id="KsCcAccTrigger-{{ section.id }}-{{ block.id }}"
                   aria-controls="KsCcAccPanel-{{ section.id }}-{{ block.id }}"
                 >
@@ -681,7 +720,7 @@
                   id="KsCcAccPanel-{{ section.id }}-{{ block.id }}"
                   role="region"
                   aria-labelledby="KsCcAccTrigger-{{ section.id }}-{{ block.id }}"
-                  hidden
+                  {% unless ks_cc_acc_index == 1 %}hidden{% endunless %}
                 >
                   {%- if block.settings.table_caption != blank -%}
                     <p class="ks-cc__acc-caption">{{ block.settings.table_caption | escape }}</p>

@@ -30,7 +30,7 @@
     --ks-sl-map-h-m: {{ section.settings.map_height_mobile | default: 280 }}px;
     --ks-sl-panel-w: {{ section.settings.panel_width | default: 480 }}px;
     --ks-sl-panel-h: {{ section.settings.panel_height | default: 650 }}px;
-    --ks-sl-panel-left: {{ section.settings.panel_left | default: 40 }}px;
+    --ks-sl-panel-left: {{ section.settings.panel_left_pct | default: 25 }}%;
     --ks-sl-panel-top: {{ section.settings.panel_top | default: 20 }}px;
     --ks-sl-panel-bg: {{ section.settings.panel_bg | default: '#ffffff' }};
     --ks-sl-panel-radius: {{ section.settings.panel_radius | default: 0 }}px;
@@ -99,8 +99,16 @@
       color: #333;
       font-size: 14px;
       line-height: 1.5;
+      pointer-events: none;
     }
     #ks-sl-{{ sid }} .ks-sl__map-fallback[hidden] { display: none !important; }
+    #ks-sl-{{ sid }} .ks-sl__map.leaflet-container {
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      background: #dfe6d8;
+    }
+    #ks-sl-{{ sid }} .leaflet-marker-icon { border: 0 !important; background: transparent !important; }
 
     #ks-sl-{{ sid }} .ks-sl__panel {
       position: absolute;
@@ -132,6 +140,7 @@
       color: var(--ks-sl-ink);
     }
     #ks-sl-{{ sid }} .ks-sl__search-row {
+      position: relative;
       display: flex;
       align-items: stretch;
       gap: 8px;
@@ -194,7 +203,8 @@
       background: #fff;
       border-radius: {{ section.settings.input_radius | default: 0 }}px;
     }
-    #ks-sl-{{ sid }} .ks-sl__filter.is-open { border-color: #111; }
+    #ks-sl-{{ sid }} .ks-sl__filter.is-open,
+    #ks-sl-{{ sid }} .ks-sl__filter.is-filtered { border-color: #111; }
     #ks-sl-{{ sid }} .ks-sl__filter-menu {
       display: none;
       position: absolute;
@@ -294,8 +304,9 @@
     #ks-sl-{{ sid }} .ks-sl__card {
       display: block;
       width: 100%;
+      min-height: {{ section.settings.card_height | default: 280 }}px;
       margin: 0;
-      padding: {{ section.settings.card_pad_y | default: 18 }}px var(--ks-sl-panel-pad-x) {{ section.settings.card_pad_y | default: 18 }}px var(--ks-sl-panel-pad-l);
+      padding: {{ section.settings.card_pad_y | default: 10 }}px var(--ks-sl-panel-pad-x) {{ section.settings.card_pad_y | default: 10 }}px var(--ks-sl-panel-pad-l);
       border: 0;
       border-top: {{ section.settings.divider_width | default: 1 }}px solid var(--ks-sl-line);
       background: transparent;
@@ -303,6 +314,7 @@
       cursor: pointer;
       font: inherit;
       color: inherit;
+      box-sizing: border-box;
     }
     #ks-sl-{{ sid }} .ks-sl__card:hover,
     #ks-sl-{{ sid }} .ks-sl__card.is-active { background: #fafafa; }
@@ -449,13 +461,7 @@
       role="region"
       aria-label="Store map"
     ></div>
-    <div class="ks-sl__map-fallback" data-ks-sl-fallback {% if api_key != blank %}hidden{% endif %}>
-      {% if api_key == blank %}
-        Add a Google Maps API key in the Store Locator section settings to enable the interactive map.
-      {% else %}
-        Loading map…
-      {% endif %}
-    </div>
+    <div class="ks-sl__map-fallback" data-ks-sl-fallback hidden>Loading map…</div>
 
     <aside class="ks-sl__panel" data-ks-sl-panel aria-label="{{ heading | escape }}">
       <div class="ks-sl__panel-top">
@@ -463,10 +469,8 @@
         <div class="ks-sl__search-row">
           <form class="ks-sl__search" data-ks-sl-search role="search">
             <button type="button" class="ks-sl__locate" data-ks-sl-locate aria-label="{{ section.settings.locate_label | default: 'Use my location' }}">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/>
-                <circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.7"/>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M16 0l-16 8 6 2 2 6 8-16z"></path>
               </svg>
             </button>
             <label class="visually-hidden" for="ks-sl-q-{{ sid }}">Search stores</label>
@@ -479,9 +483,8 @@
               data-ks-sl-input
             >
             <button type="submit" class="ks-sl__search-btn" aria-label="{{ section.settings.search_label | default: 'Search locations' }}">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/>
-                <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M3.81582 3.81594C1.39457 6.23719 1.39457 10.1628 3.81582 12.5841C6.11812 14.8864 9.7806 14.9995 12.2165 12.9234C12.2211 12.9282 12.2257 12.9329 12.2304 12.9376L16.1902 16.8974C16.4636 17.1708 16.9068 17.1708 17.1801 16.8974C17.4535 16.624 17.4535 16.1808 17.1801 15.9075L13.2203 11.9477C13.205 11.9323 13.1891 11.9178 13.1727 11.9042C14.986 9.47618 14.7898 6.02176 12.5839 3.81594C10.1627 1.39469 6.23707 1.39469 3.81582 3.81594ZM4.80577 11.5941C2.93125 9.7196 2.93125 6.6804 4.80577 4.80589C6.68028 2.93137 9.71947 2.93137 11.594 4.80589C13.4685 6.6804 13.4685 9.7196 11.594 11.5941C9.71947 13.4686 6.68028 13.4686 4.80577 11.5941Z"></path>
               </svg>
             </button>
           </form>
@@ -498,19 +501,19 @@
               <div class="ks-sl__filter-group">
                 <h3 class="ks-sl__filter-heading">Store Types</h3>
                 <ul class="ks-sl__filter-list">
-                  <li><label><input type="checkbox" value="outlet" checked data-ks-filter-type> Kate Spade Outlet</label></li>
-                  <li><label><input type="checkbox" value="kate-spade" checked data-ks-filter-type> Kate Spade</label></li>
+                  <li><label><input type="checkbox" value="outlet" data-ks-filter-type> Kate Spade Outlet</label></li>
+                  <li><label><input type="checkbox" value="kate-spade" data-ks-filter-type> Kate Spade</label></li>
                 </ul>
               </div>
               <div class="ks-sl__filter-group">
                 <h3 class="ks-sl__filter-heading">Products</h3>
                 <ul class="ks-sl__filter-list">
-                  <li><label><input type="checkbox" value="clothing" checked data-ks-filter-product> Clothing</label></li>
-                  <li><label><input type="checkbox" value="jewelry" checked data-ks-filter-product> Jewelry</label></li>
-                  <li><label><input type="checkbox" value="handbag" checked data-ks-filter-product> Handbag</label></li>
-                  <li><label><input type="checkbox" value="accessories" checked data-ks-filter-product> Accessories</label></li>
-                  <li><label><input type="checkbox" value="tech" checked data-ks-filter-product> Tech</label></li>
-                  <li><label><input type="checkbox" value="shoes" checked data-ks-filter-product> Shoes</label></li>
+                  <li><label><input type="checkbox" value="clothing" data-ks-filter-product> Clothing</label></li>
+                  <li><label><input type="checkbox" value="jewelry" data-ks-filter-product> Jewelry</label></li>
+                  <li><label><input type="checkbox" value="handbag" data-ks-filter-product> Handbag</label></li>
+                  <li><label><input type="checkbox" value="accessories" data-ks-filter-product> Accessories</label></li>
+                  <li><label><input type="checkbox" value="tech" data-ks-filter-product> Tech</label></li>
+                  <li><label><input type="checkbox" value="shoes" data-ks-filter-product> Shoes</label></li>
                 </ul>
               </div>
             </div>
@@ -683,6 +686,7 @@
     var filterBtn = root.querySelector('[data-ks-sl-filter]');
     var filterMenu = root.querySelector('[data-ks-sl-filter-menu]');
     var map = null;
+    var mapEngine = null;
     var markers = {};
     var infoWindow = null;
     var userMarker = null;
@@ -701,6 +705,7 @@
     var apiKey = mapEl.getAttribute('data-api-key') || '';
     var defaultMarkerImg = {{ section.settings.marker_image | image_url: width: 80 | json }};
     var activeMarkerImg = {{ section.settings.marker_image_active | image_url: width: 80 | json }};
+    var defaultZoom = parseInt(mapEl.getAttribute('data-zoom'), 10) || 6;
 
     function visibleCards() {
       return cards.filter(function (card) { return !card.hasAttribute('hidden'); });
@@ -758,18 +763,13 @@
       refreshMarkerNumbers();
     }
 
-    function markerIcon(num, active, customUrl) {
+    function markerImageUrl(num, active, customUrl) {
+      if (customUrl) return customUrl;
+      if (active && activeMarkerImg) return activeMarkerImg;
+      if (!active && defaultMarkerImg) return defaultMarkerImg;
+      if (activeMarkerImg && active) return activeMarkerImg;
+      if (defaultMarkerImg) return defaultMarkerImg;
       var size = markerSize;
-      if (customUrl || (active && activeMarkerImg) || (!active && defaultMarkerImg)) {
-        var url = customUrl || (active ? (activeMarkerImg || defaultMarkerImg) : defaultMarkerImg);
-        if (url) {
-          return {
-            url: url,
-            scaledSize: new google.maps.Size(size, Math.round(size * 1.27)),
-            anchor: new google.maps.Point(size / 2, Math.round(size * 1.27))
-          };
-        }
-      }
       var fill = active ? markerActive : markerColor;
       var label = showNumbers ? String(num) : '';
       var svg =
@@ -779,11 +779,42 @@
           ? '<text x="15" y="17.5" text-anchor="middle" fill="' + markerNum + '" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">' + label + '</text>'
           : '<circle cx="15" cy="14" r="5" fill="#fff"/>') +
         '</svg>';
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function googleMarkerIcon(num, active, customUrl) {
+      var size = markerSize;
+      var h = Math.round(size * 1.27);
       return {
-        url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg),
-        scaledSize: new google.maps.Size(size, Math.round(size * 1.27)),
-        anchor: new google.maps.Point(size / 2, Math.round(size * 1.27))
+        url: markerImageUrl(num, active, customUrl),
+        scaledSize: new google.maps.Size(size, h),
+        anchor: new google.maps.Point(size / 2, h)
       };
+    }
+
+    function leafletMarkerIcon(num, active, customUrl) {
+      var size = markerSize;
+      var h = Math.round(size * 1.27);
+      return L.icon({
+        iconUrl: markerImageUrl(num, active, customUrl),
+        iconSize: [size, h],
+        iconAnchor: [size / 2, h],
+        popupAnchor: [0, -h + 8]
+      });
+    }
+
+    function setMarkerVisible(id, show) {
+      var marker = markers[id];
+      if (!marker || !map) return;
+      if (mapEngine === 'google') {
+        marker.setMap(show ? map : null);
+      } else if (mapEngine === 'leaflet') {
+        if (show) {
+          if (!map.hasLayer(marker)) marker.addTo(map);
+        } else if (map.hasLayer(marker)) {
+          map.removeLayer(marker);
+        }
+      }
     }
 
     function refreshMarkerNumbers() {
@@ -793,8 +824,15 @@
         var id = card.getAttribute('data-store-id');
         var marker = markers[id];
         if (!marker) return;
-        marker.setIcon(markerIcon(n, card.classList.contains('is-active'), card.getAttribute('data-marker-image')));
-        marker.setZIndex(card.classList.contains('is-active') ? 1000 : n);
+        var active = card.classList.contains('is-active');
+        var custom = card.getAttribute('data-marker-image');
+        if (mapEngine === 'google') {
+          marker.setIcon(googleMarkerIcon(n, active, custom));
+          marker.setZIndex(active ? 1000 : n);
+        } else if (mapEngine === 'leaflet') {
+          marker.setIcon(leafletMarkerIcon(n, active, custom));
+          marker.setZIndexOffset(active ? 1000 : n);
+        }
       });
     }
 
@@ -811,6 +849,12 @@
     function panToLatLng(latLng, zoom) {
       if (!map) return;
       var z = zoom || selectedZoom;
+      if (mapEngine === 'leaflet') {
+        map.setView([latLng.lat, latLng.lng], z, { animate: !!animateMap });
+        var ox = panelOffsetX();
+        if (ox) map.panBy([-ox, 0], { animate: !!animateMap });
+        return;
+      }
       if (animateMap) {
         map.setZoom(z);
         map.panTo(latLng);
@@ -822,31 +866,55 @@
     }
 
     function fitVisible() {
-      if (!map || !window.google) return;
-      var bounds = new google.maps.LatLngBounds();
-      var count = 0;
+      if (!map) return;
+      var points = [];
       visibleCards().forEach(function (card) {
         var lat = parseFloat(card.getAttribute('data-lat'));
         var lng = parseFloat(card.getAttribute('data-lng'));
         if (isNaN(lat) || isNaN(lng)) return;
-        bounds.extend({ lat: lat, lng: lng });
-        count += 1;
+        points.push({ lat: lat, lng: lng });
       });
-      if (!count) {
-        map.setCenter(userOrigin);
-        map.setZoom(parseInt(mapEl.getAttribute('data-zoom'), 10) || 6);
+      if (!points.length) {
+        if (mapEngine === 'leaflet') map.setView([userOrigin.lat, userOrigin.lng], defaultZoom);
+        else {
+          map.setCenter(userOrigin);
+          map.setZoom(defaultZoom);
+        }
         return;
       }
-      if (count === 1) {
-        panToLatLng(bounds.getCenter(), selectedZoom);
+      if (points.length === 1) {
+        panToLatLng(points[0], selectedZoom);
         return;
       }
+      if (mapEngine === 'leaflet') {
+        var latLngs = points.map(function (p) { return [p.lat, p.lng]; });
+        map.fitBounds(latLngs, {
+          paddingTopLeft: [Math.max(48, panelOffsetX() * 2), 48],
+          paddingBottomRight: [48, 48],
+          animate: !!animateMap
+        });
+        return;
+      }
+      var bounds = new google.maps.LatLngBounds();
+      points.forEach(function (p) { bounds.extend(p); });
       map.fitBounds(bounds, {
         top: 48,
         right: 48,
         bottom: 48,
         left: Math.max(48, panelOffsetX() * 2)
       });
+    }
+
+    function openStorePopup(card) {
+      var marker = markers[card.getAttribute('data-store-id')];
+      if (!marker) return;
+      var html = '<div style="font:12px/1.35 Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.02em"><strong style="display:block;margin-bottom:2px;font-size:13px">' + (card.getAttribute('data-name') || '') + '</strong></div>';
+      if (mapEngine === 'google' && infoWindow) {
+        infoWindow.setContent(html);
+        infoWindow.open({ map: map, anchor: marker });
+      } else if (mapEngine === 'leaflet') {
+        marker.bindPopup(html).openPopup();
+      }
     }
 
     function activateCard(card, fromMap) {
@@ -861,10 +929,7 @@
       var lng = parseFloat(card.getAttribute('data-lng'));
       if (!isNaN(lat) && !isNaN(lng)) {
         panToLatLng({ lat: lat, lng: lng }, selectedZoom);
-        if (infoWindow) {
-          infoWindow.setContent('<div style="font:12px/1.35 Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.02em"><strong style="display:block;margin-bottom:2px;font-size:13px">' + (card.getAttribute('data-name') || '') + '</strong></div>');
-          infoWindow.open({ map: map, anchor: markers[card.getAttribute('data-store-id')] });
-        }
+        openStorePopup(card);
       }
       if (!fromMap) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -873,23 +938,31 @@
       var q = (query || '').trim().toLowerCase();
       var types = selectedValues('[data-ks-filter-type]');
       var products = selectedValues('[data-ks-filter-product]');
+      var typeActive = types.length > 0;
+      var productActive = products.length > 0;
       var shown = 0;
+      if (filterBtn) filterBtn.classList.toggle('is-filtered', typeActive || productActive);
       cards.forEach(function (card) {
         var hay = (card.getAttribute('data-search') || '').toLowerCase();
         var type = (card.getAttribute('data-store-type') || 'kate-spade').toLowerCase();
-        var storeProducts = (card.getAttribute('data-products') || '').toLowerCase().split(',').map(function (p) { return p.trim(); }).filter(Boolean);
+        var storeProducts = (card.getAttribute('data-products') || '')
+          .toLowerCase()
+          .split(',')
+          .map(function (p) { return p.trim(); })
+          .filter(Boolean);
         var matchQuery = !q || hay.indexOf(q) !== -1;
-        var matchType = !types.length || types.indexOf(type) !== -1;
-        var matchProduct = !products.length || storeProducts.some(function (p) { return products.indexOf(p) !== -1; });
+        var matchType = !typeActive || types.indexOf(type) !== -1;
+        var matchProduct = !productActive || storeProducts.some(function (p) { return products.indexOf(p) !== -1; });
         var match = matchQuery && matchType && matchProduct;
+        var id = card.getAttribute('data-store-id');
         if (match) {
           card.removeAttribute('hidden');
           shown += 1;
-          if (markers[card.getAttribute('data-store-id')]) markers[card.getAttribute('data-store-id')].setMap(map);
+          setMarkerVisible(id, true);
         } else {
           card.setAttribute('hidden', '');
           card.classList.remove('is-active');
-          if (markers[card.getAttribute('data-store-id')]) markers[card.getAttribute('data-store-id')].setMap(null);
+          setMarkerVisible(id, false);
         }
       });
       if (empty) empty.classList.toggle('is-visible', shown === 0);
@@ -920,20 +993,19 @@
       return h * 60 + min;
     }
 
-    function nowParts(tz) {
+    function nowMinutes(tz) {
       try {
-        var fmt = new Intl.DateTimeFormat('en-US', {
-          timeZone: tz || 'Asia/Riyadh',
-          weekday: 'long',
-          hour: 'numeric',
-          minute: '2-digit',
-          hour12: true
-        });
-        var parts = fmt.formatToParts(new Date());
-        var out = {};
-        parts.forEach(function (p) { out[p.type] = p.value; });
-        return out;
-      } catch (e) { return null; }
+        var d = new Date();
+        var weekday = new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'long' }).format(d);
+        var hourStr = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', hourCycle: 'h23' }).format(d);
+        var minuteStr = new Intl.DateTimeFormat('en-US', { timeZone: tz, minute: '2-digit' }).format(d);
+        var hour = parseInt(String(hourStr).replace(/\D/g, ''), 10);
+        var minute = parseInt(String(minuteStr).replace(/\D/g, ''), 10);
+        if (isNaN(hour) || isNaN(minute)) return null;
+        return { weekday: weekday, minutes: hour * 60 + minute };
+      } catch (e) {
+        return null;
+      }
     }
 
     function updateStatus(card) {
@@ -941,7 +1013,7 @@
       if (!el) return;
       var times;
       try { times = JSON.parse(card.getAttribute('data-times') || '{}'); } catch (e) { times = {}; }
-      var now = nowParts(card.getAttribute('data-timezone') || 'Asia/Riyadh');
+      var now = nowMinutes(card.getAttribute('data-timezone') || 'Asia/Riyadh');
       if (!now) {
         el.setAttribute('data-state', 'unknown');
         el.innerHTML = '<span class="ks-sl__status-label">Hours</span>';
@@ -951,7 +1023,7 @@
       var bits = String(times[day] || '').split('|');
       var openMin = parseClock(bits[0]);
       var closeMin = parseClock(bits[1]);
-      var current = parseClock((now.hour || '') + ':' + (now.minute || '00') + ' ' + (now.dayPeriod || ''));
+      var current = now.minutes;
       if (openMin == null || closeMin == null || current == null) {
         el.setAttribute('data-state', 'unknown');
         el.innerHTML = '<span class="ks-sl__status-label">See hours</span>';
@@ -968,27 +1040,43 @@
       }
     }
 
+    function setUserMarker(origin) {
+      if (!map) return;
+      if (mapEngine === 'google') {
+        if (userMarker) userMarker.setMap(null);
+        userMarker = new google.maps.Marker({
+          map: map,
+          position: origin,
+          icon: {
+            path: google.maps.SymbolPath.CIRCLE,
+            scale: 8,
+            fillColor: '#1a73e8',
+            fillOpacity: 1,
+            strokeColor: '#fff',
+            strokeWeight: 2
+          },
+          zIndex: 2000
+        });
+        return;
+      }
+      if (mapEngine === 'leaflet') {
+        if (userMarker) map.removeLayer(userMarker);
+        userMarker = L.circleMarker([origin.lat, origin.lng], {
+          radius: 8,
+          color: '#fff',
+          weight: 2,
+          fillColor: '#1a73e8',
+          fillOpacity: 1
+        }).addTo(map);
+      }
+    }
+
     function locateMe() {
       if (!navigator.geolocation) return;
       locateBtn && locateBtn.setAttribute('aria-busy', 'true');
       navigator.geolocation.getCurrentPosition(function (pos) {
         var origin = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-        if (map) {
-          if (userMarker) userMarker.setMap(null);
-          userMarker = new google.maps.Marker({
-            map: map,
-            position: origin,
-            icon: {
-              path: google.maps.SymbolPath.CIRCLE,
-              scale: 8,
-              fillColor: '#1a73e8',
-              fillOpacity: 1,
-              strokeColor: '#fff',
-              strokeWeight: 2
-            },
-            zIndex: 2000
-          });
-        }
+        setUserMarker(origin);
         sortByDistance(origin);
         filterStores(input && input.value);
         panToLatLng(origin, 8);
@@ -1020,19 +1108,35 @@
       });
     }
 
-    function initMap() {
-      if (!window.google || !google.maps) {
-        if (fallback) {
-          fallback.hidden = false;
-          fallback.textContent = 'Unable to load Google Maps. Check the API key and enabled APIs (Maps JavaScript API, Places API).';
+    function bindResize() {
+      window.addEventListener('resize', function () {
+        if (!map) return;
+        if (mapEngine === 'google') google.maps.event.trigger(map, 'resize');
+        else if (mapEngine === 'leaflet') map.invalidateSize();
+        var active = root.querySelector('.ks-sl__card.is-active');
+        if (active) {
+          var lat = parseFloat(active.getAttribute('data-lat'));
+          var lng = parseFloat(active.getAttribute('data-lng'));
+          if (!isNaN(lat) && !isNaN(lng)) {
+            var z = mapEngine === 'leaflet' ? map.getZoom() : map.getZoom();
+            panToLatLng({ lat: lat, lng: lng }, z);
+          }
+        } else {
+          fitVisible();
         }
+      });
+    }
+
+    function initGoogleMap() {
+      if (!window.google || !google.maps) {
+        initLeafletMap();
         return;
       }
       if (fallback) fallback.hidden = true;
-
+      mapEngine = 'google';
       map = new google.maps.Map(mapEl, {
         center: userOrigin,
-        zoom: parseInt(mapEl.getAttribute('data-zoom'), 10) || 6,
+        zoom: defaultZoom,
         mapTypeControl: {{ section.settings.show_map_type_control | json }},
         streetViewControl: {{ section.settings.show_street_view | json }},
         fullscreenControl: {{ section.settings.show_fullscreen | json }},
@@ -1051,27 +1155,88 @@
           map: map,
           position: { lat: lat, lng: lng },
           title: card.getAttribute('data-name') || '',
-          icon: markerIcon(i + 1, false, card.getAttribute('data-marker-image')),
+          icon: googleMarkerIcon(i + 1, false, card.getAttribute('data-marker-image')),
           optimized: false
         });
         marker.addListener('click', function () { activateCard(card, true); });
         markers[id] = marker;
-        updateStatus(card);
       });
 
       updateDistances(userOrigin);
       fitVisible();
       initAutocomplete();
-      window.addEventListener('resize', function () {
-        if (map) google.maps.event.trigger(map, 'resize');
-        var active = root.querySelector('.ks-sl__card.is-active');
-        if (active) {
-          var lat = parseFloat(active.getAttribute('data-lat'));
-          var lng = parseFloat(active.getAttribute('data-lng'));
-          if (!isNaN(lat) && !isNaN(lng)) panToLatLng({ lat: lat, lng: lng }, map.getZoom());
-        } else {
+      bindResize();
+    }
+
+    function initLeafletMap() {
+      loadLeaflet().then(function () {
+        if (fallback) fallback.hidden = true;
+        mapEngine = 'leaflet';
+        map = L.map(mapEl, {
+          zoomControl: true,
+          scrollWheelZoom: true,
+          attributionControl: true
+        }).setView([userOrigin.lat, userOrigin.lng], defaultZoom);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; OpenStreetMap'
+        }).addTo(map);
+
+        cards.forEach(function (card, i) {
+          var lat = parseFloat(card.getAttribute('data-lat'));
+          var lng = parseFloat(card.getAttribute('data-lng'));
+          if (isNaN(lat) || isNaN(lng)) return;
+          var id = card.getAttribute('data-store-id');
+          var marker = L.marker([lat, lng], {
+            icon: leafletMarkerIcon(i + 1, false, card.getAttribute('data-marker-image')),
+            title: card.getAttribute('data-name') || ''
+          }).addTo(map);
+          marker.on('click', function () { activateCard(card, true); });
+          markers[id] = marker;
+        });
+
+        updateDistances(userOrigin);
+        setTimeout(function () {
+          map.invalidateSize();
           fitVisible();
+        }, 50);
+        bindResize();
+      }).catch(function () {
+        if (fallback) {
+          fallback.hidden = false;
+          fallback.textContent = 'Unable to load the map. Check your connection and try again.';
         }
+      });
+    }
+
+    function loadLeaflet() {
+      return new Promise(function (resolve, reject) {
+        if (window.L) {
+          resolve();
+          return;
+        }
+        if (!document.querySelector('link[data-ks-sl-leaflet]')) {
+          var link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+          link.dataset.ksSlLeaflet = '1';
+          document.head.appendChild(link);
+        }
+        var existing = document.querySelector('script[data-ks-sl-leaflet]');
+        if (existing) {
+          if (window.L) resolve();
+          else existing.addEventListener('load', function () { resolve(); });
+          existing.addEventListener('error', reject);
+          return;
+        }
+        var script = document.createElement('script');
+        script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+        script.async = true;
+        script.dataset.ksSlLeaflet = '1';
+        script.onload = function () { resolve(); };
+        script.onerror = function () { reject(new Error('leaflet-load-failed')); };
+        document.head.appendChild(script);
       });
     }
 
@@ -1093,6 +1258,7 @@
         var existing = document.querySelector('script[data-ks-sl-maps]');
         if (existing) {
           existing.addEventListener('load', function () { resolve(); });
+          existing.addEventListener('error', reject);
           return;
         }
         var script = document.createElement('script');
@@ -1132,24 +1298,32 @@
     if (locateBtn) locateBtn.addEventListener('click', locateMe);
     if (filterBtn && filterMenu) {
       filterBtn.addEventListener('click', function (event) {
+        event.preventDefault();
         event.stopPropagation();
         toggleFilter();
       });
       filterMenu.addEventListener('click', function (event) { event.stopPropagation(); });
-      filterMenu.addEventListener('change', function () { filterStores(input && input.value); });
+      filterMenu.addEventListener('change', function () {
+        filterStores(input && input.value);
+      });
       document.addEventListener('click', function () { toggleFilter(false); });
     }
 
     updateCount(cards.length);
     updateDistances(userOrigin);
+    filterStores(input && input.value);
 
-    if (!apiKey) return;
-    loadGoogleMaps(apiKey).then(initMap).catch(function () {
+    if (apiKey) {
       if (fallback) {
         fallback.hidden = false;
-        fallback.textContent = 'Unable to load Google Maps. Check the API key and enabled APIs (Maps JavaScript API, Places API).';
+        fallback.textContent = 'Loading map…';
       }
-    });
+      loadGoogleMaps(apiKey).then(initGoogleMap).catch(function () {
+        initLeafletMap();
+      });
+    } else {
+      initLeafletMap();
+    }
   })();
   </script>
 </div>
@@ -1192,7 +1366,7 @@
     { "type": "header", "content": "Panel" },
     { "type": "range", "id": "panel_width", "label": "Panel width", "min": 320, "max": 560, "step": 10, "unit": "px", "default": 480 },
     { "type": "range", "id": "panel_height", "label": "Panel height", "min": 420, "max": 720, "step": 10, "unit": "px", "default": 650 },
-    { "type": "range", "id": "panel_left", "label": "Panel left inset", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 40 },
+    { "type": "range", "id": "panel_left_pct", "label": "Panel left inset", "min": 0, "max": 40, "step": 1, "unit": "%", "default": 25 },
     { "type": "range", "id": "panel_top", "label": "Panel top inset", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 20 },
     { "type": "color", "id": "panel_bg", "label": "Panel background", "default": "#ffffff" },
     { "type": "range", "id": "panel_radius", "label": "Panel radius", "min": 0, "max": 24, "step": 1, "unit": "px", "default": 0 },
@@ -1223,7 +1397,8 @@
     { "type": "color", "id": "closed_color", "label": "Closed status color", "default": "#c41e3a" },
     { "type": "color", "id": "divider_color", "label": "Divider color", "default": "#e5e5e5" },
     { "type": "range", "id": "divider_width", "label": "Divider thickness", "min": 0, "max": 3, "step": 1, "unit": "px", "default": 1 },
-    { "type": "range", "id": "card_pad_y", "label": "Store card vertical padding", "min": 8, "max": 32, "step": 1, "unit": "px", "default": 18 },
+    { "type": "range", "id": "card_height", "label": "Store card height", "min": 200, "max": 360, "step": 10, "unit": "px", "default": 280 },
+    { "type": "range", "id": "card_pad_y", "label": "Store card vertical padding", "min": 8, "max": 32, "step": 1, "unit": "px", "default": 10 },
     { "type": "color", "id": "search_btn_bg", "label": "Search button background", "default": "#000000" },
     { "type": "color", "id": "search_btn_color", "label": "Search button icon color", "default": "#ffffff" },
     { "type": "range", "id": "input_radius", "label": "Input / button radius", "min": 0, "max": 20, "step": 1, "unit": "px", "default": 0 },

@@ -1,0 +1,139 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "customer_care": {
+      "type": "ks-customer-care",
+      "blocks": {
+        "email": {
+          "type": "email_preferences",
+          "settings": {
+            "title": "Email Preferences",
+            "unsubscribe_label": "Unsubscribe",
+            "or_label": "Or",
+            "signup_label": "Sign Up",
+            "success_message": "Thanks — your email preference was updated.",
+            "account_link": "/account",
+            "note": "<p>To unsubscribe from Kate Spade New York SMS marketing messages, reply STOP at any time to cancel. You can also manage your communication preferences <a href=\"/account\">in your account</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "email"
+      ],
+      "settings": {
+        "heading": "Customer Care",
+        "menu": "customer-care-1",
+        "sidebar_bg": "#FCFAEA",
+        "sidebar_width": 32,
+        "sidebar_heading_size": 22,
+        "category_size": 18,
+        "link_size": 14,
+        "link_gap": 8,
+        "category_gap": 24,
+        "sidebar_pad_top": 48,
+        "sidebar_pad_bottom": 48,
+        "sidebar_pad_x": 36,
+        "content_bg": "#FFFFFF",
+        "brand_name": "Kate Spade New York",
+        "form_width": 420,
+        "title_size": 34,
+        "title_size_mobile": 28,
+        "title_margin_bottom": 24,
+        "content_pad_top": 48,
+        "content_pad_left": 116,
+        "content_pad_right": 48,
+        "content_pad_bottom": 64,
+        "error_color": "#B50042",
+        "input_border": "#C8C8C8",
+        "placeholder_color": "#888888",
+        "input_height": 44,
+        "input_pad_x": 15,
+        "input_font_size": 14,
+        "btn_border": "#BEBEBE",
+        "btn_height": 50,
+        "btn_font_size": 13,
+        "btn_margin_top": 24,
+        "or_spacing": 26,
+        "note_margin_top": 24,
+        "mobile_pad_x": 24,
+        "mobile_pad_top": 28
+      }
+    },
+    "contact_strip": {
+      "type": "ks-contact-strip",
+      "blocks": {
+        "track": {
+          "type": "column",
+          "settings": {
+            "icon_key": "track",
+            "heading": "Track Your Order",
+            "link_label": "Customer Care",
+            "link_url": "/pages/track-your-order"
+          }
+        },
+        "call": {
+          "type": "column",
+          "settings": {
+            "icon_key": "call",
+            "heading": "Give Us A Call",
+            "line_1": "866-999-5283",
+            "line_1_url": "tel:+18669995283",
+            "line_2": "7AM - 2AM EST"
+          }
+        },
+        "chat": {
+          "type": "column",
+          "settings": {
+            "icon_key": "chat",
+            "heading": "Live Chat",
+            "line_1": "Chat With Us",
+            "line_2": "7AM - 2AM EST"
+          }
+        },
+        "email": {
+          "type": "column",
+          "settings": {
+            "icon_key": "email",
+            "heading": "Contact Us",
+            "link_label": "Email Us",
+            "link_url": "/pages/contact-us"
+          }
+        },
+        "feedback": {
+          "type": "column",
+          "settings": {
+            "icon_key": "feedback",
+            "heading": "Share Your Feedback",
+            "richtext": "<p>Make katespade.com even better by telling us about your experience <a href=\"#\">here</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "track",
+        "call",
+        "chat",
+        "email",
+        "feedback"
+      ],
+      "settings": {
+        "bg": "#FCF7E6",
+        "pad_y": 48,
+        "pad_x": 48,
+        "col_gap": 16,
+        "max_width": 1280
+      }
+    }
+  },
+  "order": [
+    "customer_care",
+    "contact_strip"
+  ]
+}

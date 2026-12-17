@@ -27,6 +27,13 @@
       font-family: Helvetica, "Helvetica Neue", Arial, sans-serif;
       overflow: hidden;
     }
+    @media screen and (min-width: 990px) {
+      .ks-stores {
+        height: 690px;
+        min-height: 690px;
+        max-height: 690px;
+      }
+    }
     .ks-stores *,
     .ks-stores *::before,
     .ks-stores *::after { box-sizing: border-box; }
@@ -65,13 +72,23 @@
       z-index: 6;
       top: 24px;
       left: 35px;
-      width: 400px;
-      max-width: calc(100% - 70px);
+      width: min(400px, calc(100% - 70px));
       max-height: calc(100% - 48px);
       display: flex;
       flex-direction: column;
       background: #fff;
       box-shadow: 0 2px 12px rgba(0,0,0,.18);
+    }
+    @media screen and (min-width: 990px) {
+      .ks-stores__panel {
+        /* Match Kate Spade: inset from map edge, not flush left */
+        top: 20px;
+        left: max(40px, 3.5vw);
+        width: 480px;
+        height: 650px;
+        max-width: none;
+        max-height: 650px;
+      }
     }
     .ks-stores__panel-top {
       flex: 0 0 auto;

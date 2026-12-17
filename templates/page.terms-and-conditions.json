@@ -15,7 +15,7 @@
         "heading_VC4cxM": {
           "type": "heading",
           "settings": {
-            "text": "terms and conditions",
+            "text": "Terms and Conditions",
             "html_tag": "h1",
             "font_family": "serif",
             "font_size": 24,
@@ -31,19 +31,19 @@
         "accordion_gzBFmz": {
           "type": "accordion",
           "settings": {
-            "title": "terms and conditions",
-            "title_size": 14,
+            "title": "Terms and conditions",
+            "title_size": 18,
             "title_weight": "400",
             "table_caption": "",
             "caption_size": 18,
-            "caption_weight": "400",
+            "caption_weight": "500",
             "table_html": "",
             "table_head_size": 20,
             "table_head_weight": "400",
             "table_cell_size": 12,
-            "table_cell_weight": "400",
+            "table_cell_weight": "500",
             "body": "<p>welcome to katespade.sa!</p><p>these terms and conditions outline the rules and regulations for the use of katespade.sa website.</p><p>by accessing this website we assume you accept these terms and conditions. do not continue to use katespade.sa if you do not agree to take all of the terms and conditions stated on this page.</p><p>the following terminology applies to these terms and conditions, privacy statement and disclaimer notice and all agreements: \"client\", \"you\" and \"your\" refers to you, the person log on this website and compliant to the company’s terms and conditions. \"the company\", \"ourselves\", \"we\", \"our\" and \"us\", refers to our company. \"party\", \"parties\", or \"us\", refers to both the client and ourselves. all terms refer to the offer, acceptance and consideration of payment necessary to undertake the process of our assistance to the client in the most appropriate manner for the express purpose of meeting the client’s needs in respect of provision of the company’s stated services, in accordance with and subject to, prevailing law of kingdom of saudi arabia. any use of the above terminology or other words in the singular, plural, capitalization and/or he/she or they, are taken as interchangeable and therefore as referring to same.</p><p><strong>cookies</strong></p><p>a cookie is a small removable data file that is stored by your web browser on your computer. cookies allow you to place an order on our website and allow us to enhance and personalize your online browsing and shopping experience. for example, we use cookies to recognize you when you return to our website, to allow us to know your preferences, etc. cookies also allow us to know the bought products. most interactive websites use cookies to let us retrieve the user’s details for each visit. cookies are used by our website to enable the functionality of certain areas to make it easier for people visiting our website. some of our affiliate/advertising partners may also use cookies.</p><p>you can choose to turn off all cookies and to have your computer warn you each time a cookie is being sent. you do this through your browser settings and you could have to modify it. nevertheless, note that if you turn cookies off, you won't have access to many features that make your site experience more efficient and some of our services will not function properly.</p><p>we employ the use of cookies. by accessing katespade.sa, you agreed to use cookies in agreement with the katespade.sa’s privacy policy.</p><p><strong>iframes</strong></p><p>without prior approval and written permission, you may not create frames around our webpages that alter in any way the visual presentation or appearance of our website.</p><p><strong>content liabilities</strong></p><p>we shall not be hold responsible for any content that appears on your website. you agree to protect and defend us against all claims that is rising on your website. no link(s) should appear on any website that may be interpreted as libellous, obscene or criminal, or which infringes, otherwise violates, or advocates the infringement or other violation of, any third party rights.</p><p><strong>our privacy</strong></p><p>please read privacy policy</p><p><strong>reservation of rights</strong></p><p>we reserve the right to request that you remove all links or any particular link to our website. you approve to immediately remove all links to our website upon request. we also reserve the right to amen these terms and conditions and it’s linking policy at any time. by continuously linking to our website, you agree to be bound to and follow these linking terms and conditions.</p><p><strong>removal of link from our website</strong></p><p>if you find any link on our website that is offensive for any reason, you are free to contact and inform us any moment at customercare@katespade.sa . we will consider your request to remove such links but we are not obligated to or to respond to you directly. however, our website may contain misprint.</p><p><strong>disclaimer</strong></p><p>to the maximum extent permitted by applicable law, we exclude all representations, warranties and conditions relating to our website and the use of this website. nothing in this disclaimer will:</p>",
-            "body_size": 14,
+            "body_size": 15,
             "body_weight": "400"
           }
         }

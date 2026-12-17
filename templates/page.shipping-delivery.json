@@ -12,6 +12,22 @@
     "customer_care": {
       "type": "ks-customer-care",
       "blocks": {
+        "heading_qHHgWe": {
+          "type": "heading",
+          "settings": {
+            "text": "Shipping Information",
+            "html_tag": "h1",
+            "font_family": "sans",
+            "font_size": 36,
+            "font_weight": "500",
+            "color": "#101820",
+            "text_align": "left",
+            "text_transform": "capitalize",
+            "line_height": "1",
+            "letter_spacing": 0,
+            "margin_bottom": 20
+          }
+        },
         "accordion_bitpaQ": {
           "type": "accordion",
           "settings": {
@@ -90,6 +106,7 @@
         }
       },
       "block_order": [
+        "heading_qHHgWe",
         "accordion_bitpaQ",
         "accordion_wbQ3Pr",
         "accordion_anCBQG",

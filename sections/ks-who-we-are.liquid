@@ -1,0 +1,629 @@
+{%- comment -%}
+  Kate Spade Who We Are
+  Design cues: www.katespade.com/who-we-are (editorial hierarchy)
+  Content + colorful blocks: www.katespade.sa/en/pages/who-we-are
+{%- endcomment -%}
+
+{%- style -%}
+  @font-face {
+    font-family: "KateSerifRegular";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("{{ 'KateSerifRegular.woff2' | asset_url }}") format("woff2"),
+         url("https://assets.katespade.com/na/fonts/KateSerifRegular.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "MaisonNeueBook";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("{{ 'MaisonNeueBook.woff2' | asset_url }}") format("woff2"),
+         url("https://assets.katespade.com/na/fonts/MaisonNeueBook.woff2") format("woff2");
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa {
+    --ks-wwa-serif: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif;
+    --ks-wwa-sans: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif;
+    --ks-wwa-pink: {{ section.settings.pink_bg | default: '#F8BACA' }};
+    --ks-wwa-blush: {{ section.settings.blush_bg | default: '#FCEFF3' }};
+    --ks-wwa-green: {{ section.settings.green_bg | default: '#223628' }};
+    --ks-wwa-accent: {{ section.settings.accent | default: '#FC7CA0' }};
+    --ks-wwa-ink: {{ section.settings.ink | default: '#223628' }};
+    color: var(--ks-wwa-ink);
+    background: #fff;
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa__hero {
+    display: block;
+    width: 100%;
+    line-height: 0;
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa__hero img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa__intro {
+    background: var(--ks-wwa-pink);
+    padding: {{ section.settings.intro_pad_y }}px {{ section.settings.pad_x }}px;
+    text-align: center;
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa__title {
+    margin: 0 0 28px;
+    font-family: var(--ks-wwa-serif);
+    font-size: {{ section.settings.title_size }}px;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: 0;
+    color: var(--ks-wwa-ink);
+    text-transform: lowercase;
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa__intro-body {
+    max-width: 720px;
+    margin: 0 auto;
+    font-family: var(--ks-wwa-sans);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--ks-wwa-ink);
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa__intro-body p {
+    margin: 0 0 1.1em;
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa__intro-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa__story {
+    display: grid;
+    grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr);
+    align-items: center;
+    background: var(--ks-wwa-green);
+    color: var(--ks-wwa-blush);
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa__story-media {
+    margin: 5% 0 5% 5%;
+    aspect-ratio: 340 / 428;
+    background: var(--ks-wwa-green) center / cover no-repeat;
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa__story-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa__story-copy {
+    padding: 48px 6% 48px 5%;
+    text-align: center;
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa__story-title {
+    margin: 0 0 24px;
+    font-family: var(--ks-wwa-serif);
+    font-size: {{ section.settings.story_title_size }}px;
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--ks-wwa-blush);
+    text-transform: lowercase;
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa__story-body {
+    max-width: 520px;
+    margin: 0 auto;
+    font-family: var(--ks-wwa-sans);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: 0.02em;
+    color: var(--ks-wwa-blush);
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa__story-body p {
+    margin: 0 0 1.1em;
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa__story-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa__story-body em {
+    font-style: italic;
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa__spade {
+    background: var(--ks-wwa-blush);
+    padding: {{ section.settings.spade_pad_y }}px {{ section.settings.pad_x }}px;
+    text-align: center;
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa__spade-title {
+    margin: 0 0 28px;
+    font-family: var(--ks-wwa-serif);
+    font-size: {{ section.settings.spade_title_size }}px;
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--ks-wwa-accent);
+    text-transform: lowercase;
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa__spade-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 24px 32px;
+    margin: 0 0 28px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa__spade-grid img {
+    display: block;
+    width: min(180px, 28vw);
+    height: auto;
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa__spade-body {
+    max-width: 560px;
+    margin: 0 auto;
+    font-family: var(--ks-wwa-sans);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--ks-wwa-ink);
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa__overview {
+    padding: 56px {{ section.settings.pad_x }}px 72px;
+    text-align: center;
+    background: #fff;
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa__overview-title {
+    margin: 0 0 24px;
+    font-family: var(--ks-wwa-sans);
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ks-wwa-ink);
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa__overview-body {
+    max-width: 760px;
+    margin: 0 auto;
+    font-family: var(--ks-wwa-sans);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--ks-wwa-ink);
+    text-align: center;
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa__overview-body p {
+    margin: 0 0 1em;
+  }
+
+  #shopify-section-{{ section.id }} .ks-wwa__overview-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media screen and (max-width: 989px) {
+    #shopify-section-{{ section.id }} .ks-wwa__story {
+      grid-template-columns: 1fr;
+    }
+
+    #shopify-section-{{ section.id }} .ks-wwa__story-media {
+      margin: 10% 10% 0;
+    }
+
+    #shopify-section-{{ section.id }} .ks-wwa__story-copy {
+      padding: 32px 8% 48px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .ks-wwa__title {
+      font-size: {{ section.settings.title_size_m }}px;
+    }
+
+    #shopify-section-{{ section.id }} .ks-wwa__story-title {
+      font-size: {{ section.settings.story_title_size_m }}px;
+    }
+
+    #shopify-section-{{ section.id }} .ks-wwa__spade-title {
+      font-size: {{ section.settings.spade_title_size_m }}px;
+    }
+
+    #shopify-section-{{ section.id }} .ks-wwa__intro-body,
+    #shopify-section-{{ section.id }} .ks-wwa__spade-body {
+      font-size: 14px;
+    }
+
+    #shopify-section-{{ section.id }} .ks-wwa__story-body {
+      font-size: 13px;
+    }
+
+    #shopify-section-{{ section.id }} .ks-wwa__spade-grid img {
+      width: min(140px, 40vw);
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign hero = section.settings.hero_url | default: 'https://assets.katespade.com/na/images/main/ks-homepage/about-us/SP20_Homepage_Banner_Image_Desktop_1600px.jpg'
+  assign story_img = section.settings.story_image_url | default: 'https://assets.katespade.com/na/images/main/ks-homepage/about-us/KS_About_Us_Main1_Desktop.jpg'
+  assign slide_1 = section.settings.slide_1_url | default: 'https://assets.katespade.com/na/images/main/ks-homepage/about-us/KS_About_Us_Slide1_Desktop.jpg'
+  assign slide_2 = section.settings.slide_2_url | default: 'https://assets.katespade.com/na/images/main/ks-homepage/about-us/KS_About_Us_Slide2_Desktop.jpg'
+  assign slide_3 = section.settings.slide_3_url | default: 'https://assets.katespade.com/na/images/main/ks-homepage/about-us/KS_About_Us_Slide3_Desktop.jpg'
+-%}
+
+<section class="ks-wwa">
+  {%- if section.settings.show_hero -%}
+    <div class="ks-wwa__hero">
+      {%- if section.settings.hero_image != blank -%}
+        {{ section.settings.hero_image | image_url: width: 2000 | image_tag: alt: section.settings.title, loading: 'eager', widths: '750,1100,1500,2000' }}
+      {%- else -%}
+        <img src="{{ hero }}" alt="{{ section.settings.title | escape }}" width="1600" height="600" loading="eager">
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="ks-wwa__intro">
+    <h1 class="ks-wwa__title">{{ section.settings.title | default: 'who we are' | escape }}</h1>
+    {%- if section.settings.intro != blank -%}
+      <div class="ks-wwa__intro-body">{{ section.settings.intro }}</div>
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.show_story -%}
+    <div class="ks-wwa__story">
+      <div class="ks-wwa__story-media" {% if section.settings.story_image == blank %}style="background-image: url('{{ story_img }}');"{% endif %}>
+        {%- if section.settings.story_image != blank -%}
+          {{ section.settings.story_image | image_url: width: 900 | image_tag: alt: section.settings.story_title, loading: 'lazy' }}
+        {%- else -%}
+          <img src="{{ story_img }}" alt="{{ section.settings.story_title | escape }}" width="680" height="856" loading="lazy">
+        {%- endif -%}
+      </div>
+      <div class="ks-wwa__story-copy">
+        {%- if section.settings.story_title != blank -%}
+          <h2 class="ks-wwa__story-title">{{ section.settings.story_title | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.story_body != blank -%}
+          <div class="ks-wwa__story-body">{{ section.settings.story_body }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.show_spade -%}
+    <div class="ks-wwa__spade">
+      {%- if section.settings.spade_title != blank -%}
+        <h2 class="ks-wwa__spade-title">{{ section.settings.spade_title | escape }}</h2>
+      {%- endif -%}
+      <div class="ks-wwa__spade-grid">
+        {%- if section.settings.slide_1 != blank -%}
+          {{ section.settings.slide_1 | image_url: width: 400 | image_tag: alt: '', loading: 'lazy' }}
+        {%- else -%}
+          <img src="{{ slide_1 }}" alt="" width="360" height="360" loading="lazy">
+        {%- endif -%}
+        {%- if section.settings.slide_2 != blank -%}
+          {{ section.settings.slide_2 | image_url: width: 400 | image_tag: alt: '', loading: 'lazy' }}
+        {%- else -%}
+          <img src="{{ slide_2 }}" alt="" width="360" height="360" loading="lazy">
+        {%- endif -%}
+        {%- if section.settings.slide_3 != blank -%}
+          {{ section.settings.slide_3 | image_url: width: 400 | image_tag: alt: '', loading: 'lazy' }}
+        {%- else -%}
+          <img src="{{ slide_3 }}" alt="" width="360" height="360" loading="lazy">
+        {%- endif -%}
+      </div>
+      {%- if section.settings.spade_body != blank -%}
+        <div class="ks-wwa__spade-body">{{ section.settings.spade_body }}</div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.show_overview and section.settings.overview_body != blank -%}
+    <div class="ks-wwa__overview">
+      {%- if section.settings.overview_title != blank -%}
+        <h2 class="ks-wwa__overview-title">{{ section.settings.overview_title | escape }}</h2>
+      {%- endif -%}
+      <div class="ks-wwa__overview-body">{{ section.settings.overview_body }}</div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "KS Who We Are",
+  "tag": "section",
+  "class": "section-ks-who-we-are",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_hero",
+      "label": "Show hero image",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image"
+    },
+    {
+      "type": "text",
+      "id": "hero_url",
+      "label": "Hero image URL",
+      "default": "https://assets.katespade.com/na/images/main/ks-homepage/about-us/SP20_Homepage_Banner_Image_Desktop_1600px.jpg"
+    },
+    {
+      "type": "header",
+      "content": "Intro"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "who we are"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 28,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "label": "Title size",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "title_size_m",
+      "min": 24,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Title size mobile",
+      "default": 36
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Intro text",
+      "default": "<p>since our launch in 1993 with six essential handbags, we’ve always stood for optimistic femininity. today we’re a global life and style house filled with handbags, of course. also clothes, shoes, jewelry, home décor, tech accessories and so many other things that you use every day.</p><p>we value thoughtful details. we think a layer of polished ease looks (and feels) so chic. and to us, modern, sophisticated colors make a personal style statement all their own.</p><p>it’s these founding principles that define our unique style. we like that our style is synonymous with joy.</p><p>kate spade new york is part of the tapestry house of brands.</p>"
+    },
+    {
+      "type": "range",
+      "id": "intro_pad_y",
+      "min": 24,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Intro vertical padding",
+      "default": 64
+    },
+    {
+      "type": "header",
+      "content": "Story"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_story",
+      "label": "Show story section",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "story_image",
+      "label": "Story image"
+    },
+    {
+      "type": "text",
+      "id": "story_image_url",
+      "label": "Story image URL",
+      "default": "https://assets.katespade.com/na/images/main/ks-homepage/about-us/KS_About_Us_Main1_Desktop.jpg"
+    },
+    {
+      "type": "text",
+      "id": "story_title",
+      "label": "Story title",
+      "default": "our story began when..."
+    },
+    {
+      "type": "range",
+      "id": "story_title_size",
+      "min": 22,
+      "max": 56,
+      "step": 2,
+      "unit": "px",
+      "label": "Story title size",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "story_title_size_m",
+      "min": 20,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Story title size mobile",
+      "default": 28
+    },
+    {
+      "type": "richtext",
+      "id": "story_body",
+      "label": "Story body",
+      "default": "<p>kate brosnahan spade, an accessories editor at <em>mademoiselle</em>, was frustrated she couldn't find the fashionable, utilitarian handbag she'd been craving for years and set out to design the perfect one out of her apartment.</p><p>she made samples out of construction paper. she combined sleek shapes and colorful palettes in an entirely new way and debuted six versions of a bag called sam. women and fashion editors loved the designs. they sparked a revolution in accessories.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Our Spade"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_spade",
+      "label": "Show our spade section",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "spade_title",
+      "label": "Spade title",
+      "default": "our spade"
+    },
+    {
+      "type": "range",
+      "id": "spade_title_size",
+      "min": 22,
+      "max": 56,
+      "step": 2,
+      "unit": "px",
+      "label": "Spade title size",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "spade_title_size_m",
+      "min": 20,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Spade title size mobile",
+      "default": 28
+    },
+    {
+      "type": "image_picker",
+      "id": "slide_1",
+      "label": "Slide 1"
+    },
+    {
+      "type": "text",
+      "id": "slide_1_url",
+      "label": "Slide 1 URL",
+      "default": "https://assets.katespade.com/na/images/main/ks-homepage/about-us/KS_About_Us_Slide1_Desktop.jpg"
+    },
+    {
+      "type": "image_picker",
+      "id": "slide_2",
+      "label": "Slide 2"
+    },
+    {
+      "type": "text",
+      "id": "slide_2_url",
+      "label": "Slide 2 URL",
+      "default": "https://assets.katespade.com/na/images/main/ks-homepage/about-us/KS_About_Us_Slide2_Desktop.jpg"
+    },
+    {
+      "type": "image_picker",
+      "id": "slide_3",
+      "label": "Slide 3"
+    },
+    {
+      "type": "text",
+      "id": "slide_3_url",
+      "label": "Slide 3 URL",
+      "default": "https://assets.katespade.com/na/images/main/ks-homepage/about-us/KS_About_Us_Slide3_Desktop.jpg"
+    },
+    {
+      "type": "richtext",
+      "id": "spade_body",
+      "label": "Spade body",
+      "default": "<p>we thoughtfully integrate our signature mark into all of our designs for a delightful surprise. (sometimes it's obvious, and sometimes you have to look closely.)</p>"
+    },
+    {
+      "type": "range",
+      "id": "spade_pad_y",
+      "min": 24,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Spade vertical padding",
+      "default": 56
+    },
+    {
+      "type": "header",
+      "content": "Overview"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_overview",
+      "label": "Show overview",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "overview_title",
+      "label": "Overview title",
+      "default": "OVERVIEW"
+    },
+    {
+      "type": "richtext",
+      "id": "overview_body",
+      "label": "Overview body",
+      "default": "<p>Al Moallim United LLC, KSA (hereinafter called \"Kate Spade Saudi Arabia\") is an independent distributor of Kate Spade in the Kingdom of Saudi Arabia and the sole proprietor of this Website.</p><p>These terms and conditions outline the rules and regulations for the use of Kate Spade Saudi Arabia Website. By accessing this website we assume you accept these terms and conditions.</p><p>Do not continue to use Kate Spade Saudi Arabia if you do not agree to take all of the terms and conditions stated on this page.</p><p>The following terminology applies to these Terms and Conditions, Privacy Statement and Disclaimer Notice and all Agreements: \"Client\", \"You\" and \"Your\" refers to you, the person log on this website and compliant to the Company’s terms and conditions. \"The Company\", \"Ourselves\", \"We\", \"Our\" and \"Us\", refers to our Company.</p><p>\"Party\", \"Parties\", or \"Us\", refers to both the Client and ourselves. All terms refer to the offer, acceptance and consideration of payment necessary to undertake the process of our assistance to the Client in the most appropriate manner for the express purpose of meeting the Client’s needs in respect of provision of the Company’s stated services, in accordance with and subject to, prevailing law of Kingdom of Saudi Arabia.</p><p>Any use of the above terminology or other words in the singular, plural, capitalization and/or he/she or they, are taken as interchangeable and therefore as referring to same.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Colors & spacing"
+    },
+    {
+      "type": "color",
+      "id": "pink_bg",
+      "label": "Intro pink",
+      "default": "#F8BACA"
+    },
+    {
+      "type": "color",
+      "id": "blush_bg",
+      "label": "Blush",
+      "default": "#FCEFF3"
+    },
+    {
+      "type": "color",
+      "id": "green_bg",
+      "label": "Story green",
+      "default": "#223628"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent pink",
+      "default": "#FC7CA0"
+    },
+    {
+      "type": "color",
+      "id": "ink",
+      "label": "Ink",
+      "default": "#223628"
+    },
+    {
+      "type": "range",
+      "id": "pad_x",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Horizontal padding",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "KS Who We Are"
+    }
+  ]
+}
+{% endschema %}

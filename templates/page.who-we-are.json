@@ -1,23 +1,41 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "main": {
-      "type": "main-page",
+    "who_we_are": {
+      "type": "ks-who-we-are",
       "settings": {
-        "padding_top": 28,
-        "padding_bottom": 28
+        "show_hero": true,
+        "hero_url": "https://assets.katespade.com/na/images/main/ks-homepage/about-us/SP20_Homepage_Banner_Image_Desktop_1600px.jpg",
+        "title": "who we are",
+        "title_size": 56,
+        "title_size_m": 36,
+        "intro": "<p>since our launch in 1993 with six essential handbags, we’ve always stood for optimistic femininity. today we’re a global life and style house filled with handbags, of course. also clothes, shoes, jewelry, home décor, tech accessories and so many other things that you use every day.</p><p>we value thoughtful details. we think a layer of polished ease looks (and feels) so chic. and to us, modern, sophisticated colors make a personal style statement all their own.</p><p>it’s these founding principles that define our unique style. we like that our style is synonymous with joy.</p><p>kate spade new york is part of the tapestry house of brands.</p>",
+        "intro_pad_y": 64,
+        "show_story": true,
+        "story_image_url": "https://assets.katespade.com/na/images/main/ks-homepage/about-us/KS_About_Us_Main1_Desktop.jpg",
+        "story_title": "our story began when...",
+        "story_title_size": 36,
+        "story_title_size_m": 28,
+        "story_body": "<p>kate brosnahan spade, an accessories editor at <em>mademoiselle</em>, was frustrated she couldn't find the fashionable, utilitarian handbag she'd been craving for years and set out to design the perfect one out of her apartment.</p><p>she made samples out of construction paper. she combined sleek shapes and colorful palettes in an entirely new way and debuted six versions of a bag called sam. women and fashion editors loved the designs. they sparked a revolution in accessories.</p>",
+        "show_spade": true,
+        "spade_title": "our spade",
+        "spade_title_size": 36,
+        "spade_title_size_m": 28,
+        "slide_1_url": "https://assets.katespade.com/na/images/main/ks-homepage/about-us/KS_About_Us_Slide1_Desktop.jpg",
+        "slide_2_url": "https://assets.katespade.com/na/images/main/ks-homepage/about-us/KS_About_Us_Slide2_Desktop.jpg",
+        "slide_3_url": "https://assets.katespade.com/na/images/main/ks-homepage/about-us/KS_About_Us_Slide3_Desktop.jpg",
+        "spade_body": "<p>we thoughtfully integrate our signature mark into all of our designs for a delightful surprise. (sometimes it's obvious, and sometimes you have to look closely.)</p>",
+        "spade_pad_y": 56,
+        "show_overview": true,
+        "overview_title": "OVERVIEW",
+        "overview_body": "<p>Al Moallim United LLC, KSA (hereinafter called \"Kate Spade Saudi Arabia\") is an independent distributor of Kate Spade in the Kingdom of Saudi Arabia and the sole proprietor of this Website.</p><p>These terms and conditions outline the rules and regulations for the use of Kate Spade Saudi Arabia Website. By accessing this website we assume you accept these terms and conditions.</p><p>Do not continue to use Kate Spade Saudi Arabia if you do not agree to take all of the terms and conditions stated on this page.</p><p>The following terminology applies to these Terms and Conditions, Privacy Statement and Disclaimer Notice and all Agreements: \"Client\", \"You\" and \"Your\" refers to you, the person log on this website and compliant to the Company’s terms and conditions. \"The Company\", \"Ourselves\", \"We\", \"Our\" and \"Us\", refers to our Company.</p><p>\"Party\", \"Parties\", or \"Us\", refers to both the Client and ourselves. All terms refer to the offer, acceptance and consideration of payment necessary to undertake the process of our assistance to the Client in the most appropriate manner for the express purpose of meeting the Client’s needs in respect of provision of the Company’s stated services, in accordance with and subject to, prevailing law of Kingdom of Saudi Arabia.</p><p>Any use of the above terminology or other words in the singular, plural, capitalization and/or he/she or they, are taken as interchangeable and therefore as referring to same.</p>",
+        "pink_bg": "#F8BACA",
+        "blush_bg": "#FCEFF3",
+        "green_bg": "#223628",
+        "accent": "#FC7CA0",
+        "ink": "#223628",
+        "pad_x": 40
       }
     }
   },
-  "order": [
-    "main"
-  ]
+  "order": ["who_we_are"]
 }

@@ -49,6 +49,7 @@
         },
         "accordion_GMccxU": {
           "type": "accordion",
+          "disabled": true,
           "settings": {
             "title": "caring for shoes",
             "title_size": 14,
@@ -198,6 +199,44 @@
             "body_size": 14,
             "body_weight": "400"
           }
+        },
+        "accordion_RqYjJB": {
+          "type": "accordion",
+          "settings": {
+            "title": "eyewear warranty",
+            "title_size": 14,
+            "title_weight": "400",
+            "table_caption": "",
+            "caption_size": 18,
+            "caption_weight": "400",
+            "table_html": "",
+            "table_head_size": 20,
+            "table_head_weight": "400",
+            "table_cell_size": 12,
+            "table_cell_weight": "400",
+            "body": "<p>we are happy to assist with any manufacturing defects in materials or workmanship, as long as the frame is available. please contact us for assistance at 0591593617</p><p></p>",
+            "body_size": 14,
+            "body_weight": "400"
+          }
+        },
+        "accordion_MEeiBH": {
+          "type": "accordion",
+          "settings": {
+            "title": "lighting warranty",
+            "title_size": 14,
+            "title_weight": "400",
+            "table_caption": "",
+            "caption_size": 18,
+            "caption_weight": "400",
+            "table_html": "",
+            "table_head_size": 20,
+            "table_head_weight": "400",
+            "table_cell_size": 12,
+            "table_cell_weight": "400",
+            "body": "<p>we offer a one year manufacture defect warranty with intended use and proper care. please contact us for assistance at 0591593617</p><p>regional customer service centers</p><p>if you have any questions about our product warranties, please contact our regional centers below to answer any questions!</p><p>&nbsp;customercare@katespade.sa</p>",
+            "body_size": 14,
+            "body_weight": "400"
+          }
         }
       },
       "block_order": [
@@ -210,7 +249,9 @@
         "accordion_NVFjKE",
         "accordion_QCVnHm",
         "accordion_6DU6iN",
-        "accordion_GgM3ez"
+        "accordion_GgM3ez",
+        "accordion_RqYjJB",
+        "accordion_MEeiBH"
       ],
       "settings": {
         "heading": "Customer Care",

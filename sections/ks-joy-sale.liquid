@@ -617,14 +617,43 @@
     transform: rotate(-32deg);
   }
   @media screen and (min-width: 990px) {
+    .ks-joy {
+      background: #f0f0f0;
+      border-top: 0;
+    }
+    .ks-joy__inner {
+      padding: 0;
+    }
     .ks-joy__head {
-      padding-left: var(--ks-joy-pad-x, 20px);
-      padding-right: var(--ks-joy-pad-x, 20px);
+      align-items: flex-start;
+      justify-content: space-between;
+      margin: 0 0 28.2px;
+      padding: 0 3.436vw 0 2.138vw;
+    }
+    .ks-joy__heading {
+      margin: 1.44vw 0 0;
+      color: #000000;
+      font-family: KateSerifRegular, Baskerville, Georgia, serif !important;
+      font-size: 3.3125vw !important;
+      font-weight: 400;
+      letter-spacing: normal;
+      line-height: 0.85;
+    }
+    .ks-joy__link {
+      margin: 1vw 0 0;
+      padding: 0 0 1.88px;
+      border-bottom: 1px solid #000000;
+      color: #000000;
+      font-family: MaisonNeueBook, Arial, sans-serif !important;
+      font-size: 0.875vw !important;
+      font-weight: 400;
+      letter-spacing: 0.4px;
+      line-height: 0.875vw;
+      text-decoration: none;
     }
     .ks-joy__track-wrap {
       overflow: hidden;
-      padding-left: var(--ks-joy-pad-x, 20px);
-      padding-right: var(--ks-joy-pad-x, 20px);
+      padding: 0;
     }
     .ks-joy__track {
       display: flex;
@@ -638,21 +667,38 @@
       width: calc(100% / 6);
       max-width: calc(100% / 6);
       height: auto;
-      padding: 0 5px;
+      padding: 0;
     }
     .ks-joy__media {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
       width: 100%;
-      height: auto;
-      aspect-ratio: 280 / 350;
+      height: 18.737vw;
+      aspect-ratio: auto;
+    }
+    .ks-joy__img {
+      width: 14.7465vw;
+      height: 18.4176vw;
+      max-width: 14.7465vw;
+      object-fit: contain;
     }
     .ks-joy__panel--desktop,
     .ks-joy__sizebox {
-      left: 5px;
-      right: 5px;
+      left: 0;
+      right: 0;
       width: auto;
       height: auto;
       bottom: 0;
       top: 0;
+    }
+    #MainContent .ks-joy__heading {
+      font-family: KateSerifRegular, Baskerville, Georgia, serif !important;
+      font-size: 3.3125vw !important;
+    }
+    #MainContent .ks-joy__link {
+      font-family: MaisonNeueBook, Arial, sans-serif !important;
+      font-size: 0.875vw !important;
     }
   }
   @media screen and (max-width: 989px) and (min-width: 750px) {

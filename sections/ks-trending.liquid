@@ -6,7 +6,7 @@
 
 <section class="ks-trend" id="KsTrend-{{ section.id }}" data-ks-trend>
   <svg class="ks-trend__sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-    <symbol id="icon-nav-chevron-bold-left-{{ section.id }}" viewBox="0 0 24 24">
+    <symbol id="icon-nav-chevron-bold-left" viewBox="0 0 24 24">
       <path fill-rule="evenodd" clip-rule="evenodd" d="M16.34 3.66a1.124 1.124 0 00-1.597-.007L6.97 11.426a.75.75 0 000 1.06l7.773 7.774a1.124 1.124 0 101.59-1.59l-6.715-6.714 6.714-6.714c.436-.436.44-1.142.007-1.582z" fill="currentColor"></path>
     </symbol>
     <symbol id="icon-nav-chevron-bold-right" viewBox="0 0 24 24">
@@ -21,7 +21,7 @@
   {%- if collection != blank and collection.products_count > 0 -%}
     <div class="ks-trend__stage">
       <button type="button" class="ks-trend__arrow ks-trend__arrow--prev" data-ks-trend-prev aria-label="Previous products">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-nav-chevron-bold-left-{{ section.id }}"></use></svg>
+        <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-nav-chevron-bold-left"></use></svg>
       </button>
 
       <div class="ks-trend__viewport">
@@ -67,7 +67,7 @@
       </div>
 
       <button type="button" class="ks-trend__arrow ks-trend__arrow--next" data-ks-trend-next aria-label="Next products">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-nav-chevron-bold-right"></use></svg>
+        <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-nav-chevron-bold-right"></use></svg>
       </button>
     </div>
   {%- else -%}
@@ -126,7 +126,8 @@
   .ks-trend__card {
     flex: 0 0 211.5px;
     width: 211.5px;
-    height: 376.67px;
+    min-height: 376.67px;
+    height: auto;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -146,6 +147,7 @@
     height: 100%;
     object-fit: contain;
     display: block;
+    mix-blend-mode: multiply;
   }
   .ks-trend__title {
     display: block;
@@ -169,6 +171,9 @@
   #MainContent .ks-trend__compare,
   #MainContent .ks-trend__atc {
     font-family: MaisonNeueBook, Arial, sans-serif !important;
+  }
+  #MainContent .ks-trend__atc {
+    font-weight: 700 !important;
   }
   .ks-trend__prices {
     display: flex;
@@ -194,22 +199,40 @@
     text-decoration: line-through;
   }
   .ks-trend__atc {
-    margin-top: 14px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: #111111;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 110px;
+    height: 38px;
+    margin-top: 12px;
+    padding: 10px 12px;
+    border: 1px solid #e1e1e1;
+    border-radius: 9999px;
+    background: #ffffff;
+    color: #000000;
     font-family: MaisonNeueBook, Arial, sans-serif !important;
     font-size: 12px;
-    font-weight: 400;
-    line-height: 16px;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 0.8px;
+    text-decoration: none;
     cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .ks-trend__atc:hover,
+  .ks-trend__atc:focus-visible {
+    background: #000000;
+    border-color: #000000;
+    color: #ffffff;
   }
   .ks-trend__atc:disabled {
     cursor: default;
-    opacity: 0.55;
+    opacity: 0.4;
+  }
+  .ks-trend__atc:disabled:hover {
+    background: #ffffff;
+    border-color: #e1e1e1;
+    color: #000000;
   }
   .ks-trend__arrow {
     flex: none;
@@ -224,8 +247,8 @@
   }
   .ks-trend__arrow svg {
     display: block;
-    width: 20px;
-    height: 20px;
+    width: 24px;
+    height: 24px;
   }
   .ks-trend__arrow:disabled {
     opacity: 0.25;

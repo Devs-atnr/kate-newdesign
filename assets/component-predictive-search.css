@@ -1081,11 +1081,31 @@ html.ks-search-open body {
 }
 @media screen and (min-width: 990px) {
   .ks-search-empty__mobile { display: none !important; }
-  .ks-search-empty__desktop { display: block !important; }
+  .ks-search-empty__desktop {
+    display: flex !important;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 48px;
+  }
   .header.is-mobile-search .ks-search-empty__desktop { display: none !important; }
   .header.is-mobile-search .ks-search-empty__mobile { display: grid !important; gap: 28px; }
 
   .ks-search-empty__desktop .ks-ask { display: none !important; }
+
+  .ks-search-empty__desktop .ks-search-empty__viewed {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .ks-search-empty__desktop .ks-search-empty__side {
+    position: static;
+    top: auto;
+    left: auto;
+    flex: 0 0 180px;
+    width: 180px;
+    min-width: 180px;
+    margin-left: auto;
+  }
 
   .ks-search-empty__desktop .ks-search-empty__label {
     font-family: MaisonNeueBook, "MaisonNeueBook", Helvetica, Arial, sans-serif;
@@ -1095,26 +1115,26 @@ html.ks-search-open body {
   }
 
   .ks-search-empty__desktop .ks-search-empty__viewed {
-    width: calc(182px * 4 + 18px * 3);
-    max-width: calc(182px * 4 + 18px * 3);
+    width: min(100%, calc(182px * 4 + 18px * 3));
+    max-width: calc(100% - 180px - 48px);
   }
 
   .ks-search-empty__desktop .ks-search-empty__grid {
-    grid-template-columns: repeat(4, 182px);
+    grid-template-columns: repeat(4, minmax(0, 182px));
     gap: 18px;
-    width: calc(182px * 4 + 18px * 3);
+    width: 100%;
   }
 
   .ks-search-empty__desktop .ks-search-card {
-    width: 182px;
+    width: 100%;
     max-width: 182px;
   }
 
   .ks-search-empty__desktop .ks-search-card__media {
-    width: 182px;
-    height: 230px;
+    width: 100%;
     max-width: 182px;
-    aspect-ratio: auto;
+    height: auto;
+    aspect-ratio: 182 / 230;
   }
 
   .ks-search-empty__desktop .ks-search-card__title {

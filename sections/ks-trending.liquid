@@ -106,15 +106,16 @@
     align-items: flex-start;
     justify-content: center;
     gap: 18px;
-    width: min(100%, 980px);
+    width: 960px;
+    max-width: 100%;
     margin: 0 auto;
-    padding: 0 12px;
+    padding: 0;
     box-sizing: border-box;
   }
   .ks-trend__viewport {
     overflow: hidden;
+    flex: 0 0 876px;
     width: 876px;
-    max-width: calc(100% - 88px);
   }
   .ks-trend__track {
     display: flex;
@@ -246,6 +247,7 @@
     .ks-trend__stage {
       gap: 8px;
       width: 100%;
+      padding: 0 8px;
     }
     .ks-trend__viewport {
       width: auto;

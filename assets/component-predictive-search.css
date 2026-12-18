@@ -1167,24 +1167,77 @@ html.ks-search-open body {
     color: #111;
   }
 
+  html.ks-search-open .predictive-search--header {
+    border: 0;
+  }
+
+  html.ks-search-open .predictive-search__result-group.moreproductive {
+    width: min(767px, 100%);
+    max-width: 767px;
+    margin: 28px 0 40px;
+  }
+
+  html.ks-search-open .predictive-search__item--link-with-thumbnail {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0;
+  }
+
+  html.ks-search-open .ks-search-results__head {
+    align-items: baseline;
+    margin: 0 0 34px;
+  }
+
+  html.ks-search-open .ks-search-results__head .predictive-search__heading {
+    padding: 0 !important;
+    font-family: MaisonNeueBook, "MaisonNeueBook", Helvetica, Arial, sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.08em;
+    color: #767676;
+  }
+
+  html.ks-search-open .ks-search-results__all {
+    font-family: MaisonNeueBook, "MaisonNeueBook", Helvetica, Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: #767676;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
   html.ks-search-open .ks-result-card__media {
     background: #f0f0f0;
+    margin-bottom: 20px;
   }
 
   html.ks-search-open ul#predictive-search-results-products-list {
     grid-template-columns: repeat(4, minmax(0, 182px));
     gap: 13px;
+    width: 100%;
+  }
+
+  html.ks-search-open ul#predictive-search-results-products-list li:nth-child(n+5) {
+    display: none !important;
+  }
+
+  html.ks-search-open .predictive-search__item--link-with-thumbnail {
+    gap: 0;
   }
 
   html.ks-search-open .ks-result-card__title,
   html.ks-search-open .predictive-search__item-heading.ks-result-card__title {
     font-family: MaisonNeueBook, "MaisonNeueBook", Helvetica, Arial, sans-serif !important;
     font-size: 14px !important;
+    line-height: 1.35 !important;
   }
 
   html.ks-search-open .ks-result-card__price {
+    margin-top: 8px;
     font-family: MaisonNeueBook, "MaisonNeueBook", Helvetica, Arial, sans-serif;
     font-size: 12px;
+    color: #111;
   }
 
   .ks-search-empty__desktop .ks-search-empty__list button,

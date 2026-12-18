@@ -1099,8 +1099,8 @@ transform: scale(1.03);
       flex-wrap: nowrap !important;
       align-items: center;
       min-height: 72px;
-      padding: 8px 16px;
-      column-gap: 14px;
+      padding: 8px 12px;
+      column-gap: 8px;
       background: #f7f7f7 !important;
       overflow: visible;
     }
@@ -1130,12 +1130,12 @@ transform: scale(1.03);
     #shopify-section-{{ section.id }} .header__icon--menu,
     #shopify-section-{{ section.id }} .header__icon--account,
     #shopify-section-{{ section.id }} .header__icon--cart {
-      width: 22px !important;
-      height: 22px !important;
-      min-width: 22px !important;
-      min-height: 22px !important;
-      max-width: 22px !important;
-      max-height: 22px !important;
+      width: 24px !important;
+      height: 24px !important;
+      min-width: 24px !important;
+      min-height: 24px !important;
+      max-width: 24px !important;
+      max-height: 24px !important;
       padding: 0 !important;
       margin: 0 !important;
       color: #000;
@@ -1156,8 +1156,8 @@ transform: scale(1.03);
       overflow: visible;
     }
     #shopify-section-{{ section.id }} .header__icon--menu {
-      width: 22px !important;
-      height: 22px !important;
+      width: 24px !important;
+      height: 24px !important;
     }
     #shopify-section-{{ section.id }} .ks-mobile-search:focus,
     #shopify-section-{{ section.id }} .ks-mobile-search:focus-visible,
@@ -1175,13 +1175,13 @@ transform: scale(1.03);
     #shopify-section-{{ section.id }} .header__icon--menu svg,
     #shopify-section-{{ section.id }} .header__icon--account svg,
     #shopify-section-{{ section.id }} .header__icon--cart svg {
-      width: 22px !important;
-      height: 22px !important;
-      min-width: 22px !important;
-      min-height: 22px !important;
-      max-width: 22px !important;
-      max-height: 22px !important;
-      flex: 0 0 22px;
+      width: 24px !important;
+      height: 24px !important;
+      min-width: 24px !important;
+      min-height: 24px !important;
+      max-width: 24px !important;
+      max-height: 24px !important;
+      flex: 0 0 24px;
       display: block;
       color: #000;
     }
@@ -1200,7 +1200,7 @@ transform: scale(1.03);
       display: inline-flex !important;
       order: 2;
       margin-right: auto !important;
-      margin-left: 4px !important;
+      margin-left: 12px !important;
     }
     #shopify-section-{{ section.id }} .ks-mobile-search {
       order: 3;
@@ -1217,7 +1217,7 @@ transform: scale(1.03);
       order: 4;
       position: relative;
       overflow: visible !important;
-      margin-left: 12px !important;
+      margin-left: 8px !important;
     }
     #shopify-section-{{ section.id }} .header__icon--cart .cart-count-bubble {
       position: absolute !important;
@@ -1495,8 +1495,8 @@ transform: scale(1.03);
     }
     #shopify-section-{{ section.id }} .header__heading-logo,
     #shopify-section-{{ section.id }} .header__heading-logo--wordmark {
-      width: 108px !important;
-      max-width: 108px !important;
+      width: 112px !important;
+      max-width: 112px !important;
       height: auto !important;
       max-height: none !important;
       display: block;
@@ -2195,6 +2195,13 @@ transform: scale(1.03);
     .header {
       padding-top: {{ section.settings.padding_top }}px;
       padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+    #shopify-section-{{ section.id }},
+    #shopify-section-{{ section.id }}.shopify-section-header-sticky,
+    #shopify-section-{{ section.id }}.shopify-section-header-hidden {
+      position: sticky !important;
+      top: 0 !important;
+      transform: none !important;
     }
   }
 {%- endstyle -%}

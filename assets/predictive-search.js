@@ -533,6 +533,11 @@ setupEventListeners() {
     this.loadingText = this.loadingText || this.getAttribute('data-loading-text');
     this.setLiveRegionText(this.loadingText);
     this.setAttribute('loading', true);
+    if (!window.matchMedia('(max-width: 989px)').matches) {
+      document.documentElement.classList.add('ks-search-open');
+      document.body.classList.add('ks-search-open');
+      this.placePanel();
+    }
   }
 
   setLiveRegionText(text) {

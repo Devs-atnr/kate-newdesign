@@ -470,6 +470,21 @@ predictive-search[beforeopen="true"] .whenBeforeOpen .under_search_R {
     padding-right: var(--ks-search-inset-right, 40px);
     box-sizing: border-box;
   }
+  /* Typed results must leave the search field and span the page, same as the empty panel. */
+  html.ks-search-open .desktop-search predictive-search[open] .predictive-search--header,
+  html.ks-search-open .desktop-search predictive-search[loading] .predictive-search--header {
+    position: fixed;
+    left: 0;
+    right: 0;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    transform: none;
+    top: var(--ks-search-panel-top, var(--header-height, 100px));
+    z-index: 40;
+    border: 0;
+    background: #fff;
+  }
 }
 .ks-search-empty {
   position: relative;

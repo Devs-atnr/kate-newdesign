@@ -133,13 +133,15 @@
     align-items: center;
     box-sizing: border-box;
   }
-  .ks-trend__media {
+  .ks-trend a.ks-trend__media,
+  .ks-trend .ks-trend__media {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 207px;
     height: 268px;
-    background: #f0f0f0;
+    background: #f0f0f0 !important;
+    background-color: #f0f0f0 !important;
     overflow: hidden;
   }
   .ks-trend__img {
@@ -297,7 +299,8 @@
       aspect-ratio: 207 / 268;
     }
     .ks-trend__arrow {
-      width: 22px;
+      width: 24px;
+      height: 24px;
       margin-top: 18vw;
     }
   }

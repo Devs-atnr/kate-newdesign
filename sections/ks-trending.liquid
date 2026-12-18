@@ -1,93 +1,396 @@
-<style>{% render 'ks-type', section: section %}</style>
-{% render 'ks-collection', section: section %}
+{%- liquid
+  assign collection = collections[section.settings.collection]
+  assign limit = section.settings.products_to_show | default: 12
+  assign heading = section.settings.heading | default: 'Trending now.'
+-%}
+
+<section class="ks-trend" id="KsTrend-{{ section.id }}" data-ks-trend>
+  <svg class="ks-trend__sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="icon-nav-chevron-bold-left-{{ section.id }}" viewBox="0 0 24 24">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M16.34 3.66a1.124 1.124 0 00-1.597-.007L6.97 11.426a.75.75 0 000 1.06l7.773 7.774a1.124 1.124 0 101.59-1.59l-6.715-6.714 6.714-6.714c.436-.436.44-1.142.007-1.582z" fill="currentColor"></path>
+    </symbol>
+    <symbol id="icon-nav-chevron-bold-right" viewBox="0 0 24 24">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M7.41 3.66a1.124 1.124 0 011.597-.007l7.773 7.773a.75.75 0 010 1.06L9.007 20.26a1.124 1.124 0 01-1.59-1.59l6.715-6.714-6.714-6.714A1.124 1.124 0 017.41 3.66z" fill="currentColor"></path>
+    </symbol>
+  </svg>
+
+  {%- if heading != blank -%}
+    <h2 class="ks-trend__heading">{{ heading }}</h2>
+  {%- endif -%}
+
+  {%- if collection != blank and collection.products_count > 0 -%}
+    <div class="ks-trend__stage">
+      <button type="button" class="ks-trend__arrow ks-trend__arrow--prev" data-ks-trend-prev aria-label="Previous products">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-nav-chevron-bold-left-{{ section.id }}"></use></svg>
+      </button>
+
+      <div class="ks-trend__viewport">
+        <div class="ks-trend__track" data-ks-trend-track>
+          {%- for product in collection.products limit: limit -%}
+            {%- liquid
+              assign current = product.selected_or_first_available_variant
+              assign price = current.price
+              assign compare = current.compare_at_price
+              if compare == blank or compare <= price
+                assign compare = product.compare_at_price
+              endif
+              assign image_alt = product.featured_media.alt | default: product.title | escape
+            -%}
+            <article class="ks-trend__card" data-ks-trend-card data-variant-id="{{ current.id }}" data-available="{{ current.available }}">
+              <a class="ks-trend__media" href="{{ product.url }}">
+                {%- if product.featured_media -%}
+                  <img
+                    class="ks-trend__img"
+                    src="{{ product.featured_media | image_url: width: 480 }}"
+                    srcset="{{ product.featured_media | image_url: width: 240 }} 240w, {{ product.featured_media | image_url: width: 480 }} 480w"
+                    sizes="207px"
+                    alt="{{ image_alt }}"
+                    loading="lazy"
+                    width="207"
+                    height="268"
+                  >
+                {%- endif -%}
+              </a>
+              <a class="ks-trend__title" href="{{ product.url }}">{{ product.title }}</a>
+              <div class="ks-trend__prices">
+                <span class="ks-trend__price{% if compare != blank and compare > price %} is-sale{% endif %}">{{ price | money_without_trailing_zeros }}</span>
+                {%- if compare != blank and compare > price -%}
+                  <span class="ks-trend__compare">{{ compare | money_without_trailing_zeros }}</span>
+                {%- endif -%}
+              </div>
+              <button type="button" class="ks-trend__atc" data-ks-trend-atc {% unless current.available %}disabled{% endunless %}>
+                {%- if current.available -%}Add to Bag{%- else -%}Sold out{%- endif -%}
+              </button>
+            </article>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <button type="button" class="ks-trend__arrow ks-trend__arrow--next" data-ks-trend-next aria-label="Next products">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-nav-chevron-bold-right"></use></svg>
+      </button>
+    </div>
+  {%- else -%}
+    <p class="ks-trend__empty">{{ section.settings.empty_text }}</p>
+  {%- endif -%}
+</section>
+
+{% stylesheet %}
+  .ks-trend {
+    background: #ffffff;
+    padding: 40px 0 36px;
+    overflow: hidden;
+  }
+  .ks-trend__sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+  .ks-trend__heading {
+    margin: 0 0 24px;
+    text-align: center;
+    color: #111111;
+    font-family: KateSerifRegular, Baskerville, Georgia, serif !important;
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 36px;
+    letter-spacing: 0;
+  }
+  #MainContent .ks-trend__heading {
+    font-family: KateSerifRegular, Baskerville, Georgia, serif !important;
+  }
+  .ks-trend__stage {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 18px;
+    width: min(100%, 980px);
+    margin: 0 auto;
+    padding: 0 12px;
+    box-sizing: border-box;
+  }
+  .ks-trend__viewport {
+    overflow: hidden;
+    width: 876px;
+    max-width: calc(100% - 88px);
+  }
+  .ks-trend__track {
+    display: flex;
+    gap: 10px;
+    transition: transform 0.35s ease;
+    will-change: transform;
+  }
+  .ks-trend__card {
+    flex: 0 0 211.5px;
+    width: 211.5px;
+    height: 376.67px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+  }
+  .ks-trend__media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 207px;
+    height: 268px;
+    background: #f0f0f0;
+    overflow: hidden;
+  }
+  .ks-trend__img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .ks-trend__title {
+    display: block;
+    width: 100%;
+    margin: 16px 0 0;
+    padding: 0 4px;
+    box-sizing: border-box;
+    color: #111111;
+    font-family: MaisonNeueBook, Arial, sans-serif !important;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 16px;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #MainContent .ks-trend__title,
+  #MainContent .ks-trend__price,
+  #MainContent .ks-trend__compare,
+  #MainContent .ks-trend__atc {
+    font-family: MaisonNeueBook, Arial, sans-serif !important;
+  }
+  .ks-trend__prices {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 6px;
+    min-height: 18px;
+  }
+  .ks-trend__price,
+  .ks-trend__compare {
+    font-family: MaisonNeueBook, Arial, sans-serif !important;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 16px;
+    color: #111111;
+  }
+  .ks-trend__price.is-sale {
+    color: #d50032;
+  }
+  .ks-trend__compare {
+    color: #767676;
+    text-decoration: line-through;
+  }
+  .ks-trend__atc {
+    margin-top: 14px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #111111;
+    font-family: MaisonNeueBook, Arial, sans-serif !important;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .ks-trend__atc:disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
+  .ks-trend__arrow {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin-top: 122px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #111111;
+    cursor: pointer;
+  }
+  .ks-trend__arrow svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
+  .ks-trend__arrow:disabled {
+    opacity: 0.25;
+    cursor: default;
+  }
+  .ks-trend__empty {
+    margin: 0;
+    text-align: center;
+    font-size: 14px;
+  }
+  @media screen and (max-width: 989px) {
+    .ks-trend {
+      padding: 28px 0 36px;
+    }
+    .ks-trend__heading {
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+    .ks-trend__stage {
+      gap: 8px;
+      width: 100%;
+    }
+    .ks-trend__viewport {
+      width: auto;
+      max-width: none;
+      flex: 1 1 auto;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .ks-trend__viewport::-webkit-scrollbar { display: none; }
+    .ks-trend__track {
+      transition: none;
+    }
+    .ks-trend__card {
+      scroll-snap-align: start;
+      flex-basis: 46vw;
+      width: 46vw;
+      height: auto;
+    }
+    .ks-trend__media {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 207 / 268;
+    }
+    .ks-trend__arrow {
+      width: 22px;
+      margin-top: 18vw;
+    }
+  }
+{% endstylesheet %}
+
+<script>
+  (function () {
+    var root = document.getElementById('KsTrend-{{ section.id }}');
+    if (!root || root.dataset.ksTrendBound === '1') return;
+    root.dataset.ksTrendBound = '1';
+
+    var track = root.querySelector('[data-ks-trend-track]');
+    var viewport = root.querySelector('.ks-trend__viewport');
+    var prev = root.querySelector('[data-ks-trend-prev]');
+    var next = root.querySelector('[data-ks-trend-next]');
+    var index = 0;
+
+    function cards() {
+      return track ? Array.prototype.slice.call(track.querySelectorAll('[data-ks-trend-card]')) : [];
+    }
+
+    function perView() {
+      return window.matchMedia('(max-width: 989px)').matches ? 2 : 4;
+    }
+
+    function step() {
+      var card = cards()[0];
+      if (!card) return 0;
+      var gap = parseFloat(getComputedStyle(track).gap) || 0;
+      return card.getBoundingClientRect().width + gap;
+    }
+
+    function maxIndex() {
+      return Math.max(0, cards().length - perView());
+    }
+
+    function render() {
+      if (!track) return;
+      if (window.matchMedia('(max-width: 989px)').matches) {
+        track.style.transform = '';
+        return;
+      }
+      if (index > maxIndex()) index = maxIndex();
+      track.style.transform = 'translateX(' + (-index * step()) + 'px)';
+      if (prev) prev.disabled = index <= 0;
+      if (next) next.disabled = index >= maxIndex();
+    }
+
+    if (prev) prev.addEventListener('click', function () {
+      if (window.matchMedia('(max-width: 989px)').matches) {
+        viewport.scrollBy({ left: -step(), behavior: 'smooth' });
+        return;
+      }
+      index = Math.max(0, index - 1);
+      render();
+    });
+    if (next) next.addEventListener('click', function () {
+      if (window.matchMedia('(max-width: 989px)').matches) {
+        viewport.scrollBy({ left: step(), behavior: 'smooth' });
+        return;
+      }
+      index = Math.min(maxIndex(), index + 1);
+      render();
+    });
+    window.addEventListener('resize', render);
+    render();
+
+    root.addEventListener('click', function (event) {
+      var btn = event.target.closest('[data-ks-trend-atc]');
+      if (!btn || btn.disabled) return;
+      var card = btn.closest('[data-ks-trend-card]');
+      var variantId = card && card.getAttribute('data-variant-id');
+      if (!variantId) return;
+      btn.disabled = true;
+      var formData = new FormData();
+      formData.append('id', String(variantId));
+      formData.append('quantity', '1');
+      var cart = document.querySelector('cart-notification') || document.querySelector('cart-drawer');
+      if (cart && typeof cart.getSectionsToRender === 'function') {
+        formData.append('sections', cart.getSectionsToRender().map(function (section) { return section.id; }).join(','));
+        formData.append('sections_url', window.location.pathname);
+      }
+      var addUrl = (window.routes && window.routes.cart_add_url) || '/cart/add';
+      fetch(addUrl, {
+        method: 'POST',
+        headers: { Accept: 'application/javascript', 'X-Requested-With': 'XMLHttpRequest' },
+        credentials: 'same-origin',
+        body: formData
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (response) {
+          if (response.status) throw new Error(response.description || 'Unable to add');
+          if (cart && typeof cart.renderContents === 'function') cart.renderContents(response);
+          if (typeof publish === 'function' && typeof PUB_SUB_EVENTS !== 'undefined') {
+            publish(PUB_SUB_EVENTS.cartUpdate, { source: 'ks-trending', cartData: response });
+          }
+        })
+        .catch(function () {
+          window.location.href = (window.routes && window.routes.cart_url) || '/cart';
+        })
+        .finally(function () {
+          btn.disabled = card.getAttribute('data-available') === 'false';
+        });
+    });
+  })();
+</script>
+
 {% schema %}
 {
-  "name": "KS trending products",
+  "name": "Trending now",
   "tag": "section",
-  "class": "ks-home",
+  "class": "ks-trending-section",
   "settings": [
-    { "type": "checkbox", "id": "show_desktop", "label": "Show on desktop", "default": true },
-    { "type": "checkbox", "id": "show_mobile", "label": "Show on mobile", "default": true },
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Trending now" },
-    { "type": "text", "id": "subheading", "label": "Subheading" },
-    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Trending now." },
     { "type": "collection", "id": "collection", "label": "Collection" },
-    { "type": "range", "id": "products_to_show", "min": 2, "max": 16, "step": 1, "label": "Products to show", "default": 8 },
-    { "type": "select", "id": "layout", "label": "Layout", "default": "carousel", "options": [
-      { "value": "carousel", "label": "Carousel" },
-      { "value": "grid", "label": "Grid" }
-    ]},
-    { "type": "range", "id": "columns_desktop", "min": 2, "max": 6, "step": 1, "label": "Products per row desktop", "default": 4 },
-    { "type": "select", "id": "columns_mobile", "label": "Products per row mobile", "default": "2", "options": [
-      { "value": "1", "label": "1" },
-      { "value": "2", "label": "2" }
-    ]},
-    { "type": "checkbox", "id": "show_arrows", "label": "Show arrows", "default": true },
-    { "type": "checkbox", "id": "show_title", "label": "Show title", "default": true },
-    { "type": "checkbox", "id": "show_price", "label": "Show price", "default": true },
-    { "type": "checkbox", "id": "show_percent", "label": "Show discount percent", "default": true },
-    { "type": "checkbox", "id": "show_badges", "label": "Show badges", "default": true },
-    { "type": "text", "id": "sale_badge_text", "label": "Sale badge", "default": "Sale" },
-    { "type": "text", "id": "new_badge_text", "label": "New badge", "default": "New" },
-    { "type": "text", "id": "new_tag", "label": "New arrival tag", "default": "new" },
-    { "type": "range", "id": "new_days", "min": 0, "max": 90, "step": 1, "unit": "d", "label": "Also mark products newer than", "default": 0 },
-    { "type": "text", "id": "bestseller_badge_text", "label": "Best seller badge", "default": "Best seller" },
-    { "type": "text", "id": "bestseller_tag", "label": "Best seller tag", "default": "bestseller" },
-    { "type": "text", "id": "soldout_badge_text", "label": "Sold out badge", "default": "Sold out" },
-    { "type": "text", "id": "label_prefix", "label": "Custom label tag prefix", "default": "label:", "info": "A tag such as label:Limited becomes a badge." },
-    { "type": "checkbox", "id": "show_swatches", "label": "Show color swatches", "default": true },
-    { "type": "checkbox", "id": "show_hover", "label": "Second image on hover", "default": true },
-    { "type": "checkbox", "id": "show_quick_add", "label": "Quick add", "default": true },
-    { "type": "checkbox", "id": "quick_add_first", "label": "Add the first available variant", "default": true },
-    { "type": "text", "id": "quick_add_label", "label": "Quick add label", "default": "Add to Bag" },
-    { "type": "text", "id": "choose_label", "label": "Choose options label", "default": "Choose options" },
-    { "type": "select", "id": "image_ratio", "label": "Image aspect ratio", "default": "4 / 5", "options": [
-      { "value": "1 / 1", "label": "Square" },
-      { "value": "4 / 5", "label": "4:5" },
-      { "value": "3 / 4", "label": "3:4" },
-      { "value": "2 / 3", "label": "2:3" }
-    ]},
-    { "type": "color", "id": "card_bg", "label": "Card background", "default": "#ffffff" },
-    { "type": "range", "id": "card_gap", "min": 8, "max": 48, "step": 2, "unit": "px", "label": "Card spacing", "default": 18 },
-    { "type": "text", "id": "button_label", "label": "Section button" },
-    { "type": "url", "id": "button_link", "label": "Section button link" },
-    { "type": "text", "id": "empty_text", "label": "Empty collection message", "default": "Choose a collection in the theme editor to show products." },
-    { "type": "checkbox", "id": "full_width", "label": "Full width", "default": false },
-    { "type": "color", "id": "bg_color", "label": "Background", "default": "#ffffff" },
-    { "type": "header", "content": "Heading typography" },
-    { "type": "select", "id": "heading_font", "label": "Font", "default": "inherit", "options": [
-      { "value": "inherit", "label": "Theme heading" },
-      { "value": "var(--ks-font-body)", "label": "Theme body" },
-      { "value": "custom", "label": "Custom" }
-    ]},
-    { "type": "text", "id": "heading_custom", "label": "Custom font family" },
-    { "type": "range", "id": "heading_size", "min": 18, "max": 72, "step": 1, "unit": "px", "label": "Size desktop", "default": 40 },
-    { "type": "range", "id": "heading_size_m", "min": 18, "max": 48, "step": 1, "unit": "px", "label": "Size mobile", "default": 30 },
-    { "type": "select", "id": "heading_weight", "label": "Weight", "default": "400", "options": [
-      { "value": "400", "label": "Regular" }, { "value": "500", "label": "Medium" }, { "value": "700", "label": "Bold" }
-    ]},
-    { "type": "select", "id": "heading_style", "label": "Style", "default": "italic", "options": [
-      { "value": "normal", "label": "Normal" }, { "value": "italic", "label": "Italic" }
-    ]},
-    { "type": "range", "id": "heading_line", "min": 8, "max": 20, "step": 1, "label": "Line height", "default": 12 },
-    { "type": "range", "id": "heading_track", "min": 0, "max": 8, "step": 1, "unit": "px", "label": "Letter spacing", "default": 0 },
-    { "type": "select", "id": "heading_transform", "label": "Transform", "default": "none", "options": [
-      { "value": "none", "label": "None" }, { "value": "uppercase", "label": "Uppercase" }
-    ]},
-    { "type": "select", "id": "heading_align", "label": "Alignment", "default": "center", "options": [
-      { "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }
-    ]},
-    { "type": "color", "id": "heading_color", "label": "Color", "default": "#1a1a1a" },
-    { "type": "select", "id": "heading_decoration", "label": "Decoration", "default": "none", "options": [
-      { "value": "none", "label": "None" }, { "value": "underline", "label": "Underline" }
-    ]},
-    { "type": "range", "id": "heading_max", "min": 200, "max": 1200, "step": 20, "unit": "px", "label": "Max width", "default": 720 },
-    { "type": "range", "id": "pad_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding top", "default": 48 },
-    { "type": "range", "id": "pad_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding bottom", "default": 48 },
-    { "type": "range", "id": "pad_top_m", "min": 0, "max": 80, "step": 4, "unit": "px", "label": "Padding top mobile", "default": 28 },
-    { "type": "range", "id": "pad_bottom_m", "min": 0, "max": 80, "step": 4, "unit": "px", "label": "Padding bottom mobile", "default": 28 }
+    { "type": "range", "id": "products_to_show", "min": 4, "max": 16, "step": 1, "label": "Products to show", "default": 12 },
+    { "type": "text", "id": "empty_text", "label": "Empty message", "default": "Choose a collection to show products." }
   ],
-  "presets": [{ "name": "KS trending products" }]
+  "presets": [{ "name": "Trending now" }]
 }
 {% endschema %}

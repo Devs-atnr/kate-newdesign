@@ -942,6 +942,11 @@ transform: scale(1.03);
       border-bottom: 1px solid #111111 !important;
       position: relative;
       z-index: 70;
+      width: 248px !important;
+    }
+    html.ks-search-open #shopify-section-{{ section.id }} .header svg path,
+    html.ks-search-open #shopify-section-{{ section.id }} .header svg g {
+      stroke: none !important;
     }
     html.ks-search-open #shopify-section-{{ section.id }} .desktop-search {
       position: relative;
@@ -2614,7 +2619,7 @@ padding: 0;
             predictive-search[open] .desktop-search .field,
             .desktop-search:has(predictive-search[beforeopen="true"]) .field,
             .desktop-search:has(predictive-search[open]) .field {
-              width: 220px !important;
+              width: 248px !important;
             }
             .desktop-search .field__label {
               display: none !important;
@@ -2665,6 +2670,7 @@ padding: 0;
           value="{{ search.terms | escape }}"
           placeholder="{{ 'general.search.search' | t }}"
           data-placeholder="{{ 'general.search.search' | t }}"
+          data-placeholder-active="{% if request.locale.iso_code == 'ar' %}ما الذي يمكننا مساعدتك في العثور عليه؟{% else %}What can we help you find?{% endif %}"
           {%- if settings.predictive_search_enabled -%}
             role="combobox"
             aria-expanded="false"

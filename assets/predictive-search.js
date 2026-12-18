@@ -93,9 +93,17 @@ setupEventListeners() {
     }
   }
 
+  setDesktopPlaceholder(active) {
+    if (window.matchMedia('(max-width: 989px)').matches) return;
+    const idle = this.input.getAttribute('data-placeholder') || this.input.getAttribute('placeholder') || 'Search';
+    const next = active ? (this.input.getAttribute('data-placeholder-active') || idle) : idle;
+    this.input.setAttribute('placeholder', next);
+  }
+
   hidePanel(clearResults = false) {
     if (window.__ksOpeningSearch) return;
     clearTimeout(this.closeTimer);
+    this.setDesktopPlaceholder(false);
     this.removeAttribute('beforeopen');
     if (this.beforeOpenContainer) {
       this.beforeOpenContainer.setAttribute('hidden', true);
@@ -422,6 +430,7 @@ setupEventListeners() {
       section.classList.remove('shopify-section-header-hidden');
     }
     this.bindPanelScroll();
+    this.setDesktopPlaceholder(true);
     if (this.beforeOpenContainer) this.beforeOpenContainer.removeAttribute('hidden');
     // Measure after the solid header styles apply so the panel sits under the search field.
     requestAnimationFrame(() => {
@@ -636,6 +645,7 @@ setupEventListeners() {
       section.classList.remove('shopify-section-header-hidden');
     }
     this.bindPanelScroll();
+    this.setDesktopPlaceholder(true);
     if (window.matchMedia('(max-width: 989px)').matches) {
       this.predictiveSearchResults.style.maxHeight = 'none';
     } else {

@@ -396,7 +396,7 @@ html.ks-search-open .section-header {
   html.ks-search-open .header svg path,
   html.ks-search-open .header svg g {
     fill: #111111 !important;
-    stroke: #111111 !important;
+    stroke: none !important;
   }
   /* Search field stays clickable/visible above the fixed panel */
   html.ks-search-open .desktop-search,

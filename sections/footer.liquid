@@ -89,7 +89,7 @@
             <div class="ks-site-footer__col">
               <h3 class="ks-site-footer__heading">{{ head }}</h3>
               <ul class="ks-site-footer__links">
-                {%- if menu != blank and menu.links.size > 0 -%}
+                {%- if false and menu != blank and menu.links.size > 0 -%}
                   {%- for link in menu.links -%}
                     <li><a href="{{ link.url }}">{{ link.title }}</a></li>
                   {%- endfor -%}
@@ -313,6 +313,7 @@
     grid-column: 6 / 9;
     min-width: 0;
     padding-top: 12px;
+    margin: 0 2.89px 0 55px;
   }
 
   #shopify-section-{{ section.id }} .ks-site-footer__form {
@@ -394,6 +395,7 @@
     font-size: 14px;
     font-weight: 400;
     line-height: 18.9px;
+    letter-spacing: normal;
   }
 
   #shopify-section-{{ section.id }} .ks-site-footer__note p {
@@ -403,6 +405,7 @@
     font-size: 14px;
     font-weight: 400;
     line-height: 18.9px;
+    letter-spacing: normal;
   }
 
   #shopify-section-{{ section.id }} .ks-site-footer__note a {
@@ -516,6 +519,7 @@
     #shopify-section-{{ section.id }} .ks-site-footer__signup {
       width: 100%;
       padding-top: 0;
+      margin: 0;
     }
 
     #shopify-section-{{ section.id }} .ks-site-footer__fields,

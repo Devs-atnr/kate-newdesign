@@ -370,8 +370,8 @@ html.ks-search-open .section-header {
   html.ks-search-open .header-wrapper.is-overlay:hover,
   html.ks-search-open .header-wrapper.is-overlay:focus-within {
     background: #ffffff !important;
-    border-bottom-color: rgba(0, 0, 0, 0.08) !important;
-    box-shadow: 0 5px 4px -3px rgb(0 0 0 / 10%) !important;
+    border-bottom-color: transparent !important;
+    box-shadow: none !important;
   }
   html.ks-search-open .header.header--top-center {
     grid-template-areas: "left-icons heading icons" !important;

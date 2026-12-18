@@ -385,7 +385,7 @@ setupEventListeners() {
   bindPanelScroll() {
     if (this._panelScrollBound) return;
     this._panelScrollBound = true;
-    // Reposition under the header only. Never close on scroll/wheel.
+    // Keep the header in place if the page moves. Mouse wheel closes the panel.
     this._onPanelScroll = () => {
       if (!this.hasAttribute('beforeopen') && !this.hasAttribute('open')) return;
       const section = document.querySelector('.section-header');
@@ -398,11 +398,16 @@ setupEventListeners() {
     this._onPanelWheel = (event) => {
       if (!this.hasAttribute('beforeopen') && !this.hasAttribute('open')) return;
       if (window.matchMedia('(max-width: 989px)').matches) return;
+      if (Math.abs(event.deltaY) < 1 && Math.abs(event.deltaX) < 1) return;
       const panel = this.beforeOpenContainer;
       const results = this.querySelector('.predictive-search--header');
       const scrollable = [panel, results].find((el) => el && !el.hasAttribute('hidden') && el.contains(event.target) && el.scrollHeight > el.clientHeight + 2);
-      if (scrollable) return;
-      event.preventDefault();
+      if (scrollable) {
+        const atTop = scrollable.scrollTop <= 0;
+        const atBottom = scrollable.scrollTop + scrollable.clientHeight >= scrollable.scrollHeight - 2;
+        if ((event.deltaY < 0 && !atTop) || (event.deltaY > 0 && !atBottom)) return;
+      }
+      this.hidePanel(true);
     };
     window.addEventListener('scroll', this._onPanelScroll, { passive: true });
     window.addEventListener('resize', this._onPanelScroll, { passive: true });

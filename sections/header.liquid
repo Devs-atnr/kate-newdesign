@@ -925,11 +925,14 @@ transform: scale(1.03);
       transform: none !important;
     }
     html.ks-search-open #shopify-section-{{ section.id }} .header-wrapper,
+    html.ks-search-open #shopify-section-{{ section.id }} .header-wrapper:hover,
     html.ks-search-open #shopify-section-{{ section.id }} .header-wrapper.is-overlay,
+    html.ks-search-open #shopify-section-{{ section.id }} .header-wrapper.is-overlay:hover,
     html.ks-search-open #shopify-section-{{ section.id }} .header-wrapper.is-overlay:focus-within {
       background: #ffffff !important;
-      border-bottom-color: rgba(0, 0, 0, 0.08) !important;
-      box-shadow: 0 5px 4px -3px rgb(0 0 0 / 10%) !important;
+      border-bottom: 0 !important;
+      border-bottom-color: transparent !important;
+      box-shadow: none !important;
     }
     html.ks-search-open #shopify-section-{{ section.id }} .desktop-search,
     html.ks-search-open #shopify-section-{{ section.id }} .desktop-search .field,
@@ -1785,6 +1788,18 @@ transform: scale(1.03);
       background: #ffffff !important;
       border-bottom-color: rgba(0, 0, 0, 0.08) !important;
       box-shadow: 0 5px 4px -3px rgb(0 0 0 / 10%) !important;
+    }
+    @media screen and (min-width: 990px) {
+      html.ks-search-open #shopify-section-{{ section.id }} .header-wrapper,
+      html.ks-search-open #shopify-section-{{ section.id }} .header-wrapper.is-overlay,
+      html.ks-search-open #shopify-section-{{ section.id }} .header-wrapper.is-overlay:hover,
+      html.ks-search-open #shopify-section-{{ section.id }} .header-wrapper.is-overlay:focus-within,
+      html.ks-search-open .section-header.scrolled-past-header#shopify-section-{{ section.id }} .header-wrapper,
+      html.ks-search-open .section-header.scrolled-past-header#shopify-section-{{ section.id }} .header-wrapper.is-overlay {
+        border-bottom: 0 !important;
+        border-bottom-color: transparent !important;
+        box-shadow: none !important;
+      }
     }
     {%- if request.page_type == 'product' -%}
       /* Product PDP: match gallery #efefef until hover, then white */

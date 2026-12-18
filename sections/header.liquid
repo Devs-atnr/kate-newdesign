@@ -1874,6 +1874,74 @@ transform: scale(1.03);
         #MainContent > .shopify-section:first-child:not(:has(.ks-shipbar)) {
           margin-top: calc(-1 * var(--header-height, 72px));
         }
+        {%- if request.page_type == 'index' -%}
+          .shopify-section:has(.pro-announcement-bar),
+          .pro-announcement-bar {
+            display: none !important;
+          }
+        {%- endif -%}
+        .section-header:not(.scrolled-past-header):not(.menu-open)#shopify-section-{{ section.id }},
+        .section-header:not(.scrolled-past-header):not(.menu-open)#shopify-section-{{ section.id }}.shopify-section-header-sticky,
+        #shopify-section-{{ section.id }}:not(.scrolled-past-header):not(.menu-open) .header-wrapper,
+        #shopify-section-{{ section.id }}:not(.scrolled-past-header):not(.menu-open) .header-wrapper.is-overlay,
+        #shopify-section-{{ section.id }}:not(.scrolled-past-header):not(.menu-open) .header {
+          background: transparent !important;
+          box-shadow: none !important;
+          border-bottom: 0 !important;
+        }
+        .section-header:not(.scrolled-past-header):not(.menu-open)#shopify-section-{{ section.id }} .header__heading-logo--light {
+          display: block !important;
+          visibility: visible !important;
+        }
+        .section-header:not(.scrolled-past-header):not(.menu-open)#shopify-section-{{ section.id }} .header__heading-logo--dark {
+          visibility: hidden !important;
+        }
+        .section-header:not(.scrolled-past-header):not(.menu-open)#shopify-section-{{ section.id }} .header__icon,
+        .section-header:not(.scrolled-past-header):not(.menu-open)#shopify-section-{{ section.id }} .ks-mobile-search,
+        .section-header:not(.scrolled-past-header):not(.menu-open)#shopify-section-{{ section.id }} .header__icon--cart .cart-count-bubble {
+          color: #ffffff !important;
+        }
+        .section-header:not(.scrolled-past-header):not(.menu-open)#shopify-section-{{ section.id }} .header__icon svg path,
+        .section-header:not(.scrolled-past-header):not(.menu-open)#shopify-section-{{ section.id }} .ks-mobile-search svg path {
+          fill: #ffffff !important;
+          stroke: none !important;
+        }
+        .section-header.scrolled-past-header#shopify-section-{{ section.id }},
+        .section-header.menu-open#shopify-section-{{ section.id }},
+        #shopify-section-{{ section.id }}.scrolled-past-header .header-wrapper,
+        #shopify-section-{{ section.id }}.menu-open .header-wrapper,
+        #shopify-section-{{ section.id }}.scrolled-past-header .header,
+        #shopify-section-{{ section.id }}.menu-open .header {
+          background: #ffffff !important;
+          box-shadow: none !important;
+        }
+        .section-header.scrolled-past-header#shopify-section-{{ section.id }} .header__heading-logo--light,
+        .section-header.menu-open#shopify-section-{{ section.id }} .header__heading-logo--light {
+          display: none !important;
+        }
+        .section-header.scrolled-past-header#shopify-section-{{ section.id }} .header__heading-logo--dark,
+        .section-header.menu-open#shopify-section-{{ section.id }} .header__heading-logo--dark {
+          visibility: visible !important;
+          display: block !important;
+        }
+        .section-header.scrolled-past-header#shopify-section-{{ section.id }} .header__icon,
+        .section-header.menu-open#shopify-section-{{ section.id }} .header__icon,
+        .section-header.scrolled-past-header#shopify-section-{{ section.id }} .ks-mobile-search,
+        .section-header.menu-open#shopify-section-{{ section.id }} .ks-mobile-search,
+        .section-header.scrolled-past-header#shopify-section-{{ section.id }} .cart-count-bubble,
+        .section-header.menu-open#shopify-section-{{ section.id }} .cart-count-bubble {
+          color: #000000 !important;
+        }
+        .section-header.scrolled-past-header#shopify-section-{{ section.id }} .header__icon svg path,
+        .section-header.menu-open#shopify-section-{{ section.id }} .header__icon svg path,
+        .section-header.scrolled-past-header#shopify-section-{{ section.id }} .ks-mobile-search svg path,
+        .section-header.menu-open#shopify-section-{{ section.id }} .ks-mobile-search svg path {
+          fill: #000000 !important;
+          stroke: none !important;
+        }
+        #shopify-section-{{ section.id }} .cart-count-bubble.is-empty {
+          display: none !important;
+        }
       }
     {%- else -%}
       @media screen and (max-width: 989px) {
@@ -2780,7 +2848,7 @@ padding: 0;
       {%- endfor -%}
       <a href="{{ routes.cart_url }}" class="engage_icon header__icon header__icon--cart link focus-inset" id="cart-icon-bubble" aria-label="{{ 'templates.cart.cart' | t }}">
         <span class="svg-wrapper">{{ 'icon-cart.svg' | inline_asset_content }}</span>
-        <div class="cart-count-bubble">
+        <div class="cart-count-bubble{% if cart.item_count == 0 %} is-empty{% endif %}">
           {%- if cart.item_count < 100 -%}
             <span aria-hidden="true">{{ cart.item_count }}</span>
           {%- endif -%}

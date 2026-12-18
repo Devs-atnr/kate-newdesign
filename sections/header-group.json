@@ -93,7 +93,7 @@
         "solid_collection": true,
         "solid_product": false,
         "solid_other": true,
-        "mobile_header": "solid",
+        "mobile_header": "transparent",
         "hover_background": "#ffffff",
         "scroll_background": "#ffffff",
         "header_transition": 200,

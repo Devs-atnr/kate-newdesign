@@ -306,6 +306,10 @@ setupEventListeners() {
       if (this.beforeOpenContainer) {
         this.beforeOpenContainer.style.top = '';
         document.documentElement.style.removeProperty('--ks-search-panel-top');
+        document.documentElement.style.removeProperty('--ks-search-inset-left');
+        document.documentElement.style.removeProperty('--ks-search-inset-right');
+        const emptyMobile = this.beforeOpenContainer.querySelector('.ks-search-empty');
+        if (emptyMobile) emptyMobile.style.removeProperty('--ks-side-left');
       }
       return;
     }
@@ -323,6 +327,24 @@ setupEventListeners() {
     document.documentElement.style.setProperty('--ks-search-panel-top', top + 'px');
     const results = this.querySelector('.predictive-search--header');
     if (results) results.style.top = top + 'px';
+
+    const flag = document.querySelector('.header .header-flag') || document.querySelector('.header_Left_data');
+    const headerBox = document.querySelector('.header.page-width') || document.querySelector('.header');
+    if (flag && headerBox) {
+      const flagLeft = Math.round(flag.getBoundingClientRect().left);
+      const headerRect = headerBox.getBoundingClientRect();
+      const padRight = parseFloat(getComputedStyle(headerBox).paddingRight) || 40;
+      const insetRight = Math.max(24, Math.round(window.innerWidth - (headerRect.right - padRight)));
+      document.documentElement.style.setProperty('--ks-search-inset-left', flagLeft + 'px');
+      document.documentElement.style.setProperty('--ks-search-inset-right', insetRight + 'px');
+    }
+
+    const empty = this.beforeOpenContainer.querySelector('.ks-search-empty');
+    if (empty && this.input) {
+      const emptyLeft = empty.getBoundingClientRect().left;
+      const sideLeft = Math.round(this.input.getBoundingClientRect().left - emptyLeft);
+      if (sideLeft > 80) empty.style.setProperty('--ks-side-left', sideLeft + 'px');
+    }
   }
 
   bindPanelScroll() {

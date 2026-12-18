@@ -460,13 +460,14 @@ predictive-search[beforeopen="true"] .whenBeforeOpen .under_search_R {
   }
 }
 @media screen and (min-width: 990px) {
-  predictive-search[beforeopen="true"] .whenBeforeOpen .afterOpen.page-width {
-    max-width: min(1600px, calc(100% - 48px));
+  predictive-search[beforeopen="true"] .whenBeforeOpen .afterOpen.page-width,
+  predictive-search[open] .predictive-search__results-groups-wrapper.page-width {
+    max-width: none;
     width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 40px;
-    padding-right: 24px;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: var(--ks-search-inset-left, 40px);
+    padding-right: var(--ks-search-inset-right, 40px);
     box-sizing: border-box;
   }
 }
@@ -517,10 +518,10 @@ predictive-search[beforeopen="true"] .whenBeforeOpen .under_search_R {
 .ks-search-empty__clear:hover { text-decoration: underline; }
 .ks-search-empty__label {
   margin: 0 0 14px;
-  color: #222;
+  color: #767676;
   font-family: MaisonNeueBook, "Maison Neue Book", HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.04px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   font-weight: 400;
   white-space: nowrap;
@@ -550,7 +551,7 @@ predictive-search[beforeopen="true"] .whenBeforeOpen .under_search_R {
   max-width: none;
   aspect-ratio: 182 / 230;
   height: auto;
-  background: transparent;
+  background: #f0f0f0;
   border: 0;
   box-shadow: none;
   overflow: hidden;
@@ -688,7 +689,7 @@ ul#predictive-search-results-products-list li {
 ul#predictive-search-results-products-list {
   display: grid !important;
   grid-template-columns: repeat(4, 182px);
-  gap: 16px;
+  gap: 13px;
   justify-content: start;
   margin: 0;
   padding: 0;
@@ -1098,36 +1099,40 @@ html.ks-search-open body {
   }
 
   .ks-search-empty__desktop .ks-search-empty__side {
-    position: static;
-    top: auto;
-    left: auto;
-    flex: 0 0 180px;
-    width: 180px;
-    min-width: 180px;
-    margin-left: auto;
+    position: absolute;
+    top: 28px;
+    left: var(--ks-side-left, auto);
+    right: auto;
+    flex: none;
+    width: max(160px, calc(100% - var(--ks-side-left, 72%)));
+    min-width: 160px;
+    margin-left: 0;
   }
 
   .ks-search-empty__desktop .ks-search-empty__label {
+    margin-bottom: 34px;
+    color: #767676;
     font-family: MaisonNeueBook, "MaisonNeueBook", Helvetica, Arial, sans-serif;
     font-size: 10px;
     font-weight: 400;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.08em;
   }
 
   .ks-search-empty__desktop .ks-search-empty__viewed {
-    width: min(100%, calc(182px * 4 + 18px * 3));
-    max-width: calc(100% - 180px - 48px);
+    width: min(100%, calc(182px * 4 + 13px * 3));
+    max-width: calc(var(--ks-side-left, 72%) - 32px);
   }
 
   .ks-search-empty__desktop .ks-search-empty__grid {
     grid-template-columns: repeat(4, minmax(0, 182px));
-    gap: 18px;
+    gap: 13px;
     width: 100%;
   }
 
   .ks-search-empty__desktop .ks-search-card {
     width: 100%;
     max-width: 182px;
+    gap: 4px;
   }
 
   .ks-search-empty__desktop .ks-search-card__media {
@@ -1135,18 +1140,44 @@ html.ks-search-open body {
     max-width: 182px;
     height: auto;
     aspect-ratio: 182 / 230;
+    margin-bottom: 20px;
+    background: #f0f0f0;
   }
 
   .ks-search-empty__desktop .ks-search-card__title {
     font-family: MaisonNeueBook, "MaisonNeueBook", Helvetica, Arial, sans-serif;
     font-size: 14px;
     font-weight: 400;
+    line-height: 1.35;
+    color: #111;
   }
 
   .ks-search-empty__desktop .ks-search-card__price {
+    margin-top: 8px;
     font-family: MaisonNeueBook, "MaisonNeueBook", Helvetica, Arial, sans-serif;
     font-size: 12px;
     font-weight: 400;
+    color: #111;
+  }
+
+  html.ks-search-open .ks-result-card__media {
+    background: #f0f0f0;
+  }
+
+  html.ks-search-open ul#predictive-search-results-products-list {
+    grid-template-columns: repeat(4, minmax(0, 182px));
+    gap: 13px;
+  }
+
+  html.ks-search-open .ks-result-card__title,
+  html.ks-search-open .predictive-search__item-heading.ks-result-card__title {
+    font-family: MaisonNeueBook, "MaisonNeueBook", Helvetica, Arial, sans-serif !important;
+    font-size: 14px !important;
+  }
+
+  html.ks-search-open .ks-result-card__price {
+    font-family: MaisonNeueBook, "MaisonNeueBook", Helvetica, Arial, sans-serif;
+    font-size: 12px;
   }
 
   .ks-search-empty__desktop .ks-search-empty__list button,

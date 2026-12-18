@@ -451,10 +451,20 @@ button.mega-menu__tab.active {
     display: flex;
     align-items: center;
     gap: 6px;
+    color: inherit;
+    text-decoration: none;
   }
   .location_locator {
-    width: 16px;
-    height: 16px;
+    width: 22px;
+    height: 22px;
+    display: block;
+    flex: 0 0 22px;
+    color: inherit;
+  }
+  .location_locator path,
+  .header__icon--cart svg path {
+    fill: currentColor;
+    stroke: none;
   }
   .store_Locat_Txt {
     margin: 0;
@@ -485,7 +495,7 @@ button.mega-menu__tab.active {
     display: flex;
     align-items: center;
     width: max-content;
-    min-width: 108px;
+    min-width: 72px;
     min-height: 28px !important;
     border-bottom: 1px solid currentColor !important;
     transition: width 0.35s ease;
@@ -586,8 +596,34 @@ button.mega-menu__tab.active {
     display: flex;
     align-items: center;
   }
-  .wish-list-icon-header p {
+  .wish-list-icon-header p,
+  .header__icon--cart p {
     display: none;
+  }
+  .header__icon--cart {
+    position: relative;
+  }
+  .header__icon--cart .cart-count-bubble {
+    position: absolute;
+    left: 50%;
+    top: 64%;
+    transform: translate(-50%, -50%);
+    width: auto;
+    height: auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    color: inherit;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0;
+    pointer-events: none;
   }
 }
 
@@ -897,8 +933,14 @@ transform: scale(1.03);
       max-height: 24px !important;
     }
     #shopify-section-{{ section.id }} .store_Locat_Txt,
-    #shopify-section-{{ section.id }} .store_Locat_Txt a {
+    #shopify-section-{{ section.id }} .store_Locat_Txt a,
+    #shopify-section-{{ section.id }} .Locator_container {
       font-size: var(--utility-size);
+      color: inherit;
+    }
+    #shopify-section-{{ section.id }} .location_locator {
+      width: 22px;
+      height: 22px;
     }
     {%- if section.settings.header_min_height > 0 -%}
       #shopify-section-{{ section.id }} .header { min-height: {{ section.settings.header_min_height }}px; }
@@ -1728,7 +1770,9 @@ transform: scale(1.03);
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .header__icon,
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .wish-list-icon_link,
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .wish-list-icon_link p,
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .store_Locat_Txt,
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .store_Locat_Txt a,
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .Locator_container,
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .ks-loc__toggle,
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .h2,
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .search__input,
@@ -1795,7 +1839,9 @@ transform: scale(1.03);
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .header__menu-item,
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .header__menu-item span,
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .header__icon,
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .store_Locat_Txt,
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .store_Locat_Txt a,
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .Locator_container,
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .ks-loc__toggle,
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .h2 {
         color: {{ section.settings.transparent_text }} !important;
@@ -1997,15 +2043,11 @@ transform: scale(1.03);
         </div>
       </div>
     </div>
-    <div class="free-shipping-text">         
-<div class="Locator_container">
-  <div class="ad_Thelocate">
-    <svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="location_locator" disabled="true" clickable="false">
-      <g fill-rule="evenodd" clip-rule="evenodd" fill="#000">
-      <path d="M12.585 18.622l.22-.278a52.913 52.913 0 002.344-3.227c.368-.55.7-1.072.992-1.564 1.055-1.774 1.559-3.056 1.559-3.873 0-2.662-2.307-4.88-5.2-4.88-2.893 0-5.2 2.218-5.2 4.88 0 .817.504 2.099 1.56 3.873.292.492.623 1.014.99 1.564a52.89 52.89 0 002.565 3.505l.085.105.085-.105zm.85.216l-.228.287L12.5 20s-1.32-1.657-1.525-1.929a53.707 53.707 0 01-1.79-2.509 36.124 36.124 0 01-1.013-1.6C7.066 12.102 6.5 10.694 6.5 9.68 6.5 6.613 9.126 4 12.5 4s6 2.613 6 5.68c0 1.014-.566 2.423-1.672 4.282-.3.507-.64 1.04-1.013 1.6a53.645 53.645 0 01-2.38 3.276z"></path>
-      <path d="M12.5 12.143a2.143 2.143 0 100-4.286 2.143 2.143 0 000 4.286zm0 .857a3 3 0 110-6 3 3 0 010 6z"></path></g>
-    </svg><!--/$--></div>
-    <div class="store_Locat_data"><p class="store_Locat_Txt"><a class="links" href="/pages/store-locator">Stores</a></p></div></div>
+    <div class="free-shipping-text">
+      <a class="Locator_container" href="/pages/store-locator">
+        <span class="ad_Thelocate">{{ 'icon-store-pin.svg' | inline_asset_content }}</span>
+        <span class="store_Locat_data"><span class="store_Locat_Txt">{% if request.locale.iso_code == 'ar' %}المتاجر{% else %}Stores{% endif %}</span></span>
+      </a>
 
                                     </div>
       </div>
@@ -2580,6 +2622,7 @@ padding: 0;
     <search-form class="search-modal__form">
   {%- endif -%}
 
+    {%- assign input_id = 'Search-In-Header-' | append: section.id -%}
     <form action="{{ routes.search_url }}" method="get" role="search" class="search search-modal__form">
       <div class="field">
         <input
@@ -2588,8 +2631,8 @@ padding: 0;
           type="search"
           name="q"
           value="{{ search.terms | escape }}"
-          placeholder="What are you looking for?"
-          data-placeholder="What are you looking for?"
+          placeholder="{{ 'general.search.search' | t }}"
+          data-placeholder="{{ 'general.search.search' | t }}"
           {%- if settings.predictive_search_enabled -%}
             role="combobox"
             aria-expanded="false"
@@ -2682,26 +2725,15 @@ padding: 0;
             {% render block %}
         {%- endcase -%}
       {%- endfor -%}
-      <a href="{{ routes.cart_url }}" class="engage_icon header__icon header__icon--cart link focus-inset" id="cart-icon-bubble">
-        <p class="">{{ 'templates.cart.cart' | t }} {{ cart.item_count }}</p>
-          {% if cart == empty %}
-            <span class="svg-wrapper">{{'icon-cart-empty.svg' | inline_asset_content }}</span>
+      <a href="{{ routes.cart_url }}" class="engage_icon header__icon header__icon--cart link focus-inset" id="cart-icon-bubble" aria-label="{{ 'templates.cart.cart' | t }}">
+        <span class="svg-wrapper">{{ 'icon-cart.svg' | inline_asset_content }}</span>
         <div class="cart-count-bubble">
-        <span aria-hidden="true">0</span>
-          </div>
-          {% else %}
-            <span class="svg-wrapper">{{'icon-cart.svg' | inline_asset_content }}</span>
-          {% endif %}
+          {%- if cart.item_count < 100 -%}
+            <span aria-hidden="true">{{ cart.item_count }}</span>
+          {%- endif -%}
+          <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
+        </div>
         <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
-        {%- if cart != empty -%}
-          <div class="cart-count-bubble">
-            {%- if cart.item_count < 100 -%}
-              <span aria-hidden="true">{{ cart.item_count }}</span>
-               
-            {%- endif -%}
-            <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
-          </div>
-        {%- endif -%}
       </a>
             {%- if section.settings.menu != blank -%}
 {% comment %}
@@ -2749,8 +2781,8 @@ padding: 0;
   type="search"
   name="q"
   value="{{ search.terms | escape }}"
-  placeholder="Search"
-  data-placeholder="What are you looking for?"
+  placeholder="{{ 'general.search.search' | t }}"
+  data-placeholder="{{ 'general.search.search' | t }}"
   {%- if settings.predictive_search_enabled -%}
     role="combobox"
     aria-expanded="false"
@@ -3001,12 +3033,7 @@ padding: 0;
        <div class="menu_bootem">
                     <div class="menu-drawer__account link focus-inset h5 medium-hide large-up-hide">
                       <div class="svg-wrapper">
-                        <svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="location_locator" disabled="true" clickable="false">
-                          <g fill-rule="evenodd" clip-rule="evenodd" fill="#000">
-                            <path d="M12.585 18.622l.22-.278a52.913 52.913 0 002.344-3.227c.368-.55.7-1.072.992-1.564 1.055-1.774 1.559-3.056 1.559-3.873 0-2.662-2.307-4.88-5.2-4.88-2.893 0-5.2 2.218-5.2 4.88 0 .817.504 2.099 1.56 3.873.292.492.623 1.014.99 1.564a52.89 52.89 0 002.565 3.505l.085.105.085-.105zm.85.216l-.228.287L12.5 20s-1.32-1.657-1.525-1.929a53.707 53.707 0 01-1.79-2.509 36.124 36.124 0 01-1.013-1.6C7.066 12.102 6.5 10.694 6.5 9.68 6.5 6.613 9.126 4 12.5 4s6 2.613 6 5.68c0 1.014-.566 2.423-1.672 4.282-.3.507-.64 1.04-1.013 1.6a53.645 53.645 0 01-2.38 3.276z"></path>
-                            <path d="M12.5 12.143a2.143 2.143 0 100-4.286 2.143 2.143 0 000 4.286zm0 .857a3 3 0 110-6 3 3 0 010 6z"></path>
-                          </g>
-                        </svg><!--/$-->
+                        {{ 'icon-store-pin.svg' | inline_asset_content }}
                       </div>
                       <div class="store_Locat_data"><p class="store_Locat_Txt"><a class="links" href="/pages/store-locator">Stores</a></p></div>
                     </div>
@@ -3256,7 +3283,7 @@ document.addEventListener("DOMContentLoaded", function () {
     document.body.classList.add('ks-search-open');
     var input = header.querySelector('.desktop-search .search__input');
     if (!input) return;
-    input.setAttribute('placeholder', 'What are you looking for?');
+    input.setAttribute('placeholder', input.getAttribute('data-placeholder') || input.getAttribute('placeholder') || 'Search');
     setTimeout(function () { input.focus({ preventScroll: true }); }, 60);
   }
 

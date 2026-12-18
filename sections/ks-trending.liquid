@@ -295,48 +295,46 @@
     }
     .ks-trend__card {
       scroll-snap-align: start;
-      flex-basis: calc((100vw - 12px) / 2.625 - 4px);
-      width: calc((100vw - 12px) / 2.625 - 4px);
-      min-height: 0;
+      flex: 0 0 140px;
+      flex-basis: 140px;
+      width: 140px;
+      min-height: 271.55px;
       height: auto;
     }
     .ks-trend a.ks-trend__media,
     .ks-trend .ks-trend__media {
-      width: calc(100% - 2px);
-      height: auto;
-      aspect-ratio: 138 / 172;
+      width: 138px;
+      height: 172.28px;
+      margin: 2px 0 0 2px;
+      aspect-ratio: auto;
     }
     .ks-trend__title {
-      margin-top: 12px;
+      width: 138px;
+      margin: 12px 0 0 2px;
       padding: 0;
       font-size: 14px;
       line-height: 18.9px;
     }
     .ks-trend__prices {
-      margin-top: 4px;
+      width: 138px;
+      margin: 4px 0 0 2px;
       min-height: 0;
     }
     .ks-trend__price,
     .ks-trend__compare {
       font-size: 12px;
-      line-height: 16px;
+      line-height: 16.2px;
     }
     .ks-trend__price.is-sale {
       font-weight: 500;
     }
     .ks-trend__atc {
       margin-top: 8px;
+      height: 38.19px;
     }
     .ks-trend__arrow {
-      position: absolute;
-      top: calc((((100vw - 12px) / 2.625 - 6px) * 172 / 138) / 2 - 12px);
-      z-index: 2;
-      width: 24px;
-      height: 24px;
-      margin-top: 0;
+      display: none;
     }
-    .ks-trend__arrow--prev { left: 4px; }
-    .ks-trend__arrow--next { right: 4px; }
   }
 {% endstylesheet %}
 

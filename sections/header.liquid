@@ -1361,12 +1361,18 @@ transform: scale(1.03);
       height: auto !important;
       max-height: none !important;
       box-shadow: none !important;
-      background: transparent !important;
+      background: #f2f2f2 !important;
       flex: 0 0 auto !important;
       width: 100% !important;
       overflow: visible !important;
-      padding: 0 !important;
       margin: 0 !important;
+    }
+    #shopify-section-{{ section.id }} .header.is-mobile-search .whenBeforeOpen,
+    #shopify-section-{{ section.id }} .header.is-mobile-search [data-before-open] {
+      padding: 0 !important;
+    }
+    #shopify-section-{{ section.id }} .header.is-mobile-search .predictive-search.predictive-search--header {
+      padding: 0 8px 32px !important;
     }
     #shopify-section-{{ section.id }} .header.is-mobile-search .whenBeforeOpen[hidden],
     #shopify-section-{{ section.id }} .header.is-mobile-search [data-before-open][hidden] {
@@ -3575,11 +3581,15 @@ document.addEventListener("DOMContentLoaded", function () {
       ? 'عما تبحث؟'
       : 'What are you looking for?';
     input.setAttribute('placeholder', mobilePlaceholder);
+    input.setAttribute('data-ks-mobile-placeholder', mobilePlaceholder);
     var panel = header.querySelector('.desktop-search predictive-search');
     if (panel && typeof panel.renderRecentSearches === 'function' && !String(input.value || '').trim()) {
       panel.renderRecentSearches();
     }
-    setTimeout(function () { input.focus({ preventScroll: true }); }, 60);
+    setTimeout(function () {
+      input.setAttribute('placeholder', mobilePlaceholder);
+      input.focus({ preventScroll: true });
+    }, 60);
   }
 
   function closeSearch() {
@@ -3593,6 +3603,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   document.addEventListener('focusin', function (event) {
     if (!window.matchMedia('(max-width: 989px)').matches) return;
+    var header = document.querySelector('.header.is-mobile-search');
+    if (header && event.target.matches('.desktop-search .search__input')) {
+      var keep = event.target.getAttribute('data-ks-mobile-placeholder');
+      if (keep) event.target.setAttribute('placeholder', keep);
+    }
     if (!event.target.closest('.menu-drawer .-search input, .mega-menu .search input')) return;
     event.target.blur();
     openSearch();

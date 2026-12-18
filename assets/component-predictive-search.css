@@ -943,6 +943,19 @@ ul#predictive-search-results-products-list li {
 }
 .header.is-mobile-search .ks-search-empty__mobile {
   gap: 20px;
+  min-width: 0;
+  max-width: 100%;
+}
+.header.is-mobile-search .ks-search-empty__mobile > *,
+.header.is-mobile-search .ks-search-mobile__trending,
+.header.is-mobile-search .ks-search-mobile__foryou,
+.header.is-mobile-search .ks-ask--mobile {
+  min-width: 0;
+  max-width: 100%;
+}
+.header.is-mobile-search .ks-search-mobile__pills {
+  max-width: 100%;
+  min-width: 0;
 }
 .header.is-mobile-search .afterOpen.page-width,
 .header.is-mobile-search .predictive-search__results-groups-wrapper.page-width {

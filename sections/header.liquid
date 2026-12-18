@@ -1763,59 +1763,106 @@ transform: scale(1.03);
     #shopify-section-{{ section.id }} .menu-drawer__utility-links .svg-wrapper,
     #shopify-section-{{ section.id }} .menu-drawer__utility-links svg,
     #shopify-section-{{ section.id }} .wish-list-icon-header-mob svg {
-      width: 20px !important;
-      height: 20px !important;
-      min-width: 20px !important;
-      min-height: 20px !important;
-      max-width: 20px !important;
-      max-height: 20px !important;
+      width: 24px !important;
+      height: 24px !important;
+      min-width: 24px !important;
+      min-height: 24px !important;
+      max-width: 24px !important;
+      max-height: 24px !important;
+    }
+    #shopify-section-{{ section.id }} .ks-drawer-rule {
+      order: 4;
+      width: calc(100% - 32px);
+      height: 0;
+      margin: 28px 16px 16px;
+      border: 0;
+      border-bottom: 1px solid #e2e8f0;
     }
     #shopify-section-{{ section.id }} .ks-drawer-extra {
       display: block !important;
-      background: #fbf6ee;
-      border-top: 1px solid #eadfce;
+      order: 5;
+      background: transparent;
+      border: 0;
       margin: 0;
-      padding: 6px 0 28px;
+      padding: 0 16px 40px;
     }
     #shopify-section-{{ section.id }} .ks-drawer-extra .menu-drawer__menu-item {
       background: transparent !important;
+      min-height: 46px;
+      height: 46px;
+      padding: 16px 0 !important;
+      font-family: MaisonNeueBook, Arial, sans-serif !important;
+      font-size: 12px !important;
+      font-weight: 400 !important;
+      letter-spacing: 0.4px !important;
+      line-height: 14px !important;
+      text-transform: uppercase !important;
+      color: #000 !important;
+    }
+    #shopify-section-{{ section.id }} .ks-drawer-extra .ks-drawer-caret {
+      margin: 0;
+    }
+    #shopify-section-{{ section.id }} .ks-drawer-extra .menu-drawer__submenu .menu-drawer__menu-item {
       min-height: 0;
       height: auto;
-      padding: 16px 20px !important;
+      padding: 12px 0 12px 8px !important;
+      font-size: 14px !important;
+      letter-spacing: 0 !important;
+      line-height: 18px !important;
+      text-transform: none !important;
     }
     #shopify-section-{{ section.id }} .menu-drawer__utility-links {
       display: flex;
       flex-direction: column;
-      background: #fbf6ee;
+      gap: 0;
+      background: #fcf7e6;
       margin-top: auto;
-      padding: 10px 0 4px;
+      padding: 24px 0 0;
     }
     #shopify-section-{{ section.id }} .menu-drawer__utility-links > .menu-drawer__account { order: 1; }
     #shopify-section-{{ section.id }} .ks-drawer-country { order: 2; }
     #shopify-section-{{ section.id }} .wish-list-icon-header-mob { order: 3; }
+    #shopify-section-{{ section.id }} .wish-list-icon-header-mob,
+    #shopify-section-{{ section.id }} .wish-list-icon-header-mob .menu-drawer__account {
+      display: flex;
+      width: 100%;
+    }
     #shopify-section-{{ section.id }} .menu-drawer__utility-links .menu-drawer__account,
     #shopify-section-{{ section.id }} .ks-drawer-country {
       display: flex;
       align-items: center;
-      gap: 12px;
-      min-height: 48px;
-      padding: 8px 20px;
+      gap: 0;
+      min-height: 24px;
+      padding: 0 16px;
       margin: 0;
-      color: #111;
-      font-family: Helvetica, Arial, sans-serif !important;
-      font-size: 13px !important;
+      color: #000;
+      font-family: MaisonNeueBook, Arial, sans-serif !important;
+      font-size: 12px !important;
       font-weight: 400 !important;
-      letter-spacing: 0.04em !important;
-      line-height: 16px !important;
+      letter-spacing: 0.4px !important;
+      line-height: 14px !important;
       text-transform: uppercase !important;
       text-decoration: none;
+    }
+    #shopify-section-{{ section.id }} .menu-drawer__utility-links > .menu-drawer__account,
+    #shopify-section-{{ section.id }} .ks-drawer-country {
+      margin-bottom: 24px;
+    }
+    #shopify-section-{{ section.id }} .wish-list-icon-header-mob,
+    #shopify-section-{{ section.id }} .wish-list-icon-header-mob .menu-drawer__account {
+      margin: 0;
+    }
+    #shopify-section-{{ section.id }} .menu-drawer__utility-links .menu-drawer__account .svg-wrapper,
+    #shopify-section-{{ section.id }} .ks-drawer-country img {
+      margin-right: 0;
+      flex: 0 0 24px;
     }
     #shopify-section-{{ section.id }} .menu-drawer .store_Locat_data,
     #shopify-section-{{ section.id }} .menu-drawer .ad_Thelocate,
     #shopify-section-{{ section.id }} .menu-drawer .ly-custom-1000 { display: none !important; }
     #shopify-section-{{ section.id }} .ks-drawer-country img {
-      width: 22px;
-      height: 15px;
+      width: 24px;
+      height: 16px;
       object-fit: cover;
     }
     {%- if section.settings.header_min_height_mobile > 0 -%}
@@ -3216,7 +3263,7 @@ padding: 0;
                   if customer
                     echo 'customer.account_fallback' | t
                   else
-                    echo 'customer.log_in' | t
+                    echo 'Login'
                   endif
                 -%}
               </a>
@@ -3268,7 +3315,7 @@ padding: 0;
               </div>
             {%- endif -%} {% endcomment %}
         <div class="ks-drawer-country">
-          <img alt="" width="22" height="15" src="https://flagcdn.com/w40/{{ localization.country.iso_code | downcase }}.png">
+          <img alt="" width="24" height="16" src="https://flagcdn.com/w40/{{ localization.country.iso_code | downcase }}.png">
           <span>
             {%- if localization.country.iso_code == 'US' -%}
               United States ($USD)
@@ -3280,22 +3327,26 @@ padding: 0;
           </span>
         </div>
           </div>
+        <hr class="ks-drawer-rule">
         <nav class="menu-drawer__navigation ks-drawer-extra">
   <ul class="menu-drawer__menu has-submenu list-menu" role="list">
 
-    {% assign menu_titles = "FEEDBACK,CUSTOMER CARE,SERVICES" | split: "," %}
-    {% assign menu_handles = "feedback,customer-service,services" | split: "," %}
+    {% assign menu_titles = "FEEDBACK,CUSTOMER CARE,SERVICES,ABOUT US" | split: "," %}
+    {% assign menu_handles = "feedback,customer-service,services,about-us" | split: "," %}
+    {% assign menu_alts = "feedback,customer-care,services,about" | split: "," %}
+    {% assign menu_fallbacks = "Give Us Your Feedback|/pages/feedback;;Contact Us|/pages/contact||Support|/pages/support||Shipping & Delivery|/policies/shipping-policy||Returns & Exchanges|/policies/refund-policy||Size Guide|/pages/size-guide||Warranty|/pages/warranty;;Store Locator|/pages/store-locator||Pick Up In Store|/pages/pick-up-in-store||Gift Services|/pages/gift-services||Book An Appointment|/pages/book-an-appointment;;Who We Are|/pages/who-we-are||Our Purpose|/pages/our-purpose||Social Impact|/pages/social-impact||Careers|/pages/careers||Tapestry|https://www.tapestry.com||Investor Relations|/pages/investor-relations" | split: ";;" %}
 
-    {% for i in (0..2) %}
+    {% for i in (0..3) %}
       {% assign title = menu_titles[i] %}
       {% assign handle = menu_handles[i] %}
       {% assign submenu = linklists[handle] %}
+      {% if submenu.links == blank %}
+        {% assign handle = menu_alts[i] %}
+        {% assign submenu = linklists[handle] %}
+      {% endif %}
+      {% assign fallback_items = menu_fallbacks[i] | split: "||" %}
 
-      {% if title == 'FEEDBACK' and submenu.links == blank %}
-        <li>
-          <a class="menu-drawer__menu-item list-menu__item link link--text focus-inset main_nav_Item" href="/pages/feedback">{{ title | escape }}</a>
-        </li>
-      {% elsif submenu and submenu.links != blank %}
+      {% if submenu and submenu.links != blank %}
         <li>
           <details id="Details-menu-drawer-menu-item-{{ handle }}" class="nav_Culture">
             <summary
@@ -3361,6 +3412,35 @@ padding: 0;
                           </div>
                         </details>
                       {% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+          </details>
+        </li>
+      {% elsif fallback_items.size > 0 %}
+        <li>
+          <details id="Details-menu-drawer-menu-item-{{ title | handle }}" class="nav_Culture">
+            <summary
+              id="HeaderDrawer-{{ title | handle }}"
+              class="menu-drawer__menu-item list-menu__item link link--text focus-inset main_nav_Item"
+            >
+              {{ title | escape }}
+              <svg class="icon icon-caret ks-drawer-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.469 7.781l1.04-1.08 8.818 8.479 8.12-8.459 1.083 1.04-9.16 9.54-9.901-9.52z"></path></svg>
+            </summary>
+            <div class="menu-drawer__submenu has-submenu motion-reduce" tabindex="-1">
+              <div class="menu-drawer__inner-submenu">
+                <ul class="menu-drawer__menu list-menu" role="list" tabindex="-1">
+                  {% for fallback_item in fallback_items %}
+                    {% assign fallback_parts = fallback_item | split: "|" %}
+                    <li>
+                      <a
+                        href="{{ fallback_parts[1] }}"
+                        class="menu-drawer__menu-item link link--text list-menu__item focus-inset"
+                      >
+                        {{ fallback_parts[0] | escape }}
+                      </a>
                     </li>
                   {% endfor %}
                 </ul>

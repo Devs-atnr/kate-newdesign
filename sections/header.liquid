@@ -1012,6 +1012,19 @@ transform: scale(1.03);
       padding-right: 40px;
       box-sizing: border-box;
     }
+    #shopify-section-{{ section.id }} .header.page-width {
+      max-width: 1400px;
+    }
+    #shopify-section-{{ section.id }} .header__heading-logo {
+      width: 112px;
+      max-width: 112px;
+    }
+    #shopify-section-{{ section.id }} .header__icons {
+      gap: 8px;
+    }
+    #shopify-section-{{ section.id }} .wish-list-icon-header {
+      margin-left: 62px;
+    }
     #shopify-section-{{ section.id }} .mega-menu__content {
       left: 0;
       right: 0;
@@ -1019,7 +1032,7 @@ transform: scale(1.03);
       padding-right: 0;
     }
     #shopify-section-{{ section.id }} .header__icons {
-      gap: var(--icon-gap);
+      gap: 8px;
       padding-right: 0;
       margin-right: 0;
     }
@@ -1091,6 +1104,9 @@ transform: scale(1.03);
     }
     #shopify-section-{{ section.id }} .header__heading-logo--light { display: none !important; }
     #shopify-section-{{ section.id }} .header__heading-logo--dark { visibility: visible !important; display: block !important; }
+    #shopify-section-{{ section.id }} .header > .ly-custom-0 {
+      display: none !important;
+    }
     #shopify-section-{{ section.id }} .header {
       position: relative;
       z-index: 2;
@@ -1217,7 +1233,7 @@ transform: scale(1.03);
       order: 4;
       position: relative;
       overflow: visible !important;
-      margin-left: 8px !important;
+      margin-left: 0 !important;
     }
     #shopify-section-{{ section.id }} .header__icon--cart .cart-count-bubble {
       position: absolute !important;
@@ -2216,7 +2232,7 @@ transform: scale(1.03);
   endfor
 -%}
 
-<{% if section.settings.sticky_header_type != 'none' %}sticky-header data-sticky-type="{{ section.settings.sticky_header_type }}"{% else %}div{% endif %} class="header-wrapper color-{{ section.settings.color_scheme }} {% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %}{% if header_overlay %} is-overlay{% endif %} has-light-logo">
+<sticky-header data-sticky-type="always" class="header-wrapper color-{{ section.settings.color_scheme }} {% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %}{% if header_overlay %} is-overlay{% endif %} has-light-logo">
   {%- liquid
     assign social_links = false
     assign localization_forms = false
@@ -3492,7 +3508,7 @@ padding: 0;
      {%-  endif -%}
     </div>
   </header>
-</{% if section.settings.sticky_header_type != 'none' %}sticky-header{% else %}div{% endif %}>
+</sticky-header>
 
 {%- if settings.cart_type == "notification" -%}
   {%- render 'cart-notification', color_scheme: section.settings.color_scheme, desktop_menu_type: section.settings.menu_type_desktop -%}

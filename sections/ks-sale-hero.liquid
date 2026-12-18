@@ -91,12 +91,12 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 0;
     padding: 48px 40px;
     box-sizing: border-box;
   }
   #MainContent #KSSale-{{ section.id }} .ks-sale__eyebrow {
-    margin: 0;
+    margin: 0 0 46px;
     color: #ffffff;
     font-family: KateSerifRegular, Baskerville, Georgia, serif !important;
     font-size: 43.86px;
@@ -121,13 +121,14 @@
     align-items: center;
     justify-content: center;
     min-height: 52.9px;
-    margin-top: 18px;
-    padding: 12px 28px;
+    margin-top: 46px;
+    padding: 18.4px 27.6px;
     border-radius: 999px;
     text-decoration: none;
     font-family: MaisonNeueBook, Arial, sans-serif !important;
     font-size: 16.1px;
     font-weight: 400;
+    line-height: 16.1px;
     letter-spacing: 0.4px;
     text-transform: uppercase;
   }
@@ -149,13 +150,15 @@
   @media (max-width: 749px) {
     #KSSale-{{ section.id }},
     #KSSale-{{ section.id }} .ks-sale__content { min-height: var(--ks-sale-h-m, 560px); }
-    #KSSale-{{ section.id }} .ks-sale__content { padding: 32px 20px; gap: 10px; }
-    #MainContent #KSSale-{{ section.id }} .ks-sale__eyebrow { font-size: 32.37px; line-height: 32.37px; }
+    #KSSale-{{ section.id }} .ks-sale__content { padding: 32px 20px; gap: 0; }
+    #MainContent #KSSale-{{ section.id }} .ks-sale__eyebrow { margin: 15.6px 0 31.2px; font-size: 32.37px; line-height: 32.37px; }
     #MainContent #KSSale-{{ section.id }} .ks-sale__heading { font-size: 49.14px; max-width: 100%; line-height: 42.75px; }
     #MainContent #KSSale-{{ section.id }} .ks-sale__btn {
       min-height: 38.6px;
-      padding: 10px 22px;
+      margin-top: 23.4px;
+      padding: 12.87px 17.55px;
       font-size: 12.87px;
+      line-height: 12.87px;
     }
   }
   #KSSale-{{ section.id }}.is-auto,

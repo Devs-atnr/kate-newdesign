@@ -158,8 +158,8 @@
   assign ks_variant = product.selected_or_first_available_variant
   assign ks_price = ks_variant.price
   assign ks_compare = ks_variant.compare_at_price
-  assign ks_price_text = ks_price | money_without_currency | replace: '.00', '' | replace: 'SAR', '' | replace: '$', '' | strip
-  assign ks_compare_text = ks_compare | money_without_currency | replace: '.00', '' | replace: 'SAR', '' | replace: '$', '' | strip
+  assign ks_price_text = ks_price | money_without_trailing_zeros
+  assign ks_compare_text = ks_compare | money_without_trailing_zeros
 -%}
 <span class="ks-result-card__media">
 {%- if product.featured_media != blank -%}
@@ -191,10 +191,10 @@
                       <p class="predictive-search__item-heading ks-result-card__title">{{ product.title | escape }}</p>
                       <p class="ks-result-card__price">
                         {%- if ks_compare > ks_price -%}
-                          <span class="ks-result-card__sale">SAR {{ ks_price_text }}</span>
-                          <s>SAR {{ ks_compare_text }}</s>
+                          <span class="ks-result-card__sale">{{ ks_price_text }}</span>
+                          <s>{{ ks_compare_text }}</s>
                         {%- else -%}
-                          <span>SAR {{ ks_price_text }}</span>
+                          <span>{{ ks_price_text }}</span>
                         {%- endif -%}
                       </p>
                     </div>

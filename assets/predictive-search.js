@@ -218,7 +218,7 @@ setupEventListeners() {
 
   formatStoredMoney(cents) {
     const amount = Math.round(Number(cents) / 100);
-    return 'SAR ' + amount.toLocaleString('en-US');
+    return amount.toLocaleString('en-US') + ' SR';
   }
 
   toSar(value) {
@@ -232,7 +232,7 @@ setupEventListeners() {
     if (!Number.isNaN(num)) {
       text = Math.round(num).toLocaleString('en-US');
     }
-    return 'SAR ' + text;
+    return text + ' SR';
   }
 
   normalizeImageUrl(src) {
@@ -424,6 +424,15 @@ setupEventListeners() {
     this.getSearchResults(term);
   }
 
+  fillMobilePills(terms) {
+    const pills = this.beforeOpenContainer?.querySelector('[data-ks-mobile-pills]');
+    if (!pills || !terms.length) return;
+    const clock = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.1" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 4.7V8l2.3 1.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>';
+    pills.innerHTML = terms.map((term) =>
+      '<button type="button" class="ks-search-mobile__pill" data-popular-term="' + this.escapeHtml(term) + '">' + clock + '<span>' + this.escapeHtml(term) + '</span></button>'
+    ).join('');
+  }
+
   fillRecentList() {
     const list = this.beforeOpenContainer?.querySelector('[data-ks-recent-list]');
     const clearBtn = this.beforeOpenContainer?.querySelector('[data-ks-clear-recent]');
@@ -443,6 +452,7 @@ setupEventListeners() {
         this.runTerm(event.currentTarget.getAttribute('data-popular-term'));
       });
     });
+    this.fillMobilePills(terms);
     if (clearBtn) {
       if (recent.length) clearBtn.removeAttribute('hidden');
       else clearBtn.setAttribute('hidden', '');
@@ -582,12 +592,16 @@ setupEventListeners() {
   }
 
   setLiveRegionText(text) {
+    this.statusElement = this.statusElement || this.querySelector('.predictive-search-status');
+    if (!this.statusElement) return;
     this.statusElement.setAttribute('aria-hidden', 'false');
-    this.statusElement.textContent = text;
-    setTimeout(() => this.statusElement.setAttribute('aria-hidden', 'true'), 1000);
+    this.statusElement.textContent = text || '';
+    setTimeout(() => this.statusElement && this.statusElement.setAttribute('aria-hidden', 'true'), 1000);
   }
 
   renderSearchResults(markup) {
+    this.predictiveSearchResults = this.predictiveSearchResults || this.querySelector('[data-predictive-search]');
+    if (!this.predictiveSearchResults) return;
     this.predictiveSearchResults.innerHTML = markup;
     this.bindGalleries(this.predictiveSearchResults);
     this.setAttribute('results', true);
@@ -679,11 +693,12 @@ setupEventListeners() {
     }
     this.bindPanelScroll();
     this.setDesktopPlaceholder(true);
+    this.predictiveSearchResults = this.predictiveSearchResults || this.querySelector('[data-predictive-search]');
     if (window.matchMedia('(max-width: 989px)').matches) {
-      this.predictiveSearchResults.style.maxHeight = 'none';
+      if (this.predictiveSearchResults) this.predictiveSearchResults.style.maxHeight = 'none';
     } else {
       this.placePanel();
-      this.predictiveSearchResults.style.maxHeight = this.resultsMaxHeight || `${this.getResultsMaxHeight()}px`;
+      if (this.predictiveSearchResults) this.predictiveSearchResults.style.maxHeight = this.resultsMaxHeight || `${this.getResultsMaxHeight()}px`;
     }
     this.setAttribute('open', true);
     this.input.setAttribute('aria-expanded', true);

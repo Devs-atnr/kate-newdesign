@@ -841,6 +841,10 @@ ul#predictive-search-results-products-list li {
   display: none;
 }
 .ks-search-mobile__pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   border: 0;
   background: #fff;
   border-radius: 999px;
@@ -850,8 +854,15 @@ ul#predictive-search-results-products-list li {
   flex: 0 0 auto;
   font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
   font-size: 14px;
+  line-height: 16px;
   color: #111;
   cursor: pointer;
+  white-space: nowrap;
+}
+.ks-search-mobile__pill svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
 }
 .ks-search-mobile__grid {
   display: grid;
@@ -860,7 +871,10 @@ ul#predictive-search-results-products-list li {
   margin-top: 16px;
 }
 .ks-search-mobile__grid .ks-search-card {
+  display: grid;
+  gap: 8px;
   text-align: center;
+  justify-items: center;
 }
 .ks-search-mobile__grid .ks-search-card__media {
   width: 100%;
@@ -869,8 +883,17 @@ ul#predictive-search-results-products-list li {
 }
 .ks-search-mobile__grid .ks-search-card__title,
 .ks-search-mobile__grid .ks-search-card__price {
+  width: 100%;
   text-align: center;
   font-size: 12px;
+  line-height: 1.3;
+}
+.ks-search-mobile__grid .ks-search-card__title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.6em;
 }
 .ks-search-mobile__foryou[hidden] { display: none; }
 @media screen and (max-width: 989px) {
@@ -1032,6 +1055,7 @@ html.ks-search-open body {
 }
 .header.is-mobile-search .ks-search-results__head {
   margin: 16px 0 16px;
+  padding: 0;
 }
 .header.is-mobile-search .ks-search-results__head .predictive-search__heading {
   font-family: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif !important;
@@ -1062,7 +1086,7 @@ html.ks-search-open body {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
-  gap: 10px !important;
+  gap: 8px !important;
   padding: 0 !important;
   width: 100% !important;
   text-align: center;

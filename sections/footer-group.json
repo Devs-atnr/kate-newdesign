@@ -18,13 +18,7 @@
             "link_4_label": "Unsubscribe",
             "link_4_url": "/pages/unsubscribe",
             "link_5_label": "Site Map",
-            "link_5_url": "/pages/sitemap",
-            "link_6_label": "",
-            "link_6_url": "",
-            "link_7_label": "",
-            "link_7_url": "",
-            "link_8_label": "",
-            "link_8_url": ""
+            "link_5_url": "/pages/sitemap"
           }
         },
         "col_care": {
@@ -60,15 +54,7 @@
             "link_3_label": "Gift Services",
             "link_3_url": "/pages/gift-services",
             "link_4_label": "Book An Appointment",
-            "link_4_url": "/pages/book-an-appointment",
-            "link_5_label": "",
-            "link_5_url": "",
-            "link_6_label": "",
-            "link_6_url": "",
-            "link_7_label": "",
-            "link_7_url": "",
-            "link_8_label": "",
-            "link_8_url": ""
+            "link_4_url": "/pages/book-an-appointment"
           }
         },
         "col_about": {
@@ -86,11 +72,7 @@
             "link_5_label": "Tapestry",
             "link_5_url": "https://www.tapestry.com",
             "link_6_label": "Investor Relations",
-            "link_6_url": "/pages/investor-relations",
-            "link_7_label": "",
-            "link_7_url": "",
-            "link_8_label": "",
-            "link_8_url": ""
+            "link_6_url": "/pages/investor-relations"
           }
         },
         "legal_terms": {

@@ -1088,7 +1088,31 @@ html.ks-search-open body {
   gap: 16px 8px !important;
   width: 100% !important;
   max-width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 0 !important;
   overflow: visible !important;
+  justify-items: stretch;
+}
+.header.is-mobile-search .ks-search-results__more {
+  display: flex;
+  justify-content: center;
+  margin: 28px 0 8px;
+}
+.header.is-mobile-search .ks-search-results__more a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: #000;
+  color: #fff;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
 }
 .header.is-mobile-search ul#predictive-search-results-products-list li {
   width: auto !important;

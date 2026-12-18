@@ -1320,7 +1320,11 @@ transform: scale(1.03);
       overflow: hidden !important;
       padding: 0 !important;
     }
-    #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search { background: #f2f2f2; }
+    #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search {
+      background: #f2f2f2;
+      padding-top: 0 !important;
+      margin-top: 0 !important;
+    }
     #shopify-section-{{ section.id }} .header.is-mobile-search .ks-search-close {
       display: flex;
       position: absolute;
@@ -2000,12 +2004,6 @@ transform: scale(1.03);
         #MainContent > .shopify-section:first-of-type:not(:has(.ks-shipbar)) {
           margin-top: 0 !important;
         }
-        {%- if request.page_type == 'index' -%}
-          .shopify-section:has(.pro-announcement-bar),
-          .pro-announcement-bar {
-            display: none !important;
-          }
-        {%- endif -%}
         .section-header:not(.scrolled-past-header):not(.menu-open)#shopify-section-{{ section.id }},
         .section-header:not(.scrolled-past-header):not(.menu-open)#shopify-section-{{ section.id }}.shopify-section-header-sticky,
         #shopify-section-{{ section.id }}:not(.scrolled-past-header):not(.menu-open) .header-wrapper,
@@ -3572,6 +3570,12 @@ document.addEventListener("DOMContentLoaded", function () {
       details.classList.remove('menu-opening');
       details.removeAttribute('open');
     }
+    document.querySelectorAll('.menu-drawer predictive-search').forEach(function (drawerSearch) {
+      drawerSearch.removeAttribute('beforeopen');
+      drawerSearch.removeAttribute('open');
+      var drawerPanel = drawerSearch.querySelector('[data-before-open]');
+      if (drawerPanel) drawerPanel.setAttribute('hidden', true);
+    });
     if (!header) return;
     header.classList.add('is-mobile-search');
     document.documentElement.classList.add('ks-search-open');

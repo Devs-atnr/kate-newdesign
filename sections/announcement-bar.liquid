@@ -198,11 +198,19 @@
     }
   {%- endunless -%}
   @media screen and (max-width: 989px) {
+    #AnnBar-{{ section.id }} {
+      min-height: 56px;
+      padding: 8px 0;
+    }
     #AnnBar-{{ section.id }} .pro-message {
-      font-size: var(--ann-size-m);
-      padding-left: 40px;
-      padding-right: 40px;
+      font-size: 11px;
+      line-height: 1.35;
+      letter-spacing: 0.04em;
+      padding: 4px 44px;
       text-align: center;
+      white-space: normal;
+      overflow: visible;
+      text-overflow: unset;
     }
     #AnnBar-{{ section.id }} .pro-ann-arrow {
       display: flex !important;

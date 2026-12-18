@@ -46,6 +46,7 @@ setupEventListeners() {
     });
   }
   document.addEventListener('pointerdown', (event) => {
+    if (this.closest('.menu-drawer') && window.matchMedia('(max-width: 989px)').matches) return;
     if (!this.hasAttribute('beforeopen') && !this.hasAttribute('open')) return;
     if (this.contains(event.target)) return;
     if (event.target.closest('[data-open-mobile-search], .ks-mobile-search, .ks-search-close')) return;
@@ -131,6 +132,13 @@ setupEventListeners() {
 
   hidePanel(clearResults = false) {
     if (window.__ksOpeningSearch) return;
+    if (this.closest('.menu-drawer') && window.matchMedia('(max-width: 989px)').matches) {
+      this.removeAttribute('beforeopen');
+      this.removeAttribute('open');
+      this.isOpen = false;
+      if (this.beforeOpenContainer) this.beforeOpenContainer.setAttribute('hidden', true);
+      return;
+    }
     clearTimeout(this.closeTimer);
     this.setDesktopPlaceholder(false);
     this.removeAttribute('beforeopen');
@@ -627,6 +635,112 @@ setupEventListeners() {
     }
     this.setLiveRegionResults();
     this.open();
+    this.bootMobileSearchResults();
+  }
+
+  bootMobileSearchResults() {
+    if (!window.matchMedia('(max-width: 989px)').matches) return;
+    if (!this.closest('.desktop-search')) return;
+    const term = this.getQuery();
+    if (!term) return;
+    this.mobileSearchState = { term: term, page: 0, loading: false, done: false };
+    this.bindMobileSearchScroll();
+    this.loadMoreMobileResults();
+  }
+
+  bindMobileSearchScroll() {
+    const scroller = this.querySelector('.search');
+    if (!scroller || scroller.dataset.ksMoreBound === 'true') return;
+    scroller.dataset.ksMoreBound = 'true';
+    scroller.addEventListener('scroll', () => {
+      if (!this.mobileSearchState || this.mobileSearchState.done || this.mobileSearchState.loading) return;
+      if (scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 240) return;
+      this.loadMoreMobileResults();
+    }, { passive: true });
+  }
+
+  productHandlesInResults() {
+    return Array.from(this.querySelectorAll('#predictive-search-results-products-list a[href*="/products/"]')).map((link) => {
+      const match = link.getAttribute('href').match(/\/products\/([^/?#]+)/);
+      return match ? match[1] : '';
+    }).filter(Boolean);
+  }
+
+  mobileResultCard(product) {
+    const title = this.escapeHtml(product.title);
+    const url = this.escapeHtml(product.url);
+    const image = product.image
+      ? '<img src="' + this.escapeHtml(product.image) + '" alt="" class="predictive-search__image" loading="lazy" width="600" height="600">'
+      : '';
+    return '<li class="predictive-search__list-item" role="option" aria-selected="false">'
+      + '<a href="' + url + '" class="predictive-search__item predictive-search__item--link-with-thumbnail link link--text" tabindex="-1">'
+      + '<span class="ks-result-card__media">' + image + '</span>'
+      + '<div class="predictive-search__item-content ks-result-card__copy">'
+      + '<p class="predictive-search__item-heading ks-result-card__title">' + title + '</p>'
+      + '<p class="ks-result-card__price"><span>' + this.escapeHtml(product.price) + '</span></p>'
+      + '</div></a></li>';
+  }
+
+  showMobileViewAll(term) {
+    const host = this.querySelector('.moreproductive > div') || this.querySelector('[data-predictive-search]');
+    if (!host || host.querySelector('.ks-search-results__more')) return;
+    const searchUrl = (window.routes && routes.search_url) || '/search';
+    const wrap = document.createElement('div');
+    wrap.className = 'ks-search-results__more';
+    wrap.innerHTML = '<a href="' + searchUrl + '?q=' + encodeURIComponent(term) + '&type=product&options%5Bprefix%5D=last">View all results</a>';
+    host.appendChild(wrap);
+  }
+
+  loadMoreMobileResults() {
+    const state = this.mobileSearchState;
+    if (!state || state.loading || state.done) return;
+    const list = this.querySelector('#predictive-search-results-products-list');
+    if (!list) {
+      state.done = true;
+      return;
+    }
+    state.loading = true;
+    const nextPage = state.page + 1;
+    const root = (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
+    fetch(root + 'search?q=' + encodeURIComponent(state.term) + '&type=product&options%5Bprefix%5D=last&page=' + nextPage)
+      .then((res) => res.text())
+      .then((html) => {
+        if (!this.mobileSearchState || this.mobileSearchState.term !== state.term) return;
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const seen = this.productHandlesInResults();
+        const cards = Array.from(doc.querySelectorAll('.card-product-wrapper')).map((card) => {
+          const link = card.querySelector('a[href*="/products/"]');
+          const href = link ? link.getAttribute('href').split('?')[0] : '';
+          const handleMatch = href.match(/\/products\/([^/?#]+)/);
+          const handle = card.getAttribute('data-product-handle') || (handleMatch && handleMatch[1]) || '';
+          const img = card.querySelector('img');
+          const title = (card.querySelector('.card__heading, h3') || {}).textContent || (img && img.getAttribute('alt')) || '';
+          const priceNode = card.querySelector('.price-item--sale, .price-item--regular, .price-item');
+          const price = priceNode ? priceNode.textContent.replace(/\.00(?=\s|$)/g, '').replace(/\s+/g, ' ').trim() : '';
+          return { handle: handle, url: href, title: title.replace(/\s+/g, ' ').trim(), image: img ? img.getAttribute('src') : '', price: price };
+        }).filter((product) => product.handle && product.url && seen.indexOf(product.handle) === -1);
+        cards.forEach((product) => {
+          seen.push(product.handle);
+          list.insertAdjacentHTML('beforeend', this.mobileResultCard(product));
+        });
+        state.page = nextPage;
+        const hasNext = !!doc.querySelector('a[href*="page=' + (nextPage + 1) + '"]');
+        if (!hasNext) {
+          state.done = true;
+          this.showMobileViewAll(state.term);
+        }
+      })
+      .catch(() => {
+        state.done = true;
+        this.showMobileViewAll(state.term);
+      })
+      .finally(() => {
+        state.loading = false;
+        const scroller = this.querySelector('.search');
+        if (!state.done && scroller && scroller.scrollHeight <= scroller.clientHeight + 80) {
+          this.loadMoreMobileResults();
+        }
+      });
   }
 
   bindGalleries(root) {

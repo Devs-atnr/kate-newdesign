@@ -101,16 +101,6 @@
         "pad_x_mobile": 48
       }
     },
-    "ks_trending_now": {
-      "type": "ks-trending",
-      "name": "Trending now",
-      "settings": {
-        "heading": "Trending now.",
-        "collection": "all_fp_best_sellers",
-        "products_to_show": 12,
-        "empty_text": "Choose a collection to show products."
-      }
-    },
     "summer_sale_banner_QrxFYW": {
       "type": "summer-sale-banner",
       "disabled": true,
@@ -495,16 +485,26 @@
         "divider_width": 1,
         "divider_inset": 38
       }
+    },
+    "ks_trending_now": {
+      "type": "ks-trending",
+      "name": "Trending now",
+      "settings": {
+        "heading": "Trending now.",
+        "collection": "all_fp_best_sellers",
+        "products_to_show": 12,
+        "empty_text": "Choose a collection to show products."
+      }
     }
   },
   "order": [
     "ks_sale_hero",
     "ks_joy_sale_Q9N36j",
-    "ks_trending_now",
     "summer_sale_banner_QrxFYW",
     "image_collage_grid_GFEMHY",
     "ks_shop_category_xWCGtT",
     "rich_text_JBdP7K",
-    "ks_feature_benefits_bar"
+    "ks_feature_benefits_bar",
+    "ks_trending_now"
   ]
 }

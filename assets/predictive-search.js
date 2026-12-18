@@ -21,10 +21,8 @@ setupEventListeners() {
   this.input.addEventListener('pointerdown', () => {
     this.pointerInside = true;
     this.openedAt = Date.now();
-    if ((this.hasAttribute('beforeopen') || this.hasAttribute('open')) && !this.getQuery().length) {
-      this.hidePanel(true);
-      return;
-    }
+    // A second click in the open field keeps the panel open so the user can type.
+    if (this.hasAttribute('beforeopen') || this.hasAttribute('open')) return;
     this.showPanel();
   });
   this.addEventListener('focusout', this.onFocusOut.bind(this));
@@ -41,9 +39,9 @@ setupEventListeners() {
   if (searchBtn) {
     searchBtn.addEventListener('click', (event) => {
       if (window.matchMedia('(max-width: 989px)').matches) return;
-      if (!this.getQuery().length && (this.hasAttribute('beforeopen') || this.hasAttribute('open'))) {
+      if (!this.getQuery().length) {
         event.preventDefault();
-        this.hidePanel(true);
+        if (!(this.hasAttribute('beforeopen') || this.hasAttribute('open'))) this.showPanel();
       }
     });
   }
@@ -93,6 +91,29 @@ setupEventListeners() {
     }
   }
 
+  lockDesktopScroll() {
+    if (window.matchMedia('(max-width: 989px)').matches || this._scrollLocked) return;
+    this._scrollLocked = true;
+    this._savedScroll = window.scrollY || window.pageYOffset || 0;
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${this._savedScroll}px`;
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
+  }
+
+  unlockDesktopScroll() {
+    if (!this._scrollLocked) return;
+    const y = this._savedScroll || 0;
+    this._scrollLocked = false;
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+    window.scrollTo(0, y);
+  }
+
   setDesktopPlaceholder(active) {
     if (window.matchMedia('(max-width: 989px)').matches) return;
     const idle = this.input.getAttribute('data-placeholder') || this.input.getAttribute('placeholder') || 'Search';
@@ -116,6 +137,7 @@ setupEventListeners() {
     this.isOpen = false;
     document.documentElement.classList.remove('ks-search-open');
     document.body.classList.remove('ks-search-open');
+    this.unlockDesktopScroll();
     const header = document.querySelector('.header');
     if (header) header.classList.remove('is-mobile-search');
   }
@@ -166,6 +188,7 @@ setupEventListeners() {
 
     if (!this.searchTerm.length) {
       this.close(true);
+      this.renderRecentSearches();
       return;
     }
 
@@ -424,6 +447,7 @@ setupEventListeners() {
     this.isOpen = true;
     document.documentElement.classList.add('ks-search-open');
     document.body.classList.add('ks-search-open');
+    this.lockDesktopScroll();
     const section = document.querySelector('.section-header');
     if (section) {
       section.classList.add('shopify-section-header-sticky', 'scrolled-past-header');
@@ -533,7 +557,7 @@ setupEventListeners() {
         this.renderSearchResults(html);
       })
       .catch((err) => {
-        if (err?.code !== 20) this.close();
+        if (err?.code !== 20) this.hidePanel();
       });
   }
 
@@ -545,6 +569,7 @@ setupEventListeners() {
     if (!window.matchMedia('(max-width: 989px)').matches) {
       document.documentElement.classList.add('ks-search-open');
       document.body.classList.add('ks-search-open');
+      this.lockDesktopScroll();
       this.placePanel();
     }
   }
@@ -639,6 +664,7 @@ setupEventListeners() {
   open() {
     document.documentElement.classList.add('ks-search-open');
     document.body.classList.add('ks-search-open');
+    this.lockDesktopScroll();
     const section = document.querySelector('.section-header');
     if (section) {
       section.classList.add('shopify-section-header-sticky', 'scrolled-past-header');

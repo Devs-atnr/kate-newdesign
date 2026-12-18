@@ -872,7 +872,7 @@ ul#predictive-search-results-products-list li {
 }
 .ks-search-mobile__grid .ks-search-card {
   display: grid;
-  gap: 8px;
+  gap: 14px;
   text-align: center;
   justify-items: center;
 }
@@ -894,6 +894,9 @@ ul#predictive-search-results-products-list li {
   -webkit-box-orient: vertical;
   overflow: hidden;
   min-height: 2.6em;
+}
+.ks-search-mobile__grid .ks-search-card__price {
+  margin-top: 8px;
 }
 .ks-search-mobile__foryou[hidden] { display: none; }
 @media screen and (max-width: 989px) {
@@ -1099,7 +1102,7 @@ html.ks-search-open body {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
-  gap: 8px !important;
+  gap: 16px !important;
   padding: 0 !important;
   width: 100% !important;
   text-align: center;
@@ -1119,7 +1122,7 @@ html.ks-search-open body {
 .header.is-mobile-search .predictive-search__item-content--centered,
 .header.is-mobile-search .ks-result-card__copy {
   display: grid !important;
-  gap: 4px !important;
+  gap: 8px !important;
   flex: none !important;
   width: 100% !important;
   text-align: center;
@@ -1141,7 +1144,7 @@ html.ks-search-open body {
   color: #111 !important;
 }
 .header.is-mobile-search .ks-result-card__price {
-  margin: 0 !important;
+  margin: 8px 0 0 !important;
   font-family: Helvetica, Arial, sans-serif !important;
   font-size: 13px !important;
   font-weight: 400 !important;

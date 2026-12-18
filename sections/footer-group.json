@@ -1,1 +1,225 @@
-{"name":"t:sections.footer.name","type":"footer","sections":{"footer":{"type":"footer","blocks":{"link_list_Tg6Wk9":{"type":"link_list","settings":{"heading":"<strong>CUSTOMER CARE<\/strong>","menu":"customer-service"}},"link_list_hTgkBn":{"type":"link_list","settings":{"heading":"Services","menu":"services"}},"link_list_BnqCDq":{"type":"link_list","settings":{"heading":"STORES & SITES","menu":"stores-sites"}},"link_list_ApC46Y":{"type":"link_list","settings":{"heading":"<strong>ABOUT US<\/strong>","menu":"about-coach"}}},"block_order":["link_list_Tg6Wk9","link_list_hTgkBn","link_list_BnqCDq","link_list_ApC46Y"],"settings":{"image_logo":"shopify:\/\/shop_images\/Al-Moallim-Final-logo1024_1-300x212-removebg-preview_2.png","color_scheme":"scheme-1","newsletter_enable":true,"checkbox_text":"By signing up, you consent to receive emails about Coach's latest collections, offers, and news, as well as information on how to participate in Coach events, competitions or promotions. You have certain rights under applicable privacy laws, and can withdraw your consent at any time. See our Privacy Policy for more information.","newsletter_heading":"","enable_follow_on_shop":true,"show_social":true,"enable_country_selector":true,"enable_language_selector":false,"payment_enable":false,"show_policy":true,"margin_top":0,"padding_top":48,"padding_bottom":0}}},"order":["footer"]}
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "ks_footer": {
+      "type": "ks-footer",
+      "blocks": {
+        "col_account": {
+          "type": "column",
+          "settings": {
+            "heading": "MY ACCOUNT",
+            "link_1_label": "Sign In",
+            "link_1_url": "/account/login",
+            "link_2_label": "Create Account",
+            "link_2_url": "/account/register",
+            "link_3_label": "Order Status",
+            "link_3_url": "/account",
+            "link_4_label": "Unsubscribe",
+            "link_4_url": "/pages/unsubscribe",
+            "link_5_label": "Site Map",
+            "link_5_url": "/pages/sitemap",
+            "link_6_label": "",
+            "link_6_url": "",
+            "link_7_label": "",
+            "link_7_url": "",
+            "link_8_label": "",
+            "link_8_url": ""
+          }
+        },
+        "col_care": {
+          "type": "column",
+          "settings": {
+            "heading": "CUSTOMER CARE",
+            "link_1_label": "Contact Us",
+            "link_1_url": "/pages/contact",
+            "link_2_label": "Support",
+            "link_2_url": "/pages/support",
+            "link_3_label": "Shipping & Delivery",
+            "link_3_url": "/policies/shipping-policy",
+            "link_4_label": "Returns & Exchanges",
+            "link_4_url": "/policies/refund-policy",
+            "link_5_label": "Size Guide",
+            "link_5_url": "/pages/size-guide",
+            "link_6_label": "Warranty",
+            "link_6_url": "/pages/warranty",
+            "link_7_label": "Promo Codes & Discounts",
+            "link_7_url": "/pages/promo-codes",
+            "link_8_label": "Feedback",
+            "link_8_url": "/pages/feedback"
+          }
+        },
+        "col_services": {
+          "type": "column",
+          "settings": {
+            "heading": "SERVICES",
+            "link_1_label": "Store Locator",
+            "link_1_url": "/pages/store-locator",
+            "link_2_label": "Pick Up In Store",
+            "link_2_url": "/pages/pick-up-in-store",
+            "link_3_label": "Gift Services",
+            "link_3_url": "/pages/gift-services",
+            "link_4_label": "Book An Appointment",
+            "link_4_url": "/pages/book-an-appointment",
+            "link_5_label": "",
+            "link_5_url": "",
+            "link_6_label": "",
+            "link_6_url": "",
+            "link_7_label": "",
+            "link_7_url": "",
+            "link_8_label": "",
+            "link_8_url": ""
+          }
+        },
+        "col_about": {
+          "type": "column",
+          "settings": {
+            "heading": "ABOUT US",
+            "link_1_label": "Who We Are",
+            "link_1_url": "/pages/who-we-are",
+            "link_2_label": "Our Purpose",
+            "link_2_url": "/pages/our-purpose",
+            "link_3_label": "Social Impact",
+            "link_3_url": "/pages/social-impact",
+            "link_4_label": "Careers",
+            "link_4_url": "/pages/careers",
+            "link_5_label": "Tapestry",
+            "link_5_url": "https://www.tapestry.com",
+            "link_6_label": "Investor Relations",
+            "link_6_url": "/pages/investor-relations",
+            "link_7_label": "",
+            "link_7_url": "",
+            "link_8_label": "",
+            "link_8_url": ""
+          }
+        },
+        "legal_terms": {
+          "type": "legal",
+          "settings": {
+            "label": "TERMS OF USE",
+            "link": "/policies/terms-of-service",
+            "row": "primary"
+          }
+        },
+        "legal_privacy": {
+          "type": "legal",
+          "settings": {
+            "label": "PRIVACY POLICY",
+            "link": "/policies/privacy-policy",
+            "row": "primary"
+          }
+        },
+        "legal_dpf": {
+          "type": "legal",
+          "settings": {
+            "label": "DATA PRIVACY FRAMEWORK: CONSUMER PRIVACY POLICY",
+            "link": "/pages/data-privacy-framework",
+            "row": "primary"
+          }
+        },
+        "legal_ca": {
+          "type": "legal",
+          "settings": {
+            "label": "CA TRANSPARENCY & UK MODERN SLAVERY ACT",
+            "link": "/pages/ca-transparency",
+            "row": "primary"
+          }
+        },
+        "legal_dns": {
+          "type": "legal",
+          "settings": {
+            "label": "DO NOT SELL OR SHARE MY PERSONAL INFO",
+            "link": "/pages/do-not-sell",
+            "row": "primary"
+          }
+        },
+        "legal_cookies": {
+          "type": "legal",
+          "settings": {
+            "label": "MANAGE COOKIES",
+            "link": "#",
+            "row": "primary"
+          }
+        },
+        "legal_iba": {
+          "type": "legal",
+          "settings": {
+            "label": "INTEREST BASED ADVERTISING POLICY",
+            "link": "/pages/interest-based-advertising",
+            "row": "secondary"
+          }
+        },
+        "legal_brand": {
+          "type": "legal",
+          "settings": {
+            "label": "BRAND PROTECTION",
+            "link": "/pages/brand-protection",
+            "row": "secondary"
+          }
+        },
+        "legal_a11y": {
+          "type": "legal",
+          "settings": {
+            "label": "ACCESSIBILITY",
+            "link": "/pages/accessibility",
+            "row": "secondary"
+          }
+        },
+        "legal_sitemap": {
+          "type": "legal",
+          "settings": {
+            "label": "SITE MAP",
+            "link": "/pages/sitemap",
+            "row": "secondary"
+          }
+        }
+      },
+      "block_order": [
+        "col_account",
+        "col_care",
+        "col_services",
+        "col_about",
+        "legal_terms",
+        "legal_privacy",
+        "legal_dpf",
+        "legal_ca",
+        "legal_dns",
+        "legal_cookies",
+        "legal_iba",
+        "legal_brand",
+        "legal_a11y",
+        "legal_sitemap"
+      ],
+      "settings": {
+        "bg": "#ffffff",
+        "color": "#000000",
+        "heading_color": "#000000",
+        "link_color": "#000000",
+        "border_color": "#e5e5e5",
+        "heading_size": 10,
+        "link_size": 12,
+        "legal_size": 10,
+        "max_width": 1400,
+        "pad_top": 56,
+        "pad_x": 48,
+        "pad_top_m": 28,
+        "pad_x_m": 16,
+        "show_signup": true,
+        "placeholder": "Enter Email",
+        "button_label": "SIGN UP",
+        "success": "Thanks for signing up.",
+        "note": "<p>You are signing up to receive Kate Spade emails.<br>You can withdraw your consent at any time.</p><p>Read our <a href=\"/policies/privacy-policy\">privacy policy</a> or <a href=\"/pages/contact\">contact us</a> for more details</p>",
+        "show_social": true,
+        "instagram": "https://www.instagram.com/katespadeny/",
+        "facebook": "https://www.facebook.com/katespade",
+        "pinterest": "https://www.pinterest.com/katespadeny/",
+        "youtube": "https://www.youtube.com/katespadenewyork",
+        "tiktok": "https://www.tiktok.com/@katespade",
+        "feedback_label": "Feedback",
+        "feedback_link": "/pages/feedback",
+        "copyright": "©2026 KATE SPADE LLC. ALL RIGHTS RESERVED."
+      }
+    }
+  },
+  "order": ["ks_footer"]
+}

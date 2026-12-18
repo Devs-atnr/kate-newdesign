@@ -822,17 +822,18 @@ ul#predictive-search-results-products-list li {
   color: #111;
 }
 .ks-search-mobile__heading {
-  margin: 0 0 14px;
-  font-family: "Palatino Linotype", Palatino, Georgia, serif;
-  font-size: 22px;
-  font-weight: 600;
-  line-height: 1.2;
-  color: #111;
+  margin: 16px 0 0;
+  font-family: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #000;
 }
 .ks-search-mobile__pills {
   display: flex;
   flex-wrap: nowrap;
-  gap: 10px;
+  gap: 8px;
+  margin-top: 12px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -840,11 +841,12 @@ ul#predictive-search-results-products-list li {
   display: none;
 }
 .ks-search-mobile__pill {
-  border: 1px solid #e4e4e4;
+  border: 0;
   background: #fff;
   border-radius: 999px;
-  min-height: 40px;
-  padding: 8px 16px;
+  min-height: 48px;
+  height: 48px;
+  padding: 16px 24px;
   flex: 0 0 auto;
   font-family: HelveticaLTPro-Roman, Helvetica, Arial, sans-serif;
   font-size: 14px;
@@ -854,7 +856,8 @@ ul#predictive-search-results-products-list li {
 .ks-search-mobile__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 16px 8px;
+  margin-top: 16px;
 }
 .ks-search-mobile__grid .ks-search-card {
   text-align: center;
@@ -862,7 +865,7 @@ ul#predictive-search-results-products-list li {
 .ks-search-mobile__grid .ks-search-card__media {
   width: 100%;
   height: auto;
-  aspect-ratio: 182 / 230;
+  aspect-ratio: 4 / 5;
 }
 .ks-search-mobile__grid .ks-search-card__title,
 .ks-search-mobile__grid .ks-search-card__price {
@@ -875,7 +878,7 @@ ul#predictive-search-results-products-list li {
   .ks-search-empty__mobile { display: grid; gap: 28px; }
   .ks-search-empty {
     min-height: 0;
-    padding: 12px 0 32px;
+    padding: 0 8px 32px;
     background: var(--ks-search-mobile-bg, #f2f2f2);
   }
   .ks-ask--mobile {
@@ -912,8 +915,11 @@ ul#predictive-search-results-products-list li {
 .header.is-mobile-search .ks-ask--mobile .ks-ask__title { color: #d90804; }
 .header.is-mobile-search .ks-search-empty {
   min-height: 0;
-  padding: 4px 0 32px;
+  padding: 0 8px 32px;
   background: var(--ks-search-mobile-bg, #f2f2f2);
+}
+.header.is-mobile-search .ks-search-empty__mobile {
+  gap: 20px;
 }
 .header.is-mobile-search .afterOpen.page-width,
 .header.is-mobile-search .predictive-search__results-groups-wrapper.page-width {
@@ -982,8 +988,8 @@ html.ks-search-open body {
   color: #111;
 }
 .header.is-mobile-search .predictive-search__result-group.suggestor {
-  display: block !important;
-  margin: 0 0 8px;
+  display: none !important;
+  margin: 0;
 }
 .header.is-mobile-search .suggestor .predictive-search__heading,
 .header.is-mobile-search .ks-search-results__all,
@@ -1021,22 +1027,25 @@ html.ks-search-open body {
   width: 100% !important;
   margin: 0 !important;
 }
+.header.is-mobile-search .predictive-search.predictive-search--header {
+  padding: 0 8px 32px !important;
+}
 .header.is-mobile-search .ks-search-results__head {
-  margin: 8px 0 18px;
+  margin: 16px 0 16px;
 }
 .header.is-mobile-search .ks-search-results__head .predictive-search__heading {
-  font-family: "Palatino Linotype", Palatino, Georgia, serif !important;
-  font-size: 16px !important;
+  font-family: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif !important;
+  font-size: 14px !important;
   font-weight: 400 !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
-  line-height: 1.2;
-  color: #111 !important;
+  line-height: 20px;
+  color: #161616 !important;
 }
 .header.is-mobile-search ul#predictive-search-results-products-list {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 28px 12px !important;
+  gap: 16px 8px !important;
   width: 100% !important;
   max-width: 100% !important;
   overflow: visible !important;
@@ -1061,7 +1070,7 @@ html.ks-search-open body {
 }
 .header.is-mobile-search .ks-result-card__media {
   width: 100% !important;
-  aspect-ratio: 1 / 1.15;
+  aspect-ratio: 4 / 5;
   background: transparent !important;
   border: 0 !important;
 }

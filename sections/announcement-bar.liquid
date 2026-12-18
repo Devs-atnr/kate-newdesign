@@ -1,4 +1,16 @@
 {%- if section.blocks.size > 0 and section.settings.show_announcement_bar -%}
+<script>
+  (function () {
+    function syncAnnHeight() {
+      var bar = document.getElementById('AnnBar-{{ section.id }}');
+      var height = bar ? bar.offsetHeight : 0;
+      document.documentElement.style.setProperty('--ks-ann-height', height + 'px');
+    }
+    syncAnnHeight();
+    window.addEventListener('resize', syncAnnHeight);
+    window.addEventListener('load', syncAnnHeight);
+  })();
+</script>
 <div
   class="pro-announcement-bar"
   id="AnnBar-{{ section.id }}"
@@ -96,9 +108,14 @@
       if (Math.abs(delta) > 40) show(delta < 0 ? index + 1 : index - 1);
       start();
     }, { passive: true });
+    function syncAnnHeight() {
+      var height = root.offsetHeight || 0;
+      document.documentElement.style.setProperty('--ks-ann-height', height + 'px');
+    }
     show(0);
     start();
-    window.addEventListener('resize', function () { show(index); });
+    syncAnnHeight();
+    window.addEventListener('resize', function () { show(index); syncAnnHeight(); });
   })();
 </script>
 

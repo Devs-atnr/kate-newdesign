@@ -70,6 +70,7 @@ class StickyHeader extends HTMLElement {
         const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
 
         // Keep header + desktop search panel visible while the panel is open.
+        // Scrolling must not hide the header or close the search bar.
         if (this.isSearchPanelOpen()) {
             this.header.classList.add("scrolled-past-header", "shopify-section-header-sticky");
             this.header.classList.remove("shopify-section-header-hidden");

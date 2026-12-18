@@ -916,6 +916,13 @@ html.ks-search-open,
 html.ks-search-open body {
   overflow-x: hidden !important;
 }
+@media screen and (min-width: 990px) {
+  html.ks-search-open,
+  html.ks-search-open body {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+  }
+}
 .header.is-mobile-search .ks-search-mobile__grid,
 .header.is-mobile-search .ks-search-mobile__pills {
   width: 100% !important;

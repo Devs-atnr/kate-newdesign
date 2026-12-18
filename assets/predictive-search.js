@@ -53,6 +53,8 @@ setupEventListeners() {
     if (event.target.closest('[data-open-mobile-search], .ks-mobile-search, .ks-search-close')) return;
     // Ignore scrollbars / non-primary buttons; never close from scroll itself.
     if (event.button != null && event.button !== 0) return;
+    const root = document.documentElement;
+    if (event.clientX >= root.clientWidth || event.clientY >= root.clientHeight) return;
     this.hidePanel(true);
   });
   document.addEventListener('keydown', (event) => {
@@ -353,10 +355,25 @@ setupEventListeners() {
     // Reposition under the header only. Never close on scroll/wheel.
     this._onPanelScroll = () => {
       if (!this.hasAttribute('beforeopen') && !this.hasAttribute('open')) return;
+      const section = document.querySelector('.section-header');
+      if (section) {
+        section.classList.add('shopify-section-header-sticky', 'scrolled-past-header');
+        section.classList.remove('shopify-section-header-hidden');
+      }
       this.placePanel();
+    };
+    this._onPanelWheel = (event) => {
+      if (!this.hasAttribute('beforeopen') && !this.hasAttribute('open')) return;
+      if (window.matchMedia('(max-width: 989px)').matches) return;
+      const panel = this.beforeOpenContainer;
+      const results = this.querySelector('.predictive-search--header');
+      const scrollable = [panel, results].find((el) => el && !el.hasAttribute('hidden') && el.contains(event.target) && el.scrollHeight > el.clientHeight + 2);
+      if (scrollable) return;
+      event.preventDefault();
     };
     window.addEventListener('scroll', this._onPanelScroll, { passive: true });
     window.addEventListener('resize', this._onPanelScroll, { passive: true });
+    window.addEventListener('wheel', this._onPanelWheel, { passive: false });
   }
 
   runTerm(term) {
@@ -613,6 +630,7 @@ setupEventListeners() {
       section.classList.add('shopify-section-header-sticky', 'scrolled-past-header');
       section.classList.remove('shopify-section-header-hidden');
     }
+    this.bindPanelScroll();
     if (window.matchMedia('(max-width: 989px)').matches) {
       this.predictiveSearchResults.style.maxHeight = 'none';
     } else {

@@ -484,6 +484,7 @@ predictive-search[beforeopen="true"] .whenBeforeOpen .under_search_R {
     z-index: 40;
     border: 0;
     background: #fff;
+    overflow-x: visible;
   }
 }
 .ks-search-empty {
@@ -1187,6 +1188,8 @@ html.ks-search-open body {
   }
 
   html.ks-search-open .predictive-search__result-group.moreproductive {
+    position: relative;
+    overflow: visible;
     width: min(767px, 100%);
     max-width: 767px;
     margin: 28px 0 40px;
@@ -1199,8 +1202,18 @@ html.ks-search-open body {
   }
 
   html.ks-search-open .ks-search-results__head {
+    position: relative;
     align-items: baseline;
     margin: 0 0 34px;
+  }
+
+  /* Reference: VIEW ALL starts at the right edge of the last product card. */
+  html.ks-search-open .ks-search-results__all {
+    position: absolute;
+    left: 100%;
+    top: 0;
+    margin-left: 8px;
+    white-space: nowrap;
   }
 
   html.ks-search-open .ks-search-results__head .predictive-search__heading {

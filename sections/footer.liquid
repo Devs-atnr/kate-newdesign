@@ -505,7 +505,7 @@
 
   @media screen and (max-width: 989px) {
     #shopify-section-{{ section.id }} .ks-site-footer__inner {
-      padding: 24px 16px 16px;
+      padding: 24px 14px 16px;
     }
 
     #shopify-section-{{ section.id }} .ks-site-footer__top {
@@ -532,18 +532,30 @@
 
     #shopify-section-{{ section.id }} .ks-site-footer__social {
       justify-content: center;
+      gap: 22px;
+      margin: 28px 0 0;
+      padding: 4px 0;
+    }
+
+    #shopify-section-{{ section.id }} .ks-site-footer__social a {
+      margin: 0;
     }
 
     #shopify-section-{{ section.id }} .ks-site-footer__legal-links {
       justify-content: flex-start;
-      padding-top: 24px;
+      padding: 28px 0 0 0;
+    }
+
+    #shopify-section-{{ section.id }} .ks-site-footer__legal-links--secondary {
+      padding-top: 0;
     }
 
     #shopify-section-{{ section.id }} .ks-site-footer__legal-link,
     #shopify-section-{{ section.id }} .ks-site-footer__legal-link--cookies {
       display: block;
-      width: calc(50% - 6px);
-      margin: 0 0 24px;
+      width: 50%;
+      min-height: 38px;
+      margin: 0;
       padding: 0;
       text-align: left;
     }

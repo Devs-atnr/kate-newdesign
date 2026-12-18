@@ -263,47 +263,79 @@
   }
   @media screen and (max-width: 989px) {
     .ks-trend {
-      padding: 28px 0 36px;
+      padding: 32px 0 28px;
     }
     .ks-trend__heading {
-      font-size: 28px;
-      margin-bottom: 16px;
+      font-size: 24px;
+      line-height: 24px;
+      margin-bottom: 26px;
     }
     .ks-trend__stage {
-      gap: 8px;
+      display: block;
+      gap: 0;
       width: 100%;
-      padding: 0 8px;
+      padding: 0;
     }
     .ks-trend__viewport {
-      width: auto;
+      width: 100%;
       max-width: none;
-      flex: 1 1 auto;
+      flex: none;
       overflow-x: auto;
+      padding-left: 12px;
       scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
     .ks-trend__viewport::-webkit-scrollbar { display: none; }
     .ks-trend__track {
+      gap: 4px;
+      padding-right: 12px;
       transition: none;
     }
     .ks-trend__card {
       scroll-snap-align: start;
-      flex-basis: 46vw;
-      width: 46vw;
+      flex-basis: calc((100vw - 12px) / 2.625 - 4px);
+      width: calc((100vw - 12px) / 2.625 - 4px);
+      min-height: 0;
       height: auto;
     }
     .ks-trend a.ks-trend__media,
     .ks-trend .ks-trend__media {
-      width: 100%;
+      width: calc(100% - 2px);
       height: auto;
-      aspect-ratio: 207 / 268;
+      aspect-ratio: 138 / 172;
+    }
+    .ks-trend__title {
+      margin-top: 12px;
+      padding: 0;
+      font-size: 14px;
+      line-height: 18.9px;
+    }
+    .ks-trend__prices {
+      margin-top: 4px;
+      min-height: 0;
+    }
+    .ks-trend__price,
+    .ks-trend__compare {
+      font-size: 12px;
+      line-height: 16px;
+    }
+    .ks-trend__price.is-sale {
+      font-weight: 500;
+    }
+    .ks-trend__atc {
+      margin-top: 8px;
     }
     .ks-trend__arrow {
+      position: absolute;
+      top: calc((((100vw - 12px) / 2.625 - 6px) * 172 / 138) / 2 - 12px);
+      z-index: 2;
       width: 24px;
       height: 24px;
-      margin-top: 18vw;
+      margin-top: 0;
     }
+    .ks-trend__arrow--prev { left: 4px; }
+    .ks-trend__arrow--next { right: 4px; }
   }
 {% endstylesheet %}
 
@@ -342,6 +374,8 @@
       if (!track) return;
       if (window.matchMedia('(max-width: 989px)').matches) {
         track.style.transform = '';
+        if (viewport && prev) prev.disabled = viewport.scrollLeft <= 2;
+        if (viewport && next) next.disabled = viewport.scrollLeft >= viewport.scrollWidth - viewport.clientWidth - 2;
         return;
       }
       if (index > maxIndex()) index = maxIndex();
@@ -366,6 +400,7 @@
       index = Math.min(maxIndex(), index + 1);
       render();
     });
+    if (viewport) viewport.addEventListener('scroll', render, { passive: true });
     window.addEventListener('resize', render);
     render();
 

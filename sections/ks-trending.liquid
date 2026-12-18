@@ -282,6 +282,7 @@
       flex: none;
       overflow-x: auto;
       padding-left: 12px;
+      scroll-padding-left: 12px;
       scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
@@ -374,7 +375,7 @@
       if (!track) return;
       if (window.matchMedia('(max-width: 989px)').matches) {
         track.style.transform = '';
-        if (viewport && prev) prev.disabled = viewport.scrollLeft <= 2;
+        if (viewport && prev) prev.disabled = viewport.scrollLeft <= 14;
         if (viewport && next) next.disabled = viewport.scrollLeft >= viewport.scrollWidth - viewport.clientWidth - 2;
         return;
       }

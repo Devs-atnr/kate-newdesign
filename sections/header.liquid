@@ -1457,7 +1457,8 @@ transform: scale(1.03);
       font-size: 14px !important;
       font-weight: 400 !important;
     }
-    #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search .reset__button.hidden {
+    #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search .reset__button.hidden,
+    #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search .search__input:placeholder-shown ~ .reset__button {
       display: none !important;
     }
     #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search .field:has(.reset__button:not(.hidden)) .search__input {
@@ -3588,6 +3589,9 @@ document.addEventListener("DOMContentLoaded", function () {
     input.setAttribute('placeholder', mobilePlaceholder);
     input.setAttribute('data-ks-mobile-placeholder', mobilePlaceholder);
     var panel = header.querySelector('.desktop-search predictive-search');
+    var reset = header.querySelector('.desktop-search .reset__button');
+    if (reset) reset.classList.toggle('hidden', !String(input.value || '').length);
+    if (panel && typeof panel.toggleResetButton === 'function') panel.toggleResetButton();
     if (panel && typeof panel.renderRecentSearches === 'function' && !String(input.value || '').trim()) {
       panel.renderRecentSearches();
     }

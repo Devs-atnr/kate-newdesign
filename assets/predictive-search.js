@@ -355,7 +355,9 @@ setupEventListeners() {
       .filter(Boolean)
       .map((el) => Math.round(el.getBoundingClientRect().bottom));
     const cssHeader = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-height'), 10) || 0;
-    const top = Math.max(cssHeader, ...bottoms, 72);
+    const measured = Math.max(...bottoms, 0);
+    // Search hides the menu row, so the panel must follow the shorter visible header.
+    const top = measured >= 72 ? measured : Math.max(cssHeader, 72);
     this.beforeOpenContainer.style.top = top + 'px';
     document.documentElement.style.setProperty('--ks-search-panel-top', top + 'px');
     const results = this.querySelector('.predictive-search--header');

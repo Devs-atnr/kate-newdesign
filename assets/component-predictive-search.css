@@ -373,6 +373,13 @@ html.ks-search-open .section-header {
     border-bottom-color: rgba(0, 0, 0, 0.08) !important;
     box-shadow: 0 5px 4px -3px rgb(0 0 0 / 10%) !important;
   }
+  html.ks-search-open .header.header--top-center {
+    grid-template-areas: "left-icons heading icons" !important;
+    grid-template-rows: auto !important;
+  }
+  html.ks-search-open .header__inline-menu {
+    display: none !important;
+  }
   html.ks-search-open .header__heading-logo--light {
     display: none !important;
   }

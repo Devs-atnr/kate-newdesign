@@ -64,6 +64,14 @@ setupEventListeners() {
   this.input.form.addEventListener('reset', () => {
     requestAnimationFrame(() => {
       this.input.value = '';
+      this.searchTerm = '';
+      if (window.matchMedia('(max-width: 989px)').matches && document.querySelector('.header.is-mobile-search')) {
+        this.toggleResetButton();
+        this.close(true);
+        this.renderRecentSearches();
+        this.input.focus({ preventScroll: true });
+        return;
+      }
       this.hidePanel(true);
     });
   });

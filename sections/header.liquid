@@ -1871,8 +1871,8 @@ transform: scale(1.03);
     }
     {%- if section.settings.mobile_header == 'transparent' -%}
       @media screen and (max-width: 989px) {
-        #MainContent > .shopify-section:first-child:not(:has(.ks-shipbar)) {
-          margin-top: calc(-1 * var(--header-height, 72px));
+        #MainContent > .shopify-section:first-of-type:not(:has(.ks-shipbar)) {
+          margin-top: calc(-1 * var(--header-height, 72px)) !important;
         }
         {%- if request.page_type == 'index' -%}
           .shopify-section:has(.pro-announcement-bar),

@@ -669,42 +669,79 @@
     }
   }
   @media screen and (max-width: 749px) {
+    .ks-joy {
+      background: #f0f0f0;
+      border-top: 0;
+    }
     .ks-joy__inner {
-      padding: var(--ks-joy-pad-y-m, 28px) 0 var(--ks-joy-pad-bottom-m, 24px);
+      padding: 0 0 49.66px;
     }
     .ks-joy__head {
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 8px;
-      margin-bottom: 8px;
-      padding: 0 var(--ks-joy-pad-x-m, 64px);
+      gap: 0;
+      width: 100%;
+      margin: 0 0 6.6px;
+      padding: 0;
     }
     .ks-joy__heading {
-      font-size: var(--ks-joy-heading-size-m, 28px);
-      font-weight: var(--ks-joy-heading-weight-m, 400);
+      margin: 25.036px 0 0;
+      color: #000000;
+      font-family: KateSerifRegular, Baskerville, Georgia, serif !important;
+      font-size: 7.7vw;
+      font-weight: 400;
+      letter-spacing: normal;
+      line-height: 7.7vw;
+      text-transform: uppercase;
     }
     .ks-joy__link {
-      font-size: var(--ks-joy-link-size-m, 11px);
-      font-weight: var(--ks-joy-link-weight-m, 400);
+      margin: 9.68px 9.68px 0;
+      padding: 0 0 2.2px;
+      border-bottom: 1px solid #000000;
+      color: #000000;
+      font-family: MaisonNeueBook, Arial, sans-serif !important;
+      font-size: 3.2vw;
+      font-weight: 400;
+      letter-spacing: 0.4px;
+      line-height: 3.2vw;
+      text-decoration: none;
+      text-transform: uppercase;
     }
     .ks-joy__track-wrap {
-      padding: 0 var(--ks-joy-pad-x-m, 64px);
+      padding: 0;
       overflow: hidden;
     }
     .ks-joy__track {
-      gap: 0;
+      gap: 8px;
+      padding: 0 9.233vw;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
+      scroll-padding-left: 9.233vw;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
+      box-sizing: border-box;
     }
     .ks-joy__card {
-      flex: 0 0 100%;
-      width: 100%;
-      max-width: 100%;
+      flex: 0 0 81.534vw;
+      width: 81.534vw;
+      max-width: 81.534vw;
       padding: 0;
       scroll-snap-align: start;
+    }
+    .ks-joy__media {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 86.811vw;
+      aspect-ratio: auto;
+    }
+    .ks-joy__img {
+      width: 69.539vw;
+      height: 86.811vw;
+      max-width: 69.539vw;
+      object-fit: contain;
     }
     .ks-joy__card:hover .ks-joy__panel--desktop,
     .ks-joy__card:focus-within .ks-joy__panel--desktop {
@@ -712,44 +749,129 @@
     }
     .ks-joy__panel--mobile {
       display: block;
-      padding: 12px 0 0;
+      padding: 4.4px;
+      box-sizing: border-box;
+      text-align: center;
+      color: #1a202c;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif !important;
+      font-size: 16px;
     }
     .ks-joy__panel--mobile .ks-joy__title {
-      margin-bottom: 8px;
-      font-size: var(--ks-joy-title-size-m, 16px);
-      font-weight: var(--ks-joy-title-weight-m, 400);
+      margin: 0;
+      color: #000000;
+      font-family: MaisonNeueBook, Arial, sans-serif !important;
+      font-size: 4vw;
+      font-weight: 400;
+      letter-spacing: normal;
+      line-height: 24px;
     }
     .ks-joy__panel--mobile .ks-joy__prices {
-      gap: 8px;
-      margin-bottom: 12px;
+      align-items: center;
+      gap: 0;
+      margin: 4px 0 0;
+      padding: 2.2px 0 6.6px;
+    }
+    .ks-joy__panel--mobile .ks-joy__price,
+    .ks-joy__panel--mobile .ks-joy__compare {
+      font-family: MaisonNeueBook, Arial, sans-serif !important;
+      font-size: 5.5vw;
+      font-weight: 400;
+      letter-spacing: normal;
+      line-height: 5.5vw;
     }
     .ks-joy__panel--mobile .ks-joy__price {
-      font-size: var(--ks-joy-price-size-m, 20px);
+      color: #ff0202;
     }
     .ks-joy__panel--mobile .ks-joy__compare {
-      font-size: var(--ks-joy-compare-size-m, 16px);
+      position: relative;
+      margin-left: 8px;
+      color: #000000;
+      text-decoration: none;
+    }
+    .ks-joy__panel--mobile .ks-joy__compare::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      background: #666666;
     }
     .ks-joy__panel--mobile .ks-joy__promo {
-      width: 100%;
+      width: auto;
       align-self: auto;
-      margin: 0;
-      min-height: 36px;
-      font-size: var(--ks-joy-promo-size-m, 13px);
+      margin: 8px 31.5px 0;
+      padding: 4.4px;
+      min-height: 33.39px;
+      background: #541020;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif !important;
+      font-size: 3.2vw;
+      font-weight: 400;
+      letter-spacing: normal;
+      line-height: 21.12px;
     }
     .ks-joy__panel--mobile .ks-joy__promo strong {
-      font-size: var(--ks-joy-promo-size-m, 13px);
-      color: #ffffff;
+      color: #ff7ebf;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif !important;
+      font-size: 3.2vw;
+      font-weight: 700;
+      margin-right: 4px;
     }
     .ks-joy__panel--mobile .ks-joy__atc {
-      margin-top: 16px;
+      width: 130.52px;
+      min-width: 130.52px;
+      height: 40.34px;
+      min-height: 40.34px;
+      margin: 16px auto 0;
+      padding: 7.92px 22px 11.44px 17.16px;
+      gap: 6px;
       background: #ffffff;
-      border: 1px solid #d6d6d6;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-      font-size: var(--ks-joy-atc-size-m, 14px);
+      border: 1px solid #e1e1e1;
+      border-radius: 130px;
+      box-shadow: none;
+      color: #1a202c;
+      font-family: MaisonNeueBook, Arial, sans-serif !important;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: normal;
+      line-height: 18px;
+    }
+    .ks-joy__panel--mobile .ks-joy__atc-icon svg {
+      width: 19px;
+      height: 19px;
     }
     .ks-joy__dots {
       display: flex;
-      margin-top: 22px;
+      align-items: center;
+      gap: 5px;
+      height: 17px;
+      margin-top: 8px;
+    }
+    .ks-joy__dot {
+      width: 5.5px;
+      height: 5.5px;
+      background: #c4c4c4;
+    }
+    .ks-joy__dot.is-active {
+      width: 6.6px;
+      height: 6.6px;
+      background: #4a4a4a;
+    }
+    #MainContent .ks-joy__heading {
+      font-family: KateSerifRegular, Baskerville, Georgia, serif !important;
+    }
+    #MainContent .ks-joy__link,
+    #MainContent .ks-joy__panel--mobile .ks-joy__title,
+    #MainContent .ks-joy__panel--mobile .ks-joy__price,
+    #MainContent .ks-joy__panel--mobile .ks-joy__compare,
+    #MainContent .ks-joy__panel--mobile .ks-joy__atc {
+      font-family: MaisonNeueBook, Arial, sans-serif !important;
+    }
+    #MainContent .ks-joy__panel--mobile,
+    #MainContent .ks-joy__panel--mobile .ks-joy__promo,
+    #MainContent .ks-joy__panel--mobile .ks-joy__promo strong {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif !important;
     }
   }
 {% endstylesheet %}
@@ -802,7 +924,9 @@
         btn.className = 'ks-joy__dot' + (index === 0 ? ' is-active' : '');
         btn.setAttribute('aria-label', 'Go to product ' + (index + 1));
         btn.addEventListener('click', function () {
-          cards[index].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+          var card = cards[index];
+          var left = card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
+          track.scrollTo({ left: left, behavior: 'smooth' });
         });
         dotsWrap.appendChild(btn);
       });
@@ -813,11 +937,11 @@
       var cards = Array.prototype.slice.call(track.querySelectorAll('[data-ks-joy-card]'));
       var dots = dotsWrap.querySelectorAll('.ks-joy__dot');
       if (!cards.length) return;
-      var left = track.scrollLeft;
+      var center = track.scrollLeft + track.clientWidth / 2;
       var active = 0;
       var best = Infinity;
       cards.forEach(function (card, index) {
-        var dist = Math.abs(card.offsetLeft - left);
+        var dist = Math.abs((card.offsetLeft + card.offsetWidth / 2) - center);
         if (dist < best) {
           best = dist;
           active = index;

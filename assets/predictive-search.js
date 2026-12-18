@@ -221,7 +221,7 @@ setupEventListeners() {
       .filter(Boolean);
     const img = '<span class="ks-search-card__media">'
       + (frames[0]
-        ? '<img src="' + this.escapeHtml(frames[0]) + '" alt="" loading="lazy" onerror="this.style.opacity=0">'
+        ? '<img src="' + this.escapeHtml(frames[0]) + '" alt="" loading="lazy" width="182" height="230" onerror="this.style.opacity=0">'
         : '')
       + '</span>';
     let price = '<span>' + this.escapeHtml(this.toSar(item.productPrice)) + '</span>';
@@ -260,11 +260,10 @@ setupEventListeners() {
       return;
     }
 
-    const items = stored.slice(-6).reverse();
+    const items = stored.slice(-9).reverse();
     const paint = () => {
-      const markup = items.map((item) => this.viewedCard(item)).join('');
       if (grid && wrap) {
-        grid.innerHTML = markup;
+        grid.innerHTML = items.slice(0, 4).map((item) => this.viewedCard(item)).join('');
         wrap.removeAttribute('hidden');
         this.bindGalleries(grid);
       }

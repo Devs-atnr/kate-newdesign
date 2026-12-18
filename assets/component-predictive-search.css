@@ -1084,6 +1084,57 @@ html.ks-search-open body {
   .ks-search-empty__desktop { display: block !important; }
   .header.is-mobile-search .ks-search-empty__desktop { display: none !important; }
   .header.is-mobile-search .ks-search-empty__mobile { display: grid !important; gap: 28px; }
+
+  .ks-search-empty__desktop .ks-ask { display: none !important; }
+
+  .ks-search-empty__desktop .ks-search-empty__label {
+    font-family: MaisonNeueBook, "MaisonNeueBook", Helvetica, Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+
+  .ks-search-empty__desktop .ks-search-empty__viewed {
+    width: calc(182px * 4 + 18px * 3);
+    max-width: calc(182px * 4 + 18px * 3);
+  }
+
+  .ks-search-empty__desktop .ks-search-empty__grid {
+    grid-template-columns: repeat(4, 182px);
+    gap: 18px;
+    width: calc(182px * 4 + 18px * 3);
+  }
+
+  .ks-search-empty__desktop .ks-search-card {
+    width: 182px;
+    max-width: 182px;
+  }
+
+  .ks-search-empty__desktop .ks-search-card__media {
+    width: 182px;
+    height: 230px;
+    max-width: 182px;
+    aspect-ratio: auto;
+  }
+
+  .ks-search-empty__desktop .ks-search-card__title {
+    font-family: MaisonNeueBook, "MaisonNeueBook", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .ks-search-empty__desktop .ks-search-card__price {
+    font-family: MaisonNeueBook, "MaisonNeueBook", Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  .ks-search-empty__desktop .ks-search-empty__list button,
+  .ks-search-empty__desktop .ks-search-empty__list .recent-search-item {
+    font-family: MaisonNeueBook, "MaisonNeueBook", Helvetica, Arial, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+  }
 }
 .recent_ViedBox h2.title.inline-richtext {
     font-size: 12px;

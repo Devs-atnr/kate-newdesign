@@ -26,6 +26,14 @@
 {% endunless %}
 
 <style>
+  @font-face {
+    font-family: "MaisonNeueBook";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("{{ 'MaisonNeueBook.woff2' | asset_url }}") format("woff2"),
+         url("https://assets.katespade.com/na/fonts/MaisonNeueBook.woff2") format("woff2");
+  }
   {% if template == 'product' %}
     @media screen and (max-width: 800px) {
   .header-wrapper {

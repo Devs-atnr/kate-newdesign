@@ -1,0 +1,302 @@
+@font-face {
+  font-family: "KateSerifRegular";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://assets.katespade.com/na/fonts/KateSerifRegular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "MaisonNeueBook";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://assets.katespade.com/na/fonts/MaisonNeueBook.woff2") format("woff2");
+}
+
+.ks-shipping,
+.ks-shipping *,
+.ks-shipping *::before,
+.ks-shipping *::after {
+  box-sizing: border-box;
+}
+
+.ks-shipping {
+  width: 100%;
+  max-width: 784px;
+  margin: 0 0 112px;
+  padding: 48px 12px;
+  color: #212529;
+  font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: left;
+  overflow-wrap: break-word;
+}
+
+.ks-shipping__title {
+  margin: 0 0 24px;
+  padding: 0 0 16px;
+  border-bottom: 1px solid #e6e6e6;
+  color: #000000;
+  font-family: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: capitalize;
+}
+
+.ks-shipping__intro,
+.ks-shipping__section {
+  margin: 0 0 28px;
+}
+
+.ks-shipping__heading {
+  margin: 0 0 12px;
+  color: #000000;
+  font-family: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.ks-shipping__subhead {
+  margin: 22px 0 8px;
+  color: #000000;
+  font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ks-shipping p {
+  margin: 0 0 14px;
+  color: #212529;
+  font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.ks-shipping p:last-child {
+  margin-bottom: 0;
+}
+
+.ks-shipping a {
+  color: #000000;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ks-shipping ul,
+.ks-shipping ol {
+  margin: 0 0 16px;
+  padding: 0 0 0 1.25em;
+}
+
+.ks-shipping li {
+  margin: 0 0 8px;
+  padding: 0;
+  line-height: 1.65;
+}
+
+.ks-shipping li:last-child {
+  margin-bottom: 0;
+}
+
+.ks-shipping__accordion {
+  margin: 8px 0 0;
+  border-top: 1px solid #c4c4c4;
+}
+
+.ks-shipping details {
+  border-bottom: 1px solid #c4c4c4;
+}
+
+.ks-shipping summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  color: #000000;
+  font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+}
+
+.ks-shipping summary::-webkit-details-marker {
+  display: none;
+}
+
+.ks-shipping summary::marker {
+  content: "";
+}
+
+.ks-shipping summary::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  margin-top: -4px;
+  border-right: 1.5px solid #000000;
+  border-bottom: 1.5px solid #000000;
+  transform: rotate(45deg);
+}
+
+.ks-shipping details[open] > summary::after {
+  margin-top: 4px;
+  transform: rotate(-135deg);
+}
+
+.ks-shipping__panel {
+  padding: 0 0 24px;
+}
+
+.ks-shipping__caption {
+  margin: 0 0 14px;
+  color: #000000;
+  font-family: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.ks-shipping__table-wrap {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ks-shipping table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  border: 1px solid #c6c6c6;
+  background: #ffffff;
+}
+
+.ks-shipping th,
+.ks-shipping td {
+  border: 1px solid #c6c6c6;
+  padding: 16px 12px;
+  vertical-align: middle;
+  text-align: center;
+}
+
+.ks-shipping th {
+  background: #faf8e9;
+  color: #000000;
+  font-family: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.ks-shipping td {
+  background: #ffffff;
+  color: #000000;
+  font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.ks-shipping td ul {
+  margin: 0;
+  padding-left: 1.1em;
+  text-align: left;
+}
+
+.ks-shipping img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 16px;
+}
+
+.ks-shipping__nested {
+  margin: 18px 0 0;
+  border-top: 1px solid #ececec;
+}
+
+.ks-shipping__nested details {
+  border-bottom: 1px solid #ececec;
+}
+
+.ks-shipping__nested summary {
+  padding: 14px 0;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.ks-shipping__note {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  background: #faf8e9;
+  border: 1px solid #ece6d2;
+}
+
+@media (max-width: 989px) {
+  .ks-shipping__title {
+    font-size: 32px;
+  }
+
+  .ks-shipping th {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .ks-shipping {
+    font-size: 14px;
+  }
+
+  .ks-shipping__title {
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    font-size: 28px;
+  }
+
+  .ks-shipping__heading {
+    font-size: 20px;
+  }
+
+  .ks-shipping p,
+  .ks-shipping li {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .ks-shipping summary {
+    padding: 16px 0;
+    font-size: 13px;
+  }
+
+  .ks-shipping__caption {
+    font-size: 18px;
+  }
+
+  .ks-shipping th,
+  .ks-shipping td {
+    padding: 12px 10px;
+  }
+
+  .ks-shipping th {
+    font-size: 15px;
+  }
+
+  .ks-shipping table {
+    min-width: 560px;
+  }
+}

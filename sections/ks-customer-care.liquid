@@ -827,13 +827,25 @@
   #shopify-section-{{ section.id }} .ks-cc__page-table table {
     width: 100%;
     border-collapse: collapse;
+    table-layout: auto !important;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__page-table th,
+  #shopify-section-{{ section.id }} .ks-cc__page-table td {
+    padding: 12px 10px !important;
+    vertical-align: top;
   }
 
   @media screen and (max-width: 767.98px) {
     #shopify-section-{{ section.id }} .ks-cc__rte--page h1 { font-size: 24px; }
     #shopify-section-{{ section.id }} .ks-cc__page-table table {
-      width: max-content;
-      min-width: 100%;
+      width: max-content !important;
+      min-width: 100% !important;
+      table-layout: auto !important;
+    }
+    #shopify-section-{{ section.id }} .ks-cc__page-table th,
+    #shopify-section-{{ section.id }} .ks-cc__page-table td {
+      white-space: nowrap !important;
     }
   }
 

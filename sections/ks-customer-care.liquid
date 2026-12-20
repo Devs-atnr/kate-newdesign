@@ -715,6 +715,65 @@
     font-weight: 400;
   }
 
+  #shopify-section-{{ section.id }} .ks-cc__block--page {
+    max-width: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__rte--page {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__rte--page h1,
+  #shopify-section-{{ section.id }} .ks-cc__rte--page h2,
+  #shopify-section-{{ section.id }} .ks-cc__rte--page h3,
+  #shopify-section-{{ section.id }} .ks-cc__rte--page h4 {
+    margin: 0 0 12px;
+    color: #101820;
+    font-family: var(--ks-cc-sans);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: 0;
+    text-transform: none;
+    text-align: left;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__rte--page h1 { font-size: 28px; }
+  #shopify-section-{{ section.id }} .ks-cc__rte--page h2 { font-size: 22px; }
+  #shopify-section-{{ section.id }} .ks-cc__rte--page h3,
+  #shopify-section-{{ section.id }} .ks-cc__rte--page h4 { font-size: 16px; }
+
+  #shopify-section-{{ section.id }} .ks-cc__rte--page ul,
+  #shopify-section-{{ section.id }} .ks-cc__rte--page ol {
+    margin: 0 0 15px;
+    padding-left: 20px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__rte--page li {
+    margin: 0 0 6px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__page-table {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 0 16px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__page-table table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  @media screen and (max-width: 767.98px) {
+    #shopify-section-{{ section.id }} .ks-cc__rte--page h1 { font-size: 24px; }
+    #shopify-section-{{ section.id }} .ks-cc__page-table table {
+      width: max-content;
+      min-width: 100%;
+    }
+  }
+
   #shopify-section-{{ section.id }} .ks-cc__report {
     width: 100%;
     max-width: 100%;
@@ -981,6 +1040,13 @@
   </aside>
 
   <div class="ks-cc__main">
+    {%- if template.suffix == 'customer-care' -%}
+      {%- if page.content != blank -%}
+        <div class="ks-cc__block ks-cc__block--page">
+          <div class="ks-cc__rte ks-cc__rte--page">{{ page.content }}</div>
+        </div>
+      {%- endif -%}
+    {%- else -%}
     {%- if section.blocks.size == 0 -%}
       <div class="ks-cc__block">
         <p class="ks-cc__empty">Add a Heading, Accordion, or Email preferences block.</p>
@@ -1394,6 +1460,7 @@
           </div>
       {%- endcase -%}
     {%- endfor -%}
+    {%- endif -%}
   </div>
 </div>
 
@@ -1401,6 +1468,14 @@
   (function () {
     var root = document.getElementById('shopify-section-{{ section.id }}');
     if (!root) return;
+
+    root.querySelectorAll('.ks-cc__rte--page table').forEach(function (table) {
+      if (table.parentElement && table.parentElement.classList.contains('ks-cc__page-table')) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'ks-cc__page-table';
+      table.parentNode.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    });
 
     root.querySelectorAll('[data-ks-cc-acc]').forEach(function (item) {
       var btn = item.querySelector('[data-ks-cc-acc-trigger]');

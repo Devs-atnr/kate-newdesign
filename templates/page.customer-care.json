@@ -11,23 +11,8 @@
   "sections": {
     "main": {
       "type": "ks-customer-care",
-      "blocks": {
-        "email": {
-          "type": "email_preferences",
-          "settings": {
-            "title": "Email Preferences",
-            "unsubscribe_label": "Unsubscribe",
-            "or_label": "Or",
-            "signup_label": "Sign Up",
-            "success_message": "Thanks — your email preference was updated.",
-            "account_link": "/account",
-            "note": "<p>To unsubscribe from Kate Spade New York SMS marketing messages, reply STOP at any time to cancel. You can also manage your communication preferences <a href=\"/account\">in your account</a>.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "email"
-      ],
+      "blocks": {},
+      "block_order": [],
       "settings": {
         "heading": "Customer Care",
         "menu": "customer-care-1",

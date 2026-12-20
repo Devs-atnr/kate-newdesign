@@ -743,6 +743,50 @@
     padding: 0 !important;
   }
 
+  #shopify-section-{{ section.id }} .ks-cc__rte--page .outer_list {
+    list-style: none;
+    border-bottom: 1px solid #d9e1df;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__rte--page .outer_list > input {
+    display: none !important;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__rte--page .click-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0;
+    padding: 14px 0;
+    cursor: pointer;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__rte--page .click-label img.rotate {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__rte--page .click-label::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    flex: none;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__rte--page .outer_list.is-open .click-label::after {
+    transform: rotate(225deg);
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__rte--page .outer_list:not(.is-open) > .group-list,
+  #shopify-section-{{ section.id }} .ks-cc__rte--page .outer_list:not(.is-open) > ul,
+  #shopify-section-{{ section.id }} .ks-cc__rte--page .outer_list:not(.is-open) > section,
+  #shopify-section-{{ section.id }} .ks-cc__rte--page .outer_list:not(.is-open) > div {
+    display: none;
+  }
+
   #shopify-section-{{ section.id }} .ks-cc__rte--page h1,
   #shopify-section-{{ section.id }} .ks-cc__rte--page h2,
   #shopify-section-{{ section.id }} .ks-cc__rte--page h3,
@@ -1487,6 +1531,17 @@
   (function () {
     var root = document.getElementById('shopify-section-{{ section.id }}');
     if (!root) return;
+
+    root.querySelectorAll('.ks-cc__rte--page .outer_list').forEach(function (item) {
+      var label = item.querySelector('.click-label');
+      var input = item.querySelector('input');
+      if (!label) return;
+      label.addEventListener('click', function (event) {
+        event.preventDefault();
+        var open = item.classList.toggle('is-open');
+        if (input) input.checked = open;
+      });
+    });
 
     root.querySelectorAll('.ks-cc__rte--page table').forEach(function (table) {
       if (table.parentElement && table.parentElement.classList.contains('ks-cc__page-table')) return;

@@ -724,6 +724,25 @@
     -webkit-overflow-scrolling: touch;
   }
 
+  /* Page HTML from the previous theme can include its own sidebar. Keep the configured left panel as the only menu. */
+  #shopify-section-{{ section.id }} .ks-cc__rte--page .page_section_heading,
+  #shopify-section-{{ section.id }} .ks-cc__rte--page .Customer-care-container,
+  #shopify-section-{{ section.id }} .ks-cc__rte--page .list-header-sidebar,
+  #shopify-section-{{ section.id }} .ks-cc__rte--page .main-list {
+    display: none !important;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__rte--page .container.rtet4,
+  #shopify-section-{{ section.id }} .ks-cc__rte--page .main-div,
+  #shopify-section-{{ section.id }} .ks-cc__rte--page .mainDivCustom,
+  #shopify-section-{{ section.id }} .ks-cc__rte--page .list-content {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
   #shopify-section-{{ section.id }} .ks-cc__rte--page h1,
   #shopify-section-{{ section.id }} .ks-cc__rte--page h2,
   #shopify-section-{{ section.id }} .ks-cc__rte--page h3,

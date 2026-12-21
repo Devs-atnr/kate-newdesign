@@ -237,6 +237,15 @@
         {%- endif -%}
       </div>
 
+      <!-- ks-menu-probe
+      {%- assign ks_probe = 'footer,footer-menu,footer-menu-1,footer-menu-2,footer-menu-2-copy,footer-menu-3,footer-menu-4,footer-menu-5,footer-menu-6,footer-menu-7,footer-menu-8,footer-menu-9,footer-menu-10,footer-menu-11,footer-menu-12,footer-menu-13,footer-menu-14,footer-menu-15,footer-menu-16,footer-menu-17,footer-menu-18,footer-menu-19,footer-menu-20,footer-menu-21,footer-menu-22,footer-menu-23,footer-menu-24,footer-menu-25,footer-menu-26,footer-menu-27,footer-menu-28,footer-menu-29,footer-menu-30,legal,legal-menu,footer-legal,policies,policy,footer-policies,privacy,privacy-policy,terms,customer-care,services,about-us,main-menu,footer-bottom,bottom-menu,legal-links,footer-links' | split: ',' -%}
+      {%- for ks_handle in ks_probe -%}
+        {%- assign ks_menu = linklists[ks_handle] -%}
+        {%- if ks_menu.links.size > 0 -%}{{ ks_handle }}={{ ks_menu.links.size }}:{{ ks_menu.title }}|{%- for ks_link in ks_menu.links -%}{{ ks_link.title }};{%- endfor -%}
+        {%- endif -%}
+      {%- endfor -%}
+      -->
+
       <p class="ks-site-footer__copy">
         {%- if section.settings.copyright != blank -%}
           {{ section.settings.copyright }}

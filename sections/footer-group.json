@@ -41,13 +41,45 @@
             "heading": "&nbsp;ABOUT US",
             "menu": "footer-menu-26"
           }
+        },
+        "bottom_link_terms": {
+          "type": "bottom_link",
+          "settings": {
+            "label": "TERMS OF USE",
+            "link": "/pages/terms-of-use"
+          }
+        },
+        "bottom_link_brand": {
+          "type": "bottom_link",
+          "settings": {
+            "label": "BRAND PROTECTION",
+            "link": "/pages/brand-protection-1"
+          }
+        },
+        "bottom_link_privacy": {
+          "type": "bottom_link",
+          "settings": {
+            "label": "PRIVACY POLICY",
+            "link": "/pages/privacy-policy"
+          }
+        },
+        "bottom_link_dns": {
+          "type": "bottom_link",
+          "settings": {
+            "label": "DO NOT SELL MY PERSONAL INFO",
+            "link": "/pages/faq"
+          }
         }
       },
       "block_order": [
         "link_list_Tg6Wk9",
         "link_list_hTgkBn",
         "link_list_BnqCDq",
-        "link_list_ApC46Y"
+        "link_list_ApC46Y",
+        "bottom_link_terms",
+        "bottom_link_brand",
+        "bottom_link_privacy",
+        "bottom_link_dns"
       ],
       "settings": {
         "color_scheme": "scheme-1",

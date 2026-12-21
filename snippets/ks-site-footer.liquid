@@ -78,10 +78,13 @@
               <ul class="ks-site-footer__links">
                 {%- if footer_menu != blank and footer_menu.links.size > 0 -%}
                   {%- for link in footer_menu.links -%}
-                    <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
-                    {%- for child in link.links -%}
-                      <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
-                    {%- endfor -%}
+                    {%- if link.links.size > 0 -%}
+                      {%- for child in link.links -%}
+                        <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                      {%- endfor -%}
+                    {%- else -%}
+                      <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                    {%- endif -%}
                   {%- endfor -%}
                 {%- elsif block.type == 'column' -%}
                   {%- for i in (1..8) -%}
@@ -109,10 +112,13 @@
               <ul class="ks-site-footer__links">
                 {%- if menu != blank and menu.links.size > 0 -%}
                   {%- for link in menu.links -%}
-                    <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
-                    {%- for child in link.links -%}
-                      <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
-                    {%- endfor -%}
+                    {%- if link.links.size > 0 -%}
+                      {%- for child in link.links -%}
+                        <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                      {%- endfor -%}
+                    {%- else -%}
+                      <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                    {%- endif -%}
                   {%- endfor -%}
                 {%- else -%}
                   {%- assign pairs = fallback_links[forloop.index0] | split: ';' -%}

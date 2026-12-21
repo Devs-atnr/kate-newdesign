@@ -23,9 +23,9 @@
   endfor
   assign legal_menu = section.settings.legal_menu
   if legal_menu == blank or legal_menu.links.size == 0
-    assign legal_menu = linklists['footer-menu-5']
+    assign legal_menu = linklists['footer-menu']
     if legal_menu == blank or legal_menu.links.size == 0
-      assign legal_menu = linklists['footer-menu']
+      assign legal_menu = linklists['footer-menu-5']
     endif
   endif
   assign legal_menu_secondary = section.settings.legal_menu_secondary
@@ -244,8 +244,8 @@
           <a class="ks-site-footer__legal-link ks-site-footer__legal-link--cookies" href="#">MANAGE COOKIES</a>
         {%- endif -%}
       </div>
-      <div class="ks-site-footer__legal-links ks-site-footer__legal-links--secondary">
-        {%- if legal_menu_secondary != blank and legal_menu_secondary.links.size > 0 -%}
+      {%- if legal_menu_secondary != blank and legal_menu_secondary.links.size > 0 -%}
+        <div class="ks-site-footer__legal-links ks-site-footer__legal-links--secondary">
           {%- for link in legal_menu_secondary.links -%}
             {%- if link.links.size > 0 -%}
               {%- for child in link.links -%}
@@ -255,31 +255,60 @@
               <a class="ks-site-footer__legal-link" href="{{ link.url }}">{{ link.title | escape }}</a>
             {%- endif -%}
           {%- endfor -%}
-        {%- elsif has_legal -%}
-        {%- for block in section.blocks -%}
-          {%- if block.type == 'legal' and block.settings.label != blank and block.settings.row == 'secondary' -%}
-            <a
-              class="ks-site-footer__legal-link"
-              href="{{ block.settings.link | default: '#' }}"
-              {{ block.shopify_attributes }}
-            >{{ block.settings.label }}</a>
-          {%- endif -%}
-        {%- endfor -%}
-        {%- else -%}
-          <a class="ks-site-footer__legal-link" href="/pages/interest-based-advertising">INTEREST BASED ADVERTISING POLICY</a>
-          <a class="ks-site-footer__legal-link" href="/pages/brand-protection">BRAND PROTECTION</a>
-          <a class="ks-site-footer__legal-link" href="/pages/accessibility">ACCESSIBILITY</a>
-          <a class="ks-site-footer__legal-link" href="/pages/sitemap">SITE MAP</a>
-        {%- endif -%}
-      </div>
+        </div>
+      {%- endif -%}
 
-      <p class="ks-site-footer__copy">
-        {%- if section.settings.copyright != blank -%}
-          {{ section.settings.copyright }}
-        {%- else -%}
-          ©{{ 'now' | date: '%Y' }} KATE SPADE LLC. ALL RIGHTS RESERVED.
+      {%- liquid
+        assign payment_src = section.settings.payment_image_url | strip
+        if section.settings.payment_image != blank
+          assign payment_src = section.settings.payment_image | image_url: width: 900
+        endif
+        if payment_src == blank
+          assign payment_src = 'https://www.katespade.sa/cdn/shop/files/WhatsApp_Image_2025-09-17_at_6.47.15_PM.avif?v=1758804080'
+        endif
+        assign logo_src = section.settings.logo_image_url | strip
+        if section.settings.bottom_logo != blank
+          assign logo_src = section.settings.bottom_logo | image_url: width: 400
+        endif
+        if logo_src == blank
+          assign logo_src = 'https://www.katespade.sa/cdn/shop/files/Al-Moallim-Final-logo1024_1-300x212-removebg-preview_2.avif?v=1793867827'
+        endif
+        assign copy_line = section.settings.copyright | strip
+        if copy_line == blank
+          assign copy_line = '©2026 KATE SPADE | AL MOALLIM UNITED CO. KSA'
+        endif
+        assign copy_ids = section.settings.copyright_ids | strip
+        if copy_ids == blank
+          assign copy_ids = 'CR: 4030031627 , VAT# 301329371900003'
+        endif
+      -%}
+
+      <div class="ks-site-footer__bottom">
+        {%- if payment_src != blank -%}
+          <img
+            class="ks-site-footer__payments"
+            src="{{ payment_src | escape }}"
+            alt="{{ section.settings.payment_image_alt | default: 'Payment methods' | escape }}"
+            loading="lazy"
+            width="420"
+            height="32"
+          >
         {%- endif -%}
-      </p>
+        {%- if logo_src != blank -%}
+          <img
+            class="ks-site-footer__brand-logo"
+            src="{{ logo_src | escape }}"
+            alt="{{ section.settings.logo_image_alt | default: 'Al Moallim United' | escape }}"
+            loading="lazy"
+            width="120"
+            height="85"
+          >
+        {%- endif -%}
+        <p class="ks-site-footer__copy">
+          {{ copy_line | escape }}<br>
+          {{ copy_ids | escape }}
+        </p>
+      </div>
     </div>
   </div>
 </footer>
@@ -554,6 +583,31 @@
     text-underline-offset: 3px;
   }
 
+  #shopify-section-{{ section.id }} .ks-site-footer__bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 0 20px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-site-footer__payments {
+    display: block;
+    width: auto;
+    max-width: min(420px, 100%);
+    height: 32px;
+    object-fit: contain;
+    margin: 0 0 16px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-site-footer__brand-logo {
+    display: block;
+    width: 120px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    margin: 0 0 10px;
+  }
+
   #shopify-section-{{ section.id }} .ks-site-footer__copy {
     margin: 0;
     color: #000000;
@@ -621,6 +675,14 @@
       margin: 0;
       padding: 0;
       text-align: left;
+    }
+
+    #shopify-section-{{ section.id }} .ks-site-footer__brand-logo {
+      width: 100px;
+    }
+
+    #shopify-section-{{ section.id }} .ks-site-footer__payments {
+      height: 28px;
     }
   }
 {% endstyle %}
@@ -1591,7 +1653,7 @@ input.btn.bhamz-btn {
       "type": "link_list",
       "id": "legal_menu",
       "label": "Legal menu",
-      "default": "footer-menu-5",
+      "default": "footer-menu",
       "info": "Links in this menu replace the footer legal row."
     },
     {
@@ -1599,6 +1661,56 @@ input.btn.bhamz-btn {
       "id": "legal_menu_secondary",
       "label": "Secondary legal menu",
       "info": "Optional menu for the second legal row."
+    },
+    {
+      "type": "text",
+      "id": "payment_image_url",
+      "label": "Payment image link",
+      "default": "https://www.katespade.sa/cdn/shop/files/WhatsApp_Image_2025-09-17_at_6.47.15_PM.avif?v=1758804080",
+      "info": "Paste an image link. This image shows under the legal menu."
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_image",
+      "label": "Payment image",
+      "info": "Optional. An uploaded image replaces the payment image link."
+    },
+    {
+      "type": "text",
+      "id": "payment_image_alt",
+      "label": "Payment image alt text",
+      "default": "Payment methods"
+    },
+    {
+      "type": "text",
+      "id": "logo_image_url",
+      "label": "Bottom logo link",
+      "default": "https://www.katespade.sa/cdn/shop/files/Al-Moallim-Final-logo1024_1-300x212-removebg-preview_2.avif?v=1793867827",
+      "info": "Paste an image link. This logo shows under the payment image."
+    },
+    {
+      "type": "image_picker",
+      "id": "bottom_logo",
+      "label": "Bottom logo",
+      "info": "Optional. An uploaded image replaces the bottom logo link."
+    },
+    {
+      "type": "text",
+      "id": "logo_image_alt",
+      "label": "Bottom logo alt text",
+      "default": "Al Moallim United"
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": "Copyright line",
+      "default": "©2026 KATE SPADE | AL MOALLIM UNITED CO. KSA"
+    },
+    {
+      "type": "text",
+      "id": "copyright_ids",
+      "label": "Registration line",
+      "default": "CR: 4030031627 , VAT# 301329371900003"
     },
     {
       "type": "header",

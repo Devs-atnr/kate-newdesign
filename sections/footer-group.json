@@ -60,7 +60,11 @@
         "enable_language_selector": false,
         "payment_enable": false,
         "show_policy": true,
-        "legal_menu": "footer-menu-5",
+        "legal_menu": "footer-menu",
+        "payment_image_url": "https://www.katespade.sa/cdn/shop/files/WhatsApp_Image_2025-09-17_at_6.47.15_PM.avif?v=1758804080",
+        "logo_image_url": "https://www.katespade.sa/cdn/shop/files/Al-Moallim-Final-logo1024_1-300x212-removebg-preview_2.avif?v=1793867827",
+        "copyright": "©2026 KATE SPADE | AL MOALLIM UNITED CO. KSA",
+        "copyright_ids": "CR: 4030031627 , VAT# 301329371900003",
         "margin_top": 0,
         "padding_top": 48,
         "padding_bottom": 0

@@ -1056,6 +1056,27 @@
     line-height: 1.4;
   }
 
+  {%- if template.suffix == 'warranty' -%}
+    #shopify-section-{{ section.id }} .ks-cc {
+      --ks-cc-form-w: 760px;
+      color: #212529;
+      font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif;
+      font-size: 14px;
+    }
+
+    #shopify-section-{{ section.id }} .ks-cc__main {
+      padding: 48px 12px 112px;
+    }
+
+    #shopify-section-{{ section.id }} .ks-cc__heading-block {
+      color: #000000 !important;
+      font-family: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif !important;
+      font-size: 36px !important;
+      font-weight: 400 !important;
+      line-height: 36px !important;
+    }
+  {%- endif -%}
+
   @media screen and (max-width: 767.98px) {
     #shopify-section-{{ section.id }} .ks-cc {
       grid-template-columns: 1fr;

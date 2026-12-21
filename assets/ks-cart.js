@@ -3,6 +3,10 @@
   var mini = document.querySelector("[data-ks-mini]");
   var atc = document.querySelector("[data-ks-atc]");
 
+  function root() {
+    return location.pathname === "/en" || location.pathname.indexOf("/en/") === 0 ? "/en" : "";
+  }
+
   function money(cents) {
     var value = Number(cents || 0) / 100;
     var formatted = value.toLocaleString("en-US", {
@@ -42,7 +46,7 @@
   }
 
   function fetchCart() {
-    return fetch("/cart.js", { headers: { Accept: "application/json" } }).then(function (res) {
+    return fetch(root() + "/cart.js", { headers: { Accept: "application/json" } }).then(function (res) {
       return res.json();
     });
   }
@@ -116,7 +120,7 @@
 
   function loadRecs(productId, target, limit) {
     if (!productId || !target) return Promise.resolve();
-    return fetch("/recommendations/products.json?product_id=" + encodeURIComponent(productId) + "&limit=" + (limit || 8))
+    return fetch(root() + "/recommendations/products.json?product_id=" + encodeURIComponent(productId) + "&limit=" + (limit || 8))
       .then(function (res) { return res.json(); })
       .then(function (data) {
         var products = data.products || [];
@@ -145,7 +149,7 @@
   }
 
   function changeLine(line, quantity) {
-    return fetch("/cart/change.js", {
+    return fetch(root() + "/cart/change.js", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({ line: line, quantity: quantity })
@@ -203,7 +207,7 @@
     var giftSave = event.target.closest("[data-ks-gift-save]");
     if (giftSave) {
       var note = document.querySelector("[data-ks-gift-note]");
-      fetch("/cart/update.js", {
+      fetch(root() + "/cart/update.js", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ note: note ? note.value : "" })
@@ -213,13 +217,13 @@
     var recAdd = event.target.closest("[data-ks-rec-add]");
     if (recAdd) {
       recAdd.disabled = true;
-      fetch("/products/" + recAdd.getAttribute("data-handle") + ".js")
+      fetch(root() + "/products/" + recAdd.getAttribute("data-handle") + ".js")
         .then(function (res) { return res.json(); })
         .then(function (product) {
           var variant = (product.variants || []).find(function (entry) { return entry.available; }) || product.variants[0];
-          return fetch("/cart/add.js", {
+          return fetch(root() + "/cart/add.js", {
             method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            headers: { "Content-Type": "application/json", Accept: "application/json", "X-KS-Cart": "1" },
             body: JSON.stringify({ id: variant.id, quantity: 1 })
           }).then(function (res) { return res.json(); });
         })
@@ -258,7 +262,7 @@
   window.fetch = function (input, init) {
     var url = typeof input === "string" ? input : input && input.url;
     var request = nativeFetch.apply(this, arguments);
-    if (url && /\/cart\/add(\.js)?(\?|$)/.test(url)) {
+    if (url && /\/cart\/add(\.js)?(\?|$)/.test(url) && !(init && init.headers && init.headers["X-KS-Cart"])) {
       request.then(function (response) {
         return response.clone().json();
       }).then(function (data) {

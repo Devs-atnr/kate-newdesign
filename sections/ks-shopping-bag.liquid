@@ -64,7 +64,10 @@
                   <p class="ks-bag__meta">{{ item.variant.title | escape }}</p>
                 {%- endif -%}
                 <div class="ks-bag__actions">
-                  <a class="ks-bag__textlink" href="{{ item.url }}">{% if is_ar %}الاستلام بدلاً من ذلك{% else %}Pick-up Instead{% endif %}</a>
+                  <a class="ks-bag__textlink" href="{{ item.url }}">
+                    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6.5 8 2l6 4.5V14H2V6.5Z" fill="none" stroke="#000" stroke-width="1.2"/><path d="M6.5 14V9h3v5" fill="none" stroke="#000" stroke-width="1.2"/></svg>
+                    {% if is_ar %}الاستلام بدلاً من ذلك{% else %}Pick-up Instead{% endif %}
+                  </a>
                   <button
                     type="button"
                     class="ks-bag__textlink ks-bag__save"
@@ -74,7 +77,10 @@
                     data-img="{{ item.image | image_url: width: 400 }}"
                     data-price="{{ item.final_price | money_without_currency }}"
                     data-url="{{ item.url }}"
-                  >{% if is_ar %}حفظ{% else %}Save{% endif %}</button>
+                  >
+                    <svg width="16" height="15" viewBox="0 0 16 15" aria-hidden="true"><path d="M8 13.2 2.4 7.8A3.2 3.2 0 0 1 7 3.3L8 4.3l1-1a3.2 3.2 0 0 1 4.6 4.5L8 13.2Z" fill="none" stroke="#000" stroke-width="1.2"/></svg>
+                    {% if is_ar %}حفظ{% else %}Save{% endif %}
+                  </button>
                 </div>
               </div>
               <div class="ks-bag__buy">

@@ -433,6 +433,9 @@
 }
 
 #MainContent .ks-bag .ks-bag__checkout {
+  width: calc(100% - 24px);
+  margin-left: 12px;
+  margin-right: 12px;
   border-radius: 800px;
 }
 
@@ -507,8 +510,11 @@
   position: absolute;
   top: 72px;
   right: 24px;
+  display: flex;
+  flex-direction: column;
   width: 375px;
   max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 96px);
   padding: 16px 12px 20px;
   background: #fff;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
@@ -529,6 +535,11 @@
   font-size: 24px !important;
   line-height: 28.8px;
   font-weight: 400 !important;
+  white-space: nowrap;
+}
+
+.ks-mini__items {
+  overflow: auto;
 }
 
 .ks-mini__rule {

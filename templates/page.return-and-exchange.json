@@ -12,6 +12,22 @@
     "customer_care": {
       "type": "ks-customer-care",
       "blocks": {
+        "heading_ChtJV7": {
+          "type": "heading",
+          "settings": {
+            "text": "Returns & Exchanges",
+            "html_tag": "h1",
+            "font_family": "serif",
+            "font_size": 24,
+            "font_weight": "400",
+            "color": "#101820",
+            "text_align": "left",
+            "text_transform": "none",
+            "line_height": "1",
+            "letter_spacing": 0,
+            "margin_bottom": 20
+          }
+        },
         "page_description": {
           "type": "page",
           "settings": {
@@ -21,6 +37,7 @@
         }
       },
       "block_order": [
+        "heading_ChtJV7",
         "page_description"
       ],
       "settings": {

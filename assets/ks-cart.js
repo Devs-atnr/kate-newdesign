@@ -85,8 +85,10 @@
     var icon = document.querySelector("#cart-icon-bubble");
     if (!panel || !icon || window.innerWidth < 990) return;
     var rect = icon.getBoundingClientRect();
-    panel.style.top = Math.round(rect.bottom + 12) + "px";
+    var top = Math.round(rect.bottom + 12);
+    panel.style.top = top + "px";
     panel.style.right = Math.max(16, Math.round(window.innerWidth - rect.right - 8)) + "px";
+    panel.style.maxHeight = Math.max(280, window.innerHeight - top - 16) + "px";
   }
 
   function openMini() {
@@ -160,6 +162,8 @@
       updateBubble(cart.item_count);
       atc.hidden = false;
       document.body.style.overflow = "hidden";
+      var toast = document.getElementById("CartToastWrapper");
+      if (toast) toast.classList.remove("show");
       var productId = (added && added.product_id) || (cart.items[0] && cart.items[0].product_id);
       loadRecs(productId, atc.querySelector("[data-ks-atc-grid]"), 4);
     });

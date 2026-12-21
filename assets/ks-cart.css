@@ -541,10 +541,15 @@
   display: none !important;
 }
 
+#CartToastWrapper,
+#CartToastWrapper.show {
+  display: none !important;
+}
+
 .ks-mini {
   position: fixed;
   inset: 0;
-  z-index: 100002;
+  z-index: 100000000;
 }
 
 .ks-mini__overlay {
@@ -721,7 +726,7 @@
 .ks-atc {
   position: fixed;
   inset: 0;
-  z-index: 100003;
+  z-index: 100000001;
 }
 
 .ks-atc__overlay {

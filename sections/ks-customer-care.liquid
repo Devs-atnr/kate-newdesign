@@ -715,6 +715,37 @@
     font-weight: 400;
   }
 
+  #shopify-section-{{ section.id }} .ks-cc__block--page {
+    max-width: 760px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__page-content h1,
+  #shopify-section-{{ section.id }} .ks-cc__page-content h2,
+  #shopify-section-{{ section.id }} .ks-cc__page-content h3,
+  #shopify-section-{{ section.id }} .ks-cc__page-content p,
+  #shopify-section-{{ section.id }} .ks-cc__page-content summary,
+  #shopify-section-{{ section.id }} .ks-cc__page-content th,
+  #shopify-section-{{ section.id }} .ks-cc__page-content td {
+    text-transform: none;
+    letter-spacing: normal;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__page-content h2 {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__page-content summary::-webkit-details-marker {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__page-content table {
+    width: 100%;
+    max-width: 100%;
+  }
+
   #shopify-section-{{ section.id }} .ks-cc__report {
     width: 100%;
     max-width: 100%;
@@ -1382,14 +1413,20 @@
           </div>
 
         {%- when 'page' -%}
-          <div class="ks-cc__block" {{ block.shopify_attributes }}>
-            {%- if block.settings.page != blank -%}
+          {%- liquid
+            assign content_page = block.settings.page
+            if content_page == blank
+              assign content_page = page
+            endif
+          -%}
+          <div class="ks-cc__block ks-cc__block--page" {{ block.shopify_attributes }}>
+            {%- if content_page != blank and content_page.content != blank -%}
               {%- if block.settings.show_page_title -%}
-                <h1 class="ks-cc__block-title">{{ block.settings.page.title | escape }}</h1>
+                <h1 class="ks-cc__block-title">{{ content_page.title | escape }}</h1>
               {%- endif -%}
-              <div class="ks-cc__rte">{{ block.settings.page.content }}</div>
+              <div class="ks-cc__rte ks-cc__page-content">{{ content_page.content }}</div>
             {%- else -%}
-              <p class="ks-cc__empty">Select a page in this block.</p>
+              <p class="ks-cc__empty">Add content to the page description, or select a page in this block.</p>
             {%- endif -%}
           </div>
       {%- endcase -%}
@@ -2538,18 +2575,19 @@
     },
     {
       "type": "page",
-      "name": "Page content",
+      "name": "Page description",
       "settings": [
         {
           "type": "page",
           "id": "page",
-          "label": "Page"
+          "label": "Page",
+          "info": "Leave empty to show the current page description. Select a page to show that page description."
         },
         {
           "type": "checkbox",
           "id": "show_page_title",
           "label": "Show page title",
-          "default": true
+          "default": false
         }
       ]
     }

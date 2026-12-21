@@ -81,6 +81,7 @@
     {% render 'script-after-load', src: 'details-modal.js' %}
     {% render 'script-after-load', src: 'search-form.js' %}
     {% render 'script-after-load', src: 'delay-custom.js' %}
+    <script src="{{ 'ks-cart.js' | asset_url }}" defer></script>
     {% if template == 'product'
       or template contains 'collection'
       or template == 'search'
@@ -381,6 +382,7 @@
     {{ 'delay.css' | asset_url | stylesheet_tag }}
     <link rel="stylesheet" href="{{ 'component-cart-items.css' | asset_url }}" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="{{ 'wishlist.css' | asset_url }}" media="print" onload="this.media='all'">
+    {{ 'ks-cart.css' | asset_url | stylesheet_tag }}
     <noscript>
       {{ 'component-cart-items.css' | asset_url | stylesheet_tag }}
       {{ 'wishlist.css' | asset_url | stylesheet_tag }}
@@ -881,6 +883,7 @@ opacity: 0;
     });
   });
 </script>
+{% render 'ks-cart-chrome' %}
 {% if request.path == '/pages/tabby-your-way' %}
     {{ 'component-rating.css' | asset_url | stylesheet_tag }}
   {{ 'component-price.css' | asset_url | stylesheet_tag }}

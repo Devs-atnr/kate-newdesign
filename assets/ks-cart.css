@@ -1,0 +1,767 @@
+@font-face {
+  font-family: "KateSerifRegular";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://assets.katespade.com/na/fonts/KateSerifRegular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "MaisonNeueBook";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://assets.katespade.com/na/fonts/MaisonNeueBook.woff2") format("woff2");
+}
+
+.ks-bag,
+.ks-mini,
+.ks-atc,
+.ks-bag *,
+.ks-mini *,
+.ks-atc * {
+  box-sizing: border-box;
+}
+
+#MainContent .ks-bag,
+#MainContent .ks-bag *:not(svg):not(path),
+.ks-mini,
+.ks-mini *:not(svg):not(path),
+.ks-atc,
+.ks-atc *:not(svg):not(path) {
+  font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
+}
+
+.ks-bag {
+  color: #212529;
+  background: #fff;
+  padding: 48px 0 64px;
+}
+
+.ks-bag__layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: min(1096px, calc(100% - 48px));
+  margin: 0 auto;
+  gap: 58px;
+}
+
+.ks-bag__main {
+  width: 648px;
+  max-width: 100%;
+}
+
+.ks-bag__side {
+  width: 390px;
+  flex: 0 0 390px;
+}
+
+#MainContent .ks-bag .ks-bag__title,
+#MainContent .ks-bag .ks-bag__title span,
+#MainContent .ks-bag .ks-bag__empty-title,
+#MainContent .ks-bag .ks-bag__recs-title,
+#MainContent .ks-bag .ks-bag__side-title,
+#MainContent .ks-bag .ks-bag__row--total span,
+#MainContent .ks-bag .ks-bag__help-title {
+  font-family: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif !important;
+  font-weight: 400 !important;
+  color: #000;
+}
+
+#MainContent .ks-bag .ks-bag__title {
+  margin: 0;
+  font-size: 36px !important;
+  line-height: 36px;
+}
+
+.ks-bag__mobile-total {
+  display: none;
+}
+
+.ks-bag__item {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr) auto;
+  gap: 16px;
+  padding: 32px 0;
+  border-bottom: 1px dashed #000;
+}
+
+.ks-bag__media {
+  display: block;
+  width: 124px;
+  height: 161px;
+  background: #f6f6f6;
+}
+
+.ks-bag__media img {
+  display: block;
+  width: 124px;
+  height: 161px;
+  object-fit: cover;
+}
+
+#MainContent .ks-bag .ks-bag__name {
+  display: block;
+  color: #212529;
+  font-size: 14px !important;
+  line-height: 19.6px;
+  text-decoration: none;
+}
+
+#MainContent .ks-bag .ks-bag__meta {
+  margin: 0;
+  padding: 0 0 12px;
+  color: #575757;
+  font-size: 10px !important;
+  line-height: 13.5px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.ks-bag__meta--sku {
+  padding-top: 0;
+  margin-top: -8px;
+}
+
+.ks-bag__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+#MainContent .ks-bag .ks-bag__textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #000;
+  font-size: 14px !important;
+  line-height: 18.9px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ks-bag__buy {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+#MainContent .ks-bag .ks-bag__qty {
+  width: 62px;
+  height: 50px;
+  padding: 12px 8px 12px 12px;
+  border: 1px solid #d8d8d8;
+  border-radius: 2px;
+  background: #fff;
+  color: #000;
+  font-size: 18px !important;
+  line-height: 24.3px;
+}
+
+#MainContent .ks-bag .ks-bag__price {
+  min-width: 94px;
+  color: #000;
+  font-size: 16px !important;
+  line-height: 20.8px;
+  text-align: right;
+}
+
+.ks-bag__price.is-sale span {
+  color: #d50032;
+}
+
+#MainContent .ks-bag .ks-bag__price s {
+  display: block;
+  color: #777;
+  font-size: 14px !important;
+}
+
+#MainContent .ks-bag .ks-bag__remove {
+  width: 24px;
+  height: 31px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #000;
+  font-size: 24px !important;
+  line-height: 31px;
+  cursor: pointer;
+}
+
+.ks-bag__gift {
+  margin-top: 0;
+  border: 1px solid #d8d8d8;
+  border-radius: 8px;
+}
+
+#MainContent .ks-bag .ks-bag__gift-toggle {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 74px;
+  padding: 0 20px;
+  border: 0;
+  background: transparent;
+  color: #212529;
+  font-size: 14px !important;
+  line-height: 19.6px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ks-bag__gift-icon {
+  display: inline-flex;
+  margin-right: 12px;
+}
+
+.ks-bag__gift-add {
+  margin-left: auto;
+  text-decoration: underline;
+}
+
+.ks-bag__gift-form {
+  padding: 0 20px 16px;
+}
+
+#MainContent .ks-bag .ks-bag__gift-form textarea {
+  width: 100%;
+  min-height: 84px;
+  padding: 10px 12px;
+  border: 1px solid #d8d8d8;
+  font-size: 14px !important;
+}
+
+#MainContent .ks-bag .ks-bag__gift-save {
+  margin-top: 8px;
+  padding: 10px 18px;
+  border: 0;
+  background: #101820;
+  color: #fff;
+  font-size: 14px !important;
+  cursor: pointer;
+}
+
+.ks-bag__recs {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid #e5e5e5;
+}
+
+#MainContent .ks-bag .ks-bag__recs-title,
+.ks-atc__recs h2 {
+  margin: 0 0 16px;
+  font-family: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif !important;
+  font-size: 36px !important;
+  line-height: 36px;
+  font-weight: 400 !important;
+}
+
+.ks-bag__recs-track,
+.ks-atc__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ks-bag__card,
+.ks-atc__card {
+  min-width: 0;
+}
+
+.ks-bag__card a,
+.ks-atc__card a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ks-bag__card img,
+.ks-atc__card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: #f4f4f4;
+}
+
+#MainContent .ks-bag .ks-bag__card-name,
+.ks-atc__card-name {
+  display: block;
+  margin-top: 8px;
+  overflow: hidden;
+  color: #000;
+  font-size: 14px !important;
+  line-height: 18.9px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+#MainContent .ks-bag .ks-bag__card-price,
+.ks-atc__card-price {
+  margin: 4px 0 8px;
+  font-size: 14px !important;
+}
+
+#MainContent .ks-bag .ks-bag__card-add,
+.ks-atc__card-add {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid #101820;
+  background: #fff;
+  color: #101820;
+  font-size: 12px !important;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.ks-bag__promo,
+.ks-bag__summary {
+  background: #fcf7e6;
+  padding: 24px 12px 16px;
+}
+
+.ks-bag__summary {
+  margin-top: 8px;
+}
+
+#MainContent .ks-bag .ks-bag__side-title {
+  margin: 0 0 12px;
+  font-size: 20px !important;
+  line-height: 24px;
+}
+
+#MainContent .ks-bag .ks-bag__summary .ks-bag__side-title {
+  font-size: 24px !important;
+  line-height: 24px;
+}
+
+#MainContent .ks-bag .ks-bag__promo-copy,
+#MainContent .ks-bag .ks-bag__row,
+#MainContent .ks-bag .ks-bag__tax,
+#MainContent .ks-bag .ks-bag__installments {
+  margin: 0 0 16px;
+  color: #000;
+  font-size: 14px !important;
+  line-height: 18.9px;
+}
+
+.ks-bag__promo-copy a {
+  color: #000;
+}
+
+.ks-bag__promo-form {
+  display: flex;
+  margin-top: 16px;
+}
+
+#MainContent .ks-bag .ks-bag__promo-form input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 12px;
+  border: 1px solid #d8d8d8;
+  border-right: 0;
+  background: #fff;
+  font-size: 14px !important;
+}
+
+#MainContent .ks-bag .ks-bag__promo-form button {
+  height: 48px;
+  padding: 0 16px;
+  border: 0;
+  background: #101820;
+  color: #fff;
+  font-size: 12px !important;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+}
+
+.ks-bag__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#MainContent .ks-bag .ks-bag__row--total {
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px dashed #000;
+  font-size: 20px !important;
+  line-height: 20px;
+}
+
+#MainContent .ks-bag .ks-bag__row--total span {
+  font-size: 20px !important;
+  line-height: 20px;
+}
+
+.ks-bag__tax,
+.ks-bag__installments {
+  margin-top: 8px !important;
+  margin-bottom: 0 !important;
+}
+
+.ks-bag__wallets {
+  margin-top: 16px;
+}
+
+#MainContent .ks-bag .ks-bag__checkout,
+.ks-mini__checkout,
+.ks-atc__checkout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 16px;
+  padding: 16px 24px;
+  border: 0;
+  background: #101820;
+  color: #fff;
+  font-size: 14px !important;
+  line-height: 16.1px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#MainContent .ks-bag .ks-bag__checkout {
+  border-radius: 800px;
+}
+
+.ks-bag__help {
+  margin-top: 28px;
+  text-align: center;
+}
+
+#MainContent .ks-bag .ks-bag__help-title {
+  margin: 0 0 16px;
+  font-size: 20px !important;
+  line-height: 24px;
+}
+
+.ks-bag__help-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.ks-bag__help-grid a {
+  color: #000;
+  font-size: 12px;
+  line-height: 16px;
+  text-decoration: none;
+}
+
+.ks-bag__help-grid span {
+  display: block;
+}
+
+.ks-bag__empty {
+  width: min(720px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0 24px;
+  text-align: center;
+}
+
+#MainContent .ks-bag .ks-bag__empty-title {
+  margin: 0 0 16px;
+  font-size: 36px !important;
+  line-height: 40px;
+}
+
+#MainContent .ks-bag .ks-bag__empty-copy {
+  margin: 0 0 24px;
+  font-size: 14px !important;
+}
+
+.ks-bag__empty-copy a {
+  color: #000;
+}
+
+.ks-bag__checkout--empty {
+  width: 220px;
+  margin: 0 auto;
+  border-radius: 0;
+}
+
+.ks-mini[hidden],
+.ks-atc[hidden] {
+  display: none !important;
+}
+
+.ks-mini {
+  position: fixed;
+  inset: 0;
+  z-index: 100002;
+}
+
+.ks-mini__panel {
+  position: absolute;
+  top: 72px;
+  right: 24px;
+  width: 375px;
+  max-width: calc(100vw - 24px);
+  padding: 16px 12px 20px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+}
+
+.ks-mini__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ks-mini .ks-mini__title,
+.ks-mini .ks-mini__title span {
+  margin: 0;
+  color: #212529;
+  font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
+  font-size: 24px !important;
+  line-height: 28.8px;
+  font-weight: 400 !important;
+}
+
+.ks-mini__rule {
+  padding: 0 4px;
+}
+
+.ks-mini__close,
+.ks-atc__close {
+  border: 0;
+  background: transparent;
+  color: #000;
+  font-size: 24px !important;
+  line-height: 24px;
+  cursor: pointer;
+}
+
+.ks-mini__item {
+  display: grid;
+  grid-template-columns: 61px minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 20px 8px;
+}
+
+.ks-mini__item img {
+  width: 61px;
+  height: 79px;
+  object-fit: cover;
+  background: #f4f4f4;
+}
+
+.ks-mini__name {
+  display: block;
+  overflow: hidden;
+  color: #212529;
+  font-size: 14px !important;
+  line-height: 19.6px;
+  text-decoration: none;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ks-mini__meta {
+  margin: 0;
+  color: #212529;
+  font-size: 14px !important;
+  line-height: 19.6px;
+  text-transform: uppercase;
+}
+
+.ks-mini__price {
+  color: #000;
+  font-size: 16px !important;
+  line-height: 21.6px;
+  text-align: right;
+}
+
+.ks-mini__price.is-sale {
+  color: #d50032;
+}
+
+.ks-mini__price s {
+  display: block;
+  color: #777;
+  font-size: 14px !important;
+}
+
+.ks-mini__note,
+.ks-atc__note {
+  margin: 0 0 16px;
+  padding: 10px 8px;
+  background: #fcf7e6;
+  color: #212529;
+  font-size: 14px !important;
+  line-height: 19.6px;
+}
+
+.ks-mini__cta {
+  display: flex;
+  gap: 0;
+}
+
+.ks-mini__checkout {
+  margin-top: 0;
+  border-radius: 0;
+  text-transform: uppercase;
+}
+
+.ks-mini__view,
+.ks-atc__view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 12px;
+  border: 1px solid #c4c4c4;
+  color: #101820;
+  font-size: 14px !important;
+  letter-spacing: 0.4px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.ks-atc {
+  position: fixed;
+  inset: 0;
+  z-index: 100003;
+}
+
+.ks-atc__overlay {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+
+.ks-atc__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(420px, 100%);
+  height: 100%;
+  padding: 24px 20px 32px;
+  overflow: auto;
+  background: #fff;
+}
+
+.ks-atc__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ks-atc .ks-atc__title {
+  margin: 0;
+  color: #000;
+  font-size: 16px !important;
+  line-height: 22px;
+}
+
+.ks-atc__checkout {
+  border-radius: 800px;
+  text-transform: none;
+}
+
+.ks-atc__view {
+  border: 0;
+  text-transform: none;
+  text-decoration: underline;
+}
+
+.ks-atc__recs {
+  margin-top: 28px;
+}
+
+.ks-atc__recs h2 {
+  font-size: 24px !important;
+  line-height: 28px;
+}
+
+.ks-atc__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media screen and (max-width: 989px) {
+  .ks-bag {
+    padding: 24px 0 48px;
+  }
+
+  .ks-bag__layout {
+    display: block;
+    width: 100%;
+  }
+
+  .ks-bag__main,
+  .ks-bag__side {
+    width: 100%;
+    padding: 0 12px;
+  }
+
+  .ks-bag__side {
+    margin-top: 24px;
+    padding-bottom: 12px;
+  }
+
+  #MainContent .ks-bag .ks-bag__title {
+    font-size: 24px !important;
+    line-height: 24px;
+  }
+
+  .ks-bag__mobile-total {
+    display: inline;
+    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
+    font-size: 16px !important;
+  }
+
+  .ks-bag__item {
+    grid-template-columns: 124px minmax(0, 1fr);
+    position: relative;
+  }
+
+  .ks-bag__buy {
+    grid-column: 2;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .ks-bag__remove {
+    position: absolute;
+    top: 28px;
+    right: 0;
+  }
+
+  #MainContent .ks-bag .ks-bag__recs-title {
+    font-size: 24px !important;
+    line-height: 24px;
+  }
+
+  .ks-bag__recs-track {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+  }
+
+  .ks-bag__card {
+    flex: 0 0 148px;
+  }
+
+  .ks-mini__panel {
+    top: 64px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+  }
+}

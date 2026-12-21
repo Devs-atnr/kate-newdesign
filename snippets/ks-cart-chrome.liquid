@@ -1,0 +1,50 @@
+{%- liquid
+  assign is_ar = false
+  if request.locale.iso_code == 'ar'
+    assign is_ar = true
+  endif
+-%}
+<div class="ks-mini" data-ks-mini hidden>
+  <div class="ks-mini__panel" role="dialog" aria-modal="true" aria-label="{% if is_ar %}الحقيبة{% else %}Shopping bag{% endif %}">
+    <div class="ks-mini__head">
+      <p class="ks-mini__title"><span data-ks-mini-title>{% if is_ar %}اختيارات مميزة{% else %}AMAZING finds{% endif %} ({{ cart.item_count }})</span> <span class="ks-mini__rule">|</span> <span data-ks-mini-total>{{ cart.total_price | money | replace: '.00', '' }}</span></p>
+      <button type="button" class="ks-mini__close" data-ks-mini-close aria-label="{% if is_ar %}إغلاق{% else %}Close{% endif %}">&times;</button>
+    </div>
+    <div class="ks-mini__items" data-ks-mini-items></div>
+    <p class="ks-mini__note"><span aria-hidden="true">&#9825;</span> {% if is_ar %}اجعليها رسمية قبل أن يسبقك أحد{% else %}Make it official before someone else snaps them up{% endif %}</p>
+    <div class="ks-mini__cta">
+      <a class="ks-mini__checkout" href="/checkout">{% if is_ar %}الدفع{% else %}CHECKOUT{% endif %}</a>
+    </div>
+    <a class="ks-mini__view" href="{{ routes.cart_url }}">{% if is_ar %}عرض حقيبة التسوق{% else %}VIEW SHOPPING BAG{% endif %}</a>
+  </div>
+</div>
+
+<div class="ks-atc" data-ks-atc hidden>
+  <button type="button" class="ks-atc__overlay" data-ks-atc-close aria-label="{% if is_ar %}إغلاق{% else %}Close{% endif %}"></button>
+  <div class="ks-atc__panel" role="dialog" aria-modal="true" aria-label="{% if is_ar %}تمت الإضافة{% else %}Added to bag{% endif %}">
+    <div class="ks-atc__head">
+      <p class="ks-atc__title" data-ks-atc-title>{% if is_ar %}تمت الإضافة إلى الحقيبة{% else %}1 item(s) successfully added to bag.{% endif %}</p>
+      <button type="button" class="ks-atc__close" data-ks-atc-close aria-label="{% if is_ar %}إغلاق{% else %}Close{% endif %}">&times;</button>
+    </div>
+    <p class="ks-atc__note"><span aria-hidden="true">&#9825;</span> {% if is_ar %}اجعليها رسمية قبل أن يسبقك أحد{% else %}Make it official before someone else snaps them up{% endif %}</p>
+    <a class="ks-atc__checkout" href="/checkout">{% if is_ar %}الدفع{% else %}Checkout{% endif %}</a>
+    <a class="ks-atc__view" href="{{ routes.cart_url }}" data-ks-atc-view>{% if is_ar %}عرض حقيبة التسوق{% else %}View shopping bag{% endif %} ({{ cart.item_count }})</a>
+    <div class="ks-atc__recs" data-ks-atc-recs hidden>
+      <h2>{% if is_ar %}قد يعجبك أيضاً.{% else %}You'll Also Love.{% endif %}</h2>
+      <div class="ks-atc__grid" data-ks-atc-grid></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.ksCartStrings = {
+    locale: {{ request.locale.iso_code | json }},
+    cartUrl: {{ routes.cart_url | json }},
+    finds: {% if is_ar %}"اختيارات مميزة"{% else %}"AMAZING finds"{% endif %},
+    added: {% if is_ar %}"تمت إضافة المنتج إلى الحقيبة."{% else %}"item(s) successfully added to bag."{% endif %},
+    viewBag: {% if is_ar %}"عرض حقيبة التسوق"{% else %}"View shopping bag"{% endif %},
+    addToBag: {% if is_ar %}"أضيفي إلى الحقيبة"{% else %}"Add to Bag"{% endif %},
+    color: {% if is_ar %}"اللون"{% else %}"COLOR"{% endif %},
+    qty: {% if is_ar %}"الكمية"{% else %}"QTY"{% endif %}
+  };
+</script>

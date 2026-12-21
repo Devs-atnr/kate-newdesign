@@ -1,0 +1,183 @@
+{%- liquid
+  assign is_ar = false
+  if request.locale.iso_code == 'ar'
+    assign is_ar = true
+  endif
+  assign new_url = '/collections/new-view-all'
+  assign contact_url = '/pages/contact-us'
+  assign shipping_url = '/pages/shipping'
+  assign login_url = routes.account_login_url
+  if request.locale.iso_code == 'en'
+    assign new_url = '/en/collections/new-view-all'
+    assign contact_url = '/en/pages/contact-us'
+    assign shipping_url = '/en/pages/shipping'
+  endif
+-%}
+
+<section class="ks-bag" data-ks-bag data-product-id="{{ cart.items.first.product_id }}">
+  {%- if cart == empty -%}
+    <div class="ks-bag__empty">
+      <h1 class="ks-bag__empty-title">{% if is_ar %}حقيبة التسوق فارغة.{% else %}Your Shopping Bag is Empty.{% endif %}</h1>
+      {%- if customer == null -%}
+        <p class="ks-bag__empty-copy">
+          <a href="{{ login_url }}">{% if is_ar %}سجّلي الدخول{% else %}Sign in{% endif %}</a>
+          {% if is_ar %}لعرض المنتجات المحفوظة سابقاً.{% else %}to see any items added previously.{% endif %}
+        </p>
+      {%- endif -%}
+      <a class="ks-bag__checkout ks-bag__checkout--empty" href="{{ new_url }}">{% if is_ar %}شاهدي الجديد{% else %}SEE WHAT'S NEW{% endif %}</a>
+    </div>
+  {%- else -%}
+    <div class="ks-bag__layout">
+      <div class="ks-bag__main">
+        <h1 class="ks-bag__title">
+          <span>{% if is_ar %}اختياراتك{% else %}Your Picks{% endif %}</span>
+          <span class="ks-bag__count">({{ cart.item_count }})</span>
+          <span class="ks-bag__mobile-total">: {{ cart.total_price | money | replace: '.00', '' | replace: 'SAR', 'SR' | replace: 'SRSR', 'SR' }}</span>
+        </h1>
+
+        <div class="ks-bag__items">
+          {%- for item in cart.items -%}
+            {%- liquid
+              assign color_value = ''
+              for option in item.options_with_values
+                assign option_name = option.name | downcase
+                if option_name contains 'color' or option_name contains 'colour' or option_name contains 'لون'
+                  assign color_value = option.value
+                endif
+              endfor
+              assign on_sale = false
+              if item.variant.compare_at_price > item.final_price
+                assign on_sale = true
+              endif
+            -%}
+            <article class="ks-bag__item" data-line="{{ forloop.index }}" data-key="{{ item.key }}">
+              <a class="ks-bag__media" href="{{ item.url }}">
+                {%- if item.image -%}
+                  <img src="{{ item.image | image_url: width: 280 }}" alt="{{ item.image.alt | default: item.product.title | escape }}" width="124" height="161" loading="lazy">
+                {%- endif -%}
+              </a>
+              <div class="ks-bag__info">
+                <a class="ks-bag__name" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                {%- if color_value != blank -%}
+                  <p class="ks-bag__meta">{% if is_ar %}اللون{% else %}COLOR{% endif %}: {{ color_value | escape }}</p>
+                {%- elsif item.variant.title != 'Default Title' -%}
+                  <p class="ks-bag__meta">{{ item.variant.title | escape }}</p>
+                {%- endif -%}
+                <div class="ks-bag__actions">
+                  <a class="ks-bag__textlink" href="{{ item.url }}">{% if is_ar %}الاستلام بدلاً من ذلك{% else %}Pick-up Instead{% endif %}</a>
+                  <button
+                    type="button"
+                    class="ks-bag__textlink ks-bag__save"
+                    data-ks-save
+                    data-title="{{ item.product.title | escape }}"
+                    data-handle="{{ item.product.handle }}"
+                    data-img="{{ item.image | image_url: width: 400 }}"
+                    data-price="{{ item.final_price | money_without_currency }}"
+                    data-url="{{ item.url }}"
+                  >{% if is_ar %}حفظ{% else %}Save{% endif %}</button>
+                </div>
+              </div>
+              <div class="ks-bag__buy">
+                <label class="visually-hidden" for="KsQty-{{ forloop.index }}">{% if is_ar %}الكمية{% else %}Quantity{% endif %}</label>
+                <select id="KsQty-{{ forloop.index }}" class="ks-bag__qty" data-ks-qty data-line="{{ forloop.index }}">
+                  {%- assign qty_max = 5 -%}
+                  {%- if item.quantity > qty_max -%}
+                    {%- assign qty_max = item.quantity -%}
+                  {%- endif -%}
+                  {%- for i in (1..qty_max) -%}
+                    <option value="{{ i }}" {% if item.quantity == i %}selected{% endif %}>{{ i }}</option>
+                  {%- endfor -%}
+                </select>
+                <div class="ks-bag__price{% if on_sale %} is-sale{% endif %}">
+                  <span>{{ item.final_line_price | money | replace: '.00', '' }}</span>
+                  {%- if on_sale -%}
+                    <s>{{ item.variant.compare_at_price | times: item.quantity | money | replace: '.00', '' }}</s>
+                  {%- endif -%}
+                </div>
+                <button type="button" class="ks-bag__remove" data-ks-remove data-line="{{ forloop.index }}" aria-label="{% if is_ar %}إزالة{% else %}Remove{% endif %} {{ item.product.title | escape }}">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+            </article>
+          {%- endfor -%}
+        </div>
+
+        <div class="ks-bag__gift" data-ks-gift>
+          <button type="button" class="ks-bag__gift-toggle" data-ks-gift-toggle>
+            <span class="ks-bag__gift-icon" aria-hidden="true">
+              <svg width="22" height="18" viewBox="0 0 22 18" fill="none"><path d="M2 7h18v10H2V7Z" stroke="#1f7a3a" stroke-width="1.4"/><path d="M1 4h20v3H1V4Z" stroke="#1f7a3a" stroke-width="1.4"/><path d="M11 4v13" stroke="#1f7a3a" stroke-width="1.4"/><path d="M11 4c0-2 1.4-3 3-3s2.2 1.6 0 3H11Zm0 0C11 2 9.6 1 8 1S5.8 2.6 8 4h3Z" stroke="#1f7a3a" stroke-width="1.4"/></svg>
+            </span>
+            <span>{% if cart.note != blank %}{% if is_ar %}رسالة الهدية{% else %}Gift Message{% endif %}{% else %}{% if is_ar %}أضيفي رسالة هدية{% else %}Add A Gift Message{% endif %}{% endif %}</span>
+            <span class="ks-bag__gift-add">{% if cart.note != blank %}{% if is_ar %}تعديل{% else %}Edit{% endif %}{% else %}{% if is_ar %}إضافة{% else %}Add{% endif %}{% endif %}</span>
+          </button>
+          <div class="ks-bag__gift-form" data-ks-gift-form hidden>
+            <label class="visually-hidden" for="KsGiftNote">{% if is_ar %}رسالة الهدية{% else %}Gift message{% endif %}</label>
+            <textarea id="KsGiftNote" data-ks-gift-note rows="3" maxlength="200">{{ cart.note }}</textarea>
+            <button type="button" class="ks-bag__gift-save" data-ks-gift-save>{% if is_ar %}حفظ{% else %}Save{% endif %}</button>
+          </div>
+        </div>
+
+        <div class="ks-bag__recs" data-ks-recs hidden>
+          <h2 class="ks-bag__recs-title">{% if is_ar %}قد يعجبك أيضاً.{% else %}You'll Also Love.{% endif %}</h2>
+          <div class="ks-bag__recs-track" data-ks-recs-track></div>
+        </div>
+      </div>
+
+      <aside class="ks-bag__side">
+        <div class="ks-bag__promo">
+          <h2 class="ks-bag__side-title">{% if is_ar %}تطبيق العروض{% else %}Apply Promotions{% endif %}</h2>
+          {%- if customer == null -%}
+            <p class="ks-bag__promo-copy"><a href="{{ login_url }}">{% if is_ar %}سجّلي الدخول{% else %}Sign In{% endif %}</a> {% if is_ar %}باستخدام بريدك الإلكتروني{% else %}with your email{% endif %}</p>
+          {%- endif -%}
+          <form class="ks-bag__promo-form" data-ks-promo>
+            <label class="visually-hidden" for="KsPromo">{% if is_ar %}رمز العرض{% else %}Enter Promotional Code{% endif %}</label>
+            <input id="KsPromo" type="text" name="discount" placeholder="{% if is_ar %}رمز العرض{% else %}Enter Promotional Code{% endif %}" autocomplete="off">
+            <button type="submit">{% if is_ar %}تطبيق{% else %}APPLY{% endif %}</button>
+          </form>
+        </div>
+
+        <div class="ks-bag__summary">
+          <h2 class="ks-bag__side-title">{% if is_ar %}ملخص الطلب{% else %}Order Summary{% endif %}</h2>
+          <div class="ks-bag__row"><span>{% if is_ar %}المجموع الفرعي{% else %}Subtotal{% endif %}</span><span>{{ cart.total_price | money | replace: '.00', '' }}</span></div>
+          <div class="ks-bag__row"><span>{% if is_ar %}الشحن{% else %}Standard Shipping{% endif %}</span><span>{% if is_ar %}مجاني{% else %}FREE{% endif %}</span></div>
+          <div class="ks-bag__row ks-bag__row--total"><span>{% if is_ar %}الإجمالي{% else %}Total{% endif %}</span><span>{{ cart.total_price | money | replace: '.00', '' }}</span></div>
+          <p class="ks-bag__tax">{% if is_ar %}السعر شامل الضريبة{% else %}Tax included{% endif %}</p>
+          <p class="ks-bag__installments">{% if is_ar %}4 دفعات بدون فوائد مع تابي وتمارا{% else %}4 interest-free payments with Tabby and Tamara{% endif %}</p>
+        </div>
+
+        {%- if additional_checkout_buttons -%}
+          <div class="ks-bag__wallets">{{ content_for_additional_checkout_buttons }}</div>
+        {%- endif -%}
+
+        <form action="/checkout" method="post">
+          <button type="submit" class="ks-bag__checkout" name="checkout">{% if is_ar %}إتمام الشراء{% else %}GO TO CHECKOUT{% endif %}</button>
+        </form>
+
+        <div class="ks-bag__help">
+          <h2 class="ks-bag__help-title">{% if is_ar %}فريقنا هنا للمساعدة{% else %}Our Stylists Are Here to Help{% endif %}</h2>
+          <div class="ks-bag__help-grid">
+            <a href="tel:+966501995607">
+              <span>{% if is_ar %}اتصلي بنا{% else %}Call Us at{% endif %}</span>
+              <span>+966501995607</span>
+            </a>
+            <a href="{{ contact_url }}">
+              <span>{% if is_ar %}اتركي رسالة{% else %}Leave Us a{% endif %}</span>
+              <span>{% if is_ar %}{% else %}Message{% endif %}</span>
+            </a>
+            <a href="{{ shipping_url }}">
+              <span>{% if is_ar %}الشحن{% else %}Shipping and{% endif %}</span>
+              <span>{% if is_ar %}والإرجاع{% else %}Returns{% endif %}</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Shopping bag",
+  "settings": []
+}
+{% endschema %}

@@ -157,7 +157,7 @@
               <label class="visually-hidden" for="KsFooterEmail-{{ section.id }}">{{ section.settings.placeholder | default: 'Enter Email' }}</label>
               <input
                 id="KsFooterEmail-{{ section.id }}"
-                class="ks-site-footer__input"
+                class="ks-site-footer__input{% if form.errors %} is-invalid{% endif %}"
                 type="email"
                 name="contact[email]"
                 autocomplete="email"
@@ -166,6 +166,8 @@
                 aria-describedby="KsFooterEmailError-{{ section.id }}"
                 data-ks-required="{{ email_required_error | escape }}"
                 data-ks-invalid="{{ email_invalid_error | escape }}"
+                {% if form.errors %}aria-invalid="true"{% endif %}
+                {% if form.email != blank %}value="{{ form.email | escape }}"{% endif %}
               >
               <button class="ks-site-footer__submit" type="submit">{{ section.settings.button_label | default: 'SIGN UP' }}</button>
             </div>
@@ -173,13 +175,10 @@
               id="KsFooterEmailError-{{ section.id }}"
               class="ks-site-footer__field-error"
               data-ks-email-error
-              hidden
-            ></p>
+              {% unless form.errors %}hidden{% endunless %}
+            >{%- if form.errors -%}{%- if form.email == blank -%}{{ email_required_error | escape }}{%- else -%}{{ email_invalid_error | escape }}{%- endif -%}{%- endif -%}</p>
             {%- if form.posted_successfully? -%}
               <p class="ks-site-footer__success">{{ section.settings.success | default: 'Thanks for signing up.' }}</p
-            {%- endif -%}
-            {%- if form.errors -%}
-              <div class="ks-site-footer__error">{{ form.errors | default_errors }}</div>
             {%- endif -%}
           {% endform %}
 
@@ -2014,51 +2013,86 @@ input.btn.bhamz-btn {
 <script>
   (function () {
     var root = document.getElementById('KsFooter-{{ section.id }}');
-    if (!root) return;
-    var form = root.querySelector('.ks-site-footer__form');
-    var input = root.querySelector('.ks-site-footer__input');
-    var error = root.querySelector('[data-ks-email-error]');
-    if (!form || !input || !error) return;
-
-    form.setAttribute('novalidate', 'novalidate');
-
-    function showError(message) {
-      input.classList.add('is-invalid');
-      input.setAttribute('aria-invalid', 'true');
-      error.hidden = false;
-      error.textContent = message;
-    }
-
-    function clearError() {
-      input.classList.remove('is-invalid');
-      input.removeAttribute('aria-invalid');
-      error.hidden = true;
-      error.textContent = '';
-    }
+    if (!root || root.getAttribute('data-ks-email-bound') === 'true') return;
+    root.setAttribute('data-ks-email-bound', 'true');
 
     function isValidEmail(value) {
       return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
     }
 
-    form.addEventListener('submit', function (event) {
-      var value = (input.value || '').trim();
+    function fields(form) {
+      return {
+        input: form.querySelector('.ks-site-footer__input'),
+        error: form.querySelector('[data-ks-email-error]')
+      };
+    }
+
+    function showError(form, message) {
+      var parts = fields(form);
+      if (!parts.input || !parts.error) return;
+      parts.input.classList.add('is-invalid');
+      parts.input.setAttribute('aria-invalid', 'true');
+      parts.error.hidden = false;
+      parts.error.textContent = message;
+      parts.input.focus();
+    }
+
+    function clearError(form) {
+      var parts = fields(form);
+      if (!parts.input || !parts.error) return;
+      parts.input.classList.remove('is-invalid');
+      parts.input.removeAttribute('aria-invalid');
+      parts.error.hidden = true;
+      parts.error.textContent = '';
+    }
+
+    function validate(form) {
+      var parts = fields(form);
+      if (!parts.input) return true;
+      form.setAttribute('novalidate', 'novalidate');
+      var value = (parts.input.value || '').trim();
       if (!value) {
-        event.preventDefault();
-        showError(input.getAttribute('data-ks-required') || 'This field is required.');
-        input.focus();
-        return;
+        showError(form, parts.input.getAttribute('data-ks-required') || 'This field is required.');
+        return false;
       }
       if (!isValidEmail(value)) {
-        event.preventDefault();
-        showError(input.getAttribute('data-ks-invalid') || 'Please enter a valid email address.');
-        input.focus();
+        showError(form, parts.input.getAttribute('data-ks-invalid') || 'Please enter a valid email address.');
+        return false;
       }
-    });
+      clearError(form);
+      return true;
+    }
 
-    input.addEventListener('input', function () {
-      if (!input.classList.contains('is-invalid')) return;
+    var currentForm = root.querySelector('.ks-site-footer__form');
+    if (currentForm) currentForm.setAttribute('novalidate', 'novalidate');
+
+    root.addEventListener('submit', function (event) {
+      var form = event.target;
+      if (!form || !form.classList || !form.classList.contains('ks-site-footer__form')) return;
+      if (!validate(form)) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    }, true);
+
+    root.addEventListener('click', function (event) {
+      var button = event.target.closest && event.target.closest('.ks-site-footer__submit');
+      if (!button || !root.contains(button)) return;
+      var form = button.closest('.ks-site-footer__form');
+      if (!form) return;
+      if (!validate(form)) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    }, true);
+
+    root.addEventListener('input', function (event) {
+      var input = event.target;
+      if (!input || !input.classList || !input.classList.contains('ks-site-footer__input')) return;
+      var form = input.closest('.ks-site-footer__form');
+      if (!form || !input.classList.contains('is-invalid')) return;
       var value = (input.value || '').trim();
-      if (value && isValidEmail(value)) clearError();
+      if (value && isValidEmail(value)) clearError(form);
     });
   })();
 

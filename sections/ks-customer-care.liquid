@@ -6,13 +6,13 @@
 {%- liquid
   assign menu = section.settings.menu
   assign heading = section.settings.heading | default: 'Customer Care'
-  assign sidebar_bg = section.settings.sidebar_bg | default: '#FCFAEA'
+  assign sidebar_bg = section.settings.sidebar_bg | default: '#FCF7E6'
   assign content_bg = section.settings.content_bg | default: '#FFFFFF'
   assign side_pct = section.settings.sidebar_width | default: 32
   assign form_max = section.settings.form_width | default: 640
   assign error_color = section.settings.error_color | default: '#B50042'
   assign brand_name = section.settings.brand_name | default: 'Kate Spade New York'
-  assign side_align = section.settings.sidebar_align | default: 'right'
+  assign side_align = section.settings.sidebar_align | default: 'left'
   assign content_align = section.settings.content_align | default: 'left'
 -%}
 
@@ -1123,6 +1123,113 @@
     }
   {%- endif -%}
 
+  #shopify-section-{{ section.id }} .ks-cc {
+    grid-template-columns: 336px minmax(0, 1fr);
+    overflow-x: hidden;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__side,
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-left,
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-right {
+    position: relative;
+    box-sizing: border-box;
+    width: 336px;
+    padding: 48px 12px 0 !important;
+    background: #FCF7E6 !important;
+    color: #212529 !important;
+    text-align: left !important;
+    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 19px !important;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__side::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 100%;
+    bottom: 0;
+    width: 100vw;
+    background: #FCF7E6;
+    pointer-events: none;
+  }
+
+  #MainContent #shopify-section-{{ section.id }} .ks-cc__side,
+  #MainContent #shopify-section-{{ section.id }} .ks-cc__side *:not(svg) {
+    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__side .ks-cc__side-inner,
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-left .ks-cc__side-inner,
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-right .ks-cc__side-inner {
+    width: 312px;
+    max-width: 312px;
+    margin: 0 !important;
+    text-align: left !important;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__side-head {
+    margin: 0 0 24px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__heading,
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-left .ks-cc__heading,
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-right .ks-cc__heading,
+  #MainContent #shopify-section-{{ section.id }} .ks-cc__side .ks-cc__heading {
+    margin: 0;
+    color: #212529 !important;
+    font-family: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif !important;
+    font-size: 24px !important;
+    font-weight: 400 !important;
+    line-height: 24px !important;
+    text-align: left !important;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__l1,
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-left .ks-cc__l1,
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-right .ks-cc__l1,
+  #MainContent #shopify-section-{{ section.id }} .ks-cc__side .ks-cc__l1,
+  #MainContent #shopify-section-{{ section.id }} .ks-cc__side .ks-cc__l1 a {
+    color: #000000 !important;
+    font-family: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif !important;
+    font-size: 20px !important;
+    font-weight: 400 !important;
+    line-height: 20px !important;
+    letter-spacing: 0;
+    text-align: left !important;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__l1,
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-left .ks-cc__l1,
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-right .ks-cc__l1 {
+    margin: 0 0 8px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__l2 li,
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-left .ks-cc__l2 li,
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-right .ks-cc__l2 li,
+  #shopify-section-{{ section.id }} .ks-cc__l2 a,
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-left .ks-cc__l2 a,
+  #shopify-section-{{ section.id }} .ks-cc__side.is-align-right .ks-cc__l2 a {
+    text-align: left !important;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__l2 a,
+  #MainContent #shopify-section-{{ section.id }} .ks-cc__side .ks-cc__l2 a {
+    color: #444444 !important;
+    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 19px !important;
+    transition: color 0.2s ease, text-underline-offset 0.2s ease;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__l2 a:hover,
+  #shopify-section-{{ section.id }} .ks-cc__l1 a:hover {
+    text-underline-offset: 3px;
+  }
+
   @media screen and (max-width: 767.98px) {
     #shopify-section-{{ section.id }} .ks-cc {
       grid-template-columns: 1fr;
@@ -1131,6 +1238,10 @@
 
     #shopify-section-{{ section.id }} .ks-cc__side {
       display: none;
+    }
+
+    #shopify-section-{{ section.id }} .ks-cc__side::before {
+      content: none;
     }
 
     #shopify-section-{{ section.id }} .ks-cc__main {
@@ -1839,7 +1950,7 @@
       "type": "color",
       "id": "sidebar_bg",
       "label": "Sidebar background",
-      "default": "#FCFAEA"
+      "default": "#FCF7E6"
     },
     {
       "type": "range",
@@ -1859,7 +1970,7 @@
         { "value": "left", "label": "Left" },
         { "value": "right", "label": "Right" }
       ],
-      "default": "right",
+      "default": "left",
       "info": "Align Customer Care menu text inside the cream panel."
     },
     {
@@ -1870,7 +1981,7 @@
       "step": 1,
       "unit": "px",
       "label": "Sidebar heading size",
-      "default": 22
+      "default": 24
     },
     {
       "type": "range",
@@ -1880,7 +1991,7 @@
       "step": 1,
       "unit": "px",
       "label": "Category heading size",
-      "default": 18
+      "default": 20
     },
     {
       "type": "range",
@@ -1925,22 +2036,22 @@
     {
       "type": "range",
       "id": "sidebar_pad_bottom",
-      "min": 16,
+      "min": 0,
       "max": 80,
       "step": 4,
       "unit": "px",
       "label": "Sidebar padding bottom",
-      "default": 48
+      "default": 0
     },
     {
       "type": "range",
       "id": "sidebar_pad_x",
-      "min": 16,
+      "min": 0,
       "max": 56,
       "step": 2,
       "unit": "px",
       "label": "Sidebar horizontal padding",
-      "default": 36
+      "default": 12
     },
     {
       "type": "header",

@@ -1124,7 +1124,7 @@
   {%- endif -%}
 
   #shopify-section-{{ section.id }} .ks-cc {
-    grid-template-columns: 336px minmax(0, 1fr);
+    grid-template-columns: 500px minmax(0, 1fr);
     overflow-x: hidden;
   }
 
@@ -1133,8 +1133,8 @@
   #shopify-section-{{ section.id }} .ks-cc__side.is-align-right {
     position: relative;
     box-sizing: border-box;
-    width: 336px;
-    padding: 48px 12px 0 !important;
+    width: 500px;
+    padding: 48px 12px 0 224px !important;
     background: #FCF7E6 !important;
     color: #212529 !important;
     text-align: left !important;
@@ -1163,27 +1163,28 @@
   #shopify-section-{{ section.id }} .ks-cc__side .ks-cc__side-inner,
   #shopify-section-{{ section.id }} .ks-cc__side.is-align-left .ks-cc__side-inner,
   #shopify-section-{{ section.id }} .ks-cc__side.is-align-right .ks-cc__side-inner {
-    width: 312px;
+    width: 100%;
     max-width: 312px;
     margin: 0 !important;
     text-align: left !important;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__side-head {
-    margin: 0 0 24px;
+    margin: 0;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__heading,
   #shopify-section-{{ section.id }} .ks-cc__side.is-align-left .ks-cc__heading,
   #shopify-section-{{ section.id }} .ks-cc__side.is-align-right .ks-cc__heading,
   #MainContent #shopify-section-{{ section.id }} .ks-cc__side .ks-cc__heading {
-    margin: 0;
+    margin: 0 0 24px;
     color: #212529 !important;
     font-family: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif !important;
     font-size: 24px !important;
     font-weight: 400 !important;
     line-height: 24px !important;
     text-align: left !important;
+    text-decoration: none !important;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__l1,
@@ -1198,12 +1199,20 @@
     line-height: 20px !important;
     letter-spacing: 0;
     text-align: left !important;
+    text-decoration: none !important;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__l1,
   #shopify-section-{{ section.id }} .ks-cc__side.is-align-left .ks-cc__l1,
   #shopify-section-{{ section.id }} .ks-cc__side.is-align-right .ks-cc__l1 {
     margin: 0 0 8px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__heading:hover,
+  #shopify-section-{{ section.id }} .ks-cc__l1:hover,
+  #shopify-section-{{ section.id }} .ks-cc__l1 a:hover,
+  #shopify-section-{{ section.id }} .ks-cc__l1 a:focus {
+    text-decoration: none !important;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__l2 li,
@@ -1222,11 +1231,13 @@
     font-size: 14px !important;
     font-weight: 400 !important;
     line-height: 19px !important;
+    text-decoration: none;
     transition: color 0.2s ease, text-underline-offset 0.2s ease;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__l2 a:hover,
-  #shopify-section-{{ section.id }} .ks-cc__l1 a:hover {
+  #shopify-section-{{ section.id }} .ks-cc__l2 a:focus {
+    text-decoration: underline !important;
     text-underline-offset: 3px;
   }
 

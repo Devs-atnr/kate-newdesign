@@ -1,8 +1,6 @@
 {{ 'wishlist.css' | asset_url | stylesheet_tag }}
 
-<div class="page-width section-{{ section.id }}-padding">
-  {% render 'wishlist' %}
-</div>
+{% render 'wishlist' %}
 
 {% schema %}
 {

@@ -448,7 +448,8 @@ function toggleWishlist(t) {
     productHandle: handle,
     productImg: t.getAttribute("data-img"),
     productPrice: t.getAttribute("data-price"),
-    productUrl: t.getAttribute("data-url")
+    productUrl: t.getAttribute("data-url"),
+    addedAt: Date.now()
   };
   if (isArabicLocale()) item.productTitleAr = title;
   else item.productTitleEn = title;
@@ -511,37 +512,68 @@ function removeFromWishlist(t) {
     saveWishlist(e);
     displayWishlist();
 }
-function displayWishlist() {
-    let t = getWishlist();
-    let blocks = document.querySelectorAll(".js-wishlistBlock");
-    if (!blocks.length) return;
-    var emptyHtml = isArabicLocale()
-      ? '<p class="empty-wishlist-message">قائمة الأمنيات فارغة.</p>'
-      : '<p class="empty-wishlist-message">Your wishlist is empty.</p>';
-    var html = emptyHtml;
-    if (t.length) {
-      html = t
-        .map(function (item) {
-          var title = resolveWishlistTitle(item);
-          var url = localizeProductUrl(item.productUrl);
-          var handle = item.productHandle || getProductHandleFromUrl(item.productUrl);
-          var safeTitle = String(title || "").replace(/"/g, "&quot;");
-          return `
+function escapeWishlistHtml(value) {
+  return String(value || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function wishlistPriceNumber(item) {
+  var raw = String((item && item.productPrice) || "").replace(/,/g, "");
+  var match = raw.match(/(\d+(?:\.\d+)?)/);
+  return match ? parseFloat(match[1]) : 0;
+}
+
+function formatWishlistPrice(item) {
+  var raw = String((item && item.productPrice) || "").trim();
+  if (!raw) return "";
+  if (/[^\d.,\s]/.test(raw)) return raw;
+  var page = document.querySelector("[data-wishlist-page]");
+  var currency = (page && page.getAttribute("data-currency")) || (window.Shopify && Shopify.currency && Shopify.currency.active) || "";
+  var amount = raw.replace(/\.00$/, "");
+  if (!currency) return amount;
+  if (currency === "SAR") return amount + " SAR";
+  return currency + " " + amount;
+}
+
+function sortedWishlist(list) {
+  var page = document.querySelector("[data-wishlist-page]");
+  var sort = page && page.querySelector("[data-wl-sort]");
+  var mode = sort ? sort.value : "recent";
+  var decorated = list.map(function (item, index) {
+    return { item: item, index: index, added: Number(item.addedAt) || index };
+  });
+  decorated.sort(function (a, b) {
+    if (mode === "price-desc") return wishlistPriceNumber(b.item) - wishlistPriceNumber(a.item);
+    if (mode === "price-asc") return wishlistPriceNumber(a.item) - wishlistPriceNumber(b.item);
+    return b.added - a.added;
+  });
+  return decorated.map(function (entry) { return entry.item; });
+}
+
+function renderDrawerWishlistItem(item) {
+  var title = resolveWishlistTitle(item);
+  var url = localizeProductUrl(item.productUrl);
+  var handle = item.productHandle || getProductHandleFromUrl(item.productUrl);
+  var safeTitle = escapeWishlistHtml(title);
+  return `
 <div class="wishlist-product__list">
   <div class="c-product">
     <a href="${url}">
-      <img src="${item.productImg}" alt="${safeTitle}">
+      <img src="${escapeWishlistHtml(item.productImg)}" alt="${safeTitle}">
     </a>
     <h3 class="c-product__title card__heading h5">
-      <a class="full-unstyled-link" href="${url}">${title}</a>
+      <a class="full-unstyled-link" href="${url}">${safeTitle}</a>
     </h3>
     <button
       class="wishlist_button"
       data-title="${safeTitle}"
-      data-handle="${handle}"
-      data-img="${item.productImg}"
-      data-price="${item.productPrice || ""}"
-      data-url="${item.productUrl}"
+      data-handle="${escapeWishlistHtml(handle)}"
+      data-img="${escapeWishlistHtml(item.productImg)}"
+      data-price="${escapeWishlistHtml(item.productPrice || "")}"
+      data-url="${escapeWishlistHtml(item.productUrl)}"
       onclick="toggleWishlist(this)"
       aria-label="Remove from Wishlist"
     >
@@ -551,12 +583,161 @@ function displayWishlist() {
     </button>
   </div>
 </div>`;
-        })
-        .join("");
+}
+
+function renderPageWishlistItem(item) {
+  var title = resolveWishlistTitle(item);
+  var url = localizeProductUrl(item.productUrl);
+  var handle = item.productHandle || getProductHandleFromUrl(item.productUrl);
+  var safeTitle = escapeWishlistHtml(title);
+  var price = escapeWishlistHtml(formatWishlistPrice(item));
+  var addLabel = isArabicLocale() ? "أضف إلى الحقيبة" : "Add to Bag";
+  return `
+<div class="wishlist-product__list ks-wl-card">
+  <div class="ks-wl-card__media">
+    <a href="${url}">
+      <img src="${escapeWishlistHtml(item.productImg)}" alt="${safeTitle}">
+    </a>
+    <button
+      type="button"
+      class="wishlist_button ks-wl-card__heart"
+      data-title="${safeTitle}"
+      data-handle="${escapeWishlistHtml(handle)}"
+      data-img="${escapeWishlistHtml(item.productImg)}"
+      data-price="${escapeWishlistHtml(item.productPrice || "")}"
+      data-url="${escapeWishlistHtml(item.productUrl)}"
+      onclick="toggleWishlist(this)"
+      aria-label="Remove from Wishlist"
+    >
+      <svg class="heart-filled" width="17" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M19.3 5.71002C18.841 5.24601 18.2943 4.87797 17.6917 4.62731C17.0891 4.37666 16.4426 4.2484 15.79 4.25002C15.1373 4.2484 14.4909 4.37666 13.8883 4.62731C13.2857 4.87797 12.739 5.24601 12.28 5.71002L12 6.00002L11.72 5.72001C10.7917 4.79182 9.53273 4.27037 8.22 4.27037C6.90726 4.27037 5.64829 4.79182 4.72 5.72001C3.80386 6.65466 3.29071 7.91125 3.29071 9.22002C3.29071 10.5288 3.80386 11.7854 4.72 12.72L11.49 19.51C11.6306 19.6505 11.8212 19.7294 12.02 19.7294C12.2187 19.7294 12.4094 19.6505 12.55 19.51L19.32 12.72C20.2365 11.7823 20.7479 10.5221 20.7442 9.21092C20.7405 7.89973 20.2218 6.64248 19.3 5.71002Z" fill="#d50032"/>
+      </svg>
+    </button>
+  </div>
+  <div class="ks-wl-card__body">
+    <h3 class="ks-wl-card__title"><a href="${url}">${safeTitle}</a></h3>
+    <p class="ks-wl-card__price">${price}</p>
+  </div>
+  <button type="button" class="ks-wl-card__add" data-wl-add data-handle="${escapeWishlistHtml(handle)}" data-url="${escapeWishlistHtml(url)}">${addLabel}</button>
+</div>`;
+}
+
+function syncWishlistPageChrome(count) {
+  var page = document.querySelector(".ks-wishlist");
+  if (!page) return;
+  var countEl = page.querySelector("[data-wl-count]");
+  var tools = page.querySelector("[data-wl-tools]");
+  var empty = page.querySelector("[data-wl-empty]");
+  var grid = page.querySelector(".js-wishlistBlock");
+  if (countEl) {
+    countEl.hidden = count < 1;
+    countEl.textContent = count > 0 ? "(" + count + ")" : "";
+  }
+  if (tools) tools.hidden = count < 1;
+  if (empty) empty.hidden = count > 0;
+  if (grid) grid.hidden = count < 1;
+}
+
+function displayWishlist() {
+    let t = getWishlist();
+    let blocks = document.querySelectorAll(".js-wishlistBlock");
+    if (!blocks.length) return;
+    var emptyHtml = isArabicLocale()
+      ? '<p class="empty-wishlist-message">قائمة الأمنيات فارغة.</p>'
+      : '<p class="empty-wishlist-message">Your wishlist is empty.</p>';
+    var drawerHtml = emptyHtml;
+    var pageHtml = "";
+    if (t.length) {
+      drawerHtml = t.map(renderDrawerWishlistItem).join("");
+      pageHtml = sortedWishlist(t).map(renderPageWishlistItem).join("");
     }
     blocks.forEach(function (block) {
-      block.innerHTML = html;
+      var isPage = block.hasAttribute("data-wishlist-page") || !!block.closest("[data-wishlist-page]");
+      block.innerHTML = isPage ? pageHtml : drawerHtml;
     });
+    syncWishlistPageChrome(t.length);
+}
+
+function wishlistRoot() {
+  return (window.Shopify && Shopify.routes && Shopify.routes.root) || "/";
+}
+
+function addWishlistItemToBag(button) {
+  var handle = button.getAttribute("data-handle");
+  var productUrl = button.getAttribute("data-url") || "";
+  if (!handle) {
+    if (productUrl) window.location.href = productUrl;
+    return;
+  }
+  var original = button.textContent;
+  button.disabled = true;
+  var root = wishlistRoot();
+  fetch(root + "products/" + encodeURIComponent(handle) + ".js", { credentials: "same-origin" })
+    .then(function (res) { return res.json(); })
+    .then(function (product) {
+      var variant = (product.variants || []).find(function (entry) { return entry.available; }) || (product.variants || [])[0];
+      if (!variant) throw new Error("No variant");
+      var cart = document.querySelector("cart-notification") || document.querySelector("cart-drawer");
+      var payload = { items: [{ id: variant.id, quantity: 1 }] };
+      if (cart && typeof cart.getSectionsToRender === "function") {
+        payload.sections = cart.getSectionsToRender().map(function (section) { return section.id; });
+        payload.sections_url = window.location.pathname;
+      }
+      return fetch(root + "cart/add.js", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function (res) { return res.json(); });
+    })
+    .then(function (response) {
+      if (response.status) throw new Error(response.description || "Unable to add");
+      var cart = document.querySelector("cart-notification") || document.querySelector("cart-drawer");
+      if (cart && typeof cart.renderContents === "function" && response.sections && response.key) {
+        try { cart.renderContents(response); } catch (e) {}
+      }
+      button.textContent = isArabicLocale() ? "تمت الإضافة" : "Added";
+      setTimeout(function () {
+        button.textContent = original;
+        button.disabled = false;
+      }, 1600);
+    })
+    .catch(function () {
+      button.disabled = false;
+      if (productUrl) window.location.href = productUrl;
+    });
+}
+
+function bindWishlistPage() {
+  if (window.__wishlistPageBound) return;
+  window.__wishlistPageBound = true;
+  document.addEventListener("change", function (event) {
+    if (event.target && event.target.matches("[data-wl-sort]")) displayWishlist();
+  });
+  document.addEventListener("click", function (event) {
+    var addBtn = event.target.closest("[data-wl-add]");
+    if (addBtn) {
+      event.preventDefault();
+      addWishlistItemToBag(addBtn);
+      return;
+    }
+    var shareBtn = event.target.closest("[data-wl-share]");
+    if (!shareBtn) return;
+    event.preventDefault();
+    var shareData = { title: document.title, url: window.location.href };
+    if (navigator.share) {
+      navigator.share(shareData).catch(function () {});
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(window.location.href).then(function () {
+        shareBtn.querySelector("span").textContent = isArabicLocale() ? "تم النسخ" : "Copied";
+        setTimeout(function () {
+          shareBtn.querySelector("span").textContent = isArabicLocale() ? "مشاركة" : "Share";
+        }, 1600);
+      });
+    }
+  });
 }
 
 function syncWishlistButtons() {
@@ -654,6 +835,7 @@ function initWishlistUI() {
     syncWishlistButtons();
     displayWishlist();
     bindWishlistDrawer();
+    bindWishlistPage();
     // Langify often translates card titles after paint — refresh titles once more
     setTimeout(function () {
       syncWishlistButtons();

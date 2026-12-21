@@ -166,3 +166,282 @@ body.wishlist-drawer-open {
 .heart-filled path {
   fill: #d50032;
 }
+
+@font-face {
+  font-family: "KateSerifRegular";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://assets.katespade.com/na/fonts/KateSerifRegular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "MaisonNeueBook";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://assets.katespade.com/na/fonts/MaisonNeueBook.woff2") format("woff2");
+}
+@font-face {
+  font-family: "MaisonNeueMedium";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://assets.katespade.com/na/fonts/MaisonNeueMedium.woff2") format("woff2");
+}
+
+.ks-wishlist {
+  background: #fff;
+  color: #000;
+  padding: 0 0 48px;
+}
+.ks-wl__col {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 896px;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+#MainContent .ks-wishlist .ks-wl__heading,
+#MainContent .ks-wishlist .ks-wl__heading * {
+  font-family: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif !important;
+}
+#MainContent .ks-wishlist .ks-wl__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 48px 0 16px;
+  color: #000;
+  font-size: 24px !important;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+#MainContent .ks-wishlist .ks-wl__title {
+  font-size: 24px !important;
+  line-height: 24px;
+  font-weight: 400;
+}
+#MainContent .ks-wishlist .ks-wl__tools,
+#MainContent .ks-wishlist .ks-wl__tools * {
+  font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
+}
+.ks-wl__tools {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 4px 4px 0 0;
+}
+.ks-wl__tools[hidden],
+.ks-wl__count[hidden],
+.ks-wl__empty[hidden],
+.ks-wl__grid[hidden] {
+  display: none !important;
+}
+#MainContent .ks-wishlist .ks-wl__share {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #101820;
+  font-size: 14px !important;
+  line-height: 18.9px;
+  font-weight: 400;
+  cursor: pointer;
+}
+.ks-wl__share svg {
+  display: block;
+  flex: 0 0 auto;
+}
+.ks-wl__sort {
+  display: none;
+  align-items: center;
+  margin: 0;
+}
+#MainContent .ks-wishlist .ks-wl__sort-label,
+#MainContent .ks-wishlist .ks-wl__sort select {
+  color: #000;
+  font-size: 12px !important;
+  line-height: 16.2px;
+  font-weight: 400;
+}
+.ks-wl__sort select {
+  margin: 0 0 0 8px;
+  padding: 0 16px 0 0;
+  border: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%23000' stroke-width='1.2'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right center;
+  cursor: pointer;
+}
+#MainContent .ks-wishlist .ks-wl__signin,
+#MainContent .ks-wishlist .ks-wl__signin a {
+  font-family: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif !important;
+  font-size: 14px !important;
+  line-height: 18.9px;
+  font-weight: 400;
+  color: #333;
+}
+.ks-wl__signin {
+  margin: 0;
+  padding: 0 0 32px;
+}
+.ks-wl__signin a {
+  text-decoration: underline;
+}
+.ks-wl__empty {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px;
+  background: #fcf7e6;
+}
+#MainContent .ks-wishlist .ks-wl__empty-text {
+  margin: 0 0 16px;
+  color: #101820;
+  font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
+  font-size: 14px !important;
+  line-height: 18.9px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+#MainContent .ks-wishlist .ks-wl__new {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 16px 24px;
+  background: #101820;
+  color: #fff;
+  font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
+  font-size: 14px !important;
+  line-height: 16.1px;
+  font-weight: 400;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.ks-wl__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 -12px;
+}
+.ks-wl-card {
+  position: relative;
+  box-sizing: border-box;
+  padding: 0 12px 32px;
+}
+.ks-wl-card__media {
+  position: relative;
+  display: block;
+  background: #f0f0f0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+.ks-wl-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#MainContent .ks-wishlist .ks-wl-card__heart {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 27px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.ks-wl-card__heart svg {
+  width: 17px;
+  height: 16px;
+}
+.ks-wl-card__body {
+  margin: 12px 0 0;
+  padding: 0 4px 0 12px;
+}
+#MainContent .ks-wishlist .ks-wl-card__title,
+#MainContent .ks-wishlist .ks-wl-card__title a {
+  display: block;
+  margin: 0;
+  color: #000;
+  font-family: "MaisonNeueMedium", MaisonNeueMedium, Arial, sans-serif !important;
+  font-size: 14px !important;
+  line-height: 18.9px;
+  font-weight: 400;
+  text-decoration: none;
+}
+#MainContent .ks-wishlist .ks-wl-card__price {
+  margin: 4px 0 0;
+  color: #000;
+  font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
+  font-size: 14px !important;
+  line-height: 18.9px;
+  font-weight: 400;
+}
+#MainContent .ks-wishlist .ks-wl-card__add {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 16px 0 0;
+  padding: 13px 16px;
+  border: 0;
+  background: #101820;
+  color: #fff;
+  font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
+  font-size: 12px !important;
+  line-height: 13.8px;
+  font-weight: 400;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.ks-wl-card__add[disabled] {
+  opacity: 0.6;
+  cursor: default;
+}
+.ks-wl__status {
+  margin: 8px 0 0;
+  color: #333;
+  font-size: 12px;
+}
+
+@media screen and (min-width: 769px) {
+  #MainContent .ks-wishlist .ks-wl__heading,
+  #MainContent .ks-wishlist .ks-wl__title {
+    font-size: 36px !important;
+    line-height: 36px;
+  }
+  .ks-wl__sort {
+    display: inline-flex;
+  }
+  .ks-wl__signin {
+    padding-bottom: 48px;
+  }
+  .ks-wl__empty {
+    width: 80.4678%;
+    padding: 24px 32px;
+  }
+  #MainContent .ks-wishlist .ks-wl__new {
+    width: 312px;
+  }
+  .ks-wl__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

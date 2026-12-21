@@ -68,15 +68,25 @@
           '<img src="' + escapeHtml(item.image) + '" alt="">' +
           "<div>" +
           '<a class="ks-mini__name" href="' + escapeHtml(item.url) + '">' + escapeHtml(item.product_title) + "</a>" +
+          '<div class="ks-mini__attrs">' +
           (color ? '<p class="ks-mini__meta">' + escapeHtml(strings.color || "COLOR") + ": " + escapeHtml(color) + "</p>" : "") +
           '<p class="ks-mini__meta">' + escapeHtml(strings.qty || "QTY") + ": " + item.quantity + "</p>" +
           "</div>" +
           '<div class="ks-mini__price' + (sale ? " is-sale" : "") + '"><span>' + money(item.final_line_price) + "</span>" +
           (sale ? "<s>" + money(item.original_line_price) + "</s>" : "") +
-          "</div></article>"
+          "</div></div></article>"
         );
       })
       .join("");
+  }
+
+  function placeMini() {
+    var panel = mini && mini.querySelector(".ks-mini__panel");
+    var icon = document.querySelector("#cart-icon-bubble");
+    if (!panel || !icon || window.innerWidth < 990) return;
+    var rect = icon.getBoundingClientRect();
+    panel.style.top = Math.round(rect.bottom + 12) + "px";
+    panel.style.right = Math.max(16, Math.round(window.innerWidth - rect.right - 8)) + "px";
   }
 
   function openMini() {
@@ -88,6 +98,7 @@
       }
       renderMini(cart);
       mini.hidden = false;
+      placeMini();
     });
   }
 
@@ -104,14 +115,20 @@
     var image = (product.featured_image || (product.images && product.images[0]) || "");
     if (image && image.indexOf("//") === 0) image = "https:" + image;
     var price = product.price;
+    var compare = product.compare_at_price;
     if (typeof price === "string") price = Math.round(parseFloat(price) * 100);
+    if (typeof compare === "string") compare = Math.round(parseFloat(compare) * 100);
+    var onSale = compare && compare > price;
+    var off = onSale ? Math.round((1 - price / compare) * 100) : 0;
     return (
       '<article class="ks-atc__card ks-bag__card">' +
+      '<button type="button" class="ks-bag__wish" data-ks-wish data-title="' + escapeHtml(product.title) + '" data-handle="' + escapeHtml(product.handle) + '" data-img="' + escapeHtml(image) + '" data-price="' + escapeHtml(String(price / 100)) + '" data-url="' + escapeHtml(product.url || "/products/" + product.handle) + '" aria-label="Save">♡</button>' +
       '<a href="' + escapeHtml(product.url || "/products/" + product.handle) + '">' +
       '<img src="' + escapeHtml(image) + '" alt="">' +
       '<span class="ks-atc__card-name ks-bag__card-name">' + escapeHtml(product.title) + "</span>" +
       "</a>" +
-      '<p class="ks-atc__card-price ks-bag__card-price">' + money(price) + "</p>" +
+      '<p class="ks-atc__card-price ks-bag__card-price' + (onSale ? " is-sale" : "") + '">' + money(price) + (onSale ? "<s>" + money(compare) + "</s>" : "") + "</p>" +
+      (onSale ? '<span class="ks-atc__card-off ks-bag__card-off">(' + off + "%)</span>" : "") +
       '<button type="button" class="ks-atc__card-add ks-bag__card-add" data-ks-rec-add data-handle="' + escapeHtml(product.handle) + '">' +
       escapeHtml(strings.addToBag || "Add to Bag") +
       "</button></article>"
@@ -195,6 +212,13 @@
     var remove = event.target.closest("[data-ks-remove]");
     if (remove) changeLine(Number(remove.getAttribute("data-line")), 0);
 
+    var wish = event.target.closest("[data-ks-wish]");
+    if (wish) {
+      saveForLater(wish);
+      wish.textContent = "♥";
+      return;
+    }
+
     var save = event.target.closest("[data-ks-save]");
     if (save) saveForLater(save);
 
@@ -271,6 +295,26 @@
     }
     return request;
   };
+
+  var hoverTimer = null;
+  var canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  function cartIcon(node) {
+    return node && node.closest && node.closest("#cart-icon-bubble, a.header__icon--cart");
+  }
+  if (canHover) {
+    document.addEventListener("mouseover", function (event) {
+      if (!cartIcon(event.target) && !(mini && event.target.closest && event.target.closest(".ks-mini__panel"))) return;
+      clearTimeout(hoverTimer);
+      if (mini && mini.hidden) openMini();
+    });
+    document.addEventListener("mouseout", function (event) {
+      var next = event.relatedTarget;
+      if (cartIcon(event.target) || (mini && event.target.closest && event.target.closest(".ks-mini__panel"))) {
+        if (cartIcon(next) || (next && next.closest && next.closest(".ks-mini__panel"))) return;
+        hoverTimer = setTimeout(closeMini, 180);
+      }
+    });
+  }
 
   var bag = document.querySelector("[data-ks-bag]");
   if (bag && bag.getAttribute("data-product-id")) {

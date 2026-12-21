@@ -5,9 +5,10 @@
   endif
 -%}
 <div class="ks-mini" data-ks-mini hidden>
+  <button type="button" class="ks-mini__overlay" data-ks-mini-close aria-label="{% if is_ar %}إغلاق{% else %}Close{% endif %}"></button>
   <div class="ks-mini__panel" role="dialog" aria-modal="true" aria-label="{% if is_ar %}الحقيبة{% else %}Shopping bag{% endif %}">
     <div class="ks-mini__head">
-      <p class="ks-mini__title"><span data-ks-mini-title>{% if is_ar %}اختيارات مميزة{% else %}AMAZING finds{% endif %} ({{ cart.item_count }})</span> <span class="ks-mini__rule">|</span> <span data-ks-mini-total>{{ cart.total_price | money | replace: '.00', '' }}</span></p>
+      <p class="ks-mini__title"><span data-ks-mini-title>{% if is_ar %}اختيارات مميزة{% else %}AMAZING finds{% endif %} ({{ cart.item_count }})</span><span class="ks-mini__rule">|</span><span data-ks-mini-total>{{ cart.total_price | money | replace: '.00', '' }}</span></p>
       <button type="button" class="ks-mini__close" data-ks-mini-close aria-label="{% if is_ar %}إغلاق{% else %}Close{% endif %}">&times;</button>
     </div>
     <div class="ks-mini__items" data-ks-mini-items></div>

@@ -23,7 +23,10 @@
   endfor
   assign legal_menu = section.settings.legal_menu
   if legal_menu == blank or legal_menu.links.size == 0
-    assign legal_menu = linklists['footer-menu']
+    assign legal_menu = linklists['footer-menu-5']
+    if legal_menu == blank or legal_menu.links.size == 0
+      assign legal_menu = linklists['footer-menu']
+    endif
   endif
   assign legal_menu_secondary = section.settings.legal_menu_secondary
 -%}
@@ -1588,7 +1591,7 @@ input.btn.bhamz-btn {
       "type": "link_list",
       "id": "legal_menu",
       "label": "Legal menu",
-      "default": "footer-menu",
+      "default": "footer-menu-5",
       "info": "Links in this menu replace the footer legal row."
     },
     {

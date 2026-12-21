@@ -533,8 +533,11 @@ function formatWishlistPrice(item) {
   var page = document.querySelector("[data-wishlist-page]");
   var currency = (page && page.getAttribute("data-currency")) || (window.Shopify && Shopify.currency && Shopify.currency.active) || "";
   var amount = raw.replace(/\.00$/, "");
+  if (!/,/.test(amount) && /^\d{4,}/.test(amount)) {
+    amount = amount.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
   if (!currency) return amount;
-  if (currency === "SAR") return amount + " SAR";
+  if (currency === "SAR") return amount + " SR";
   return currency + " " + amount;
 }
 

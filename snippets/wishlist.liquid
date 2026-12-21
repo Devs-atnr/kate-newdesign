@@ -5,9 +5,9 @@
   endif
   assign wl_root = routes.root_url
   if wl_root == '/'
-    assign wl_new = '/collections/new'
+    assign wl_new = '/collections/new-view-all'
   else
-    assign wl_new = wl_root | append: '/collections/new' | replace: '//', '/'
+    assign wl_new = wl_root | append: '/collections/new-view-all' | replace: '//', '/'
   endif
 -%}
 <div

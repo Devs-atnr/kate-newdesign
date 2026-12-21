@@ -361,6 +361,7 @@ body.wishlist-drawer-open {
   align-items: center;
   justify-content: center;
   width: 24px;
+  min-width: 24px;
   height: 27px;
   margin: 0;
   padding: 0;

@@ -65,6 +65,8 @@
     overflow-x: hidden;
     direction: ltr;
     text-align: left;
+    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif;
+    font-size: 14px;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__side {
@@ -231,13 +233,13 @@
     gap: 16px;
     width: 100%;
     margin: 0;
-    padding: 20px 0;
+    padding: 20px 20px 20px 0;
     border: 0;
     background: transparent;
     color: #000;
     cursor: pointer;
     text-align: left;
-    font-family: var(--ks-cc-sans);
+    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
     font-size: var(--ks-acc-title-size, 14px);
     font-weight: var(--ks-acc-title-weight, 400);
     line-height: 1.4;
@@ -264,11 +266,36 @@
   #shopify-section-{{ section.id }} .ks-cc__acc-panel {
     display: none;
     padding: 0 0 24px;
-    color: #000;
-    font-family: var(--ks-cc-sans);
+    color: #212529;
+    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
     font-size: var(--ks-acc-body-size, 14px);
     font-weight: var(--ks-acc-body-weight, 400);
     line-height: 1.4;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__acc-trigger span,
+  #shopify-section-{{ section.id }} .ks-cc__acc-panel,
+  #shopify-section-{{ section.id }} .ks-cc__acc-panel *:not(.ks-returns-table):not(.ks-returns-table *):not(.ks-returns-copy):not(.ks-returns-copy *) {
+    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__acc-panel p,
+  #shopify-section-{{ section.id }} .ks-cc__acc-panel li,
+  #shopify-section-{{ section.id }} .ks-cc__acc-body,
+  #shopify-section-{{ section.id }} .ks-cc__acc-body p,
+  #shopify-section-{{ section.id }} .ks-cc__acc-body li {
+    font-size: 14px !important;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__acc-panel li,
+  #shopify-section-{{ section.id }} .ks-cc__acc-body li {
+    color: #000000 !important;
+    line-height: 19.59px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cc__acc-panel ul,
+  #shopify-section-{{ section.id }} .ks-cc__acc-body ul {
+    padding-left: 32px;
   }
 
   #shopify-section-{{ section.id }} .ks-cc__acc-item.is-open .ks-cc__acc-panel {

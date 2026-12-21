@@ -401,6 +401,12 @@
   line-height: 20px;
 }
 
+#MainContent .ks-bag .ks-bag__row--total span:last-child {
+  font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
+  font-size: 14px !important;
+  line-height: 18.9px;
+}
+
 .ks-bag__tax,
 .ks-bag__installments {
   margin-top: 8px !important;
@@ -621,6 +627,12 @@
   gap: 0;
 }
 
+.ks-mini a.ks-mini__checkout,
+.ks-atc a.ks-atc__checkout {
+  background: #101820 !important;
+  color: #fff !important;
+}
+
 .ks-mini__checkout {
   margin-top: 0;
   border-radius: 0;
@@ -686,10 +698,11 @@
   text-transform: none;
 }
 
-.ks-atc__view {
+.ks-atc a.ks-atc__view {
   border: 0;
+  color: #000 !important;
   text-transform: none;
-  text-decoration: underline;
+  text-decoration: underline !important;
 }
 
 .ks-atc__recs {
@@ -727,14 +740,20 @@
   }
 
   #MainContent .ks-bag .ks-bag__title {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 4px;
     font-size: 24px !important;
     line-height: 24px;
+    text-align: center;
   }
 
-  .ks-bag__mobile-total {
+  #MainContent .ks-bag .ks-bag__title .ks-bag__mobile-total {
     display: inline;
-    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
-    font-size: 16px !important;
+    font-family: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif !important;
+    font-size: 24px !important;
+    line-height: 24px;
   }
 
   .ks-bag__item {

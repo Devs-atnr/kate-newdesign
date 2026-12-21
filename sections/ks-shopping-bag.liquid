@@ -146,6 +146,7 @@
           <h2 class="ks-bag__side-title">{% if is_ar %}ملخص الطلب{% else %}Order Summary{% endif %}</h2>
           <div class="ks-bag__row"><span>{% if is_ar %}المجموع الفرعي{% else %}Subtotal{% endif %}</span><span>{{ cart.total_price | money | replace: '.00', '' }}</span></div>
           <div class="ks-bag__row"><span>{% if is_ar %}الشحن{% else %}Standard Shipping{% endif %}</span><span>{% if is_ar %}مجاني{% else %}FREE{% endif %}</span></div>
+          <div class="ks-bag__row"><span>{% if is_ar %}الضريبة التقديرية{% else %}Estimated Tax{% endif %}</span><span>{% if cart.tax_price > 0 %}{{ cart.tax_price | money | replace: '.00', '' }}{% else %}--{% endif %}</span></div>
           <div class="ks-bag__row ks-bag__row--total"><span>{% if is_ar %}الإجمالي{% else %}Total{% endif %}</span><span>{{ cart.total_price | money | replace: '.00', '' }}</span></div>
           <p class="ks-bag__tax">{% if is_ar %}السعر شامل الضريبة{% else %}Tax included{% endif %}</p>
           <p class="ks-bag__installments">{% if is_ar %}4 دفعات بدون فوائد مع تابي وتمارا{% else %}4 interest-free payments with Tabby and Tamara{% endif %}</p>

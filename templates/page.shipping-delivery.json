@@ -15,7 +15,7 @@
         "page_description": {
           "type": "page",
           "settings": {
-            "page": "",
+            "page": "shipping-delivery-1",
             "show_page_title": false
           }
         }
@@ -41,6 +41,12 @@
         "content_bg": "#ffffff",
         "brand_name": "Kate Spade New York",
         "form_width": 760,
+        "content_align": "left",
+        "rte_heading_size": 14,
+        "rte_heading_weight": "700",
+        "rte_heading_transform": "uppercase",
+        "rte_body_size": 14,
+        "rte_body_weight": "400",
         "title_size": 34,
         "title_size_mobile": 28,
         "title_margin_bottom": 24,
@@ -60,6 +66,19 @@
         "btn_margin_top": 24,
         "or_spacing": 26,
         "note_margin_top": 24,
+        "report_email": "",
+        "report_title_size": 16,
+        "report_title_weight": "400",
+        "report_heading_size": 15,
+        "report_heading_weight": "400",
+        "report_label_size": 11,
+        "report_label_weight": "400",
+        "report_input_size": 13,
+        "report_input_weight": "400",
+        "report_placeholder_size": 12,
+        "report_placeholder_weight": "400",
+        "report_btn_bg": "#ff8da1",
+        "report_btn_color": "#111111",
         "mobile_pad_x": 24,
         "mobile_pad_top": 28
       }

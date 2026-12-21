@@ -14,6 +14,9 @@
     if block.type == 'column'
       assign has_columns = true
     endif
+    if block.type == 'link_list' and block.settings.menu != blank and block.settings.menu.links.size > 0
+      assign has_columns = true
+    endif
     if block.type == 'legal'
       assign has_legal = true
     endif
@@ -56,27 +59,42 @@
       <div class="ks-site-footer__cols">
         {%- if has_columns -%}
         {%- for block in section.blocks -%}
-          {%- if block.type == 'column' -%}
+          {%- if block.type == 'column' or block.type == 'link_list' -%}
+            {%- liquid
+              assign footer_menu = block.settings.menu
+              assign show_footer_col = true
+              if block.type == 'link_list'
+                if footer_menu == blank or footer_menu.links.size == 0
+                  assign show_footer_col = false
+                endif
+              endif
+              assign footer_heading = block.settings.heading | strip_html | replace: '&nbsp;', ' ' | strip
+            -%}
+            {%- if show_footer_col -%}
             <div class="ks-site-footer__col" {{ block.shopify_attributes }}>
-              {%- if block.settings.heading != blank -%}
-                <h3 class="ks-site-footer__heading">{{ block.settings.heading }}</h3>
+              {%- if footer_heading != blank -%}
+                <h3 class="ks-site-footer__heading">{{ footer_heading | escape }}</h3>
               {%- endif -%}
               <ul class="ks-site-footer__links">
-                {%- if block.settings.menu != blank -%}
-                  {%- for link in block.settings.menu.links -%}
-                    <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {%- if footer_menu != blank and footer_menu.links.size > 0 -%}
+                  {%- for link in footer_menu.links -%}
+                    <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                    {%- for child in link.links -%}
+                      <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                    {%- endfor -%}
                   {%- endfor -%}
-                {%- else -%}
+                {%- elsif block.type == 'column' -%}
                   {%- for i in (1..8) -%}
                     {%- assign label_key = 'link_' | append: i | append: '_label' -%}
                     {%- assign url_key = 'link_' | append: i | append: '_url' -%}
                     {%- if block.settings[label_key] != blank -%}
-                      <li><a href="{{ block.settings[url_key] | default: '#' }}">{{ block.settings[label_key] }}</a></li>
+                      <li><a href="{{ block.settings[url_key] | default: '#' }}">{{ block.settings[label_key] | escape }}</a></li>
                     {%- endif -%}
                   {%- endfor -%}
                 {%- endif -%}
               </ul>
             </div>
+            {%- endif -%}
           {%- endif -%}
         {%- endfor -%}
         {%- else -%}
@@ -89,15 +107,18 @@
             <div class="ks-site-footer__col">
               <h3 class="ks-site-footer__heading">{{ head }}</h3>
               <ul class="ks-site-footer__links">
-                {%- if false and menu != blank and menu.links.size > 0 -%}
+                {%- if menu != blank and menu.links.size > 0 -%}
                   {%- for link in menu.links -%}
-                    <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                    <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                    {%- for child in link.links -%}
+                      <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                    {%- endfor -%}
                   {%- endfor -%}
                 {%- else -%}
                   {%- assign pairs = fallback_links[forloop.index0] | split: ';' -%}
                   {%- for pair in pairs -%}
                     {%- assign bits = pair | split: ',' -%}
-                    <li><a href="{{ bits[1] }}">{{ bits[0] }}</a></li>
+                    <li><a href="{{ bits[1] }}">{{ bits[0] | escape }}</a></li>
                   {%- endfor -%}
                 {%- endif -%}
               </ul>

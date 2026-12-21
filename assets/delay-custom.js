@@ -310,11 +310,11 @@ function isArabicLocale() {
 
 function getWishlistPageUrl() {
   var path = location.pathname || "";
-  if (isArabicLocale() || /^\/ar(\/|$)/.test(path)) return "/ar/pages/wishlist";
+  if (isArabicLocale() || /^\/ar(\/|$)/.test(path)) return "/pages/wishlist-2";
   if (/^\/en(\/|$)/.test(path) || (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0) {
-    return "/en/pages/wishlist";
+    return "/en/pages/wishlist-2";
   }
-  return "/pages/wishlist";
+  return "/pages/wishlist-2";
 }
 
 function openWishlistDrawer() {
@@ -803,7 +803,7 @@ function bindWishlistDrawer() {
     if (openBtn) {
       var href = openBtn.getAttribute("href") || "";
       // Prefer the real wishlist page when the link points there.
-      if (/\/pages\/wishlist\/?$/.test(href) || /\/en\/pages\/wishlist\/?$/.test(href) || /\/ar\/pages\/wishlist\/?$/.test(href)) {
+      if (/\/pages\/wishlist(?:-2)?\/?$/.test(href) || /\/en\/pages\/wishlist(?:-2)?\/?$/.test(href) || /\/ar\/pages\/wishlist(?:-2)?\/?$/.test(href)) {
         return;
       }
       if (

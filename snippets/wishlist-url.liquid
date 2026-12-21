@@ -1,17 +1,17 @@
 {%- comment -%}
   Locale-aware wishlist page URL.
-  EN: /en/pages/wishlist
-  AR: /ar/pages/wishlist
+  EN: /en/pages/wishlist-2
+  AR: /pages/wishlist-2
   Usage: href="{% render 'wishlist-url' %}"
 {%- endcomment -%}
 {%- liquid
   assign path = request.path | default: ''
   if request.locale.iso_code == 'ar' or path contains '/ar/' or path == '/ar'
-    assign wishlist_href = '/ar/pages/wishlist'
+    assign wishlist_href = '/pages/wishlist-2'
   elsif path contains '/en/' or path == '/en' or request.locale.iso_code == 'en'
-    assign wishlist_href = '/en/pages/wishlist'
+    assign wishlist_href = '/en/pages/wishlist-2'
   else
-    assign wishlist_href = '/pages/wishlist'
+    assign wishlist_href = '/pages/wishlist-2'
   endif
 -%}
 {{- wishlist_href -}}

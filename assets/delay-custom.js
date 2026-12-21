@@ -371,6 +371,25 @@ function getWishlist() {
       item.productTitleEn = item.productTitle;
       changed = true;
     }
+    var cleaned = cleanWishlistTitle(item.productTitle);
+    if (cleaned && cleaned !== item.productTitle) {
+      item.productTitle = cleaned;
+      changed = true;
+    }
+    if (item.productTitleEn) {
+      var cleanedEn = cleanWishlistTitle(item.productTitleEn);
+      if (cleanedEn !== item.productTitleEn) {
+        item.productTitleEn = cleanedEn;
+        changed = true;
+      }
+    }
+    if (item.productTitleAr) {
+      var cleanedAr = cleanWishlistTitle(item.productTitleAr);
+      if (cleanedAr !== item.productTitleAr) {
+        item.productTitleAr = cleanedAr;
+        changed = true;
+      }
+    }
     return item;
   });
   if (changed) localStorage.setItem("wishlist", JSON.stringify(list));
@@ -381,26 +400,40 @@ function saveWishlist(list) {
   localStorage.setItem("wishlist", JSON.stringify(list || []));
 }
 
+function cleanWishlistTitle(title) {
+  var text = String(title || "").replace(/\s+/g, " ").trim();
+  if (!text) return "";
+  var words = text.split(" ");
+  if (words.length > 1 && words.length % 2 === 0) {
+    var mid = words.length / 2;
+    var left = words.slice(0, mid).join(" ");
+    var right = words.slice(mid).join(" ");
+    if (left && left === right) return left;
+  }
+  return text;
+}
+
 function resolveWishlistTitle(item) {
   if (!item) return "";
   if (isArabicLocale()) {
-    return item.productTitleAr || item.productTitle || item.productTitleEn || "";
+    return cleanWishlistTitle(item.productTitleAr || item.productTitle || item.productTitleEn || "");
   }
-  return item.productTitleEn || item.productTitle || item.productTitleAr || "";
+  return cleanWishlistTitle(item.productTitleEn || item.productTitle || item.productTitleAr || "");
 }
 
 function readVisibleTitle(btn) {
+  var dataTitle = cleanWishlistTitle(btn.getAttribute("data-title") || "");
   var card = btn.closest(".card, .grid__item, .c-product, product-info, .product, li");
   if (card) {
     var el = card.querySelector(
-      ".card__heading a, .card__heading, .c-product__title a, .c-product__title, .product__title, h1.product__title, h1"
+      ".card__heading a, .card__heading, .c-product__title a, .c-product__title, .product__title h1, .product__title h2, .product__title, h1.product__title, h1"
     );
     if (el) {
-      var text = (el.textContent || "").replace(/\s+/g, " ").trim();
+      var text = cleanWishlistTitle(el.textContent || "");
       if (text) return text;
     }
   }
-  return (btn.getAttribute("data-title") || "").trim();
+  return dataTitle;
 }
 
 function showToast(t, e, i) {

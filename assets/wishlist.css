@@ -336,7 +336,10 @@ body.wishlist-drawer-open {
 }
 .ks-wl-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
   box-sizing: border-box;
+  height: 100%;
   padding: 0 12px 32px;
 }
 .ks-wl-card__media {
@@ -374,8 +377,11 @@ body.wishlist-drawer-open {
   height: 16px;
 }
 .ks-wl-card__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
   margin: 12px 0 0;
-  padding: 0 4px 0 12px;
+  padding: 0 4px 16px 12px;
 }
 #MainContent .ks-wishlist .ks-wl-card__title,
 #MainContent .ks-wishlist .ks-wl-card__title a {
@@ -387,6 +393,9 @@ body.wishlist-drawer-open {
   line-height: 18.9px;
   font-weight: 400;
   text-decoration: none;
+}
+#MainContent .ks-wishlist .ks-wl-card__title {
+  min-height: 37.8px;
 }
 #MainContent .ks-wishlist .ks-wl-card__price {
   margin: 4px 0 0;
@@ -400,7 +409,7 @@ body.wishlist-drawer-open {
   display: block;
   box-sizing: border-box;
   width: 100%;
-  margin: 16px 0 0;
+  margin: auto 0 0;
   padding: 13px 16px;
   border: 0;
   background: #101820;

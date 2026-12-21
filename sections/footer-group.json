@@ -17,28 +17,28 @@
         "link_list_Tg6Wk9": {
           "type": "link_list",
           "settings": {
-            "heading": "&nbsp;ABOUT US&nbsp;",
+            "heading": "&nbsp;MY ACCOUNT&nbsp;",
             "menu": "footer-menu-2"
           }
         },
         "link_list_hTgkBn": {
           "type": "link_list",
           "settings": {
-            "heading": "Services",
+            "heading": "&nbsp;CUSTOMER CARE&nbsp;",
             "menu": "footer-menu-2-copy"
           }
         },
         "link_list_BnqCDq": {
           "type": "link_list",
           "settings": {
-            "heading": "STORES & SITES",
-            "menu": ""
+            "heading": "&nbsp;SERVICES&nbsp;",
+            "menu": "footer-menu-3"
           }
         },
         "link_list_ApC46Y": {
           "type": "link_list",
           "settings": {
-            "heading": "<strong>ABOUT US</strong>",
+            "heading": "&nbsp;ABOUT US",
             "menu": "footer-menu-26"
           }
         }

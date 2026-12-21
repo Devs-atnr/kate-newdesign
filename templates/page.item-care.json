@@ -15,7 +15,7 @@
         "page_description": {
           "type": "page",
           "settings": {
-            "page": "shipping-delivery-1",
+            "page": "",
             "show_page_title": false
           }
         }

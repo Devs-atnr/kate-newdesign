@@ -26,7 +26,6 @@
     assign legal_menu = linklists['footer-menu']
   endif
   assign legal_menu_secondary = section.settings.legal_menu_secondary
-  # Footer legal row reads the selected navigation menu.
 -%}
 
 <style>
@@ -270,15 +269,6 @@
           <a class="ks-site-footer__legal-link" href="/pages/sitemap">SITE MAP</a>
         {%- endif -%}
       </div>
-
-      <!-- ks-probe-2
-      {%- assign ks_probe2 = 'footer-menu,footer-menu-4,footer-menu-5,footer-menu-6,footer-menu-7,footer-legal,legal-menu,policies' | split: ',' -%}
-      {%- for ks_handle in ks_probe2 -%}
-        {%- assign ks_menu = linklists[ks_handle] -%}
-        {%- if ks_menu.links.size > 0 -%}{{ ks_handle }}={{ ks_menu.title }}|{%- for ks_link in ks_menu.links -%}{{ ks_link.title }}=>{{ ks_link.url }};{%- endfor -%}
-        {%- endif -%}
-      {%- endfor -%}
-      -->
 
       <p class="ks-site-footer__copy">
         {%- if section.settings.copyright != blank -%}

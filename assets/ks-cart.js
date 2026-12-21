@@ -151,12 +151,25 @@
       .catch(function () {});
   }
 
+  function requestedQuantity(init) {
+    var body = init && init.body;
+    if (!body) return 1;
+    try {
+      if (typeof body === "string") {
+        var parsed = JSON.parse(body);
+        return Number(parsed.quantity) || 1;
+      }
+      if (typeof body.get === "function") return Number(body.get("quantity")) || 1;
+    } catch (e) {}
+    return 1;
+  }
+
   function openAtc(added) {
     if (!atc) return;
     fetchCart().then(function (cart) {
       var title = atc.querySelector("[data-ks-atc-title]");
       var view = atc.querySelector("[data-ks-atc-view]");
-      var qty = added && added.quantity ? added.quantity : 1;
+      var qty = added && added.addedQuantity ? added.addedQuantity : 1;
       if (title) title.textContent = qty + " " + (strings.added || "item(s) successfully added to bag.");
       if (view) view.textContent = (strings.viewBag || "View shopping bag") + " (" + cart.item_count + ")";
       updateBubble(cart.item_count);
@@ -291,10 +304,14 @@
     var url = typeof input === "string" ? input : input && input.url;
     var request = nativeFetch.apply(this, arguments);
     if (url && /\/cart\/add(\.js)?(\?|$)/.test(url) && !(init && init.headers && init.headers["X-KS-Cart"])) {
+      var addedQuantity = requestedQuantity(init);
       request.then(function (response) {
         return response.clone().json();
       }).then(function (data) {
-        if (data && !data.status && (data.id || data.items) && !document.querySelector("[data-ks-bag]")) openAtc(data);
+        if (data && !data.status && (data.id || data.items) && !document.querySelector("[data-ks-bag]")) {
+          data.addedQuantity = addedQuantity;
+          openAtc(data);
+        }
       }).catch(function () {});
     }
     return request;

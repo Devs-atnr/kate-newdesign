@@ -1057,10 +1057,11 @@
   }
 
   {%- if template.suffix == 'warranty' -%}
-    #shopify-section-{{ section.id }} .ks-cc {
+    #shopify-section-{{ section.id }} .ks-cc,
+    #shopify-section-{{ section.id }} .ks-cc__main {
       --ks-cc-form-w: 760px;
       color: #212529;
-      font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif;
+      font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
       font-size: 14px;
     }
 

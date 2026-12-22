@@ -133,6 +133,8 @@
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   padding: 0 56px;
+  scroll-padding-left: 56px;
+  scroll-padding-right: 56px;
 }
 
 .ks-vs__track::-webkit-scrollbar {
@@ -223,8 +225,9 @@
   line-height: 22.4px !important;
 }
 
-.ks-vs__sale.is-sale {
-  color: #057550;
+.ks-vs__sale.is-sale,
+#MainContent .ks-vs__sale.is-sale {
+  color: #057550 !important;
 }
 
 .ks-vs__compare,
@@ -560,12 +563,15 @@ html[dir="rtl"] .ks-vs__heading {
         if (!products.length) return;
         track.innerHTML = products.map(cardHtml).join('');
         track.scrollLeft = 0;
+        requestAnimationFrame(function () { track.scrollLeft = 0; syncNav(); });
         syncNav();
       })
       .catch(function () { syncNav(); });
   }
 
+  track.scrollLeft = 0;
   syncNav();
   window.addEventListener('resize', syncNav);
+  window.addEventListener('load', function () { track.scrollLeft = 0; syncNav(); });
 })();
 </script>

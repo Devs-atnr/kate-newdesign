@@ -90,6 +90,51 @@
     {% endif %}
     {% if template == 'product' %}
       {% render 'script-after-load', src: 'sticky-header.js' %}
+      <script>
+        (function () {
+          function meaningfulDetailsText(content) {
+            if (!content) return '';
+            var rows = content.querySelectorAll('[data-ks-details-row]');
+            if (!rows.length) {
+              return (content.innerText || '').replace(/\s+/g, ' ').trim();
+            }
+            var bits = [];
+            Array.prototype.forEach.call(rows, function (row) {
+              var label = (row.getAttribute('data-label') || '').trim();
+              var valueEl = row.querySelector('.ks-details__value') || row;
+              var value = (valueEl.innerText || '').replace(/\s+/g, ' ').trim();
+              if (/^style\s*number$/i.test(label)) return;
+              if (/editor'?s?\s*notes/i.test(label)) {
+                value = value
+                  .replace(/style\s*number/ig, ' ')
+                  .replace(/\b[A-Za-z]{1,3}\d{2,5}\b/g, ' ')
+                  .replace(/\s+/g, ' ')
+                  .trim();
+              }
+              if (value) bits.push(value);
+            });
+            return bits.join(' ').trim();
+          }
+
+          function hideEmptyProductDetails() {
+            if (window.Shopify && Shopify.designMode) return;
+            var root = document.querySelector('[data-ks-details]');
+            if (!root) return;
+            var content = root.querySelector('[data-ks-details-content]');
+            if (meaningfulDetailsText(content)) return;
+            var section = root.closest('.shopify-section') || root;
+            section.hidden = true;
+            section.style.display = 'none';
+          }
+
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', hideEmptyProductDetails);
+          } else {
+            hideEmptyProductDetails();
+          }
+          window.addEventListener('load', hideEmptyProductDetails);
+        })();
+      </script>
     {% endif %}
 {% if template contains 'collection'
    or template contains 'search'

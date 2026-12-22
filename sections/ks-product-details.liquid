@@ -289,6 +289,36 @@
 ]
 {%- endcapture -%}
 
+{%- liquid
+  assign show_ks_details = false
+  if request.design_mode
+    assign show_ks_details = true
+  endif
+  if desc_plain != blank
+    assign show_ks_details = true
+  endif
+  if measurements_raw != blank or materials_raw != blank or features_raw != blank or additional_raw != blank or editors_notes != blank
+    assign show_ks_details = true
+  endif
+  for block in detail_blocks
+    if block.settings.text != blank
+      assign show_ks_details = true
+    endif
+    if block.settings.metafield_key != blank and product_ref != blank
+      assign row_mf = product_ref.metafields[ns][block.settings.metafield_key]
+      if row_mf != blank
+        assign show_ks_details = true
+      endif
+    endif
+  endfor
+  for block in feature_blocks
+    if block.settings.text != blank
+      assign show_ks_details = true
+    endif
+  endfor
+-%}
+
+{%- if show_ks_details -%}
 <section
   id="KsDetails-{{ section.id }}"
   class="ks-details"
@@ -1600,6 +1630,17 @@
 
     hydrateDetails();
 
+    function hideEmptyDetails() {
+      if (window.Shopify && Shopify.designMode) return;
+      var text = content ? (content.innerText || '').replace(/\s+/g, ' ').trim() : '';
+      if (text) return;
+      var section = root.closest('.shopify-section') || root;
+      section.hidden = true;
+      section.style.display = 'none';
+    }
+
+    hideEmptyDetails();
+
     function go(index) {
       var scroller = getScroller();
       var slides = getSlides();
@@ -1712,6 +1753,7 @@
     });
   })();
 </script>
+{%- endif -%}
 
 {% schema %}
 {

@@ -339,7 +339,6 @@
       {%- liquid
         assign ks_pay_price = product.selected_or_first_available_variant.price | default: product.price
         assign ks_pay_quarter = ks_pay_price | divided_by: 4
-        assign ks_pay_month = ks_pay_price | divided_by: 12
       -%}
 
       <div class="ks-availability" data-ks-availability>
@@ -385,7 +384,9 @@
               <div class="ks-pay-group"{% if copy == 2 %} aria-hidden="true"{% endif %}>
                 <span class="ks-pay-item">
                   <span>4 interest-free payments of {{ ks_pay_quarter | money }} with</span>
-                  <span class="ks-logo ks-logo--klarna">Klarna</span>
+                  <span class="ks-logo ks-logo--tabby">
+                    <img src="https://cdn.shopify.com/s/files/1/0578/5924/4216/files/tabby-badge_-_png.png?v=1673394172" alt="Tabby" width="50" height="20" loading="lazy">
+                  </span>
                 </span>
                 <span class="ks-pay-sep" aria-hidden="true"></span>
                 <span class="ks-pay-item">
@@ -394,8 +395,10 @@
                 </span>
                 <span class="ks-pay-sep" aria-hidden="true"></span>
                 <span class="ks-pay-item">
-                  <span>Starting at {{ ks_pay_month | money }}/mo with</span>
-                  <span class="ks-logo ks-logo--affirm">affirm</span>
+                  <span>4 interest-free payments of {{ ks_pay_quarter | money }} with</span>
+                  <span class="ks-logo ks-logo--tamara">
+                    <img src="https://cdn.shopify.com/s/files/1/0578/5924/4216/files/EN_1.webp?v=1751474898" alt="Tamara" width="62" height="20" loading="lazy">
+                  </span>
                 </span>
                 <span class="ks-pay-sep" aria-hidden="true"></span>
               </div>

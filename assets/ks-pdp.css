@@ -1556,20 +1556,17 @@ body:has(#Details-menu-drawer-container[open]) .ks-pdp-gallery-nav {
   letter-spacing: -0.03em;
 }
 
-.ks-pdp .ks-logo--klarna {
-  color: #ffa8cd;
-  font-style: italic;
+.ks-pdp .ks-logo--tabby img,
+.ks-pdp .ks-logo--tamara img {
+  display: block;
+  height: 18px;
+  width: auto;
 }
 
 .ks-pdp .ks-logo--afterpay {
   font-weight: 800;
   letter-spacing: -0.04em;
   text-transform: lowercase;
-}
-
-.ks-pdp .ks-logo--affirm {
-  font-weight: 700;
-  letter-spacing: -0.05em;
 }
 
 .ks-pdp .ks-size-track input:focus-visible,

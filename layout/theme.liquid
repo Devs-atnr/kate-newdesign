@@ -582,6 +582,21 @@
 
     <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
       {{ content_for_layout }}
+      {% if template.name == 'product' %}
+        {% section 'ks-similar-products' %}
+        <script>
+          (function () {
+            var sections = document.querySelectorAll('.section-ks-similar-products');
+            if (!sections.length) return;
+            for (var i = 1; i < sections.length; i++) sections[i].parentNode.removeChild(sections[i]);
+            var similar = document.querySelector('.section-ks-similar-products');
+            var details = document.querySelector('.section-ks-product-details');
+            var main = document.querySelector('[id$="__main"]');
+            var anchor = details || main;
+            if (similar && anchor) anchor.insertAdjacentElement('afterend', similar);
+          })();
+        </script>
+      {% endif %}
     </main>
 
     {% sections 'footer-group' %}

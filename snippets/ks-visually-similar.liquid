@@ -103,15 +103,16 @@
   max-width: none;
 }
 
-.ks-vs__heading {
+.ks-vs__heading,
+#MainContent .ks-vs__heading {
   margin: 0 0 40px;
   padding: 0 16px;
   text-align: center;
-  font-family: KateSerifRegular, Baskerville, Georgia, serif;
-  font-size: 52px;
-  font-weight: 400;
+  font-family: KateSerifRegular, Baskerville, Georgia, serif !important;
+  font-size: 52px !important;
+  font-weight: 400 !important;
   letter-spacing: 0;
-  line-height: 59.8px;
+  line-height: 59.8px !important;
   color: #000;
   text-transform: none;
 }
@@ -131,7 +132,7 @@
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
-  padding: 0 48px;
+  padding: 0 56px;
 }
 
 .ks-vs__track::-webkit-scrollbar {
@@ -141,8 +142,9 @@
 }
 
 .ks-vs__card {
-  flex: 0 0 calc((100% - 54px) / 4);
-  max-width: calc((100% - 54px) / 4);
+  flex: 0 0 290px;
+  width: 290px;
+  max-width: 290px;
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
@@ -158,34 +160,35 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 290 / 320;
+  width: 290px;
+  height: 320px;
   margin: 0;
   background: #fff;
   text-decoration: none;
+  overflow: hidden;
 }
 
 .ks-vs__media img,
 .ks-vs__placeholder {
   display: block;
-  width: 100%;
-  height: 100%;
+  width: 100% !important;
+  height: 100% !important;
   max-width: 100%;
   object-fit: contain;
   object-position: center center;
 }
 
-.ks-vs__title {
+.ks-vs__title,
+#MainContent .ks-vs__title {
   display: block;
   width: 100%;
   max-width: 100%;
   margin: 16px 0 0;
   padding: 0;
-  font-family: MaisonNeueBook, Arial, sans-serif;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 21.6px;
+  font-family: MaisonNeueBook, Arial, sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 21.6px !important;
   color: #000;
   text-decoration: none;
   text-align: center;
@@ -194,7 +197,8 @@
   text-overflow: ellipsis;
 }
 
-.ks-vs__price {
+.ks-vs__price,
+#MainContent .ks-vs__price {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -202,44 +206,48 @@
   gap: 6px;
   width: 100%;
   margin: 4px 0 0;
-  font-family: MaisonNeueMedium, Arial, sans-serif;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 22.4px;
+  font-family: MaisonNeueMedium, Arial, sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 22.4px !important;
   color: #000;
   text-align: center;
 }
 
-.ks-vs__sale {
+.ks-vs__sale,
+#MainContent .ks-vs__sale {
   color: #000;
-  font-family: MaisonNeueMedium, Arial, sans-serif;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 22.4px;
+  font-family: MaisonNeueMedium, Arial, sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 22.4px !important;
 }
 
 .ks-vs__sale.is-sale {
   color: #057550;
 }
 
-.ks-vs__compare {
+.ks-vs__compare,
+#MainContent .ks-vs__compare {
   color: #767676;
-  font-family: MaisonNeueBook, Arial, sans-serif;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 19.6px;
+  font-family: MaisonNeueBook, Arial, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 19.6px !important;
   text-decoration: line-through;
 }
 
-.ks-vs__off {
+.ks-vs__off,
+#MainContent .ks-vs__off {
   color: #057550;
-  font-family: MaisonNeueBook, Arial, sans-serif;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 19.6px;
+  font-family: MaisonNeueBook, Arial, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 19.6px !important;
 }
 
-.ks-vs__atc {
+.ks-vs__atc,
+#MainContent .ks-vs__atc {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -251,10 +259,10 @@
   border-radius: 130px;
   background: #fff;
   color: #000;
-  font-family: MaisonNeueBook, Arial, sans-serif;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 16.8px;
+  font-family: MaisonNeueBook, Arial, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 16.8px !important;
   letter-spacing: 0;
   cursor: pointer;
   appearance: none;
@@ -296,10 +304,9 @@
 .ks-vs__nav--prev { left: 8px; }
 .ks-vs__nav--next { right: 8px; }
 
-@media screen and (max-width: 1023px) and (min-width: 768px) {
-  .ks-vs__card {
-    flex-basis: calc((100% - 36px) / 3);
-    max-width: calc((100% - 36px) / 3);
+@media screen and (max-width: 1279px) and (min-width: 768px) {
+  .ks-vs__track {
+    padding: 0 40px;
   }
 }
 
@@ -308,12 +315,13 @@
     padding: 24px 0 24px;
   }
 
-  .ks-vs__heading {
+  .ks-vs__heading,
+  #MainContent .ks-vs__heading {
     margin: 0 0 16px;
     padding: 0 0 0 12px;
     text-align: left;
-    font-size: 36px;
-    line-height: 36px;
+    font-size: 36px !important;
+    line-height: 36px !important;
   }
 
   .ks-vs__track {
@@ -322,36 +330,43 @@
   }
 
   .ks-vs__card {
-    flex-basis: calc((100% - 12px) / 2);
+    flex: 0 0 calc((100% - 12px) / 2);
+    width: calc((100% - 12px) / 2);
     max-width: calc((100% - 12px) / 2);
   }
 
   .ks-vs__media {
+    width: 100%;
+    height: auto;
     aspect-ratio: 228 / 285;
   }
 
-  .ks-vs__title {
+  .ks-vs__title,
+  #MainContent .ks-vs__title {
     margin: 4px 0 0;
     padding: 0 16px;
-    font-size: 16px;
-    line-height: 21.6px;
+    font-size: 16px !important;
+    line-height: 21.6px !important;
   }
 
-  .ks-vs__price {
+  .ks-vs__price,
+  #MainContent .ks-vs__price {
     gap: 4px;
     margin: 4px 0 0;
-    font-family: MaisonNeueBook, Arial, sans-serif;
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 21.6px;
+    font-family: MaisonNeueBook, Arial, sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    line-height: 21.6px !important;
   }
 
   .ks-vs__sale,
-  .ks-vs__sale.is-sale {
+  .ks-vs__sale.is-sale,
+  #MainContent .ks-vs__sale,
+  #MainContent .ks-vs__sale.is-sale {
     color: #000;
-    font-family: MaisonNeueBook, Arial, sans-serif;
-    font-weight: 400;
-    line-height: 21.6px;
+    font-family: MaisonNeueBook, Arial, sans-serif !important;
+    font-weight: 400 !important;
+    line-height: 21.6px !important;
   }
 
   .ks-vs__compare,
@@ -359,15 +374,16 @@
     color: #767676;
   }
 
-  .ks-vs__atc {
+  .ks-vs__atc,
+  #MainContent .ks-vs__atc {
     width: 140px;
     min-width: 140px;
     height: 48px;
     margin-top: 12px;
     padding: 12px 16px 12px 12px;
     border-radius: 8px;
-    font-size: 16px;
-    line-height: 21.6px;
+    font-size: 16px !important;
+    line-height: 21.6px !important;
   }
 
   .ks-vs__nav {
@@ -391,6 +407,11 @@ html[dir="rtl"] .ks-vs__heading {
   var root = document.querySelector('[data-ks-vs-snippet]');
   if (!root || root.getAttribute('data-ks-vs-ready') === 'true') return;
   root.setAttribute('data-ks-vs-ready', 'true');
+  if (document.fonts && document.fonts.load) {
+    document.fonts.load('52px KateSerifRegular');
+    document.fonts.load('16px MaisonNeueBook');
+    document.fonts.load('500 16px MaisonNeueMedium');
+  }
 
   var track = root.querySelector('[data-ks-vs-track]');
   var prev = root.querySelector('[data-ks-vs-prev]');

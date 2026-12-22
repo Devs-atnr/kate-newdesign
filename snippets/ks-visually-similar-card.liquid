@@ -40,9 +40,9 @@
   </a>
   <a class="ks-vs__title" href="{{ rec.url }}">{{ rec.title | escape }}</a>
   <div class="ks-vs__price">
-    <span class="ks-vs__sale">{{ price | money_without_trailing_zeros }}</span>
+    <span class="ks-vs__sale{% if on_sale %} is-sale{% endif %}">{{ price | money }}</span>
     {%- if on_sale -%}
-      <span class="ks-vs__compare">{{ compare | money_without_trailing_zeros }}</span>
+      <span class="ks-vs__compare">{{ compare | money }}</span>
       {%- if discount > 0 -%}
         <span class="ks-vs__off">({{ discount }}%)</span>
       {%- endif -%}

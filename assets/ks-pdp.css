@@ -2623,7 +2623,7 @@ body:has(#Details-menu-drawer-container[open]) .ks-pdp-gallery-nav {
 }
 
 .ks-pdp .price .price-item--discount {
-  display: inline !important;
+  display: none !important;
 }
 
 .ks-pdp .price--on-sale .price__regular {
@@ -2646,9 +2646,7 @@ body:has(#Details-menu-drawer-container[open]) .ks-pdp-gallery-nav {
 }
 
 .ks-pdp .price-item--discount {
-  order: 2 !important;
-  color: #007a55 !important;
-  font-weight: 400 !important;
+  display: none !important;
 }
 
 @font-face {
@@ -2705,12 +2703,20 @@ body:has(#Details-menu-drawer-container[open]) .ks-pdp-gallery-nav {
 
   #MainContent .ks-pdp .form__label,
   #MainContent .ks-pdp legend.form__label,
+  #MainContent .ks-pdp legend.form__label span,
+  #MainContent .ks-pdp #selected-color,
   #MainContent .ks-pdp .ks-color-name {
     font-family: MaisonNeueBook, Arial, sans-serif !important;
     font-size: 14px !important;
     font-weight: 400 !important;
     line-height: 14px !important;
     color: #000000 !important;
+  }
+
+  #MainContent .ks-pdp legend.form__label span,
+  #MainContent .ks-pdp #selected-color {
+    display: inline-block !important;
+    height: 14px !important;
   }
 
   #MainContent .ks-pdp .swatch_P_box label.shoeas.color-swatch,

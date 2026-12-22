@@ -2651,3 +2651,97 @@ body:has(#Details-menu-drawer-container[open]) .ks-pdp-gallery-nav {
   font-weight: 400 !important;
 }
 
+@font-face {
+  font-family: KateSerifRegular;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://assets.katespade.com/na/fonts/KateSerifRegular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: MaisonNeueBook;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://assets.katespade.com/na/fonts/MaisonNeueBook.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: MaisonNeueMedium;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('https://assets.katespade.com/na/fonts/MaisonNeueMedium.woff2') format('woff2');
+}
+
+@media screen and (min-width: 990px) {
+  #MainContent .ks-pdp .product__title,
+  #MainContent .ks-pdp .product__title h1,
+  #MainContent .ks-pdp .product__title h2 {
+    font-family: KateSerifRegular, GaramondMTPro, Georgia, serif !important;
+    font-size: 28px !important;
+    font-weight: 400 !important;
+    line-height: 33.6px !important;
+    color: #101818 !important;
+    margin: 0 0 8px !important;
+  }
+
+  #MainContent .ks-pdp .price,
+  #MainContent .ks-pdp .price-item,
+  #MainContent .ks-pdp .price__container,
+  #MainContent .ks-pdp .price-item--sale,
+  #MainContent .ks-pdp .price-item--regular {
+    font-family: MaisonNeueMedium, Arial, sans-serif !important;
+  }
+
+  #MainContent .ks-pdp .price-item--sale,
+  #MainContent .ks-pdp .price__regular .price-item--regular {
+    font-size: 20px !important;
+    font-weight: 500 !important;
+    line-height: 24px !important;
+    color: #000000 !important;
+  }
+
+  #MainContent .ks-pdp .form__label,
+  #MainContent .ks-pdp legend.form__label,
+  #MainContent .ks-pdp .ks-color-name {
+    font-family: MaisonNeueBook, Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 14px !important;
+    color: #000000 !important;
+  }
+
+  #MainContent .ks-pdp .swatch_P_box label.shoeas.color-swatch,
+  #MainContent .ks-pdp .swatch_P_box label.color-swatch,
+  #MainContent .ks-pdp .color-swatch.variant-swatch {
+    width: 48px !important;
+    height: 60px !important;
+    min-width: 48px !important;
+    min-height: 60px !important;
+    max-width: 48px !important;
+    max-height: 60px !important;
+  }
+
+  #MainContent .ks-pdp .ks-size-fieldset input[type="radio"] + label {
+    min-width: 75px !important;
+    width: auto !important;
+    height: 45px !important;
+    padding: 15px !important;
+    font-family: MaisonNeueBook, Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  #MainContent .ks-pdp .ks-size-guide {
+    font-family: MaisonNeueMedium, Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 18.5px !important;
+    color: #000000 !important;
+  }
+}
+

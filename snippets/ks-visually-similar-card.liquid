@@ -5,10 +5,8 @@
   assign price = variant.price | default: rec.price
   assign compare = variant.compare_at_price | default: rec.compare_at_price
   assign on_sale = false
-  assign discount = 0
   if compare != blank and compare > price
     assign on_sale = true
-    assign discount = compare | minus: price | times: 100.0 | divided_by: compare | round
   endif
   assign needs_options = true
   if rec.has_only_default_variant
@@ -43,9 +41,6 @@
     <span class="ks-vs__sale{% if on_sale %} is-sale{% endif %}">{{ price | money }}</span>
     {%- if on_sale -%}
       <span class="ks-vs__compare">{{ compare | money }}</span>
-      {%- if discount > 0 -%}
-        <span class="ks-vs__off">({{ discount }}%)</span>
-      {%- endif -%}
     {%- endif -%}
   </div>
   <button

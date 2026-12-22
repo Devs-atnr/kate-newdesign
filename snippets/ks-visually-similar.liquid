@@ -51,13 +51,13 @@
         {%- endif -%}
       </div>
       <button type="button" class="ks-vs__nav ks-vs__nav--prev" data-ks-vs-prev aria-label="Previous products" hidden>
-        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path fill-rule="evenodd" clip-rule="evenodd" d="M16.34 3.66a1.124 1.124 0 00-1.597-.007L6.97 11.426a.75.75 0 000 1.06l7.773 7.774a1.124 1.124 0 101.59-1.59l-6.715-6.714 6.714-6.714c.436-.436.44-1.142.007-1.582z" fill="currentColor"></path>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M169.4 297.4C156.9 309.9 156.9 330.2 169.4 342.7L361.4 534.7C373.9 547.2 394.2 547.2 406.7 534.7C419.2 522.2 419.2 501.9 406.7 489.4L237.3 320L406.6 150.6C419.1 138.1 419.1 117.8 406.6 105.3C394.1 92.8 373.8 92.8 361.3 105.3L169.3 297.3z"></path>
         </svg>
       </button>
       <button type="button" class="ks-vs__nav ks-vs__nav--next" data-ks-vs-next aria-label="Next products">
-        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path fill-rule="evenodd" clip-rule="evenodd" d="M7.41 3.66a1.124 1.124 0 011.597-.007l7.773 7.773a.75.75 0 010 1.06L9.007 20.26a1.124 1.124 0 01-1.59-1.59l6.715-6.714-6.714-6.714A1.124 1.124 0 017.41 3.66z" fill="currentColor"></path>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M169.4 297.4C156.9 309.9 156.9 330.2 169.4 342.7L361.4 534.7C373.9 547.2 394.2 547.2 406.7 534.7C419.2 522.2 419.2 501.9 406.7 489.4L237.3 320L406.6 150.6C419.1 138.1 419.1 117.8 406.6 105.3C394.1 92.8 373.8 92.8 361.3 105.3L169.3 297.3z"></path>
         </svg>
       </button>
     </div>
@@ -321,6 +321,7 @@
 
 .ks-vs__nav--prev { left: 0; }
 .ks-vs__nav--next { right: 0; }
+.ks-vs__nav--next svg { transform: scaleX(-1); }
 
 @media screen and (max-width: 1279px) and (min-width: 768px) {
   .ks-vs__track {

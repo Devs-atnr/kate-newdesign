@@ -516,11 +516,11 @@ body:has(#Details-menu-drawer-container[open]) .ks-pdp-gallery-nav {
   .ks-pdp.product--thumbnail_slider .product__media-item:not(.is-active),
   .ks-pdp.product--thumbnail .product__media-item:not(.is-active),
   .ks-pdp .grid--peek .product__media-item {
-    flex: 0 0 74% !important;
-    flex-basis: 74% !important;
-    width: 74% !important;
-    max-width: 74% !important;
-    min-width: 74% !important;
+    flex: 0 0 100% !important;
+    flex-basis: 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
     scroll-snap-align: center !important;
   }
 

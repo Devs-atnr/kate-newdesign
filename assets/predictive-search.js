@@ -104,6 +104,19 @@ setupEventListeners() {
     if (window.matchMedia('(max-width: 989px)').matches || this._scrollLocked) return;
     this._scrollLocked = true;
     this._savedScroll = window.scrollY || window.pageYOffset || 0;
+    const section = this.closest('.section-header');
+    if (section) {
+      const rect = section.getBoundingClientRect();
+      this._pinnedHeader = section;
+      this._headerWasScrolled = section.classList.contains('scrolled-past-header');
+      this._headerSpacer = document.createElement('div');
+      this._headerSpacer.setAttribute('aria-hidden', 'true');
+      this._headerSpacer.style.display = 'block';
+      this._headerSpacer.style.height = `${rect.height}px`;
+      section.after(this._headerSpacer);
+      section.style.setProperty('--ks-search-header-top', `${Math.max(0, rect.top)}px`);
+      section.classList.add('ks-search-header-pinned');
+    }
     document.body.style.position = 'fixed';
     document.body.style.top = `-${this._savedScroll}px`;
     document.body.style.left = '0';
@@ -115,6 +128,14 @@ setupEventListeners() {
     if (!this._scrollLocked) return;
     const y = this._savedScroll || 0;
     this._scrollLocked = false;
+    if (this._pinnedHeader) {
+      this._pinnedHeader.classList.remove('ks-search-header-pinned');
+      this._pinnedHeader.classList.toggle('scrolled-past-header', this._headerWasScrolled);
+      this._pinnedHeader.style.removeProperty('--ks-search-header-top');
+      this._headerSpacer?.remove();
+      this._pinnedHeader = null;
+      this._headerSpacer = null;
+    }
     document.body.style.position = '';
     document.body.style.top = '';
     document.body.style.left = '';
@@ -362,18 +383,12 @@ setupEventListeners() {
       }
       return;
     }
-    const section = document.querySelector('.section-header');
-    const bar = document.querySelector('.header');
-    const wrap = document.querySelector('sticky-header, .header-wrapper');
+    const section = this.closest('.section-header') || document.querySelector('.section-header');
+    const bar = section?.querySelector('sticky-header, .header-wrapper, .header');
     if (!this.beforeOpenContainer) return;
-    // Prefer the visible header bar; never let the panel start at 0 over the search field.
-    const bottoms = [bar, wrap, section]
-      .filter(Boolean)
-      .map((el) => Math.round(el.getBoundingClientRect().bottom));
-    const cssHeader = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-height'), 10) || 0;
-    const measured = Math.max(...bottoms, 0);
-    // Search hides the menu row, so the panel must follow the shorter visible header.
-    const top = measured >= 72 ? measured : Math.max(cssHeader, 72);
+    // The pinned header follows the viewport even while the page scroll is locked.
+    const header = bar || section;
+    const top = header ? Math.max(0, Math.round(header.getBoundingClientRect().bottom)) : 0;
     this.beforeOpenContainer.style.top = top + 'px';
     document.documentElement.style.setProperty('--ks-search-panel-top', top + 'px');
     const results = this.querySelector('.predictive-search--header');
@@ -478,9 +493,9 @@ setupEventListeners() {
   renderRecentSearches() {
     this.setAttribute('beforeopen', 'true');
     this.isOpen = true;
+    this.lockDesktopScroll();
     document.documentElement.classList.add('ks-search-open');
     document.body.classList.add('ks-search-open');
-    this.lockDesktopScroll();
     const section = document.querySelector('.section-header');
     if (section) {
       section.classList.add('shopify-section-header-sticky', 'scrolled-past-header');
@@ -600,9 +615,9 @@ setupEventListeners() {
     this.setLiveRegionText(this.loadingText);
     this.setAttribute('loading', true);
     if (!window.matchMedia('(max-width: 989px)').matches) {
+      this.lockDesktopScroll();
       document.documentElement.classList.add('ks-search-open');
       document.body.classList.add('ks-search-open');
-      this.lockDesktopScroll();
       this.placePanel();
     }
   }
@@ -805,9 +820,9 @@ setupEventListeners() {
   }
 
   open() {
+    this.lockDesktopScroll();
     document.documentElement.classList.add('ks-search-open');
     document.body.classList.add('ks-search-open');
-    this.lockDesktopScroll();
     const section = document.querySelector('.section-header');
     if (section) {
       section.classList.add('shopify-section-header-sticky', 'scrolled-past-header');

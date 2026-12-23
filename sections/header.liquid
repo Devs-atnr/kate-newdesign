@@ -928,6 +928,14 @@ transform: scale(1.03);
       top: 0 !important;
       transform: none !important;
     }
+    html.ks-search-open #shopify-section-{{ section.id }}.ks-search-header-pinned {
+      position: fixed !important;
+      top: var(--ks-search-header-top, 0px) !important;
+      left: 0;
+      right: 0;
+      width: 100%;
+      transition: none !important;
+    }
     html.ks-search-open #shopify-section-{{ section.id }} .header-wrapper,
     html.ks-search-open #shopify-section-{{ section.id }} .header-wrapper:hover,
     html.ks-search-open #shopify-section-{{ section.id }} .header-wrapper.is-overlay,

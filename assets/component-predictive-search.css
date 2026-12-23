@@ -427,7 +427,7 @@ predictive-search[beforeopen="true"] .whenBeforeOpen {
     height: auto;
     background: transparent;
     z-index: 35;
-    transition: top 0.28s ease, opacity 0.28s ease;
+    transition: opacity 0.28s ease;
     pointer-events: auto;
 }
 predictive-search[beforeopen="true"] .whenBeforeOpen::before {

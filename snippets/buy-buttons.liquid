@@ -445,12 +445,32 @@
             var variant = event.detail && (event.detail.variant || event.detail);
             if (variant && variant.price != null) update(variant.price);
           });
-          if (window.subscribe && window.PUB_SUB_EVENTS) {
+          function bindVariantPrice() {
+            if (!window.subscribe || !window.PUB_SUB_EVENTS || !PUB_SUB_EVENTS.variantChange) return false;
             subscribe(PUB_SUB_EVENTS.variantChange, function (event) {
               var variant = event && event.data && event.data.variant;
               if (variant && variant.price != null) update(variant.price);
             });
+            return true;
           }
+          if (!bindVariantPrice()) {
+            var tries = 0;
+            var timer = window.setInterval(function () {
+              tries += 1;
+              if (bindVariantPrice() || tries > 40) window.clearInterval(timer);
+            }, 100);
+          }
+          document.addEventListener('change', function (event) {
+            if (!event.target || !event.target.matches('.ks-pdp input[type="radio"], product-info input[type="radio"]')) return;
+            window.setTimeout(function () {
+              var tag = document.querySelector('[data-selected-variant]');
+              if (!tag) return;
+              try {
+                var variant = JSON.parse(tag.textContent);
+                if (variant && variant.price != null) update(variant.price);
+              } catch (err) {}
+            }, 250);
+          });
         })();
       </script>
 

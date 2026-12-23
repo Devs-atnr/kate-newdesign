@@ -91,8 +91,11 @@
     var rect = icon.getBoundingClientRect();
     var top = Math.round(rect.bottom + 12);
     panel.style.top = top + "px";
-    panel.style.right = Math.max(16, Math.round(window.innerWidth - rect.right - 8)) + "px";
+    panel.style.right = Math.max(16, Math.round(window.innerWidth - rect.right - 22)) + "px";
     panel.style.maxHeight = Math.max(280, window.innerHeight - top - 16) + "px";
+    var panelRect = panel.getBoundingClientRect();
+    var arrowRight = Math.round(panelRect.right - (rect.left + rect.width / 2));
+    panel.style.setProperty("--ks-mini-arrow-right", Math.max(12, Math.min(panelRect.width - 12, arrowRight)) + "px");
   }
 
   var miniRequest = 0;

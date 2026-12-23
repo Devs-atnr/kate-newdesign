@@ -127,7 +127,7 @@ function getCartItemCount() {
   return 0;
 }
 
-if (window.innerWidth > 768) { // Only run on desktop
+if (window.innerWidth > 768 && !document.querySelector('[data-ks-mini]')) { // Only run where the custom mini cart is absent
   const cartIcon = document.querySelector('#cart-icon-bubble');
   const cartDrawer = document.querySelector('cart-drawer.drawer');
   const drawerInner = document.querySelector('.drawer__inner');

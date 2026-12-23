@@ -560,6 +560,14 @@
   cursor: pointer;
 }
 
+.ks-mini.is-hover-open {
+  pointer-events: none;
+}
+
+.ks-mini.is-hover-open .ks-mini__panel {
+  pointer-events: auto;
+}
+
 .ks-mini__panel {
   position: absolute;
   top: 72px;

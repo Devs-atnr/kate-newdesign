@@ -419,16 +419,18 @@
         formData.append('sections_url', window.location.pathname);
       }
       var addUrl = (window.routes && window.routes.cart_add_url) || '/cart/add';
+      if (!addUrl.endsWith('.js')) addUrl += '.js';
       fetch(addUrl, {
         method: 'POST',
-        headers: { Accept: 'application/javascript', 'X-Requested-With': 'XMLHttpRequest' },
+        headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-KS-Cart': '1' },
         credentials: 'same-origin',
         body: formData
       })
         .then(function (res) { return res.json(); })
         .then(function (response) {
           if (response.status) throw new Error(response.description || 'Unable to add');
-          if (cart && typeof cart.renderContents === 'function') cart.renderContents(response);
+          if (typeof window.ksOpenAddedToCart === 'function') window.ksOpenAddedToCart(response);
+          else if (cart && typeof cart.renderContents === 'function') cart.renderContents(response);
           if (typeof publish === 'function' && typeof PUB_SUB_EVENTS !== 'undefined') {
             publish(PUB_SUB_EVENTS.cartUpdate, { source: 'ks-trending', cartData: response });
           }

@@ -4,6 +4,9 @@
   var atc = document.querySelector("[data-ks-atc]");
 
   function root() {
+    if (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) {
+      return window.Shopify.routes.root.replace(/\/$/, "");
+    }
     return location.pathname === "/en" || location.pathname.indexOf("/en/") === 0 ? "/en" : "";
   }
 
@@ -47,6 +50,7 @@
 
   function fetchCart() {
     return fetch(root() + "/cart.js", { headers: { Accept: "application/json" } }).then(function (res) {
+      if (!res.ok) throw new Error("Unable to load cart");
       return res.json();
     });
   }
@@ -91,20 +95,33 @@
     panel.style.maxHeight = Math.max(280, window.innerHeight - top - 16) + "px";
   }
 
-  function openMini() {
-    if (!mini) return;
+  var miniRequest = 0;
+  var miniPending = false;
+
+  function openMini(fromHover) {
+    if (!mini || miniPending || !mini.hidden) return;
+    var requestId = ++miniRequest;
+    miniPending = true;
     fetchCart().then(function (cart) {
+      if (requestId !== miniRequest) return;
       if (!cart.item_count) {
-        window.location.href = strings.cartUrl || "/cart";
+        if (!fromHover) window.location.href = strings.cartUrl || "/cart";
         return;
       }
       renderMini(cart);
+      mini.classList.toggle("is-hover-open", !!fromHover);
       mini.hidden = false;
       placeMini();
+    }).catch(function () {
+    }).finally(function () {
+      if (requestId === miniRequest) miniPending = false;
     });
   }
 
   function closeMini() {
+    clearTimeout(hoverTimer);
+    miniRequest++;
+    miniPending = false;
     if (mini) mini.hidden = true;
   }
 
@@ -166,21 +183,24 @@
 
   function openAtc(added) {
     if (!atc) return;
+    closeMini();
+    var title = atc.querySelector("[data-ks-atc-title]");
+    var view = atc.querySelector("[data-ks-atc-view]");
+    var qty = added && added.addedQuantity ? added.addedQuantity : 1;
+    if (title) title.textContent = qty + " " + (strings.added || "item(s) successfully added to bag.");
+    atc.hidden = false;
+    document.body.style.overflow = "hidden";
+    var toast = document.getElementById("CartToastWrapper");
+    if (toast) toast.classList.remove("show");
     fetchCart().then(function (cart) {
-      var title = atc.querySelector("[data-ks-atc-title]");
-      var view = atc.querySelector("[data-ks-atc-view]");
-      var qty = added && added.addedQuantity ? added.addedQuantity : 1;
-      if (title) title.textContent = qty + " " + (strings.added || "item(s) successfully added to bag.");
       if (view) view.textContent = (strings.viewBag || "View shopping bag") + " (" + cart.item_count + ")";
       updateBubble(cart.item_count);
-      atc.hidden = false;
-      document.body.style.overflow = "hidden";
-      var toast = document.getElementById("CartToastWrapper");
-      if (toast) toast.classList.remove("show");
       var productId = (added && added.product_id) || (cart.items[0] && cart.items[0].product_id);
       loadRecs(productId, atc.querySelector("[data-ks-atc-grid]"), 4);
-    });
+    }).catch(function () {});
   }
+
+  window.ksOpenAddedToCart = openAtc;
 
   function changeLine(line, quantity) {
     return fetch(root() + "/cart/change.js", {
@@ -217,7 +237,7 @@
     var cartLink = event.target.closest("#cart-icon-bubble, a.header__icon--cart");
     if (cartLink) {
       event.preventDefault();
-      if (mini && !mini.hidden) closeMini();
+      if (mini && (!mini.hidden || miniPending)) closeMini();
       else openMini();
       return;
     }
@@ -326,13 +346,14 @@
     document.addEventListener("mouseover", function (event) {
       if (!cartIcon(event.target) && !(mini && event.target.closest && event.target.closest(".ks-mini__panel"))) return;
       clearTimeout(hoverTimer);
-      if (mini && mini.hidden) openMini();
+      if (mini && mini.hidden && (!atc || atc.hidden) && !cartIcon(event.relatedTarget)) openMini(true);
     });
     document.addEventListener("mouseout", function (event) {
       var next = event.relatedTarget;
       if (cartIcon(event.target) || (mini && event.target.closest && event.target.closest(".ks-mini__panel"))) {
         if (cartIcon(next) || (next && next.closest && next.closest(".ks-mini__panel"))) return;
-        hoverTimer = setTimeout(closeMini, 180);
+        clearTimeout(hoverTimer);
+        hoverTimer = setTimeout(closeMini, 250);
       }
     });
   }

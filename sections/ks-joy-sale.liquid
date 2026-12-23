@@ -1066,7 +1066,9 @@
 
     function updateCartUI(response) {
       var cart = document.querySelector('cart-notification') || document.querySelector('cart-drawer');
-      if (cart && typeof cart.renderContents === 'function') {
+      if (typeof window.ksOpenAddedToCart === 'function') {
+        window.ksOpenAddedToCart(response);
+      } else if (cart && typeof cart.renderContents === 'function') {
         cart.renderContents(response);
       }
       if (typeof publish === 'function' && typeof PUB_SUB_EVENTS !== 'undefined') {
@@ -1100,10 +1102,12 @@
       }
 
       var addUrl = (window.routes && window.routes.cart_add_url) || '/cart/add';
+      if (!addUrl.endsWith('.js')) addUrl += '.js';
       fetch(addUrl, {
         method: 'POST',
         headers: {
-          Accept: 'application/javascript',
+          Accept: 'application/json',
+          'X-KS-Cart': '1',
           'X-Requested-With': 'XMLHttpRequest'
         },
         credentials: 'same-origin',

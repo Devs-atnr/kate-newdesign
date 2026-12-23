@@ -127,7 +127,7 @@
     document.body.style.overflow = "";
   }
 
-  function productCard(product) {
+  function productCard(product, inDrawer) {
     var image = (product.featured_image || (product.images && product.images[0]) || "");
     if (image && image.indexOf("//") === 0) image = "https:" + image;
     var price = product.price;
@@ -136,6 +136,7 @@
     if (typeof compare === "string") compare = Math.round(parseFloat(compare) * 100);
     var onSale = compare && compare > price;
     var off = onSale ? Math.round((1 - price / compare) * 100) : 0;
+    var discount = onSale ? '<span class="ks-atc__card-off ks-bag__card-off">(' + off + '%)</span>' : "";
     return (
       '<article class="ks-atc__card ks-bag__card">' +
       '<button type="button" class="ks-bag__wish" data-ks-wish data-title="' + escapeHtml(product.title) + '" data-handle="' + escapeHtml(product.handle) + '" data-img="' + escapeHtml(image) + '" data-price="' + escapeHtml(String(price / 100)) + '" data-url="' + escapeHtml(product.url || "/products/" + product.handle) + '" aria-label="Save">♡</button>' +
@@ -143,8 +144,8 @@
       '<img src="' + escapeHtml(image) + '" alt="">' +
       '<span class="ks-atc__card-name ks-bag__card-name">' + escapeHtml(product.title) + "</span>" +
       "</a>" +
-      '<p class="ks-atc__card-price ks-bag__card-price' + (onSale ? " is-sale" : "") + '">' + money(price) + (onSale ? "<s>" + money(compare) + "</s>" : "") + "</p>" +
-      (onSale ? '<span class="ks-atc__card-off ks-bag__card-off">(' + off + "%)</span>" : "") +
+      '<p class="ks-atc__card-price ks-bag__card-price' + (onSale ? " is-sale" : "") + '">' + money(price) + (onSale ? "<s>" + money(compare) + "</s>" : "") + (inDrawer ? discount : "") + "</p>" +
+      (inDrawer ? "" : discount) +
       '<button type="button" class="ks-atc__card-add ks-bag__card-add" data-ks-rec-add data-handle="' + escapeHtml(product.handle) + '">' +
       escapeHtml(strings.addToBag || "Add to Bag") +
       "</button></article>"
@@ -158,7 +159,8 @@
       .then(function (data) {
         var products = data.products || [];
         if (!products.length) return;
-        target.innerHTML = products.map(productCard).join("");
+        var inDrawer = target.hasAttribute("data-ks-atc-grid");
+        target.innerHTML = products.map(function (product) { return productCard(product, inDrawer); }).join("");
         var wrap = target.closest("[data-ks-recs], [data-ks-atc-recs]");
         if (wrap) wrap.hidden = false;
       })
@@ -193,7 +195,7 @@
       if (view) view.textContent = (strings.viewBag || "View shopping bag") + " (" + cart.item_count + ")";
       updateBubble(cart.item_count);
       var productId = (added && added.product_id) || (cart.items[0] && cart.items[0].product_id);
-      loadRecs(productId, atc.querySelector("[data-ks-atc-grid]"), 4);
+      loadRecs(productId, atc.querySelector("[data-ks-atc-grid]"), 6);
     }).catch(function () {});
   }
 

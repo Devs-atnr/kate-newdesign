@@ -83,7 +83,7 @@
     position: absolute;
     left: 24px;
     right: 24px;
-    bottom: 9%;
+    bottom: clamp(26px, 3vw, 58px);
     z-index: 2;
     text-align: center;
     color: var(--collage-caption, #1A202C);
@@ -91,12 +91,12 @@
   }
 
   #MainContent #CollageGrid-{{ section.id }} .collage-grid__heading {
-    margin: 0 0 12px;
-    font-family: var(--link-heading-font, GaramondMTProRegular, Baskerville, Georgia, serif) !important;
+    margin: 0 0 24px;
+    font-family: var(--link-heading-font, KateSerifRegular, Baskerville, Georgia, serif) !important;
     font-size: var(--link-heading-size, var(--collage-heading-size, 56px));
     font-weight: var(--link-heading-weight, 400) !important;
-    letter-spacing: 0.02em;
-    line-height: 0.95;
+    letter-spacing: 0;
+    line-height: 1;
     text-transform: uppercase;
     color: var(--link-heading-color, #ffffff) !important;
   }
@@ -104,10 +104,10 @@
   #MainContent #CollageGrid-{{ section.id }} .collage-grid__button {
     display: inline-block;
     pointer-events: auto;
-    font-family: var(--link-button-font, HelveticaLTPro-Roman, Helvetica, Arial, sans-serif) !important;
+    font-family: var(--link-button-font, MaisonNeueBook, Helvetica, Arial, sans-serif) !important;
     font-size: var(--link-button-size, 16px);
     font-weight: var(--link-button-weight, 400) !important;
-    letter-spacing: 0.04em;
+    letter-spacing: 0;
     line-height: 1.2;
     text-transform: uppercase;
     text-decoration: underline;
@@ -116,7 +116,7 @@
     color: var(--link-button-color, #ffffff) !important;
   }
 
-  #CollageGrid-{{ section.id }} .collage-grid__button--mobile {
+  #MainContent #CollageGrid-{{ section.id }} .collage-grid__button--mobile {
     display: none;
   }
 
@@ -192,18 +192,14 @@
       font-size: var(--link-heading-size-m, var(--collage-heading-size-m, 32px));
     }
 
-    #MainContent #CollageGrid-{{ section.id }} .collage-grid__button--mobile {
-      font-size: var(--link-button-size-m, 14px);
-    }
-
-    #CollageGrid-{{ section.id }} .collage-grid__button--desktop {
+    #MainContent #CollageGrid-{{ section.id }} .collage-grid__button--desktop {
       display: none;
     }
 
-    #CollageGrid-{{ section.id }} .collage-grid__button--mobile {
+    #MainContent #CollageGrid-{{ section.id }} .collage-grid__button--mobile {
       display: inline-block;
-      font-size: var(--collage-btn-size-m, 11px);
-      font-weight: var(--collage-btn-weight-m, 400);
+      font-size: var(--link-button-size-m, var(--collage-btn-size-m, 14px));
+      font-weight: var(--collage-btn-weight-m, 400) !important;
     }
 
     {% if section.settings.reverse_mobile %}
@@ -432,14 +428,14 @@
           {%- if caption_heading != blank or button_desktop != blank or button_mobile != blank -%}
             {%- liquid
               if block.settings.heading_font == 'sans'
-                assign link_heading_font = 'HelveticaLTPro-Roman, Helvetica, Arial, sans-serif'
+                assign link_heading_font = 'MaisonNeueBook, Helvetica, Arial, sans-serif'
               else
-                assign link_heading_font = 'GaramondMTProRegular, Baskerville, Georgia, serif'
+                assign link_heading_font = 'KateSerifRegular, Baskerville, Georgia, serif'
               endif
               if block.settings.button_font == 'serif'
-                assign link_button_font = 'GaramondMTProRegular, Baskerville, Georgia, serif'
+                assign link_button_font = 'KateSerifRegular, Baskerville, Georgia, serif'
               else
-                assign link_button_font = 'HelveticaLTPro-Roman, Helvetica, Arial, sans-serif'
+                assign link_button_font = 'MaisonNeueBook, Helvetica, Arial, sans-serif'
               endif
             -%}
             <div

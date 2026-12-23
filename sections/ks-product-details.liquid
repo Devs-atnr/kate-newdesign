@@ -333,11 +333,11 @@
   data-product-sku="{{ product_ref.selected_or_first_available_variant.sku | escape }}"
   data-hotspot-force-custom="{% if section.settings.hotspot_force_custom %}true{% else %}false{% endif %}"
   style="
-    --ks-details-bg: {{ section.settings.background | default: '#f2f2f2' }};
-    --ks-details-card: {{ section.settings.card_background | default: '#ffffff' }};
+    --ks-details-bg: {{ section.settings.background | default: '#f0f0f0' }};
+    --ks-details-card: {{ section.settings.card_background | default: '#f0f0f0' }};
     --ks-details-ink: {{ section.settings.text_color | default: '#000000' }};
     --ks-details-muted: {{ section.settings.muted_color | default: '#222222' }};
-    --ks-details-media: {{ section.settings.media_background | default: '#ebebeb' }};
+    --ks-details-media: {{ section.settings.media_background | default: '#f0f0f0' }};
     --ks-details-pad-y: {{ section.settings.padding_top }}px;
     --ks-details-pad-b: {{ section.settings.padding_bottom }}px;
     --ks-details-pad-x: {{ section.settings.padding_x }}px;
@@ -651,7 +651,7 @@
     --ks-serif: KateSerifRegular, 'Kate Serif', GaramondMTPro, Georgia, 'Times New Roman', serif;
     --ks-label: MaisonNeueMedium, 'Maison Neue Medium', Arial, sans-serif;
     --ks-body: MaisonNeueBook, 'Maison Neue Book', Arial, sans-serif;
-    background: var(--ks-details-bg, #f5f5f5);
+    background: var(--ks-details-bg, #f0f0f0);
     color: var(--ks-details-ink, #000);
     padding: var(--ks-details-pad-y, 48px) var(--ks-details-pad-x, 24px) var(--ks-details-pad-b, 40px);
     box-sizing: border-box;
@@ -695,9 +695,9 @@
   }
 
   .ks-details__card {
-    background: var(--ks-details-card, #fff);
+    background: var(--ks-details-card, #f0f0f0);
     border-radius: var(--ks-details-radius, 24px);
-    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.045);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.09);
     box-sizing: border-box;
     min-width: 0;
     width: 100%;
@@ -722,8 +722,8 @@
   }
 
   .ks-details__scroll::-webkit-scrollbar {
-    width: 2px;
-    height: 2px;
+    width: 4px;
+    height: 4px;
   }
 
   .ks-details__scroll::-webkit-scrollbar-track {
@@ -922,7 +922,7 @@
     justify-content: center;
     border-radius: 14px;
     overflow: hidden;
-    background: var(--ks-details-media, #ebebeb);
+    background: var(--ks-details-media, #f0f0f0);
     padding: 22px;
     box-sizing: border-box;
   }
@@ -935,6 +935,33 @@
     max-height: 100%;
     object-fit: contain;
     object-position: center center;
+    mix-blend-mode: darken;
+  }
+
+  #MainContent .ks-details .ks-details__value,
+  #MainContent .ks-details .ks-details__value div,
+  #MainContent .ks-details .ks-details__notes-body p {
+    font-family: var(--ks-body) !important;
+    letter-spacing: 0;
+  }
+
+  #MainContent .ks-details .ks-details__label,
+  #MainContent .ks-details .ks-details__value .ks-details__subhead,
+  #MainContent .ks-details .ks-details__panel-title,
+  #MainContent .ks-details .ks-details__size-guide {
+    font-family: var(--ks-label) !important;
+    letter-spacing: 0;
+  }
+
+  @media screen and (min-width: 990px) {
+    .ks-details__panels {
+      border-radius: var(--ks-details-radius, 24px);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.09);
+    }
+
+    .ks-details__card--panel {
+      box-shadow: none;
+    }
   }
 
   .ks-details__panel-placeholder {
@@ -2055,19 +2082,19 @@
       "type": "color",
       "id": "background",
       "label": "Background",
-      "default": "#f5f5f5"
+      "default": "#f0f0f0"
     },
     {
       "type": "color",
       "id": "card_background",
       "label": "Card background",
-      "default": "#ffffff"
+      "default": "#f0f0f0"
     },
     {
       "type": "color",
       "id": "media_background",
       "label": "Image box background",
-      "default": "#ebebeb"
+      "default": "#f0f0f0"
     },
     {
       "type": "color",

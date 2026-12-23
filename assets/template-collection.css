@@ -136,6 +136,65 @@ li.list-menu__item.facets__item {
 }
 
 @media screen and (min-width: 750px) {
+  #MainContent #product-grid .card-product-wrapper .product-media-slider .main_pro_slide {
+    top: 42%;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-50%);
+    background: transparent;
+    color: #000;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+  }
+
+  #MainContent #product-grid .product-media-slider .swiper-button-prev.main_pro_slide {
+    left: 0;
+    right: auto;
+  }
+
+  #MainContent #product-grid .product-media-slider .swiper-button-next.main_pro_slide {
+    right: 0;
+    left: auto;
+  }
+
+  #MainContent #product-grid .product-media-slider .main_pro_slide::after {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 20px;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 3l9 9-9 9' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  #MainContent #product-grid .product-media-slider .swiper-button-prev.main_pro_slide::after {
+    transform: rotate(180deg);
+  }
+
+  #MainContent #product-grid .card-product-wrapper:hover .product-media-slider .main_pro_slide,
+  #MainContent #product-grid .card-product-wrapper:focus-within .product-media-slider .main_pro_slide {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  #MainContent #product-grid .card-product-wrapper .product-media-slider .main_pro_slide.swiper-button-disabled {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  #MainContent #product-grid .card-product-wrapper .product-media-slider .main_pro_slide.swiper-button-hidden,
+  #MainContent #product-grid .card-product-wrapper .product-media-slider .main_pro_slide.swiper-button-lock {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
   #MainContent #main-collection-filters .facets-container {
     padding-top: 0;
     padding-bottom: 28px;

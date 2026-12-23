@@ -11,6 +11,7 @@
   "sections": {
     "ks_collection_banner": {
       "type": "ks-collection-banner",
+      "disabled": true,
       "settings": {
         "show_banner": true,
         "banner_line": "End Of Season Sale",
@@ -154,10 +155,14 @@
       "type": "ks-collection-seo",
       "name": "KS Collection SEO",
       "settings": {
+        "mega_menu": "main-menu-2-0-copy",
         "show_breadcrumbs": true,
         "breadcrumb_root": "Kate Spade",
         "breadcrumb_parent": "",
         "heading": "",
+        "description": "",
+        "use_section_description": false,
+        "description_override": "",
         "show_more_label": "SHOW MORE",
         "show_less_label": "SHOW LESS",
         "collapsed_lines": 3,
@@ -175,8 +180,7 @@
         "padding_y": 56,
         "padding_x": 48,
         "padding_y_mobile": 40,
-        "padding_x_mobile": 20,
-        "mega_menu": "main-menu-2-0-copy"
+        "padding_x_mobile": 20
       }
     },
     "ks_styles_liked_NnGKwp": {

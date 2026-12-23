@@ -903,6 +903,7 @@ transform: scale(1.03);
     border-radius: 999px;
     background: #222;
     color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
     font-family: MaisonNeueBook, Helvetica, Arial, sans-serif;
     font-size: 10px;
     font-weight: 400;
@@ -915,6 +916,7 @@ transform: scale(1.03);
     font-size: inherit;
     line-height: inherit;
     color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
   }
   #shopify-section-{{ section.id }} .header__icon--cart .cart-count-bubble.is-empty {
     display: none;
@@ -1979,7 +1981,8 @@ transform: scale(1.03);
         stroke: #111111 !important;
         color: #111111 !important;
       }
-      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .header__icons svg path {
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .header__icons svg path,
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .header__heading-logo--wordmark path {
         fill: #111111 !important;
         stroke: none !important;
       }
@@ -2099,7 +2102,8 @@ transform: scale(1.03);
         fill: {{ section.settings.transparent_text }} !important;
         stroke: {{ section.settings.transparent_text }} !important;
       }
-      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .header__icons svg path {
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .header__icons svg path,
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .header__heading-logo--wordmark path {
         fill: {{ section.settings.transparent_text }} !important;
         stroke: none !important;
       }

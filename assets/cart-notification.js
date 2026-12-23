@@ -13,6 +13,7 @@ class CartNotification extends HTMLElement {
   }
 
   open() {
+    if (typeof window.ksOpenAddedToCart === 'function') return;
     this.notification.classList.add('animate', 'active');
 
     this.notification.addEventListener(

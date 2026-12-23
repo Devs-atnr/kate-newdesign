@@ -142,6 +142,7 @@
       }
     }
     if (event.target.closest('[data-ks-open-cart]')) {
+      if (document.querySelector('[data-ks-mini]')) return;
       var native = document.querySelector('cart-drawer');
       var mobile = window.matchMedia('(max-width: 749px)').matches;
       if (native && !mobile && typeof native.open === 'function') {

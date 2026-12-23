@@ -10,7 +10,7 @@ class CartDrawer extends HTMLElement {
 
   setHeaderCartIconAccessibility() {
     const cartLink = document.querySelector('#cart-icon-bubble');
-    if (!cartLink) return;
+    if (!cartLink || document.querySelector('[data-ks-mini]')) return;
 
     cartLink.setAttribute('role', 'button');
     cartLink.setAttribute('aria-haspopup', 'dialog');
@@ -82,6 +82,7 @@ class CartDrawer extends HTMLElement {
     });
 
     setTimeout(() => {
+      if (typeof window.ksOpenAddedToCart === 'function') return;
       // Mobile uses the bottom bag toast. Desktop keeps the bag panel.
       if (window.matchMedia('(max-width: 749px)').matches) return;
       this.open();

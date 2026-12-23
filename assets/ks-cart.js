@@ -98,18 +98,15 @@
   var miniRequest = 0;
   var miniPending = false;
 
-  function openMini(fromHover) {
+  function openMini() {
     if (!mini || miniPending || !mini.hidden) return;
     var requestId = ++miniRequest;
     miniPending = true;
     fetchCart().then(function (cart) {
       if (requestId !== miniRequest) return;
-      if (!cart.item_count) {
-        if (!fromHover) window.location.href = strings.cartUrl || "/cart";
-        return;
-      }
+      if (!cart.item_count) return;
       renderMini(cart);
-      mini.classList.toggle("is-hover-open", !!fromHover);
+      mini.classList.add("is-hover-open");
       mini.hidden = false;
       placeMini();
     }).catch(function () {
@@ -236,9 +233,7 @@
   document.addEventListener("click", function (event) {
     var cartLink = event.target.closest("#cart-icon-bubble, a.header__icon--cart");
     if (cartLink) {
-      event.preventDefault();
-      if (mini && (!mini.hidden || miniPending)) closeMini();
-      else openMini();
+      closeMini();
       return;
     }
     if (event.target.closest("[data-ks-mini-close]") || (mini && !mini.hidden && !event.target.closest(".ks-mini__panel") && !event.target.closest("#cart-icon-bubble"))) {
@@ -346,7 +341,7 @@
     document.addEventListener("mouseover", function (event) {
       if (!cartIcon(event.target) && !(mini && event.target.closest && event.target.closest(".ks-mini__panel"))) return;
       clearTimeout(hoverTimer);
-      if (mini && mini.hidden && (!atc || atc.hidden) && !cartIcon(event.relatedTarget)) openMini(true);
+      if (mini && mini.hidden && (!atc || atc.hidden) && !cartIcon(event.relatedTarget)) openMini();
     });
     document.addEventListener("mouseout", function (event) {
       var next = event.relatedTarget;

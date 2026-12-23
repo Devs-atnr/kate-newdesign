@@ -1,0 +1,25 @@
+{%- liquid
+  assign display_title = collection.title
+  assign normalized_title = display_title | strip | downcase
+  if request.locale.iso_code == 'en' and normalized_title == 'view all'
+    case collection.handle
+      when 'handbag-view-all', 'handbags-view-all', 'bags-view-all'
+        assign display_title = 'Handbags & Purses for Women'
+      when 'wallet-view-all', 'wallets-view-all'
+        assign display_title = 'Women’s Designer Wallets & Cardholders'
+      when 'jewelry-watches-view-all', 'jewelry-view-all', 'jewellery-view-all'
+        assign display_title = 'Jewelry for Women'
+      when 'shoe-view-all', 'shoes-view-all'
+        assign display_title = 'Designer Shoes for Women'
+      when 'clothing-view-all'
+        assign display_title = 'Designer Clothes for Women'
+      when 'accessories-view-all', 'accessory-view-all'
+        assign display_title = 'Accessories'
+      when 'gifts-view-all', 'gift-view-all'
+        assign display_title = 'Holiday Gifts for Women'
+      when 'new-view-all'
+        assign display_title = 'Designer New Arrivals Collection'
+    endcase
+  endif
+  echo display_title | escape
+-%}

@@ -20,6 +20,21 @@
   assign sort_by = results.sort_by | default: results.default_sort_by
   assign total_active_values = 0
   assign default_presentation = 'text'
+  assign displayed_filters = results.filters
+  if request.page_type == 'collection' and request.locale.iso_code == 'en' and filter_type == 'horizontal'
+    assign preferred_filter_labels = 'Color|Colour|Product type|Product Type|Item Type|Price|Material|Collection|Size|Availability' | split: '|'
+    assign displayed_filters = results.filters | slice: 0, 0
+    for preferred_label in preferred_filter_labels
+      assign matching_filters = results.filters | where: 'label', preferred_label
+      assign displayed_filters = displayed_filters | concat: matching_filters
+    endfor
+    for filter in results.filters
+      unless preferred_filter_labels contains filter.label
+        assign remaining_filter = results.filters | slice: forloop.index0, 1
+        assign displayed_filters = displayed_filters | concat: remaining_filter
+      endunless
+    endfor
+  endif
   if results.url
     assign results_url = results.url
   else
@@ -111,10 +126,14 @@
 
             {% render 'script-after-load', src: 'show-more.js' %}
             {% comment %} Filters for both horizontal and vertical filter {% endcomment %}
-            {%- for filter in results.filters -%}
+            {%- for filter in displayed_filters -%}
               {% liquid
                 assign total_active_values = total_active_values | plus: filter.active_values.size
                 assign presentation = filter.presentation | default: default_presentation
+                assign display_filter_label = filter.label
+                if request.page_type == 'collection' and request.locale.iso_code == 'en' and filter.param_name == 'filter.p.product_type'
+                  assign display_filter_label = 'Item Type'
+                endif
 
                 if presentation == 'image'
                   assign show_more_number = 12
@@ -137,11 +156,11 @@
                   >
                     <summary
                       class="facets__summary caption-large focus-offset"
-                      aria-label="{{ filter.label | escape }} ({{ 'products.facets.filters_selected.one' | t: count: filter.active_values.size }})"
+                      aria-label="{{ display_filter_label | escape }} ({{ 'products.facets.filters_selected.one' | t: count: filter.active_values.size }})"
                     >
                       <div class="nicher_dev">
                         <span class="facets__summary-label">
-                          {{- filter.label | escape }}
+                          {{- display_filter_label | escape }}
                
                           {%- if filter_type == 'vertical' -%}
                             <span class="facets__selected{% if filter.active_values.size == 0 %} hidden{% endif %}">
@@ -168,6 +187,11 @@
                       id="Facet-{{ forloop.index }}-{{ section.id }}"
                       class="parent-display {% if filter_type == 'horizontal' %}facets__display{% else %}facets__display-vertical{% endif %}"
                     >
+                      {%- if filter_type == 'horizontal' -%}
+                        <button type="button" class="facets__display-close" aria-label="{{ 'accessibility.close' | t }}" data-close-facets>
+                          <span class="svg-wrapper">{{ 'icon-close.svg' | inline_asset_content }}</span>
+                        </button>
+                      {%- endif -%}
                       {% comment %}
                       {%- if filter_type != 'vertical' -%}
                         <div class="facets__header">
@@ -190,7 +214,7 @@
                       {%- endif -%}
                       {% endcomment %}
                       <fieldset class="facets-wrap parent-wrap {% if filter_type == 'vertical' %} facets-wrap-vertical{% endif %}">
-                        <legend class="visually-hidden">{{ filter.label | escape }}</legend>
+                        <legend class="visually-hidden">{{ display_filter_label | escape }}</legend>
                         {%- liquid
                           assign sorted_values = filter.values
                           # Keep the selected values grouped together when operator is AND
@@ -530,9 +554,13 @@
               class="mobile-facets__main has-submenu gradient"
             >
               {%- if enable_filtering -%}
-                {%- for filter in results.filters -%}
+                {%- for filter in displayed_filters -%}
                   {% liquid
                     assign presentation = filter.presentation | default: default_presentation
+                    assign display_filter_label = filter.label
+                    if request.page_type == 'collection' and request.locale.iso_code == 'en' and filter.param_name == 'filter.p.product_type'
+                      assign display_filter_label = 'Item Type'
+                    endif
                     if presentation == 'image'
                       assign visual_layout_class = 'facets-layout facets-layout-grid facets-layout-grid--' | append: presentation
                     else
@@ -549,7 +577,7 @@
                       >
                         <summary class="mobile-facets__summary focus-inset">
                           <div>
-                            <span>{{ filter.label | escape }}</span>
+                            <span>{{ display_filter_label | escape }}</span>
                             <span class="mobile-facets__arrow">
                               {{- 'icon-arrow.svg' | inline_asset_content -}}
                             </span>
@@ -565,7 +593,7 @@
                             type="button"
                           >
                             {{- 'icon-arrow.svg' | inline_asset_content -}}
-                            <span>{{ filter.label | escape }}</span>
+                            <span>{{ display_filter_label | escape }}</span>
                             {%- if filter.operator == 'AND' -%}
                               <span class="facets__and-helptext">
                                 {{ 'products.facets.filter_and_operator_subtitle' | t }}

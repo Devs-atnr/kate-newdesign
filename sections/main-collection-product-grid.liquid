@@ -145,7 +145,7 @@
     <div class="collection-hero__text-wrapper collection-hero__text-wrapper--plp">
       <div class="collection-hero__title-row">
         <h1 class="collection-hero__title">
-          {{- collection.title | escape -}}
+          {%- render 'collection-display-title', collection: collection -%}
         </h1>
         <span class="collection-hero__count" id="ProductCountDesktop" role="status">
           {%- if collection.results_count -%}

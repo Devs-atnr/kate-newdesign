@@ -48,8 +48,13 @@
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
     {%- endif -%}
 
+    {%- assign normalized_page_title = page_title | strip | downcase -%}
+    {%- assign display_page_title = page_title | escape -%}
+    {%- if request.page_type == 'collection' and normalized_page_title == 'view all' -%}
+      {%- capture display_page_title -%}{%- render 'collection-display-title', collection: collection -%}{%- endcapture -%}
+    {%- endif -%}
     <title>
-      {{ page_title }}
+      {{ display_page_title }}
       {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
       {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
       {% if request.locale.iso_code == 'en' %}

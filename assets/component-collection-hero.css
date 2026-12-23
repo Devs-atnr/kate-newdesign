@@ -46,6 +46,9 @@
 
 .collection-hero__text-wrapper--plp {
   width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
 }
 
 .collection-hero__title-row {
@@ -53,30 +56,37 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.8rem 1.2rem;
-  margin: 0 0 1.6rem;
+  margin: 0;
 }
 
-.collection-hero__title-row .collection-hero__title {
+#MainContent .collection-hero__title-row .collection-hero__title {
+  display: block;
   margin: 0;
-  font-family: Georgia, 'Times New Roman', Times, serif;
-  font-size: clamp(2.8rem, 3.2vw, 4rem);
+  font-family: KateSerifRegular, Baskerville, Georgia, serif !important;
+  font-size: 36px;
   font-weight: 400;
   line-height: 1.15;
   letter-spacing: 0;
-  color: #222;
+  text-transform: none;
+  color: #111;
 }
 
-.collection-hero__count {
-  font-family: Helvetica, Arial, sans-serif;
-  font-size: 1.4rem;
+#MainContent .collection-hero__count {
+  font-family: MaisonNeueBook, Arial, sans-serif !important;
+  font-size: 16px;
   line-height: 1.3;
-  color: #8a8a8a;
+  color: #444;
   font-weight: 400;
+  letter-spacing: 0;
 }
 
 @media screen and (max-width: 749px) {
-  .collection-hero__title-row .collection-hero__title {
-    font-size: 2.4rem;
+  #MainContent .collection-hero__title-row .collection-hero__title {
+    font-size: 28px;
+  }
+
+  #MainContent .collection-hero__count {
+    font-size: 14px;
   }
 
   .collection-hero__title-row {

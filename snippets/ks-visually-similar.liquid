@@ -93,7 +93,7 @@
 }
 
 .ks-vs {
-  background: #f0f0f0;
+  background: #efefef;
   padding: 48px 0 36px;
   overflow: hidden;
 }
@@ -172,7 +172,7 @@
   width: 290px;
   height: 320px;
   margin: 0;
-  background: #f0f0f0 !important;
+  background: #efefef !important;
   text-decoration: none;
   overflow: hidden;
 }
@@ -324,6 +324,34 @@
 .ks-vs__nav--next svg { transform: scaleX(-1); }
 
 @media screen and (min-width: 768px) {
+  .ks-vs__track {
+    padding: 0 40px;
+    scroll-padding-left: 40px;
+    scroll-padding-right: 40px;
+  }
+
+  .ks-vs__card {
+    flex: 0 0 calc((100% - 54px) / 4);
+    width: calc((100% - 54px) / 4);
+    max-width: none;
+  }
+
+  .ks-vs__media {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 290 / 320;
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  .ks-vs__track {
+    padding: 0 68px;
+    scroll-padding-left: 68px;
+    scroll-padding-right: 68px;
+  }
+}
+
+@media screen and (min-width: 768px) {
   .ks-vs {
     padding: 0 0 36px;
   }
@@ -351,12 +379,6 @@
 
   .ks-vs__nav {
     top: 188px;
-  }
-}
-
-@media screen and (max-width: 1279px) and (min-width: 768px) {
-  .ks-vs__track {
-    padding: 0 40px;
   }
 }
 
@@ -544,6 +566,87 @@ html[dir="rtl"] .ks-vs__heading {
   });
   track.addEventListener('scroll', syncNav, { passive: true });
 
+  var wheelLock = false;
+  function onWheel(event) {
+    if (window.innerWidth < 768) return;
+    if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+    var max = track.scrollWidth - track.clientWidth - 4;
+    if (max <= 8) return;
+    var dir = event.deltaY > 0 ? 1 : -1;
+    if ((dir > 0 && track.scrollLeft >= max) || (dir < 0 && track.scrollLeft <= 4)) return;
+    event.preventDefault();
+    if (wheelLock) return;
+    wheelLock = true;
+    track.scrollBy({ left: dir * pageWidth(), behavior: 'smooth' });
+    window.setTimeout(function () { wheelLock = false; }, 480);
+  }
+  root.addEventListener('wheel', onWheel, { passive: false });
+
+  function matchPhotoBackground(img) {
+    if (!img || img.getAttribute('data-ks-bg') === '1') return;
+    img.setAttribute('data-ks-bg', '1');
+    var run = function () {
+      try {
+        var width = img.naturalWidth;
+        var height = img.naturalHeight;
+        if (!width || !height) return;
+        var canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        var image = ctx.getImageData(0, 0, width, height);
+        var px = image.data;
+        function pixel(x, y) {
+          var i = (y * width + x) * 4;
+          return [px[i], px[i + 1], px[i + 2], px[i + 3]];
+        }
+        var corners = [pixel(1, 1), pixel(width - 2, 1), pixel(1, height - 2), pixel(width - 2, height - 2)];
+        if (corners.every(function (corner) { return corner[3] < 20; })) return;
+        var base = corners[0];
+        var tol = 22;
+        function close(corner) {
+          return corner[3] > 200 && Math.abs(corner[0] - base[0]) <= tol && Math.abs(corner[1] - base[1]) <= tol && Math.abs(corner[2] - base[2]) <= tol;
+        }
+        if (!corners.every(close)) return;
+        var seen = new Uint8Array(width * height);
+        var stack = [];
+        function visit(x, y) {
+          if (x < 0 || y < 0 || x >= width || y >= height) return;
+          var idx = y * width + x;
+          if (seen[idx]) return;
+          seen[idx] = 1;
+          var i = idx * 4;
+          if (px[i + 3] < 20) return;
+          if (Math.abs(px[i] - base[0]) > tol || Math.abs(px[i + 1] - base[1]) > tol || Math.abs(px[i + 2] - base[2]) > tol) return;
+          px[i + 3] = 0;
+          stack.push(x, y);
+        }
+        for (var x = 0; x < width; x++) { visit(x, 0); visit(x, height - 1); }
+        for (var y = 0; y < height; y++) { visit(0, y); visit(width - 1, y); }
+        while (stack.length) {
+          var cy = stack.pop();
+          var cx = stack.pop();
+          visit(cx + 1, cy);
+          visit(cx - 1, cy);
+          visit(cx, cy + 1);
+          visit(cx, cy - 1);
+        }
+        ctx.putImageData(image, 0, 0);
+        img.style.mixBlendMode = 'normal';
+        img.src = canvas.toDataURL('image/png');
+      } catch (err) {}
+    };
+    if (!img.crossOrigin) img.crossOrigin = 'anonymous';
+    if (img.complete && img.naturalWidth) run();
+    else img.addEventListener('load', run, { once: true });
+  }
+
+  function matchPhotos() {
+    track.querySelectorAll('.ks-vs__media img').forEach(matchPhotoBackground);
+  }
+  matchPhotos();
+
   root.addEventListener('click', function (event) {
     var btn = event.target.closest('[data-ks-vs-add]');
     if (!btn || btn.disabled) return;
@@ -608,6 +711,7 @@ html[dir="rtl"] .ks-vs__heading {
         if (!products.length) return;
         track.innerHTML = products.map(cardHtml).join('');
         track.scrollLeft = 0;
+        matchPhotos();
         requestAnimationFrame(function () { track.scrollLeft = 0; syncNav(); });
         syncNav();
       })

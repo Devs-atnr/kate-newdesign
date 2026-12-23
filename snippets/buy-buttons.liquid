@@ -339,6 +339,19 @@
       {%- liquid
         assign ks_pay_price = product.selected_or_first_available_variant.price | default: product.price
         assign ks_pay_quarter = ks_pay_price | divided_by: 4
+        assign ks_tabby_href = pages['tabby'].url | default: '/pages/tabby'
+        assign ks_tamara_href = pages['tamara'].url | default: 'https://tamara.co/en-sa'
+        if request.locale.iso_code == 'ar' and pages['tamara'].url == blank
+          assign ks_tamara_href = 'https://tamara.co/ar-sa'
+        endif
+        assign ks_pay_copy = '4 interest-free payments of'
+        assign ks_pay_with = 'with'
+        assign ks_pay_ship = 'Free shipping and returns'
+        if request.locale.iso_code == 'ar'
+          assign ks_pay_copy = '4 دفعات بدون فوائد بقيمة'
+          assign ks_pay_with = 'مع'
+          assign ks_pay_ship = 'شحن وإرجاع مجاني'
+        endif
       -%}
 
       <div class="ks-availability" data-ks-availability>
@@ -376,29 +389,33 @@
         </div>
       </div>
 
-      <section class="ks-pay" aria-label="Payment options">
+      <section class="ks-pay" aria-label="Payment options" data-ks-pay data-ks-pay-copy="{{ ks_pay_copy | escape }}" data-ks-pay-with="{{ ks_pay_with | escape }}">
         <div class="ks-pay-fade ks-pay-fade--left" aria-hidden="true"></div>
         <div class="ks-pay-viewport" tabindex="0">
           <div class="ks-pay-track">
             {%- for copy in (1..2) -%}
               <div class="ks-pay-group"{% if copy == 2 %} aria-hidden="true"{% endif %}>
                 <span class="ks-pay-item">
-                  <span>4 interest-free payments of {{ ks_pay_quarter | money }} with</span>
-                  <span class="ks-logo ks-logo--tabby">
+                  <span><span data-ks-pay-copy>{{ ks_pay_copy }}</span> <span data-ks-pay-amount>{{ ks_pay_quarter | money }}</span> {{ ks_pay_with }}</span>
+                  <a class="ks-logo ks-logo--tabby" href="{{ ks_tabby_href }}"{% if copy == 2 %} tabindex="-1"{% endif %}>
                     <img src="https://cdn.shopify.com/s/files/1/0578/5924/4216/files/tabby-badge_-_png.png?v=1673394172" alt="Tabby" width="50" height="20" loading="lazy">
-                  </span>
+                  </a>
                 </span>
                 <span class="ks-pay-sep" aria-hidden="true"></span>
                 <span class="ks-pay-item">
-                  <span>4 interest-free payments of {{ ks_pay_quarter | money }} with</span>
+                  <span><span data-ks-pay-copy>{{ ks_pay_copy }}</span> <span data-ks-pay-amount>{{ ks_pay_quarter | money }}</span> {{ ks_pay_with }}</span>
                   <span class="ks-logo ks-logo--afterpay">afterpay</span>
                 </span>
                 <span class="ks-pay-sep" aria-hidden="true"></span>
                 <span class="ks-pay-item">
-                  <span>4 interest-free payments of {{ ks_pay_quarter | money }} with</span>
-                  <span class="ks-logo ks-logo--tamara">
+                  <span><span data-ks-pay-copy>{{ ks_pay_copy }}</span> <span data-ks-pay-amount>{{ ks_pay_quarter | money }}</span> {{ ks_pay_with }}</span>
+                  <a class="ks-logo ks-logo--tamara" href="{{ ks_tamara_href }}"{% if copy == 2 %} tabindex="-1"{% endif %}>
                     <img src="https://cdn.shopify.com/s/files/1/0578/5924/4216/files/EN_1.webp?v=1751474898" alt="Tamara" width="62" height="20" loading="lazy">
-                  </span>
+                  </a>
+                </span>
+                <span class="ks-pay-sep" aria-hidden="true"></span>
+                <span class="ks-pay-item">
+                  <span>{{ ks_pay_ship }}</span>
                 </span>
                 <span class="ks-pay-sep" aria-hidden="true"></span>
               </div>
@@ -407,9 +424,38 @@
         </div>
         <div class="ks-pay-fade ks-pay-fade--right" aria-hidden="true"></div>
       </section>
+      <script>
+        (function () {
+          var bar = document.querySelector('[data-ks-pay]');
+          if (!bar || bar.getAttribute('data-ks-pay-ready') === 'true') return;
+          bar.setAttribute('data-ks-pay-ready', 'true');
+          function formatQuarter(cents) {
+            var amount = (Number(cents) || 0) / 400;
+            return amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' SR';
+          }
+          function update(price) {
+            var label = formatQuarter(price);
+            bar.querySelectorAll('[data-ks-pay-amount]').forEach(function (node) { node.textContent = label; });
+            var mobile = document.querySelector('.ks-mobile-info__sub');
+            if (mobile && mobile.childNodes.length) {
+              mobile.textContent = mobile.textContent.replace(/[0-9][0-9,.\s]*SR/, label);
+            }
+          }
+          document.addEventListener('variant:change', function (event) {
+            var variant = event.detail && (event.detail.variant || event.detail);
+            if (variant && variant.price != null) update(variant.price);
+          });
+          if (window.subscribe && window.PUB_SUB_EVENTS) {
+            subscribe(PUB_SUB_EVENTS.variantChange, function (event) {
+              var variant = event && event.data && event.data.variant;
+              if (variant && variant.price != null) update(variant.price);
+            });
+          }
+        })();
+      </script>
 
       {%- liquid
-        assign ks_bnpl_href = pages['tabby-your-way'].url | default: routes.root_url
+        assign ks_bnpl_href = pages['tabby'].url | default: '/pages/tabby'
         assign ks_ship_href = shop.shipping_policy.url | default: routes.root_url
         if request.locale.iso_code == 'ar'
           assign ks_info_bnpl_title = 'اشترِ الآن وادفع لاحقًا'

@@ -501,6 +501,8 @@ body:has(#Details-menu-drawer-container[open]) .ks-pdp-gallery-nav {
   .ks-pdp .product__media-list,
   .ks-pdp .ks-pdp-gallery-track {
     --ks-gallery-peek: 13%;
+    padding-inline: 13% !important;
+    scroll-padding-inline: 13% !important;
     scroll-behavior: auto !important;
   }
 
@@ -1556,6 +1558,16 @@ body:has(#Details-menu-drawer-container[open]) .ks-pdp-gallery-nav {
   letter-spacing: -0.03em;
 }
 
+.ks-pdp .ks-logo--tabby,
+.ks-pdp .ks-logo--tamara {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+}
+
 .ks-pdp .ks-logo--tabby img,
 .ks-pdp .ks-logo--tamara img {
   display: block;
@@ -2598,8 +2610,7 @@ body:has(#Details-menu-drawer-container[open]) .ks-pdp-gallery-nav {
 
 .ks-pdp .price,
 .ks-pdp .price__container,
-.ks-pdp .price__regular,
-.ks-pdp .price__sale {
+.ks-pdp .price__regular {
   display: flex !important;
   flex-direction: row !important;
   flex-wrap: wrap !important;
@@ -2610,6 +2621,19 @@ body:has(#Details-menu-drawer-container[open]) .ks-pdp-gallery-nav {
   max-width: 100% !important;
   margin: 0 !important;
   text-align: left !important;
+}
+
+.ks-pdp .price__sale {
+  display: none !important;
+}
+
+.ks-pdp .price--on-sale .price__sale {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: baseline !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
 }
 
 .ks-pdp .price__sale > span,

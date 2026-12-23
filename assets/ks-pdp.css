@@ -1427,10 +1427,11 @@ body:has(#Details-menu-drawer-container[open]) .ks-pdp-gallery-nav {
 
 .ks-pdp .ks-availability__card {
   justify-content: space-between;
-  min-height: 76px;
+  min-height: 62px;
   margin-top: 2px;
-  padding: 16px 16px 16px 14px;
-  border-radius: 16px;
+  padding: 10px 18px;
+  border: 1px solid #ddd;
+  border-radius: 999px;
 }
 
 .ks-pdp .ks-pin-icon {

@@ -483,6 +483,18 @@
     line-height: 0;
   }
   @media screen and (min-width: 750px) {
+    #MainContent .ks-joy__panel--desktop .ks-joy__title,
+    #MainContent .ks-joy__panel--desktop .ks-joy__price,
+    #MainContent .ks-joy__panel--desktop .ks-joy__compare,
+    #MainContent .ks-joy__panel--desktop .ks-joy__atc,
+    #MainContent .ks-joy__panel--desktop [data-ks-joy-atc-label] {
+      font-family: MaisonNeueBook, Arial, sans-serif !important;
+    }
+    #MainContent .ks-joy__panel--desktop .ks-joy__promo,
+    #MainContent .ks-joy__panel--desktop .ks-joy__promo strong,
+    #MainContent .ks-joy__panel--desktop .ks-joy__promo span {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif !important;
+    }
     .ks-joy__panel--desktop .ks-joy__panel-center {
       padding: 0;
       transform: translateY(-0.26vw);
@@ -491,7 +503,6 @@
       margin: 0 0 clamp(8px, 0.84vw, 16px);
       padding: 0 12px;
       color: #fff;
-      font-family: MaisonNeueBook, Arial, sans-serif !important;
       font-size: clamp(12px, 1.2vw, 19.2px);
       font-weight: 400;
       letter-spacing: 0;
@@ -505,7 +516,6 @@
     }
     .ks-joy__panel--desktop .ks-joy__price,
     .ks-joy__panel--desktop .ks-joy__compare {
-      font-family: MaisonNeueBook, Arial, sans-serif !important;
       font-weight: 400;
       letter-spacing: 0;
       line-height: 1.4;
@@ -525,14 +535,12 @@
       padding: clamp(5px, 0.6vw, 9.6px);
       border: 1px solid transparent;
       background: var(--ks-joy-promo-bg, #541020);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif !important;
       font-size: clamp(10px, 0.9vw, 14.4px);
       line-height: 1.5;
       letter-spacing: 0;
     }
     .ks-joy__panel--desktop .ks-joy__promo strong {
       color: #ff7ebf;
-      font-family: inherit !important;
       font-size: inherit;
       font-weight: 700;
       margin-right: 0;
@@ -550,7 +558,6 @@
       box-shadow: none;
       background: #fff;
       color: #000;
-      font-family: MaisonNeueBook, Arial, sans-serif !important;
       font-size: clamp(13px, 1.2vw, 19.2px);
       font-weight: 400;
       line-height: 1.35;
@@ -992,7 +999,8 @@
     #MainContent .ks-joy__panel--mobile .ks-joy__title,
     #MainContent .ks-joy__panel--mobile .ks-joy__price,
     #MainContent .ks-joy__panel--mobile .ks-joy__compare,
-    #MainContent .ks-joy__panel--mobile .ks-joy__atc {
+    #MainContent .ks-joy__panel--mobile .ks-joy__atc,
+    #MainContent .ks-joy__panel--mobile [data-ks-joy-atc-label] {
       font-family: MaisonNeueBook, Arial, sans-serif !important;
     }
     #MainContent .ks-joy__panel--mobile,

@@ -126,6 +126,7 @@
 
 .ks-vs__viewport {
   position: relative;
+  overflow: hidden;
 }
 
 .ks-vs__track {
@@ -324,10 +325,14 @@
 .ks-vs__nav--next svg { transform: scaleX(-1); }
 
 @media screen and (min-width: 768px) {
+  .ks-vs__viewport {
+    padding: 40px 40px 0;
+  }
+
   .ks-vs__track {
-    padding: 0 40px;
-    scroll-padding-left: 40px;
-    scroll-padding-right: 40px;
+    padding: 0;
+    scroll-padding-left: 0;
+    scroll-padding-right: 0;
   }
 
   .ks-vs__card {
@@ -344,10 +349,9 @@
 }
 
 @media screen and (min-width: 1280px) {
-  .ks-vs__track {
-    padding: 0 68px;
-    scroll-padding-left: 68px;
-    scroll-padding-right: 68px;
+  .ks-vs__viewport {
+    padding-left: 68px;
+    padding-right: 68px;
   }
 }
 

@@ -44,14 +44,14 @@ Product Card with Swiper Slider, Variant Image Filtering, Color + Sizes Swatches
   {%- if card_product.available == false -%}
     <span
       id="Badge-{{ section_id }}-{{ card_product.id }}"
-      class="badge badge--bottom-left color-{{ settings.sold_out_badge_color_scheme }}"
+      class="badge badge--bottom-left ks-collection-badge--sold-out color-{{ settings.sold_out_badge_color_scheme }}"
     >
       {{- 'products.product.sold_out' | t -}}
     </span>
     {%- elsif card_product.tags contains 'new' or card_product.tags contains 'newarrival' or card_product.tags contains 'New' or card_product.tags contains 'Newarrival' -%}
     <span
       id="Badge-{{ section_id }}-{{ card_product.id }}"
-      class="badge badge--bottom-left color-accent-1"
+      class="badge badge--bottom-left ks-collection-badge--new color-accent-1"
     >
       New Arrival
     </span>
@@ -59,7 +59,7 @@ Product Card with Swiper Slider, Variant Image Filtering, Color + Sizes Swatches
     {%- unless current_path contains 'outlet' -%}
       <span
         id="Badge-{{ section_id }}-{{ card_product.id }}"
-        class="badge badge--bottom-left color-{{ settings.sale_badge_color_scheme }}"
+        class="badge badge--bottom-left ks-collection-badge--sale color-{{ settings.sale_badge_color_scheme }}"
       >
         {{- 'products.product.on_sale' | t -}}
       </span>
@@ -68,7 +68,7 @@ Product Card with Swiper Slider, Variant Image Filtering, Color + Sizes Swatches
   {%- elsif card_product.tags contains 'BestSellers' -%}
     <span
       id="Badge-{{ section_id }}-{{ card_product.id }}"
-      class="badge badge--bottom-left color-accent-2"
+      class="badge badge--bottom-left ks-collection-badge--best-seller color-accent-2"
     >
       Best Seller
     </span>

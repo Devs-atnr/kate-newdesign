@@ -18,7 +18,7 @@
 
 {%- style -%}
   #MatchProduct-{{ section.id }} {
-    --mp-bg: {{ section.settings.background | default: '#F2F2F2' }};
+    --mp-bg: {{ section.settings.background | default: '#F0F0F0' }};
     --mp-pad-top: {{ section.settings.padding_top | default: 60 }}px;
     --mp-pad-bottom: {{ section.settings.padding_bottom | default: 56 }}px;
     --mp-pad-x: {{ section.settings.padding_x | default: 48 }}px;
@@ -213,7 +213,7 @@
 
 <style>
   .mp-section {
-    background: var(--mp-bg, #f2f2f2);
+    background: var(--mp-bg, #f0f0f0);
     padding: var(--mp-pad-top, 60px) var(--mp-pad-x, 48px) var(--mp-pad-bottom, 56px);
     width: 100%;
     max-width: 100%;
@@ -304,6 +304,10 @@
     max-width: 100%;
     object-fit: var(--mp-img-fit, contain);
     object-position: center center;
+  }
+
+  .mp-card__media img {
+    mix-blend-mode: darken;
   }
 
   .mp-card__ph {
@@ -615,7 +619,7 @@
     { "type": "range", "id": "heading_tracking", "min": 0, "max": 8, "step": 1, "unit": "px", "label": "Heading letter spacing", "default": 0 },
     { "type": "range", "id": "heading_spacing", "min": 8, "max": 72, "step": 2, "unit": "px", "label": "Heading spacing desktop", "default": 40 },
     { "type": "range", "id": "heading_spacing_mobile", "min": 8, "max": 40, "step": 2, "unit": "px", "label": "Heading spacing mobile", "default": 18 },
-    { "type": "color", "id": "background", "label": "Background", "default": "#F2F2F2" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#F0F0F0" },
     { "type": "header", "content": "Products" },
     { "type": "product_list", "id": "manual_products", "label": "Manual products", "limit": 12 },
     { "type": "collection", "id": "fallback_collection", "label": "Fallback collection" },

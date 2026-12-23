@@ -1,5 +1,9 @@
 ﻿/* Kate Spade PDP — exact gallery + buy box (ref: katespade.com) */
 
+body:has(#MainContent product-info.ks-pdp) #MainContent {
+  background: #f0f0f0;
+}
+
 .shopify-section:has(> product-info.ks-pdp) {
   width: 100% !important;
   max-width: none !important;
@@ -9,12 +13,12 @@
   padding-left: 0 !important;
   padding-right: 0 !important;
   overflow: visible !important;
-  background: #efefef !important;
+  background: #f0f0f0 !important;
 }
 
 product-info.ks-pdp {
-  background: #efefef !important;
-  background-color: #efefef !important;
+  background: #f0f0f0 !important;
+  background-color: #f0f0f0 !important;
   display: block;
   width: 100% !important;
   max-width: none !important;
@@ -27,7 +31,7 @@ product-info.ks-pdp {
   right: auto !important;
 }
 
-/* Pull PDP under the header so resting header matches #efefef gallery */
+/* Pull PDP under the header so resting header matches #f0f0f0 gallery */
 @media screen and (min-width: 990px) {
   body:has(product-info.ks-pdp) .shopify-section-group-header-group,
   body:has(product-info.ks-pdp) .section-header {
@@ -44,8 +48,8 @@ product-info.ks-pdp {
 }
 
 .ks-pdp {
-  --ks-pdp-bg: #efefef;
-  --ks-pdp-gallery: #f7f7f7;
+  --ks-pdp-bg: #f0f0f0;
+  --ks-pdp-gallery: #f0f0f0;
   --ks-pdp-ink: #10181b;
   --ks-pdp-muted: #6b6b6b;
   --ks-pdp-green: #007a55;
@@ -129,7 +133,7 @@ product-info.ks-pdp .breadcrumb {
   min-height: var(--ks-gallery-height) !important;
   max-height: var(--ks-gallery-height) !important;
   aspect-ratio: auto;
-  background: #efefef !important;
+  background: #f0f0f0 !important;
   border: 0 !important;
   border-radius: 0;
   overflow: hidden !important;
@@ -169,7 +173,7 @@ product-info.ks-pdp .breadcrumb {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
-  background: #efefef !important;
+  background: #f0f0f0 !important;
   border: 0 !important;
   box-shadow: none !important;
   grid: none !important;
@@ -218,7 +222,7 @@ product-info.ks-pdp .breadcrumb {
   scroll-snap-align: start !important;
   scroll-snap-stop: always;
   overflow: hidden !important;
-  background: #efefef !important;
+  background: #f0f0f0 !important;
   border: 0 !important;
   box-shadow: none !important;
   transform: none !important;
@@ -556,7 +560,7 @@ body:has(#Details-menu-drawer-container[open]) .ks-pdp-gallery-nav {
 
   .shopify-section:has(> product-info.ks-pdp),
   product-info.ks-pdp {
-    background: #f5f5f5 !important;
+    background: #f0f0f0 !important;
     padding: 0 !important;
     padding-right: 0 !important;
     overflow-x: hidden !important;
@@ -564,13 +568,13 @@ body:has(#Details-menu-drawer-container[open]) .ks-pdp-gallery-nav {
 
   .ks-pdp .product.grid {
     padding: 0;
-    background: #f5f5f5;
+    background: #f0f0f0;
   }
 
   .ks-pdp .product__media-wrapper,
   .ks-pdp media-gallery {
     width: 100%;
-    background: #f5f5f5 !important;
+    background: #f0f0f0 !important;
   }
 
   .ks-pdp {
@@ -583,7 +587,7 @@ body:has(#Details-menu-drawer-container[open]) .ks-pdp-gallery-nav {
     height: var(--ks-gallery-height) !important;
     min-height: var(--ks-gallery-height) !important;
     max-height: var(--ks-gallery-height) !important;
-    background: #f5f5f5 !important;
+    background: #f0f0f0 !important;
     border: 0 !important;
     border-radius: 0;
     overflow: hidden !important;
@@ -597,7 +601,7 @@ body:has(#Details-menu-drawer-container[open]) .ks-pdp-gallery-nav {
     padding-inline-start: 0 !important;
     scroll-padding: 0 !important;
     scroll-padding-inline: 0 !important;
-    background: #f5f5f5 !important;
+    background: #f0f0f0 !important;
   }
 
   .ks-pdp .product__media-item,
@@ -609,7 +613,7 @@ body:has(#Details-menu-drawer-container[open]) .ks-pdp-gallery-nav {
     min-width: 100% !important;
     height: 100% !important;
     scroll-snap-align: start !important;
-    background: #f5f5f5 !important;
+    background: #f0f0f0 !important;
   }
 
   .ks-pdp .product__media img,
@@ -1000,12 +1004,12 @@ body:has(#Details-menu-drawer-container[open]) .ks-pdp-gallery-nav {
 
 .ks-pdp .ks-size-fade--left {
   left: 0;
-  background: linear-gradient(90deg, #efefef 0%, rgba(239, 239, 239, 0) 100%);
+  background: linear-gradient(90deg, #f0f0f0 0%, rgba(240, 240, 240, 0) 100%);
 }
 
 .ks-pdp .ks-size-fade--right {
   right: 0;
-  background: linear-gradient(270deg, #efefef 0%, rgba(239, 239, 239, 0) 100%);
+  background: linear-gradient(270deg, #f0f0f0 0%, rgba(240, 240, 240, 0) 100%);
 }
 
 .ks-pdp .ks-size-nav {
@@ -1021,7 +1025,7 @@ body:has(#Details-menu-drawer-container[open]) .ks-pdp-gallery-nav {
   padding: 0;
   border: 0;
   border-radius: 0;
-  background: #efefef;
+  background: #f0f0f0;
   color: #111;
   cursor: pointer;
 }
@@ -1613,9 +1617,9 @@ body:has(#Details-menu-drawer-container[open]) .ks-pdp-gallery-nav {
   left: 0;
   background: linear-gradient(
     90deg,
-    #efefef 0%,
-    rgba(239, 239, 239, 0.85) 18%,
-    rgba(239, 239, 239, 0) 100%
+    #f0f0f0 0%,
+    rgba(240, 240, 240, 0.85) 18%,
+    rgba(240, 240, 240, 0) 100%
   );
 }
 
@@ -1623,9 +1627,9 @@ body:has(#Details-menu-drawer-container[open]) .ks-pdp-gallery-nav {
   right: 0;
   background: linear-gradient(
     270deg,
-    #efefef 0%,
-    rgba(239, 239, 239, 0.85) 18%,
-    rgba(239, 239, 239, 0) 100%
+    #f0f0f0 0%,
+    rgba(240, 240, 240, 0.85) 18%,
+    rgba(240, 240, 240, 0) 100%
   );
 }
 

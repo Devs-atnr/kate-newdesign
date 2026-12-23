@@ -324,7 +324,7 @@
         "heading_tracking": 0,
         "heading_spacing": 40,
         "heading_spacing_mobile": 18,
-        "background": "#F2F2F2",
+        "background": "#F0F0F0",
         "products_to_show": 8,
         "intent": "related",
         "prefer_same_type": true,

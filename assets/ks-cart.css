@@ -903,9 +903,14 @@
 }
 
 .ks-atc a.ks-atc__view:hover,
-.ks-atc .ks-atc__card-add:hover,
 .ks-atc .ks-atc__close:hover {
   background: #f4f4f4;
+}
+
+.ks-atc .ks-atc__card-add:not(:disabled):hover {
+  background: #000;
+  border-color: #000;
+  color: #fff;
 }
 
 .ks-atc a:focus-visible,

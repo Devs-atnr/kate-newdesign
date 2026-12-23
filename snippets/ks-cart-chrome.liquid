@@ -46,6 +46,21 @@
     viewBag: {% if is_ar %}"عرض حقيبة التسوق"{% else %}"View shopping bag"{% endif %},
     addToBag: {% if is_ar %}"أضيفي إلى الحقيبة"{% else %}"Add to Bag"{% endif %},
     color: {% if is_ar %}"اللون"{% else %}"COLOR"{% endif %},
-    qty: {% if is_ar %}"الكمية"{% else %}"QTY"{% endif %}
+    qty: {% if is_ar %}"الكمية"{% else %}"QTY"{% endif %},
+    bestSellers: [
+      {%- for product in collections['all_fp_best_sellers'].products limit: 40 -%}
+        {%- assign variant = product.selected_or_first_available_variant -%}
+        {
+          id: {{ product.id | json }},
+          title: {{ product.title | json }},
+          handle: {{ product.handle | json }},
+          url: {{ product.url | json }},
+          available: {{ product.available | json }},
+          price: {{ variant.price | json }},
+          compare_at_price: {{ variant.compare_at_price | json }},
+          featured_image: {% if product.featured_image %}{{ product.featured_image | image_url: width: 480 | json }}{% else %}""{% endif %}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
   };
 </script>

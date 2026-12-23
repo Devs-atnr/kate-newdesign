@@ -152,14 +152,40 @@
     );
   }
 
-  function loadRecs(productId, target, limit) {
+  function fetchRecommendations(productId, limit, intent) {
+    return fetch(root() + "/recommendations/products.json?product_id=" + encodeURIComponent(productId) + "&limit=" + Math.min(limit, 10) + "&intent=" + intent)
+      .then(function (res) {
+        if (!res.ok) throw new Error("Unable to load recommendations");
+        return res.json();
+      })
+      .then(function (data) { return data.products || []; })
+      .catch(function () { return []; });
+  }
+
+  var drawerRecsRequest = 0;
+
+  function loadRecs(productId, target, limit, cartItems) {
     if (!productId || !target) return Promise.resolve();
-    return fetch(root() + "/recommendations/products.json?product_id=" + encodeURIComponent(productId) + "&limit=" + (limit || 8))
-      .then(function (res) { return res.json(); })
-      .then(function (data) {
-        var products = data.products || [];
+    var inDrawer = target.hasAttribute("data-ks-atc-grid");
+    var requestId = inDrawer ? ++drawerRecsRequest : 0;
+    var related = fetchRecommendations(productId, limit, "related");
+    var recommendations = related;
+    if (inDrawer) {
+      recommendations = Promise.all([fetchRecommendations(productId, limit, "complementary"), related])
+        .then(function (results) {
+          var excluded = new Set([String(productId)]);
+          (cartItems || []).forEach(function (item) { excluded.add(String(item.product_id)); });
+          return results[0].concat(results[1], strings.bestSellers || []).filter(function (product) {
+            var id = String(product.id);
+            if (excluded.has(id) || product.available === false) return false;
+            excluded.add(id);
+            return true;
+          }).slice(0, limit);
+        });
+    }
+    return recommendations.then(function (products) {
+        if (inDrawer && requestId !== drawerRecsRequest) return;
         if (!products.length) return;
-        var inDrawer = target.hasAttribute("data-ks-atc-grid");
         target.innerHTML = products.map(function (product) { return productCard(product, inDrawer); }).join("");
         var wrap = target.closest("[data-ks-recs], [data-ks-atc-recs]");
         if (wrap) wrap.hidden = false;
@@ -195,7 +221,7 @@
       if (view) view.textContent = (strings.viewBag || "View shopping bag") + " (" + cart.item_count + ")";
       updateBubble(cart.item_count);
       var productId = (added && added.product_id) || (cart.items[0] && cart.items[0].product_id);
-      loadRecs(productId, atc.querySelector("[data-ks-atc-grid]"), 6);
+      loadRecs(productId, atc.querySelector("[data-ks-atc-grid]"), 12, cart.items);
     }).catch(function () {});
   }
 

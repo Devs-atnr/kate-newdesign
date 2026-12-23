@@ -446,30 +446,40 @@
             if (variant && variant.price != null) update(variant.price);
           });
           function bindVariantPrice() {
+            if (bar.getAttribute('data-ks-pay-bound') === 'true') return true;
             if (!window.subscribe || !window.PUB_SUB_EVENTS || !PUB_SUB_EVENTS.variantChange) return false;
             subscribe(PUB_SUB_EVENTS.variantChange, function (event) {
               var variant = event && event.data && event.data.variant;
               if (variant && variant.price != null) update(variant.price);
             });
+            bar.setAttribute('data-ks-pay-bound', 'true');
             return true;
           }
-          if (!bindVariantPrice()) {
-            var tries = 0;
-            var timer = window.setInterval(function () {
-              tries += 1;
-              if (bindVariantPrice() || tries > 40) window.clearInterval(timer);
-            }, 100);
-          }
+          bindVariantPrice();
+          window.addEventListener('load', bindVariantPrice);
+          var tries = 0;
+          var timer = window.setInterval(function () {
+            tries += 1;
+            if (bindVariantPrice() || tries > 80) window.clearInterval(timer);
+          }, 150);
           document.addEventListener('change', function (event) {
-            if (!event.target || !event.target.matches('.ks-pdp input[type="radio"], product-info input[type="radio"]')) return;
-            window.setTimeout(function () {
-              var tag = document.querySelector('[data-selected-variant]');
-              if (!tag) return;
-              try {
-                var variant = JSON.parse(tag.textContent);
-                if (variant && variant.price != null) update(variant.price);
-              } catch (err) {}
-            }, 250);
+            if (!event.target || event.target.type !== 'radio') return;
+            var tag = document.querySelector('[data-selected-variant]');
+            var before = tag ? tag.textContent : '';
+            var waits = 0;
+            var waitTimer = window.setInterval(function () {
+              waits += 1;
+              var next = document.querySelector('[data-selected-variant]');
+              if (next && next.textContent !== before) {
+                window.clearInterval(waitTimer);
+                try {
+                  var variant = JSON.parse(next.textContent);
+                  if (variant && variant.price != null) update(variant.price);
+                } catch (err) {}
+              } else if (waits > 24) {
+                window.clearInterval(waitTimer);
+              }
+            }, 150);
           });
         })();
       </script>

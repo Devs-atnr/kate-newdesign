@@ -2072,21 +2072,6 @@ transform: scale(1.03);
       }
     {%- endif -%}
     {%- if section.settings.light_text and request.page_type != 'product' -%}
-      {%- if request.page_type == 'index' -%}
-        @media screen and (min-width: 990px) {
-          .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) {
-            --header-overlay-ink: #111;
-            background: rgba(255, 255, 255, 0.88) !important;
-          }
-          .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay .header__heading-logo--light {
-            display: none !important;
-          }
-          .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay .header__heading-logo--dark {
-            visibility: visible !important;
-            display: block !important;
-          }
-        }
-      {%- endif -%}
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .header__menu-item,
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .header__menu-item span,
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .header__icon,
@@ -2095,7 +2080,7 @@ transform: scale(1.03);
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .Locator_container,
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .ks-loc__toggle,
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .h2 {
-        color: var(--header-overlay-ink, {{ section.settings.transparent_text }}) !important;
+        color: {{ section.settings.transparent_text }} !important;
       }
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) svg path,
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) svg g,
@@ -2103,22 +2088,22 @@ transform: scale(1.03);
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) svg line,
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) svg polyline,
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) svg rect {
-        fill: var(--header-overlay-ink, {{ section.settings.transparent_text }}) !important;
-        stroke: var(--header-overlay-ink, {{ section.settings.transparent_text }}) !important;
+        fill: {{ section.settings.transparent_text }} !important;
+        stroke: {{ section.settings.transparent_text }} !important;
       }
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .header__icons svg path {
-        fill: var(--header-overlay-ink, {{ section.settings.transparent_text }}) !important;
+        fill: {{ section.settings.transparent_text }} !important;
         stroke: none !important;
       }
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .search__input,
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .search__input::placeholder,
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .field__label {
-        color: var(--header-overlay-ink, {{ section.settings.transparent_text }}) !important;
-        -webkit-text-fill-color: var(--header-overlay-ink, {{ section.settings.transparent_text }});
+        color: {{ section.settings.transparent_text }} !important;
+        -webkit-text-fill-color: {{ section.settings.transparent_text }};
         opacity: 1;
       }
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .desktop-search {
-        color: var(--header-overlay-ink, {{ section.settings.transparent_text }}) !important;
+        color: {{ section.settings.transparent_text }} !important;
       }
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .desktop-search .field__input,
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .desktop-search .field__label,
@@ -2126,11 +2111,14 @@ transform: scale(1.03);
         background: transparent !important;
         border-color: transparent !important;
         box-shadow: none !important;
-        color: var(--header-overlay-ink, {{ section.settings.transparent_text }}) !important;
-        -webkit-text-fill-color: var(--header-overlay-ink, {{ section.settings.transparent_text }});
+        color: {{ section.settings.transparent_text }} !important;
+        -webkit-text-fill-color: {{ section.settings.transparent_text }};
       }
       .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .desktop-search .field {
-        border-bottom: 1px solid var(--header-overlay-ink, {{ section.settings.transparent_text }}) !important;
+        border-bottom: 1px solid {{ section.settings.transparent_text }} !important;
+      }
+      .section-header:not(.scrolled-past-header)#shopify-section-{{ section.id }} .header-wrapper.is-overlay:not(:hover):not(:focus-within):not(:has(details[open])):not(:has(.mega-menu[open])) .header__icon--cart .cart-count-bubble {
+        border: 1px solid {{ section.settings.transparent_text }};
       }
     {%- endif -%}
   {%- endif -%}

@@ -41,7 +41,7 @@
 
   function updateBubble(count) {
     document.querySelectorAll(".cart-count-bubble span[aria-hidden='true']").forEach(function (node) {
-      node.textContent = count;
+      node.textContent = count > 99 ? "99+" : count;
     });
     document.querySelectorAll(".cart-count-bubble").forEach(function (node) {
       node.classList.toggle("is-empty", !count);

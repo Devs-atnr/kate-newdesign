@@ -137,7 +137,7 @@ li.list-menu__item.facets__item {
 
 @media screen and (min-width: 750px) {
   #MainContent #product-grid .card-product-wrapper .product-media-slider .main_pro_slide {
-    top: 42%;
+    top: 32% !important;
     width: 32px;
     height: 32px;
     margin: 0;

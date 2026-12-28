@@ -27,18 +27,9 @@
     font-display: swap;
     src: url("{{ 'MaisonNeueBook.woff2' | asset_url }}") format("woff2");
   }
-  @font-face {
-    font-family: "MaisonNeueMedium";
-    font-style: normal;
-    font-weight: 500;
-    font-display: swap;
-    src: url("https://assets.katespade.com/na/fonts/MaisonNeueMedium.woff2") format("woff2");
-  }
-
   #shopify-section-{{ section.id }} .ks-sitemap {
     --ks-sm-serif: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif;
     --ks-sm-sans: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif;
-    --ks-sm-med: "MaisonNeueMedium", MaisonNeueMedium, "MaisonNeueBook", Arial, sans-serif;
     --ks-sm-ink: {{ section.settings.text_color }};
     --ks-sm-cols: {{ columns }};
     background: {{ section.settings.bg_color }};
@@ -48,17 +39,17 @@
 
   #shopify-section-{{ section.id }} .ks-sitemap__inner {
     max-width: {{ section.settings.max_width }}px;
-    margin: 0 auto;
+    margin: 0;
   }
 
   #shopify-section-{{ section.id }} .ks-sitemap__title {
     margin: 0 0 {{ section.settings.title_margin }}px;
     color: var(--ks-sm-ink);
-    font-family: var(--ks-sm-serif);
+    font-family: var(--ks-sm-serif) !important;
     font-size: {{ section.settings.title_size }}px;
     font-weight: 400;
     line-height: 1.1;
-    letter-spacing: 0.04em;
+    letter-spacing: 0;
     text-transform: uppercase;
     text-align: left;
   }
@@ -67,7 +58,7 @@
     display: grid;
     grid-template-columns: repeat(var(--ks-sm-cols), minmax(0, 1fr));
     column-gap: {{ section.settings.column_gap }}px;
-    row-gap: 0;
+    row-gap: {{ section.settings.group_gap }}px;
     align-items: start;
   }
 
@@ -90,24 +81,23 @@
   #shopify-section-{{ section.id }} .ks-sitemap__heading {
     margin: 0 0 {{ section.settings.heading_margin }}px;
     color: var(--ks-sm-ink);
-    font-family: "MaisonNeueBook", MaisonNeueBook, var(--ks-sm-sans);
+    font-family: var(--ks-sm-sans) !important;
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 400;
     line-height: 1.25;
-    letter-spacing: 0.08em;
+    letter-spacing: 0;
     text-transform: uppercase;
   }
 
   #shopify-section-{{ section.id }} .ks-sitemap__heading--plain {
-    font-family: "MaisonNeueBook", MaisonNeueBook, var(--ks-sm-sans);
-    font-size: 16px;
-    font-weight: 500;
-    letter-spacing: 0;
+    font-family: var(--ks-sm-sans) !important;
+    font-size: 14px;
     text-transform: none;
   }
 
   #shopify-section-{{ section.id }} .ks-sitemap__heading a {
     color: inherit;
+    font-family: inherit !important;
     text-decoration: none;
   }
 
@@ -124,6 +114,12 @@
 
   #shopify-section-{{ section.id }} .ks-sitemap__list li {
     margin: 0 0 {{ section.settings.link_gap }}px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-sitemap__list--nested li {
+    margin-bottom: 16px;
   }
 
   #shopify-section-{{ section.id }} .ks-sitemap__list li:last-child {
@@ -133,10 +129,11 @@
   #shopify-section-{{ section.id }} .ks-sitemap__list a {
     display: inline-block;
     color: var(--ks-sm-ink);
-    font-family: "MaisonNeueMedium", MaisonNeueMedium, var(--ks-sm-med);
+    font-family: var(--ks-sm-sans) !important;
     font-size: 14px;
-    font-weight: 500;
-    line-height: 1.5;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0;
     text-decoration: none;
   }
 
@@ -167,6 +164,11 @@
     #shopify-section-{{ section.id }} .ks-sitemap__title {
       font-size: {{ section.settings.title_size_mobile }}px;
       margin-bottom: 28px;
+    }
+
+    #shopify-section-{{ section.id }} .ks-sitemap__heading,
+    #shopify-section-{{ section.id }} .ks-sitemap__list li:not(:last-child) {
+      margin-bottom: 16px;
     }
   }
 
@@ -242,7 +244,7 @@
                             <a href="{{ child.url }}">{{ child.title | escape }}</a>
                           {%- endif -%}
                         </p>
-                        <ul class="ks-sitemap__list">
+                        <ul class="ks-sitemap__list ks-sitemap__list--nested">
                           {%- for grandchild in child.links -%}
                             <li><a href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a></li>
                           {%- endfor -%}
@@ -315,7 +317,7 @@
       "step": 1,
       "unit": "px",
       "label": "Heading size",
-      "default": 42
+      "default": 36
     },
     {
       "type": "range",
@@ -335,7 +337,7 @@
       "step": 4,
       "unit": "px",
       "label": "Heading bottom margin",
-      "default": 56
+      "default": 76
     },
     {
       "type": "range",
@@ -351,31 +353,31 @@
       "type": "range",
       "id": "heading_margin",
       "min": 4,
-      "max": 20,
+      "max": 36,
       "step": 1,
       "unit": "px",
       "label": "Category heading bottom margin",
-      "default": 14
+      "default": 28
     },
     {
       "type": "range",
       "id": "link_gap",
       "min": 4,
-      "max": 16,
+      "max": 32,
       "step": 1,
       "unit": "px",
       "label": "Space between links",
-      "default": 10
+      "default": 28
     },
     {
       "type": "range",
       "id": "group_gap",
       "min": 12,
-      "max": 48,
+      "max": 64,
       "step": 2,
       "unit": "px",
       "label": "Space between stacked groups",
-      "default": 24,
+      "default": 56,
       "info": "Gap between NEW → CLOTHING in the same column, etc."
     },
     {
@@ -388,7 +390,7 @@
       "type": "color",
       "id": "text_color",
       "label": "Text",
-      "default": "#000000"
+      "default": "#212529"
     },
     {
       "type": "range",
@@ -398,7 +400,7 @@
       "step": 20,
       "unit": "px",
       "label": "Max content width",
-      "default": 1400
+      "default": 1320
     },
     {
       "type": "range",
@@ -408,7 +410,7 @@
       "step": 4,
       "unit": "px",
       "label": "Padding top",
-      "default": 48
+      "default": 72
     },
     {
       "type": "range",
@@ -428,7 +430,7 @@
       "step": 4,
       "unit": "px",
       "label": "Horizontal padding",
-      "default": 40
+      "default": 48
     },
     {
       "type": "range",

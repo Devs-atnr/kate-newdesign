@@ -62,7 +62,7 @@
       "type": "ks-about-impact",
       "settings": {
         "heading": "Our Social Impact",
-        "body": "<p>We believe that when you invest in a woman’s mental health, you enable her empowerment. For over a decade, we’ve been providing women and girls with access to mental health resources, globally advocating on the issue and using our platform to help destigmatize mental health issues.</p>",
+        "body": "<p>we thoughtfully integrate our signature mark into all of our designs for a delightful surprise.<br/>(sometimes it's obvious, and sometimes you have to look closely.)</p>",
         "background": "#427e2b",
         "text_color": "#ffffff",
         "alignment": "center",
@@ -77,8 +77,8 @@
         "padding_bottom": 76,
         "padding_mobile": 28,
         "padding_inline_mobile": 36,
-        "button_label": "Learn More",
-        "button_link": "/pages/social-impact",
+        "button_label": "",
+        "button_link": "",
         "button_background": "#ffffff",
         "button_color": "#000000",
         "button_gap": 40

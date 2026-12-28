@@ -1,0 +1,240 @@
+{%- liquid
+  assign options = section.settings
+  assign heading_tag = 'h2'
+  if variant == 'intro'
+    assign heading_tag = 'h1'
+  endif
+  assign story_image = options.image | default: options.image_mobile
+  assign image_alt = options.image_alt | default: story_image.alt
+  assign has_image = false
+  if variant == 'story'
+    if story_image != blank or options.image_url != blank
+      assign has_image = true
+    endif
+  endif
+-%}
+
+<div
+  class="ks-about ks-about--{{ variant }}{% if has_image %} ks-about--with-image ks-about--image-{{ options.image_side }} ks-about--mobile-{{ options.mobile_order }}{% endif %}"
+  style="
+    --about-bg: {{ options.background }};
+    --about-ink: {{ options.text_color }};
+    --about-align: {{ options.alignment }};
+    --about-width: {{ options.content_width }}px;
+    --about-title-size: {{ options.heading_size }}px;
+    --about-title-mobile: {{ options.heading_size_mobile }}px;
+    --about-body-size: {{ options.body_size }}px;
+    --about-body-mobile: {{ options.body_size_mobile }}px;
+    --about-heading-gap: {{ options.heading_gap }}px;
+    --about-paragraph-gap: {{ options.paragraph_gap }}px;
+    --about-padding-top: {{ options.padding_top }}px;
+    --about-padding-bottom: {{ options.padding_bottom }}px;
+    --about-padding-mobile: {{ options.padding_mobile }}px;
+    --about-padding-inline-mobile: {{ options.padding_inline_mobile }}px;
+    {%- if has_image %}
+      --about-image-width: {{ options.image_width }}%;
+      --about-image-fit: {{ options.image_fit }};
+    {%- endif %}
+    {%- if variant == 'impact' %}
+      --about-button-bg: {{ options.button_background }};
+      --about-button-ink: {{ options.button_color }};
+      --about-button-gap: {{ options.button_gap }}px;
+    {%- endif %}
+  "
+>
+  {%- if has_image -%}
+    <picture class="ks-about__media">
+      {%- if options.image_mobile != blank and options.image != blank -%}
+        <source
+          media="(max-width: 749px)"
+          srcset="{{ options.image_mobile | image_url: width: 480 }} 480w, {{ options.image_mobile | image_url: width: 800 }} 800w, {{ options.image_mobile | image_url: width: 1200 }} 1200w"
+          sizes="100vw"
+        >
+      {%- endif -%}
+      {%- if story_image != blank -%}
+        {%- capture image_sizes -%}(max-width: 749px) 100vw, {{ options.image_width }}vw{%- endcapture -%}
+        {{ story_image | image_url: width: 2000 | image_tag: widths: '400, 600, 800, 1000, 1400, 1800, 2000', sizes: image_sizes, alt: image_alt, loading: 'lazy' }}
+      {%- else -%}
+        <img src="{{ options.image_url | escape }}" alt="{{ image_alt | escape }}" width="960" height="1010" loading="lazy">
+      {%- endif -%}
+    </picture>
+  {%- endif -%}
+
+  <div class="ks-about__copy">
+    <div class="ks-about__inner">
+      {%- if options.heading != blank -%}
+        <{{ heading_tag }} class="ks-about__heading">{{ options.heading }}</{{ heading_tag }}>
+      {%- endif -%}
+      {%- if options.body != blank -%}
+        <div class="ks-about__body">{{ options.body }}</div>
+      {%- endif -%}
+      {%- if variant == 'impact' and options.button_label != blank and options.button_link != blank -%}
+        <a class="ks-about__button" href="{{ options.button_link | escape }}">{{ options.button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .ks-about {
+    background: var(--about-bg);
+    color: var(--about-ink);
+    --about-serif: KateSerifRegular, Georgia, serif;
+    --about-sans: MaisonNeueBook, Arial, sans-serif;
+  }
+
+  .ks-about__copy {
+    min-width: 0;
+    padding: var(--about-padding-top) 32px var(--about-padding-bottom);
+    text-align: var(--about-align);
+  }
+
+  .ks-about__inner {
+    max-width: var(--about-width);
+    margin-inline: auto;
+  }
+
+  #MainContent .ks-about .ks-about__heading,
+  #MainContent .ks-about .ks-about__heading * {
+    color: inherit;
+    font-family: var(--about-serif) !important;
+    font-size: var(--about-title-size);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: 0;
+  }
+
+  .ks-about__heading {
+    margin: 0;
+  }
+
+  .ks-about__heading + .ks-about__body {
+    margin-top: var(--about-heading-gap);
+  }
+
+  #MainContent .ks-about .ks-about__body,
+  #MainContent .ks-about .ks-about__body * {
+    color: inherit;
+    font-family: var(--about-sans) !important;
+    font-size: var(--about-body-size);
+    line-height: 1.42;
+    letter-spacing: 0;
+  }
+
+  .ks-about__body p {
+    margin: 0;
+  }
+
+  .ks-about__body p + p {
+    margin-top: var(--about-paragraph-gap);
+  }
+
+  .ks-about__body a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .ks-about--with-image {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--about-image-width);
+    align-items: center;
+  }
+
+  .ks-about--image-start {
+    grid-template-columns: var(--about-image-width) minmax(0, 1fr);
+  }
+
+  .ks-about__media {
+    display: block;
+    aspect-ratio: 960 / 1010;
+    min-width: 0;
+  }
+
+  .ks-about__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: var(--about-image-fit);
+    object-position: center;
+  }
+
+  .ks-about--image-end .ks-about__media {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  #MainContent .ks-about .ks-about__button {
+    display: inline-block;
+    margin-top: var(--about-button-gap);
+    padding: 13px 30px;
+    background: var(--about-button-bg);
+    color: var(--about-button-ink);
+    font-family: var(--about-sans) !important;
+    font-size: 16px;
+    line-height: 20px;
+    letter-spacing: 0;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .ks-about__button:hover,
+  .ks-about__button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -5px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ks-about--with-image,
+    .ks-about--image-start {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ks-about--image-end .ks-about__media,
+    .ks-about--image-start .ks-about__media {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .ks-about--mobile-copy .ks-about__copy {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .ks-about--mobile-copy .ks-about__media {
+      grid-row: 2;
+    }
+
+    .ks-about__copy {
+      padding: var(--about-padding-mobile) var(--about-padding-inline-mobile);
+    }
+
+    .ks-about__media {
+      aspect-ratio: 1;
+    }
+
+    #MainContent .ks-about .ks-about__heading,
+    #MainContent .ks-about .ks-about__heading * {
+      font-size: var(--about-title-mobile);
+    }
+
+    #MainContent .ks-about .ks-about__body,
+    #MainContent .ks-about .ks-about__body * {
+      font-size: var(--about-body-mobile);
+      line-height: 1.3;
+    }
+
+    .ks-about__heading + .ks-about__body {
+      margin-top: calc(var(--about-heading-gap) * 0.75);
+    }
+
+    .ks-about__body p + p {
+      margin-top: calc(var(--about-paragraph-gap) * 0.55);
+    }
+
+    #MainContent .ks-about .ks-about__button {
+      margin-top: calc(var(--about-button-gap) * 0.6);
+      padding: 9px 18px;
+      font-size: 14px;
+    }
+  }
+{% endstylesheet %}

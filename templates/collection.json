@@ -71,6 +71,7 @@
         },
         "circle_bX8jJr": {
           "type": "circle",
+          "disabled": true,
           "settings": {
             "label": "",
             "show_by": "url",

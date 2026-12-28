@@ -18,7 +18,7 @@
             "text": "PRIVACY POLICY",
             "html_tag": "h1",
             "font_family": "serif",
-            "font_size": 34,
+            "font_size": 36,
             "font_weight": "400",
             "color": "#101820",
             "text_align": "left",
@@ -42,27 +42,77 @@
           "type": "richtext",
           "settings": {
             "title": "data treatment authorization",
-            "body": "<p>katespade saudi arabia informs that the provided data and its treatment is documented in the company’s activity records. we have adopted all the technic and organization measures to guarantee the safety and integrity of the personal data we manage, as well as to avoid the data loss, alteration and/or access of unauthorized third parts. however, the user must be aware that the internet security measures are not impregnable. all the information requested through the site marked as required (*) are necessary for providing an optimum service. in case you don’t provide this data, we can’t guarantee that the information and services requested will be completely adjusted to your needs. when the user accepts the present privacy policy, he does it in a freely, informed and unmistakable way, in order to allow katespade to manage them for the following purposes:</p><p>referral of commercial communications by email, sms or any other electronic or physical means, present or future, that allows commercial communications. these communications will be related to products or services we offer, now or in the future, as well as from our partners. in this case, third parts will never have access to the personal data. processing orders, demands, or whichever kind of request you place through any of the contact forms available in our site.</p><p><strong>data conservation</strong></p><p>katespade saudi arabia informs and expressly guarantees users that their personal data will not be transferred in any case to third parties. any exception to this rule will require your express, informed and unambiguous consent.</p><p><strong>no data transfer</strong></p><p>katespade saudi arabia informs and expressly guarantees users that their personal data will not be transferred in any case to third parties. any exception to this rule will require your express, informed and unambiguous consent.</p><p><strong>social media</strong></p><p>katespade saudi arabia has profiles in these social media platforms: facebook, you-tube, pinterest, twitter, snapchat and instagram. we will process our follower’s data consequently with the social network allowance for corporate profiles. thus, katespade saudi arabia may inform its followers, by any means allowed by the social network, about its activities and offers. in no case we will extract data from social networks, if it has not previously been authorized by the user.</p><p><strong>traffic data information. ip addresses.</strong></p><p>traffic data such as access provider name, ip address, access date and time, links used for access and any other likely information that you may provide in your browser by the site, will be treated anonymously and with visit statistics purposes only. a way to obtain additional information of your visits in our site is registering ip address or protocol of your computer. this ip protocol is automatically assigned to your system every time you browse the internet. any web site you access, detects immediately your terminal presence by the ip address. when you access our site, your ip address is automatically stored. the only purpose of this storage is the elaboration of a visit statistics for our site that allows us to comprehend and upgrade our service.</p><p><strong>security</strong></p><p>we use a variety of security measures, including sophisticated encryption and authentication tools to maintain the safety of your personal information. your personal information is contained behind secure networks and is only accessible to a limited number of officials who have special access rights to such systems and are required to keep the information confidential. when you place orders or access your personal information, it is possible that third parties could see your information. katespade saudi arabia is committed to respecting the privacy and security of your personal information but we have no control over these linked websites where you access at your own risk.</p><p><strong>duration and modification</strong></p><p>katespade saudi arabia reserves the right to modify, totally or partially, the present privacy policy, publishing the changes on the site. it may also make without notice the changes it deems appropriate on the website, may change, delete or add both the content and services provided, and the way in which they are presented or located. as a result, we will understand as valid the general terms and conditions published at the time you enter the site, so you should read them periodically.</p><p>regardless of the information provided, katespade saudi arabia may terminate, suspend or interrupt, at any time without prior notice, access to the contents of the page, without the user's ability to demand compensation of any kind.</p><p><strong>agreement</strong></p><p>all the users that have access to the website are subject to the following terms and conditions and other applicable law. if you do not agree to these terms and conditions, please do not use this website.</p>",
+            "body": "<p>katespade saudi arabia informs that the provided data and its treatment is documented in the company’s activity records. we have adopted all the technic and organization measures to guarantee the safety and integrity of the personal data we manage, as well as to avoid the data loss, alteration and/or access of unauthorized third parts. however, the user must be aware that the internet security measures are not impregnable. all the information requested through the site marked as required (*) are necessary for providing an optimum service. in case you don’t provide this data, we can’t guarantee that the information and services requested will be completely adjusted to your needs. when the user accepts the present privacy policy, he does it in a freely, informed and unmistakable way, in order to allow katespade to manage them for the following purposes:</p><p>referral of commercial communications by email, sms or any other electronic or physical means, present or future, that allows commercial communications. these communications will be related to products or services we offer, now or in the future, as well as from our partners. in this case, third parts will never have access to the personal data. processing orders, demands, or whichever kind of request you place through any of the contact forms available in our site.</p>",
             "body_size": 14,
             "body_weight": "400",
             "text_align": "left"
           }
         },
-        "richtext_8AG6AY": {
+        "data_conservation": {
           "type": "richtext",
           "settings": {
-            "title": "Authorized Channels",
-            "body": "<p>Authentic kate spade products are sold by kate spade online at <a href=\"https://www.katespade.sa\">www.katespade.sa</a>.</p><p>We do not respond to requests to authenticate product or identify authorized distributors. Please note that if a deal or price sounds too good to be true, it probably is. We do not sell our products at flea markets, through street vendors, or in kiosks in malls.</p><p>Be wary of counterfeit websites which claim to be “official.” Websites offering counterfeit product often use misspellings of the actual word “kate spade” in the URL. They may also imitate the layout and overall appearance of katespade.com. These websites may also appear on search engine results. Auction websites may have counterfeit goods available for purchase despite language on the product’s listing claiming that it is “authentic.”</p>",
+            "title": "data conservation",
+            "body": "<p>katespade saudi arabia informs and expressly guarantees users that their personal data will not be transferred in any case to third parties. any exception to this rule will require your express, informed and unambiguous consent.</p>",
             "body_size": 14,
             "body_weight": "400",
             "text_align": "left"
           }
         },
-        "richtext_QQefAA": {
+        "no_data_transfer": {
           "type": "richtext",
           "settings": {
-            "title": "Reporting Counterfeits",
-            "body": "<p>You can report infringing and counterfeit listings through our <strong>counterfeit reporting form</strong>, which you can access <a href=\"#ks-cc-report-form\" title=\"counterfeit form\"><strong>here</strong></a>. We work to combat the unauthorized production and sale of counterfeit kate spade merchandise, and appreciate any information you could share to assist us in our efforts. Please provide as much information as possible, including, for example, the location of the merchandise and the type and number of products being offered for sale. Providing as much information is helpful to our anti-counterfeiting efforts.</p><p>Counterfeits can be reported using the form below. We only use your email address to file and investigate your report. You have certain rights under applicable privacy laws. Please see the applicable privacy policy at the footer of each of our brand websites in the country in which you live for more information on our data handling practices.</p>",
+            "title": "no data transfer",
+            "body": "<p>katespade saudi arabia informs and expressly guarantees users that their personal data will not be transferred in any case to third parties. any exception to this rule will require your express, informed and unambiguous consent.</p>",
+            "body_size": 14,
+            "body_weight": "400",
+            "text_align": "left"
+          }
+        },
+        "social_media": {
+          "type": "richtext",
+          "settings": {
+            "title": "social media",
+            "body": "<p>katespade saudi arabia has profiles in these social media platforms: facebook, you-tube, pinterest, twitter, snapchat and instagram. we will process our follower’s data consequently with the social network allowance for corporate profiles. thus, katespade saudi arabia may inform its followers, by any means allowed by the social network, about its activities and offers. in no case we will extract data from social networks, if it has not previously been authorized by the user.</p>",
+            "body_size": 14,
+            "body_weight": "400",
+            "text_align": "left"
+          }
+        },
+        "traffic_data": {
+          "type": "richtext",
+          "settings": {
+            "title": "traffic data information. ip addresses.",
+            "body": "<p>traffic data such as access provider name, ip address, access date and time, links used for access and any other likely information that you may provide in your browser by the site, will be treated anonymously and with visit statistics purposes only. a way to obtain additional information of your visits in our site is registering ip address or protocol of your computer. this ip protocol is automatically assigned to your system every time you browse the internet. any web site you access, detects immediately your terminal presence by the ip address. when you access our site, your ip address is automatically stored. the only purpose of this storage is the elaboration of a visit statistics for our site that allows us to comprehend and upgrade our service.</p>",
+            "body_size": 14,
+            "body_weight": "400",
+            "text_align": "left"
+          }
+        },
+        "security": {
+          "type": "richtext",
+          "settings": {
+            "title": "security",
+            "body": "<p>we use a variety of security measures, including sophisticated encryption and authentication tools to maintain the safety of your personal information. your personal information is contained behind secure networks and is only accessible to a limited number of officials who have special access rights to such systems and are required to keep the information confidential. when you place orders or access your personal information, it is possible that third parties could see your information. katespade saudi arabia is committed to respecting the privacy and security of your personal information but we have no control over these linked websites where you access at your own risk.</p>",
+            "body_size": 14,
+            "body_weight": "400",
+            "text_align": "left"
+          }
+        },
+        "duration": {
+          "type": "richtext",
+          "settings": {
+            "title": "duration and modification",
+            "body": "<p>katespade saudi arabia reserves the right to modify, totally or partially, the present privacy policy, publishing the changes on the site. it may also make without notice the changes it deems appropriate on the website, may change, delete or add both the content and services provided, and the way in which they are presented or located. as a result, we will understand as valid the general terms and conditions published at the time you enter the site, so you should read them periodically.</p><p>regardless of the information provided, katespade saudi arabia may terminate, suspend or interrupt, at any time without prior notice, access to the contents of the page, without the user's ability to demand compensation of any kind.</p>",
+            "body_size": 14,
+            "body_weight": "400",
+            "text_align": "left"
+          }
+        },
+        "agreement": {
+          "type": "richtext",
+          "settings": {
+            "title": "agreement",
+            "body": "<p>all the users that have access to the website are subject to the following terms and conditions and other applicable law. if you do not agree to these terms and conditions, please do not use this website.</p>",
             "body_size": 14,
             "body_weight": "400",
             "text_align": "left"
@@ -73,8 +123,13 @@
         "heading_qHHgWe",
         "richtext_fAiqLr",
         "richtext_i3yxJP",
-        "richtext_8AG6AY",
-        "richtext_QQefAA"
+        "data_conservation",
+        "no_data_transfer",
+        "social_media",
+        "traffic_data",
+        "security",
+        "duration",
+        "agreement"
       ],
       "settings": {
         "heading": "Customer Care",

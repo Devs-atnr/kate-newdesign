@@ -1304,7 +1304,7 @@
     }
   {%- endif -%}
 
-  {%- if template.suffix == 'brand-protection' or is_returns_page -%}
+  {%- if template.suffix == 'brand-protection' or template.suffix == 'privacy-policy' or is_returns_page -%}
     #shopify-section-{{ section.id }} .ks-cc {
       grid-template-columns: minmax(0, 32.4%) minmax(0, 1fr);
       direction: inherit;
@@ -1337,6 +1337,17 @@
       .ks-cc__block, .ks-cc__rte-title, .ks-cc__rte
     ) {
       text-align: start !important;
+    }
+  {%- endif -%}
+
+  {%- if template.suffix == 'privacy-policy' -%}
+    #MainContent #shopify-section-{{ section.id }} .ks-cc__heading-block {
+      font-family: var(--ks-cc-serif) !important;
+    }
+
+    #MainContent #shopify-section-{{ section.id }} :is(.ks-cc__rte-title, .ks-cc__rte, .ks-cc__rte p) {
+      font-family: var(--ks-cc-sans) !important;
+      letter-spacing: 0;
     }
   {%- endif -%}
 

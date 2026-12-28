@@ -148,12 +148,54 @@
             "title_8": "",
             "link_8": ""
           }
+        },
+        "circle_89rY6h": {
+          "type": "circle",
+          "settings": {
+            "label": "",
+            "show_by": "url",
+            "show_on_collection": "",
+            "show_on_url": "/collections/jewelry-watches-view-all",
+            "image_1": "shopify://shop_images/vf-jewelry-1-v37.webp",
+            "image_url_1": "",
+            "title_1": "Earrings",
+            "link_1": "",
+            "description_1": "",
+            "image_2": "shopify://shop_images/vf-jewelry-2-v38-02.webp",
+            "image_url_2": "",
+            "title_2": "Necklaces",
+            "link_2": "",
+            "image_3": "shopify://shop_images/vf-jewelry-3-v39.webp",
+            "image_url_3": "",
+            "title_3": "Bracelets",
+            "link_3": "",
+            "image_4": "shopify://shop_images/vf-jewelry-6-v14.webp",
+            "image_url_4": "",
+            "title_4": "Spade Flower Jewelry",
+            "link_4": "",
+            "image_5": "shopify://shop_images/vf-jewelry-7-v25.webp",
+            "image_url_5": "",
+            "title_5": "$60 & Under Jewelry",
+            "link_5": "",
+            "image_6": "shopify://shop_images/vf-jewelry-6-v13.webp",
+            "image_url_6": "",
+            "title_6": "Personalization",
+            "link_6": "",
+            "image_7": "shopify://shop_images/vf-jewelry-7-v24-02_7d217513-ab17-4d85-bb2d-351f0dd4340c.webp",
+            "image_url_7": "",
+            "title_7": "Novelty",
+            "link_7": "",
+            "image_url_8": "",
+            "title_8": "",
+            "link_8": ""
+          }
         }
       },
       "block_order": [
         "circle_VebgAn",
         "circle_bX8jJr",
-        "circle_7iQbYD"
+        "circle_7iQbYD",
+        "circle_89rY6h"
       ],
       "settings": {
         "background": "#f3f3f3",

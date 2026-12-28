@@ -42,7 +42,7 @@
         "topics": "Order Status / Inquiry\nCancel / Change Order\nProduct Information\nPrice Adjustment\nReturns / Exchanges\nProduct Warranty\nWebsite Feedback",
         "submit_label": "Submit",
         "success_message": "Thanks — we received your message.",
-        "legal": "<p>We use your personal information to respond to your query. Read our <a href=\"/policies/privacy-policy\">Privacy Policy</a> for more details.</p>",
+        "legal": "<p>We use your personal information to respond to your query. Read our <a href=\"/pages/privacy\" title=\"privacy\">Privacy Policy</a> for more details.</p>",
         "error_color": "#b50042"
       }
     },

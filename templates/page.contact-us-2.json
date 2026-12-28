@@ -20,7 +20,7 @@
         "sidebar_pad_bottom": 48,
         "sidebar_pad_x": 36,
         "title": "Contact Us",
-        "intro": "<p>You may also find the answer to your question here.<br/><a href=\"/pages/track-your-order-4\" title=\"Track Your Order\">Track Your Order</a><br/>Click here for <a href=\"/pages/return\" title=\"return\">return information</a></p>",
+        "intro": "<p>You may also find the answer to your question here.</p><p><br/><a href=\"/pages/track-your-order-4\" title=\"Track Your Order\">Track Your Order</a></p><p><br/>Click here for <a href=\"/pages/return\" title=\"return\">return information</a></p>",
         "content_pad_top": 48,
         "content_pad_bottom": 64,
         "content_pad_x": 56,

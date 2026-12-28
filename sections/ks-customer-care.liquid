@@ -14,6 +14,10 @@
   assign brand_name = section.settings.brand_name | default: 'Kate Spade New York'
   assign side_align = section.settings.sidebar_align | default: 'left'
   assign content_align = section.settings.content_align | default: 'left'
+  assign is_returns_page = false
+  if template.suffix == 'return-and-exchange'
+    assign is_returns_page = true
+  endif
 -%}
 
 {%- style -%}
@@ -1300,7 +1304,7 @@
     }
   {%- endif -%}
 
-  {%- if template.suffix == 'brand-protection' -%}
+  {%- if template.suffix == 'brand-protection' or is_returns_page -%}
     #shopify-section-{{ section.id }} .ks-cc {
       grid-template-columns: minmax(0, 32.4%) minmax(0, 1fr);
       direction: inherit;
@@ -1333,6 +1337,34 @@
       .ks-cc__block, .ks-cc__rte-title, .ks-cc__rte
     ) {
       text-align: start !important;
+    }
+  {%- endif -%}
+
+  {%- if is_returns_page -%}
+    #MainContent #shopify-section-{{ section.id }} .ks-cc__heading-block {
+      font-family: var(--ks-cc-serif) !important;
+      font-size: 36px;
+      line-height: 1.1;
+    }
+
+    #MainContent #shopify-section-{{ section.id }} .ks-cc__acc-trigger {
+      min-height: 60px;
+      padding-inline: 0 20px;
+      text-align: start;
+    }
+
+    #MainContent #shopify-section-{{ section.id }} :is(.ks-cc__acc-panel, .ks-returns-copy p, .ks-returns-table td) {
+      text-align: start !important;
+    }
+
+    #MainContent #shopify-section-{{ section.id }} .ks-returns-table ul {
+      padding-inline: 20px 0 !important;
+    }
+
+    @media screen and (max-width: 767.98px) {
+      #MainContent #shopify-section-{{ section.id }} .ks-cc__heading-block {
+        font-size: {{ section.settings.title_size_mobile }}px;
+      }
     }
   {%- endif -%}
 
@@ -1485,8 +1517,12 @@
           {%- for block in section.blocks -%}
             {%- if block.type == 'accordion' -%}
               {%- assign ks_cc_acc_index = ks_cc_acc_index | plus: 1 -%}
+              {%- assign accordion_open = false -%}
+              {%- if ks_cc_acc_index == 1 and is_returns_page == false -%}
+                {%- assign accordion_open = true -%}
+              {%- endif -%}
               <div
-                class="ks-cc__acc-item{% if ks_cc_acc_index == 1 %} is-open{% endif %}"
+                class="ks-cc__acc-item{% if accordion_open %} is-open{% endif %}"
                 {{ block.shopify_attributes }}
                 data-ks-cc-acc
                 style="
@@ -1506,7 +1542,7 @@
                   type="button"
                   class="ks-cc__acc-trigger"
                   data-ks-cc-acc-trigger
-                  aria-expanded="{% if ks_cc_acc_index == 1 %}true{% else %}false{% endif %}"
+                  aria-expanded="{{ accordion_open }}"
                   id="KsCcAccTrigger-{{ section.id }}-{{ block.id }}"
                   aria-controls="KsCcAccPanel-{{ section.id }}-{{ block.id }}"
                 >
@@ -1518,7 +1554,7 @@
                   id="KsCcAccPanel-{{ section.id }}-{{ block.id }}"
                   role="region"
                   aria-labelledby="KsCcAccTrigger-{{ section.id }}-{{ block.id }}"
-                  {% unless ks_cc_acc_index == 1 %}hidden{% endunless %}
+                  {% unless accordion_open %}hidden{% endunless %}
                 >
                   {%- if block.settings.table_caption != blank -%}
                     <p class="ks-cc__acc-caption">{{ block.settings.table_caption | escape }}</p>

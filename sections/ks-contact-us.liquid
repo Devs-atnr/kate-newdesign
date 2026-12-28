@@ -8,7 +8,7 @@
 {%- liquid
   assign menu = section.settings.menu
   assign heading = section.settings.heading | default: 'Customer Care'
-  assign sidebar_bg = section.settings.sidebar_bg | default: '#FCFAEA'
+  assign sidebar_bg = section.settings.sidebar_bg | default: '#FCF7E6'
   assign error_color = section.settings.error_color | default: '#B50042'
 -%}
 
@@ -34,7 +34,7 @@
     font-style: normal;
     font-weight: 400;
     font-display: swap;
-    src: url("https://assets.katespade.com/na/fonts/MaisonNeueMedium.woff2") format("woff2");
+    src: url("{{ 'MaisonNeueMedium.woff2' | asset_url }}") format("woff2");
   }
 
   #shopify-section-{{ section.id }} .ks-cu {
@@ -53,6 +53,11 @@
     overflow-x: hidden;
   }
 
+  #shopify-section-{{ section.id }} .ks-cu :where(p, a, li, label, input, select, textarea, button) {
+    font-family: var(--ks-cu-sans) !important;
+    letter-spacing: 0;
+  }
+
   #shopify-section-{{ section.id }} .ks-cu__side {
     background: var(--ks-cu-side);
     padding: {{ section.settings.sidebar_pad_top }}px {{ section.settings.sidebar_pad_x }}px {{ section.settings.sidebar_pad_bottom }}px;
@@ -64,12 +69,12 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 8px 16px;
-    margin: 0 0 24px;
+    margin: 0 0 20px;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__side-heading {
     margin: 0;
-    font-family: var(--ks-cu-serif);
+    font-family: var(--ks-cu-serif) !important;
     font-size: 24px;
     font-weight: 400;
     line-height: 1.2;
@@ -83,7 +88,7 @@
     background: transparent;
     color: inherit;
     cursor: pointer;
-    font-family: var(--ks-cu-sans);
+    font-family: var(--ks-cu-sans) !important;
     font-size: 12px;
     font-weight: 400;
     line-height: 1.3;
@@ -109,8 +114,8 @@
   }
 
   #shopify-section-{{ section.id }} .ks-cu__l1 {
-    margin: 0 0 6px;
-    font-family: var(--ks-cu-serif);
+    margin: 0 0 4px;
+    font-family: var(--ks-cu-serif) !important;
     font-size: 20px;
     font-weight: 400;
     line-height: 1.25;
@@ -120,6 +125,7 @@
 
   #shopify-section-{{ section.id }} .ks-cu__l1 a {
     color: inherit;
+    font-family: inherit !important;
     text-decoration: none;
   }
 
@@ -135,12 +141,14 @@
   }
 
   #shopify-section-{{ section.id }} .ks-cu__l2 li {
-    margin: 0 0 4px;
+    margin: 0 0 7px;
+    font-size: 14px;
+    line-height: 19.6px;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__l2 a {
     color: inherit;
-    font-family: var(--ks-cu-sans);
+    font-family: var(--ks-cu-sans) !important;
     font-size: 14px;
     font-weight: 400;
     line-height: 1.4;
@@ -174,7 +182,6 @@
     max-width: 420px;
   }
 
-  /* Contact Us + Email Us share the same top edge / guideline */
   #shopify-section-{{ section.id }} .ks-cu__title,
   #shopify-section-{{ section.id }} .ks-cu__email-title {
     margin: 0;
@@ -182,16 +189,16 @@
   }
 
   #shopify-section-{{ section.id }} .ks-cu__title {
-    margin-bottom: 12px;
-    font-family: var(--ks-cu-serif);
+    margin-bottom: 20px;
+    font-family: var(--ks-cu-serif) !important;
     font-size: 36px;
     font-weight: 400;
     line-height: 36px;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__email-title {
-    margin-bottom: 10px;
-    font-family: var(--ks-cu-serif);
+    margin-bottom: 4px;
+    font-family: var(--ks-cu-serif) !important;
     font-size: 24px;
     font-weight: 400;
     line-height: 24px;
@@ -200,7 +207,7 @@
   #shopify-section-{{ section.id }} .ks-cu__intro {
     margin: 0 0 8px;
     max-width: 520px;
-    font-family: var(--ks-cu-sans);
+    font-family: var(--ks-cu-sans) !important;
     font-size: 14px;
     font-weight: 400;
     line-height: 19.6px;
@@ -238,28 +245,27 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-    margin: 32px 0 8px;
-    font-family: var(--ks-cu-serif);
-    font-size: 1.8rem;
+    margin: 28px 0 8px;
+    font-family: var(--ks-cu-serif) !important;
+    font-size: 28px;
     font-weight: 400;
-    line-height: 1.8rem;
+    line-height: 1.15;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__method:first-child .ks-cu__method-title {
-    margin-top: 16px;
+    margin-top: 28px;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__method-body {
-    margin: 0.5rem 0 0;
-    padding-left: 34px;
-    font-family: var(--ks-cu-sans);
+    margin: 0;
+    font-family: var(--ks-cu-sans) !important;
     font-size: 14px;
     font-weight: 400;
     line-height: 19.6px;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__method-body + .ks-cu__method-body {
-    margin-top: 0.5rem;
+    margin-top: 24px;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__method-body a {
@@ -270,7 +276,7 @@
 
   #shopify-section-{{ section.id }} .ks-cu__email-sub {
     margin: 0 0 14px;
-    font-family: var(--ks-cu-sans);
+    font-family: var(--ks-cu-sans) !important;
     font-size: 14px;
     font-weight: 400;
     line-height: 1.4;
@@ -283,7 +289,7 @@
     margin: 0 0 16px;
     padding: 12px 14px;
     background: #fdf8ed;
-    font-family: var(--ks-cu-sans);
+    font-family: var(--ks-cu-sans) !important;
     font-size: 14px;
     line-height: 1.4;
   }
@@ -299,7 +305,7 @@
     border-radius: 50%;
     background: var(--ks-cu-error);
     color: #fff;
-    font-family: var(--ks-cu-med);
+    font-family: var(--ks-cu-med) !important;
     font-size: 12px;
     font-weight: 500;
     line-height: 18px;
@@ -320,11 +326,11 @@
   #shopify-section-{{ section.id }} .ks-cu__field textarea {
     width: 100%;
     margin: 0;
-    border: 1px solid #c8c8c8;
+    border: 1px solid #c4c4c4;
     border-radius: 0;
     background: #fff;
     color: #000;
-    font-family: var(--ks-cu-sans);
+    font-family: var(--ks-cu-sans) !important;
     font-size: 16px;
     font-weight: 400;
     box-shadow: none;
@@ -332,19 +338,20 @@
 
   #shopify-section-{{ section.id }} .ks-cu__field input,
   #shopify-section-{{ section.id }} .ks-cu__field select {
-    height: 48px;
+    height: 44px;
     padding: 0 16px;
-    line-height: 48px;
+    line-height: 44px;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__field select {
     appearance: none;
+    height: 51px;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23000' d='M6 8 0 0h12z'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 16px center;
     background-size: 10px 6px;
     padding-right: 40px;
-    color: #888;
+    color: #495057;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__field select.is-selected {
@@ -352,8 +359,9 @@
   }
 
   #shopify-section-{{ section.id }} .ks-cu__field textarea {
-    min-height: 120px;
-    padding: 16px;
+    display: block;
+    min-height: 100px;
+    padding: 10px 15px;
     line-height: 1.45;
     resize: vertical;
   }
@@ -379,8 +387,8 @@
     display: flex;
     align-items: center;
     margin: 0;
-    color: #888;
-    font-family: var(--ks-cu-sans);
+    color: #495057;
+    font-family: var(--ks-cu-sans) !important;
     font-size: 16px;
     font-weight: 400;
     pointer-events: none;
@@ -388,7 +396,7 @@
   }
 
   #shopify-section-{{ section.id }} .ks-cu__field--area .ks-cu__label {
-    top: 16px;
+    top: 10px;
     bottom: auto;
     align-items: flex-start;
   }
@@ -419,7 +427,7 @@
     display: none;
     margin: 8px 0 0;
     color: var(--ks-cu-error);
-    font-family: var(--ks-cu-sans);
+    font-family: var(--ks-cu-sans) !important;
     font-size: 12px;
     line-height: 1.35;
   }
@@ -431,22 +439,23 @@
   #shopify-section-{{ section.id }} .ks-cu__submit {
     display: block;
     width: 100%;
-    height: 50px;
+    height: 48px;
     margin: 8px 0 16px;
     border: 0;
     border-radius: 0;
-    background: #9a9a9a;
-    color: #fff;
-    font-family: var(--ks-cu-med);
+    background: #c4c4c4;
+    color: #495057;
+    font-family: var(--ks-cu-med) !important;
     font-size: 13px;
     font-weight: 500;
-    letter-spacing: 0.06em;
+    letter-spacing: 0;
     text-transform: uppercase;
     cursor: pointer;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__submit:hover {
     background: #101820;
+    color: #fff;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__submit:disabled {
@@ -457,7 +466,7 @@
   #shopify-section-{{ section.id }} .ks-cu__legal {
     margin: 0;
     color: #888;
-    font-family: var(--ks-cu-sans);
+    font-family: var(--ks-cu-sans) !important;
     font-size: 11px;
     line-height: 1.45;
     letter-spacing: 0.04em;
@@ -475,15 +484,48 @@
     padding: 12px 14px;
     background: #f3f8f1;
     color: #2f6b1f;
-    font-family: var(--ks-cu-sans);
+    font-family: var(--ks-cu-sans) !important;
     font-size: 14px;
   }
 
   #shopify-section-{{ section.id }} .ks-cu__empty {
     margin: 0;
     color: #888;
-    font-family: var(--ks-cu-sans);
+    font-family: var(--ks-cu-sans) !important;
     font-size: 14px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__intro p,
+  #shopify-section-{{ section.id }} .ks-cu__method-body p {
+    margin: 0;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__email-title + .ks-cu__email-sub {
+    margin-bottom: 24px;
+  }
+
+  #shopify-section-{{ section.id }} .ks-cu__field + .ks-cu__email-sub {
+    margin-top: 30px;
+  }
+
+  @media screen and (min-width: 1200px) {
+    #shopify-section-{{ section.id }} .ks-cu__side {
+      padding-inline-start: max({{ section.settings.sidebar_pad_x }}px, calc((100vw - 1320px) / 2));
+    }
+
+    #shopify-section-{{ section.id }} .ks-cu__main {
+      padding-inline-start: max({{ section.settings.content_pad_x }}px, min(6.5vw, 124px));
+    }
+
+    #shopify-section-{{ section.id }} .ks-cu__split {
+      grid-template-columns: repeat(2, minmax(0, 312px));
+      max-width: 760px;
+      justify-content: space-between;
+    }
+
+    #shopify-section-{{ section.id }} .ks-cu__form-col {
+      padding-top: 24px;
+    }
   }
 
   @media screen and (max-width: 989px) {
@@ -515,13 +557,10 @@
     }
 
     #shopify-section-{{ section.id }} .ks-cu__method-title {
-      font-size: 1.5rem;
-      line-height: 1.5rem;
+      font-size: 24px;
+      line-height: 1.2;
     }
 
-    #shopify-section-{{ section.id }} .ks-cu__method-body {
-      padding-left: 0;
-    }
   }
 {%- endstyle -%}
 
@@ -871,7 +910,7 @@
       "type": "color",
       "id": "sidebar_bg",
       "label": "Sidebar background",
-      "default": "#FCFAEA"
+      "default": "#FCF7E6"
     },
     {
       "type": "range",

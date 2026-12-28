@@ -5,10 +5,10 @@
       "settings": {
         "heading": "Customer Care",
         "menu": "customer-care-1",
-        "sidebar_bg": "#FCFAEA",
+        "sidebar_bg": "#FCF7E6",
         "sidebar_width": 32,
         "title": "Contact Us",
-        "intro": "<p>You may also find the answer to your question here. <a href=\"/pages/track-your-order\">Track Your Order</a> Click here for <a href=\"/pages/return-policy\">return information</a></p>",
+        "intro": "<p>You may also find the answer to your question here.<br><a href=\"/pages/track-your-order\">Track Your Order</a><br>Click here for <a href=\"/pages/return-policy\">return information</a></p>",
         "show_chat": true,
         "chat_title": "Chat",
         "chat_body": "<p>Chat with our customer care team in real time. Click the chat icon located in the lower right corner of this page to get started.</p>",

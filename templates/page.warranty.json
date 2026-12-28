@@ -195,7 +195,7 @@
             "table_head_weight": "400",
             "table_cell_size": 12,
             "table_cell_weight": "400",
-            "body": "<p>we are happy to assist with any manufacturing defects in materials or workmanship, as long as the frame is available. please contact us for assistance at 0591593617</p><p></p>",
+            "body": "<p>we are happy to assist with any manufacturing defects in materials or workmanship, as long as the frame is available. please contact us for assistance at <a href=\"tel:0591593617\" title=\"tel:0591593617\">0591593617</a></p><p></p>",
             "body_size": 14,
             "body_weight": "400"
           }

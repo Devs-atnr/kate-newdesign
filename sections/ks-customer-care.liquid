@@ -197,6 +197,7 @@
     padding: {{ section.settings.content_pad_top }}px {{ section.settings.content_pad_right }}px {{ section.settings.content_pad_bottom }}px {{ section.settings.content_pad_left }}px;
     text-align: left !important;
     direction: ltr;
+
   }
 
   #shopify-section-{{ section.id }} .ks-cc__block {
@@ -1240,6 +1241,14 @@
     text-decoration: underline !important;
     text-underline-offset: 3px;
   }
+
+
+  @media (min-width: 1200px) { 
+#shopify-section-{{ section.id }} .ks-cc__main {
+  margin-inline-start: 8.3333333%; 
+  }
+ }
+
 
   @media screen and (max-width: 767.98px) {
     #shopify-section-{{ section.id }} .ks-cc {

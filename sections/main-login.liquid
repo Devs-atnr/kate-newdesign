@@ -44,19 +44,14 @@
     padding: 24px 20px 72px;
     font-family: var(--ks-sans) !important;
   }
-  .ks-auth input,
-  .ks-auth label,
-  .ks-auth button,
-  .ks-auth p,
-  .ks-auth li,
-  .ks-auth a,
-  .ks-auth span {
+  #MainContent .ks-auth,
+  #MainContent .ks-auth :where(input, label, button, p, li, a, span, strong) {
     font-family: var(--ks-sans) !important;
+    letter-spacing: 0;
   }
   .ks-auth__banner,
   .ks-auth__banner a {
-    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
-    font-size: 0.875rem !important;
+    font-size: 14px !important;
     line-height: 1.4 !important;
   }
   .ks-auth__banner {
@@ -84,10 +79,9 @@
     padding-right: 40px;
     border-right: 1px solid #e6e6e6;
   }
-  .ks-auth .ks-auth__title,
-  .ks-auth h1.ks-auth__title {
+  #MainContent .ks-auth .ks-auth__title {
     margin: 0 0 8px;
-    font-family: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif !important;
+    font-family: var(--ks-serif) !important;
     font-size: 36px !important;
     font-weight: 400 !important;
     line-height: 1 !important;
@@ -96,8 +90,7 @@
   .ks-auth .ks-auth__lead,
   .ks-auth__lead {
     margin: 0 0 24px;
-    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
-    font-size: 0.875rem !important;
+    font-size: 14px !important;
     line-height: 1.4 !important;
     letter-spacing: 0;
   }
@@ -120,7 +113,6 @@
     box-shadow: none;
     color: var(--ks-ink);
     caret-color: var(--ks-ink);
-    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
     font-size: 16px !important;
     line-height: 48px !important;
     letter-spacing: 0;
@@ -129,7 +121,7 @@
   .ks-auth__field input::placeholder {
     color: transparent;
     opacity: 0;
-    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif;
+    font-family: inherit;
     font-size: 16px;
     line-height: 48px;
   }
@@ -152,7 +144,6 @@
     white-space: nowrap;
     background: transparent;
     color: var(--ks-field);
-    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
     font-size: 16px !important;
     line-height: 1.35 !important;
     letter-spacing: 0;
@@ -196,7 +187,6 @@
     padding: 0;
     background: transparent;
     color: #101820;
-    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
     font-size: 12px !important;
     line-height: 48px;
     letter-spacing: 0;
@@ -228,7 +218,6 @@
     top: calc(100% + 6px);
     margin: 0;
     color: var(--ks-berry);
-    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
     font-size: 12px !important;
     line-height: 1.35;
     letter-spacing: 0;
@@ -246,7 +235,7 @@
     margin: 0 0 12px;
     color: var(--ks-berry);
     font-family: var(--ks-sans) !important;
-    font-size: 0.75rem !important;
+    font-size: 12px !important;
     line-height: 1.35;
   }
   .ks-auth__form-error:empty,
@@ -264,7 +253,7 @@
     font-family: var(--ks-sans) !important;
     font-size: 14px !important;
     font-weight: 400;
-    letter-spacing: 0.4px;
+    letter-spacing: 0;
     line-height: 1.15;
     text-transform: uppercase;
     cursor: pointer;
@@ -289,8 +278,7 @@
     gap: 8px;
     margin: 0 0 6px;
     color: #000;
-    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
-    font-size: 0.875rem !important;
+    font-size: 12px !important;
     line-height: 1.4 !important;
     letter-spacing: 0;
   }
@@ -310,8 +298,7 @@
     gap: 10px;
     margin: 0 0 16px;
     color: #000;
-    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
-    font-size: 0.875rem !important;
+    font-size: 14px !important;
     line-height: 1.4 !important;
     cursor: pointer;
   }
@@ -358,8 +345,7 @@
   }
   .ks-auth__check-text,
   .ks-auth__check a {
-    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
-    font-size: 0.875rem !important;
+    font-size: 14px !important;
     line-height: 1.4 !important;
   }
   .ks-auth__check-text {
@@ -371,8 +357,7 @@
   }
   .ks-auth__fine,
   .ks-auth__fine a {
-    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
-    font-size: 0.875rem !important;
+    font-size: 12px !important;
     line-height: 1.4 !important;
   }
   .ks-auth__fine {
@@ -386,8 +371,7 @@
   }
   .ks-auth__hint,
   .ks-auth__form-error {
-    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
-    font-size: 0.875rem !important;
+    font-size: 12px !important;
     line-height: 1.4 !important;
   }
   .ks-auth__tabs {
@@ -401,10 +385,9 @@
     border-radius: 0;
     background: #fcf7e6;
     color: #949494;
-    font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
     font-size: 14px !important;
     font-weight: 400;
-    letter-spacing: 0.4px;
+    letter-spacing: 0;
     line-height: 1.15;
     text-transform: uppercase;
     cursor: pointer;
@@ -458,27 +441,8 @@
     .ks-auth__heading {
       padding: 28px 0 0;
     }
-    .ks-auth .ks-auth__title,
-    .ks-auth h1.ks-auth__title {
-      font-family: "KateSerifRegular", KateSerifRegular, Baskerville, Georgia, serif !important;
-      font-size: 36px !important;
-      line-height: 1 !important;
+    #MainContent .ks-auth .ks-auth__title {
       max-width: 12ch;
-    }
-    .ks-auth__lead,
-    .ks-auth__banner,
-    .ks-auth__banner a,
-    .ks-auth__check,
-    .ks-auth__check-text,
-    .ks-auth__check a,
-    .ks-auth__fine,
-    .ks-auth__fine a,
-    .ks-auth__rules li,
-    .ks-auth__hint,
-    .ks-auth__form-error {
-      font-family: "MaisonNeueBook", MaisonNeueBook, Arial, sans-serif !important;
-      font-size: 0.875rem !important;
-      line-height: 1.4 !important;
     }
     .ks-auth__lead {
       margin: 8px 0 20px !important;
@@ -518,7 +482,6 @@
       padding-right: 40px;
       border-right: 1px solid #d8d8d8;
     }
-    .ks-auth__title { font-size: 36px !important; }
   }
   @media screen and (min-width: 769px) and (max-width: 991.98px) {
     .ks-auth { padding: 24px 24px 64px; }
@@ -527,7 +490,6 @@
       column-gap: 32px;
     }
     .ks-auth__signin { padding-right: 24px; }
-    .ks-auth__title { font-size: 36px !important; }
   }
 {%- endstyle -%}
 

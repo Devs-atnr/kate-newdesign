@@ -159,7 +159,7 @@
             "icon_url": "",
             "heading": "Track Your Order",
             "link_label": "Customer Care",
-            "link_url": "/pages/track-your-order",
+            "link_url": "shopify://pages/track-your-order-4",
             "line_1": "",
             "line_1_url": "",
             "line_2": "",

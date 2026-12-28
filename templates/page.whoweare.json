@@ -1,19 +1,86 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "intro": {
       "type": "ks-about-intro",
-      "settings": {}
+      "settings": {
+        "heading": "Who We Are",
+        "body": "<p>since our launch in 1993 with six essential handbags, we’ve always stood for optimistic femininity.today we’re a global life and style house filled with handbags, of course. also clothes,shoes, jewelry, home décor, tech accessories and so many other things that you use every day.<br/><br/>we value thoughtful details. we think a layer of polished ease looks (and feels) so chic.and to us, modern, sophisticated colors make a personal style statement all their own.<br/><br/>it’s these founding principles that define our unique style. we like that our style is synonymous with joy.<br/><br/>kate spade new york is part of the tapestry house of brands.<br/><br/></p>",
+        "background": "#e11976",
+        "text_color": "#ffffff",
+        "alignment": "center",
+        "content_width": 820,
+        "heading_size": 64,
+        "heading_size_mobile": 36,
+        "body_size": 20,
+        "body_size_mobile": 13,
+        "heading_gap": 22,
+        "paragraph_gap": 30,
+        "padding_top": 76,
+        "padding_bottom": 76,
+        "padding_mobile": 28,
+        "padding_inline_mobile": 36
+      }
     },
     "story": {
       "type": "ks-about-story",
       "settings": {
-        "image_url": "https://assets.katespade.com/na/images/main/ks-homepage/about-us/KS_About_Us_Main1_Desktop.jpg"
+        "heading": "Our story began when...",
+        "body": "<p>kate brosnahan spade, an accessories editor<br/>at <em>mademoiselle</em>, was frustrated she couldn't find thefashionable, utilitarian handbag she'd beencraving for years and set out to design the perfectone out of her apartment.<br/><br/>she made samples out of construction paper. shecombined sleek shapes and colorful palettes in anentirely new way and debuted six versions of a bagcalled sam. women and fashion editors loved thedesigns. they sparked a revolution in accessories.<br/><br/></p>",
+        "background": "#f7f7f7",
+        "text_color": "#000000",
+        "alignment": "center",
+        "content_width": 600,
+        "heading_size": 64,
+        "heading_size_mobile": 36,
+        "body_size": 20,
+        "body_size_mobile": 13,
+        "heading_gap": 22,
+        "paragraph_gap": 30,
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "padding_mobile": 36,
+        "padding_inline_mobile": 36,
+        "image_url": "https://cdn.shopify.com/s/files/1/0578/5924/4216/files/wwa-2024-story-desktop.webp?v=1798456215",
+        "image_alt": "Kate Spade handbags",
+        "image_side": "end",
+        "mobile_order": "image",
+        "image_fit": "contain",
+        "image_width": 50
       }
     },
     "impact": {
       "type": "ks-about-impact",
       "settings": {
-        "button_link": "/pages/social-impact"
+        "heading": "Our Social Impact",
+        "body": "<p>We believe that when you invest in a woman’s mental health, you enable her empowerment. For over a decade, we’ve been providing women and girls with access to mental health resources, globally advocating on the issue and using our platform to help destigmatize mental health issues.</p>",
+        "background": "#427e2b",
+        "text_color": "#ffffff",
+        "alignment": "center",
+        "content_width": 680,
+        "heading_size": 64,
+        "heading_size_mobile": 36,
+        "body_size": 20,
+        "body_size_mobile": 13,
+        "heading_gap": 22,
+        "paragraph_gap": 30,
+        "padding_top": 76,
+        "padding_bottom": 76,
+        "padding_mobile": 28,
+        "padding_inline_mobile": 36,
+        "button_label": "Learn More",
+        "button_link": "/pages/social-impact",
+        "button_background": "#ffffff",
+        "button_color": "#000000",
+        "button_gap": 40
       }
     }
   },

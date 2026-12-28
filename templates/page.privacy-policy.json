@@ -135,7 +135,7 @@
         "heading": "Customer Care",
         "content_title": "",
         "menu": "customer-care-1",
-        "sidebar_bg": "#FCF7E6",
+        "sidebar_bg": "#fcf7e6",
         "sidebar_width": 32,
         "sidebar_align": "left",
         "sidebar_heading_size": 24,
@@ -191,24 +191,24 @@
         "mobile_pad_top": 28
       }
     },
-    "contact_strip": {
+    "ks_contact_strip_wep7bC": {
       "type": "ks-contact-strip",
       "blocks": {
-        "track": {
+        "column_dzUWgd": {
           "type": "column",
           "settings": {
             "icon_key": "track",
             "icon_url": "",
             "heading": "Track Your Order",
             "link_label": "Customer Care",
-            "link_url": "/pages/track-your-order",
+            "link_url": "/pages/track-your-order-4",
             "line_1": "",
             "line_1_url": "",
             "line_2": "",
             "richtext": ""
           }
         },
-        "call": {
+        "column_fXrezn": {
           "type": "column",
           "settings": {
             "icon_key": "call",
@@ -222,7 +222,7 @@
             "richtext": ""
           }
         },
-        "chat": {
+        "column_qzm4Da": {
           "type": "column",
           "settings": {
             "icon_key": "chat",
@@ -236,7 +236,7 @@
             "richtext": ""
           }
         },
-        "email": {
+        "column_tqWcE7": {
           "type": "column",
           "settings": {
             "icon_key": "email",
@@ -250,7 +250,7 @@
             "richtext": ""
           }
         },
-        "feedback": {
+        "column_jiNzzz": {
           "type": "column",
           "settings": {
             "icon_key": "feedback",
@@ -261,16 +261,16 @@
             "line_1": "",
             "line_1_url": "",
             "line_2": "",
-            "richtext": "<p>Make katespade.sa even better by telling us about your experience <a href=\"/pages/contact-us\">here</a>.</p>"
+            "richtext": "<p>Make katespade.com even better by telling us about your experience <a href=\"/pages/contact-us\" title=\"/pages/contact-us\">here</a>.</p>"
           }
         }
       },
       "block_order": [
-        "track",
-        "call",
-        "chat",
-        "email",
-        "feedback"
+        "column_dzUWgd",
+        "column_fXrezn",
+        "column_qzm4Da",
+        "column_tqWcE7",
+        "column_jiNzzz"
       ],
       "settings": {
         "aria_label": "Customer care",
@@ -284,6 +284,6 @@
   },
   "order": [
     "customer_care",
-    "contact_strip"
+    "ks_contact_strip_wep7bC"
   ]
 }

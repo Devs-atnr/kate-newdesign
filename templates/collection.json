@@ -71,12 +71,11 @@
         },
         "circle_bX8jJr": {
           "type": "circle",
-          "disabled": true,
           "settings": {
             "label": "",
             "show_by": "url",
             "show_on_collection": "",
-            "show_on_url": "https://www.katespade.sa/en/collections/handbag-view-all",
+            "show_on_url": "/collections/handbag-view-all",
             "image_1": "shopify://shop_images/1.webp",
             "image_url_1": "",
             "title_1": "Crossbody Bags",
@@ -116,7 +115,7 @@
             "label": "",
             "show_by": "url",
             "show_on_collection": "",
-            "show_on_url": "/collections/handbag-view-all",
+            "show_on_url": "",
             "image_1": "shopify://shop_images/1.webp",
             "image_url_1": "",
             "title_1": "Crossbody Bags",

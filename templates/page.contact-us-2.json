@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "contact_us": {
@@ -5,10 +14,16 @@
       "settings": {
         "heading": "Customer Care",
         "menu": "customer-care-1",
-        "sidebar_bg": "#FCF7E6",
+        "sidebar_bg": "#fcf7e6",
         "sidebar_width": 32,
+        "sidebar_pad_top": 48,
+        "sidebar_pad_bottom": 48,
+        "sidebar_pad_x": 36,
         "title": "Contact Us",
-        "intro": "<p>You may also find the answer to your question here.<br><a href=\"/pages/track-your-order\">Track Your Order</a><br>Click here for <a href=\"/pages/return-policy\">return information</a></p>",
+        "intro": "<p>You may also find the answer to your question here.<br/><a href=\"/pages/track-your-order-4\" title=\"Track Your Order\">Track Your Order</a><br/>Click here for <a href=\"/pages/return\" title=\"return\">return information</a></p>",
+        "content_pad_top": 48,
+        "content_pad_bottom": 64,
+        "content_pad_x": 56,
         "show_chat": true,
         "chat_title": "Chat",
         "chat_body": "<p>Chat with our customer care team in real time. Click the chat icon located in the lower right corner of this page to get started.</p>",
@@ -26,7 +41,9 @@
         "contact_prompt": "How can we contact you?",
         "topics": "Order Status / Inquiry\nCancel / Change Order\nProduct Information\nPrice Adjustment\nReturns / Exchanges\nProduct Warranty\nWebsite Feedback",
         "submit_label": "Submit",
-        "legal": "<p>We use your personal information to respond to your query. Read our <a href=\"/policies/privacy-policy\">Privacy Policy</a> for more details.</p>"
+        "success_message": "Thanks — we received your message.",
+        "legal": "<p>We use your personal information to respond to your query. Read our <a href=\"/policies/privacy-policy\">Privacy Policy</a> for more details.</p>",
+        "error_color": "#b50042"
       }
     },
     "contact_strip": {
@@ -36,51 +53,83 @@
           "type": "column",
           "settings": {
             "icon_key": "track",
+            "icon_url": "",
             "heading": "Track Your Order",
             "link_label": "Customer Care",
-            "link_url": "/pages/track-your-order"
+            "link_url": "/pages/track-your-order",
+            "line_1": "",
+            "line_1_url": "",
+            "line_2": "",
+            "richtext": ""
           }
         },
         "call": {
           "type": "column",
           "settings": {
             "icon_key": "call",
+            "icon_url": "",
             "heading": "Give Us A Call",
+            "link_label": "",
+            "link_url": "",
             "line_1": "866-999-5283",
             "line_1_url": "tel:+18669995283",
-            "line_2": "7AM - 2AM EST"
+            "line_2": "7AM - 2AM EST",
+            "richtext": ""
           }
         },
         "chat": {
           "type": "column",
           "settings": {
             "icon_key": "chat",
+            "icon_url": "",
             "heading": "Live Chat",
+            "link_label": "",
+            "link_url": "",
             "line_1": "Chat With Us",
-            "line_2": "7AM - 2AM EST"
+            "line_1_url": "",
+            "line_2": "7AM - 2AM EST",
+            "richtext": ""
           }
         },
         "email": {
           "type": "column",
           "settings": {
             "icon_key": "email",
+            "icon_url": "",
             "heading": "Contact Us",
             "link_label": "Email Us",
-            "link_url": "/pages/contact-us"
+            "link_url": "/pages/contact-us",
+            "line_1": "",
+            "line_1_url": "",
+            "line_2": "",
+            "richtext": ""
           }
         },
         "feedback": {
           "type": "column",
           "settings": {
             "icon_key": "feedback",
+            "icon_url": "",
             "heading": "Share Your Feedback",
+            "link_label": "",
+            "link_url": "",
+            "line_1": "",
+            "line_1_url": "",
+            "line_2": "",
             "richtext": "<p>Make katespade.com even better by telling us about your experience <a href=\"#\">here</a>.</p>"
           }
         }
       },
-      "block_order": ["track", "call", "chat", "email", "feedback"],
+      "block_order": [
+        "track",
+        "call",
+        "chat",
+        "email",
+        "feedback"
+      ],
       "settings": {
-        "bg": "#FCF7E6",
+        "aria_label": "Customer care",
+        "bg": "#fcf7e6",
         "pad_y": 48,
         "pad_x": 48,
         "col_gap": 16,
@@ -88,5 +137,8 @@
       }
     }
   },
-  "order": ["contact_us", "contact_strip"]
+  "order": [
+    "contact_us",
+    "contact_strip"
+  ]
 }

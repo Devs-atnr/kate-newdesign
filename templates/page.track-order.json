@@ -11,13 +11,31 @@
   "sections": {
     "main": {
       "type": "main-page",
+      "disabled": true,
       "settings": {
         "padding_top": 28,
         "padding_bottom": 28
       }
+    },
+    "order_tracking_TaEj3N": {
+      "type": "order-tracking",
+      "name": "Order Tracking – Optimized",
+      "settings": {
+        "heading": "Track Your Order",
+        "subheading": "Enter your phone number, email or tracking number to track your order.",
+        "hero_image_desktop": "shopify://shop_images/SPSU25_OL_HERO_KaylaLimeSlushy_10s_DESKTOP_1440x720_5f2898f5-06c2-4a5e-85f1-946c02dd5b73.png",
+        "hero_image_mobile": "shopify://shop_images/ML_FA25_HALO_6s_4x5_2000x2500_nosound_1_4054b8ef-1d2b-4b31-987e-64671e2a2502.png",
+        "api_url": "https://api2.moallimunited.com:3001/get_tracking_by_mobile",
+        "store_id": "Katespade",
+        "call_phone": "",
+        "storefront_token": "",
+        "search_placeholder": "Phone / Email / Tracking #",
+        "button_label": "Track"
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "order_tracking_TaEj3N"
   ]
 }

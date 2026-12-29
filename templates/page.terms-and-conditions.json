@@ -56,7 +56,7 @@
         "heading": "Customer Care",
         "content_title": "",
         "menu": "customer-care-1",
-        "sidebar_bg": "#FCF7E6",
+        "sidebar_bg": "#fcf7e6",
         "sidebar_width": 32,
         "sidebar_align": "left",
         "sidebar_heading_size": 24,
@@ -70,6 +70,12 @@
         "content_bg": "#ffffff",
         "brand_name": "Kate Spade New York",
         "form_width": 760,
+        "content_align": "left",
+        "rte_heading_size": 14,
+        "rte_heading_weight": "700",
+        "rte_heading_transform": "uppercase",
+        "rte_body_size": 14,
+        "rte_body_weight": "400",
         "title_size": 34,
         "title_size_mobile": 28,
         "title_margin_bottom": 24,
@@ -89,28 +95,41 @@
         "btn_margin_top": 24,
         "or_spacing": 26,
         "note_margin_top": 24,
+        "report_email": "",
+        "report_title_size": 16,
+        "report_title_weight": "400",
+        "report_heading_size": 15,
+        "report_heading_weight": "400",
+        "report_label_size": 11,
+        "report_label_weight": "400",
+        "report_input_size": 13,
+        "report_input_weight": "400",
+        "report_placeholder_size": 12,
+        "report_placeholder_weight": "400",
+        "report_btn_bg": "#ff8da1",
+        "report_btn_color": "#111111",
         "mobile_pad_x": 24,
         "mobile_pad_top": 28
       }
     },
-    "contact_strip": {
+    "ks_contact_strip_mDaWax": {
       "type": "ks-contact-strip",
       "blocks": {
-        "track": {
+        "column_UT3bUJ": {
           "type": "column",
           "settings": {
             "icon_key": "track",
             "icon_url": "",
             "heading": "Track Your Order",
             "link_label": "Customer Care",
-            "link_url": "/pages/track-your-order",
+            "link_url": "/pages/track-your-order-4",
             "line_1": "",
             "line_1_url": "",
             "line_2": "",
             "richtext": ""
           }
         },
-        "call": {
+        "column_FwUMPK": {
           "type": "column",
           "settings": {
             "icon_key": "call",
@@ -118,13 +137,13 @@
             "heading": "Give Us A Call",
             "link_label": "",
             "link_url": "",
-            "line_1": "866-999-5283",
-            "line_1_url": "tel:+18669995283",
-            "line_2": "7AM - 2AM EST",
+            "line_1": "customercare@katespade.sa",
+            "line_1_url": "mailto:customercare@katespade.sa",
+            "line_2": "",
             "richtext": ""
           }
         },
-        "chat": {
+        "column_rRzWQW": {
           "type": "column",
           "settings": {
             "icon_key": "chat",
@@ -134,11 +153,11 @@
             "link_url": "",
             "line_1": "Chat With Us",
             "line_1_url": "",
-            "line_2": "7AM - 2AM EST",
+            "line_2": "",
             "richtext": ""
           }
         },
-        "email": {
+        "column_G3hF7q": {
           "type": "column",
           "settings": {
             "icon_key": "email",
@@ -152,7 +171,7 @@
             "richtext": ""
           }
         },
-        "feedback": {
+        "column_3t8tTW": {
           "type": "column",
           "settings": {
             "icon_key": "feedback",
@@ -163,16 +182,16 @@
             "line_1": "",
             "line_1_url": "",
             "line_2": "",
-            "richtext": "<p>Make katespade.com even better by telling us about your experience <a href=\"#\">here</a>.</p>"
+            "richtext": "<p>Make katespade.com even better by telling us about your experience <a href=\"/pages/contact-us\" title=\"/pages/contact-us\">here</a>.</p>"
           }
         }
       },
       "block_order": [
-        "track",
-        "call",
-        "chat",
-        "email",
-        "feedback"
+        "column_UT3bUJ",
+        "column_FwUMPK",
+        "column_rRzWQW",
+        "column_G3hF7q",
+        "column_3t8tTW"
       ],
       "settings": {
         "aria_label": "Customer care",
@@ -186,6 +205,6 @@
   },
   "order": [
     "customer_care",
-    "contact_strip"
+    "ks_contact_strip_mDaWax"
   ]
 }

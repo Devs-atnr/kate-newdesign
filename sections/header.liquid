@@ -2297,7 +2297,7 @@ transform: scale(1.03);
         <p class="ks-loc__title">Change location</p>
         <div class="ks-loc__row{% if localization.country.iso_code == 'US' %} is-active{% endif %}" data-loc="us">
           <img class="ks-loc__flag" alt="" width="18" height="12" src="https://flagcdn.com/w40/us.png">
-          <span class="ks-loc__name">United States ($USD)</span>
+          <span class="ks-loc__name" lang="en">English</span>
           <div class="ks-loc__langs">
             {%- assign us_market = localization.available_countries | where: 'iso_code', 'US' | first -%}
             {%- if us_market != blank -%}
@@ -2313,7 +2313,7 @@ transform: scale(1.03);
         </div>
         <div class="ks-loc__row{% if localization.country.iso_code == 'SA' %} is-active{% endif %}" data-loc="sa">
           <img class="ks-loc__flag" alt="" width="18" height="12" src="https://flagcdn.com/w40/sa.png">
-          <span class="ks-loc__name">Saudi Arabia ($SAR)</span>
+          <span class="ks-loc__name" lang="ar" dir="rtl">العربية</span>
           <div class="ks-loc__langs">
             {%- if localization.country.iso_code == 'SA' -%}
               {%- liquid

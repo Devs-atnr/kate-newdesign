@@ -2326,10 +2326,10 @@ transform: scale(1.03);
                 endif
               -%}
               <span class="ks-loc__form">
-                <a class="ks-loc__lang{% if request.locale.iso_code == 'en' %} is-current{% endif %}" href="/en{{ locale_path | escape }}" data-ks-sa-locale="en" hreflang="en" lang="en" aria-label="English"{% if request.locale.iso_code == 'en' %} aria-current="true"{% endif %}>EN</a>
+                <a class="ks-loc__lang{% if request.locale.iso_code == 'en' %} is-current{% endif %}" href="/en{{ locale_path | escape }}?ks_language=en" data-ks-sa-locale="en" hreflang="en" lang="en" aria-label="English"{% if request.locale.iso_code == 'en' %} aria-current="true"{% endif %}>EN</a>
               </span>
               <span class="ks-loc__form">
-                <a class="ks-loc__lang{% if request.locale.iso_code == 'ar' %} is-current{% endif %}" href="{{ request.origin | escape }}{{ locale_path | escape }}" data-ks-sa-locale="ar" hreflang="ar" lang="ar" aria-label="العربية"{% if request.locale.iso_code == 'ar' %} aria-current="true"{% endif %}>AR</a>
+                <a class="ks-loc__lang{% if request.locale.iso_code == 'ar' %} is-current{% endif %}" href="{{ request.origin | escape }}{{ locale_path | escape }}?ks_language=ar" data-ks-sa-locale="ar" hreflang="ar" lang="ar" aria-label="العربية"{% if request.locale.iso_code == 'ar' %} aria-current="true"{% endif %}>AR</a>
               </span>
             {%- else -%}
               {%- assign sa_languages = 'en,ar' | split: ',' -%}
@@ -3591,6 +3591,7 @@ document.addEventListener("DOMContentLoaded", function () {
       new URLSearchParams(window.location.search).forEach(function (value, name) {
         if (!destination.searchParams.has(name)) destination.searchParams.set(name, value);
       });
+      destination.searchParams.set('ks_language', language);
       destination.hash = window.location.hash;
       link.href = destination.href;
     });

@@ -8,18 +8,25 @@
     <meta name="theme-color" content="">
 
     {%- comment -%}
-      Prefer Saudi English (/en) over Arabic root when enabled.
-      Skips theme editor (design_mode) so the admin language picker still works.
+      Prefer English until the shopper explicitly chooses a language.
     {%- endcomment -%}
-    {%- if settings.prefer_english_locale and request.locale.iso_code == 'ar' and request.design_mode == false -%}
+    {%- if request.design_mode == false -%}
       <script>
         (function () {
-          var path = {{ request.path | json }};
-          var search = window.location.search || '';
-          var hash = window.location.hash || '';
-          if (!path || path.indexOf('/en') === 0) return;
-          var enPath = '/en' + (path === '/' ? '' : path);
-          window.location.replace(enPath + search + hash);
+          var locale = {{ request.locale.iso_code | json }};
+          var url = new URL(window.location.href);
+          var selected = url.searchParams.get('ks_language');
+          if (selected === locale && (selected === 'ar' || selected === 'en')) {
+            document.cookie = 'ks_storefront_locale=' + selected + '; Path=/; Max-Age=31536000; SameSite=Lax; Secure';
+            url.searchParams.delete('ks_language');
+            window.history.replaceState(window.history.state, '', url.href);
+            return;
+          }
+          var preferEnglish = {{ settings.prefer_english_locale | json }};
+          if (!preferEnglish || locale !== 'ar' || /(?:^|;\s*)ks_storefront_locale=ar(?:;|$)/.test(document.cookie)) return;
+          if (url.pathname === '/en' || url.pathname.indexOf('/en/') === 0) return;
+          url.pathname = '/en' + (url.pathname === '/' ? '' : url.pathname);
+          window.location.replace(url.href);
         })();
       </script>
     {%- endif -%}

@@ -539,6 +539,7 @@
     #KsDetails-{{ section.id }}:dir(rtl) .ks-details__value { grid-column: 2; }
   }
 {% endstyle %}
+{%- endif -%}
 
 {% stylesheet %}
   @font-face {
@@ -1090,6 +1091,7 @@
   }
 {% endstylesheet %}
 
+{%- if show_ks_details -%}
 <script>
   (function () {
     var root = document.getElementById('KsDetails-{{ section.id }}');

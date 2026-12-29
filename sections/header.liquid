@@ -2299,25 +2299,30 @@ transform: scale(1.03);
           <img class="ks-loc__flag" alt="" width="18" height="12" src="https://flagcdn.com/w40/us.png">
           <span class="ks-loc__name">United States ($USD)</span>
           <div class="ks-loc__langs">
-            {%- form 'localization', class: 'ks-loc__form' -%}
-              <input type="hidden" name="country_code" value="US">
-              <input type="hidden" name="locale_code" value="en">
-              <button type="submit" class="ks-loc__lang{% if localization.country.iso_code == 'US' and localization.language.iso_code == 'en' %} is-current{% endif %}">EN</button>
-            {%- endform -%}
+            {%- assign us_market = localization.available_countries | where: 'iso_code', 'US' | first -%}
+            {%- if us_market != blank -%}
+              {%- form 'localization', id: 'KsLocationUsEn', class: 'ks-loc__form' -%}
+                <input type="hidden" name="country_code" value="US">
+                <input type="hidden" name="language_code" value="en">
+                <button type="submit" class="ks-loc__lang{% if localization.country.iso_code == 'US' and localization.language.iso_code == 'en' %} is-current{% endif %}">EN</button>
+              {%- endform -%}
+            {%- else -%}
+              <a class="ks-loc__lang" href="https://www.katespade.com/" hreflang="en-US" aria-label="United States, English">EN</a>
+            {%- endif -%}
           </div>
         </div>
         <div class="ks-loc__row{% if localization.country.iso_code == 'SA' %} is-active{% endif %}" data-loc="sa">
           <img class="ks-loc__flag" alt="" width="18" height="12" src="https://flagcdn.com/w40/sa.png">
           <span class="ks-loc__name">Saudi Arabia ($SAR)</span>
           <div class="ks-loc__langs">
-            {%- form 'localization', class: 'ks-loc__form' -%}
+            {%- form 'localization', id: 'KsLocationSaEn', class: 'ks-loc__form' -%}
               <input type="hidden" name="country_code" value="SA">
-              <input type="hidden" name="locale_code" value="en">
+              <input type="hidden" name="language_code" value="en">
               <button type="submit" class="ks-loc__lang{% if localization.country.iso_code == 'SA' and localization.language.iso_code == 'en' %} is-current{% endif %}">EN</button>
             {%- endform -%}
-            {%- form 'localization', class: 'ks-loc__form' -%}
+            {%- form 'localization', id: 'KsLocationSaAr', class: 'ks-loc__form' -%}
               <input type="hidden" name="country_code" value="SA">
-              <input type="hidden" name="locale_code" value="ar">
+              <input type="hidden" name="language_code" value="ar">
               <button type="submit" class="ks-loc__lang{% if localization.country.iso_code == 'SA' and localization.language.iso_code == 'ar' %} is-current{% endif %}">AR</button>
             {%- endform -%}
           </div>

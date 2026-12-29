@@ -82,9 +82,9 @@ button.wishlist_button {
   font-family: 'Noto Kufi Arabic', sans-serif !important;
   letter-spacing: 0 !important;
 }
-      .facets__wrapper{
-     justify-content: flex-end;
-   }
+html[dir="rtl"] #main-collection-filters .facets__wrapper {
+  justify-content: flex-start;
+}
           .facet-filters__label{
             margin: 0 0 0 1rem;
           }

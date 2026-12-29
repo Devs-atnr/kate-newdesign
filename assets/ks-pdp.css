@@ -650,6 +650,24 @@ body:has(#Details-menu-drawer-container[open]) .ks-pdp-gallery-nav {
   max-width: 100%;
 }
 
+html[dir="rtl"] #MainContent .ks-pdp :is(
+  .product__title, .product__title h1, .product__title h2,
+  .price, .price-item, .price__container, .variant_pdp,
+  fieldset.product-form__input, legend.form__label, .ks-color-name
+) {
+  text-align: start !important;
+}
+
+html[dir="rtl"] .ks-pdp .ks-pay-viewport {
+  direction: ltr;
+}
+
+@media screen and (min-width: 990px) {
+  html[dir="rtl"] #MainContent .ks-pdp .product__info-wrapper.grid__item {
+    padding-inline-end: 24px !important;
+  }
+}
+
 .ks-pdp .add-new:not(.ks-color-buttons),
 .ks-pdp .main-bh-class,
 .ks-pdp .product-page-badges,

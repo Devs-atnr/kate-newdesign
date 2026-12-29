@@ -135,38 +135,12 @@
             "text": "",
             "metafield_key": "additional_details"
           }
-        },
-        "panel_materials": {
-          "type": "panel",
-          "settings": {
-            "title": "Materials",
-            "image_metafield_key": "materials_image",
-            "show_hotspot": true,
-            "hotspot_x": 50,
-            "hotspot_y": 48,
-            "hotspot_label": "",
-            "hotspot_text": ""
-          }
-        },
-        "panel_details": {
-          "type": "panel",
-          "settings": {
-            "title": "Details",
-            "image_metafield_key": "",
-            "show_hotspot": false,
-            "hotspot_x": 50,
-            "hotspot_y": 48,
-            "hotspot_label": "",
-            "hotspot_text": ""
-          }
         }
       },
       "block_order": [
         "detail_measurements",
         "detail_materials",
-        "detail_additional",
-        "panel_materials",
-        "panel_details"
+        "detail_additional"
       ],
       "settings": {
         "heading": "Product details",

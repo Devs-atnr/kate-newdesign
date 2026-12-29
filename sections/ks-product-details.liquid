@@ -321,7 +321,7 @@
 {%- if show_ks_details -%}
 <section
   id="KsDetails-{{ section.id }}"
-  class="ks-details"
+  class="ks-details{% if panel_blocks.size == 0 %} ks-details--single{% endif %}"
   data-ks-details
   data-show-style-number="{% if section.settings.show_style_number %}true{% else %}false{% endif %}"
   data-style-label="{{ section.settings.style_label | default: 'Style Number' | escape }}"
@@ -404,10 +404,10 @@
         {%- endif -%}
       </article>
 
+      {%- if panel_blocks.size > 0 -%}
       <div class="ks-details__aside">
       <div class="ks-details__panels" data-ks-details-panels>
         <div class="ks-details__panels-track" data-ks-details-track>
-          {%- if panel_blocks.size > 0 -%}
             {%- for block in panel_blocks -%}
               {%- liquid
                 assign panel_title = block.settings.title
@@ -476,67 +476,17 @@
                 </div>
               </article>
             {%- endfor -%}
-          {%- else -%}
-            {%- liquid
-              if materials_image.preview_image != blank
-                assign default_render = materials_image.preview_image
-              else
-                assign default_render = materials_image
-              endif
-              assign default_alt = product_ref.title
-            -%}
-            <article class="ks-details__card ks-details__card--panel">
-              <h3 class="ks-details__panel-title">{{ section.settings.materials_panel_title | default: 'Materials' | escape }}</h3>
-              <div class="ks-details__panel-media">
-                {%- if default_render != blank -%}
-                  {{
-                    default_render
-                    | image_url: width: 1400
-                    | image_tag:
-                      loading: 'lazy',
-                      widths: '480, 720, 960, 1200, 1400',
-                      sizes: '(min-width: 990px) 48vw, 100vw',
-                      alt: default_alt
-                  }}
-                {%- else -%}
-                  <div class="ks-details__panel-placeholder" aria-hidden="true"></div>
-                {%- endif -%}
-                {%- if section.settings.show_default_hotspot -%}
-                  {%- liquid
-                    assign tip_label = blank
-                    if section.settings.hotspot_force_custom and section.settings.hotspot_label != blank
-                      assign tip_label = section.settings.hotspot_label
-                    else
-                      assign tip_label = materials_tip
-                    endif
-                  -%}
-                  <div
-                    class="ks-details__hotspot-wrap"
-                    style="left: {{ section.settings.hotspot_x }}%; top: {{ section.settings.hotspot_y }}%;"
-                  >
-                    <button
-                      type="button"
-                      class="ks-details__hotspot"
-                      aria-expanded="false"
-                      data-ks-details-hotspot
-                      aria-label="{{ tip_label | default: 'Material' | escape }}"
-                    >
-                      <span class="ks-details__hotspot-icon" aria-hidden="true">+</span>
-                    </button>
-                    <div class="ks-details__hotspot-tip" hidden data-ks-details-hotspot-tip>{% if tip_label != blank %}{{ tip_label | escape }}{% endif %}</div>
-                  </div>
-                {%- endif -%}
-              </div>
-            </article>
-          {%- endif -%}
         </div>
       </div>
 
       </div>
+      {%- endif -%}
     </div>
+    {%- if panel_blocks.size > 0 -%}
     <div class="ks-details__pager" data-ks-details-pager hidden>
       <div class="ks-details__pager-pill" role="tablist" aria-label="Product details cards"></div>
     </div>
+    {%- endif -%}
   </div>
 </section>
 
@@ -617,6 +567,49 @@
       margin: 14px 0 0 !important;
     }
   }
+
+  #KsDetails-{{ section.id }}.ks-details--single .ks-details__stage {
+    display: block !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    scroll-snap-type: none !important;
+    touch-action: auto;
+  }
+
+  #KsDetails-{{ section.id }}.ks-details--single .ks-details__card--info {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+  }
+
+  #KsDetails-{{ section.id }}.ks-details--single .ks-details__inner {
+    max-width: 600px !important;
+  }
+
+  @media screen and (max-width: 989px) {
+    #KsDetails-{{ section.id }}.ks-details--single .ks-details__inner {
+      padding-inline: 16px;
+    }
+
+    #KsDetails-{{ section.id }}.ks-details--single .ks-details__heading {
+      padding-inline: 0;
+    }
+
+    #KsDetails-{{ section.id }}.ks-details--single .ks-details__card--info {
+      max-height: none !important;
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    #KsDetails-{{ section.id }}:dir(rtl) .ks-details__row {
+      grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
+    }
+
+    #KsDetails-{{ section.id }}:dir(rtl) .ks-details__label { grid-column: 1; }
+    #KsDetails-{{ section.id }}:dir(rtl) .ks-details__value { grid-column: 2; }
+  }
 {% endstyle %}
 
 {% stylesheet %}
@@ -663,7 +656,7 @@
     width: 50%;
     max-width: 50%;
     margin: 0;
-    margin-right: auto;
+    margin-inline-end: auto;
     box-sizing: border-box;
   }
 
@@ -716,7 +709,7 @@
     min-height: 0;
     overflow-y: auto;
     overflow-x: hidden;
-    padding-right: 18px;
+    padding-inline-end: 18px;
     scrollbar-width: thin;
     scrollbar-color: #9a9a9a transparent;
   }
@@ -783,7 +776,7 @@
   .ks-details__label {
     grid-column: 2;
     grid-row: 1;
-    text-align: left;
+    text-align: start;
     font-family: var(--ks-label);
     font-size: 16px;
     font-weight: 500;

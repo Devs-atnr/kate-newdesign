@@ -240,11 +240,12 @@
       function currentIndex() {
         var items = allSlides();
         if (!items.length) return 0;
-        var mid = track.scrollLeft + track.clientWidth / 2;
+        var mid = viewportCenter();
         var best = 0;
         var bestDist = Infinity;
         items.forEach(function (item, i) {
-          var center = item.offsetLeft + item.offsetWidth / 2;
+          var rect = item.getBoundingClientRect();
+          var center = rect.left + rect.width / 2;
           var dist = Math.abs(center - mid);
           if (dist < bestDist) {
             bestDist = dist;
@@ -254,11 +255,20 @@
         return best;
       }
 
+      var rtl = getComputedStyle(track).direction === 'rtl';
+
+      function viewportCenter() {
+        return track.getBoundingClientRect().left + track.clientLeft + track.clientWidth / 2;
+      }
+
       function slideLeft(index) {
         var items = allSlides();
         var target = items[index];
         if (!target) return null;
-        return Math.max(0, target.offsetLeft - (track.clientWidth - target.offsetWidth) / 2);
+        var rect = target.getBoundingClientRect();
+        var offset = track.scrollLeft + rect.left + rect.width / 2 - viewportCenter();
+        var max = track.scrollWidth - track.clientWidth;
+        return rtl ? Math.max(-max, Math.min(0, offset)) : Math.max(0, Math.min(max, offset));
       }
 
       function scrollToIndex(index) {
@@ -345,8 +355,8 @@
         };
       }
 
-      if (prev) prev.addEventListener('click', onArrowClick(-1), true);
-      if (next) next.addEventListener('click', onArrowClick(1), true);
+      if (prev) prev.addEventListener('click', onArrowClick(rtl ? 1 : -1), true);
+      if (next) next.addEventListener('click', onArrowClick(rtl ? -1 : 1), true);
 
       var scrollTimer;
       track.addEventListener(

@@ -253,6 +253,9 @@
     width: 44px;
     height: 44px;
   }
+  .ks-trend__stage:dir(rtl) .ks-trend__arrow svg {
+    transform: scaleX(-1);
+  }
   .ks-trend__arrow:disabled {
     visibility: hidden;
     cursor: default;
@@ -352,6 +355,7 @@
     var viewport = root.querySelector('.ks-trend__viewport');
     var prev = root.querySelector('[data-ks-trend-prev]');
     var next = root.querySelector('[data-ks-trend-next]');
+    var scrollDirection = getComputedStyle(viewport || root).direction === 'rtl' ? -1 : 1;
     var index = 0;
 
     function cards() {
@@ -377,19 +381,20 @@
       if (!track) return;
       if (window.matchMedia('(max-width: 989px)').matches) {
         track.style.transform = '';
-        if (viewport && prev) prev.disabled = viewport.scrollLeft <= 14;
-        if (viewport && next) next.disabled = viewport.scrollLeft >= viewport.scrollWidth - viewport.clientWidth - 2;
+        var offset = viewport ? viewport.scrollLeft * scrollDirection : 0;
+        if (viewport && prev) prev.disabled = offset <= 14;
+        if (viewport && next) next.disabled = offset >= viewport.scrollWidth - viewport.clientWidth - 2;
         return;
       }
       if (index > maxIndex()) index = maxIndex();
-      track.style.transform = 'translateX(' + (-index * step()) + 'px)';
+      track.style.transform = 'translateX(' + (-index * step() * scrollDirection) + 'px)';
       if (prev) prev.disabled = index <= 0;
       if (next) next.disabled = index >= maxIndex();
     }
 
     if (prev) prev.addEventListener('click', function () {
       if (window.matchMedia('(max-width: 989px)').matches) {
-        viewport.scrollBy({ left: -step(), behavior: 'smooth' });
+        viewport.scrollBy({ left: -step() * scrollDirection, behavior: 'smooth' });
         return;
       }
       index = Math.max(0, index - 1);
@@ -397,7 +402,7 @@
     });
     if (next) next.addEventListener('click', function () {
       if (window.matchMedia('(max-width: 989px)').matches) {
-        viewport.scrollBy({ left: step(), behavior: 'smooth' });
+        viewport.scrollBy({ left: step() * scrollDirection, behavior: 'smooth' });
         return;
       }
       index = Math.min(maxIndex(), index + 1);

@@ -105,7 +105,8 @@
     }, { passive: true });
     root.addEventListener('touchend', function (event) {
       var delta = event.changedTouches[0].clientX - startX;
-      if (Math.abs(delta) > 40) show(delta < 0 ? index + 1 : index - 1);
+      var forward = getComputedStyle(track).direction === 'rtl' ? delta > 0 : delta < 0;
+      if (Math.abs(delta) > 40) show(index + (forward ? 1 : -1));
       start();
     }, { passive: true });
     function syncAnnHeight() {
@@ -200,8 +201,8 @@
     stroke-width: var(--ann-stroke);
     pointer-events: none;
   }
-  #AnnBar-{{ section.id }} .pro-ann-arrow--prev { left: var(--ann-arrow-offset); }
-  #AnnBar-{{ section.id }} .pro-ann-arrow--next { right: var(--ann-arrow-offset); }
+  #AnnBar-{{ section.id }} .pro-ann-arrow--prev { inset-inline-start: var(--ann-arrow-offset); }
+  #AnnBar-{{ section.id }} .pro-ann-arrow--next { inset-inline-end: var(--ann-arrow-offset); }
   [dir="rtl"] #AnnBar-{{ section.id }} .pro-ann-arrow svg { transform: scaleX(-1); }
   {%- unless section.settings.arrows_desktop -%}
     @media screen and (min-width: 750px) {
@@ -244,13 +245,8 @@
     #AnnBar-{{ section.id }} .pro-ann-arrow polyline {
       stroke-width: 1.75;
     }
-    #AnnBar-{{ section.id }} .pro-ann-arrow--prev { left: 0; }
-    #AnnBar-{{ section.id }} .pro-ann-arrow--next { right: 0; }
-    [dir="rtl"] #AnnBar-{{ section.id }} .pro-ann-arrow--prev { left: auto; right: 0; }
-    [dir="rtl"] #AnnBar-{{ section.id }} .pro-ann-arrow--next { right: auto; left: 0; }
-    [dir="rtl"] #AnnBar-{{ section.id }} .pro-ann-arrow svg {
-      transform: translateY(0) scaleX(-1);
-    }
+    #AnnBar-{{ section.id }} .pro-ann-arrow--prev { inset-inline-start: 0; }
+    #AnnBar-{{ section.id }} .pro-ann-arrow--next { inset-inline-end: 0; }
   }
 </style>
 {%- endif -%}

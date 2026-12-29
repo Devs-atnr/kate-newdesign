@@ -363,7 +363,7 @@ button.mega-menu__tab.active {
     display: none;
     position: absolute;
     top: calc(100% - 22px);
-    left: 0;
+    inset-inline-start: 0;
     z-index: 50;
     width: 268px;
     padding: 12px 0 8px;
@@ -440,7 +440,7 @@ button.mega-menu__tab.active {
   .ks-loc__langs {
     display: flex;
     align-items: center;
-    margin-left: auto;
+    margin-inline-start: auto;
   }
   .ks-loc__form {
     display: flex;
@@ -2315,16 +2315,33 @@ transform: scale(1.03);
           <img class="ks-loc__flag" alt="" width="18" height="12" src="https://flagcdn.com/w40/sa.png">
           <span class="ks-loc__name">Saudi Arabia ($SAR)</span>
           <div class="ks-loc__langs">
-            {%- form 'localization', id: 'KsLocationSaEn', class: 'ks-loc__form' -%}
-              <input type="hidden" name="country_code" value="SA">
-              <input type="hidden" name="language_code" value="en">
-              <button type="submit" class="ks-loc__lang{% if localization.country.iso_code == 'SA' and localization.language.iso_code == 'en' %} is-current{% endif %}">EN</button>
-            {%- endform -%}
-            {%- form 'localization', id: 'KsLocationSaAr', class: 'ks-loc__form' -%}
-              <input type="hidden" name="country_code" value="SA">
-              <input type="hidden" name="language_code" value="ar">
-              <button type="submit" class="ks-loc__lang{% if localization.country.iso_code == 'SA' and localization.language.iso_code == 'ar' %} is-current{% endif %}">AR</button>
-            {%- endform -%}
+            {%- if localization.country.iso_code == 'SA' -%}
+              {%- liquid
+                assign locale_path = request.path | default: '/'
+                assign prefix_with_slash = locale_path | slice: 0, 4
+                if locale_path == '/en' or locale_path == '/ar'
+                  assign locale_path = '/'
+                elsif prefix_with_slash == '/en/' or prefix_with_slash == '/ar/'
+                  assign locale_path = locale_path | slice: 3, locale_path.size
+                endif
+              -%}
+              <span class="ks-loc__form">
+                <a class="ks-loc__lang{% if request.locale.iso_code == 'en' %} is-current{% endif %}" href="/en{{ locale_path | escape }}" data-ks-sa-locale="en" hreflang="en" lang="en" aria-label="English"{% if request.locale.iso_code == 'en' %} aria-current="true"{% endif %}>EN</a>
+              </span>
+              <span class="ks-loc__form">
+                <a class="ks-loc__lang{% if request.locale.iso_code == 'ar' %} is-current{% endif %}" href="{{ request.origin | escape }}{{ locale_path | escape }}" data-ks-sa-locale="ar" hreflang="ar" lang="ar" aria-label="العربية"{% if request.locale.iso_code == 'ar' %} aria-current="true"{% endif %}>AR</a>
+              </span>
+            {%- else -%}
+              {%- assign sa_languages = 'en,ar' | split: ',' -%}
+              {%- for language in sa_languages -%}
+                {%- assign form_id = 'KsLocationSa-' | append: language -%}
+                {%- form 'localization', id: form_id, class: 'ks-loc__form' -%}
+                  <input type="hidden" name="country_code" value="SA">
+                  <input type="hidden" name="language_code" value="{{ language }}">
+                  <button type="submit" class="ks-loc__lang">{{ language | upcase }}</button>
+                {%- endform -%}
+              {%- endfor -%}
+            {%- endif -%}
           </div>
         </div>
       </div>
@@ -3560,6 +3577,23 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll('[data-ks-loc]').forEach(function (root) {
     var timer;
     var btn = root.querySelector('[data-ks-loc-toggle]');
+    root.querySelectorAll('[data-ks-sa-locale]').forEach(function (link) {
+      var language = link.dataset.ksSaLocale;
+      var alternatives = document.head.querySelectorAll('link[rel="alternate"][hreflang="' + language + '"], link[rel="alternate"][hreflang="' + language + '-SA" i]');
+      var destination = new URL(link.href);
+      for (var i = 0; i < alternatives.length; i++) {
+        var alternate = new URL(alternatives[i].href);
+        if (alternate.origin === window.location.origin) {
+          destination = alternate;
+          break;
+        }
+      }
+      new URLSearchParams(window.location.search).forEach(function (value, name) {
+        if (!destination.searchParams.has(name)) destination.searchParams.set(name, value);
+      });
+      destination.hash = window.location.hash;
+      link.href = destination.href;
+    });
     function open() {
       clearTimeout(timer);
       root.classList.add('is-open');

@@ -296,6 +296,9 @@
   if desc_plain != blank
     assign show_ks_details = true
   endif
+  if request.locale.iso_code == 'ar' and section.settings.show_style_number and style_number != blank
+    assign show_ks_details = true
+  endif
   if measurements_raw != blank or materials_raw != blank or features_raw != blank or additional_raw != blank or editors_notes != blank
     assign show_ks_details = true
   endif
@@ -391,6 +394,11 @@
             {%- endif -%}
             {%- if editors_notes != blank -%}
               <script type="application/json" data-ks-details-notes>{{ editors_notes | strip_html | json }}</script>
+            {%- endif -%}
+            {%- if request.locale.iso_code == 'ar' and desc_plain != blank -%}
+              <div class="rte" data-ks-details-fallback>{{ desc_html }}</div>
+            {%- elsif request.locale.iso_code == 'ar' and section.settings.show_style_number and style_number != blank -%}
+              <p data-ks-details-fallback>رقم الموديل: <bdi>{{ style_number | escape }}</bdi></p>
             {%- endif -%}
           </div>
         </div>
@@ -1523,6 +1531,11 @@
       var complete = buildCompleteNotes(map);
       if (complete.length) {
         content.appendChild(makeRow(notesLabel, complete, true));
+      }
+
+      var fallback = content.querySelector('[data-ks-details-fallback]');
+      if (fallback && (complete.length || !descriptionPlain()) && content.querySelector('[data-ks-details-row]')) {
+        fallback.remove();
       }
 
       syncHotspotTip();

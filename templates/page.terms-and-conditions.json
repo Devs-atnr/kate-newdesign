@@ -18,21 +18,21 @@
             "text": "Terms and Conditions",
             "html_tag": "h1",
             "font_family": "serif",
-            "font_size": 24,
+            "font_size": 36,
             "font_weight": "400",
             "color": "#101820",
             "text_align": "left",
             "text_transform": "none",
             "line_height": "1",
             "letter_spacing": 0,
-            "margin_bottom": 20
+            "margin_bottom": 32
           }
         },
         "accordion_gzBFmz": {
           "type": "accordion",
           "settings": {
             "title": "Terms and conditions",
-            "title_size": 18,
+            "title_size": 14,
             "title_weight": "400",
             "table_caption": "",
             "caption_size": 18,
@@ -69,7 +69,7 @@
         "sidebar_pad_x": 12,
         "content_bg": "#ffffff",
         "brand_name": "Kate Spade New York",
-        "form_width": 420,
+        "form_width": 760,
         "title_size": 34,
         "title_size_mobile": 28,
         "title_margin_bottom": 24,

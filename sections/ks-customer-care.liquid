@@ -1304,7 +1304,7 @@
     }
   {%- endif -%}
 
-  {%- if template.suffix == 'brand-protection' or template.suffix == 'privacy-policy' or is_returns_page -%}
+  {%- if template.suffix == 'brand-protection' or template.suffix == 'privacy-policy' or template.suffix == 'terms-and-conditions' or is_returns_page -%}
     #shopify-section-{{ section.id }} .ks-cc {
       grid-template-columns: minmax(0, 32.4%) minmax(0, 1fr);
       direction: inherit;
@@ -1351,7 +1351,7 @@
     }
   {%- endif -%}
 
-  {%- if is_returns_page -%}
+  {%- if is_returns_page or template.suffix == 'terms-and-conditions' -%}
     #MainContent #shopify-section-{{ section.id }} .ks-cc__heading-block {
       font-family: var(--ks-cc-serif) !important;
       font-size: 36px;
@@ -1364,8 +1364,12 @@
       text-align: start;
     }
 
-    #MainContent #shopify-section-{{ section.id }} :is(.ks-cc__acc-panel, .ks-returns-copy p, .ks-returns-table td) {
+    #MainContent #shopify-section-{{ section.id }} :is(.ks-cc__acc-panel, .ks-cc__acc-body, .ks-cc__acc-body p, .ks-returns-copy p, .ks-returns-table td) {
       text-align: start !important;
+    }
+
+    #MainContent #shopify-section-{{ section.id }} .ks-cc__acc-body ul {
+      padding-inline: 1.25em 0;
     }
 
     #MainContent #shopify-section-{{ section.id }} .ks-returns-table ul {

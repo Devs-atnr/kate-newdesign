@@ -122,7 +122,6 @@
 
   assign detail_blocks = section.blocks | where: 'type', 'detail_line'
   assign feature_blocks = section.blocks | where: 'type', 'feature'
-  assign panel_blocks = section.blocks | where: 'type', 'panel'
 
   comment
     First materials line drives the hotspot tip so + click shows product material, not a hardcoded label.
@@ -321,7 +320,8 @@
 {%- if show_ks_details -%}
 <section
   id="KsDetails-{{ section.id }}"
-  class="ks-details{% if panel_blocks.size == 0 %} ks-details--single{% endif %}"
+  class="ks-details ks-details--single"
+  dir="{% if request.locale.iso_code == 'ar' %}rtl{% else %}ltr{% endif %}"
   data-ks-details
   data-show-style-number="{% if section.settings.show_style_number %}true{% else %}false{% endif %}"
   data-style-label="{{ section.settings.style_label | default: 'Style Number' | escape }}"
@@ -404,89 +404,7 @@
         {%- endif -%}
       </article>
 
-      {%- if panel_blocks.size > 0 -%}
-      <div class="ks-details__aside">
-      <div class="ks-details__panels" data-ks-details-panels>
-        <div class="ks-details__panels-track" data-ks-details-track>
-            {%- for block in panel_blocks -%}
-              {%- liquid
-                assign panel_title = block.settings.title
-                assign panel_image = block.settings.image
-                if panel_image == blank and block.settings.image_metafield_key != blank and product_ref != blank
-                  assign panel_mf = product_ref.metafields[ns][block.settings.image_metafield_key]
-                  if panel_mf != blank
-                    assign panel_image = panel_mf.value | default: panel_mf
-                  endif
-                endif
-                if panel_image == blank
-                  assign panel_image = materials_image
-                endif
-                if panel_image.preview_image != blank
-                  assign panel_render = panel_image.preview_image
-                else
-                  assign panel_render = panel_image
-                endif
-                assign panel_alt = panel_title | default: product_ref.title
-              -%}
-              <article class="ks-details__card ks-details__card--panel" {{ block.shopify_attributes }}>
-                {%- if panel_title != blank -%}
-                  <h3 class="ks-details__panel-title">{{ panel_title | escape }}</h3>
-                {%- endif -%}
-                <div class="ks-details__panel-media">
-                  {%- if panel_render != blank -%}
-                    {{
-                      panel_render
-                      | image_url: width: 1400
-                      | image_tag:
-                        loading: 'lazy',
-                        widths: '480, 720, 960, 1200, 1400',
-                        sizes: '(min-width: 990px) 48vw, 100vw',
-                        alt: panel_alt
-                    }}
-                  {%- else -%}
-                    <div class="ks-details__panel-placeholder" aria-hidden="true"></div>
-                  {%- endif -%}
-                  {%- if block.settings.show_hotspot -%}
-                    {%- liquid
-                      assign tip_label = blank
-                      if section.settings.hotspot_force_custom and section.settings.hotspot_label != blank
-                        assign tip_label = section.settings.hotspot_label
-                      elsif block.settings.hotspot_force_custom and block.settings.hotspot_label != blank
-                        assign tip_label = block.settings.hotspot_label
-                      else
-                        assign tip_label = materials_tip
-                      endif
-                    -%}
-                    <div
-                      class="ks-details__hotspot-wrap"
-                      style="left: {{ block.settings.hotspot_x }}%; top: {{ block.settings.hotspot_y }}%;"
-                    >
-                      <button
-                        type="button"
-                        class="ks-details__hotspot"
-                        aria-expanded="false"
-                        data-ks-details-hotspot
-                        aria-label="{{ tip_label | default: 'Material' | escape }}"
-                      >
-                        <span class="ks-details__hotspot-icon" aria-hidden="true">+</span>
-                      </button>
-                      <div class="ks-details__hotspot-tip" hidden data-ks-details-hotspot-tip>{% if tip_label != blank %}{{ tip_label | escape }}{% endif %}</div>
-                    </div>
-                  {%- endif -%}
-                </div>
-              </article>
-            {%- endfor -%}
-        </div>
-      </div>
-
-      </div>
-      {%- endif -%}
     </div>
-    {%- if panel_blocks.size > 0 -%}
-    <div class="ks-details__pager" data-ks-details-pager hidden>
-      <div class="ks-details__pager-pill" role="tablist" aria-label="Product details cards"></div>
-    </div>
-    {%- endif -%}
   </div>
 </section>
 
@@ -600,6 +518,16 @@
     #KsDetails-{{ section.id }}.ks-details--single .ks-details__card--info {
       max-height: none !important;
     }
+  }
+
+  #KsDetails-{{ section.id }}[dir="rtl"] {
+    direction: rtl;
+    text-align: right;
+  }
+
+  #KsDetails-{{ section.id }}[dir="rtl"] .ks-details__inner {
+    margin-left: auto !important;
+    margin-right: 0 !important;
   }
 
   @media screen and (min-width: 750px) {

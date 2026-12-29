@@ -1606,7 +1606,7 @@
 
     function hideEmptyDetails() {
       if (window.Shopify && Shopify.designMode) return;
-      if (meaningfulDetailsText()) return;
+      if (meaningfulDetailsText() || descriptionPlain()) return;
       var section = root.closest('.shopify-section') || root;
       section.hidden = true;
       section.style.display = 'none';

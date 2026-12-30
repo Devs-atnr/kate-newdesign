@@ -615,7 +615,7 @@ if (wishlistBtn) {
           let sortByOnly = pp.get('sort_by');
           if (!sortByOnly) {
             const sortInput = document.querySelector(
-              '#FacetFiltersForm input[name="sort_by"], #FacetSortForm [name="sort_by"], #FacetFiltersFormMobile [name="sort_by"], [data-dropdown] input[name="sort_by"]'
+              '#FacetFiltersForm input[name="sort_by"], #FacetSortForm [name="sort_by"], #FacetFiltersFormMobile [name="sort_by"]:checked, [data-dropdown] input[name="sort_by"]'
             );
             if (sortInput && sortInput.value) sortByOnly = sortInput.value;
           }

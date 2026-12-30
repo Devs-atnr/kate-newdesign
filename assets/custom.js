@@ -227,7 +227,7 @@ function initB4BVariantHandlers($card, $slider, isRTL, cardVariantId, cardIndex)
     let sortBy = new URLSearchParams(window.location.search).get('sort_by');
     if (!sortBy) {
       const sortInput = document.querySelector(
-        '#FacetFiltersForm input[name="sort_by"], #FacetSortForm [name="sort_by"], #FacetFiltersFormMobile [name="sort_by"], [data-dropdown] input[name="sort_by"]'
+        '#FacetFiltersForm input[name="sort_by"], #FacetSortForm [name="sort_by"], #FacetFiltersFormMobile [name="sort_by"]:checked, [data-dropdown] input[name="sort_by"]'
       );
       if (sortInput && sortInput.value) sortBy = sortInput.value;
     }

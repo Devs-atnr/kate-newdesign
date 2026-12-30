@@ -431,7 +431,7 @@ summaryBox.innerHTML = html;
     const urlSort = new URLSearchParams(window.location.search).get('sort_by');
     if (urlSort) return urlSort;
     const input = document.querySelector(
-      '#FacetFiltersForm input[name="sort_by"], #FacetSortForm [name="sort_by"], #FacetFiltersFormMobile [name="sort_by"], [data-dropdown] input[name="sort_by"]'
+      '#FacetFiltersForm input[name="sort_by"], #FacetSortForm [name="sort_by"], #FacetFiltersFormMobile [name="sort_by"]:checked, [data-dropdown] input[name="sort_by"]'
     );
     return input && input.value ? input.value : null;
   }

@@ -1315,7 +1315,7 @@ transform: scale(1.03);
       display: flex;
       position: absolute;
       top: 0;
-      right: 0;
+      inset-inline-end: 0;
       z-index: 5;
       width: 58px;
       height: 58px;
@@ -1416,7 +1416,8 @@ transform: scale(1.03);
       height: 58px !important;
       min-height: 58px !important;
       margin: 0 !important;
-      padding: 0 0 0 44px !important;
+      padding: 0 !important;
+      padding-inline-start: 44px !important;
       border: 0 !important;
       border-bottom: 0 !important;
       box-shadow: none !important;
@@ -1425,11 +1426,12 @@ transform: scale(1.03);
       font-size: 16px !important;
       font-weight: 400 !important;
       color: #222 !important;
-      text-align: left !important;
+      text-align: start !important;
     }
     #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search .reset__button {
       position: absolute !important;
-      right: 0 !important;
+      inset-inline-start: auto !important;
+      inset-inline-end: 0 !important;
       top: 0 !important;
       transform: none !important;
       width: 58px !important;
@@ -1448,13 +1450,13 @@ transform: scale(1.03);
       display: none !important;
     }
     #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search .field:has(.reset__button:not(.hidden)) .search__input {
-      padding-right: 58px !important;
+      padding-inline-end: 58px !important;
     }
     #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search .reset__button .svg-wrapper {
       display: none !important;
     }
     #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search .reset__button::after {
-      content: "Clear";
+      content: {% if request.locale.iso_code == 'ar' %}"مسح"{% else %}"Clear"{% endif %};
     }
     #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search .search__input::placeholder {
       color: #8d8d8d;
@@ -1465,8 +1467,8 @@ transform: scale(1.03);
     }
     #shopify-section-{{ section.id }} .header.is-mobile-search .desktop-search .search__button {
       position: absolute !important;
-      left: 12px !important;
-      right: auto !important;
+      inset-inline-start: 12px !important;
+      inset-inline-end: auto !important;
       top: 50% !important;
       transform: translateY(-50%) !important;
       width: 20px !important;

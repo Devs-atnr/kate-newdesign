@@ -310,6 +310,47 @@
             "title_8": "",
             "link_8": ""
           }
+        },
+        "circle_qmABkY": {
+          "type": "circle",
+          "settings": {
+            "label": "",
+            "show_by": "url",
+            "show_on_collection": "",
+            "show_on_url": "/collections/sale-view-all",
+            "image_1": "shopify://shop_images/vf-sale-1-v34.webp",
+            "image_url_1": "",
+            "title_1": "Just Added",
+            "link_1": "",
+            "description_1": "",
+            "image_2": "shopify://shop_images/vf-sale-2-v35.webp",
+            "image_url_2": "",
+            "title_2": "Handbags",
+            "link_2": "",
+            "image_3": "shopify://shop_images/vf-sale-3-v32-02.webp",
+            "image_url_3": "",
+            "title_3": "Shoes",
+            "link_3": "",
+            "image_4": "shopify://shop_images/vf-sale-4-v41.webp",
+            "image_url_4": "",
+            "title_4": "Wallets",
+            "link_4": "",
+            "image_5": "shopify://shop_images/vf-sale-5-v35.webp",
+            "image_url_5": "",
+            "title_5": "Clothing",
+            "link_5": "",
+            "image_6": "shopify://shop_images/vf-sale-6-v34.webp",
+            "image_url_6": "",
+            "title_6": "Jewelry",
+            "link_6": "",
+            "image_7": "shopify://shop_images/vf-sale-7-v14-02.webp",
+            "image_url_7": "",
+            "title_7": "Accessories",
+            "link_7": "",
+            "image_url_8": "",
+            "title_8": "",
+            "link_8": ""
+          }
         }
       },
       "block_order": [
@@ -319,7 +360,8 @@
         "circle_89rY6h",
         "circle_QbYAD8",
         "circle_wemP4x",
-        "circle_feaGNA"
+        "circle_feaGNA",
+        "circle_qmABkY"
       ],
       "settings": {
         "background": "#f3f3f3",

@@ -1854,9 +1854,12 @@ transform: scale(1.03);
       color: inherit;
       text-transform: none;
     }
-    #shopify-section-{{ section.id }} .ks-drawer-language a[aria-current="true"] {
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    #shopify-section-{{ section.id }} .ks-drawer-language__label {
+      margin: 0;
+      color: #555;
+      font-size: 10px;
+      line-height: 1.4;
+      text-transform: uppercase;
     }
     #shopify-section-{{ section.id }} .wish-list-icon-header-mob,
     #shopify-section-{{ section.id }} .wish-list-icon-header-mob .menu-drawer__account {
@@ -3315,15 +3318,19 @@ padding: 0;
                 {%- endif -%}
               </div>
             {%- endif -%} {% endcomment %}
-        <nav class="ks-drawer-country ks-drawer-language" aria-label="{% if request.locale.iso_code == 'ar' %}تغيير اللغة{% else %}Change language{% endif %}">
-          <a href="/en{{ locale_path | escape }}?ks_language=en" data-ks-sa-locale="en" hreflang="en"{% if request.locale.iso_code == 'en' %} aria-current="true"{% endif %}>
+        <nav class="ks-drawer-country ks-drawer-language" aria-labelledby="KsDrawerLanguage-{{ section.id }}">
+          <p class="ks-drawer-language__label" id="KsDrawerLanguage-{{ section.id }}">{% if request.locale.iso_code == 'ar' %}تغيير اللغة{% else %}Change Language{% endif %}</p>
+          {%- if request.locale.iso_code == 'ar' -%}
+          <a href="/en{{ locale_path | escape }}?ks_language=en" data-ks-sa-locale="en" hreflang="en">
             <img alt="" width="24" height="16" src="https://flagcdn.com/w40/us.png">
-            <span lang="en">English</span>
+            <span lang="en" dir="ltr">English (EN)</span>
           </a>
-          <a href="{{ request.origin | escape }}{{ locale_path | escape }}?ks_language=ar" data-ks-sa-locale="ar" hreflang="ar"{% if request.locale.iso_code == 'ar' %} aria-current="true"{% endif %}>
+          {%- else -%}
+          <a href="{{ request.origin | escape }}{{ locale_path | escape }}?ks_language=ar" data-ks-sa-locale="ar" hreflang="ar">
             <img alt="" width="24" height="16" src="https://flagcdn.com/w40/sa.png">
-            <span lang="ar" dir="rtl">العربية</span>
+            <span lang="ar" dir="rtl">العربية <bdi dir="ltr">(AR)</bdi></span>
           </a>
+          {%- endif -%}
         </nav>
           </div>
         <hr class="ks-drawer-rule">

@@ -925,7 +925,8 @@ html[dir="rtl"] .ks-pdp .ks-pay-viewport {
   overflow-x: auto;
   scroll-behavior: smooth;
   scrollbar-width: none;
-  padding: 2px 22px 6px 0;
+  padding-block: 2px 6px;
+  padding-inline-end: 22px;
 }
 
 .ks-pdp .ks-size-track::-webkit-scrollbar {
@@ -1021,12 +1022,12 @@ html[dir="rtl"] .ks-pdp .ks-pay-viewport {
 }
 
 .ks-pdp .ks-size-fade--left {
-  left: 0;
+  inset-inline-start: 0;
   background: linear-gradient(90deg, #f0f0f0 0%, rgba(240, 240, 240, 0) 100%);
 }
 
 .ks-pdp .ks-size-fade--right {
-  right: 0;
+  inset-inline-end: 0;
   background: linear-gradient(270deg, #f0f0f0 0%, rgba(240, 240, 240, 0) 100%);
 }
 
@@ -1055,8 +1056,13 @@ html[dir="rtl"] .ks-pdp .ks-pay-viewport {
   shape-rendering: geometricPrecision;
 }
 
-.ks-pdp .ks-size-nav--prev { left: 0; }
-.ks-pdp .ks-size-nav--next { right: 0; }
+.ks-pdp .ks-size-nav--prev { inset-inline-start: 0; }
+.ks-pdp .ks-size-nav--next { inset-inline-end: 0; }
+
+.ks-pdp .ks-size-fade:dir(rtl),
+.ks-pdp .ks-size-nav:dir(rtl) svg {
+  transform: scaleX(-1);
+}
 
 .ks-pdp .ks-size-nav:disabled {
   opacity: 0;

@@ -25,6 +25,10 @@
       setOpen(box.querySelector("[data-ks-availability-pickup]"), show);
     }
 
+    function sizeScrollDirection(track) {
+      return getComputedStyle(track).direction === "rtl" ? -1 : 1;
+    }
+
     function updateSizeNav(track) {
       var field = sizeField();
       if (!field) return;
@@ -34,8 +38,9 @@
       if (!track || !prev || !next) return;
       var max = track.scrollWidth - track.clientWidth;
       var overflow = max > 8;
-      var atStart = !overflow || track.scrollLeft <= 2;
-      var atEnd = !overflow || track.scrollLeft >= max - 2;
+      var offset = track.scrollLeft * sizeScrollDirection(track);
+      var atStart = !overflow || offset <= 2;
+      var atEnd = !overflow || offset >= max - 2;
       field.classList.toggle("is-scrollable", overflow);
       field.classList.toggle("is-at-start", atStart);
       field.classList.toggle("is-at-end", atEnd);
@@ -90,7 +95,7 @@
         var track = field && field.querySelector("[data-ks-size-track]");
         if (track) {
           track.scrollBy({
-            left: (next ? 1 : -1) * Math.max(140, track.clientWidth * 0.65),
+            left: (next ? 1 : -1) * sizeScrollDirection(track) * Math.max(140, track.clientWidth * 0.65),
             behavior: "smooth",
           });
         }

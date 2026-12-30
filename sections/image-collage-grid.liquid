@@ -149,6 +149,23 @@
     }
   {% endif %}
 
+  @media screen and (min-width: 990px) and (max-width: 1199px) {
+    #CollageGrid-{{ section.id }} .collage-grid__caption {
+      bottom: 32px;
+    }
+
+    #MainContent #CollageGrid-{{ section.id }} .collage-grid__heading {
+      margin-block-end: 12px;
+      font-size: min(var(--link-heading-size, var(--collage-heading-size)), clamp(30px, 3.2vw, 38px));
+      line-height: 1.1;
+    }
+
+    #MainContent #CollageGrid-{{ section.id }} .collage-grid__button {
+      font-size: min(var(--link-button-size, 16px), 12px);
+      text-underline-offset: 3px;
+    }
+  }
+
   @media screen and (max-width: 767px) {
     #CollageGrid-{{ section.id }} {
       padding-top: {{ section.settings.padding_top_mobile }}px;

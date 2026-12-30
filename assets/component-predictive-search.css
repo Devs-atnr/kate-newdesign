@@ -1230,6 +1230,11 @@ html.ks-search-open body {
     max-width: none;
   }
 
+  html[dir="rtl"] .ks-search-empty__desktop .ks-search-card,
+  html[dir="rtl"].ks-search-open .desktop-search .ks-result-card__title {
+    text-align: start;
+  }
+
   html[dir="rtl"] .ks-search-empty__desktop .ks-search-empty__side {
     position: static;
     flex: 0 0 160px;

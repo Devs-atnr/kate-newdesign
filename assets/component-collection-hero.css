@@ -81,6 +81,10 @@
 }
 
 @media screen and (max-width: 749px) {
+  .collection-hero__inner--plp {
+    padding-block-start: 16px;
+  }
+
   #MainContent .collection-hero__title-row .collection-hero__title {
     font-size: 28px;
   }
@@ -90,7 +94,7 @@
   }
 
   .collection-hero__title-row {
-    margin-bottom: 1.2rem;
+    margin-bottom: 4px;
   }
 }
 

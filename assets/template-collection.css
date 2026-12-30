@@ -546,6 +546,18 @@ li.list-menu__item.facets__item {
 }
 
 @media screen and (max-width: 749px) {
+  #MainContent #main-collection-filters {
+    padding-block-start: 4px;
+  }
+
+  #MainContent #main-collection-filters .facets-container {
+    padding-block-end: 6px;
+  }
+
+  #MainContent #ProductGridContainer {
+    margin-block-start: 12px;
+  }
+
   #MainContent #product-grid .card-product-info .card__heading,
   #MainContent #product-grid .card-product-info .card__heading a {
     font-size: 14px !important;

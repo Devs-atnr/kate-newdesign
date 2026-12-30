@@ -447,7 +447,7 @@
   border-radius: 0.8rem;
   box-shadow: 0 1rem 2.8rem rgba(0, 0, 0, 0.12);
   padding: 0;
-  left: 0;
+  inset-inline-start: 0;
   top: calc(100% + 0.8rem);
   z-index: 15;
 }
@@ -547,7 +547,7 @@
   background-color: #fff;
   position: absolute;
   top: calc(100% + 0.8rem);
-  left: 0;
+  inset-inline-start: 0;
   width: min(32rem, calc(100vw - 3rem));
   max-height: 42rem;
   overflow-y: auto;
@@ -818,11 +818,11 @@ ul.facets-layout.facets-layout-list.facets-layout-list--text.facets__list label.
   }
 }
 
-/* Price pop — starts at Price pill left edge, roomy spacing */
+/* Align the price popover with the start edge of its trigger. */
 .facets .facets__disclosure .facets__display.facets__display--price,
 .facets__display--price {
-  left: 0 !important;
-  right: auto !important;
+  inset-inline-start: 0 !important;
+  inset-inline-end: auto !important;
   transform: none !important;
   top: calc(100% + 1.2rem) !important;
   width: 36rem !important;

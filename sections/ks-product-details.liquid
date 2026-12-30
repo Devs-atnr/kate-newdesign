@@ -328,6 +328,7 @@
   data-ks-details
   data-show-style-number="{% if section.settings.show_style_number %}true{% else %}false{% endif %}"
   data-style-label="{{ section.settings.style_label | default: 'Style Number' | escape }}"
+  data-show-editors-notes="{{ section.settings.show_editors_notes }}"
   data-notes-label="{{ section.settings.notes_label | default: "Editor's Notes" | escape }}"
   data-style-number="{{ style_number | escape }}"
   data-materials-tip="{{ materials_tip | escape }}"
@@ -1298,7 +1299,6 @@
         })
         .filter(Boolean);
       var current = '';
-      var intro = [];
       lines.forEach(function (line) {
         var key = headingKey(line);
         if (key) {
@@ -1306,21 +1306,12 @@
           if (!map[current]) map[current] = { label: LABEL_BY_KEY[current], lines: [] };
           return;
         }
-        if (!current) {
-          intro.push(line);
-          return;
-        }
+        if (!current) return;
         map[current].lines.push(line);
       });
       Object.keys(map).forEach(function (key) {
         map[key].lines = splitDetailLines(key, map[key].lines.join(' '));
       });
-      if (intro.length) {
-        var introText = intro.join(' ').trim();
-        if (introText.length > 40 && !headingKey(introText)) {
-          map.intro = { label: "Editor's Notes", lines: [introText] };
-        }
-      }
       if (map.notes && map.notes.lines) {
         var notesJoined = map.notes.lines.join(' ');
         if (/style\s*number|measurements?|materials?/i.test(notesJoined)) {
@@ -1390,6 +1381,7 @@
       }
 
       var notesBag = toLines(readJsonBag('[data-ks-details-notes]')).join('\n');
+      var descriptionMap = parsePlainSections(descriptionPlain());
       var plainMap = parsePlainSections([descriptionPlain(), notesBag].filter(Boolean).join('\n'));
       Object.keys(plainMap).forEach(function (key) {
         if (key === 'notes') return;
@@ -1397,6 +1389,9 @@
       });
       if (map.notes && map.notes.lines && /style\s*number|measurements?|materials?/i.test(map.notes.lines.join(' '))) {
         delete map.notes;
+      }
+      if (!map.notes && descriptionMap.notes && descriptionMap.notes.lines.length) {
+        map.notes = descriptionMap.notes;
       }
 
       var mfStyle = toLines(readJsonBag('[data-ks-details-style]'));
@@ -1478,35 +1473,6 @@
       return row;
     }
 
-    function buildCompleteNotes(map) {
-      var blocks = [];
-      var order = [
-        { key: 'style', label: 'Style Number' },
-        { key: 'measurements', label: 'Measurements' },
-        { key: 'materials', label: 'Materials' },
-        { key: 'features', label: 'Features' },
-        { key: 'additional', label: 'Additional Details' }
-      ];
-      order.forEach(function (item) {
-        if (!map[item.key] || !map[item.key].lines || !map[item.key].lines.length) return;
-        blocks.push({ heading: item.label, lines: map[item.key].lines.slice() });
-      });
-      if (map.intro && map.intro.lines && map.intro.lines.length) {
-        blocks.unshift({ heading: '', lines: map.intro.lines.slice() });
-      }
-      if (map.notes && map.notes.lines && map.notes.lines.length) {
-        var notesText = map.notes.lines.join(' ').trim();
-        if (notesText && !/style\s*number/i.test(notesText.slice(0, 40))) {
-          blocks.push({ heading: '', lines: [notesText] });
-        }
-      }
-      if (!blocks.length) {
-        var plain = descriptionPlain();
-        if (plain) blocks.push({ heading: '', lines: plain.split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean) });
-      }
-      return blocks;
-    }
-
     function hydrateDetails() {
       if (!content) return;
       var map = parseDescriptionMap();
@@ -1531,13 +1497,12 @@
         content.appendChild(makeRow('Additional Details', map.additional.lines, false));
       }
 
-      var complete = buildCompleteNotes(map);
-      if (complete.length) {
-        content.appendChild(makeRow(notesLabel, complete, true));
+      if (root.dataset.showEditorsNotes === 'true' && map.notes && map.notes.lines.length) {
+        content.appendChild(makeRow(notesLabel, map.notes.lines, true));
       }
 
       var fallback = content.querySelector('[data-ks-details-fallback]');
-      if (fallback && (complete.length || !descriptionPlain()) && content.querySelector('[data-ks-details-row]')) {
+      if (fallback && content.querySelector('[data-ks-details-row]')) {
         fallback.remove();
       }
 

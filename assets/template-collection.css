@@ -443,7 +443,7 @@ li.list-menu__item.facets__item {
     border-width: 2px !important;
   }
 
-  #MainContent #main-collection-filters:has(.facets__form .facets__disclosure[open]) {
+  #MainContent #main-collection-filters:has(.facets__disclosure[open], [data-dropdown].open) {
     z-index: 4;
   }
 

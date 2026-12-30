@@ -1,5 +1,12 @@
+/* Keep the Arabic font consistent across sections with their own font rules. */
+@layer arabic-typography {
+  html[lang="ar"] body,
+  html[lang="ar"] body :not(svg, svg *) {
+    font-family: 'Noto Kufi Arabic', sans-serif !important;
+  }
+}
+
       body, .mega-menu__tab, .mega-menu__nested-item a, h1.collection-hero__title, .h0, .h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6, .text-body, .facet-filters__sort, .facet-filters__sort option, .share-product-section h4, span, a, h3.card__heading.h5 a, .newsletter-checkbox label {
-    font-family: 'Noto Kufi Arabic' !important;
         letter-spacing: 0;
 }
 /* custom banner css */
@@ -57,7 +64,7 @@ button.wishlist_button {
       .accordion-header::after{
         left: 0;
       }
-/* Product accordion content — force Arabic font over Helvetica/Garamond theme rules */
+/* Reset letter spacing in product accordion content. */
 .product__description,
 .product__description h3.accordion-header,
 .product__description .accordion-content,
@@ -79,7 +86,6 @@ button.wishlist_button {
 .product__description #inventory-info-app *,
 .share-product-section,
 .share-product-section h4 {
-  font-family: 'Noto Kufi Arabic', sans-serif !important;
   letter-spacing: 0 !important;
 }
 html[dir="rtl"] #main-collection-filters .facets__wrapper {

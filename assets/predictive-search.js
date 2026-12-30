@@ -587,7 +587,7 @@ setupEventListeners() {
     if (selected) selected.click();
   }
 
-  getSearchResults(searchTerm) {
+  async getSearchResults(searchTerm) {
     const key = searchTerm.replace(' ', '-').toLowerCase();
     this.setLiveRegionLoadingState();
 
@@ -596,21 +596,51 @@ setupEventListeners() {
       return;
     }
 
-    fetch(`${routes.predictive_search_url}?q=${encodeURIComponent(searchTerm)}&resources[type]=product&resources[limit]=10&section_id=predictive-search`, {
-      signal: this.abortController.signal,
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error(res.status);
-        return res.text();
-      })
-      .then((text) => {
-        const html = new DOMParser().parseFromString(text, 'text/html').querySelector('#shopify-section-predictive-search').innerHTML;
-        this.allPredictiveSearchInstances.forEach(inst => inst.cachedResults[key] = html);
-        this.renderSearchResults(html);
-      })
-      .catch((err) => {
-        if (err?.code !== 20) this.hidePanel();
-      });
+    const signal = this.abortController.signal;
+    const isArabic = document.documentElement.lang === 'ar';
+    const endpoint = `${routes.predictive_search_url}?q=${encodeURIComponent(searchTerm)}&resources[type]=product&resources[limit]=10&section_id=predictive-search`;
+    let html;
+    try {
+      const response = await fetch(endpoint, { signal });
+      if (!response.ok) throw new Error(response.status);
+      const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+      const section = doc.querySelector('#shopify-section-predictive-search');
+      if (section) html = section.innerHTML;
+      if (isArabic && !doc.querySelector('#predictive-search-results-products-list')) html = null;
+    } catch (error) {
+      if (signal.aborted) return;
+    }
+
+    if (!html && isArabic && !signal.aborted) {
+      try {
+        html = await this.getArabicSearchFallback(searchTerm, signal);
+      } catch (error) {
+        if (signal.aborted) return;
+      }
+    }
+
+    if (signal.aborted || this.getQuery() !== searchTerm) return;
+    if (!html) return this.hidePanel();
+    this.allPredictiveSearchInstances.forEach(inst => inst.cachedResults[key] = html);
+    this.renderSearchResults(html);
+  }
+
+  async getArabicSearchFallback(term, signal) {
+    const url = new URL(routes.search_url, window.location.origin);
+    url.search = new URLSearchParams({ q: term, type: 'product', 'options[prefix]': 'last' });
+    const response = await fetch(url, { signal });
+    if (!response.ok) throw new Error(response.status);
+    const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const cards = this.readSearchProductCards(doc).slice(0, 10);
+    if (!cards.length) return '<p class="ks-search-none">لم يتم العثور على نتائج</p>';
+    return '<div id="predictive-search-results" role="listbox">'
+      + '<div class="page-width predictive-search__results-groups-wrapper predictive-search__results-groups-wrapper--no-suggestions">'
+      + '<div class="predictive-search__result-group moreproductive"><div>'
+      + '<div class="ks-search-results__head"><h2 class="predictive-search__heading">أهم النتائج</h2>'
+      + '<a class="ks-search-results__all" href="' + this.escapeHtml(url.href) + '">عرض كل النتائج</a></div>'
+      + '<ul id="predictive-search-results-products-list" class="predictive-search__results-list list-unstyled" role="group">'
+      + cards.map((product, index) => this.mobileResultCard(product, 'ks-fallback-result-' + index)).join('')
+      + '</ul></div></div></div></div>';
   }
 
   setLiveRegionLoadingState() {
@@ -685,19 +715,33 @@ setupEventListeners() {
     }).filter(Boolean);
   }
 
-  mobileResultCard(product) {
+  mobileResultCard(product, id) {
     const title = this.escapeHtml(product.title);
     const url = this.escapeHtml(product.url);
     const image = product.image
       ? '<img src="' + this.escapeHtml(product.image) + '" alt="" class="predictive-search__image" loading="lazy" width="600" height="600">'
       : '';
-    return '<li class="predictive-search__list-item" role="option" aria-selected="false">'
+    return '<li' + (id ? ' id="' + id + '"' : '') + ' class="predictive-search__list-item" role="option" aria-selected="false">'
       + '<a href="' + url + '" class="predictive-search__item predictive-search__item--link-with-thumbnail link link--text" tabindex="-1">'
       + '<span class="ks-result-card__media">' + image + '</span>'
       + '<div class="predictive-search__item-content ks-result-card__copy">'
       + '<p class="predictive-search__item-heading ks-result-card__title">' + title + '</p>'
       + '<p class="ks-result-card__price"><span>' + this.escapeHtml(product.price) + '</span></p>'
       + '</div></a></li>';
+  }
+
+  readSearchProductCards(doc) {
+    return Array.from(doc.querySelectorAll('#product-grid .card-product-wrapper')).map((card) => {
+      const link = card.querySelector('a[href*="/products/"]');
+      const href = link ? link.getAttribute('href').split('?')[0] : '';
+      const handleMatch = href.match(/\/products\/([^/?#]+)/);
+      const handle = card.getAttribute('data-product-handle') || (handleMatch && handleMatch[1]) || '';
+      const img = card.querySelector('img');
+      const title = card.querySelector('.card__heading, h3')?.textContent || img?.getAttribute('alt') || '';
+      const priceNode = card.querySelector('.price-item--sale, .price-item--regular, .price-item');
+      const price = priceNode ? priceNode.textContent.replace(/\.00(?=\s|$)/g, '').replace(/\s+/g, ' ').trim() : '';
+      return { handle, url: href, title: title.replace(/\s+/g, ' ').trim(), image: img ? img.getAttribute('src') : '', price };
+    }).filter((product) => product.handle && product.url);
   }
 
   showMobileViewAll(term) {
@@ -727,18 +771,8 @@ setupEventListeners() {
         if (!this.mobileSearchState || this.mobileSearchState.term !== state.term) return;
         const doc = new DOMParser().parseFromString(html, 'text/html');
         const seen = this.productHandlesInResults();
-        const cards = Array.from(doc.querySelectorAll('.card-product-wrapper')).map((card) => {
-          const link = card.querySelector('a[href*="/products/"]');
-          const href = link ? link.getAttribute('href').split('?')[0] : '';
-          const handleMatch = href.match(/\/products\/([^/?#]+)/);
-          const handle = card.getAttribute('data-product-handle') || (handleMatch && handleMatch[1]) || '';
-          const img = card.querySelector('img');
-          const title = (card.querySelector('.card__heading, h3') || {}).textContent || (img && img.getAttribute('alt')) || '';
-          const priceNode = card.querySelector('.price-item--sale, .price-item--regular, .price-item');
-          const price = priceNode ? priceNode.textContent.replace(/\.00(?=\s|$)/g, '').replace(/\s+/g, ' ').trim() : '';
-          return { handle: handle, url: href, title: title.replace(/\s+/g, ' ').trim(), image: img ? img.getAttribute('src') : '', price: price };
-        }).filter((product) => product.handle && product.url && seen.indexOf(product.handle) === -1);
-        cards.forEach((product) => {
+        this.readSearchProductCards(doc).forEach((product) => {
+          if (seen.includes(product.handle)) return;
           seen.push(product.handle);
           list.insertAdjacentHTML('beforeend', this.mobileResultCard(product));
         });

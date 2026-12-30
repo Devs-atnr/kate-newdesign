@@ -112,6 +112,23 @@ input::-webkit-search-decoration {
   inset-inline-end: 0;
 }
 
+html[dir="rtl"] #MainContent .template-search .facet-filters__field {
+  align-items: center;
+  gap: 8px;
+}
+
+html[dir="rtl"] #MainContent .template-search .facet-filters__label {
+  margin: 0;
+}
+
+html[dir="rtl"] #MainContent .template-search .custom-dropdown .dropdown-menu {
+  min-width: 21rem;
+}
+
+html[dir="rtl"] #MainContent .template-search .custom-dropdown .dropdown-item {
+  text-align: start;
+}
+
 #MainContent .template-search #ProductGridContainer {
   margin-block-start: 16px;
 }

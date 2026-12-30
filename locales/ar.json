@@ -594,7 +594,8 @@
         "other": "{{ count }} نتيجة"
       },
       "results_with_count_and_term": {
-        "one": "تم العثور على {{ count }} نتيجة لـ {{ terms }}"
+        "one": "تم العثور على {{ count }} نتيجة لـ «{{ terms }}»",
+        "other": "تم العثور على {{ count }} نتيجة لـ «{{ terms }}»"
       },
       "title": "نتائج البحث"
     }
@@ -614,6 +615,7 @@
     "size": "المقاس",
     "material": "الخامة",
     "facets": {
+      "sort_by_label": "الترتيب حسب:",
       "clear_all": "حذف الكل",
       "product_count_simple": {
         "one": "{{ count }} منتج",

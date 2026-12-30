@@ -533,6 +533,10 @@
     text-align: right;
   }
 
+  #shopify-section-{{ section.id }}:has(> #KsDetails-{{ section.id }}[dir="rtl"]) {
+    display: block !important;
+  }
+
   #KsDetails-{{ section.id }}[dir="rtl"] .ks-details__inner {
     margin-left: auto !important;
     margin-right: 0 !important;

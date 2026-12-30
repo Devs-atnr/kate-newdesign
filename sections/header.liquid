@@ -1841,6 +1841,21 @@ transform: scale(1.03);
     #shopify-section-{{ section.id }} .menu-drawer__utility-links > .menu-drawer__account { order: 1; }
     #shopify-section-{{ section.id }} .ks-drawer-country { order: 2; }
     #shopify-section-{{ section.id }} .wish-list-icon-header-mob { order: 3; }
+    #shopify-section-{{ section.id }} .ks-drawer-language a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: 12px;
+      border: 1px solid #d8d2c0;
+      border-radius: 4px;
+      color: inherit;
+      text-transform: none;
+    }
+    #shopify-section-{{ section.id }} .ks-drawer-language a[aria-current="true"] {
+      border-color: currentColor;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
     #shopify-section-{{ section.id }} .wish-list-icon-header-mob,
     #shopify-section-{{ section.id }} .wish-list-icon-header-mob .menu-drawer__account {
       display: flex;
@@ -3298,18 +3313,10 @@ padding: 0;
                 {%- endif -%}
               </div>
             {%- endif -%} {% endcomment %}
-        <div class="ks-drawer-country">
-          <img alt="" width="24" height="16" src="https://flagcdn.com/w40/{{ localization.country.iso_code | downcase }}.png">
-          <span>
-            {%- if localization.country.iso_code == 'US' -%}
-              United States ($USD)
-            {%- elsif localization.country.iso_code == 'SA' -%}
-              Saudi Arabia ($SAR)
-            {%- else -%}
-              {{ localization.country.name }} (${{ localization.country.currency.iso_code }})
-            {%- endif -%}
-          </span>
-        </div>
+        <nav class="ks-drawer-country ks-drawer-language" aria-label="{% if request.locale.iso_code == 'ar' %}تغيير اللغة{% else %}Change language{% endif %}">
+          <a href="/en{{ locale_path | escape }}?ks_language=en" data-ks-sa-locale="en" hreflang="en" lang="en"{% if request.locale.iso_code == 'en' %} aria-current="true"{% endif %}>English</a>
+          <a href="{{ request.origin | escape }}{{ locale_path | escape }}?ks_language=ar" data-ks-sa-locale="ar" hreflang="ar" lang="ar" dir="rtl"{% if request.locale.iso_code == 'ar' %} aria-current="true"{% endif %}>العربية</a>
+        </nav>
           </div>
         <hr class="ks-drawer-rule">
         <nav class="menu-drawer__navigation ks-drawer-extra">
@@ -3494,27 +3501,28 @@ document.addEventListener("DOMContentLoaded", function () {
   if (window.__ksLocHover) return;
   window.__ksLocHover = true;
 
+  document.querySelectorAll('[data-ks-sa-locale]').forEach(function (link) {
+    var language = link.dataset.ksSaLocale;
+    var alternatives = document.head.querySelectorAll('link[rel="alternate"][hreflang="' + language + '"], link[rel="alternate"][hreflang="' + language + '-SA" i]');
+    var destination = new URL(link.href);
+    for (var i = 0; i < alternatives.length; i++) {
+      var alternate = new URL(alternatives[i].href);
+      if (alternate.origin === window.location.origin) {
+        destination = alternate;
+        break;
+      }
+    }
+    new URLSearchParams(window.location.search).forEach(function (value, name) {
+      if (!destination.searchParams.has(name)) destination.searchParams.set(name, value);
+    });
+    destination.searchParams.set('ks_language', language);
+    destination.hash = window.location.hash;
+    link.href = destination.href;
+  });
+
   document.querySelectorAll('[data-ks-loc]').forEach(function (root) {
     var timer;
     var btn = root.querySelector('[data-ks-loc-toggle]');
-    root.querySelectorAll('[data-ks-sa-locale]').forEach(function (link) {
-      var language = link.dataset.ksSaLocale;
-      var alternatives = document.head.querySelectorAll('link[rel="alternate"][hreflang="' + language + '"], link[rel="alternate"][hreflang="' + language + '-SA" i]');
-      var destination = new URL(link.href);
-      for (var i = 0; i < alternatives.length; i++) {
-        var alternate = new URL(alternatives[i].href);
-        if (alternate.origin === window.location.origin) {
-          destination = alternate;
-          break;
-        }
-      }
-      new URLSearchParams(window.location.search).forEach(function (value, name) {
-        if (!destination.searchParams.has(name)) destination.searchParams.set(name, value);
-      });
-      destination.searchParams.set('ks_language', language);
-      destination.hash = window.location.hash;
-      link.href = destination.href;
-    });
     function open() {
       clearTimeout(timer);
       root.classList.add('is-open');

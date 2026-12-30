@@ -1841,18 +1841,20 @@ transform: scale(1.03);
     #shopify-section-{{ section.id }} .menu-drawer__utility-links > .menu-drawer__account { order: 1; }
     #shopify-section-{{ section.id }} .ks-drawer-country { order: 2; }
     #shopify-section-{{ section.id }} .wish-list-icon-header-mob { order: 3; }
+    #shopify-section-{{ section.id }} .ks-drawer-country.ks-drawer-language {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
     #shopify-section-{{ section.id }} .ks-drawer-language a {
-      display: inline-flex;
+      display: flex;
       align-items: center;
+      gap: 12px;
       min-height: 44px;
-      padding-inline: 12px;
-      border: 1px solid #d8d2c0;
-      border-radius: 4px;
       color: inherit;
       text-transform: none;
     }
     #shopify-section-{{ section.id }} .ks-drawer-language a[aria-current="true"] {
-      border-color: currentColor;
       text-decoration: underline;
       text-underline-offset: 3px;
     }
@@ -3314,8 +3316,14 @@ padding: 0;
               </div>
             {%- endif -%} {% endcomment %}
         <nav class="ks-drawer-country ks-drawer-language" aria-label="{% if request.locale.iso_code == 'ar' %}تغيير اللغة{% else %}Change language{% endif %}">
-          <a href="/en{{ locale_path | escape }}?ks_language=en" data-ks-sa-locale="en" hreflang="en" lang="en"{% if request.locale.iso_code == 'en' %} aria-current="true"{% endif %}>English</a>
-          <a href="{{ request.origin | escape }}{{ locale_path | escape }}?ks_language=ar" data-ks-sa-locale="ar" hreflang="ar" lang="ar" dir="rtl"{% if request.locale.iso_code == 'ar' %} aria-current="true"{% endif %}>العربية</a>
+          <a href="/en{{ locale_path | escape }}?ks_language=en" data-ks-sa-locale="en" hreflang="en"{% if request.locale.iso_code == 'en' %} aria-current="true"{% endif %}>
+            <img alt="" width="24" height="16" src="https://flagcdn.com/w40/us.png">
+            <span lang="en">English</span>
+          </a>
+          <a href="{{ request.origin | escape }}{{ locale_path | escape }}?ks_language=ar" data-ks-sa-locale="ar" hreflang="ar"{% if request.locale.iso_code == 'ar' %} aria-current="true"{% endif %}>
+            <img alt="" width="24" height="16" src="https://flagcdn.com/w40/sa.png">
+            <span lang="ar" dir="rtl">العربية</span>
+          </a>
         </nav>
           </div>
         <hr class="ks-drawer-rule">

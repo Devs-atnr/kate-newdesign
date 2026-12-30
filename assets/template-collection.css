@@ -443,6 +443,10 @@ li.list-menu__item.facets__item {
     border-width: 2px !important;
   }
 
+  #MainContent #main-collection-filters:has(.facets__form .facets__disclosure[open]) {
+    z-index: 4;
+  }
+
   #MainContent #main-collection-filters .facets__form .facets__summary:focus-visible {
     outline: 2px solid #111 !important;
     outline-offset: 2px;

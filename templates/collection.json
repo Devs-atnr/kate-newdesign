@@ -269,6 +269,47 @@
             "title_8": "",
             "link_8": ""
           }
+        },
+        "circle_feaGNA": {
+          "type": "circle",
+          "settings": {
+            "label": "",
+            "show_by": "url",
+            "show_on_collection": "",
+            "show_on_url": "/collections/accessories-view-all",
+            "image_1": "shopify://shop_images/vf-accessories-1-v27-2.webp",
+            "image_url_1": "",
+            "title_1": "Travel Accessories",
+            "link_1": "",
+            "description_1": "",
+            "image_2": "shopify://shop_images/vf-home-3-v20.webp",
+            "image_url_2": "",
+            "title_2": "Home Decor",
+            "link_2": "",
+            "image_3": "shopify://shop_images/vf-accessories-3-v35.webp",
+            "image_url_3": "",
+            "title_3": "Tech Accessories",
+            "link_3": "",
+            "image_4": "shopify://shop_images/vf-accessories-4-v20.webp",
+            "image_url_4": "",
+            "title_4": "Fragrance",
+            "link_4": "",
+            "image_5": "shopify://shop_images/vf-accessories-5-v24.webp",
+            "image_url_5": "",
+            "title_5": "Hats & Scarves",
+            "link_5": "",
+            "image_6": "shopify://shop_images/vf-accessories-6-v27.webp",
+            "image_url_6": "",
+            "title_6": "Sunglasses & Reading Glasses",
+            "link_6": "",
+            "image_7": "shopify://shop_images/vf-accessories-7-v31.webp",
+            "image_url_7": "",
+            "title_7": "Keychains & Bag Accessories",
+            "link_7": "",
+            "image_url_8": "",
+            "title_8": "",
+            "link_8": ""
+          }
         }
       },
       "block_order": [
@@ -277,7 +318,8 @@
         "circle_7iQbYD",
         "circle_89rY6h",
         "circle_QbYAD8",
-        "circle_wemP4x"
+        "circle_wemP4x",
+        "circle_feaGNA"
       ],
       "settings": {
         "background": "#f3f3f3",

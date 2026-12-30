@@ -189,13 +189,53 @@
             "title_8": "",
             "link_8": ""
           }
+        },
+        "circle_QbYAD8": {
+          "type": "circle",
+          "settings": {
+            "label": "",
+            "show_by": "url",
+            "show_on_collection": "",
+            "show_on_url": "/collections/shoes-view-all",
+            "image_1": "shopify://shop_images/vf-shoes-1-v35.webp",
+            "image_url_1": "",
+            "title_1": "Loafers",
+            "link_1": "",
+            "description_1": "",
+            "image_2": "shopify://shop_images/vf-shoes-2-v33.webp",
+            "image_url_2": "",
+            "title_2": "Flats",
+            "link_2": "",
+            "image_3": "shopify://shop_images/vf-shoes-3-v36.webp",
+            "image_url_3": "",
+            "title_3": "Heels",
+            "link_3": "",
+            "image_4": "shopify://shop_images/vf-shoes-4-v36.webp",
+            "image_url_4": "",
+            "title_4": "Sneakers",
+            "link_4": "",
+            "image_5": "shopify://shop_images/vf-shoes-5-v35.webp",
+            "image_url_5": "",
+            "title_5": "Sandals",
+            "link_5": "",
+            "image_url_6": "",
+            "title_6": "",
+            "link_6": "",
+            "image_url_7": "",
+            "title_7": "",
+            "link_7": "",
+            "image_url_8": "",
+            "title_8": "",
+            "link_8": ""
+          }
         }
       },
       "block_order": [
         "circle_VebgAn",
         "circle_bX8jJr",
         "circle_7iQbYD",
-        "circle_89rY6h"
+        "circle_89rY6h",
+        "circle_QbYAD8"
       ],
       "settings": {
         "background": "#f3f3f3",

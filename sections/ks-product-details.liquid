@@ -1593,6 +1593,29 @@
 
     hydrateDetails();
 
+    if (root.dir === 'rtl') {
+      var description = root.querySelector('[data-ks-details-description]');
+      var localDescription = descriptionPlain();
+      var productTitle = (root.dataset.productTitle || '').trim();
+      if ((!localDescription || localDescription === productTitle) && root.dataset.productHandle) {
+        var source = new URL('/en/products/' + encodeURIComponent(root.dataset.productHandle) + '.js', location.origin);
+        fetch(source).then(function (response) {
+          return response.ok ? response.json() : null;
+        }).then(function (product) {
+          if (!product || !product.description) return;
+          if (!description) {
+            description = document.createElement('template');
+            description.setAttribute('data-ks-details-description', '');
+            content.appendChild(description);
+          }
+          description.innerHTML = product.description;
+          hydrateDetails();
+        }).catch(function () {
+          // Keep the available local product details if the source request fails.
+        });
+      }
+    }
+
     function go(index) {
       var scroller = getScroller();
       var slides = getSlides();

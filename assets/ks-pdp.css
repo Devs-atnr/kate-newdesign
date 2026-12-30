@@ -973,7 +973,7 @@ html[dir="rtl"] .ks-pdp .ks-pay-viewport {
 }
 
 .ks-pdp .ks-size-fieldset.is-chosen input[type="radio"]:checked + label {
-  background: #10181b !important;
+  background: #101820 !important;
   border: 0 !important;
   color: #fff !important;
   box-shadow: none !important;

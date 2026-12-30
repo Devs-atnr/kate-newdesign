@@ -168,6 +168,13 @@
 
     root.addEventListener("change", function (event) {
       var input = event.target;
+      if (input.matches('input[type="radio"]:checked') && input.closest("[data-ks-size]")) {
+        chosenSize = input.value;
+      }
+    }, true);
+
+    root.addEventListener("change", function (event) {
+      var input = event.target;
       if (!input.matches || !input.matches('input[type="radio"]')) return;
 
       var box = input.closest(".swatch_P_box");
@@ -188,7 +195,6 @@
 
       var field = input.closest("[data-ks-size]");
       if (!field || !input.checked) return;
-      chosenSize = input.value;
       field.classList.add("is-chosen");
       field.dataset.ksBooted = "true";
       var slot = field.querySelector("[data-selected-value]");

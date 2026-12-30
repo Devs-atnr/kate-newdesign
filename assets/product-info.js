@@ -65,7 +65,14 @@ if (!customElements.get('product-info')) {
 
         this.resetProductFormState();
 
-        const productUrl = target.dataset.productUrl || this.pendingRequestUrl || this.dataset.url;
+        const currentUrl = new URL(this.dataset.url, window.location.origin);
+        const optionUrl = new URL(target.dataset.productUrl || this.pendingRequestUrl || this.dataset.url, currentUrl);
+        const currentProduct = currentUrl.pathname.match(/\/products\/[^/]+\/?$/)?.[0].replace(/\/$/, '');
+        const optionProduct = optionUrl.pathname.match(/\/products\/[^/]+\/?$/)?.[0].replace(/\/$/, '');
+        // Shopify may return a different locale prefix for options on the same product.
+        const productUrl = optionUrl.origin === currentUrl.origin && currentProduct && currentProduct === optionProduct
+          ? this.dataset.url
+          : target.dataset.productUrl || this.pendingRequestUrl || this.dataset.url;
         this.pendingRequestUrl = productUrl;
         const shouldSwapProduct = this.dataset.url !== productUrl;
         const shouldFetchFullPage = this.dataset.updateUrl === 'true' && shouldSwapProduct;

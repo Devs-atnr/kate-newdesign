@@ -1034,8 +1034,17 @@
 
   .ks-bag__remove {
     position: absolute;
-    top: 28px;
-    right: 0;
+    inset-block-start: 26px;
+    inset-inline-end: 0;
+  }
+
+  #MainContent .ks-bag .ks-bag__name {
+    padding-inline-end: 32px;
+  }
+
+  .ks-bag__layout > .ks-bag__recs {
+    margin-block-start: 24px;
+    margin-inline: 12px;
   }
 
   #MainContent .ks-bag .ks-bag__recs-title {

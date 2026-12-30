@@ -386,6 +386,18 @@
 
   var bag = document.querySelector("[data-ks-bag]");
   if (bag && bag.getAttribute("data-product-id")) {
+    var recommendations = bag.querySelector("[data-ks-recs]");
+    if (recommendations) {
+      var desktopParent = recommendations.parentElement;
+      var mobileParent = bag.querySelector(".ks-bag__layout");
+      var mobileBag = window.matchMedia("(max-width: 989px)");
+      function placeBagRecommendations() {
+        var parent = mobileBag.matches ? mobileParent : desktopParent;
+        if (parent && recommendations.parentElement !== parent) parent.appendChild(recommendations);
+      }
+      placeBagRecommendations();
+      mobileBag.addEventListener("change", placeBagRecommendations);
+    }
     loadRecs(bag.getAttribute("data-product-id"), bag.querySelector("[data-ks-recs-track]"), 8);
   }
 })();

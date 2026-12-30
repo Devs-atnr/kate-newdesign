@@ -26,17 +26,13 @@
 }
 
 .mobile-facets__sort-options {
+  flex: 1 1 auto;
   min-inline-size: 0;
+  min-block-size: 0;
+  overflow-y: auto;
   margin: 0;
   padding: 0.8rem 2.4rem 1.6rem;
   border: 0;
-}
-
-.mobile-facets__sort-options legend {
-  padding: 0;
-  font-size: 1.1rem;
-  font-weight: 600;
-  text-transform: uppercase;
 }
 
 .mobile-facets__sort-options label {

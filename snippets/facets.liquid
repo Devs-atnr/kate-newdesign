@@ -554,23 +554,42 @@
               class="mobile-facets__main has-submenu gradient"
             >
               {%- if enable_sorting -%}
-                <fieldset
+                <details
                   id="Details-Mobile-SortBy-{{ section.id }}"
-                  class="mobile-facets__sort-options js-filter{% if filter_type == 'drawer' %} medium-hide large-up-hide{% endif %}"
+                  class="mobile-facets__details js-filter{% if filter_type == 'drawer' %} medium-hide large-up-hide{% endif %}"
                 >
-                  <legend>{{ 'products.facets.sort_by_label' | t }}</legend>
-                  {%- for option in results.sort_options -%}
-                    <label>
-                      <input
-                        type="radio"
-                        name="sort_by"
-                        value="{{ option.value | escape }}"
-                        {% if option.value == sort_by %}checked{% endif %}
-                      >
-                      <span>{{ option.name | escape }}</span>
-                    </label>
-                  {%- endfor -%}
-                </fieldset>
+                  <summary class="mobile-facets__summary focus-inset">
+                    <div>
+                      <span>{{ 'products.facets.sort_by_label' | t }}</span>
+                      <span class="mobile-facets__arrow">{{ 'icon-arrow.svg' | inline_asset_content }}</span>
+                    </div>
+                  </summary>
+                  <div class="mobile-facets__submenu gradient">
+                    <button type="button" class="mobile-facets__close-button link link--text focus-inset" aria-expanded="true">
+                      {{ 'icon-arrow.svg' | inline_asset_content }}
+                      {{ 'products.facets.sort_by_label' | t }}
+                    </button>
+                    <fieldset class="mobile-facets__sort-options">
+                      <legend class="visually-hidden">{{ 'products.facets.sort_by_label' | t }}</legend>
+                      {%- for option in results.sort_options -%}
+                        <label>
+                          <input
+                            type="radio"
+                            name="sort_by"
+                            value="{{ option.value | escape }}"
+                            {% if option.value == sort_by %}checked{% endif %}
+                          >
+                          <span>{{ option.name | escape }}</span>
+                        </label>
+                      {%- endfor -%}
+                    </fieldset>
+                    <div class="mobile-facets__footer">
+                      <button type="button" class="button button--primary mobile-facets__apply">
+                        {{ 'products.facets.apply' | t }}
+                      </button>
+                    </div>
+                  </div>
+                </details>
               {%- endif -%}
 
               {%- if enable_filtering -%}

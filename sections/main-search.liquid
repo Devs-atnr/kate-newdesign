@@ -82,6 +82,13 @@
 -%}
 
 {%- style -%}
+  @font-face {
+    font-family: KateSerifRegular;
+    src: url('{{ 'KateSerifRegular.woff2' | asset_url }}') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+  }
+
   .section-{{ section.id }}-padding {
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
     padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
@@ -96,21 +103,21 @@
 {%- endstyle -%}
 
 {% paginate search.results by 24 %}
+  {%- assign product_results = search.results | where: 'object_type', 'product' -%}
   <div class="template-search{% unless search.performed and search.results_count > 0 %} template-search--empty{% endunless %} section-{{ section.id }}-padding gradients">
     <div class="template-search__header page-width{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
-     <h1 class="h2">
-  {% assign product_results = search.results | where: "object_type", "product" %}
-{% assign product_count = product_results.size %}
-
-  {%- if search.performed -%}
-    {{ product_count }} result{% if product_count != 1 %}s{% endif %} for "{{ search.terms }}"
-  {%- else -%}
-    {{ 'general.search.search' | t }}
-  {%- endif -%}
-</h1>
-<div class="continue-button remove-class">
-  <a href="https://coach.sa/">CONTINUE SHOPPING</a>
-  </div>
+      <h1 class="h2 template-search__title" id="SearchResultsHeading" aria-live="polite">
+        {%- if search.performed -%}
+          {{ 'templates.search.results_with_count_and_term' | t: terms: terms, count: search.results_count }}
+        {%- else -%}
+          {{ 'general.search.search' | t }}
+        {%- endif -%}
+      </h1>
+      {%- unless search.performed and search.results_count > 0 -%}
+        <div class="continue-button">
+          <a href="{{ routes.all_products_collection_url }}">{{ 'general.continue_shopping' | t }}</a>
+        </div>
+      {%- endunless -%}
 
       {% comment %}
       <div class="template-search__search">
@@ -251,10 +258,9 @@
           class="facets-vertical page-width"
         {% endif %}
       >
-        {%- if search.filters != empty -%}
-          {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+        {%- if section.settings.enable_sorting or section.settings.enable_filtering and search.filters != empty -%}
             <aside
-              aria-labelledby="verticalTitle"
+              aria-labelledby="SearchResultsHeading"
               class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
               id="main-search-filters"
               data-id="{{ section.id }}"
@@ -267,7 +273,6 @@
                 paginate: paginate
               %}
             </aside>
-          {%- endif -%}
         {%- endif -%}
         <div class="product-grid-container" id="ProductGridContainer">
           {%- if search.results.size == 0 and search.filters != empty -%}
@@ -291,7 +296,6 @@
           {%- else -%}
             <div
               class="template-search__results collection{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
-              id="product-grid"
               data-id="{{ section.id }}"
             >
               <div class="loading-overlay gradient"></div>

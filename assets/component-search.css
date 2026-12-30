@@ -67,3 +67,51 @@ input::-webkit-search-decoration {
 .template-search__results {
   position: relative;
 }
+
+#MainContent .template-search:not(.template-search--empty) {
+  background: #efefef;
+}
+
+#MainContent .template-search:not(.template-search--empty) .template-search__header {
+  margin-block-end: 12px;
+  text-align: start;
+}
+
+#MainContent .template-search .template-search__title {
+  margin: 0;
+  font-family: KateSerifRegular, Baskerville, Georgia, serif;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+#MainContent .template-search > .template-search__header,
+#MainContent .template-search #main-search-filters.page-width,
+#MainContent .template-search .template-search__results.page-width {
+  padding-inline: clamp(16px, 2vw, 24px);
+}
+
+#MainContent .template-search #main-search-filters {
+  position: relative;
+  z-index: 4;
+}
+
+#MainContent .template-search #main-search-filters .product-count,
+#MainContent .template-search #main-search-filters .product-count-mobile {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+#MainContent .template-search #main-search-filters .custom-dropdown .dropdown-menu {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+
+#MainContent .template-search #ProductGridContainer {
+  margin-block-start: 16px;
+}

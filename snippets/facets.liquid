@@ -53,6 +53,9 @@
         {%- if results.terms -%}
           <input type="hidden" name="q" value="{{ results.terms | escape }}">
           <input name="options[prefix]" type="hidden" value="last">
+          {%- if results.types != blank -%}
+            <input type="hidden" name="type" value="{{ results.types | join: ',' | escape }}">
+          {%- endif -%}
         {%- endif -%}
 
         {% if enable_filtering %}
@@ -825,6 +828,9 @@
             {%- if results.terms -%}
               <input type="hidden" name="q" value="{{ results.terms | escape }}">
               <input name="options[prefix]" type="hidden" value="last">
+              {%- if results.types != blank -%}
+                <input type="hidden" name="type" value="{{ results.types | join: ',' | escape }}">
+              {%- endif -%}
             {%- endif -%}
           </div>
         </form>

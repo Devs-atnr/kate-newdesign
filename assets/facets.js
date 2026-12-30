@@ -107,6 +107,10 @@ class FacetFiltersForm extends HTMLElement {
 
   static renderProductCount(html) {
     const parsedHtml = new DOMParser().parseFromString(html, 'text/html');
+    const searchHeading = document.getElementById('SearchResultsHeading');
+    const updatedSearchHeading = parsedHtml.getElementById('SearchResultsHeading');
+    if (searchHeading && updatedSearchHeading) searchHeading.textContent = updatedSearchHeading.textContent;
+
     const sourceCount = parsedHtml.getElementById('ProductCount');
     if (!sourceCount) return;
     

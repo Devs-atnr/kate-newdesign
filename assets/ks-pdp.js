@@ -69,7 +69,7 @@
       }
       field.dataset.ksBooted = "true";
       var checked = field.querySelector('input[type="radio"]:checked');
-      var keepSelection = checked && !checked.disabled && checked.value === chosenSize;
+      var keepSelection = checked && !checked.disabled && (checked.dataset.optionValueId || checked.value) === chosenSize;
       var slot = field.querySelector("[data-selected-value]");
       if (!keepSelection) {
         chosenSize = null;
@@ -169,9 +169,17 @@
     root.addEventListener("change", function (event) {
       var input = event.target;
       if (input.matches('input[type="radio"]:checked') && input.closest("[data-ks-size]")) {
-        chosenSize = input.value;
+        chosenSize = input.dataset.optionValueId || input.value;
       }
     }, true);
+
+    // The picker can be used before the deferred ProductInfo script subscribes.
+    root.addEventListener("product-info:loaded", function (event) {
+      if (event.target !== root || !chosenSize) return;
+      var field = sizeField();
+      var selected = field && field.querySelector('input[type="radio"]:checked');
+      if (selected) selected.dispatchEvent(new Event("change", { bubbles: true }));
+    });
 
     root.addEventListener("change", function (event) {
       var input = event.target;

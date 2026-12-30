@@ -73,12 +73,13 @@ if (!customElements.get('product-info')) {
         const productUrl = optionUrl.origin === currentUrl.origin && currentProduct && currentProduct === optionProduct
           ? this.dataset.url
           : target.dataset.productUrl || this.pendingRequestUrl || this.dataset.url;
-        this.pendingRequestUrl = productUrl;
         const shouldSwapProduct = this.dataset.url !== productUrl;
         const shouldFetchFullPage = this.dataset.updateUrl === 'true' && shouldSwapProduct;
+        const sizeVariantId = !shouldSwapProduct && !this.pendingRequestUrl ? target.dataset.sizeVariantId : null;
+        this.pendingRequestUrl = productUrl;
 
         this.renderProductInfo({
-          requestUrl: this.buildRequestUrlWithParams(productUrl, selectedOptionValues, shouldFetchFullPage),
+          requestUrl: this.buildRequestUrlWithParams(productUrl, selectedOptionValues, shouldFetchFullPage, sizeVariantId),
           targetId: target.id,
           callback: shouldSwapProduct
             ? this.handleSwapProduct(productUrl, shouldFetchFullPage)
@@ -149,12 +150,14 @@ if (!customElements.get('product-info')) {
         return !!selectedVariant ? JSON.parse(selectedVariant) : null;
       }
 
-      buildRequestUrlWithParams(url, optionValues, shouldFetchFullPage = false) {
+      buildRequestUrlWithParams(url, optionValues, shouldFetchFullPage = false, variantId = null) {
         const params = [];
 
         !shouldFetchFullPage && params.push(`section_id=${this.sectionId}`);
 
-        if (optionValues.length) {
+        if (variantId) {
+          params.push(`variant=${encodeURIComponent(variantId)}`);
+        } else if (optionValues.length) {
           params.push(`option_values=${optionValues.join(',')}`);
         }
 

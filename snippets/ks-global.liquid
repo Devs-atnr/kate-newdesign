@@ -43,9 +43,13 @@
   @font-face { font-family: "Tajawal"; src: url("{{ 'Tajawal-Medium.ttf' | asset_url }}") format("truetype"); font-weight: 500; font-display: swap; }
   @font-face { font-family: "Tajawal"; src: url("{{ 'Tajawal-Bold.ttf' | asset_url }}") format("truetype"); font-weight: 700; font-display: swap; }
   @font-face { font-family: "Tajawal"; src: url("{{ 'Tajawal-Light.ttf' | asset_url }}") format("truetype"); font-weight: 300; font-display: swap; }
-  @font-face { font-family: "Noto Kufi Arabic"; src: url("{{ 'NotoKufiArabic-Regular.ttf' | asset_url }}") format("truetype"); font-weight: 400; font-display: swap; }
-  @font-face { font-family: "Noto Kufi Arabic"; src: url("{{ 'NotoKufiArabic-Medium.ttf' | asset_url }}") format("truetype"); font-weight: 500; font-display: swap; }
-  @font-face { font-family: "Noto Kufi Arabic"; src: url("{{ 'NotoKufiArabic-Bold.ttf' | asset_url }}") format("truetype"); font-weight: 700; font-display: swap; }
+  @font-face {
+    font-family: 'Noto Kufi Arabic';
+    src: url('{{ 'NotoKufiArabic-Variable.ttf' | asset_url }}') format('truetype');
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+  }
   @font-face { font-family: "Reem Kufi"; src: url("{{ 'ReemKufi-Regular.ttf' | asset_url }}") format("truetype"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Reem Kufi"; src: url("{{ 'ReemKufi-Bold.ttf' | asset_url }}") format("truetype"); font-weight: 700; font-display: swap; }
   :root {

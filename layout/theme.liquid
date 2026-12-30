@@ -435,23 +435,9 @@
       {% style %}
         @font-face {
           font-family: 'Noto Kufi Arabic';
-          src: url('{{ 'NotoKufiArabic-Regular.ttf' | asset_url }}') format('truetype');
+          src: url('{{ 'NotoKufiArabic-Variable.ttf' | asset_url }}') format('truetype');
           font-style: normal;
-          font-weight: 400;
-          font-display: swap;
-        }
-        @font-face {
-          font-family: 'Noto Kufi Arabic';
-          src: url('{{ 'NotoKufiArabic-Medium.ttf' | asset_url }}') format('truetype');
-          font-style: normal;
-          font-weight: 500;
-          font-display: swap;
-        }
-        @font-face {
-          font-family: 'Noto Kufi Arabic';
-          src: url('{{ 'NotoKufiArabic-Bold.ttf' | asset_url }}') format('truetype');
-          font-style: normal;
-          font-weight: 700;
+          font-weight: 100 900;
           font-display: swap;
         }
       {% endstyle %}

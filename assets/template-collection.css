@@ -240,8 +240,12 @@ li.list-menu__item.facets__item {
   padding: 1px 0;
 }
 
+#MainContent #product-grid .card-product-wrapper {
+  padding-block-start: 36px;
+}
+
 #MainContent #product-grid .card-product-wrapper .card__badge {
-  top: 26px;
+  top: 0;
   z-index: 2;
 }
 
@@ -541,10 +545,6 @@ li.list-menu__item.facets__item {
   #MainContent #product-grid .card-product-info .card__heading,
   #MainContent #product-grid .card-product-info .card__heading a {
     font-size: 14px !important;
-  }
-
-  #MainContent #product-grid .card-product-wrapper .card__badge {
-    top: 12px;
   }
 
   #MainContent #product-grid .card-product-info .commercial_btn,

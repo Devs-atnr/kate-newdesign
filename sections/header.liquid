@@ -1988,6 +1988,10 @@ transform: scale(1.03);
     }
     {%- if section.settings.mobile_header == 'transparent' -%}
       @media screen and (max-width: 989px) {
+        /* Keep the sticky header in flow while letting the homepage hero sit behind it. */
+        #shopify-section-{{ section.id }}.section-header {
+          margin-bottom: calc(-1 * var(--header-height, 70px));
+        }
         #MainContent > .shopify-section:first-of-type:not(:has(.ks-shipbar)) {
           margin-top: 0 !important;
         }

@@ -508,41 +508,36 @@
     margin-top: 30px;
   }
 
-  @media screen and (min-width: 1200px) {
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} .ks-cu {
+      grid-template-columns: minmax(0, 32.4%) minmax(0, 1fr);
+    }
+
     #shopify-section-{{ section.id }} .ks-cu__side {
-      padding-inline-start: max({{ section.settings.sidebar_pad_x }}px, calc((100vw - 1320px) / 2));
+      padding-block-start: 48px;
+      padding-inline: 24px clamp(24px, 1.8vw, 36px);
+      text-align: start;
+    }
+
+    #shopify-section-{{ section.id }} .ks-cu__side > :is(.ks-cu__side-head, .ks-cu__nav) {
+      max-inline-size: 236px;
+      margin-inline-start: auto;
     }
 
     #shopify-section-{{ section.id }} .ks-cu__main {
-      padding-inline-start: max({{ section.settings.content_pad_x }}px, min(6.5vw, 124px));
+      padding-block-start: 48px;
+      padding-inline: clamp(32px, 6.5vw, 124px) clamp(24px, 4vw, 64px);
     }
 
     #shopify-section-{{ section.id }} .ks-cu__split {
       grid-template-columns: repeat(2, minmax(0, 312px));
       max-width: 760px;
       justify-content: space-between;
+      column-gap: clamp(24px, 4vw, 48px);
     }
 
     #shopify-section-{{ section.id }} .ks-cu__form-col {
       padding-top: 24px;
-    }
-  }
-
-  @media screen and (min-width: 990px) and (max-width: 1199px) {
-    #shopify-section-{{ section.id }} .ks-cu {
-      grid-template-columns: minmax(0, 32.4%) minmax(0, 1fr);
-    }
-
-    #shopify-section-{{ section.id }} .ks-cu__side {
-      padding-inline: 24px;
-    }
-
-    #shopify-section-{{ section.id }} .ks-cu__main {
-      padding-inline: clamp(32px, 6.5vw, 76px) 40px;
-    }
-
-    #shopify-section-{{ section.id }} .ks-cu__split {
-      gap: 24px;
     }
   }
 

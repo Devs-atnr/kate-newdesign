@@ -756,7 +756,20 @@
     }
 
     #shopify-section-{{ section.id }} .ks-site-footer__cols {
-      display: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 16px;
+      margin-block-end: 24px;
+      text-align: start;
+    }
+
+    #shopify-section-{{ section.id }} .ks-site-footer__heading {
+      margin-block-end: 12px;
+    }
+
+    #shopify-section-{{ section.id }} .ks-site-footer__links a {
+      margin-block-end: 10px;
+      overflow-wrap: anywhere;
     }
 
     #shopify-section-{{ section.id }} .ks-site-footer__signup {

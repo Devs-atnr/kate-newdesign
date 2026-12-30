@@ -1226,6 +1226,17 @@ html.ks-search-open body {
     max-width: calc(var(--ks-side-left, 72%) - 32px);
   }
 
+  html[dir="rtl"] .ks-search-empty__desktop .ks-search-empty__viewed {
+    max-width: none;
+  }
+
+  html[dir="rtl"] .ks-search-empty__desktop .ks-search-empty__side {
+    position: static;
+    flex: 0 0 160px;
+    width: auto;
+    margin-inline-start: auto;
+  }
+
   .ks-search-empty__desktop .ks-search-empty__grid {
     grid-template-columns: repeat(4, minmax(0, 182px));
     gap: 13px;
@@ -1294,6 +1305,12 @@ html.ks-search-open body {
     top: 0;
     margin-left: 8px;
     white-space: nowrap;
+  }
+
+  html[dir="rtl"].ks-search-open .ks-search-results__all {
+    position: static;
+    margin-inline-start: auto;
+    margin-left: 0;
   }
 
   html.ks-search-open .ks-search-results__head .predictive-search__heading {

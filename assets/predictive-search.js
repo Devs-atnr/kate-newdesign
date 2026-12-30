@@ -397,16 +397,20 @@ setupEventListeners() {
     const flag = document.querySelector('.header .header-flag') || document.querySelector('.header_Left_data');
     const headerBox = document.querySelector('.header.page-width') || document.querySelector('.header');
     if (flag && headerBox) {
-      const flagLeft = Math.round(flag.getBoundingClientRect().left);
+      const flagRect = flag.getBoundingClientRect();
       const headerRect = headerBox.getBoundingClientRect();
-      const padRight = parseFloat(getComputedStyle(headerBox).paddingRight) || 40;
-      const insetRight = Math.max(24, Math.round(window.innerWidth - (headerRect.right - padRight)));
-      document.documentElement.style.setProperty('--ks-search-inset-left', flagLeft + 'px');
+      const headerStyle = getComputedStyle(headerBox);
+      const rtl = headerStyle.direction === 'rtl';
+      const padLeft = parseFloat(headerStyle.paddingLeft) || 40;
+      const padRight = parseFloat(headerStyle.paddingRight) || 40;
+      const insetLeft = rtl ? Math.max(24, Math.round(headerRect.left + padLeft)) : Math.round(flagRect.left);
+      const insetRight = Math.max(24, Math.round(window.innerWidth - (rtl ? flagRect.right : headerRect.right - padRight)));
+      document.documentElement.style.setProperty('--ks-search-inset-left', insetLeft + 'px');
       document.documentElement.style.setProperty('--ks-search-inset-right', insetRight + 'px');
     }
 
     const empty = this.beforeOpenContainer.querySelector('.ks-search-empty');
-    if (empty && this.input) {
+    if (empty && this.input && getComputedStyle(empty).direction !== 'rtl') {
       const emptyLeft = empty.getBoundingClientRect().left;
       const sideLeft = Math.round(this.input.getBoundingClientRect().left - emptyLeft);
       if (sideLeft > 80) empty.style.setProperty('--ks-side-left', sideLeft + 'px');

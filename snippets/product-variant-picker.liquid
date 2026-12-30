@@ -94,6 +94,10 @@
       -%}
 
       {%- if option.values.size <= 1 and useColor == false -%}
+        {%- assign only_value = option.values.first -%}
+        {%- if only_value.id != blank -%}
+          <input type="hidden" data-single-option-value data-option-value-id="{{ only_value.id }}">
+        {%- endif -%}
         {%- continue -%}
       {%- endif -%}
 
@@ -162,7 +166,8 @@
             <div class="ks-size-legend{% if footwear_chart != blank %} coach-size-chart-label{% endif %}">
               <span class="ks-size-legend__name">
                 {{ translated_option_name }}:
-                <span data-selected-value>Select a size</span>
+                {%- capture size_placeholder -%}{% if request.locale.iso_code == 'ar' %}اختاري المقاس{% else %}Select a size{% endif %}{%- endcapture -%}
+                <span data-selected-value data-size-placeholder="{{ size_placeholder | escape }}">{{ size_placeholder }}</span>
               </span>
             </div>
             <div class="ks-size-scroller">

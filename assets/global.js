@@ -1119,7 +1119,7 @@ class VariantSelects extends HTMLElement {
   }
 
   get selectedOptionValues() {
-    return Array.from(this.querySelectorAll('select option[selected], fieldset input:checked')).map(
+    return Array.from(this.querySelectorAll('select option[selected][data-option-value-id], fieldset input:checked[data-option-value-id], [data-single-option-value]')).map(
       ({ dataset }) => dataset.optionValueId
     );
   }

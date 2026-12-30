@@ -2,6 +2,7 @@
   function init(root) {
     if (!root || root.dataset.ksPdpReady === "true") return;
     root.dataset.ksPdpReady = "true";
+    var chosenSize = null;
 
     function sizeField() {
       return root.querySelector("[data-ks-size]");
@@ -67,13 +68,16 @@
         return;
       }
       field.dataset.ksBooted = "true";
+      var checked = field.querySelector('input[type="radio"]:checked');
+      var keepSelection = checked && !checked.disabled && checked.value === chosenSize;
       var slot = field.querySelector("[data-selected-value]");
-      field.querySelectorAll('input[type="radio"]').forEach(function (input) {
-        input.checked = false;
-      });
-      if (slot) slot.textContent = "Select a size";
-      field.classList.remove("is-chosen");
-      showPickup(false);
+      if (!keepSelection) {
+        chosenSize = null;
+        if (checked) checked.checked = false;
+      }
+      if (slot) slot.textContent = keepSelection ? checked.value : slot.dataset.sizePlaceholder;
+      field.classList.toggle("is-chosen", !!keepSelection);
+      showPickup(!!keepSelection);
       bindTrack();
       updateSizeNav();
     }
@@ -183,7 +187,8 @@
       }
 
       var field = input.closest("[data-ks-size]");
-      if (!field) return;
+      if (!field || !input.checked) return;
+      chosenSize = input.value;
       field.classList.add("is-chosen");
       field.dataset.ksBooted = "true";
       var slot = field.querySelector("[data-selected-value]");
@@ -328,17 +333,6 @@
       var field = sizeField();
       if (!field) return;
       if (field.dataset.ksBooted === "true") {
-        bindTrack();
-        updateSizeNav();
-        return;
-      }
-      var chosen = availability() && availability().classList.contains("is-selected");
-      var checked = field.querySelector('input[type="radio"]:checked');
-      if (chosen && checked) {
-        field.classList.add("is-chosen");
-        field.dataset.ksBooted = "true";
-        var slot = field.querySelector("[data-selected-value]");
-        if (slot && !slot.textContent.trim()) slot.textContent = checked.value;
         bindTrack();
         updateSizeNav();
         return;

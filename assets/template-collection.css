@@ -545,6 +545,18 @@ li.list-menu__item.facets__item {
   z-index: 4;
 }
 
+@media screen and (min-width: 990px) and (max-width: 1199px) {
+  #MainContent .collection-hero__inner--plp,
+  #MainContent #main-collection-filters.page-width {
+    padding-inline: 20px;
+  }
+
+  #MainContent #main-collection-filters .facets .custom-dropdown .dropdown-menu {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+  }
+}
+
 @media screen and (max-width: 749px) {
   #MainContent #main-collection-filters {
     padding-block-start: 4px;

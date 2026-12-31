@@ -1006,9 +1006,6 @@ transform: scale(1.03);
       width: 112px;
       max-width: 112px;
     }
-    #shopify-section-{{ section.id }} .header__icons {
-      gap: 8px;
-    }
     #shopify-section-{{ section.id }} .wish-list-icon-header {
       margin-left: 0;
     }
@@ -1019,6 +1016,7 @@ transform: scale(1.03);
       padding-right: 0;
     }
     #shopify-section-{{ section.id }} .header__icons {
+      align-items: flex-end;
       gap: 8px;
       padding-right: 0;
       margin-right: 0;
@@ -1030,6 +1028,14 @@ transform: scale(1.03);
       justify-content: center;
       padding: 0;
       margin: 0;
+    }
+    #shopify-section-{{ section.id }} .header__icons .wish-list-icon_link svg {
+      translate: 0 2px;
+    }
+    #shopify-section-{{ section.id }} .desktop-search .search__button {
+      top: auto;
+      bottom: 0;
+      transform: none !important;
     }
     #shopify-section-{{ section.id }} .mega-menu__stage {
       width: var(--mega-image-w);

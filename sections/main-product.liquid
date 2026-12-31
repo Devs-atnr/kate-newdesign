@@ -89,16 +89,25 @@ h2#monogramPreviewText {
   
   @media (max-width: 767px) {
     .purchase_option.scrolled-option.continue_bag.continue_mores .creator_Form {
-      transform: translateY(0);
-      transition: transform 0.3s ease-in-out;
+      visibility: visible;
+      pointer-events: auto;
   }
 
   .purchase_option.scrolled-option.continue_bag .creator_Form {
-      border-radius: 0;
-      position: fixed;
-      bottom: 0;
-      transform: translateY(100%);
-    transition: transform 0.3s ease-in-out;
+      position: fixed !important;
+      /* Keep the floating chat button clear of the cart controls. */
+      left: max(12px, env(safe-area-inset-left));
+      right: calc(68px + env(safe-area-inset-right));
+      bottom: max(8px, env(safe-area-inset-bottom));
+      width: auto !important;
+      max-width: none !important;
+      z-index: 30;
+      visibility: hidden;
+      pointer-events: none;
+  }
+  .purchase_option.scrolled-option.continue_bag .creator_Form .ks-qty__menu {
+      inset-block: auto calc(100% + 4px) !important;
+      margin-top: 0 !important;
   }
     .purchase_option.scrolled-option .creator_Form {
       border-radius: 100px;

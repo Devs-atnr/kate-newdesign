@@ -272,7 +272,12 @@
           notice.classList.add("is-attention");
         }
         var first = field.querySelector('input[type="radio"]:not(:disabled)');
-        if (first) first.focus();
+        if (form.closest(".purchase_option.continue_bag.continue_mores")) {
+          field.scrollIntoView({ block: "center" });
+          if (first) first.focus({ preventScroll: true });
+        } else if (first) {
+          first.focus();
+        }
       },
       true
     );

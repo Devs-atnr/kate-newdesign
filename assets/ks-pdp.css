@@ -1,4 +1,4 @@
-﻿/* Kate Spade PDP — exact gallery + buy box (ref: katespade.com) */
+/* Kate Spade PDP — exact gallery + buy box (ref: katespade.com) */
 
 body:has(#MainContent product-info.ks-pdp) #MainContent {
   background: #f0f0f0;
@@ -2232,11 +2232,11 @@ html[dir="rtl"] .ks-pdp .ks-pay-viewport {
   }
 
   .ks-pdp .ks-size-fieldset input[type="radio"] + label {
-    width: 52px !important;
-    min-width: 52px !important;
+    width: 85px !important;
+    min-width: 85px !important;
     height: 52px !important;
     border: 1px solid #d7d7d7 !important;
-    border-radius: 50% !important;
+    border-radius: 10% !important;
     box-shadow: none !important;
     background: #fff !important;
     font-size: 15px !important;

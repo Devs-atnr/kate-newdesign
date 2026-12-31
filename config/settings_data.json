@@ -13,6 +13,19 @@
     "swatchType": "color",
     "swatchStyle": "round",
     "page_width": 1600,
+    "sections": {
+      "ks-contact-strip": {
+        "type": "ks-contact-strip",
+        "settings": {
+          "aria_label": "Customer care",
+          "bg": "#fcf7e6",
+          "pad_y": 48,
+          "pad_x": 48,
+          "col_gap": 16,
+          "max_width": 1280
+        }
+      }
+    },
     "content_for_index": [],
     "color_schemes": {
       "scheme-1": {
@@ -134,4 +147,3 @@
     }
   }
 }
-

@@ -22,7 +22,7 @@
             "eyebrow": "End of Season Sale",
             "heading": "Extra 40% off Sale styles",
             "button_label": "Shop sale",
-            "button_link": "shopify://collections/ramadan-specials",
+            "button_link": "/collections/sale-view-all",
             "text_color": "#ffffff",
             "button_bg": "#ffffff",
             "button_color": "#111111",
@@ -60,7 +60,7 @@
       "settings": {
         "heading": "Up To 40% Off",
         "link_label": "Shop the sale",
-        "link_url": "",
+        "link_url": "/collections/sale-view-all",
         "collection": "sale-clothing-1",
         "products_to_show": 6,
         "extra_percent": 40,

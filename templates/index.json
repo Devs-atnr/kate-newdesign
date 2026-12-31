@@ -241,9 +241,9 @@
             "image_url": "https://cms.katespade.com/i/katespade/handbags-desktop-12-3-26-2x?w=900&fmt=webp",
             "image_mobile_url": "https://cms.katespade.com/i/katespade/handbags-mobile-12-3-26-2x?w=700&fmt=webp",
             "label": "Shop handbags",
-            "link": "https://www.katespade.com/shop/handbags/view-all",
-            "label_mobile": "Shop handbags",
-            "link_mobile": "https://www.katespade.com/shop/handbags/view-all"
+            "link": "/collections/new-handbags-1",
+            "label_mobile": "",
+            "link_mobile": ""
           }
         },
         "tile_YqAjei": {
@@ -291,9 +291,9 @@
         "image_url": "https://cms.katespade.com/i/katespade/wallets-desktop-12-3-26-2x?w=1400&fmt=webp",
         "image_mobile_url": "https://cms.katespade.com/i/katespade/wallets-mobile-12-3-26-2x?w=900&fmt=webp",
         "label": "Shop wallets",
-        "link": "https://www.katespade.com/shop/wallets/view-all",
-        "label_mobile": "Shop wallets",
-        "link_mobile": "https://www.katespade.com/shop/wallets/view-all",
+        "link": "/collections/wallet-view-all",
+        "label_mobile": "",
+        "link_mobile": "",
         "feature_size": 16,
         "feature_weight": "400",
         "feature_color": "#000000",

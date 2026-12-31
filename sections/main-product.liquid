@@ -88,8 +88,21 @@ h2#monogramPreviewText {
 }
   
   @media (max-width: 767px) {
+    .product__info-wrapper.grid__item:has(.purchase_option.scrolled-option.continue_bag) {
+      z-index: auto;
+    }
+
+    .purchase_option.scrolled-option.continue_bag .buy_Block {
+      position: static;
+      z-index: auto;
+    }
+
     .purchase_option.scrolled-option.continue_bag.continue_mores .creator_Form {
       visibility: visible;
+      pointer-events: auto;
+  }
+
+  .purchase_option.scrolled-option.continue_bag.continue_mores .creator_Form .product-form__submit:not(:disabled):not(.loading):not([aria-disabled="true"]) {
       pointer-events: auto;
   }
 
@@ -101,7 +114,7 @@ h2#monogramPreviewText {
       bottom: max(8px, env(safe-area-inset-bottom));
       width: auto !important;
       max-width: none !important;
-      z-index: 30;
+      z-index: 200;
       visibility: hidden;
       pointer-events: none;
   }

@@ -262,10 +262,10 @@
           "settings": {
             "image_url": "https://cms.katespade.com/i/katespade/gifts-under-100-desktop-12-3-26-2x?w=900&fmt=webp",
             "image_mobile_url": "https://cms.katespade.com/i/katespade/gifts-under-100-mobile-12-3-26-2x?w=700&fmt=webp",
-            "label": "Shop gifts under $100",
-            "link": "https://www.katespade.com/shop/gifts/100-under",
-            "label_mobile": "Shop gifts under $100",
-            "link_mobile": "https://www.katespade.com/shop/gifts/100-under"
+            "label": "Shop gifts  under SR 500",
+            "link": "/collections/fp_under-sr-500",
+            "label_mobile": "",
+            "link_mobile": ""
           }
         },
         "tile_k6Rfkg": {
@@ -274,9 +274,9 @@
             "image_url": "https://cms.katespade.com/i/katespade/shoes-desktop-12-3-26-2x?w=900&fmt=webp",
             "image_mobile_url": "https://cms.katespade.com/i/katespade/shoes-mobile-12-3-26-2x?w=700&fmt=webp",
             "label": "Shop shoes",
-            "link": "https://www.katespade.com/shop/shoes/view-all",
-            "label_mobile": "Shop shoes",
-            "link_mobile": "https://www.katespade.com/shop/shoes/view-all"
+            "link": "/collections/shoes-view-all",
+            "label_mobile": "",
+            "link_mobile": ""
           }
         }
       },
